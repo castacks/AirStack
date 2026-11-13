@@ -108,7 +108,7 @@ def add_left_segmentation(robot, drone_root):
 
 def spawns(n):
     raw = os.environ.get("ISAAC_SIM_SPAWN_XY", "")
-    if ";" not in raw:
+    if not raw.strip():
         return row_spawn_configs(n, center_xy=resolve_spawn_center_from_env())
     xyz = [[float(v) for v in s.split(",")] + [0.07] for s in raw.split(";") if s.strip()]
     if len(xyz) < n:
