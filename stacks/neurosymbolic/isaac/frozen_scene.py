@@ -47,10 +47,15 @@ from pxr import Sdf  # noqa: E402
 
 class FrozenScene(PegasusApp):
     def pre_scene_prep(self, stage):
-        refs = stage.GetPrimAtPath("/World/stage").GetReferences()
-        refs.ClearReferences()
-        refs.AddReference(self.env_url, Sdf.Path("/World"))
-        wait_for_stage(stage)
+        # Pegasus has already referenced the scene's default prim. Reference /World instead only when that is not what
+        # it got (the published frozen scenes have no defaultPrim). Loading a scene twice leaves every instanceable prim
+        # in the stage but not drawn: Disaster City ran without its trees and rubble pieces until 2026-11-24.
+        layer = Sdf.Layer.FindOrOpen(self.env_url)
+        if not (layer and layer.defaultPrim == "World"):
+            refs = stage.GetPrimAtPath("/World/stage").GetReferences()
+            refs.ClearReferences()
+            refs.AddReference(self.env_url, Sdf.Path("/World"))
+            wait_for_stage(stage)
         # A scene whose layer metadata names `frozen_colliders` (a regex over prim paths) gets colliders only on the
         # meshes it matches: scene_prep's default (every mesh) left DisasterWorld Earthquake/Urban (176k meshes)
         # cooking colliders on one core with the sim clock stopped. pegasus_app imports add_colliders after this hook.
