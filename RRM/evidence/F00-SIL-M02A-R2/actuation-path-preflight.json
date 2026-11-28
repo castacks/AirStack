@@ -1,0 +1,302 @@
+{
+  "mavros_host_pid": 66505,
+  "argv": [
+    "/opt/ros/jazzy/lib/mavros/mavros_node",
+    "--ros-args",
+    "-r",
+    "__ns:=/robot_1/interface",
+    "-p",
+    "use_sim_time:=True",
+    "--params-file",
+    "/tmp/launch_params_yu27wcvy",
+    "--params-file",
+    "/tmp/launch_params_w8xwz7m_",
+    "--params-file",
+    "/tmp/launch_params_qc9zm4ki",
+    "--params-file",
+    "/tmp/launch_params_ezfd8o_7",
+    "--params-file",
+    "/tmp/launch_params_c9sp7fjj",
+    "--params-file",
+    "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml",
+    "--params-file",
+    "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml"
+  ],
+  "effective_environment": {
+    "FASTRTPS_DEFAULT_PROFILES_FILE": "/root/AirStack/robot/ros_ws/src/fastdds.xml",
+    "ROS_DOMAIN_ID": "1",
+    "ROBOT_NAME": "robot_1",
+    "ROS_DISTRO": "jazzy"
+  },
+  "parameter_files": [
+    {
+      "container_path": "/tmp/launch_params_yu27wcvy",
+      "sha256": "efa07c3952c975fbbeb88384a84057844decbd86b6232007324eaeebfe855623",
+      "text": "/**:\n  ros__parameters:\n    fcu_url: udp://:14541@172.31.0.200:14581\n"
+    },
+    {
+      "container_path": "/tmp/launch_params_w8xwz7m_",
+      "sha256": "4286263fb454e3b1073f5514e01ba2321d20f8f8b5c2b3082394aa95e8ea04ab",
+      "text": "/**:\n  ros__parameters:\n    gcs_url: ''\n"
+    },
+    {
+      "container_path": "/tmp/launch_params_qc9zm4ki",
+      "sha256": "03fe7afbc0fb5b06d3e5879067962606e1dfd511e19a324eb12082bea59f7cac",
+      "text": "/**:\n  ros__parameters:\n    tgt_system: 2\n"
+    },
+    {
+      "container_path": "/tmp/launch_params_ezfd8o_7",
+      "sha256": "9520d086ef5d7afb37d99a2eaa14d833fa42a8a2eab58040fade39e181337034",
+      "text": "/**:\n  ros__parameters:\n    tgt_component: 1\n"
+    },
+    {
+      "container_path": "/tmp/launch_params_c9sp7fjj",
+      "sha256": "b5da93bdc5ee2497a75740c393da192d0b8e7b35507b4d7bf43753bdfe3f14cb",
+      "text": "/**:\n  ros__parameters:\n    fcu_protocol: v2.0\n"
+    },
+    {
+      "container_path": "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml",
+      "sha256": "eae30a111079e5e287eade4b7b909858b9f4e121676a58f7952f2dd09f221690",
+      "text": "/**:\n  ros__parameters:\n    plugin_denylist:\n      # common\n\n      # extras\n      - image_pub\n      - vibration\n      - distance_sensor\n      - rangefinder\n      - wheel_odometry\n\n    # plugin_allowlist:\n    #   - 'sys_*'\n"
+    },
+    {
+      "container_path": "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml",
+      "sha256": "74ea843ca1949dc7244e91e8beb3cf4116f87d9587d90c518ea21f8536b2f60c",
+      "text": "# Common configuration for PX4 autopilot\n#\n/**:\n  ros__parameters:\n    startup_px4_usb_quirk: false\n\n# --- system plugins ---\n\n# sys_status\n/**/sys:\n  ros__parameters:\n    min_voltage: [10.0]   # diagnostics min voltage, use a vector i.e. [16.2, 16.0] for multiple batteries, up-to 10 are supported\n                          # to achieve the same on a ROS launch file do: <rosparam param=\"sys/min_voltage\">[16.2, 16.0]</rosparam>\n    disable_diag: false   # disable all sys_status diagnostics, except heartbeat\n    heartbeat_rate: 1.0   # send heartbeat rate in Hertz\n    conn_timeout: 10.0    # heartbeat timeout in seconds\n\n# sys_time\n/**/time:\n  ros__parameters:\n    time_ref_source: \"fcu\"    # time_reference source\n    timesync_mode: SYSTEM_TIME\n    timesync_avg_alpha: 0.6   # timesync averaging factor\n    timesync_rate: 10.0       # TIMESYNC rate in Hertz (feature disabled if 0.0)\n    system_time_rate: 1.0     # send system time to FCU rate in Hertz (disabled if 0.0)\n\n# --- mavros plugins (alphabetical order) ---\n\n# 3dr_radio\n/**/tdr_radio:\n  ros__parameters:\n    low_rssi: 40  # raw rssi lower level for diagnostics\n\n# actuator_control\n# None\n\n# command\n/**/cmd:\n  ros__parameters:\n    use_comp_id_system_control: false   # quirk for some old FCUs\n\n# dummy\n# None\n\n# ftp\n# None\n\n# global_position\n/**/global_position:\n  ros__parameters:\n    frame_id: \"map\"               # origin frame\n    child_frame_id: \"base_link\"   # body-fixed frame\n    rot_covariance: 99999.0       # covariance for attitude?\n    gps_uere: 1.0                 # User Equivalent Range Error (UERE) of GPS sensor (m)\n    use_relative_alt: true        # use relative altitude for local coordinates\n    tf.send: false                # send TF?\n    tf.frame_id: \"map\"            # TF frame_id\n    tf.global_frame_id: \"earth\"   # TF earth frame_id\n    tf.child_frame_id: \"base_link\"  # TF child_frame_id\n\n# imu_pub\n/**/imu:\n  ros__parameters:\n    frame_id: \"base_link\"\n    # need find actual values\n    linear_acceleration_stdev: 0.0003\n    angular_velocity_stdev: 0.0003490659  # 0.02 degrees\n    orientation_stdev: 1.0\n    magnetic_stdev: 0.0\n\n# local_position\n/**/local_position:\n  ros__parameters:\n    frame_id: \"map\"\n    tf.send: false\n    tf.frame_id: \"map\"\n    tf.child_frame_id: \"base_link\"\n    tf.send_fcu: false\n\n# param\n# None, used for FCU params\n\n# rc_io\n# None\n\n# setpoint_accel\n/**/setpoint_accel:\n  ros__parameters:\n    send_force: false\n\n# setpoint_attitude\n/**/setpoint_attitude:\n  ros__parameters:\n    reverse_thrust: false       # allow reversed thrust\n    use_quaternion: false       # enable PoseStamped topic subscriber\n    tf.listen: false            # enable tf listener (disable topic subscribers)\n    tf.frame_id: \"map\"\n    tf.child_frame_id: \"target_attitude\"\n    tf.rate_limit: 50.0\n\n# setpoint_raw\n/**/setpoint_raw:\n  ros__parameters:\n    thrust_scaling: 1.0       # used in setpoint_raw attitude callback.\n    # Note: PX4 expects normalized thrust values between 0 and 1, which means that\n    # the scaling needs to be unitary and the inputs should be 0..1 as well.\n\n# setpoint_position\n/**/setpoint_position:\n  ros__parameters:\n    tf.listen: false            # enable tf listener (disable topic subscribers)\n    tf.frame_id: \"map\"\n    tf.child_frame_id: \"target_position\"\n    tf.rate_limit: 50.0\n    mav_frame: LOCAL_NED\n\n# guided_target\n/**/guided_target:\n  ros__parameters:\n    tf.listen: false           # enable tf listener (disable topic subscribers)\n    tf.frame_id: \"map\"\n    tf.child_frame_id: \"target_position\"\n    tf.rate_limit: 50.0\n\n# setpoint_velocity\n/**/setpoint_velocity:\n  ros__parameters:\n    mav_frame: LOCAL_NED\n\n# vfr_hud\n# None\n\n# waypoint\n/**/mission:\n  ros__parameters:\n    pull_after_gcs: true        # update mission if gcs updates\n    use_mission_item_int: true  # use the MISSION_ITEM_INT message instead of MISSION_ITEM\n                                # for uploading waypoints to FCU\n\n# --- mavros extras plugins (same order) ---\n\n# adsb\n# None\n\n# debug_value\n# None\n\n# distance_sensor\n## Currently available orientations:\n#    Check http://wiki.ros.org/mavros/Enumerations\n##\n/**/distance_sensor:\n  ros__parameters:\n    config: |\n      hrlv_ez4_pub:\n        id: 0\n        frame_id: \"hrlv_ez4_sonar\"\n        orientation: PITCH_270 # RPY:{0.0, 270.0, 0.0} - downward-facing\n        field_of_view: 0.0  # XXX TODO\n        send_tf: true\n        sensor_position: {x:  0.0, y:  0.0, z:  -0.1}\n      lidarlite_pub:\n        id: 1\n        frame_id: \"lidarlite_laser\"\n        orientation: PITCH_270\n        field_of_view: 0.0  # XXX TODO\n        send_tf: true\n        sensor_position: {x:  0.0, y:  0.0, z:  -0.1}\n      sonar_1_sub:\n        subscriber: true\n        id: 2\n        orientation: PITCH_270\n        horizontal_fov_ratio: 1.0   # horizontal_fov = horizontal_fov_ratio * msg.field_of_view\n        vertical_fov_ratio: 1.0     # vertical_fov = vertical_fov_ratio * msg.field_of_view\n        # custom_orientation:       # Used for orientation == CUSTOM\n        #   roll: 0\n        #   pitch: 270\n        #   yaw: 0\n      laser_1_sub:\n        subscriber: true\n        id: 3\n        orientation: PITCH_270\n\n# image_pub\n/**/image:\n  ros__parameters:\n    frame_id: \"px4flow\"\n\n# fake_gps\n/**/fake_gps:\n  ros__parameters:\n    # select data source\n    use_mocap: true         # ~mocap/pose\n    mocap_transform: true   # ~mocap/tf instead of pose\n    use_vision: false       # ~vision (pose)\n    # origin (default: Z\u00fcrich)\n    geo_origin.lat: 47.3667       # latitude [degrees]\n    geo_origin.lon: 8.5500        # longitude [degrees]\n    geo_origin.alt: 408.0         # altitude (height over the WGS-84 ellipsoid) [meters]\n    eph: 2.0\n    epv: 2.0\n    satellites_visible: 5   # virtual number of visible satellites\n    fix_type: 3             # type of GPS fix (default: 3D)\n    tf.listen: false\n    tf.send: false           # send TF?\n    tf.frame_id: \"map\"       # TF frame_id\n    tf.child_frame_id: \"fix\" # TF child_frame_id\n    tf.rate_limit: 10.0      # TF rate\n    gps_rate: 5.0           # GPS data publishing rate\n\n# landing_target\n/**/landing_target:\n  ros__parameters:\n    listen_lt: false\n    mav_frame: \"LOCAL_NED\"\n    land_target_type: \"VISION_FIDUCIAL\"\n    image.width: 640              # [pixels]\n    image.height: 480\n    camera.fov_x: 2.0071286398    # default: 115 [degrees]\n    camera.fov_y: 2.0071286398\n    tf.send: true\n    tf.listen: false\n    tf.frame_id: \"landing_target\"\n    tf.child_frame_id: \"camera_center\"\n    tf.rate_limit: 10.0\n    target_size: {x: 0.3, y: 0.3}\n\n# mocap_pose_estimate\n/**/mocap:\n  ros__parameters:\n    # select mocap source\n    use_tf: false   # ~mocap/tf\n    use_pose: true  # ~mocap/pose\n\n# mount_control\n/**/mount:\n  ros__parameters:\n    debounce_s: 4.0\n    err_threshold_deg: 10.0\n    negate_measured_roll: false\n    negate_measured_pitch: false\n    negate_measured_yaw: false\n\n# odom\n/**/odometry:\n  ros__parameters:\n    fcu.odom_parent_id_des: \"odom\"        # desired parent frame rotation of the FCU's odometry\n    fcu.odom_child_id_des: \"base_link\"    # desired child frame rotation of the FCU's odometry\n    fcu.map_id_des: \"map\"\n\n# px4flow\n/**/px4flow:\n  ros__parameters:\n    frame_id: \"px4flow\"\n    ranger_fov: 0.118682      # 6.8 degrees at 5 meters, 31 degrees at 1 meter\n    ranger_min_range: 0.3     # meters\n    ranger_max_range: 5.0     # meters\n\n# vision_pose_estimate\n/**/vision_pose:\n  ros__parameters:\n    tf.listen: false           # enable tf listener (disable topic subscribers)\n    tf.frame_id: \"odom\"\n    tf.child_frame_id: \"vision_estimate\"\n    tf.rate_limit: 10.0\n\n# vision_speed_estimate\n/**/vision_speed:\n  ros__parameters:\n    listen_twist: true    # enable listen to twist topic, else listen to vec3d topic\n    twist_cov: true       # enable listen to twist with covariance topic\n\n# vibration\n/**/vibration:\n  ros__parameters:\n    frame_id: \"base_link\"\n\n# wheel_odometry\n/**/wheel_odometry:\n  ros__parameters:\n    count: 2                      # number of wheels to compute odometry\n    use_rpm: false                # use wheel's RPM instead of cumulative distance to compute odometry\n    wheel0: {x: 0.0, y: -0.15, radius: 0.05}  # x-, y-offset (m,NED) and radius (m)\n    wheel1: {x: 0.0, y:  0.15, radius: 0.05}  # x-, y-offset (m,NED) and radius (m)\n    send_raw: true                # send wheel's RPM and cumulative distance (~/wheel_odometry/rpm, ~/wheel_odometry/distance)\n    send_twist: false             # send geometry_msgs/TwistWithCovarianceStamped instead of nav_msgs/Odometry\n    frame_id: \"odom\"              # origin frame\n    child_frame_id: \"base_link\"   # body-fixed frame\n    vel_error: 0.1                # wheel velocity measurement error 1-std (m/s)\n    tf.send: false\n    tf.frame_id: \"odom\"\n    tf.child_frame_id: \"base_link\"\n\n# camera\n/**/camera:\n  ros__parameters:\n    frame_id: \"base_link\"\n"
+    }
+  ],
+  "open_fd_targets": [
+    {
+      "fd": "0",
+      "target": "pipe:[317107962]"
+    },
+    {
+      "fd": "1",
+      "target": "pipe:[317107963]"
+    },
+    {
+      "fd": "2",
+      "target": "pipe:[317107964]"
+    },
+    {
+      "fd": "3",
+      "target": "/root/.ros/log/mavros_node_20294_1795885296251.log"
+    },
+    {
+      "fd": "4",
+      "target": "socket:[317136481]"
+    },
+    {
+      "fd": "5",
+      "target": "anon_inode:[eventfd]"
+    },
+    {
+      "fd": "6",
+      "target": "anon_inode:[eventpoll]"
+    },
+    {
+      "fd": "7",
+      "target": "anon_inode:[timerfd]"
+    },
+    {
+      "fd": "8",
+      "target": "socket:[317136497]"
+    },
+    {
+      "fd": "9",
+      "target": "/root/.ros/log/python3_20228_1795885295929.log"
+    },
+    {
+      "fd": "10",
+      "target": "socket:[317107946]"
+    },
+    {
+      "fd": "11",
+      "target": "socket:[317136498]"
+    },
+    {
+      "fd": "12",
+      "target": "socket:[317136499]"
+    },
+    {
+      "fd": "13",
+      "target": "socket:[317136500]"
+    },
+    {
+      "fd": "14",
+      "target": "socket:[317107950]"
+    },
+    {
+      "fd": "15",
+      "target": "socket:[317107951]"
+    },
+    {
+      "fd": "16",
+      "target": "socket:[317107953]"
+    },
+    {
+      "fd": "17",
+      "target": "socket:[317107952]"
+    },
+    {
+      "fd": "18",
+      "target": "socket:[317107954]"
+    },
+    {
+      "fd": "19",
+      "target": "socket:[317107955]"
+    },
+    {
+      "fd": "20",
+      "target": "socket:[317136501]"
+    },
+    {
+      "fd": "21",
+      "target": "socket:[317136511]"
+    },
+    {
+      "fd": "22",
+      "target": "anon_inode:[eventfd]"
+    },
+    {
+      "fd": "23",
+      "target": "anon_inode:[eventpoll]"
+    },
+    {
+      "fd": "24",
+      "target": "anon_inode:[timerfd]"
+    },
+    {
+      "fd": "25",
+      "target": "socket:[317136512]"
+    }
+  ],
+  "candidate_physical_devices_metadata_only": [
+    {
+      "name": "i2c-0",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-1",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-10",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-11",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-12",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-13",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-14",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-15",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-16",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-17",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-18",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-19",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-2",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-20",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-21",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-22",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-23",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-24",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-3",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-4",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-5",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-6",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-7",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-8",
+      "mode": "0o20600",
+      "symlink": null
+    },
+    {
+      "name": "i2c-9",
+      "mode": "0o20600",
+      "symlink": null
+    }
+  ],
+  "scope": "No devices opened; proc metadata/ordinary parameter files only; selected current FCU path assessment, not universal hardware isolation proof"
+}

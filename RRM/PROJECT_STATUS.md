@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-28 UTC; author Codex. M02A-R1 authorizes one bounded initial-state probe; zero used. PD is designated host operator; concrete stop/client procedures prepared for approval. Pre-ROS STOP retained. GOV-001A explicitly designates ChatGPT as project PD and directs D1/D3/D5 dispositions; technical/organizational evidence limits remain separate. Machine evidence retains UTC/native clocks.
+Status snapshot: 2026-11-28 UTC; author Codex. M02A OSMO continuation (R2 evidence label): one new cleanup selftest and one live read-only state probe completed; stopped on unresolved odometry motion and failed guard readiness. No flight. GOV-001A explicitly designates ChatGPT as project PD and directs D1/D3/D5 dispositions; technical/organizational evidence limits remain separate. Machine evidence retains UTC/native clocks.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | F00 successor engineering campaign; original F00 CLOSED / FROZEN / QUALIFICATION BLOCKED. Supplied EXT preparation input assessed; upstream originals unauthenticated |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02A-R1 passive preflight/procedure-review package complete; live probe unused; client termination/reaping and PD stop approval remain unresolved |
-| Current gate | R1 pre-ROS STOP: client termination follow-up INCONCLUSIVE; PD emergency/client procedure approval pending. Historical G0 unchanged; M02B BLOCKED |
-| Last completed milestone | M02A preflight/evidence:3a5dfec59f69526d5b9f9632d71bdd30531c7317; R1 review package is containing local commit; grounded runtime characterization incomplete |
-| Last local commit (full SHA verified at snapshot preparation) | 3a5dfec59f69526d5b9f9632d71bdd30531c7317 |
+| Current milestone | M02A current-state evidence captured under latest PD OSMO clarification; R2 package complete in containing local commit; further grounded characterization blocked |
+| Current gate | Native actuation readiness FAIL (false/STARTUP_DEADLINE); motion/authority/truth INCONCLUSIVE; further SIL-01/02/03 and M02B BLOCKED. Historical G0 unchanged |
+| Last completed milestone | M02A-R1:baead8785455448054219c1efea602b4713760cf; current OSMO/R2 continuation is containing local commit; no system acceptance |
+| Last local commit (full SHA verified at snapshot preparation) | baead8785455448054219c1efea602b4713760cf |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,31 @@ Status snapshot: 2026-11-28 UTC; author Codex. M02A-R1 authorizes one bounded in
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; local R1 evidence/proposal commit only |
+| Remote synchronization | No push/fetch/remote changes; local R2 diagnostic source/evidence commit only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | R1 verifies same daemon/containers, effective robot_1/domain1 and seven loaded executable hashes; five match M02A installed files. PD-only SUT stop and separate client termination proposals passively reviewed; no ROS observed |
+| Current engineering activity | One new owned-child cleanup selftest PASS; one live state probe stopped conservatively and reaped cleanly. Connected/disarmed/ON_GROUND observed; guard false/STARTUP_DEADLINE;29 mappings/SF01 preserved |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | M00-G approves this offline prototype only; protected integration/deployment/runtime material changes remain deferred pending exact review |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
-| D4 — Ownership | PD explicitly designated responsible host-level operator/intervention authority; emergency execution PD only unless delegated. Actual PD host/account access and proposed procedure approval remain unverified; broader historical organizational evidence unchanged |
-| D5 — Engineering scope | One R1 read-only live probe authorized conditionally, zero executed. Latest PD clarification permits offline/passive topology/config review and proposed procedures; no ROS or stop-procedure execution until review/approval |
-| Primary finding | Exact target/domain resolved and five loaded executable content associations verified. Disposable non-ROS timeout exit137 followed by persistent proc entry: overall INCONCLUSIVE; no retry. PD designation resolved; concrete emergency/client procedures await approval |
-| Next action | PD reviews R1_PD_STOP_PROPOSAL.md and separate diagnostic termination method; confirms account/access/availability and allowed options. Resolve client termination prerequisite before using existing one-probe authorization; no flight |
-| Remaining approvals | PD stop-procedure review/approval outstanding; client termination/reaping unresolved. Current state/exclusive controller authority not measured. Flight remains unauthorized; RA01 pending and WP01 unchanged |
-| Last update evidence | RRM/handoffs/F00_SIL_M02A_R1_HANDOFF.md; RRM/evidence/F00-SIL-M02A-R1/; RRM/engineering/F00-SIL-M02A-R1/ |
+| D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
+| D5 — Engineering scope | Latest PD OSMO clarification authorized one new disposable cleanup test then one minimal read-only probe; both used once, no retries. Further runtime observation stopped; no workflow/resource/image/config/startup/control/flight/protected change |
+| Primary finding | Current State connected=true armed=false AUTO.LOITER; ExtendedState ON_GROUND=1. Native ready=false and STARTUP_DEADLINE. Estimated odometry3.34mm/7.83mm/s unresolved without independent truth; task exclusivity unverified |
+| Next action | Review exact native startup/guard recovery using retained evidence; any restart/parameter/protected repair requires concrete separate authority. Resolve independent truth/motion and controller ownership before further grounded entry; no flight |
+| Remaining approvals | Live probe authorization used; no retry or flight authority. Targeted recovery if selected needs new explicit scope; motion/authority/clock/truth/evidence admission and applicable flight-entry conditions unresolved; RA01/WP01 unchanged |
+| Last update evidence | RRM/handoffs/F00_SIL_M02A_R2_HANDOFF.md; RRM/evidence/F00-SIL-M02A-R2/; RRM/engineering/F00-SIL-M02A-R2/ |
 
-## M02A-R1 current status
+## M02A OSMO continuation (R2 evidence) current status
+
+Latest PD clarification establishes remote NVIDIA OSMO operational model and available PD workflow cancellation, with unverified latency/effects. It explicitly authorizes one new cleanup test and conditional state probe, superseding the prior blanket pre-ROS stop within that bounded scope. Docker stop proposals remain unapproved contingencies; no direct PD Docker terminal assumed and no OSMO/resource/image action occurred.
+
+Exact targets and current selected simulated actuation path verified: MAVROS internal UDP to designated Isaac/PX4 SITL, no current physical actuator FD in selected processes; privileged GPU/i2c visibility remains, no hard isolation claim. New supervising parent survives child TERM/KILL, waits/reaps it and verifies proc/group absence. One disposable non-ROS selftest PASS and one current-state probe cleanup PASS; R1-TERM01 resolved for this exact diagnostic method only. Old R1 inconclusive history unchanged.
+
+Live capture19:40:32.897881–19:40:34.956154UTC: connected=true, armed=false, AUTO.LOITER, ON_GROUND=1. Three guard ready=false/STARTUP_DEADLINE observations.10 odometry callbacks, max displacement0.003340862409440839m and speed0.007831258419788212m/s; stopped for conservative motion review without declaring physical motion/failure or inventing tolerance. Five task-status topics observed, zero messages; no competition detected, exclusive authority unverified. Source/ROS/steady/wall stamps and map/base_link captured; independent truth/ground/clock/calibration not established. Four of10 odometry payloads retained by bounded diagnostic; no zero-loss/REC-01/system PASS.
+
+No further runtime query after stop. Further SIL-01/02/03 BLOCKED; M02B BLOCKED and flight unauthorized. All29 mappings/criteria/survey exclusion and M01-SF01 preserved; no protected/SUT modification, restart, parameter/control/goal/cancel/fault action. New source is only the minimal diagnostic supervisor/probe. Prior99 M01 tests are not rerun or claimed as new evidence; actual R2 validation is one cleanup selftest, one live observation and structural/integrity/source checks.
+
+## Historical M02A-R1 status (superseded within latest OSMO authorization)
 
 The same host/daemon/three container IDs are verified. Effective environments/argv for seven running robot processes establish robot_1/domain1/Jazzy/full_default. Five loaded executable hashes match M02A installed candidates; loaded plugin/library/source-build and PX4 firmware/configuration equivalence remain unverified. No ROS state, goal/status, parameter, guard or clock/truth query was executed; one authorized live probe remains unused.
 
@@ -92,7 +102,8 @@ G0: BLOCKED. RA01: Pending. WP01: Unauthorized. Tier B execution: Unauthorized. 
 | M00-N | Completed provisional reconstruction and 69 bounded offline tests; no code correction | 57a7e900959eb3a79b734ae5816425267be7dcfe; RRM/handoffs/M00N_HANDOFF.md |
 | M01 | Current implementation/SIL path identified; exact frozen identity unresolved;99 offline tests; no runtime | f579e001545407006d5a677812da21c76e747f0f; RRM/handoffs/F00_SIL_M01_HANDOFF.md |
 | M02A | Passive preflight STOP; evidence package complete, grounded runtime characterization incomplete; no flight | 3a5dfec59f69526d5b9f9632d71bdd30531c7317; RRM/handoffs/F00_SIL_M02A_HANDOFF.md |
-| M02A-R1 | Target/domain/loaded executable evidence and concrete stop proposals; pre-ROS STOP, single probe unused | Containing local commit; RRM/handoffs/F00_SIL_M02A_R1_HANDOFF.md |
+| M02A-R1 | Target/domain/loaded executable evidence and concrete stop proposals; pre-ROS STOP, single probe unused | baead8785455448054219c1efea602b4713760cf; RRM/handoffs/F00_SIL_M02A_R1_HANDOFF.md |
+| M02A OSMO continuation (R2) | One cleanup selftest and one live read-only probe; guard readiness FAIL; further grounded/flight entry BLOCKED | Containing local commit; RRM/handoffs/F00_SIL_M02A_R2_HANDOFF.md |
 
 ## Open blockers
 

@@ -1,0 +1,13 @@
+# R2 bounded client / current-state implementation
+2026-11-28 UTC; ore_proj; starting HEAD baead8785455448054219c1efea602b4713760cf. Status DONE.
+
+Latest PD instruction authorizes one new disposable non-ROS termination test, then one minimal read-only state probe if target/client/current simulated actuation path verified. PD controls remote OSMO workflow cancellation; its latency and vehicle/simulator effects are unverified. Docker contingencies remain unapproved. No cancellation/configuration/restart/flight/control/protected edits.
+
+Implement the smallest standard-library supervising parent: own fresh child/session, bounded output/deadline, TERM/KILL only own child group, wait/reap while parent survives, positive child/proc/group disappearance. One selftest exercises ignored TERM and forced child kill; no retry on failure. Existing GNU timeout killed parent/group and did not establish reaping, so reuse would not resolve the concrete client prerequisite.
+
+Use the same supervisor for a subscription-only ROS probe with source/receipt stamps, bounded sample rings/counts, actual state/extended-state/odometry/guard and available task statuses. Disable node rosout/parameter services, create no control publishers/action/service clients, preserve existing DDS profile/domain1. Stop on contradictory state, nonfinite data or observed active goals. No arbitrary flight/clock thresholds; raw nonzero odometry is conservatively referred for motion review without a physical-motion or requirement-failure claim. No further grounded observations unless all entry conditions supported.
+
+Validation: (a) passive daemon/container/SITL/FCU/device-FD/source identities; physical GPU/i2c capability is not hard isolation. (b) static source/AST review and exactly one in-container disposable cleanup selftest. (c) if admitted, single current-state probe with full retained observations and capture/reap report. (d)29-row/SF01/protected-source integrity, hashes and local RRM-only commit. No new feature notebook outside RRM due explicit modification boundary.
+
+## Actual outcome
+One new non-ROS cleanup selftest passed (owned child killed/reaped, proc/group absent). One live probe used the exact tested supervisor and current source. Current connected/disarmed/ON_GROUND observed; guard ready=false/STARTUP_DEADLINE and nonzero estimated motion led to STOP. No subsequent runtime query/retry or flight. Full raw parent/retained child output, aggregate counts, exact argv/source hashes and limitations saved; structural/protected-file checks documented in R2_VALIDATION_RESULTS.json. R2 is a continuation evidence label, not new execution authority. Supervisor/probe source unchanged after execution.

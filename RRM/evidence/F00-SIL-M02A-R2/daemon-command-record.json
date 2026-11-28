@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "docker",
+    "info",
+    "--format",
+    "{{json .Name}} {{json .ID}}"
+  ],
+  "exit_code": 0,
+  "stdout": "daemon-identity.stdout.txt",
+  "timeout_s": 8,
+  "timestamp_limit": "Read during initial target preflight; exact separate start/end not recorded. Live probe/selftest command timestamps are independently recorded.",
+  "scope": "Read-only daemon identity, no workflow action"
+}

@@ -1,0 +1,4 @@
+{
+  "source": "import os,signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); print(\"RRM_R2_DISPOSABLE_NON_ROS_CLIENT pid=\"+str(os.getpid()),flush=True); time.sleep(3)",
+  "deadline_s": 0.5
+}

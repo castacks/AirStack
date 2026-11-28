@@ -1,0 +1,24 @@
+{
+  "argv_prefix": [
+    "docker",
+    "exec",
+    "-i",
+    "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "/usr/bin/python3",
+    "-B",
+    "-c"
+  ],
+  "supervisor_source": "RRM/scripts/m02a_owned_client.py",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "stdin": "termination-selftest-request.json",
+  "started_utc": "2026-11-28T19:38:52.565005+00:00",
+  "finished_utc": "2026-11-28T19:38:54.209886+00:00",
+  "exit_code": 0,
+  "host_deadline_s": 8,
+  "stdout": "termination-selftest.stdout.json",
+  "stderr": "termination-selftest.stderr.txt",
+  "attempt": 1,
+  "retry_count": 0,
+  "live_ROS_probe": false,
+  "status": "PASS"
+}

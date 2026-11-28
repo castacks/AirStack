@@ -1,0 +1,75 @@
+{
+  "px4_host_pid": 67413,
+  "captured_utc": "2026-11-28T19:38:07.149044+00:00",
+  "argv": [
+    "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+    "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/",
+    "-s",
+    "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/rcS",
+    "-i",
+    "1",
+    "-d"
+  ],
+  "loaded_executable": "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+  "loaded_sha256": "8382c08cd06e2917e11c3d9bf22f1cd037b3ef8592f7e8caa6355f3e7a41504f",
+  "fd_targets": [
+    {
+      "fd": "0",
+      "target": "/dev/pts/1"
+    },
+    {
+      "fd": "1",
+      "target": "/dev/pts/1"
+    },
+    {
+      "fd": "2",
+      "target": "/dev/pts/1"
+    },
+    {
+      "fd": "3",
+      "target": "socket:[317161782]"
+    },
+    {
+      "fd": "4",
+      "target": "/tmp/px4_lock-1"
+    },
+    {
+      "fd": "5",
+      "target": "socket:[317136520]"
+    },
+    {
+      "fd": "6",
+      "target": "/tmp/tmpkvhy27_c/dataman"
+    },
+    {
+      "fd": "7",
+      "target": "socket:[317136519]"
+    },
+    {
+      "fd": "8",
+      "target": "/proc/meminfo"
+    },
+    {
+      "fd": "9",
+      "target": "/tmp/tmpkvhy27_c/log/2026-11-28/17_01_52.ulg"
+    },
+    {
+      "fd": "10",
+      "target": "socket:[317144501]"
+    },
+    {
+      "fd": "11",
+      "target": "socket:[317138078]"
+    },
+    {
+      "fd": "12",
+      "target": "socket:[317127339]"
+    },
+    {
+      "fd": "13",
+      "target": "socket:[317138079]"
+    }
+  ],
+  "parent_process": "Isaac Python per same-container process tree",
+  "scope": "Current selected SITL path verification only; no device opened or control issued"
+}

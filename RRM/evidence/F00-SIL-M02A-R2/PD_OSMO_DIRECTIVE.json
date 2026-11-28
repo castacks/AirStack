@@ -1,0 +1,10 @@
+{
+  "source": "User PD clarification in current conversation",
+  "operational_model": "AirStack executes on remote NVIDIA OSMO compute pool. PD controls workflow cancellation, compute resources and image configuration; direct terminal access to remote Docker daemon must not be assumed.",
+  "primary_intervention": "PD-controlled OSMO workflow cancellation; latency and effects on PX4/ROS/Isaac unverified",
+  "Docker_pause_stop": "Unapproved contingency, not primary PD procedure",
+  "authorization": "Implement/run exactly one newly authorized disposable non-ROS diagnostic cleanup test. If successful, one minimal read-only ROS state probe with exact target, bounded containment/termination and no physical actuation path. Further grounded SIL only if entry evidence sufficient.",
+  "constraints": "No workflow cancellation/modification, compute/image change, container restart, flight/control command, protected-software change or automatic retry. Stop on contradictory state, unexpected motion, authority conflict, containment or cleanup failure.",
+  "flight_authorization": false,
+  "starting_commit": "baead8785455448054219c1efea602b4713760cf"
+}

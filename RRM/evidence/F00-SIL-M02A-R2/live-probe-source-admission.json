@@ -1,0 +1,14 @@
+{
+  "audited_utc": "2026-11-28T19:40:13.263138+00:00",
+  "probe_source": "RRM/scripts/m02a_state_probe.py",
+  "probe_sha256": "6cab957d10b674922e3c7d19da50c37843d26afc06eba2a63e3afa30f9636810",
+  "forbidden_control_calls_found": [],
+  "supervisor_exact_tested_source": true,
+  "cleanup_selftest": "PASS",
+  "current_selected_actuation_path": "VERIFIED SIMULATED: MAVROS internal UDP to designated Isaac container/PX4 SITL; no physical actuator FD in selected processes",
+  "isolation_limit": "Privileged host exposes GPU/i2c capability; no universal hardware isolation claim. Probe creates no control clients/publishers and no device/network reconfiguration.",
+  "OSMO_intervention": "PD workflow cancellation available per directive; latency/effects UNVERIFIED; no workflow action performed",
+  "Docker_contingency": "UNAPPROVED; not primary PD intervention",
+  "live_probe_attempts_before_launch": 0,
+  "admission": "Minimal one-shot state probe permitted; subsequent characterization still requires current-state/authority evidence"
+}

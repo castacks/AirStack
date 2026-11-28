@@ -1,0 +1,117 @@
+{
+  "scope": "M02A OSMO clarification continuation; one test and one stopped current-state probe",
+  "raw_streams": "Supervisor JSON preserves base64 child stdout/stderr with source/output SHA; decoded live child streams also retained",
+  "retention_limit": "Diagnostic first/last samples, callback totals and aggregate extrema; not complete telemetry stream",
+  "entries": [
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/PD_OSMO_DIRECTIVE.json",
+      "bytes": 1153,
+      "sha256": "7386ea42ec7b9fd813b2747cf24e184c0faafb592d0395d4012e9d320fb21c5d"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/R2_VALIDATION_RESULTS.json",
+      "bytes": 907,
+      "sha256": "7e6cc58d610b4f8e1d3fcecfcf20bc11495fd4d1f7231958105f93727ac65d3e"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/actuation-path-preflight.json",
+      "bytes": 16052,
+      "sha256": "fb6fbffb8d673c8e96fd13bae00bd9cb37cbee841523a9cf2a87fc6a57b3ed15"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/current-state-analysis.json",
+      "bytes": 10137,
+      "sha256": "f05bdb48dbac427615443c22d0bf1e07b9825547168c8ab343c74158cb873441"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/current-state-child.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/current-state-child.stdout.json",
+      "bytes": 11277,
+      "sha256": "8c445f6bd7b5fc1c0c32f98b30ea239b83c00836ccda26b12d9b15634b08d758"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/current-state-command.json",
+      "bytes": 1364,
+      "sha256": "3d2fd10d83f5cc086c829179194dece7863c797620b0c3df5f2ee0cb40464b26"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/current-state-request.json",
+      "bytes": 8144,
+      "sha256": "4edbf8c3d50c9803add456b27469df38bfae30fc3761dea3fbfe90247f7e1ede"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/current-state-supervisor.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/current-state-supervisor.stdout.json",
+      "bytes": 16174,
+      "sha256": "d6f08da3f5bdd9f04d82ba85f37a9516c617abd1fd97e7ecb96b6826151ad63d"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/daemon-command-record.json",
+      "bytes": 402,
+      "sha256": "ea6ceb1d828c7e15af94f2b94fb94b43744f836d9188083b86930a3fecc0b23d"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/daemon-identity.stdout.txt",
+      "bytes": 75,
+      "sha256": "7fb5a568c7f6ac888b6af59ac0f40e5af4dc9aab8e83a8eb605da159600bf13f"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/isaac-processes.stdout.txt",
+      "bytes": 421,
+      "sha256": "0be851202600303279b8a5475947b275a6de8489a5b39eb5546c6e50bf637096"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/live-probe-source-admission.json",
+      "bytes": 1038,
+      "sha256": "83bd79607b4ac2776281ec5332e441a13ae5965bedb2f884a777de84c588560c"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/process-command-index.json",
+      "bytes": 577,
+      "sha256": "86dc7f3e9178712af4fae02d4588afb874a1c8214532c7cc91b6edf29eafaa9b"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/px4-sitl-identity.json",
+      "bytes": 1618,
+      "sha256": "dedcf1458470b971503fb31f4b109f9ba8fea10a5928bd3eeb9760a2dd6ac66c"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/robot-processes.stdout.txt",
+      "bytes": 1775,
+      "sha256": "c90e627e0a0071978498ee74e2b6cb7670039966a3e75714f421e5376af086d1"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/target-preflight.json",
+      "bytes": 5117,
+      "sha256": "4bdf0bf90e7ce09d6b397701153725802801dd3112f3d283f8fde16b7c6e1434"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/termination-selftest-command.json",
+      "bytes": 703,
+      "sha256": "3a3958fa6397cb09a3e963440a0ecdda74f80285c104b21b5d44ec02f7f8da14"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/termination-selftest-request.json",
+      "bytes": 200,
+      "sha256": "e555ae0559b5a7e2efa2d2c9827f4ad3bb89a1fb50d95765eb3112c3cbef4273"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/termination-selftest.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R2/termination-selftest.stdout.json",
+      "bytes": 1362,
+      "sha256": "1bb409bd7983b1ab23a49c5384d2922d8ef6ff943b9c80b0e5e924f2c8871117"
+    }
+  ]
+}

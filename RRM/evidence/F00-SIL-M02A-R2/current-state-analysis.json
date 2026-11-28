@@ -1,0 +1,360 @@
+{
+  "probe_elapsed_steady_s": 0.9737486720550805,
+  "stop_reasons": [
+    "NONZERO_ODOMETRY_MOTION_UNRESOLVED"
+  ],
+  "odometry_observations": {
+    "count": 10,
+    "initial_position_m": [
+      0.009239939041435719,
+      -0.002557940548285842,
+      -0.04790496826171875
+    ],
+    "latest_position_m": [
+      0.006756462622433901,
+      -0.0004082481318619102,
+      -0.04729461669921875
+    ],
+    "max_displacement_from_first_m": 0.003340862409440839,
+    "max_reported_speed_m_s": 0.007831258419788212
+  },
+  "channels": {
+    "/robot_1/interface/mavros/state": {
+      "callbacks": 1,
+      "retained_samples": 1,
+      "observed_types": [
+        "mavros_msgs/msg/State"
+      ],
+      "stamps": [
+        {
+          "receipt_utc": "2026-11-28T19:40:34.728522+00:00",
+          "receipt_monotonic_ns": 1468697306168308,
+          "source_header_stamp_ns": 8810389803072,
+          "observer_ros_now_ns": 8810389803072,
+          "header_to_observer_ros_difference_ns": 0,
+          "publisher_gid_hex": null
+        }
+      ],
+      "latest_message": {
+        "header": {
+          "stamp": {
+            "sec": 8810,
+            "nanosec": 389803072
+          },
+          "frame_id": ""
+        },
+        "connected": true,
+        "armed": false,
+        "guided": true,
+        "manual_input": false,
+        "mode": "AUTO.LOITER",
+        "system_status": 3
+      }
+    },
+    "/robot_1/interface/mavros/extended_state": {
+      "callbacks": 1,
+      "retained_samples": 1,
+      "observed_types": [
+        "mavros_msgs/msg/ExtendedState"
+      ],
+      "stamps": [
+        {
+          "receipt_utc": "2026-11-28T19:40:34.481429+00:00",
+          "receipt_monotonic_ns": 1468697059070098,
+          "source_header_stamp_ns": 8810209803076,
+          "observer_ros_now_ns": 8810209803076,
+          "header_to_observer_ros_difference_ns": 0,
+          "publisher_gid_hex": null
+        }
+      ],
+      "latest_message": {
+        "header": {
+          "stamp": {
+            "sec": 8810,
+            "nanosec": 209803076
+          },
+          "frame_id": ""
+        },
+        "vtol_state": 0,
+        "landed_state": 1
+      }
+    },
+    "/robot_1/odometry_conversion/odometry": {
+      "callbacks": 10,
+      "retained_samples": 4,
+      "observed_types": [
+        "nav_msgs/msg/Odometry"
+      ],
+      "stamps": [
+        {
+          "receipt_utc": "2026-11-28T19:40:34.331309+00:00",
+          "receipt_monotonic_ns": 1468696908807672,
+          "source_header_stamp_ns": 8810089803079,
+          "observer_ros_now_ns": 8810089803079,
+          "header_to_observer_ros_difference_ns": 0,
+          "publisher_gid_hex": null
+        },
+        {
+          "receipt_utc": "2026-11-28T19:40:34.362194+00:00",
+          "receipt_monotonic_ns": 1468696939698933,
+          "source_header_stamp_ns": 8810119803078,
+          "observer_ros_now_ns": 8810119803078,
+          "header_to_observer_ros_difference_ns": 0,
+          "publisher_gid_hex": null
+        },
+        {
+          "receipt_utc": "2026-11-28T19:40:34.689183+00:00",
+          "receipt_monotonic_ns": 1468697266726557,
+          "source_header_stamp_ns": 8810329803073,
+          "observer_ros_now_ns": 8810359803073,
+          "header_to_observer_ros_difference_ns": 30000000,
+          "publisher_gid_hex": null
+        },
+        {
+          "receipt_utc": "2026-11-28T19:40:34.723854+00:00",
+          "receipt_monotonic_ns": 1468697301358511,
+          "source_header_stamp_ns": 8810389803072,
+          "observer_ros_now_ns": 8810389803072,
+          "header_to_observer_ros_difference_ns": 0,
+          "publisher_gid_hex": null
+        }
+      ],
+      "latest_message": {
+        "header": {
+          "stamp": {
+            "sec": 8810,
+            "nanosec": 389803072
+          },
+          "frame_id": "map"
+        },
+        "child_frame_id": "base_link",
+        "pose": {
+          "pose": {
+            "position": {
+              "x": 0.006756462622433901,
+              "y": -0.0004082481318619102,
+              "z": -0.04729461669921875
+            },
+            "orientation": {
+              "x": -0.0002340994016976345,
+              "y": 0.02933096125624697,
+              "z": -0.00216124824479008,
+              "w": -0.9995674297794617
+            }
+          },
+          "covariance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "twist": {
+          "twist": {
+            "linear": {
+              "x": -0.004505259998998489,
+              "y": -0.0017954567064512258,
+              "z": 0.006103170045379084
+            },
+            "angular": {
+              "x": 7.839506724849343e-05,
+              "y": 0.0007383285555988553,
+              "z": 0.002547226147726178
+            }
+          },
+          "covariance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "/robot_1/interface/actuation_ready": {
+      "callbacks": 3,
+      "retained_samples": 3,
+      "observed_types": [
+        "std_msgs/msg/Bool"
+      ],
+      "stamps": [
+        {
+          "receipt_utc": "2026-11-28T19:40:34.326640+00:00",
+          "receipt_monotonic_ns": 1468696904287222,
+          "source_header_stamp_ns": null,
+          "observer_ros_now_ns": 8810089803079,
+          "header_to_observer_ros_difference_ns": null,
+          "publisher_gid_hex": null
+        },
+        {
+          "receipt_utc": "2026-11-28T19:40:34.527849+00:00",
+          "receipt_monotonic_ns": 1468697105502775,
+          "source_header_stamp_ns": null,
+          "observer_ros_now_ns": 8810269803075,
+          "header_to_observer_ros_difference_ns": null,
+          "publisher_gid_hex": null
+        },
+        {
+          "receipt_utc": "2026-11-28T19:40:34.727444+00:00",
+          "receipt_monotonic_ns": 1468697305098414,
+          "source_header_stamp_ns": null,
+          "observer_ros_now_ns": 8810389803072,
+          "header_to_observer_ros_difference_ns": null,
+          "publisher_gid_hex": null
+        }
+      ],
+      "latest_message": {
+        "data": false
+      }
+    },
+    "/robot_1/interface/actuation_status": {
+      "callbacks": 3,
+      "retained_samples": 3,
+      "observed_types": [
+        "std_msgs/msg/String"
+      ],
+      "stamps": [
+        {
+          "receipt_utc": "2026-11-28T19:40:34.326777+00:00",
+          "receipt_monotonic_ns": 1468696904444720,
+          "source_header_stamp_ns": null,
+          "observer_ros_now_ns": 8810089803079,
+          "header_to_observer_ros_difference_ns": null,
+          "publisher_gid_hex": null
+        },
+        {
+          "receipt_utc": "2026-11-28T19:40:34.527942+00:00",
+          "receipt_monotonic_ns": 1468697105612890,
+          "source_header_stamp_ns": null,
+          "observer_ros_now_ns": 8810269803075,
+          "header_to_observer_ros_difference_ns": null,
+          "publisher_gid_hex": null
+        },
+        {
+          "receipt_utc": "2026-11-28T19:40:34.727561+00:00",
+          "receipt_monotonic_ns": 1468697305233197,
+          "source_header_stamp_ns": null,
+          "observer_ros_now_ns": 8810389803072,
+          "header_to_observer_ros_difference_ns": null,
+          "publisher_gid_hex": null
+        }
+      ],
+      "latest_message": {
+        "data": "STARTUP_DEADLINE"
+      }
+    },
+    "/robot_1/tasks/takeoff/_action/status": {
+      "callbacks": 0,
+      "retained_samples": 0,
+      "observed_types": [
+        "action_msgs/msg/GoalStatusArray"
+      ],
+      "stamps": [],
+      "latest_message": null
+    },
+    "/robot_1/tasks/land/_action/status": {
+      "callbacks": 0,
+      "retained_samples": 0,
+      "observed_types": [
+        "action_msgs/msg/GoalStatusArray"
+      ],
+      "stamps": [],
+      "latest_message": null
+    },
+    "/robot_1/tasks/fixed_trajectory/_action/status": {
+      "callbacks": 0,
+      "retained_samples": 0,
+      "observed_types": [
+        "action_msgs/msg/GoalStatusArray"
+      ],
+      "stamps": [],
+      "latest_message": null
+    },
+    "/robot_1/tasks/navigate/_action/status": {
+      "callbacks": 0,
+      "retained_samples": 0,
+      "observed_types": [
+        "action_msgs/msg/GoalStatusArray"
+      ],
+      "stamps": [],
+      "latest_message": null
+    },
+    "/robot_1/tasks/exploration/_action/status": {
+      "callbacks": 0,
+      "retained_samples": 0,
+      "observed_types": [
+        "action_msgs/msg/GoalStatusArray"
+      ],
+      "stamps": [],
+      "latest_message": null
+    }
+  },
+  "authority": "No active/pending goal message received; exclusive authority UNVERIFIED",
+  "system_acceptance": "NOT_ESTABLISHED",
+  "clock_limits": "Header to observer ROS difference is descriptive in client sim-time context, not verified acquisition latency/freshness tolerance or PX4 boot-clock mapping. Guard Bool/String have no source header; receipt/GID only.",
+  "raw_retention_limit": "Bounded diagnostic retained first/last messages plus counts and aggregate extrema; middle callback payloads not retained. Not a full telemetry/REC-01/zero-loss dataset."
+}
