@@ -1,0 +1,55 @@
+{
+  "observer_hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "starting_commit": "3a5dfec59f69526d5b9f9632d71bdd30531c7317",
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "context",
+        "inspect",
+        "--format",
+        "{{json .Endpoints.docker.Host}}"
+      ],
+      "start_utc": "2026-11-28T19:03:12.035348+00:00",
+      "end_utc": "2026-11-28T19:03:12.056752+00:00",
+      "exit_code": 0,
+      "stdout": "identity-00.stdout.txt",
+      "stderr": "identity-00.stderr.txt",
+      "timeout_s": 8,
+      "max_stream_bytes": 65536
+    },
+    {
+      "argv": [
+        "docker",
+        "info",
+        "--format",
+        "{{json .Name}} {{json .ID}}"
+      ],
+      "start_utc": "2026-11-28T19:03:12.056768+00:00",
+      "end_utc": "2026-11-28T19:03:12.119019+00:00",
+      "exit_code": 0,
+      "stdout": "identity-01.stdout.txt",
+      "stderr": "identity-01.stderr.txt",
+      "timeout_s": 8,
+      "max_stream_bytes": 65536
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "airstack-robot-desktop-1",
+        "isaac-sim-livestream",
+        "airstack-gcs-1",
+        "--format",
+        "{{json .Name}} {{json .Id}} {{json .Image}} {{json .State.Pid}} {{json .State.Status}} {{json .State.StartedAt}} {{json .HostConfig.Privileged}} {{json .HostConfig.NetworkMode}}"
+      ],
+      "start_utc": "2026-11-28T19:03:12.119042+00:00",
+      "end_utc": "2026-11-28T19:03:12.149267+00:00",
+      "exit_code": 0,
+      "stdout": "identity-02.stdout.txt",
+      "stderr": "identity-02.stderr.txt",
+      "timeout_s": 8,
+      "max_stream_bytes": 65536
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+PID                 PPID                UID                 COMMAND
+37260               37171               0                   sleep
+37479               37260               0                   tmux: server
+37651               37479               0                   bash
+37655               37479               0                   sh
+37657               37655               0                   cat
+38154               37651               0                   python.sh
+38162               38154               0                   python3
+67413               38162               0                   px4

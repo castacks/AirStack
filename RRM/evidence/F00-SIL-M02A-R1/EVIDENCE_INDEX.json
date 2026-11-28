@@ -1,0 +1,190 @@
+{
+  "scope": "R1 passive evidence and pre-clarification disposable-client test; no ROS probe/emergency stop",
+  "entries": [
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/PD_OPERATOR_DECISION.json",
+      "bytes": 1704,
+      "sha256": "075f376133c7aee9291cb6a1d23c5f499d73f9ebb672cce820a894a35350c104"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/R1_DIRECTIVE_RECORD.json",
+      "bytes": 1248,
+      "sha256": "9b5740dd1b61ce54864b28faf6c6188eb64fc2d6226f3ce852d8352bed7e7d62"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/R1_VALIDATION_RESULTS.json",
+      "bytes": 941,
+      "sha256": "2e1b2eea6295cc15ee9ebeba8cf7cdf88ab43ba5da03638b822b82338dbd4dab"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/client-termination-followup.json",
+      "bytes": 964,
+      "sha256": "db7e476a6b1dc4ecedbb5db8d638e8fd3e54d10b7d49a36d375460494c4ccfbc"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/client-termination-test.json",
+      "bytes": 1378,
+      "sha256": "b91c0b9ceba6fbafaaba117af2bd2199094f924509afb19444eea5ab711bdaf8"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/client-termination-test.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/client-termination-test.stdout.txt",
+      "bytes": 43,
+      "sha256": "86f7bdf39414d13caed90fb6a3970ecf8fb39e961bffdb75b4af9313eada5cea"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/docker-inspect-help.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/docker-inspect-help.stdout.txt",
+      "bytes": 601,
+      "sha256": "bc866c8ec365d565dc690dead12e9a450cc4c0137cf6de07eedd60ef0adda418"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/docker-kill-help.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/docker-kill-help.stdout.txt",
+      "bytes": 215,
+      "sha256": "97c99fe510c0e6a4f83f09354110d03bf33f388eae431dda34d56b6d48c15693"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/docker-pause-help.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/docker-pause-help.stdout.txt",
+      "bytes": 156,
+      "sha256": "f6db6a82360a4ee68e0ffd7818106db1ec9f2b9dfa5056410cc72f4599085a3d"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/docker-stop-help.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/docker-stop-help.stdout.txt",
+      "bytes": 284,
+      "sha256": "b492ad14ce5a2dd88df63935c790c0295f7aeb20a089d9407b723ab20a865766"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/effective-robot-process-identity.json",
+      "bytes": 10314,
+      "sha256": "f4798bf925a87edfa15684542a72773b96d2935685c8a1f02ada2b8586937ab1"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/gcs-topology.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/gcs-topology.stdout.txt",
+      "bytes": 1120,
+      "sha256": "c78ed99c08a49b0507a9bce1875e99bb7212a449a7d6bc8148fc2c59ddb7caf5"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/identity-00.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/identity-00.stdout.txt",
+      "bytes": 30,
+      "sha256": "6e9377dc256a087822b2dfcb54ff61ad6707c28e88e43bb474d2299e4ddd2877"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/identity-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/identity-01.stdout.txt",
+      "bytes": 75,
+      "sha256": "7fb5a568c7f6ac888b6af59ac0f40e5af4dc9aab8e83a8eb605da159600bf13f"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/identity-02.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/identity-02.stdout.txt",
+      "bytes": 738,
+      "sha256": "6f1bf83faf2786bd6888949f675393b5e6c4a011bee67281349bcc91dedb3f24"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/identity-command-index.json",
+      "bytes": 1615,
+      "sha256": "e258d31dadeae928fdd8607fb1fad4252d319c0ec64f22c33da5595c1398609d"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/isaac-topology.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/isaac-topology.stdout.txt",
+      "bytes": 601,
+      "sha256": "8ef6ca2fc83df11e34772a6943f3c41e42774e669e6867281fbf19e8cda8d44a"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/live-probe-disposition.json",
+      "bytes": 1367,
+      "sha256": "91deedcfe9151294feb66274d489586faa2e5aca9d1dceed146682d55df30c8d"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/loaded-executable-comparisons.json",
+      "bytes": 4316,
+      "sha256": "c0ba083ec02b048d9e0a6914790c0fcdc7e7fe552fae42f0d78f542fcd021e36"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/observation-client-plan.json",
+      "bytes": 1821,
+      "sha256": "0e603833b8c23d12849a8e5f2d146d055df52d563a27af3b596a256f9cb9899e"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/robot-process-command.json",
+      "bytes": 357,
+      "sha256": "97ab6daec0725b51c44f09d59c344b273576983a3e05a3c08804f01a14c52e59"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/robot-processes.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/robot-processes.stdout.txt",
+      "bytes": 1775,
+      "sha256": "c90e627e0a0071978498ee74e2b6cb7670039966a3e75714f421e5376af086d1"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/stop-mechanism-help-index.json",
+      "bytes": 1599,
+      "sha256": "f8a65aff6c396051c0e46af74dc05c2032997ec38ae66e180fc66c975a456386"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/stop-procedure-source-index.json",
+      "bytes": 1445,
+      "sha256": "fceb30d85f3e7334988590257e93c589a03402d9503eace3dcce3554a240a8dd"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/stop-target-configuration.json",
+      "bytes": 5485,
+      "sha256": "d06d3846bc74c4820e6f78bd3902432595c7019e61ebf54eff8a49ff78cede2c"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A-R1/stop-topology-command-index.json",
+      "bytes": 911,
+      "sha256": "ac5053ab927ebbfaae773424b6d3210bca177c311a929784fe6c696ba7cbb3b4"
+    }
+  ]
+}

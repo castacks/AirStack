@@ -1,0 +1,15 @@
+{
+  "scope": "Result of single passive existence check for the disposable client only; no further runtime inspection/retry performed",
+  "path_checked": "/proc/37776/root/proc/21297",
+  "client_pid_in_container": 21297,
+  "proc_entry_exists": true,
+  "raw_tool_result": "AssertionError: Disposable client process remains; stop, no retry",
+  "interpretation": "Existence alone does NOT prove executing worker; zombie/reuse/actual liveness not determined. Complete termination/reaping not established. Preliminary exit-code PASS superseded by INCONCLUSIVE stop.",
+  "check_wall_timestamp": "Not retained because assertion preceded report write; result observed in execution transcript on2026-11-28UTC",
+  "persisted_utc": "2026-11-28T19:07:27.040881+00:00",
+  "automatic_retries": 0,
+  "live_ROS_probe_used": false,
+  "python_assertion_check_exit_code": 1,
+  "check_expression": "q=Path(\"/proc/37776/root/proc/21297\"); assert not q.exists()",
+  "retry_count": 0
+}

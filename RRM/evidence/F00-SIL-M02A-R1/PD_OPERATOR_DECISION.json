@@ -1,0 +1,24 @@
+{
+  "source": "PD reply to asynchronous clarification in this conversation; later designation supersedes initial undesignated-operator statement",
+  "initial_clarification": "Host-level stop operator not yet designated; no exact approved emergency procedure. Continue offline/passive host inspection only; no ROS/SUT controls; no stop procedure executed under task.",
+  "effective_later_PD_decision": {
+    "responsible_operator": "Program Director (PD)",
+    "host_level_intervention_authority": "PD",
+    "diagnostic_execution": "Codex, within explicitly authorized scope",
+    "emergency_stop_execution": "PD only, unless separately delegated"
+  },
+  "required_next_actions": [
+    "Identify exact host/container/process targets",
+    "Identify available host-level stop mechanisms",
+    "Prepare proposed emergency-stop commands, activation conditions, effects and post-stop verification",
+    "Separately document diagnostic-client termination",
+    "Verify by passive inspection/config review only; do not execute/test emergency shutdown",
+    "Present procedures to PD for approval"
+  ],
+  "verbatim_resume_gate": "Until the stop procedure is reviewed, do not execute ROS queries, flight commands, or SUT modifications.",
+  "verbatim_resume": "Once the PD approves the procedure, resume the bounded M02A-R1 preflight under the existing restrictions.",
+  "verbatim_limit": "No flight authorization is granted.",
+  "current_procedure_approval": "PENDING",
+  "actual_PD_host_account_and_access": "Not established from Codex capability or role designation",
+  "chronology_limit": "Disposable non-ROS timeout test occurred before this clarification; no procedure test or stop was performed after it"
+}

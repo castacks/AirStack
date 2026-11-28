@@ -1,0 +1,146 @@
+{
+  "argv": [
+    "docker",
+    "inspect",
+    "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524",
+    "e47c2d184327135730ef94631b499d4fc415c9ddd26c21210859304b0b8c9b08"
+  ],
+  "start_utc": "2026-11-28T19:07:57.866823+00:00",
+  "end_utc": "2026-11-28T19:07:57.895240+00:00",
+  "exit_code": 0,
+  "timeout_s": 8,
+  "raw_stdout_sha256": "7eca9b1967ea4e45592ff8d0e4d711e0abd53750211aeb57c0d9d5cb14141948",
+  "retention_policy": "Selected exact stop/process/network metadata retained; environment and unrelated data omitted",
+  "containers": [
+    {
+      "Name": "/airstack-robot-desktop-1",
+      "Id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+      "Image": "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33",
+      "State": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 37776,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-11-28T17:00:02.63096352Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "Config": {
+        "StopSignal": null,
+        "StopTimeout": null,
+        "Entrypoint": null,
+        "Cmd": [
+          "bash",
+          "-c",
+          " if [ -z \"$DISPLAY\" ] && command -v Xvfb >/dev/null 2>&1; then\n  if ! pgrep -x Xvfb >/dev/null 2>&1; then\n    rm -f /tmp/.X99-lock /tmp/.X11-unix/X99;\n  fi;\n  tmux new -d -s xvfb 'Xvfb :99 -screen 0 1280x720x24 -ac +extension GLX +render -noreset 2>&1 | tee /tmp/xvfb.log';\n  export DISPLAY=:99;\n  for i in 1 2 3 4 5 6 7 8 9 10; do [ -e /tmp/.X11-unix/X99 ] && break; sleep 1; done;\nfi; service ssh restart; tmux new -d -s bringup; if [ $AUTOLAUNCH == 'true' ]; then\n  tmux send-keys -t bringup:0.0 'autolaunch $LAUNCH_PACKAGE robot.launch.xml' ENTER;\nfi; sleep infinity"
+        ],
+        "WorkingDir": "/root/AirStack/robot/ros_ws"
+      },
+      "HostConfig": {
+        "Init": null,
+        "RestartPolicy": {
+          "Name": "no",
+          "MaximumRetryCount": 0
+        },
+        "PidMode": "",
+        "Privileged": true,
+        "NetworkMode": "airstack_airstack_network",
+        "AutoRemove": false
+      },
+      "network_names": [
+        "airstack_airstack_network"
+      ]
+    },
+    {
+      "Name": "/isaac-sim-livestream",
+      "Id": "8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524",
+      "Image": "sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf",
+      "State": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 37260,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-11-28T17:00:01.992135516Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "Config": {
+        "StopSignal": null,
+        "StopTimeout": null,
+        "Entrypoint": [],
+        "Cmd": [
+          "bash",
+          "-c",
+          " tmux new -d -s isaac; tmux send-keys -t isaac 'PYTHONPATH=\"$ISAAC_SIM_PYTHONPATH\" /isaac-sim/python.sh /isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py --ext-folder ~/.local/share/ov/data/documents/Kit/shared/exts --/app/livestream/enabled=true --/app/livestream/fixedHostPort=49099 --/app/livestream/minHostPort=49099 --/app/livestream/maxHostPort=49099 --/renderer/activeGpu=0 --/renderer/multiGpu/enabled=false --/physics/cudaDevice=0' ENTER; sleep infinity"
+        ],
+        "WorkingDir": "/isaac-sim"
+      },
+      "HostConfig": {
+        "Init": null,
+        "RestartPolicy": {
+          "Name": "no",
+          "MaximumRetryCount": 0
+        },
+        "PidMode": "",
+        "Privileged": true,
+        "NetworkMode": "airstack_airstack_network",
+        "AutoRemove": false
+      },
+      "network_names": [
+        "airstack_airstack_network"
+      ]
+    },
+    {
+      "Name": "/airstack-gcs-1",
+      "Id": "e47c2d184327135730ef94631b499d4fc415c9ddd26c21210859304b0b8c9b08",
+      "Image": "sha256:9e44be1c0c38e297ba5b9fc463f472ca5c224091969f50e417825a412e61aa7e",
+      "State": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 36990,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-11-28T17:00:01.204912876Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "Config": {
+        "StopSignal": null,
+        "StopTimeout": null,
+        "Entrypoint": [],
+        "Cmd": [
+          "bash",
+          "-c",
+          " service ssh restart; python3 /root/AirStack/gcs/foxglove_extensions/install.py; python3 /root/AirStack/gcs/foxglove_extensions/render_layout.py; tmux new -d -s bringup; if [ $AUTOLAUNCH = 'true' ]; then\n  tmux send-keys -t bringup:0.0 'autolaunch desktop_bringup gcs.launch.xml' ENTER;\nfi; sleep infinity"
+        ],
+        "WorkingDir": "/root/AirStack/gcs/ros_ws"
+      },
+      "HostConfig": {
+        "Init": null,
+        "RestartPolicy": {
+          "Name": "no",
+          "MaximumRetryCount": 0
+        },
+        "PidMode": "",
+        "Privileged": true,
+        "NetworkMode": "airstack_airstack_network",
+        "AutoRemove": false
+      },
+      "network_names": [
+        "airstack_airstack_network"
+      ]
+    }
+  ]
+}

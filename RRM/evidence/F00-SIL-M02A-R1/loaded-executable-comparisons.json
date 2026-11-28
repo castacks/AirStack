@@ -1,0 +1,81 @@
+{
+  "comparisons": [
+    {
+      "comm": "mavros_node",
+      "pid": 66505,
+      "loaded_executable": "/opt/ros/jazzy/lib/mavros/mavros_node",
+      "loaded_executable_sha256": "f9169b41f3759561205ca3443f9defbe5ee55203cc2e2aa71968e4f3e5c52c94",
+      "host_file_exists": false,
+      "host_file_sha256": null,
+      "loaded_to_host_file": "UNVERIFIED",
+      "loaded_to_M02A_installed_file": "NOT_PREVIOUSLY_INDEXED",
+      "limits": "Executable content association only; loaded shared libraries/plugin and reproducible source build remain unverified"
+    },
+    {
+      "comm": "robot_interface",
+      "pid": 66506,
+      "loaded_executable": "/root/AirStack/robot/ros_ws/build/robot_interface/robot_interface_node",
+      "loaded_executable_sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+      "host_file_exists": true,
+      "host_file_sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+      "loaded_to_host_file": "VERIFIED",
+      "loaded_to_M02A_installed_file": "VERIFIED",
+      "limits": "Executable content association only; loaded shared libraries/plugin and reproducible source build remain unverified"
+    },
+    {
+      "comm": "odometry_conver",
+      "pid": 66508,
+      "loaded_executable": "/root/AirStack/robot/ros_ws/build/robot_interface/odometry_conversion",
+      "loaded_executable_sha256": "c4066490080a32adf6b02c4a4dade699167892da465ee52dbde09fcf86a93066",
+      "host_file_exists": true,
+      "host_file_sha256": "c4066490080a32adf6b02c4a4dade699167892da465ee52dbde09fcf86a93066",
+      "loaded_to_host_file": "VERIFIED",
+      "loaded_to_M02A_installed_file": "NOT_PREVIOUSLY_INDEXED",
+      "limits": "Executable content association only; loaded shared libraries/plugin and reproducible source build remain unverified"
+    },
+    {
+      "comm": "takeoff_landing",
+      "pid": 66513,
+      "loaded_executable": "/root/AirStack/robot/ros_ws/build/takeoff_landing_planner/takeoff_landing_task",
+      "loaded_executable_sha256": "6f77b241644d9c6eef65611367908d778eb945bc5d48508fae24f1e1c2980357",
+      "host_file_exists": true,
+      "host_file_sha256": "6f77b241644d9c6eef65611367908d778eb945bc5d48508fae24f1e1c2980357",
+      "loaded_to_host_file": "VERIFIED",
+      "loaded_to_M02A_installed_file": "VERIFIED",
+      "limits": "Executable content association only; loaded shared libraries/plugin and reproducible source build remain unverified"
+    },
+    {
+      "comm": "trajectory_cont",
+      "pid": 66516,
+      "loaded_executable": "/root/AirStack/robot/ros_ws/build/trajectory_controller/trajectory_controller",
+      "loaded_executable_sha256": "d60af08a0d301eda28448463cebf19de3aceeec4673b3fc1d839a03d3919eecf",
+      "host_file_exists": true,
+      "host_file_sha256": "d60af08a0d301eda28448463cebf19de3aceeec4673b3fc1d839a03d3919eecf",
+      "loaded_to_host_file": "VERIFIED",
+      "loaded_to_M02A_installed_file": "VERIFIED",
+      "limits": "Executable content association only; loaded shared libraries/plugin and reproducible source build remain unverified"
+    },
+    {
+      "comm": "pid_controller",
+      "pid": 66517,
+      "loaded_executable": "/root/AirStack/robot/ros_ws/build/pid_controller/pid_controller",
+      "loaded_executable_sha256": "48344ec3061daab0bd72c1cc6edb0d59643b67b7591e67dad89c85138ed1983a",
+      "host_file_exists": true,
+      "host_file_sha256": "48344ec3061daab0bd72c1cc6edb0d59643b67b7591e67dad89c85138ed1983a",
+      "loaded_to_host_file": "VERIFIED",
+      "loaded_to_M02A_installed_file": "VERIFIED",
+      "limits": "Executable content association only; loaded shared libraries/plugin and reproducible source build remain unverified"
+    },
+    {
+      "comm": "drone_safety_mo",
+      "pid": 66520,
+      "loaded_executable": "/root/AirStack/robot/ros_ws/build/drone_safety_monitor/drone_safety_monitor",
+      "loaded_executable_sha256": "35a5e18f969e191361c97ad8ea326c8fc09691142f37d3a7f4d00e16b18e4372",
+      "host_file_exists": true,
+      "host_file_sha256": "35a5e18f969e191361c97ad8ea326c8fc09691142f37d3a7f4d00e16b18e4372",
+      "loaded_to_host_file": "VERIFIED",
+      "loaded_to_M02A_installed_file": "VERIFIED",
+      "limits": "Executable content association only; loaded shared libraries/plugin and reproducible source build remain unverified"
+    }
+  ]
+}

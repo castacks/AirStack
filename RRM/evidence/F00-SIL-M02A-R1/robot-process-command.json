@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "top",
+    "airstack-robot-desktop-1",
+    "-eo",
+    "pid,ppid,comm"
+  ],
+  "start_utc": "2026-11-28T19:03:24.887926+00:00",
+  "end_utc": "2026-11-28T19:03:24.928735+00:00",
+  "exit_code": 0,
+  "timeout_s": 8,
+  "max_stream_bytes": 65536,
+  "stdout": "robot-processes.stdout.txt",
+  "stderr": "robot-processes.stderr.txt"
+}

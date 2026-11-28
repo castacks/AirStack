@@ -1,0 +1,22 @@
+{
+  "authorized_live_probe_count": 1,
+  "executed_live_probe_count": 0,
+  "automatic_retries": 0,
+  "remaining_authorization": "One probe unused; may proceed only when directive prerequisites are verified and target remains consistent",
+  "stop_stage": "Before any ROS query",
+  "first_unresolved_external_prerequisite": "PD review/approval of exact host stop procedure; actual PD account/access confirmation",
+  "operator_clarification": "RECEIVED: PD designated responsible host operator/emergency executor; exact procedure approval still pending",
+  "current_vehicle_state": "NOT_MEASURED",
+  "control_authority": "EXCLUSIVE_AUTHORITY_UNVERIFIED; no R1 live competing-authority observation",
+  "SIL_01_02_03": "NOT_ADMITTED",
+  "M02B": "BLOCKED; separate flight decision absent",
+  "SUT_stop_performed": false,
+  "non_ROS_disposable_termination_test": "One test; expected exit137 followed by persistent proc entry; overall INCONCLUSIVE, no retry, no SUT signal",
+  "first_unresolved_technical_prerequisite": "Complete client termination/reaping not established after disposable-worker test",
+  "responsible_operator": "PD",
+  "procedure_proposals": [
+    "R1_PD_STOP_PROPOSAL.md",
+    "R1_DIAGNOSTIC_CLIENT_TERMINATION.md"
+  ],
+  "post_clarification_actions": "Passive stop configuration/topology and Docker client help/source review only; no ROS or stop tests"
+}

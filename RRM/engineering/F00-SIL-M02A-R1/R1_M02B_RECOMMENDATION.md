@@ -1,0 +1,8 @@
+# R1 recommendation and PD review request
+2026-11-28 UTC. **M02B BLOCKED; one authorized live ROS probe remains unused.** Exact target/domain and five loaded executable-content associations are verified. Current vehicle/control/guard/clock/truth state has not been observed.
+
+PD is the designated host-level operator and sole emergency executor unless separately delegated. The required next decision is review/approval of `R1_PD_STOP_PROPOSAL.md` and the separate `R1_DIAGNOSTIC_CLIENT_TERMINATION.md`. Confirm PD actual host/account permissions and availability, select/modify the pause-first option and approve/reject graceful-stop/forced-termination alternatives. No procedure was executed or emergency-tested in the review.
+
+Resolve R1-TERM01 by reviewing the proposed child-owning parent/wait method before implementation/use; the single earlier timeout test had an inconclusive follow-up and was not retried. The actual ROS observer/supervisor remains unimplemented/unexecuted. The latest PD clarification permits passive/configuration review only until the stop procedure is reviewed; no test/retry or ROS operation is inferred from preparing it.
+
+After approval and all technical entry checks, resume the already-authorized bounded state probe under R1 restrictions. Distinguish current state from source/file metadata, and no competing authority observed from exclusive authority verified. Any contradiction/unresolved gate stops progression; no automatic retries. Grounded SIL-01/02/03 remain conditional, all29 mappings and M01-SF01 remain in force, and flight still requires a separate Program Director decision.

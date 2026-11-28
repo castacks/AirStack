@@ -1,0 +1,38 @@
+[
+  {
+    "path": "robot/docker/docker-compose.yaml",
+    "bytes": 14012,
+    "sha256": "f11af365baae3b9ea638dc1f2c4ce2ab325d6de550f7b39574d4e863b36c79d0",
+    "scope": "Passive stop/launch source review; no execution"
+  },
+  {
+    "path": "simulation/isaac-sim/docker/docker-compose.yaml",
+    "bytes": 11360,
+    "sha256": "67f46254fa10c4567a8532eb895f2ec7bedcd460957d416bb8398abddbf3b88e",
+    "scope": "Passive stop/launch source review; no execution"
+  },
+  {
+    "path": "gcs/docker/docker-compose.yaml",
+    "bytes": 936,
+    "sha256": "a71c8d68ee840250e0b78d9c70e7903c3ebabd0a0d7d7d7dec6c8edd98bc4a5c",
+    "scope": "Passive stop/launch source review; no execution"
+  },
+  {
+    "path": "simulation/isaac-sim/launch_scripts/pegasus_app.py",
+    "bytes": 33358,
+    "sha256": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+    "scope": "Passive stop/launch source review; no execution"
+  },
+  {
+    "path": "simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/logic/backends/px4_mavlink_backend.py",
+    "bytes": 37315,
+    "sha256": "b40c10210cb3c2b75a65812e46f67bd956e14d7d18b8ca608d0b8a8f633f296c",
+    "scope": "Passive stop/launch source review; no execution"
+  },
+  {
+    "path": "airstack.sh",
+    "bytes": 112596,
+    "sha256": "a371375b9a0e806e9eb6b5704021b929bcda1beae6446be498941a0a3cc270d9",
+    "scope": "Passive stop/launch source review; no execution"
+  }
+]

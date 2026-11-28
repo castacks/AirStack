@@ -1,0 +1,58 @@
+[
+  {
+    "argv": [
+      "docker",
+      "container",
+      "pause",
+      "--help"
+    ],
+    "start_utc": "2026-11-28T19:08:23.332630+00:00",
+    "end_utc": "2026-11-28T19:08:23.383359+00:00",
+    "exit_code": 0,
+    "stdout": "docker-pause-help.stdout.txt",
+    "stderr": "docker-pause-help.stderr.txt",
+    "scope": "Client help only; no target ID or action request; mechanism not executed"
+  },
+  {
+    "argv": [
+      "docker",
+      "container",
+      "stop",
+      "--help"
+    ],
+    "start_utc": "2026-11-28T19:08:23.383389+00:00",
+    "end_utc": "2026-11-28T19:08:23.431295+00:00",
+    "exit_code": 0,
+    "stdout": "docker-stop-help.stdout.txt",
+    "stderr": "docker-stop-help.stderr.txt",
+    "scope": "Client help only; no target ID or action request; mechanism not executed"
+  },
+  {
+    "argv": [
+      "docker",
+      "container",
+      "kill",
+      "--help"
+    ],
+    "start_utc": "2026-11-28T19:08:23.431335+00:00",
+    "end_utc": "2026-11-28T19:08:23.479122+00:00",
+    "exit_code": 0,
+    "stdout": "docker-kill-help.stdout.txt",
+    "stderr": "docker-kill-help.stderr.txt",
+    "scope": "Client help only; no target ID or action request; mechanism not executed"
+  },
+  {
+    "argv": [
+      "docker",
+      "container",
+      "inspect",
+      "--help"
+    ],
+    "start_utc": "2026-11-28T19:08:23.479150+00:00",
+    "end_utc": "2026-11-28T19:08:23.524575+00:00",
+    "exit_code": 0,
+    "stdout": "docker-inspect-help.stdout.txt",
+    "stderr": "docker-inspect-help.stderr.txt",
+    "scope": "Client help only; no target ID or action request; mechanism not executed"
+  }
+]

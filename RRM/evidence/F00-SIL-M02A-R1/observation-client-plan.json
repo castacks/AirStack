@@ -1,0 +1,25 @@
+{
+  "state": "STOP before ROS; proposed child-owning parent/wait method documented; no implementation or retry; PD stop approval pending",
+  "target": "robot_1",
+  "ROS_DOMAIN_ID": "1",
+  "container": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+  "execution_location": "one new foreground Python observer inside existing robot container; no service/container startup; no persistent file",
+  "permitted_interfaces": "subscription-only to exact State, ExtendedState, Odometry, actuation Bool/String and action GoalStatusArray endpoints; no publishers/action clients/service clients; rosout and node parameter services disabled",
+  "proposed_hard_limits": {
+    "ROS_observation_seconds": 10,
+    "inside_container_timeout_seconds": 12,
+    "inside_container_kill_after_seconds": 2,
+    "outer_command_deadline_seconds": 20,
+    "maximum_stdout_bytes": 65536,
+    "maximum_stderr_bytes": 16384,
+    "retry_count": 0
+  },
+  "termination": "Independent in-container timeout for only its own newly spawned observer process group; host connection deadline is secondary and must not be mistaken for killing remote process. No killall/pkill or signal to SUT/container/PX4. Verify client-specific termination before use.",
+  "operator_and_host_stop": "PD designated; proposed stop procedure awaiting approval and actual PD access/availability confirmation",
+  "host_timeout_binary": "/usr/bin/timeout",
+  "live_probe_used": false,
+  "other_grounded_observations_admitted": false,
+  "client_wrapper_termination_test": "INCONCLUSIVE: expected exit137, but client proc entry persisted; no automatic retry",
+  "client_wrapper_termination_evidence": "client-termination-test.json; client-termination-followup.json",
+  "proposed_procedure": "RRM/engineering/F00-SIL-M02A-R1/R1_DIAGNOSTIC_CLIENT_TERMINATION.md"
+}

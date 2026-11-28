@@ -1,0 +1,18 @@
+{
+  "title": "RRM Program Director Directive — M02A-R1",
+  "source": "Current user message; operative clauses recorded, not an external signature",
+  "starting_commit": "3a5dfec59f69526d5b9f9632d71bdd30531c7317",
+  "authorization": "One bounded read-only preflight probe against already-identified F00 SIL environment; no flight/control/modification",
+  "verbatim_before_ROS_requirement": "The responsible operator and available host-level stop procedure.",
+  "verbatim_stop": "Stop at the first unresolved prerequisite or contradictory current-state observation.",
+  "verbatim_identity_stop": "If target identity, observation containment, or safe client termination cannot be established, stop.",
+  "verbatim_decision_stop": "If exclusive authority or the required containment/stop arrangements remain unverified, stop and report the blocker.",
+  "constraints": "No ARM, SET_MODE, TAKEOFF, LAND, trajectory commands, goal cancellation, fault injection, container restart, image build, DDS reconfiguration, OSMO action, or protected-code modification. No automatic retries.",
+  "deliverables": [
+    "Preflight evidence",
+    "Grounded results if admitted",
+    "Updated gates/issues",
+    "M02B recommendation",
+    "Local commit/handoff"
+  ]
+}

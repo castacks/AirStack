@@ -1,0 +1,32 @@
+{
+  "scope": "One disposable non-ROS Python worker only; no SUT signal, ROS import, device/network access or file write; no fault injected into SUT",
+  "argv": [
+    "docker",
+    "exec",
+    "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "1s",
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import os,signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); print(\"RRM_R1_DISPOSABLE_NON_ROS_CLIENT pid=\"+str(os.getpid()),flush=True); time.sleep(3)"
+  ],
+  "start_utc": "2026-11-28T19:04:45.228367+00:00",
+  "end_utc": "2026-11-28T19:04:47.281731+00:00",
+  "elapsed_steady_s": 2.053048179950565,
+  "exit_code": 137,
+  "expected_exit_code": 137,
+  "stdout": "client-termination-test.stdout.txt",
+  "stderr": "client-termination-test.stderr.txt",
+  "timeout_wrapper": "1s TERM +1s KILL; worker independently ends by3s if no signal",
+  "host_deadline_s": 8,
+  "status": "INCONCLUSIVE \u2014 STOP; disposable client proc entry still exists; no retry",
+  "live_ROS_probe_used": false,
+  "retry_count": 0,
+  "preliminary_wrapper_exit_status": "Expected exit137 observed; exit code alone insufficient",
+  "followup_evidence": "client-termination-followup.json",
+  "post_test_client_proc_absent": false,
+  "client_execution_state": "UNVERIFIED; proc existence is not proof of running"
+}
