@@ -1,0 +1,60 @@
+{
+  "timestamp_utc": "2026-11-28T21:18:39.732584+00:00",
+  "patch_roundtrip_commands": [
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--directory=RRM/evidence/F00-STARTUP-M04B-0/.roundtrip-a0b5kjsp",
+        "/root/AirStack/RRM/engineering/F00-STARTUP-M04A/M04A_REVIEW_CORRECTION.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--directory=RRM/evidence/F00-STARTUP-M04B-0/.roundtrip-a0b5kjsp",
+        "/root/AirStack/RRM/engineering/F00-STARTUP-M04B-0/M04B0_CONFIGURATION_PROPOSAL.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--directory=RRM/evidence/F00-STARTUP-M04B-0/.roundtrip-a0b5kjsp",
+        "/root/AirStack/RRM/engineering/F00-STARTUP-M04B-0/PROPOSED_DIAGNOSTIC_BOUND_EXTENSION.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "exact_m04a_four_file_candidate": true,
+  "exact_two_file_configuration_proposal": true,
+  "proposed_diagnostic_extension_only_one_bound": true,
+  "diagnostic_extension_applied": false,
+  "native_guard_changed": false,
+  "static_forwarded_arguments": {
+    "interface_defer_until_mavros_ready": "true",
+    "interface_startup_dependency_timeout_s": "180.0"
+  },
+  "jazzy_launch_semantic_sources": [
+    {
+      "path": "/proc/37776/root/opt/ros/jazzy/lib/python3.12/site-packages/launch/actions/include_launch_description.py",
+      "sha256": "8fde5a235ca7ecfe877f30bf2f642a72b99d945b853764d8280f9313641884ff",
+      "verified_semantic_line": "return [*set_launch_configuration_actions, launch_description]"
+    },
+    {
+      "path": "/proc/37776/root/opt/ros/jazzy/lib/python3.12/site-packages/launch/actions/declare_launch_argument.py",
+      "sha256": "97e3efe7293a52a700cf8ced6fbeb2948057c1d144ff44c0ad6061e561b17674",
+      "verified_semantic_line": "if self.name not in context.launch_configurations:"
+    }
+  ],
+  "validation_scope": "PASS offline structural/hash/patch checks only; no ROS execution or full-stack launch;210s diagnostic profile not qualified"
+}

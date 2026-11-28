@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-11-28T21:19:34.033645+00:00",
+  "base_commit": "897adda5f6d53b77971d3fffd6a6a9d05a811c2a",
+  "protected_paths_checked": 1871,
+  "protected_changes": 0,
+  "historical_RRM_changes": 0,
+  "prior_requirement_rows": 29,
+  "all_prior_requirement_cells_preserved": true,
+  "all_prior_issue_cells_preserved": true,
+  "M01_SF01_preserved": true,
+  "accepted_M04A_source_patch_unchanged": true,
+  "qualified_supervisor_unchanged": true,
+  "native_guard_sha256": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2",
+  "passive_commands": 6,
+  "all_passive_commands_exit_zero": true,
+  "ROS_queries": 0,
+  "OSMO_actions": 0,
+  "deployment_actions": 0,
+  "image_builds": 0,
+  "container_starts_or_restarts": 0,
+  "offline_validation": "Exact patch roundtrip/hash/XML/source-semantic checks; no new ROS/full-stack/native runtime validation"
+}

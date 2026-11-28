@@ -1,0 +1,29 @@
+{
+  "assembled_utc": "2026-11-28T21:20:03.618793+00:00",
+  "passive_collector_command": [
+    "python3",
+    "-B",
+    "RRM/scripts/m04b0_inspect.py"
+  ],
+  "passive_collector_exit_code": 0,
+  "first_metadata_command_started_utc": "2026-11-28T21:10:34.617938+00:00",
+  "last_metadata_command_finished_utc": "2026-11-28T21:10:34.835679+00:00",
+  "file_reads": "Selected nonsensitive /proc identity/mapped files, source, package metadata; SOURCE_IDENTITIES and RESOLVED_OVERLAY_PACKAGES preserve paths/hashes",
+  "offline_commands": [
+    [
+      "python3",
+      "-B",
+      "RRM/scripts/m04b0_validate.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "RRM/scripts/m04b0_integrity.py"
+    ]
+  ],
+  "offline_exit_codes": [
+    0,
+    0
+  ],
+  "observation_bounds": "Metadata subprocess timeout8s and256KiB per stream; stop on command failure, no retry. No SUT exec/ROS query, new container, workflow or image action."
+}

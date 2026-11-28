@@ -1,0 +1,186 @@
+[
+  {
+    "name": "rclpy",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/rclpy/package.xml",
+    "present": true,
+    "version": "7.1.13",
+    "sha256": "464abae67e62e0ed7e7640c32f9bf9778707757bc65bae033e76c1651c13c2df"
+  },
+  {
+    "name": "mavros_msgs",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/mavros_msgs/package.xml",
+    "present": true,
+    "version": "2.16.0",
+    "sha256": "2f6adcb6f08ee6d6e70750595bb1cdb7eddf5c4e724c18415248a76e6d1ab933"
+  },
+  {
+    "name": "rcl_interfaces",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/rcl_interfaces/package.xml",
+    "present": true,
+    "version": "2.0.4",
+    "sha256": "ced0475529c2e6cb54b0332101e8b4a4429c6f79f71f1c2d1b0d92b83d9453be"
+  },
+  {
+    "name": "launch",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/launch/package.xml",
+    "present": true,
+    "version": "3.4.13",
+    "sha256": "7de0845c7e56e360eb58a7070625ac8732e1fc0ffaec0fa8a154cd1ef34c827e"
+  },
+  {
+    "name": "launch_ros",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/launch_ros/package.xml",
+    "present": true,
+    "version": "0.26.13",
+    "sha256": "e48ffe66645d142f09a9a1654d14185260958c7ec00df4ae7e06b7c4874b8553"
+  },
+  {
+    "name": "ament_index_python",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/ament_index_python/package.xml",
+    "present": true,
+    "version": "1.8.4",
+    "sha256": "6a39f726728dfc7483ff3bf0934f1773e5e0304a2d6fd5477c0e117c117d094d"
+  },
+  {
+    "name": "mavros",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/mavros/package.xml",
+    "present": true,
+    "version": "2.16.0",
+    "sha256": "846e5807becdb00a940e4c80ba929e467dd1c97974a5ade0c830519117568d02"
+  },
+  {
+    "name": "std_msgs",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/std_msgs/package.xml",
+    "present": true,
+    "version": "5.3.8",
+    "sha256": "a34587c4319cab814f6e092a4f2d30f96e8de0325c81f69c2701a9545383da23"
+  },
+  {
+    "name": "rosbag2_transport",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/rosbag2_transport/package.xml",
+    "present": true,
+    "version": "0.26.11",
+    "sha256": "0f83063906662a83fa72535646b0c1de6fc21655732bd66259b48a6e555bf0f1"
+  },
+  {
+    "name": "rosbag2_storage_mcap",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/rosbag2_storage_mcap/package.xml",
+    "present": true,
+    "version": "0.26.11",
+    "sha256": "acc82409b691c18a57207587c0bc41c01a78a66254205988686c818ffc33e6ab"
+  },
+  {
+    "name": "rosbag2_py",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/rosbag2_py/package.xml",
+    "present": true,
+    "version": "0.26.11",
+    "sha256": "0a977b8e315c9dbbd1343bf68a5607010e2f730f803ccba6c345e4b1f7815f8c"
+  },
+  {
+    "name": "service_msgs",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/service_msgs/package.xml",
+    "present": true,
+    "version": "2.0.4",
+    "sha256": "2c6ac49acf9353678f5d2086600cad82382a169f5a694207bdacd487e2eec7d0"
+  },
+  {
+    "name": "tracetools",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/tracetools/package.xml",
+    "present": true,
+    "version": "8.2.6",
+    "sha256": "b0e677b856c885563fa88fceef9bd506edbdbae056ce94c0d2695a704d13c8e7"
+  },
+  {
+    "name": "tracetools_launch",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/tracetools_launch/package.xml",
+    "present": false
+  },
+  {
+    "name": "tracetools_read",
+    "path": "/proc/37776/root/opt/ros/jazzy/share/tracetools_read/package.xml",
+    "present": false
+  },
+  {
+    "name": "robot_interface",
+    "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+    "present": true,
+    "identity": {
+      "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+      "realpath": "/root/AirStack/robot/ros_ws/build/robot_interface/robot_interface_node",
+      "bytes": 19653384,
+      "sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab"
+    }
+  },
+  {
+    "name": "robot_interface",
+    "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/robot_interface/share/robot_interface/package.xml",
+    "present": true,
+    "identity": {
+      "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/robot_interface/share/robot_interface/package.xml",
+      "realpath": "/root/AirStack/robot/ros_ws/src/interface/robot_interface/package.xml",
+      "bytes": 1001,
+      "sha256": "f1b73e579e7a8ac728165938d5f18f3922d5b5a36dc0b15b5ed41876c924864d"
+    }
+  },
+  {
+    "name": "mavros_interface",
+    "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so",
+    "present": true,
+    "identity": {
+      "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so",
+      "realpath": "/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so",
+      "bytes": 41140792,
+      "sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+    }
+  },
+  {
+    "name": "mavros_interface",
+    "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/mavros_interface/share/mavros_interface/package.xml",
+    "present": true,
+    "identity": {
+      "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/mavros_interface/share/mavros_interface/package.xml",
+      "realpath": "/root/AirStack/robot/ros_ws/src/interface/mavros_interface/package.xml",
+      "bytes": 1381,
+      "sha256": "ddc5a03a72185d6dbd53683fc1df466cae8e2490aec0736485e7bc8b0b9ff8af"
+    }
+  },
+  {
+    "name": "interface_bringup",
+    "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/package.xml",
+    "present": true,
+    "identity": {
+      "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/package.xml",
+      "realpath": "/root/AirStack/robot/ros_ws/src/interface/interface_bringup/package.xml",
+      "bytes": 686,
+      "sha256": "c96bc48b5299c38f48aad956d0926e15dc64a1ff14b709359ab0bbfe11d45604"
+    }
+  },
+  {
+    "name": "interface_bringup",
+    "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/launch/interface.launch.py",
+    "present": true,
+    "identity": {
+      "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/launch/interface.launch.py",
+      "realpath": "/root/AirStack/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py",
+      "bytes": 5963,
+      "sha256": "02e53a230046eedd05dd7a9b4edb71b17896fea6eae79d736545fd840e15ffd2"
+    }
+  },
+  {
+    "name": "desktop_bringup",
+    "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/desktop_bringup/share/desktop_bringup/launch/robot.launch.xml",
+    "present": false,
+    "identity": null
+  },
+  {
+    "name": "autonomy_bringup",
+    "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/autonomy_bringup/share/autonomy_bringup/launch/robot.launch.xml",
+    "present": true,
+    "identity": {
+      "path": "/proc/37776/root/root/AirStack/robot/ros_ws/install/autonomy_bringup/share/autonomy_bringup/launch/robot.launch.xml",
+      "realpath": "/root/AirStack/robot/ros_ws/src/autonomy_bringup/launch/robot.launch.xml",
+      "bytes": 3076,
+      "sha256": "d1f8bf418dc57b50bd6189e8b20ec026a8b744c7ab81363d97534b67728412c1"
+    }
+  }
+]

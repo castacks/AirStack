@@ -1,0 +1,10 @@
+# F00 M04B-0 PD handoff
+2026-11-28 UTC; ore_proj; parent897adda5f6d53b77971d3fffd6a6a9d05a811c2a; containing local commit completes readiness preparation. No push.
+
+Prepared actual entrypoint/Compose/desktop/core/stack/interface path and passive native/image/package identity manifest. Required functional dependencies present in identified cached image/overlay; no image rebuild indicated for that exact environment. Workflow ID/submitted revision/outer image digest remain UNVERIFIED — PD/OSMO metadata required, per explicit PD clarification. Local Docker identities do not substitute for them.
+
+Accepted M04A four-file correction remains exact. Review-only configuration adds dedicated f00_m04b stack entry, opt-in true/180.0s, staged OSMO_AIRSTACK_UP/AUTOLAUNCH=false and no-image-build flag. Target-only interface_bringup build avoids default full-workspace autolaunch build; staged ordered startup avoids uncontrolled epoch reconciliation restart. No proposed patch was applied outside temporary RRM mirrors.
+
+180s is an engineering recommendation based on134.119s broad retained container-to-heartbeat reference +45.881s reserve, not fixture or governing F00 limit; native10s unchanged. Qualified cleanup cap12s cannot cover the proposed full startup: separate210s diagnostic bound patch and recorder qualification plan are review-only. Typed service transaction requires accepted loaded-source/build correspondence for source-backed inference or separately approved direct passive evidence; no raw exchange assumed.
+
+Read RRM/engineering/F00-STARTUP-M04B-0/M04B0_READINESS_REPORT.md, STARTUP_PATH_AND_DEPLOYMENT.md, STARTUP_BUDGET.md and MEASUREMENT_AND_TRIAL.md. Evidence, manifest/hashes, exact isolated patch checks and integrity under RRM/evidence/F00-STARTUP-M04B-0/. All29 prior requirement cells and M01-SF01 preserved. Runtime entry remains BLOCKED for identity/measurement/provenance/authority/truth/intervention/budget decisions. No deployment/rebuild/workflow action/restart/ROS query/flight performed or authorized. Return to PD review before any such action; M02B flight unauthorized.

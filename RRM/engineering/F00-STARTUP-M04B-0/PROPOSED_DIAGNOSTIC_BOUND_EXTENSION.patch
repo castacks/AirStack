@@ -1,0 +1,12 @@
+diff --git a/RRM/scripts/m02a_owned_client.py b/RRM/scripts/m02a_owned_client.py
+--- a/RRM/scripts/m02a_owned_client.py
++++ b/RRM/scripts/m02a_owned_client.py
+@@ -22,7 +22,7 @@
+     deadline = request['deadline_s']
+     if not isinstance(source, str) or len(source.encode()) > 65536:
+         raise ValueError('child source bound')
+-    if type(deadline) not in (int, float) or not 0 < deadline <= 12:
++    if type(deadline) not in (int, float) or not 0 < deadline <= 210:
+         raise ValueError('deadline bound')
+     started = time.monotonic()
+     started_wall = time.time_ns()

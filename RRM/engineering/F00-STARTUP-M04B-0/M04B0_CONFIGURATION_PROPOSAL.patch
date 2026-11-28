@@ -1,0 +1,34 @@
+diff --git a/osmo/workflows/airstack-live-replan-ore-proj.yaml b/osmo/workflows/airstack-live-replan-ore-proj.yaml
+--- a/osmo/workflows/airstack-live-replan-ore-proj.yaml
++++ b/osmo/workflows/airstack-live-replan-ore-proj.yaml
+@@ -34,10 +34,13 @@
+       command: ["bash"]
+       args: ["/usr/local/bin/entrypoint.sh"]
+       environment:
+-        AUTOLAUNCH: "true"
++        AUTOLAUNCH: "false"
+         ISAAC_SIM_LIVESTREAM: "true"
+         NUM_ROBOTS: "1"
+         AIRSTACK_BRANCH: "ore_proj"
++        AIRSTACK_STACK_ENTRY: "f00_m04b"
++        OSMO_AIRSTACK_UP: "false"
++        AIRSTACK_NO_IMAGE_BUILD: "1"
+         AIRSTACK_REPO_URL: "https://github.com/castacks/AirStack.git"
+         RRM_COSMOS_WORKER_URL: "http://{{host:cosmos-worker}}:8090"
+       credentials:
+diff --git a/stacks/full_default/launch/f00_m04b.launch.xml b/stacks/full_default/launch/f00_m04b.launch.xml
+new file mode 100644
+--- /dev/null
++++ b/stacks/full_default/launch/f00_m04b.launch.xml
+@@ -0,0 +1,11 @@
++<!-- M04B candidate only: requires separate PD execution approval.
++     180 seconds is an engineering budget proposal, not an approved operating limit.
++     The enclosing autonomy_bringup supplies robot_1 namespace and use_sim_time.
++     Include arguments remain in launch context through stack's bare interface include;
++     the interface's DeclareLaunchArgument defaults do not replace set values. -->
++<launch>
++  <include file="/root/AirStack/stacks/full_default/launch/stack.launch.xml">
++    <arg name="interface_defer_until_mavros_ready" value="true" />
++    <arg name="interface_startup_dependency_timeout_s" value="180.0" />
++  </include>
++</launch>

@@ -1,0 +1,10 @@
+{
+  "proposed_dependency_wait_s": "180.0",
+  "approval": "PROPOSED ONLY; PD approval required",
+  "native_guard_timeout_s_unchanged": "10.0",
+  "E1_container_to_MAVROS_heartbeat_docker_receipt_s": "134.119125171",
+  "E1_interface_launch_to_MAVROS_heartbeat_docker_receipt_s": "29.393777004",
+  "engineering_reserve_over_container_reference_s": "45.880874829",
+  "rationale": "180s diagnostic cap exceeds conservative retained E1 container-to-heartbeat reference134.119125171s by45.880874829s. Container reference includes pre-gate build/start overhead; not a measured gate latency or readiness upper bound. Does not prove State+ON_GROUND+providers meet this bound. Two episodes do not define a distribution or guarantee. No fixture value adopted. End-to-end governing requirement remains unverified.",
+  "E2_container_to_onboard_UDP_receipt_s": "110.036533457"
+}

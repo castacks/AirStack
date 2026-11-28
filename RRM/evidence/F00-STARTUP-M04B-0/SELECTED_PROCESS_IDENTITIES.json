@@ -1,0 +1,225 @@
+[
+  {
+    "pid": 1,
+    "cmdline": "/osmo/bin/osmo_exec -socketPath /osmo/data/socket/data.sock -userBinPath /osmo/usr/bin -commands bash -args /usr/local/bin/entrypoint.sh ",
+    "selected_environment": {
+      "AIRSTACK_BRANCH": "ore_proj",
+      "AUTOLAUNCH": "true",
+      "NUM_ROBOTS": "1",
+      "HOSTNAME": "bd3136cd8e5e432f-f0ef8a08b1784733"
+    }
+  },
+  {
+    "pid": 37776,
+    "cmdline": "sleep infinity ",
+    "selected_environment": {
+      "AUTOLAUNCH": "true",
+      "LAUNCH_PACKAGE": "desktop_bringup",
+      "AIRSTACK_STACK_ENTRY": "stack",
+      "HOSTNAME": "389949c1a1c5",
+      "AIRSTACK_STACK_DIR": "/root/AirStack/stacks/full_default"
+    }
+  },
+  {
+    "pid": 38332,
+    "cmdline": "bash -c Xvfb :99 -screen 0 1280x720x24 -ac +extension GLX +render -noreset 2>&1 | tee /tmp/xvfb.log ",
+    "selected_environment": {
+      "AUTOLAUNCH": "true",
+      "LAUNCH_PACKAGE": "desktop_bringup",
+      "AIRSTACK_STACK_ENTRY": "stack",
+      "HOSTNAME": "389949c1a1c5",
+      "AIRSTACK_STACK_DIR": "/root/AirStack/stacks/full_default"
+    }
+  },
+  {
+    "pid": 38757,
+    "cmdline": "-bash ",
+    "selected_environment": {
+      "AUTOLAUNCH": "true",
+      "LAUNCH_PACKAGE": "desktop_bringup",
+      "AIRSTACK_STACK_ENTRY": "stack",
+      "HOSTNAME": "389949c1a1c5",
+      "AIRSTACK_STACK_DIR": "/root/AirStack/stacks/full_default"
+    }
+  },
+  {
+    "pid": 38759,
+    "cmdline": "-bash ",
+    "selected_environment": {
+      "AUTOLAUNCH": "true",
+      "LAUNCH_PACKAGE": "desktop_bringup",
+      "AIRSTACK_STACK_ENTRY": "stack",
+      "HOSTNAME": "389949c1a1c5",
+      "AIRSTACK_STACK_DIR": "/root/AirStack/stacks/full_default"
+    }
+  },
+  {
+    "pid": 66439,
+    "cmdline": "/usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch desktop_bringup robot.launch.xml ",
+    "selected_environment": {
+      "AUTOLAUNCH": "true",
+      "ROBOT_NAME": "robot_1",
+      "LAUNCH_PACKAGE": "desktop_bringup",
+      "AIRSTACK_STACK_ENTRY": "stack",
+      "ROS_DOMAIN_ID": "1",
+      "HOSTNAME": "389949c1a1c5",
+      "AIRSTACK_STACK_DIR": "/root/AirStack/stacks/full_default"
+    }
+  },
+  {
+    "pid": 66505,
+    "cmdline": "/opt/ros/jazzy/lib/mavros/mavros_node --ros-args -r __ns:=/robot_1/interface -p use_sim_time:=True --params-file /tmp/launch_params_yu27wcvy --params-file /tmp/launch_params_w8xwz7m_ --params-file /tmp/launch_params_qc9zm4ki --params-file /tmp/launch_params_ezfd8o_7 --params-file /tmp/launch_params_c9sp7fjj --params-file /opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml --params-file /root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml ",
+    "selected_environment": {
+      "AUTOLAUNCH": "true",
+      "ROBOT_NAME": "robot_1",
+      "LAUNCH_PACKAGE": "desktop_bringup",
+      "AIRSTACK_STACK_ENTRY": "stack",
+      "ROS_DOMAIN_ID": "1",
+      "HOSTNAME": "389949c1a1c5",
+      "AIRSTACK_STACK_DIR": "/root/AirStack/stacks/full_default"
+    },
+    "loaded_files": [
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/libclass_loader.so",
+        "realpath": "/opt/ros/jazzy/lib/libclass_loader.so",
+        "bytes": 77056,
+        "sha256": "f240f46ee252b23817b44ea6f84c61c98eb4ee9854bbea6071817cca26916e59"
+      },
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/libmavros.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros.so",
+        "bytes": 1211528,
+        "sha256": "cacea2aa4bd8f817c341397eb20661fcf9db9910a8721efd20401ae0f4013486"
+      },
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/libmavros_extras_plugins.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_extras_plugins.so",
+        "bytes": 12509464,
+        "sha256": "82e43c635b1a546e342a9a16ed606627ba6b0fe95e8df64bda435460d327104f"
+      },
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/libmavros_msgs__rosidl_generator_c.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_msgs__rosidl_generator_c.so",
+        "bytes": 1775992,
+        "sha256": "4459d77e57f0783bcf909945e67acd0fcbc0cc570f1da3acedd904ad9622b1eb"
+      },
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_cpp.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_cpp.so",
+        "bytes": 473960,
+        "sha256": "1608c553dc14c3a29a4211eae86e174f405e22ab796b6fa1c8631095071c515e"
+      },
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_fastrtps_cpp.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_fastrtps_cpp.so",
+        "bytes": 1290336,
+        "sha256": "703b3ac08736e725de7b5d98152c7a76e576083dabdae56cc0220cd8ecb1c5b9"
+      },
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_introspection_cpp.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_introspection_cpp.so",
+        "bytes": 951144,
+        "sha256": "7d1032cbfccecab0dabf579fb71fee0e84df15525e17d3c247a5160d89159e26"
+      },
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/libmavros_plugins.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_plugins.so",
+        "bytes": 8416376,
+        "sha256": "a666c779bddad5461be246da24016badbaf8b27151e3acbe76efc56bc0bc28f1"
+      },
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/librclcpp.so",
+        "realpath": "/opt/ros/jazzy/lib/librclcpp.so",
+        "bytes": 2657992,
+        "sha256": "91e19c3e9901eeb94ee6ab4788b2cc60b1e95456b99ad6e582373761e173c923"
+      },
+      {
+        "path": "/proc/66505/root/opt/ros/jazzy/lib/librclcpp_action.so",
+        "realpath": "/opt/ros/jazzy/lib/librclcpp_action.so",
+        "bytes": 238432,
+        "sha256": "237786c138ab9e91b9817196fd297d86c226349778bdfd99c921cc43c4ebe6d9"
+      },
+      {
+        "path": "/proc/66505/root/usr/lib/x86_64-linux-gnu/libyaml-cpp.so.0.8.0",
+        "realpath": "/usr/lib/x86_64-linux-gnu/libyaml-cpp.so.0.8.0",
+        "bytes": 293688,
+        "sha256": "55749fdb0a78969cf15c67c326f9a506e67cace47aa8520c2ae137b9e6189e3b"
+      }
+    ],
+    "executable": {
+      "path": "/proc/66505/exe",
+      "realpath": "/opt/ros/jazzy/lib/mavros/mavros_node",
+      "bytes": 199568,
+      "sha256": "f9169b41f3759561205ca3443f9defbe5ee55203cc2e2aa71968e4f3e5c52c94"
+    }
+  },
+  {
+    "pid": 66506,
+    "cmdline": "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node --ros-args -r __ns:=/robot_1/interface -p use_sim_time:=True --params-file /tmp/launch_params_i4k_3oa5 -r ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff -r reset_integrators:=/robot_1/control/reset_integrators ",
+    "selected_environment": {
+      "AUTOLAUNCH": "true",
+      "ROBOT_NAME": "robot_1",
+      "LAUNCH_PACKAGE": "desktop_bringup",
+      "AIRSTACK_STACK_ENTRY": "stack",
+      "ROS_DOMAIN_ID": "1",
+      "HOSTNAME": "389949c1a1c5",
+      "AIRSTACK_STACK_DIR": "/root/AirStack/stacks/full_default"
+    },
+    "loaded_files": [
+      {
+        "path": "/proc/66506/root/opt/ros/jazzy/lib/libclass_loader.so",
+        "realpath": "/opt/ros/jazzy/lib/libclass_loader.so",
+        "bytes": 77056,
+        "sha256": "f240f46ee252b23817b44ea6f84c61c98eb4ee9854bbea6071817cca26916e59"
+      },
+      {
+        "path": "/proc/66506/root/opt/ros/jazzy/lib/libmavros_msgs__rosidl_generator_c.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_msgs__rosidl_generator_c.so",
+        "bytes": 1775992,
+        "sha256": "4459d77e57f0783bcf909945e67acd0fcbc0cc570f1da3acedd904ad9622b1eb"
+      },
+      {
+        "path": "/proc/66506/root/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_cpp.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_cpp.so",
+        "bytes": 473960,
+        "sha256": "1608c553dc14c3a29a4211eae86e174f405e22ab796b6fa1c8631095071c515e"
+      },
+      {
+        "path": "/proc/66506/root/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_fastrtps_cpp.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_fastrtps_cpp.so",
+        "bytes": 1290336,
+        "sha256": "703b3ac08736e725de7b5d98152c7a76e576083dabdae56cc0220cd8ecb1c5b9"
+      },
+      {
+        "path": "/proc/66506/root/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_introspection_cpp.so",
+        "realpath": "/opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_introspection_cpp.so",
+        "bytes": 951144,
+        "sha256": "7d1032cbfccecab0dabf579fb71fee0e84df15525e17d3c247a5160d89159e26"
+      },
+      {
+        "path": "/proc/66506/root/opt/ros/jazzy/lib/librclcpp.so",
+        "realpath": "/opt/ros/jazzy/lib/librclcpp.so",
+        "bytes": 2657992,
+        "sha256": "91e19c3e9901eeb94ee6ab4788b2cc60b1e95456b99ad6e582373761e173c923"
+      },
+      {
+        "path": "/proc/66506/root/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so",
+        "realpath": "/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so",
+        "bytes": 41140792,
+        "sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+      },
+      {
+        "path": "/proc/66506/root/usr/lib/x86_64-linux-gnu/libyaml-cpp.so.0.8.0",
+        "realpath": "/usr/lib/x86_64-linux-gnu/libyaml-cpp.so.0.8.0",
+        "bytes": 293688,
+        "sha256": "55749fdb0a78969cf15c67c326f9a506e67cace47aa8520c2ae137b9e6189e3b"
+      }
+    ],
+    "executable": {
+      "path": "/proc/66506/exe",
+      "realpath": "/root/AirStack/robot/ros_ws/build/robot_interface/robot_interface_node",
+      "bytes": 19653384,
+      "sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab"
+    }
+  }
+]

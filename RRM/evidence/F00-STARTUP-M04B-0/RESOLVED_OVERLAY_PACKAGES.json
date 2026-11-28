@@ -1,0 +1,91 @@
+{
+  "note": "Corrects naive observer-root absolute symlink checks in DEPENDENCY_FILES.json; desktop_bringup is present. No missing package inferred from the initial false file check.",
+  "records": [
+    {
+      "package": "desktop_bringup",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/desktop_bringup",
+      "container_path": "/root/AirStack/robot/ros_ws/install/desktop_bringup/share/desktop_bringup/package.xml",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/common/desktop_bringup/package.xml",
+      "sha256": "c392df2c42cc335026d331d48712eb7b8680e4e594c9b3677732a652066da6c4",
+      "bytes": 935,
+      "version": "0.0.0"
+    },
+    {
+      "package": "desktop_bringup",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/desktop_bringup",
+      "container_path": "/root/AirStack/robot/ros_ws/install/desktop_bringup/share/desktop_bringup/launch/robot.launch.xml",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/common/desktop_bringup/launch/robot.launch.xml",
+      "sha256": "959cad018ef1eb5ffbea6dd1a8fd08774ca7a1d7d59549c065405803f743ad3c",
+      "bytes": 1476,
+      "matches_protected_source": true
+    },
+    {
+      "package": "autonomy_bringup",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/autonomy_bringup",
+      "container_path": "/root/AirStack/robot/ros_ws/install/autonomy_bringup/share/autonomy_bringup/package.xml",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/autonomy_bringup/package.xml",
+      "sha256": "0d23bd962459000957638e0ecfecab5259121310292b52550aa6955500081f76",
+      "bytes": 896,
+      "version": "0.0.0"
+    },
+    {
+      "package": "autonomy_bringup",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/autonomy_bringup",
+      "container_path": "/root/AirStack/robot/ros_ws/install/autonomy_bringup/share/autonomy_bringup/launch/robot.launch.xml",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/autonomy_bringup/launch/robot.launch.xml",
+      "sha256": "d1f8bf418dc57b50bd6189e8b20ec026a8b744c7ab81363d97534b67728412c1",
+      "bytes": 3076
+    },
+    {
+      "package": "robot_interface",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/robot_interface",
+      "container_path": "/root/AirStack/robot/ros_ws/install/robot_interface/share/robot_interface/package.xml",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/interface/robot_interface/package.xml",
+      "sha256": "f1b73e579e7a8ac728165938d5f18f3922d5b5a36dc0b15b5ed41876c924864d",
+      "bytes": 1001,
+      "version": "0.0.0"
+    },
+    {
+      "package": "mavros_interface",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/mavros_interface",
+      "container_path": "/root/AirStack/robot/ros_ws/install/mavros_interface/share/mavros_interface/package.xml",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/interface/mavros_interface/package.xml",
+      "sha256": "ddc5a03a72185d6dbd53683fc1df466cae8e2490aec0736485e7bc8b0b9ff8af",
+      "bytes": 1381,
+      "version": "0.0.0"
+    },
+    {
+      "package": "interface_bringup",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/interface_bringup",
+      "container_path": "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/package.xml",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/interface/interface_bringup/package.xml",
+      "sha256": "c96bc48b5299c38f48aad956d0926e15dc64a1ff14b709359ab0bbfe11d45604",
+      "bytes": 686,
+      "version": "0.0.0"
+    },
+    {
+      "package": "interface_bringup",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/interface_bringup",
+      "container_path": "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/launch/interface.launch.py",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py",
+      "sha256": "02e53a230046eedd05dd7a9b4edb71b17896fea6eae79d736545fd840e15ffd2",
+      "bytes": 5963
+    },
+    {
+      "package": "interface_bringup",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/interface_bringup",
+      "container_path": "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/launch/mavros_px4.launch.xml",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/interface/interface_bringup/launch/mavros_px4.launch.xml",
+      "sha256": "e15e14ef8ae703fef7381dac1bca4b6e051857995fe94c0405c51e540aaf2fed",
+      "bytes": 1915
+    },
+    {
+      "package": "interface_bringup",
+      "ament_prefix": "/root/AirStack/robot/ros_ws/install/interface_bringup",
+      "container_path": "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml",
+      "resolved_observer_path": "/proc/37776/root/root/AirStack/robot/ros_ws/src/interface/interface_bringup/config/px4_config.yaml",
+      "sha256": "74ea843ca1949dc7244e91e8beb3cf4116f87d9587d90c518ea21f8536b2f60c",
+      "bytes": 8837
+    }
+  ]
+}

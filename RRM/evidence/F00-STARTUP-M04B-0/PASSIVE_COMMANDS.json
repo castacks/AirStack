@@ -1,0 +1,104 @@
+[
+  {
+    "label": "robot-metadata",
+    "argv": [
+      "docker",
+      "inspect",
+      "--format",
+      "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"ConfigImage\":{{json .Config.Image}},\"State\":{{json .State}},\"Cmd\":{{json .Config.Cmd}},\"Entrypoint\":{{json .Config.Entrypoint}},\"Mounts\":{{json .Mounts}},\"Labels\":{{json .Config.Labels}},\"NetworkMode\":{{json .HostConfig.NetworkMode}}}",
+      "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb"
+    ],
+    "started_utc": "2026-11-28T21:10:34.617938+00:00",
+    "finished_utc": "2026-11-28T21:10:34.645793+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "010cd88e7291a3bd048f1432aad8c3b95d482ed855b198f757bad11e81277db8",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timeout_s": 8,
+    "per_stream_limit_bytes": 262144
+  },
+  {
+    "label": "daemon",
+    "argv": [
+      "docker",
+      "info",
+      "--format",
+      "{\"Name\":{{json .Name}},\"ID\":{{json .ID}},\"DockerRootDir\":{{json .DockerRootDir}}}"
+    ],
+    "started_utc": "2026-11-28T21:10:34.645915+00:00",
+    "finished_utc": "2026-11-28T21:10:34.707963+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "0f11f26b17381304216bff55851ea5a1817a0c8b047bd098b0b211b061f2e2b4",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timeout_s": 8,
+    "per_stream_limit_bytes": 262144
+  },
+  {
+    "label": "isaac-metadata",
+    "argv": [
+      "docker",
+      "inspect",
+      "--format",
+      "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{{json .State}}}",
+      "8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524"
+    ],
+    "started_utc": "2026-11-28T21:10:34.708006+00:00",
+    "finished_utc": "2026-11-28T21:10:34.734426+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "5ed8b96352d3f6e090e0957c7b8e4fa0ce5b711d9ba380455a0083c6d917c574",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timeout_s": 8,
+    "per_stream_limit_bytes": 262144
+  },
+  {
+    "label": "gcs-metadata",
+    "argv": [
+      "docker",
+      "inspect",
+      "--format",
+      "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{{json .State}}}",
+      "e47c2d184327135730ef94631b499d4fc415c9ddd26c21210859304b0b8c9b08"
+    ],
+    "started_utc": "2026-11-28T21:10:34.734466+00:00",
+    "finished_utc": "2026-11-28T21:10:34.764047+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "bcdcd023e5075d0792737b3ab72ff9df71730bc020f57a6f9381d8b92618c3bb",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timeout_s": 8,
+    "per_stream_limit_bytes": 262144
+  },
+  {
+    "label": "robot-image",
+    "argv": [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{\"Id\":{{json .Id}},\"RepoTags\":{{json .RepoTags}},\"RepoDigests\":{{json .RepoDigests}},\"Created\":{{json .Created}}}",
+      "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33"
+    ],
+    "started_utc": "2026-11-28T21:10:34.764092+00:00",
+    "finished_utc": "2026-11-28T21:10:34.790199+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "59b1ac57000974436f95157b3e6fad11dde940e26c0600f2c003a442dbfd8e17",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timeout_s": 8,
+    "per_stream_limit_bytes": 262144
+  },
+  {
+    "label": "robot-processes",
+    "argv": [
+      "docker",
+      "top",
+      "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+      "-eo",
+      "pid,ppid,comm"
+    ],
+    "started_utc": "2026-11-28T21:10:34.790242+00:00",
+    "finished_utc": "2026-11-28T21:10:34.835679+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "c90e627e0a0071978498ee74e2b6cb7670039966a3e75714f421e5376af086d1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timeout_s": 8,
+    "per_stream_limit_bytes": 262144
+  }
+]

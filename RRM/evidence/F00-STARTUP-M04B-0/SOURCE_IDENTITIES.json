@@ -1,0 +1,92 @@
+[
+  {
+    "path": "/root/AirStack/osmo/workspace/entrypoint.sh",
+    "realpath": "/root/AirStack/osmo/workspace/entrypoint.sh",
+    "bytes": 15544,
+    "sha256": "d5898b779ffd16ab713bf8a3ab5fd46cd72ced66befd19558112497fe8a771ce"
+  },
+  {
+    "path": "/root/AirStack/osmo/workflows/airstack-live-replan-ore-proj.yaml",
+    "realpath": "/root/AirStack/osmo/workflows/airstack-live-replan-ore-proj.yaml",
+    "bytes": 3425,
+    "sha256": "7914a0968594f49e053c0693b439bc334e3c078df77255a62c321870016cdba1"
+  },
+  {
+    "path": "/root/AirStack/airstack.sh",
+    "realpath": "/root/AirStack/airstack.sh",
+    "bytes": 112596,
+    "sha256": "a371375b9a0e806e9eb6b5704021b929bcda1beae6446be498941a0a3cc270d9"
+  },
+  {
+    "path": "/root/AirStack/.airstack/modules/config.sh",
+    "realpath": "/root/AirStack/.airstack/modules/config.sh",
+    "bytes": 6123,
+    "sha256": "f0c99fe84e308f2d2357b191062edd65e508a89c8c94fce436702eacf17bf9e5"
+  },
+  {
+    "path": "/root/AirStack/robot/docker/docker-compose.yaml",
+    "realpath": "/root/AirStack/robot/docker/docker-compose.yaml",
+    "bytes": 14012,
+    "sha256": "f11af365baae3b9ea638dc1f2c4ce2ab325d6de550f7b39574d4e863b36c79d0"
+  },
+  {
+    "path": "/root/AirStack/robot/docker/robot-base-docker-compose.yaml",
+    "realpath": "/root/AirStack/robot/docker/robot-base-docker-compose.yaml",
+    "bytes": 2908,
+    "sha256": "c7f4c0ebbd39011e06c3cfb7fb94b0ee411f5752ae493eea458a9d5fa86753ac"
+  },
+  {
+    "path": "/root/AirStack/robot/docker/.bashrc",
+    "realpath": "/root/AirStack/robot/docker/.bashrc",
+    "bytes": 13895,
+    "sha256": "53de32ca0fa6ca627dd2ed78e86671e6777c40a02e309caa750d3275ca44769e"
+  },
+  {
+    "path": "/root/AirStack/common/ros_packages/desktop_bringup/launch/robot.launch.xml",
+    "realpath": "/root/AirStack/common/ros_packages/desktop_bringup/launch/robot.launch.xml",
+    "bytes": 1476,
+    "sha256": "959cad018ef1eb5ffbea6dd1a8fd08774ca7a1d7d59549c065405803f743ad3c"
+  },
+  {
+    "path": "/root/AirStack/robot/ros_ws/src/autonomy_bringup/launch/robot.launch.xml",
+    "realpath": "/root/AirStack/robot/ros_ws/src/autonomy_bringup/launch/robot.launch.xml",
+    "bytes": 3076,
+    "sha256": "d1f8bf418dc57b50bd6189e8b20ec026a8b744c7ab81363d97534b67728412c1"
+  },
+  {
+    "path": "/root/AirStack/stacks/full_default/launch/stack.launch.xml",
+    "realpath": "/root/AirStack/stacks/full_default/launch/stack.launch.xml",
+    "bytes": 7814,
+    "sha256": "5e32c0437b9225a40b84df2b479b4d4528993384efbbe195be12a66e8aa6aeef"
+  },
+  {
+    "path": "/root/AirStack/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py",
+    "realpath": "/root/AirStack/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py",
+    "bytes": 5963,
+    "sha256": "02e53a230046eedd05dd7a9b4edb71b17896fea6eae79d736545fd840e15ffd2"
+  },
+  {
+    "path": "/root/AirStack/robot/ros_ws/src/interface/interface_bringup/launch/mavros_px4.launch.xml",
+    "realpath": "/root/AirStack/robot/ros_ws/src/interface/interface_bringup/launch/mavros_px4.launch.xml",
+    "bytes": 1915,
+    "sha256": "e15e14ef8ae703fef7381dac1bca4b6e051857995fe94c0405c51e540aaf2fed"
+  },
+  {
+    "path": "/root/AirStack/robot/ros_ws/src/interface/mavros_interface/include/mavros_interface/px4_actuation_guard.hpp",
+    "realpath": "/root/AirStack/robot/ros_ws/src/interface/mavros_interface/include/mavros_interface/px4_actuation_guard.hpp",
+    "bytes": 9493,
+    "sha256": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2"
+  },
+  {
+    "path": "/root/AirStack/RRM/scripts/m02a_owned_client.py",
+    "realpath": "/root/AirStack/RRM/scripts/m02a_owned_client.py",
+    "bytes": 5213,
+    "sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa"
+  },
+  {
+    "path": "/usr/local/bin/entrypoint.sh",
+    "realpath": "/usr/local/bin/entrypoint.sh",
+    "bytes": 15544,
+    "sha256": "d5898b779ffd16ab713bf8a3ab5fd46cd72ced66befd19558112497fe8a771ce"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "received_date_utc": "2026-11-28",
+  "workflow_id": "UNVERIFIED \u2014 PD/OSMO metadata required",
+  "submitted_specification_revision": "UNVERIFIED \u2014 PD/OSMO metadata required",
+  "outer_workspace_image_digest": "UNVERIFIED \u2014 PD/OSMO metadata required",
+  "directive": "Continue offline readiness preparation; identity gap remains deployment entry condition; no deployment/rebuild/workflow action/restart/flight"
+}

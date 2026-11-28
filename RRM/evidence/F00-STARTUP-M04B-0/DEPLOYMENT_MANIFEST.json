@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-28T21:18:39.762947+00:00",
+  "branch": "ore_proj",
+  "base_commit": "897adda5f6d53b77971d3fffd6a6a9d05a811c2a",
+  "workflow_id": "UNVERIFIED \u2014 PD/OSMO metadata required",
+  "submitted_specification_revision": "UNVERIFIED \u2014 PD/OSMO metadata required",
+  "outer_workspace_image_digest": "UNVERIFIED \u2014 PD/OSMO metadata required",
+  "accepted_source_patch": {
+    "path": "RRM/engineering/F00-STARTUP-M04A/M04A_REVIEW_CORRECTION.patch",
+    "sha256": "6b1dcda9270a8c9bd28bd2b8d378f43a5368d1576a871b47ea2208a41a1a6ad3",
+    "bytes": 10623
+  },
+  "configuration_patch": {
+    "path": "RRM/engineering/F00-STARTUP-M04B-0/M04B0_CONFIGURATION_PROPOSAL.patch",
+    "sha256": "cd8b4bf941a5cdcd18714e38b38291870b23386cf0a1ab5b19f2140e55729f7e",
+    "bytes": 1648
+  },
+  "qualified_supervisor": {
+    "path": "RRM/scripts/m02a_owned_client.py",
+    "sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+    "bytes": 5213
+  },
+  "unapproved_diagnostic_bound_extension": {
+    "path": "RRM/engineering/F00-STARTUP-M04B-0/PROPOSED_DIAGNOSTIC_BOUND_EXTENSION.patch",
+    "sha256": "e5b773e92b4cf04c57d2ff9ddae3506ad65120327ebee1b2ea8d9ffcfa505648",
+    "bytes": 584
+  },
+  "proposed_dependency_wait_s": 180.0,
+  "unchanged_native_guard_timeout_s": 10.0,
+  "image_rebuild": "No missing functional dependency shown in identified cached image; fresh workflow content equivalence still required",
+  "protected_application": false,
+  "deployment": false,
+  "workflow_actions": 0,
+  "SUT_ROS_queries": 0,
+  "new_containers": 0,
+  "proposed_targets": [
+    {
+      "path": "RRM/engineering/F00-STARTUP-M04B-0/proposal/osmo/workflows/airstack-live-replan-ore-proj.yaml",
+      "sha256": "569546c6683509dd3d65c1dc3ccb644511f168bd5e5d93b49b44193b4eb66641",
+      "bytes": 3538
+    },
+    {
+      "path": "RRM/engineering/F00-STARTUP-M04B-0/proposal/stacks/full_default/launch/f00_m04b.launch.xml",
+      "sha256": "3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe",
+      "bytes": 653
+    }
+  ],
+  "artifact_identity_evidence": "Reuse accepted M04A BUILD_MANIFEST.json and passive M04B-0 image/overlay/loaded-file evidence; no new build performed"
+}
