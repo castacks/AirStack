@@ -1,0 +1,173 @@
+# RRM-C001-F00-M02-R1
+## First Controlled SIL Observation — Authorization Closure
+
+**Project:** RRM-C001-F00 Software Verification and Validation  
+**Assigned engineer:** Codex  
+**Technical direction:** ChatGPT — Systems Engineering and V&V  
+**Repository:** `castacks/AirStack`  
+**Branch:** `ore_proj`  
+**Expected starting commit:** `bdbf46fc363e02f9253cd7c650c55916753b8efb`  
+**Priority:** High  
+**Authorization:** Offline investigation and passive inspection only. No new live runtime interaction is authorized by this directive.
+
+## 1. Mission
+
+Close the specific technical and operational gaps preventing the first controlled, read-only F00 SIL observation.
+
+The intended observation will examine the existing F00 software in its AirStack/PX4/ROS 2 simulation environment to establish actual interface connectivity, sensor registration, clock behavior, and software state.
+
+The immediate verification targets are:
+
+- SIL-02 — Interface connectivity.
+- SIL-03 — Sensor and clock integrity.
+- Selected grounded SIL-04 readiness observations, where non-actuating and supported.
+
+Do not execute takeoff, hover, landing, trajectory commands, or fault-injection tests.
+
+This task must produce an actionable authorization decision, not another broad readiness report.
+
+## 2. Repository and existing work
+
+Before proceeding:
+
+1. Confirm `ore_proj` and actual HEAD.
+2. Check working-tree status.
+3. Preserve all seven previously identified untracked M04B-2 files.
+4. Review:
+   - `RRM/ROADMAP_MANDATE.md`
+   - `RRM/PROJECT_STATUS.md`
+   - `RRM/handoffs/F00_SIL_M02_HANDOFF.md`
+   - `RRM/engineering/F00-SIL-M02/M02_SUT_CONFIGURATION.md`
+   - `RRM/engineering/F00-SIL-M02/M02_EXECUTION_ARCHITECTURE.md`
+   - `RRM/engineering/F00-SIL-M02/M02_EXECUTION_AUTHORIZATION_REQUEST.md`
+
+Reuse existing evidence and procedures. Do not repeat completed M01/M02 work.
+
+If the repository differs from the expected baseline, identify the discrepancy before changing files.
+
+## 3. R1-A — Establish the actual OSMO runtime identity
+
+Using already available passive evidence and authorized read-only metadata sources, determine:
+
+- OSMO workspace and run identifiers.
+- Owning user or operational role.
+- Relevant robot and Isaac container identities.
+- ROS domain and namespace.
+- Runtime image identifiers.
+- Associated F00 executable identities.
+- Whether the observed resources belong to the intended prospective F00 SUT.
+
+Distinguish verified identities from inferred or historical references.
+
+Do not assume that an existing container is authorized for intervention merely because it is running.
+
+If live metadata queries would interact with an active runtime, list the exact proposed query and obtain authorization first.
+
+## 4. R1-B — Verify containment and stop-control design
+
+Determine the actual OSMO-supported termination and containment procedure for the designated SIL resources.
+
+Identify:
+
+1. Who has authority to stop the run.
+2. Which OSMO control or supported API is applicable.
+3. Which resources would be affected.
+4. Whether stopping the run could affect unrelated workloads.
+5. How a failed observation would be terminated.
+6. How completion and resource cleanup would be verified.
+
+Do not substitute the historical direct-Docker pause-first procedure for the current OSMO control model.
+
+Do not execute stop, pause, restart, cleanup, or termination commands.
+
+If a stop-control demonstration is required before runtime authorization, identify the smallest safe way to conduct that demonstration in a separately authorized isolated test resource.
+
+## 5. R1-C — Establish physical exclusion
+
+Determine whether the prospective SIL configuration can reach physical actuators, external flight controllers, or real vehicles.
+
+Review available evidence for:
+
+- PX4 SITL versus physical PX4 connections.
+- MAVLink transport destinations.
+- MAVROS endpoints.
+- Serial and USB device exposure.
+- Network routing to external flight-control systems.
+- DDS command and service bridges.
+- Simulator and vehicle identity.
+- Any device passthrough or privileged runtime configuration.
+
+Classify each relevant path:
+
+- Verified simulation-only.
+- Verified physically connected.
+- Unverified.
+
+Do not infer physical isolation solely from a container name or the presence of PX4 SITL.
+
+If physical exclusion cannot be established, keep live observation blocked and specify the missing evidence.
+
+## 6. R1-D — Define the bounded observation
+
+Prepare one minimal, reproducible observation session.
+
+The proposed session must be:
+
+- Read-only.
+- Time-bounded.
+- Scoped to the designated F00 SUT.
+- Non-actuating.
+- Free of lifecycle changes.
+- Supported by the actual runtime architecture.
+
+Specify the exact commands or APIs needed to observe:
+
+**SIL-02 — Interfaces**
+
+- Relevant ROS 2 nodes.
+- Required topics and services.
+- MAVROS/PX4 interface status.
+- Available heartbeat or connection-state evidence.
+
+**SIL-03 — Sensors and clocks**
+
+- `/clock` availability and behavior.
+- Relevant sensor topics and message types.
+- Timestamp progression.
+- Applicable TF/frame registration.
+- Available simulator truth references.
+
+**Grounded SIL-04 observations**
+
+- Available software readiness indicators.
+- Observable safety state.
+- Existing non-actuating health signals.
+
+Do not publish messages, call vehicle-control services, change parameters, arm, disarm, or issue mode changes.
+
+Avoid broad ROS graph or log queries that could overload the active system.
+
+Specify an observation time limit and bounded data volume.
+
+## 7. R1-E — Define evidence and verification outcomes
+
+For each observation, identify:
+
+- Requirement or interface contract.
+- Observation command.
+- Expected output.
+- Evidence file.
+- Timestamp and runtime identity.
+- Analysis method.
+- Interpretation limitations.
+
+Distinguish:
+
+**Observed connectivity** from **verified requirement compliance**.
+
+A visible topic or connected MAVROS endpoint does not by itself establish that the F00 software satisfies the corresponding requirement.
+
+Use the existing RRM evidence capture and analysis utilities wherever possible.
+
+Do not fabricate acceptance thresholds.
+

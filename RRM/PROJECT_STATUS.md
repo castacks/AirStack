@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-28 UTC; author Codex. Current M02 preparation complete for PD review under the new RRM-C001-F00 M02 Execution Directive. Expected/actual starting HEAD65e10542f58ce69d74be6be85023e7733ec0175f; five required configuration/architecture/test/authorization/disposition documents and handoff prepared. Seven bounded passive metadata reads confirm retained SUT identities;32 pure offline tests PASS. No live ROS client/SUT startup/control/deployment/stop. First read-only session remains BLOCKED on actual OSMO run identity, verified stop/containment/operator/authority/physical-exclusion inputs and explicit release. All29 mappings/SF01 and seven untracked M04B-2 files preserved; phase roadmap unchanged.
+Status snapshot: 2026-11-28 UTC; author Codex. M02-R1 authorization-closure review complete for PD review; expected/actual starting HEAD bdbf46fc363e02f9253cd7c650c55916753b8efb. First live observation remains BLOCKED: authenticated OSMO run/owner/spec/outer-image association, intervention scope/access/cleanup and physical-exclusion/exclusive-authority evidence are missing. R1 used retained evidence and static source only; zero new live queries or runtime actions. The focused decision lists exact PD inputs, proposed metadata queries and named-topic/per-node observation APIs; final narrowed source/sensor/TF binding is still required before release. All29 mappings, SF01, qualification limits, historical records and seven untracked files preserved.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | Existing F00 implementation and its conditionally designated AirStack SUT; original frozen F00 remains CLOSED / FROZEN / QUALIFICATION BLOCKED; successor qualification and historical equivalence unestablished |
 | Repository / branch | castacks/AirStack / ore_proj |
 | Current milestone | M02 — Controlled F00 SIL Integration and Initial Verification: preparation complete in containing local commit; all new SIL-01..06 runtime verdicts NOT TESTED; first live session BLOCKED |
-| Current gate | PD review of M02_EXECUTION_AUTHORIZATION_REQUEST.md. No live diagnostics/exec/start/stop/build/parameter/control authority granted by current directive; independent readiness/stop and flight reviews still required |
-| Last completed milestone | This containing M02 preparation commit; prior roadmap/history audit65e10542f58ce69d74be6be85023e7733ec0175f and earlier component qualifications remain historical, not system acceptance |
-| Last local commit (full SHA verified at snapshot preparation) | 65e10542f58ce69d74be6be85023e7733ec0175f (M02 preparation parent; completion is containing commit) |
+| Current gate | PD review of F00-SIL-M02-R1/M02_R1_AUTHORIZATION_DECISION.md and prior M02_EXECUTION_AUTHORIZATION_REQUEST.md. No live diagnostics/exec/start/stop/build/parameter/control authority granted by current directive; independent readiness/stop and flight reviews still required |
+| Last completed milestone | M02 preparation bdbf46fc363e02f9253cd7c650c55916753b8efb; current containing commit completes offline R1 authorization review only, not SIL execution |
+| Last local commit (full SHA verified at snapshot preparation) | bdbf46fc363e02f9253cd7c650c55916753b8efb (M02-R1 parent; R1 completion is containing commit) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,27 @@ Status snapshot: 2026-11-28 UTC; author Codex. Current M02 preparation complete 
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; focused RRM/engineering/F00-SIL-M02 package, direct offline/passive evidence, handoff and PROJECT_STATUS local commit only |
+| Remote synchronization | No push/fetch/remote changes; current R1 decision/static evidence and PROJECT_STATUS local commit only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | Identified actual F00/ROS/PX4/Isaac bytes/config with claim-specific unknowns; prepared bounded state/graph/sensor observations and new SIL-01..06 cards; mapped AUT17/AUT16 and original29 criteria; no new guard/deployment platform |
+| Current engineering activity | Offline R1 closure decision: retained identity assessment, OSMO intervention scope, physical/DDS/GCS paths and exact bounded observation APIs. No new runtime queries or guard/deployment platform |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | CFG-F00-M02-OBS-01 identifies unchanged existing prospective SUT. Accepted M04A candidate is separate CFG-F00-M02-START-01, not deployed. Current preparation grants no protected change/build/start; experimental180s/native10s limits unchanged |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | Latest M02 directive supersedes prior audit-only task scope for preparation: repository/config/passive inspection, offline validation and procedure/request preparation only. No live ROS/exec/resource lifecycle/control, HIL or physical/flight authority |
+| D5 — Engineering scope | Latest M02-R1 directive permits offline investigation and passive inspection only, with no new live runtime interaction. Live metadata queries require explicit prior authorization. No live ROS/exec/resource lifecycle/control, HIL or physical/flight authority |
 | Primary finding | Source starts MAVROS and native interface without readiness dependency. E1 PX4 birth21.62s after interface; heartbeat19.276162179s after deadline error. Native latch is intended fail-closed; E2 causality consistent but unproved. Proposed gate defers new interface construction under explicit budget |
 | Next action | PD supplies actual OSMO run/spec/outer digest and workspace/owner association plus verified stop/containment/authority/physical-exclusion evidence; explicitly release one bounded existing-SUT read-only session before any live activity |
 | Remaining approvals | M02 Decision A read-only clients/transport/output after entry verification; separate Decision B protected correction/build/fresh startup and grounded stop demonstration; later separate SIL-05 flight/SIL-06 trajectory authority. No physical/HIL |
-| Last update evidence | RRM/engineering/F00-SIL-M02/; RRM/evidence/F00-SIL-M02/; RRM/handoffs/F00_SIL_M02_HANDOFF.md; archived M02_EXECUTION_DIRECTIVE.txt |
+| Last update evidence | RRM/engineering/F00-SIL-M02-R1/M02_R1_AUTHORIZATION_DECISION.md; RRM/evidence/F00-SIL-M02-R1/; prior M02 package/handoff retained |
 
-## M02 preparation current status
+## M02-R1 current authorization decision
+
+See [M02_R1_AUTHORIZATION_DECISION.md](engineering/F00-SIL-M02-R1/M02_R1_AUTHORIZATION_DECISION.md). R1-A/B/C remain BLOCKED. Local identities are verified historical observations, not authenticated OSMO run identity or fresh vehicle state. The supported source-documented intervention is PD workflow cancellation; actual affected tasks, unrelated consumers, entitlement and completion/cleanup evidence remain unverified. Docker pause-first is not active procedure. Privileged devices, UDP networking, bidirectional GCS control-service routing and action-relay capability prevent a physical-exclusion or exclusive-authority claim. No physically connected path is demonstrated by the retained records; absence is not proof of isolation.
+
+R1-D/E provide exact scoped APIs, bounds, evidence contracts and limitations for one proposed session. Existing recorder whole-graph snapshots must be narrowed before release; sensor/TF names and final sources/hashes must be prebound and offline-checked. No new helper runtime qualification or stop demonstration is claimed. PD must provide authenticated run/spec/backend records and operational containment evidence, then explicitly release initial state acquisition and diagnostic transport/outputs. No current ROS/OSMO/Docker/process query, cancellation, launch, hardware or control action occurred. All six SIL runtime verdicts remain NOT TESTED; M02B flight remains unauthorized. The unchanged native10s/experimental180s and M01-SF01 disposition carry forward. Focused offline integrity results are in evidence/F00-SIL-M02-R1/M02_R1_OFFLINE_VALIDATION.json; prior32 tests were reused as historical results, not rerun.
+
+## Historical M02 preparation status
 
 Current directive authorizes preparation/passive inspection/offline tests only; source and execution decisions are separated. Seven untracked M04B-2 files were inspected without execution: six historical metadata records reusable with their limits, old WIP plan needs current-M02 correction. All remain untouched/untracked, not incorporated as qualified runtime evidence. No actual OSMO ID came from them. Five required documents, minimal prepared observer requests, handoff and evidence are under F00-SIL-M02; phase roadmap unchanged.
 

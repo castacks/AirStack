@@ -1,0 +1,128 @@
+{
+  "time_utc": "2026-11-28T23:14:18.816395+00:00",
+  "baseline": "bdbf46fc363e02f9253cd7c650c55916753b8efb",
+  "head_at_check": "bdbf46fc363e02f9253cd7c650c55916753b8efb",
+  "checks": {
+    "branch_and_expected_baseline_ancestry": "PASS",
+    "all_1871_protected_paths_content_modes_links": "PASS",
+    "all_prior_RRM_records_and_roadmap_unchanged": "PASS",
+    "seven_M04B2_files_preserved_untracked": "PASS",
+    "original_29_requirement_rows_exact_bytes_preserved": "PASS",
+    "R1_A_to_E_decision_contracts_and_status_consistent": "PASS",
+    "static_source_claims_pinned_not_runtime_verification": "PASS",
+    "change_scope": "PASS"
+  },
+  "protected_paths": 1871,
+  "original_requirement_rows": 29,
+  "source_evidence": {
+    ".airstack/modules/osmo.sh": {
+      "sha256": "855ec9caefabf1a0b9938c2f19c9c63c3a1cdac561cc3b1feaec4d85557eb6a2",
+      "matches": [
+        {
+          "line": 699,
+          "text": "    osmo workflow cancel \"$wf\""
+        }
+      ]
+    },
+    "robot/ros_ws/src/autonomy_bringup/config/dds_router.yaml": {
+      "sha256": "5c24910d240a733c32e7b8aa96838697564ed066dda5ae03e682ce295e57a7a4",
+      "matches": [
+        {
+          "line": 51,
+          "text": "  - name: \"rq/$(env ROBOT_NAME)/interface/robot_commandRequest\""
+        }
+      ]
+    },
+    "common/fastdds.xml": {
+      "sha256": "70561d8b76dad39595298057dff5febdf8fd4ea703f3565561ebcc78f2fc941c",
+      "matches": [
+        {
+          "line": 7,
+          "text": "            <type>UDPv4</type>"
+        }
+      ]
+    },
+    "gcs/ros_ws/src/action_relay/action_relay/relay_node.py": {
+      "sha256": "7a655449c34976b1a66a12c79c844555c6cda31d0f981bf82aba01b9a47be330",
+      "matches": [
+        {
+          "line": 14,
+          "text": "    sends via ActionClient  --------------------+"
+        },
+        {
+          "line": 29,
+          "text": "from rclpy.action import ActionClient"
+        },
+        {
+          "line": 230,
+          "text": "    client = ActionClient(nodeN, action_type, topic)"
+        },
+        {
+          "line": 319,
+          "text": "                        # to avoid racing the rcl ActionClient."
+        }
+      ]
+    },
+    "osmo/workflows/airstack-live-replan-ore-proj.yaml": {
+      "sha256": "7914a0968594f49e053c0693b439bc334e3c078df77255a62c321870016cdba1",
+      "matches": [
+        {
+          "line": 9,
+          "text": "#     see osmo/cosmos-worker/README.md for provenance and activation limits."
+        },
+        {
+          "line": 42,
+          "text": "        RRM_COSMOS_WORKER_URL: \"http://{{host:cosmos-worker}}:8090\""
+        },
+        {
+          "line": 52,
+          "text": "    - name: cosmos-worker"
+        },
+        {
+          "line": 53,
+          "text": "      resource: cosmos-worker-gpu"
+        },
+        {
+          "line": 54,
+          "text": "      image: airlab-docker.andrew.cmu.edu/airstack/airstack-rrm-cosmos-worker@sha256:8ffbf30a140d3565d8c95510aeb0f9762fe6566cfcae39cc1b3f0b9e146cbe52"
+        },
+        {
+          "line": 84,
+          "text": "    cosmos-worker-gpu:"
+        }
+      ]
+    },
+    "robot/ros_ws/src/interface/interface_bringup/launch/mavros_px4.launch.xml": {
+      "sha256": "e15e14ef8ae703fef7381dac1bca4b6e051857995fe94c0405c51e540aaf2fed",
+      "matches": [
+        {
+          "line": 8,
+          "text": "  <arg name=\"fcu_url\" default=\"/dev/ttyACM0:57600\""
+        }
+      ]
+    },
+    "simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py": {
+      "sha256": "6170c2737bf5ea3008a4c709aefa3b5e4ce4107fb3a7af1fef021de2e3bd43d5",
+      "matches": [
+        {
+          "line": 45,
+          "text": "                \"prim\": \"/World/base_link\","
+        }
+      ]
+    },
+    "simulation/isaac-sim/launch_scripts/pegasus_app.py": {
+      "sha256": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+      "matches": [
+        {
+          "line": 308,
+          "text": "        lidar_topic_name=\"point_cloud_raw\","
+        }
+      ]
+    }
+  },
+  "live_runtime_queries": 0,
+  "runtime_actions": 0,
+  "new_ROS_tests": 0,
+  "session_entry": "BLOCKED",
+  "limitations": "Static integrity/decision checks only; no current state, OSMO entitlement, physical exclusion, source-bound observer execution or independent qualification verified."
+}

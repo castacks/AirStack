@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "RRM/evidence/F00-SIL-M02-R1/M02_R1_CHECK_OFFLINE.py"
+  ],
+  "cwd": "/root/AirStack",
+  "exit_code": 0,
+  "scope": "Static filesystem and local Git only; no runtime query"
+}
