@@ -1,0 +1,14 @@
+{
+  "case": "stale",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/rrm/scripts/m04a_ros_fixtures.py",
+    "stale"
+  ],
+  "started_utc": "2026-11-28T20:45:26.925725+00:00",
+  "finished_utc": "2026-11-28T20:45:31.326399+00:00",
+  "timeout_s": 15,
+  "exit_code": 0,
+  "output_bytes": 1681
+}

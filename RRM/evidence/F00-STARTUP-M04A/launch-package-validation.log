@@ -1,0 +1,38 @@
+interface_bringup
+SYNTAX_OK /rrm/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py
+SYNTAX_OK /rrm/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/scripts/wait_for_mavros.py
+Traceback (most recent call last):
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/launch/launch_description_sources/any_launch_file_utilities.py", line 58, in get_launch_description_from_any_launch_file
+    return loader(launch_file_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/launch/launch_description_sources/python_launch_file_utilities.py", line 66, in get_launch_description_from_python_launch_file
+    launch_file_module = load_python_launch_file_as_module(python_launch_file_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/launch/launch_description_sources/python_launch_file_utilities.py", line 41, in load_python_launch_file_as_module
+    loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/rrm/evidence/F00-STARTUP-M04A/install/interface_bringup/share/interface_bringup/launch/interface.launch.py", line 20, in <module>
+    from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, OpaqueFunction, RegisterEventHandler, LogError
+ImportError: cannot import name 'LogError' from 'launch.actions' (/opt/ros/jazzy/lib/python3.12/site-packages/launch/actions/__init__.py)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/ros/jazzy/bin/ros2", line 33, in <module>
+    sys.exit(load_entry_point('ros2cli==0.32.14', 'console_scripts', 'ros2')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/ros2cli/cli.py", line 91, in main
+    rc = extension.main(parser=parser, args=args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/ros2launch/command/launch.py", line 170, in main
+    return print_arguments_of_launch_file(launch_file_path=path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/ros2launch/api/api.py", line 123, in print_arguments_of_launch_file
+    launch_description = get_launch_description_from_any_launch_file(launch_file_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/launch/launch_description_sources/any_launch_file_utilities.py", line 61, in get_launch_description_from_any_launch_file
+    raise InvalidLaunchFileError(extension, likely_errors=exceptions)
+launch.invalid_launch_file_error.InvalidLaunchFileError: Caught multiple exceptions when trying to load file of format [py]:
+ - ImportError: cannot import name 'LogError' from 'launch.actions' (/opt/ros/jazzy/lib/python3.12/site-packages/launch/actions/__init__.py)
+ - InvalidFrontendLaunchFileError: The launch file may have a syntax error, or its format is unknown

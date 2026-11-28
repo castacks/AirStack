@@ -1,0 +1,358 @@
+{
+  "created_utc": "2026-11-28T20:46:19.321039+00:00",
+  "branch": "ore_proj",
+  "source_base": "243ba67f1a481c676010b6beaee35d49b40ae54b",
+  "package_name": "interface_bringup",
+  "package_version": "0.0.0",
+  "image_id": "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33",
+  "source_files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "904222d6ea81dfb78fce05a38f67b06f46a07131d92e7ed084a4d53eec338484",
+      "bytes": 1125,
+      "mode": "0o644"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "795c8184ed0d30f7d7b4dcf7f71361e5fefbaa61ac63ff61eb274a70204de466",
+      "bytes": 1711,
+      "mode": "0o644"
+    },
+    {
+      "path": "config/px4_config.yaml",
+      "sha256": "74ea843ca1949dc7244e91e8beb3cf4116f87d9587d90c518ea21f8536b2f60c",
+      "bytes": 8837,
+      "mode": "0o644"
+    },
+    {
+      "path": "launch/README.md",
+      "sha256": "81fcbf36f2c3149ff8290c63e6cd45f98f7aac53c9a6d8bac4fe6974de34c13b",
+      "bytes": 1255,
+      "mode": "0o644"
+    },
+    {
+      "path": "launch/interface.launch.py",
+      "sha256": "d981e3e6f917c5be7a578081feca3f3da4a4e697ed3162ec262a7b815520f5fc",
+      "bytes": 8365,
+      "mode": "0o644"
+    },
+    {
+      "path": "launch/mavros_px4.launch.xml",
+      "sha256": "e15e14ef8ae703fef7381dac1bca4b6e051857995fe94c0405c51e540aaf2fed",
+      "bytes": 1915,
+      "mode": "0o644"
+    },
+    {
+      "path": "package.xml",
+      "sha256": "d5b0a806a596b800dc2d33c9a7de4f947385454f3303ee778e6d3ee1885f5c80",
+      "bytes": 763,
+      "mode": "0o644"
+    },
+    {
+      "path": "scripts/wait_for_mavros.py",
+      "sha256": "bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6",
+      "bytes": 5079,
+      "mode": "0o644"
+    }
+  ],
+  "patch_targets": [
+    {
+      "target": "robot/ros_ws/src/interface/interface_bringup/CMakeLists.txt",
+      "base_sha256": "9af6290ae5ee4a72de3f6280ec8f3bcdaac93c69262515961d78379463561c5c",
+      "proposed_sha256": "904222d6ea81dfb78fce05a38f67b06f46a07131d92e7ed084a4d53eec338484",
+      "applied_to_protected_tree": false,
+      "implemented_sha256": "904222d6ea81dfb78fce05a38f67b06f46a07131d92e7ed084a4d53eec338484"
+    },
+    {
+      "target": "robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py",
+      "base_sha256": "02e53a230046eedd05dd7a9b4edb71b17896fea6eae79d736545fd840e15ffd2",
+      "proposed_sha256": "66f5a545fe69f341550e1e3be04e060185d32e4a5b159479665a4004c558fc9e",
+      "applied_to_protected_tree": false,
+      "implemented_sha256": "d981e3e6f917c5be7a578081feca3f3da4a4e697ed3162ec262a7b815520f5fc"
+    },
+    {
+      "target": "robot/ros_ws/src/interface/interface_bringup/package.xml",
+      "base_sha256": "c96bc48b5299c38f48aad956d0926e15dc64a1ff14b709359ab0bbfe11d45604",
+      "proposed_sha256": "d5b0a806a596b800dc2d33c9a7de4f947385454f3303ee778e6d3ee1885f5c80",
+      "applied_to_protected_tree": false,
+      "implemented_sha256": "d5b0a806a596b800dc2d33c9a7de4f947385454f3303ee778e6d3ee1885f5c80"
+    },
+    {
+      "target": "robot/ros_ws/src/interface/interface_bringup/scripts/wait_for_mavros.py",
+      "base_sha256": null,
+      "proposed_sha256": "bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6",
+      "applied_to_protected_tree": false,
+      "implemented_sha256": "bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6"
+    }
+  ],
+  "review_patch_sha256": "6b1dcda9270a8c9bd28bd2b8d378f43a5368d1576a871b47ea2208a41a1a6ad3",
+  "patch_roundtrip": {
+    "command": [
+      "git",
+      "apply",
+      "--directory=RRM/evidence/F00-STARTUP-M04A/.patch-check-qhi4dc3d",
+      "/root/AirStack/RRM/engineering/F00-STARTUP-M04A/M04A_REVIEW_CORRECTION.patch"
+    ],
+    "exit_code": 0,
+    "exact_target_match": true
+  },
+  "installed_files": [
+    {
+      "path": ".colcon_install_layout",
+      "sha256": "9b8d77949b6e468746790cc1ada9432ca9984c51533a086544c8d0c01f18cc66",
+      "bytes": 9,
+      "mode": "0o666"
+    },
+    {
+      "path": "COLCON_IGNORE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": "0o666"
+    },
+    {
+      "path": "_local_setup_util_ps1.py",
+      "sha256": "6bd62f5634832008b01eb0ccf38600512b7ee47c735ca53af22f92319f7e5a60",
+      "bytes": 14818,
+      "mode": "0o666"
+    },
+    {
+      "path": "_local_setup_util_sh.py",
+      "sha256": "3f6e8b7fae1039cdc824678256f56160cb425ac6fd4e17e441b98d5cefab9f57",
+      "bytes": 14872,
+      "mode": "0o666"
+    },
+    {
+      "path": "interface_bringup/lib/interface_bringup/wait_for_mavros.py",
+      "sha256": "bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6",
+      "bytes": 5079,
+      "mode": "0o755"
+    },
+    {
+      "path": "interface_bringup/share/ament_index/resource_index/package_run_dependencies/interface_bringup",
+      "sha256": "ae91c4b38ad0539b41465bcd37155bf4b66b14d0ab60c78972c93a7ac1e67b0c",
+      "bytes": 51,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/ament_index/resource_index/packages/interface_bringup",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/ament_index/resource_index/parent_prefix_path/interface_bringup",
+      "sha256": "c935c0e21d789d00e95ddb4f96b9836332fb2151e8c1e11868f33245a21ff421",
+      "bytes": 14,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/colcon-core/packages/interface_bringup",
+      "sha256": "9f469de0a829c7c19ee382db732c0c3535296e1e65d2707a20757958791e6b8b",
+      "bytes": 17,
+      "mode": "0o666"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/cmake/interface_bringupConfig-version.cmake",
+      "sha256": "1a056d80bda48cd54cf8af2013b223bfedc1cb17655e3a97b3aeae2c09a37c4c",
+      "bytes": 432,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/cmake/interface_bringupConfig.cmake",
+      "sha256": "bec4f49eb9d038dfac03ab2214f1554ac14e3873ee2bc83850d892fdfd876d99",
+      "bytes": 1343,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/config/px4_config.yaml",
+      "sha256": "74ea843ca1949dc7244e91e8beb3cf4116f87d9587d90c518ea21f8536b2f60c",
+      "bytes": 8837,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/environment/ament_prefix_path.dsv",
+      "sha256": "c4797d0a0670c70b4d3bcb5b7d47563635c7950595603f3af66f70af546ad57e",
+      "bytes": 41,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/environment/ament_prefix_path.sh",
+      "sha256": "6658f14efe913e291c0bf2c74059a9e14fb8abdb5a31628bef61d3b41e206679",
+      "bytes": 160,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/environment/path.dsv",
+      "sha256": "3f2cdf6234ea2525c1670c140b6a03700d98a2408e7a232107791fa96c08b58b",
+      "bytes": 41,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/environment/path.sh",
+      "sha256": "abe10a0452bc4b93f665fc343a7e6d32fe3f3a2b6beb90d338044a71d2583f18",
+      "bytes": 185,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/hook/cmake_prefix_path.dsv",
+      "sha256": "7ab2eb0a25c282f9a5bf62596b4c098865cd3a8aa5740601a9efa8620acd69d3",
+      "bytes": 41,
+      "mode": "0o666"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/hook/cmake_prefix_path.ps1",
+      "sha256": "0c7394c1d89765deec81cb10e59a36d0d98867690b4b8781d5bc9186fc67885a",
+      "bytes": 152,
+      "mode": "0o666"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/hook/cmake_prefix_path.sh",
+      "sha256": "ee9849def404b669097010f38735aa521e0731366a319b6e1abe996c793494b2",
+      "bytes": 142,
+      "mode": "0o666"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/launch/README.md",
+      "sha256": "81fcbf36f2c3149ff8290c63e6cd45f98f7aac53c9a6d8bac4fe6974de34c13b",
+      "bytes": 1255,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/launch/interface.launch.py",
+      "sha256": "d981e3e6f917c5be7a578081feca3f3da4a4e697ed3162ec262a7b815520f5fc",
+      "bytes": 8365,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/launch/mavros_px4.launch.xml",
+      "sha256": "e15e14ef8ae703fef7381dac1bca4b6e051857995fe94c0405c51e540aaf2fed",
+      "bytes": 1915,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/local_setup.bash",
+      "sha256": "41b30b6c107da94a2478e43953b8cbd0d920f5e8fc1ea847c61a213623d623b0",
+      "bytes": 1594,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/local_setup.dsv",
+      "sha256": "ab07c3d34fdb37228f90930e30f9d99a034e8dd0931ce95a285b0a6e1e821b0b",
+      "bytes": 115,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/local_setup.sh",
+      "sha256": "856da400be5f3ff2f6898634b01fccf44b8826f5112f03cdb1ac8422e68b4cd7",
+      "bytes": 5040,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/local_setup.zsh",
+      "sha256": "56942873096201f4e7fe5e7b9bd87e56cc42ced33fadb53fbc25766fd9149c81",
+      "bytes": 1957,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/package.bash",
+      "sha256": "1771815d12ce160597408b511fa05a671c92b64f226d8b5f14ef7af0d903d50f",
+      "bytes": 1384,
+      "mode": "0o666"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/package.dsv",
+      "sha256": "def5f3faa58f8cc51b5952d38501a1126fbd4f8c36343e4a49431801b96f6cc0",
+      "bytes": 408,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/package.ps1",
+      "sha256": "9315520b98d20e5baff3f867fff236dcd4b93ce4b59e95f06273ce4becf7517e",
+      "bytes": 3263,
+      "mode": "0o666"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/package.sh",
+      "sha256": "d4e325690a931108c31ac8844654b0eb88aebfe4ca7fc8780850de6f08038561",
+      "bytes": 2886,
+      "mode": "0o666"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/package.xml",
+      "sha256": "d5b0a806a596b800dc2d33c9a7de4f947385454f3303ee778e6d3ee1885f5c80",
+      "bytes": 763,
+      "mode": "0o644"
+    },
+    {
+      "path": "interface_bringup/share/interface_bringup/package.zsh",
+      "sha256": "439b7d4d60def0e2621513433c218175948adfa8b6960e67aa4828034ba129b0",
+      "bytes": 1668,
+      "mode": "0o666"
+    },
+    {
+      "path": "local_setup.bash",
+      "sha256": "0e10d666bbf43cf559467b11b75cf6d26cf8d210e7f94e79dfe5a7dddb2fe91c",
+      "bytes": 3760,
+      "mode": "0o666"
+    },
+    {
+      "path": "local_setup.ps1",
+      "sha256": "79cfdc40aa006498cb2a008f05efe6563f311dcc1ab5b1c385c9c84f128feacb",
+      "bytes": 2045,
+      "mode": "0o666"
+    },
+    {
+      "path": "local_setup.sh",
+      "sha256": "b1f85ac3327a208f9377c22d11138a66dee069e7f83b44c85968d2f8623b5e2f",
+      "bytes": 4342,
+      "mode": "0o666"
+    },
+    {
+      "path": "local_setup.zsh",
+      "sha256": "5fc7b5cfa0b484f14c21854fdcbb31653d831dc235e214b8ed88a63f6d2c4c02",
+      "bytes": 4155,
+      "mode": "0o666"
+    },
+    {
+      "path": "setup.bash",
+      "sha256": "d1552370ac06943878b92be07f1ff59443d00a60275f687ddd08683f1cff795f",
+      "bytes": 1139,
+      "mode": "0o666"
+    },
+    {
+      "path": "setup.ps1",
+      "sha256": "9e14de8573afa3d1254db86b2874f605b0602eb64f999ab58799cf36f9f6d128",
+      "bytes": 1165,
+      "mode": "0o666"
+    },
+    {
+      "path": "setup.sh",
+      "sha256": "876716c5fb398b6409181495fba5f95372f46dbbb7cf8866dc94302497224ce8",
+      "bytes": 1914,
+      "mode": "0o666"
+    },
+    {
+      "path": "setup.zsh",
+      "sha256": "6bd5525dd74811468bee9af1bcc881fbd44acdc386911a96b065ece463087ebf",
+      "bytes": 1127,
+      "mode": "0o666"
+    }
+  ],
+  "artifact_archive": {
+    "path": "RRM/evidence/F00-STARTUP-M04A/candidate-install.tar.gz",
+    "sha256": "efa1ea48665bf2248ed28865e29a341a9f6c52f68d6a56e0ecb226f34ed36d1c",
+    "bytes": 23895
+  },
+  "package_versions_evidence": "environment.log",
+  "build_commands": [
+    "build.json",
+    "build-final.json"
+  ],
+  "fixture_summary": "ROS_FIXTURE_SUMMARY.json",
+  "limitations": [
+    "No deployed-image build or loaded-binary equivalence",
+    "BUILD_TESTING=OFF; no package lint-suite claim",
+    "Native guard unchanged; model tests, no compiled-native execution",
+    "Fixture test budgets are not approved runtime budgets"
+  ]
+}

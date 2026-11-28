@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "rrm-m04a-dev",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "ps -eo pid,ppid,args"
+  ],
+  "timeout_s": 10.0,
+  "started_utc": "2026-11-28T20:46:19.366348+00:00",
+  "finished_utc": "2026-11-28T20:46:19.430001+00:00",
+  "exit_code": 0,
+  "output_bytes": 88,
+  "output_sha256": "e554b8b5ab323f16b0355fa130d94cfe8f37e6ef09fec4cf893aa0e79fc799e9"
+}

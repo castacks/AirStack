@@ -1,0 +1,14 @@
+{
+  "case": "wrong_service_type",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/rrm/scripts/m04a_ros_fixtures.py",
+    "wrong_service_type"
+  ],
+  "started_utc": "2026-11-28T20:45:34.290749+00:00",
+  "finished_utc": "2026-11-28T20:45:35.776227+00:00",
+  "timeout_s": 15,
+  "exit_code": 0,
+  "output_bytes": 1680
+}

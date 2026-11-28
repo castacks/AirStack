@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-11-28T20:49:53.235462+00:00",
+  "source_document_whitespace_command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)RRM/evidence/F00-STARTUP-M04A/*.log"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "note": "Raw log whitespace/terminal blank lines are retained exactly. Newly authored CSV normalized to LF; prior cell contents preserved. Final integrity check includes staged and unstaged paths."
+}

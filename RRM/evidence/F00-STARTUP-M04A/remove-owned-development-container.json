@@ -1,0 +1,14 @@
+{
+  "command": [
+    "docker",
+    "rm",
+    "--force",
+    "5fcf23b35e813d628032e09d20f6a5c62e90958d95ab3df081137d75b0390328"
+  ],
+  "timeout_s": 15.0,
+  "started_utc": "2026-11-28T20:46:19.459638+00:00",
+  "finished_utc": "2026-11-28T20:46:19.614666+00:00",
+  "exit_code": 0,
+  "output_bytes": 65,
+  "output_sha256": "1ab16951ec87a35f6f532cf1fbf79102d1f2572aa4456d79926457c518ef9ed4"
+}

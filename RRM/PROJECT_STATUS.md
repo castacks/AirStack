@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-28 UTC; author Codex. M03 offline startup diagnosis/proposed correction complete;38 distinct tests PASS; exact protected-source patch prepared but not applied. PD review required before M04 runtime work. GOV-001A explicitly designates ChatGPT as project PD and directs D1/D3/D5 dispositions; technical/organizational evidence limits remain separate. Machine evidence retains UTC/native clocks.
+Status snapshot: 2026-11-28 UTC; author Codex. M04A isolated startup correction/build/fixture validation complete. 26 deterministic tests,12 unchanged guard-reference tests and11 real Jazzy fixture cases PASS. Corrected M03 nonexistent LogError API only in isolated copy. Protected checkout and running SUT unchanged. Final four-target patch prepared for PD review; deployment/M04B execution and M02B flight unauthorized. Original29 mappings and M01-SF01 preserved. Machine evidence retains UTC/native clocks.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | F00 successor engineering campaign; original F00 CLOSED / FROZEN / QUALIFICATION BLOCKED. Supplied EXT preparation input assessed; upstream originals unauthenticated |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M03 offline startup diagnosis, exact opt-in sequencing proposal and M04 non-flight plan complete in containing local commit; stop for PD review |
-| Current gate | M03 proposal ready for PD technical review; current SUT readiness remains false/STARTUP_DEADLINE per retained M02. No new runtime result; M04/M02B execution unauthorized |
-| Last completed milestone | M02A OSMO/R2:98a397453daa04e8dd71bbcd96bbd84268423d4d; M03 completion is containing local commit; no system acceptance |
-| Last local commit (full SHA verified at snapshot preparation) | 98a397453daa04e8dd71bbcd96bbd84268423d4d |
+| Current milestone | M04A isolated development implementation and Jazzy validation complete; containing local commit; handoff RRM/handoffs/F00_STARTUP_M04A_HANDOFF.md |
+| Current gate | PASS isolated build/fixture scope; BLOCKED actual-SUT qualification and M04B execution pending PD review, explicit runtime budget, identity/deployment/intervention/measurement prerequisites; no flight |
+| Last completed milestone | M03:243ba67f1a481c676010b6beaee35d49b40ae54b; M04A completion is containing local commit; no system acceptance |
+| Last local commit (full SHA verified at snapshot preparation) | 243ba67f1a481c676010b6beaee35d49b40ae54b (M04A parent; containing commit is M04A completion) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,27 @@ Status snapshot: 2026-11-28 UTC; author Codex. M03 offline startup diagnosis/pro
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; M03 offline RRM-only development and local commit |
+| Remote synchronization | No push/fetch/remote changes; M04A RRM-only local commit |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | Recomputed two separate retained episode timelines; E1 dependency miss/latch confirmed, E2 original guard transition missing. Four-target opt-in interface_bringup patch prepared;38 offline unit tests PASS; native guard unchanged |
+| Current engineering activity | Approved four-file patch applied to isolated interface_bringup copy; Jazzy logging API amendment tested. Final patch/build/install hashes, fixture evidence, safety assessment and M04B proposal retained |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
-| D2 — Material configuration change | M00-G approves this offline prototype only; protected integration/deployment/runtime material changes remain deferred pending exact review |
+| D2 — Material configuration change | M04A approves isolated development implementation only; protected source and deployed image/workflow/runtime integration remain deferred to PD review |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | M03 permits offline source/timeline/unit tests and proposal only. No SUT restart/query, Docker/OSMO/runtime access, apply/build/install, control/flight or protected-source modification occurred |
+| D5 — Engineering scope | M04A permits isolated package implementation/build/ROS fixture validation only. Owned network-none development container used and removed; no SUT ROS query, restart, OSMO/image/resource changes, flight/control or protected-source modification |
 | Primary finding | Source starts MAVROS and native interface without readiness dependency. E1 PX4 birth21.62s after interface; heartbeat19.276162179s after deadline error. Native latch is intended fail-closed; E2 causality consistent but unproved. Proposed gate defers new interface construction under explicit budget |
-| Next action | PD reviews M03 exact patch, opt-in contract and explicit dependency budget/end-to-end timing implications; separately authorizes any protected apply/build/fresh startup under M04 plan. No automatic retry or flight |
-| Remaining approvals | M03 patch is not applied; fresh startup/recovery/runtime M04 needs specific scope. Current R2 guard/motion/authority/truth blockers remain. RA01/WP01 and M02B flight authority unchanged |
-| Last update evidence | RRM/handoffs/F00_STARTUP_M03_HANDOFF.md; RRM/engineering/F00-STARTUP-M03/; RRM/evidence/F00-STARTUP-M03/ |
+| Next action | PD reviews M04A final four-target patch including Jazzy logging correction, qualification manifest and explicit dependency-budget method; separately authorizes protected application/deployment/fresh startup under M04B. No flight |
+| Remaining approvals | M04A is applied/built only in isolated development copy; protected source/deployed environment unchanged. M04B startup authority/budget/identity/intervention and existing R2 guard/motion/authority/truth gaps remain; M02B flight unauthorized |
+| Last update evidence | RRM/handoffs/F00_STARTUP_M04A_HANDOFF.md; RRM/engineering/F00-STARTUP-M04A/; RRM/evidence/F00-STARTUP-M04A/ |
 
-## M03 current status
+## M04A current status
+
+Approved opt-in gate implemented only in RRM development package. Actual Jazzy import exposed M03's nonexistent LogError action; amended isolated error path uses Jazzy error-level logger and empty failure actions. Final baseline patch targets only the same four files. Package build/install and real launch-file validation PASS;26 deterministic tests,12 unchanged native-guard model tests and11 DDS/helper/launch-event fixture cases PASS. Normal/delayed launch one symbolic interface each, all negatives withhold, zero service calls. All1871 protected files unchanged; original29 requirement rows/cells and SF01 preserved.
+
+Owned network-none development container used the pinned existing image with runc, no devices/host socket/capabilities and private namespaces; removed after clean fixture completion. No operational native/MAVROS/PX4 process launched, actual-SUT ROS query/restart or image/OSMO action occurred. Actual loaded-source/native transaction equivalence, runtime budget/dependency closure and existing motion/authority/truth/intervention gaps remain. M04B non-flight proposal is ready for PD review; execution and M02B flight unauthorized.
+
+## M03 historical milestone status
 
 M03 independently recomputes E1 (Nov27) primary startup evidence: interface/PX4 same-boot process separation21.62s and producer log heartbeat19.276162179s after terminal deadline. Native guard starts its steady timeout at construction, correctly fails closed when dependencies miss that window and never resets a failed initializer. E2 (Nov28) app/graph/PX4 and later false/STARTUP_DEADLINE observations remain separate; missing original guard/MAVROS transition data are not recreated. No new clock/configuration/native state-machine defect is established; dominant simulator delay cause remains unknown. Source/binary provenance limits retained.
 

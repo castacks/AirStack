@@ -1,0 +1,14 @@
+{
+  "case": "missing_state",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/rrm/scripts/m04a_ros_fixtures.py",
+    "missing_state"
+  ],
+  "started_utc": "2026-11-28T20:45:13.679504+00:00",
+  "finished_utc": "2026-11-28T20:45:18.092291+00:00",
+  "timeout_s": 15,
+  "exit_code": 0,
+  "output_bytes": 1688
+}

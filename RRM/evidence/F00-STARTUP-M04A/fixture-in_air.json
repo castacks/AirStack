@@ -1,0 +1,14 @@
+{
+  "case": "in_air",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/rrm/scripts/m04a_ros_fixtures.py",
+    "in_air"
+  ],
+  "started_utc": "2026-11-28T20:45:32.756275+00:00",
+  "finished_utc": "2026-11-28T20:45:34.290527+00:00",
+  "timeout_s": 15,
+  "exit_code": 0,
+  "output_bytes": 1678
+}

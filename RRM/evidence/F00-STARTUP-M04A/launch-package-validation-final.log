@@ -1,0 +1,16 @@
+interface_bringup
+SYNTAX_OK /rrm/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py
+SYNTAX_OK /rrm/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/scripts/wait_for_mavros.py
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'interface_defer_until_mavros_ready':
+        Opt-in dependency barrier before native interface construction
+        (default: 'false')
+
+    'interface_startup_dependency_timeout_s':
+        Required explicit total wait budget when deferral is enabled
+        (default: '')
+
+    'interface_odometry_in_topic':
+        Input odometry topic remapped into the odometry_conversion node
+        (default: '/robot_1/interface/mavros/local_position/odom')

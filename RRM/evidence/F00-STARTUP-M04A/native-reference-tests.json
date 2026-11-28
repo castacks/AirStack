@@ -1,0 +1,18 @@
+{
+  "command": [
+    "env",
+    "PYTHONPATH=RRM/engineering/M00-H",
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_h.GuardTests"
+  ],
+  "timeout_s": 30.0,
+  "started_utc": "2026-11-28T20:44:29.997904+00:00",
+  "finished_utc": "2026-11-28T20:44:30.076462+00:00",
+  "exit_code": 0,
+  "output_bytes": 1227,
+  "output_sha256": "4efd8da8b6e2a72801b6238c0830a28e7b72e5858ce9ad40ee630b13c37af099"
+}

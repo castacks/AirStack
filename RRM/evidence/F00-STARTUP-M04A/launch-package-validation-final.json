@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "rrm-m04a-dev",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "set -e; source /opt/ros/jazzy/setup.bash; source /rrm/evidence/F00-STARTUP-M04A/install/setup.bash; python3 -c \"from pathlib import Path; from catkin_pkg.package import parse_package; p=Path(\\\"/rrm/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup\\\"); print(parse_package(str(p)).name); [(compile(f.read_bytes(),str(f),\\\"exec\\\"), print(\\\"SYNTAX_OK\\\", f)) for f in p.rglob(\\\"*.py\\\")]\"; ros2 launch interface_bringup interface.launch.py --show-args"
+  ],
+  "timeout_s": 30.0,
+  "started_utc": "2026-11-28T20:45:15.065316+00:00",
+  "finished_utc": "2026-11-28T20:45:15.868545+00:00",
+  "exit_code": 0,
+  "output_bytes": 777,
+  "output_sha256": "cdc9bc67b1996b3cd8f87a4f498db9273376ece0d2530298d4078b62a512897c"
+}

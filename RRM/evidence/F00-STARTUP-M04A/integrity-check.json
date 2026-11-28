@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "RRM/scripts/m04a_integrity.py"
+  ],
+  "timeout_s": 45.0,
+  "started_utc": "2026-11-28T20:48:58.115453+00:00",
+  "finished_utc": "2026-11-28T20:48:58.691293+00:00",
+  "exit_code": 0,
+  "output_bytes": 1546,
+  "output_sha256": "350524e341bef5226d5d2bd558ed6b2583b514da488176c25b78c36d7d172708"
+}

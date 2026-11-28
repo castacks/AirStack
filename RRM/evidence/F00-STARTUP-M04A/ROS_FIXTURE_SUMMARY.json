@@ -1,0 +1,156 @@
+[
+  {
+    "case": "normal",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "normal"
+    ],
+    "started_utc": "2026-11-28T20:45:09.681973+00:00",
+    "finished_utc": "2026-11-28T20:45:11.210340+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1491
+  },
+  {
+    "case": "delayed",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "delayed"
+    ],
+    "started_utc": "2026-11-28T20:45:11.210572+00:00",
+    "finished_utc": "2026-11-28T20:45:13.679190+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1493
+  },
+  {
+    "case": "missing_state",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "missing_state"
+    ],
+    "started_utc": "2026-11-28T20:45:13.679504+00:00",
+    "finished_utc": "2026-11-28T20:45:18.092291+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1688
+  },
+  {
+    "case": "missing_ground",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "missing_ground"
+    ],
+    "started_utc": "2026-11-28T20:45:18.092523+00:00",
+    "finished_utc": "2026-11-28T20:45:22.491917+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1689
+  },
+  {
+    "case": "missing_service",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "missing_service"
+    ],
+    "started_utc": "2026-11-28T20:45:22.492126+00:00",
+    "finished_utc": "2026-11-28T20:45:26.925394+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1691
+  },
+  {
+    "case": "stale",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "stale"
+    ],
+    "started_utc": "2026-11-28T20:45:26.925725+00:00",
+    "finished_utc": "2026-11-28T20:45:31.326399+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1681
+  },
+  {
+    "case": "armed",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "armed"
+    ],
+    "started_utc": "2026-11-28T20:45:31.326615+00:00",
+    "finished_utc": "2026-11-28T20:45:32.756052+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1676
+  },
+  {
+    "case": "in_air",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "in_air"
+    ],
+    "started_utc": "2026-11-28T20:45:32.756275+00:00",
+    "finished_utc": "2026-11-28T20:45:34.290527+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1678
+  },
+  {
+    "case": "wrong_service_type",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "wrong_service_type"
+    ],
+    "started_utc": "2026-11-28T20:45:34.290749+00:00",
+    "finished_utc": "2026-11-28T20:45:35.776227+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1680
+  },
+  {
+    "case": "wrong_state_type",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "wrong_state_type"
+    ],
+    "started_utc": "2026-11-28T20:45:35.776483+00:00",
+    "finished_utc": "2026-11-28T20:45:40.203937+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1694
+  },
+  {
+    "case": "disconnected",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/rrm/scripts/m04a_ros_fixtures.py",
+      "disconnected"
+    ],
+    "started_utc": "2026-11-28T20:45:40.204142+00:00",
+    "finished_utc": "2026-11-28T20:45:44.592604+00:00",
+    "timeout_s": 15,
+    "exit_code": 0,
+    "output_bytes": 1691
+  }
+]

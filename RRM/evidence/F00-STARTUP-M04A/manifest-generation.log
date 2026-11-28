@@ -1,0 +1,10 @@
+{
+  "patch_roundtrip": true,
+  "package_files": 8,
+  "installed_files": 40,
+  "archive": {
+    "path": "RRM/evidence/F00-STARTUP-M04A/candidate-install.tar.gz",
+    "sha256": "efa1ea48665bf2248ed28865e29a341a9f6c52f68d6a56e0ecb226f34ed36d1c",
+    "bytes": 23895
+  }
+}

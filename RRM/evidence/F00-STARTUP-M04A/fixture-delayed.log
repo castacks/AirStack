@@ -1,0 +1,12 @@
+[WARN] [1795898711.687982382] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795898711.688002623] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [launch]: All log files can be found below /rrm/evidence/F00-STARTUP-M04A/ros_logs/2026-11-28-20-45-11-749956-5fcf23b35e81-438
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [wait_for_mavros.py-1]: process started with pid [500]
+[wait_for_mavros.py-1] [WARN] [1795898712.152450939] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[wait_for_mavros.py-1] [WARN] [1795898712.152482646] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[wait_for_mavros.py-1] {"startup_dependency_gate": "DEPENDENCIES_READY", "elapsed_monotonic_ns": 1048808383}
+[INFO] [wait_for_mavros.py-1]: process has finished cleanly [pid 500]
+[INFO] [python3-2]: process started with pid [561]
+[INFO] [python3-2]: process has finished cleanly [pid 561]
+{"case": "delayed", "synthetic_budget_s": 3.0, "elapsed_s": 1.814576667966321, "launch_exit": 0, "gate_exits": [0], "sentinel_starts": 1, "counters": {"service_calls": 0, "state_sent": 10, "ground_sent": 10}, "fixture_errors": [], "thread_joined": true, "native_process": "symbolic ExecuteProcess only"}

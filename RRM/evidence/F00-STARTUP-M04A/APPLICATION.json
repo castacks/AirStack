@@ -1,0 +1,45 @@
+{
+  "command": [
+    "git",
+    "apply",
+    "--directory=RRM/engineering/F00-STARTUP-M04A/development",
+    "/root/AirStack/RRM/engineering/F00-STARTUP-M03/M03_PROPOSED_INTERFACE_STARTUP.patch"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "files": [
+    {
+      "target": "robot/ros_ws/src/interface/interface_bringup/CMakeLists.txt",
+      "base_sha256": "9af6290ae5ee4a72de3f6280ec8f3bcdaac93c69262515961d78379463561c5c",
+      "proposed_sha256": "904222d6ea81dfb78fce05a38f67b06f46a07131d92e7ed084a4d53eec338484",
+      "applied_to_protected_tree": false,
+      "development_path": "RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/CMakeLists.txt",
+      "actual_sha256": "904222d6ea81dfb78fce05a38f67b06f46a07131d92e7ed084a4d53eec338484"
+    },
+    {
+      "target": "robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py",
+      "base_sha256": "02e53a230046eedd05dd7a9b4edb71b17896fea6eae79d736545fd840e15ffd2",
+      "proposed_sha256": "66f5a545fe69f341550e1e3be04e060185d32e4a5b159479665a4004c558fc9e",
+      "applied_to_protected_tree": false,
+      "development_path": "RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py",
+      "actual_sha256": "66f5a545fe69f341550e1e3be04e060185d32e4a5b159479665a4004c558fc9e"
+    },
+    {
+      "target": "robot/ros_ws/src/interface/interface_bringup/package.xml",
+      "base_sha256": "c96bc48b5299c38f48aad956d0926e15dc64a1ff14b709359ab0bbfe11d45604",
+      "proposed_sha256": "d5b0a806a596b800dc2d33c9a7de4f947385454f3303ee778e6d3ee1885f5c80",
+      "applied_to_protected_tree": false,
+      "development_path": "RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/package.xml",
+      "actual_sha256": "d5b0a806a596b800dc2d33c9a7de4f947385454f3303ee778e6d3ee1885f5c80"
+    },
+    {
+      "target": "robot/ros_ws/src/interface/interface_bringup/scripts/wait_for_mavros.py",
+      "base_sha256": null,
+      "proposed_sha256": "bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6",
+      "applied_to_protected_tree": false,
+      "development_path": "RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/scripts/wait_for_mavros.py",
+      "actual_sha256": "bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "RRM/scripts/m04a_manifest.py"
+  ],
+  "timeout_s": 20.0,
+  "started_utc": "2026-11-28T20:46:19.276254+00:00",
+  "finished_utc": "2026-11-28T20:46:19.333697+00:00",
+  "exit_code": 0,
+  "output_bytes": 268,
+  "output_sha256": "28ca414f1df4b617745d8c4b06c475e859518d01e79685751bcb2b015ebea245"
+}

@@ -1,0 +1,14 @@
+{"case": "normal", "command": ["/usr/bin/python3", "-B", "/rrm/scripts/m04a_ros_fixtures.py", "normal"], "started_utc": "2026-11-28T20:44:19.011490+00:00", "finished_utc": "2026-11-28T20:44:19.724913+00:00", "timeout_s": 15, "exit_code": 1, "output_bytes": 1109}
+[WARN] [1795898659.496192120] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795898659.496212580] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Traceback (most recent call last):
+  File "/rrm/scripts/m04a_ros_fixtures.py", line 184, in <module>
+    run_case(sys.argv[1])
+  File "/rrm/scripts/m04a_ros_fixtures.py", line 100, in run_case
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/rrm/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py", line 20, in <module>
+    from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, OpaqueFunction, RegisterEventHandler, LogError
+ImportError: cannot import name 'LogError' from 'launch.actions' (/opt/ros/jazzy/lib/python3.12/site-packages/launch/actions/__init__.py)
+

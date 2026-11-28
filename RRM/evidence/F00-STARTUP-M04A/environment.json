@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "rrm-m04a-dev",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; python3 --version; cmake --version; c++ --version; dpkg-query -W ros-jazzy-rclpy ros-jazzy-launch ros-jazzy-launch-ros ros-jazzy-mavros-msgs ros-jazzy-rcl-interfaces ros-jazzy-rmw-fastrtps-cpp ros-jazzy-ament-cmake python3-colcon-core; printenv ROS_DOMAIN_ID ROS_LOCALHOST_ONLY; ip -brief address; ls /dev; command -v colcon"
+  ],
+  "timeout_s": 20.0,
+  "started_utc": "2026-11-28T20:43:27.369758+00:00",
+  "finished_utc": "2026-11-28T20:43:27.651890+00:00",
+  "exit_code": 0,
+  "output_bytes": 892,
+  "output_sha256": "d962a432bec71cbc1e32fa76ffb089aab01ee51ef54d9e6818ec123e9fe50b58"
+}

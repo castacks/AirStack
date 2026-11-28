@@ -1,0 +1,13 @@
+{
+  "command": [
+    "docker",
+    "inspect",
+    "rrm-m04a-dev"
+  ],
+  "timeout_s": 15.0,
+  "started_utc": "2026-11-28T20:44:30.107773+00:00",
+  "finished_utc": "2026-11-28T20:44:30.135852+00:00",
+  "exit_code": 0,
+  "output_bytes": 13157,
+  "output_sha256": "0b06f3151fa88c270ec5f0e35307a2613de40b3f9d1e77b0e710aa46ec82c977"
+}

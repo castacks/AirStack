@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "rrm-m04a-dev",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; source /rrm/evidence/F00-STARTUP-M04A/install/setup.bash; exec timeout --signal=TERM --kill-after=2s 150s python3 -B /rrm/scripts/m04a_ros_fixtures.py"
+  ],
+  "timeout_s": 160.0,
+  "started_utc": "2026-11-28T20:44:18.585919+00:00",
+  "finished_utc": "2026-11-28T20:44:19.736636+00:00",
+  "exit_code": 1,
+  "output_bytes": 1373,
+  "output_sha256": "173228174adc5f273adea447396499821fca90e806b411764a36fb960d4a9149"
+}

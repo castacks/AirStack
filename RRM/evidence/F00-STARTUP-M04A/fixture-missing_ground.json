@@ -1,0 +1,14 @@
+{
+  "case": "missing_ground",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/rrm/scripts/m04a_ros_fixtures.py",
+    "missing_ground"
+  ],
+  "started_utc": "2026-11-28T20:45:18.092523+00:00",
+  "finished_utc": "2026-11-28T20:45:22.491917+00:00",
+  "timeout_s": 15,
+  "exit_code": 0,
+  "output_bytes": 1689
+}

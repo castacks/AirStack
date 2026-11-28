@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "rrm-m04a-dev",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; python3 -c \"import inspect; import launch.actions; from launch.actions import LogInfo; print(launch.actions.__file__); print(inspect.signature(LogInfo)); print(inspect.getsource(LogInfo))\""
+  ],
+  "timeout_s": 10.0,
+  "started_utc": "2026-11-28T20:44:40.551008+00:00",
+  "finished_utc": "2026-11-28T20:44:40.913044+00:00",
+  "exit_code": 0,
+  "output_bytes": 1217,
+  "output_sha256": "21caebab5485d8ff1caa32cd74ed961a47b0ccdb6666b6a4bda8bb552cdbc99f"
+}

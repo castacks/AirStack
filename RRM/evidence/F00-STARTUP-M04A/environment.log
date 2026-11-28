@@ -1,0 +1,36 @@
+Python 3.12.3
+cmake version 3.28.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+python3-colcon-core	0.21.3+upstream-1
+ros-jazzy-ament-cmake	2.5.7-1noble.20261025.225914
+ros-jazzy-launch	3.4.13-1noble.20261025.200209
+ros-jazzy-launch-ros	0.26.13-1noble.20261105.085658
+ros-jazzy-mavros-msgs	2.16.0-1noble.20261105.061508
+ros-jazzy-rcl-interfaces	2.0.4-1noble.20261105.053447
+ros-jazzy-rclpy	7.1.13-1noble.20261105.084753
+ros-jazzy-rmw-fastrtps-cpp	8.4.5-1noble.20261105.065411
+230
+1
+/bin/bash: line 1: ip: command not found
+core
+fd
+full
+mqueue
+null
+ptmx
+pts
+random
+shm
+stderr
+stdin
+stdout
+tty
+urandom
+zero
+/usr/bin/colcon

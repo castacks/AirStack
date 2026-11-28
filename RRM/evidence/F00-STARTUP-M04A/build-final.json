@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "rrm-m04a-dev",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; cd /rrm/evidence/F00-STARTUP-M04A; colcon --log-base log build --base-paths /rrm/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup --build-base build --install-base install --executor sequential --cmake-args -DBUILD_TESTING=OFF"
+  ],
+  "timeout_s": 90.0,
+  "started_utc": "2026-11-28T20:45:08.483137+00:00",
+  "finished_utc": "2026-11-28T20:45:09.056275+00:00",
+  "exit_code": 0,
+  "output_bytes": 107,
+  "output_sha256": "18f4df9910f1a474a2dc1cc5d6ea3b7f4f264b77431126be79394f8414d4462e"
+}

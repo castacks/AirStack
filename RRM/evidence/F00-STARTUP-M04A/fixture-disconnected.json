@@ -1,0 +1,14 @@
+{
+  "case": "disconnected",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/rrm/scripts/m04a_ros_fixtures.py",
+    "disconnected"
+  ],
+  "started_utc": "2026-11-28T20:45:40.204142+00:00",
+  "finished_utc": "2026-11-28T20:45:44.592604+00:00",
+  "timeout_s": 15,
+  "exit_code": 0,
+  "output_bytes": 1691
+}

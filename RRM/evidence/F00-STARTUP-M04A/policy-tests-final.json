@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_m04a_startup.py",
+    "-v"
+  ],
+  "timeout_s": 45.0,
+  "started_utc": "2026-11-28T20:45:09.087262+00:00",
+  "finished_utc": "2026-11-28T20:45:09.202701+00:00",
+  "exit_code": 0,
+  "output_bytes": 3801,
+  "output_sha256": "4a45c08938e0f702ff9b9d58472fe3a4762b942f92199be37852e4f6e9c34ff1"
+}

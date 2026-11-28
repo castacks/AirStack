@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "rrm-m04a-dev",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "cat /proc/net/dev; cat /proc/net/route; cat /proc/self/status; ps -eo pid,ppid,args"
+  ],
+  "timeout_s": 10.0,
+  "started_utc": "2026-11-28T20:44:30.165466+00:00",
+  "finished_utc": "2026-11-28T20:44:30.236839+00:00",
+  "exit_code": 0,
+  "output_bytes": 2135,
+  "output_sha256": "fdc49afd51c26ad5d210d0f33e0fcb21d168aa052c89a5559f01f6f38a874fbd"
+}
