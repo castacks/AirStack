@@ -1,0 +1,22 @@
+{
+  "validated_utc": "2026-11-28T18:46:35.306508+00:00",
+  "starting_commit": "f579e001545407006d5a677812da21c76e747f0f",
+  "status": "PASS",
+  "errors": [],
+  "matrix_rows": 29,
+  "gate_rows": 13,
+  "passive_commands": 11,
+  "all_commands_exit_zero": true,
+  "protected_entries": 1871,
+  "source_reference_comparisons": 46,
+  "installed_file_comparisons": 5,
+  "new_runtime_tests_executed": 0,
+  "prior_M01_99_tests_rerun": false,
+  "SIL_01_02_03": "BLOCKED \u2014 preflight STOP; runtime characterization incomplete",
+  "system_acceptance": "NOT_ESTABLISHED",
+  "M02B": "BLOCKED",
+  "raw_stdout_archives_verified": 3,
+  "derived_log_line_references_verified": 155,
+  "exact_raw_bytes_preserved": true,
+  "final_validation_utc": "2026-11-28T18:48:05.387918+00:00"
+}

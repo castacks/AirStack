@@ -1,0 +1,1090 @@
+{
+  "scope": "Offline extraction from already captured bounded tails; not live telemetry",
+  "records": [
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 10,
+      "raw_line": "Starting kit application with the following args:  ['/isaac-sim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py', '/isaac-sim/apps/isaacsim.exp.base.python.kit', '--/app/tokens/exe-path=/isaac-sim/kit', '--/persistent/app/viewport/displayOptions=3286', '--/rtx/materialDb/syncLoads=True', '--/rtx/hydra/materialSyncLoads=True', '--/omni.kit.plugin/syncUsdLoads=True', '--/app/renderer/resolution/width=1280', '--/app/renderer/resolution/height=720', '--/app/window/width=1920', '--/app/window/height=1080', '--/renderer/multiGpu/enabled=True', '--/app/fastShutdown=True', '--/app/installSignalHandlers=0', '--ext-folder', '/isaac-sim/exts', '--ext-folder', '/isaac-sim/apps', '--/physics/cudaDevice=0', '--/plugins/carb.tasking.plugin/threadCount=32', '--/plugins/omni.tbb.globalcontrol/maxThreadCount=32', '--portable', '--no-window', '--/app/window/hideUi=False', '--allow-root']",
+      "clean_line": "Starting kit application with the following args:  ['/isaac-sim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py', '/isaac-sim/apps/isaacsim.exp.base.python.kit', '--/app/tokens/exe-path=/isaac-sim/kit', '--/persistent/app/viewport/displayOptions=3286', '--/rtx/materialDb/syncLoads=True', '--/rtx/hydra/materialSyncLoads=True', '--/omni.kit.plugin/syncUsdLoads=True', '--/app/renderer/resolution/width=1280', '--/app/renderer/resolution/height=720', '--/app/window/width=1920', '--/app/window/height=1080', '--/renderer/multiGpu/enabled=True', '--/app/fastShutdown=True', '--/app/installSignalHandlers=0', '--ext-folder', '/isaac-sim/exts', '--ext-folder', '/isaac-sim/apps', '--/physics/cudaDevice=0', '--/plugins/carb.tasking.plugin/threadCount=32', '--/plugins/omni.tbb.globalcontrol/maxThreadCount=32', '--portable', '--no-window', '--/app/window/hideUi=False', '--allow-root']"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 204,
+      "raw_line": "2026-11-28T17:00:09.083382263Z [5.608s] [ext: isaacsim.robot.schema-3.6.0] startup",
+      "clean_line": "2026-11-28T17:00:09.083382263Z [5.608s] [ext: isaacsim.robot.schema-3.6.0] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 262,
+      "raw_line": "2026-11-28T17:00:12.102283461Z [8.626s] [ext: isaacsim.core.deprecation_manager-0.2.7] startup",
+      "clean_line": "2026-11-28T17:00:12.102283461Z [8.626s] [ext: isaacsim.core.deprecation_manager-0.2.7] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 272,
+      "raw_line": "2026-11-28T17:00:12.436687458Z [8.961s] [ext: isaacsim.core.version-2.0.6] startup",
+      "clean_line": "2026-11-28T17:00:12.436687458Z [8.961s] [ext: isaacsim.core.version-2.0.6] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 276,
+      "raw_line": "2026-11-28T17:00:12.534228840Z [9.058s] [ext: isaacsim.storage.native-1.5.1] startup",
+      "clean_line": "2026-11-28T17:00:12.534228840Z [9.058s] [ext: isaacsim.storage.native-1.5.1] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 350,
+      "raw_line": "2026-11-28T17:00:17.243697820Z \u001b[1m\u001b[93m2026-11-28T17:00:17Z [13,727ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.",
+      "clean_line": "2026-11-28T17:00:17.243697820Z 2026-11-28T17:00:17Z [13,727ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 358,
+      "raw_line": "2026-11-28T17:00:17.445990397Z [13.971s] [ext: isaacsim.gui.content_browser-0.1.11] startup",
+      "clean_line": "2026-11-28T17:00:17.445990397Z [13.971s] [ext: isaacsim.gui.content_browser-0.1.11] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 446,
+      "raw_line": "2026-11-28T17:00:20.008917820Z [16.533s] [ext: isaacsim.gui.components-1.2.1] startup",
+      "clean_line": "2026-11-28T17:00:20.008917820Z [16.533s] [ext: isaacsim.gui.components-1.2.1] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 448,
+      "raw_line": "2026-11-28T17:00:20.083825481Z [16.608s] [ext: isaacsim.examples.browser-0.2.1] startup",
+      "clean_line": "2026-11-28T17:00:20.083825481Z [16.608s] [ext: isaacsim.examples.browser-0.2.1] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 450,
+      "raw_line": "2026-11-28T17:00:20.119991248Z [16.644s] [ext: isaacsim.asset.importer.urdf-2.4.30] startup",
+      "clean_line": "2026-11-28T17:00:20.119991248Z [16.644s] [ext: isaacsim.asset.importer.urdf-2.4.30] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 472,
+      "raw_line": "2026-11-28T17:00:21.487986931Z [18.011s] [ext: isaacsim.core.utils-3.5.1] startup",
+      "clean_line": "2026-11-28T17:00:21.487986931Z [18.011s] [ext: isaacsim.core.utils-3.5.1] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 476,
+      "raw_line": "2026-11-28T17:00:21.547408617Z [18.068s] [ext: isaacsim.core.simulation_manager-1.4.4] startup",
+      "clean_line": "2026-11-28T17:00:21.547408617Z [18.068s] [ext: isaacsim.core.simulation_manager-1.4.4] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 486,
+      "raw_line": "2026-11-28T17:00:25.888850037Z [22.413s] [ext: isaacsim.core.prims-0.6.1] startup",
+      "clean_line": "2026-11-28T17:00:25.888850037Z [22.413s] [ext: isaacsim.core.prims-0.6.1] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 498,
+      "raw_line": "2026-11-28T17:00:26.214153689Z [22.739s] [ext: isaacsim.asset.browser-1.3.23] startup",
+      "clean_line": "2026-11-28T17:00:26.214153689Z [22.739s] [ext: isaacsim.asset.browser-1.3.23] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 504,
+      "raw_line": "2026-11-28T17:00:26.839880470Z [23.364s] [ext: isaacsim.core.api-4.8.0] startup",
+      "clean_line": "2026-11-28T17:00:26.839880470Z [23.364s] [ext: isaacsim.core.api-4.8.0] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 516,
+      "raw_line": "2026-11-28T17:00:27.380750635Z \u001b[1m\u001b[93m2026-11-28T17:00:27Z [23,864ms] [Warning] [omni.isaac.assets_check] omni.isaac.assets_check has been deprecated in favor of isaacsim.asset.browser. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:27.380750635Z 2026-11-28T17:00:27Z [23,864ms] [Warning] [omni.isaac.assets_check] omni.isaac.assets_check has been deprecated in favor of isaacsim.asset.browser. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 518,
+      "raw_line": "2026-11-28T17:00:27.382803914Z \u001b[0m[23.907s] [ext: isaacsim.core.cloner-1.4.10] startup",
+      "clean_line": "2026-11-28T17:00:27.382803914Z [23.907s] [ext: isaacsim.core.cloner-1.4.10] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 528,
+      "raw_line": "2026-11-28T17:00:27.632550205Z \u001b[1m\u001b[93m2026-11-28T17:00:27Z [24,115ms] [Warning] [omni.isaac.cloner] omni.isaac.cloner has been deprecated in favor of isaacsim.core.cloner. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:27.632550205Z 2026-11-28T17:00:27Z [24,115ms] [Warning] [omni.isaac.cloner] omni.isaac.cloner has been deprecated in favor of isaacsim.core.cloner. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 530,
+      "raw_line": "2026-11-28T17:00:27.809347682Z \u001b[0m[24.334s] [ext: isaacsim.gui.sensors.icon-2.0.3] startup",
+      "clean_line": "2026-11-28T17:00:27.809347682Z [24.334s] [ext: isaacsim.gui.sensors.icon-2.0.3] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 582,
+      "raw_line": "2026-11-28T17:00:29.465848928Z \u001b[0m[25.990s] [ext: isaacsim.asset.importer.mjcf-2.5.13] startup",
+      "clean_line": "2026-11-28T17:00:29.465848928Z [25.990s] [ext: isaacsim.asset.importer.mjcf-2.5.13] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 586,
+      "raw_line": "2026-11-28T17:00:29.947406810Z [26.468s] [ext: isaacsim.test.docstring-1.1.0] startup",
+      "clean_line": "2026-11-28T17:00:29.947406810Z [26.468s] [ext: isaacsim.test.docstring-1.1.0] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 590,
+      "raw_line": "2026-11-28T17:00:30.104160455Z [26.629s] [ext: isaacsim.core.experimental.utils-0.3.0] startup",
+      "clean_line": "2026-11-28T17:00:30.104160455Z [26.629s] [ext: isaacsim.core.experimental.utils-0.3.0] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 592,
+      "raw_line": "2026-11-28T17:00:30.166045780Z [26.689s] [ext: isaacsim.anim.robot-0.0.15] startup",
+      "clean_line": "2026-11-28T17:00:30.166045780Z [26.689s] [ext: isaacsim.anim.robot-0.0.15] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 594,
+      "raw_line": "2026-11-28T17:00:30.243216356Z [26.768s] [ext: isaacsim.core.experimental.prims-0.8.1] startup",
+      "clean_line": "2026-11-28T17:00:30.243216356Z [26.768s] [ext: isaacsim.core.experimental.prims-0.8.1] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 596,
+      "raw_line": "2026-11-28T17:00:30.440516498Z [26.965s] [ext: isaacsim.core.nodes-3.4.3] startup",
+      "clean_line": "2026-11-28T17:00:30.440516498Z [26.965s] [ext: isaacsim.core.nodes-3.4.3] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 604,
+      "raw_line": "2026-11-28T17:00:30.600940092Z [27.125s] [ext: isaacsim.core.experimental.materials-0.4.0] startup",
+      "clean_line": "2026-11-28T17:00:30.600940092Z [27.125s] [ext: isaacsim.core.experimental.materials-0.4.0] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 608,
+      "raw_line": "2026-11-28T17:00:30.679749921Z \u001b[1m\u001b[93m2026-11-28T17:00:30Z [27,161ms] [Warning] [omni.isaac.core.physics_context.physics_context] omni.isaac.core.physics_context.physics_context has been deprecated in favor of isaacsim.core.api.physics_context.physics_context. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:30.679749921Z 2026-11-28T17:00:30Z [27,161ms] [Warning] [omni.isaac.core.physics_context.physics_context] omni.isaac.core.physics_context.physics_context has been deprecated in favor of isaacsim.core.api.physics_context.physics_context. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 610,
+      "raw_line": "2026-11-28T17:00:30.682921199Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:30Z [27,166ms] [Warning] [omni.isaac.core.simulation_context.simulation_context] omni.isaac.core.simulation_context.simulation_context has been deprecated in favor of isaacsim.core.api.simulation_context.simulation_context. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:30.682921199Z 2026-11-28T17:00:30Z [27,166ms] [Warning] [omni.isaac.core.simulation_context.simulation_context] omni.isaac.core.simulation_context.simulation_context has been deprecated in favor of isaacsim.core.api.simulation_context.simulation_context. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 612,
+      "raw_line": "2026-11-28T17:00:30.686575114Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:30Z [27,170ms] [Warning] [omni.isaac.core.world.world] omni.isaac.core.world.world has been deprecated in favor of isaacsim.core.api.world.world. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:30.686575114Z 2026-11-28T17:00:30Z [27,170ms] [Warning] [omni.isaac.core.world.world] omni.isaac.core.world.world has been deprecated in favor of isaacsim.core.api.world.world. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 614,
+      "raw_line": "2026-11-28T17:00:30.686589676Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:30Z [27,170ms] [Warning] [omni.isaac.core] omni.isaac.core has been deprecated in favor of isaacsim.core.api. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:30.686589676Z 2026-11-28T17:00:30Z [27,170ms] [Warning] [omni.isaac.core] omni.isaac.core has been deprecated in favor of isaacsim.core.api. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 616,
+      "raw_line": "2026-11-28T17:00:30.690192313Z \u001b[0m[27.215s] [ext: isaacsim.replicator.incident-0.1.28] startup",
+      "clean_line": "2026-11-28T17:00:30.690192313Z [27.215s] [ext: isaacsim.replicator.incident-0.1.28] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 618,
+      "raw_line": "2026-11-28T17:00:30.796463252Z [isaacsim.replicator.incident] started",
+      "clean_line": "2026-11-28T17:00:30.796463252Z [isaacsim.replicator.incident] started"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 624,
+      "raw_line": "2026-11-28T17:00:30.845390760Z [27.370s] [ext: isaacsim.sensors.camera-1.3.6] startup",
+      "clean_line": "2026-11-28T17:00:30.845390760Z [27.370s] [ext: isaacsim.sensors.camera-1.3.6] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 628,
+      "raw_line": "2026-11-28T17:00:30.892666555Z [27.417s] [ext: isaacsim.util.debug_draw-3.1.0] startup",
+      "clean_line": "2026-11-28T17:00:30.892666555Z [27.417s] [ext: isaacsim.util.debug_draw-3.1.0] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 636,
+      "raw_line": "2026-11-28T17:00:30.963701490Z [27.488s] [ext: isaacsim.sensors.physics-0.4.3] startup",
+      "clean_line": "2026-11-28T17:00:30.963701490Z [27.488s] [ext: isaacsim.sensors.physics-0.4.3] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 638,
+      "raw_line": "2026-11-28T17:00:31.029640374Z [27.551s] [ext: isaacsim.robot_motion.lula-4.0.8] startup",
+      "clean_line": "2026-11-28T17:00:31.029640374Z [27.551s] [ext: isaacsim.robot_motion.lula-4.0.8] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 640,
+      "raw_line": "2026-11-28T17:00:31.078871269Z [27.603s] [ext: isaacsim.robot.surface_gripper-3.3.1] startup",
+      "clean_line": "2026-11-28T17:00:31.078871269Z [27.603s] [ext: isaacsim.robot.surface_gripper-3.3.1] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 642,
+      "raw_line": "2026-11-28T17:00:31.127294176Z [27.652s] [ext: isaacsim.sensors.rtx-15.8.4] startup",
+      "clean_line": "2026-11-28T17:00:31.127294176Z [27.652s] [ext: isaacsim.sensors.rtx-15.8.4] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 646,
+      "raw_line": "2026-11-28T17:00:31.245378035Z [27.770s] [ext: isaacsim.robot_motion.motion_generation-8.0.26] startup",
+      "clean_line": "2026-11-28T17:00:31.245378035Z [27.770s] [ext: isaacsim.robot_motion.motion_generation-8.0.26] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 648,
+      "raw_line": "2026-11-28T17:00:31.334912072Z [27.858s] [ext: isaacsim.robot.manipulators-3.3.6] startup",
+      "clean_line": "2026-11-28T17:00:31.334912072Z [27.858s] [ext: isaacsim.robot.manipulators-3.3.6] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 650,
+      "raw_line": "2026-11-28T17:00:31.378103603Z [27.903s] [ext: isaacsim.core.experimental.objects-0.4.0] startup",
+      "clean_line": "2026-11-28T17:00:31.378103603Z [27.903s] [ext: isaacsim.core.experimental.objects-0.4.0] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 654,
+      "raw_line": "2026-11-28T17:00:31.507905377Z \u001b[1m\u001b[93m2026-11-28T17:00:31Z [27,991ms] [Warning] [omni.isaac.core_nodes] omni.isaac.core_nodes has been deprecated in favor of isaacsim.core.nodes. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:31.507905377Z 2026-11-28T17:00:31Z [27,991ms] [Warning] [omni.isaac.core_nodes] omni.isaac.core_nodes has been deprecated in favor of isaacsim.core.nodes. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 656,
+      "raw_line": "2026-11-28T17:00:31.513870069Z \u001b[0m[28.038s] [ext: isaacsim.replicator.agent.core-0.7.28] startup",
+      "clean_line": "2026-11-28T17:00:31.513870069Z [28.038s] [ext: isaacsim.replicator.agent.core-0.7.28] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 658,
+      "raw_line": "2026-11-28T17:00:31.598290428Z [28.123s] [ext: isaacsim.robot.manipulators.examples-1.1.2] startup",
+      "clean_line": "2026-11-28T17:00:31.598290428Z [28.123s] [ext: isaacsim.robot.manipulators.examples-1.1.2] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 660,
+      "raw_line": "2026-11-28T17:00:31.641537422Z [28.165s] [ext: isaacsim.simulation_app-2.12.2] startup",
+      "clean_line": "2026-11-28T17:00:31.641537422Z [28.165s] [ext: isaacsim.simulation_app-2.12.2] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 666,
+      "raw_line": "2026-11-28T17:00:31.699984999Z \u001b[1m\u001b[93m2026-11-28T17:00:31Z [28,183ms] [Warning] [omni.isaac.franka] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.franka. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:31.699984999Z 2026-11-28T17:00:31Z [28,183ms] [Warning] [omni.isaac.franka] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.franka. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 668,
+      "raw_line": "2026-11-28T17:00:31.700572756Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:31Z [28,184ms] [Warning] [omni.isaac.franka.franka] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.franka. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:31.700572756Z 2026-11-28T17:00:31Z [28,184ms] [Warning] [omni.isaac.franka.franka] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.franka. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 670,
+      "raw_line": "2026-11-28T17:00:31.747617693Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:31Z [28,230ms] [Warning] [omni.isaac.franka.kinematics_solver] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.franka. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:31.747617693Z 2026-11-28T17:00:31Z [28,230ms] [Warning] [omni.isaac.franka.kinematics_solver] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.franka. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 672,
+      "raw_line": "2026-11-28T17:00:31.747998007Z \u001b[0m[28.273s] [ext: isaacsim.robot_motion.lula_test_widget-1.0.12] startup",
+      "clean_line": "2026-11-28T17:00:31.747998007Z [28.273s] [ext: isaacsim.robot_motion.lula_test_widget-1.0.12] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 676,
+      "raw_line": "2026-11-28T17:00:31.828203143Z \u001b[1m\u001b[93m2026-11-28T17:00:31Z [28,311ms] [Warning] [omni.isaac.kit] omni.isaac.kit has been deprecated in favor of isaacsim.simulation_app. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:31.828203143Z 2026-11-28T17:00:31Z [28,311ms] [Warning] [omni.isaac.kit] omni.isaac.kit has been deprecated in favor of isaacsim.simulation_app. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 678,
+      "raw_line": "2026-11-28T17:00:31.828530608Z \u001b[0m[28.353s] [ext: isaacsim.gui.menu-2.4.4] startup",
+      "clean_line": "2026-11-28T17:00:31.828530608Z [28.353s] [ext: isaacsim.gui.menu-2.4.4] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 682,
+      "raw_line": "2026-11-28T17:00:31.960681708Z \u001b[1m\u001b[93m2026-11-28T17:00:31Z [28,444ms] [Warning] [omni.isaac.asset_browser] omni.isaac.asset_browser has been deprecated in favor of isaacsim.asset.browser. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:31.960681708Z 2026-11-28T17:00:31Z [28,444ms] [Warning] [omni.isaac.asset_browser] omni.isaac.asset_browser has been deprecated in favor of isaacsim.asset.browser. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 686,
+      "raw_line": "2026-11-28T17:00:32.015737817Z \u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,498ms] [Warning] [omni.isaac.lula_test_widget] omni.isaac.lula_test_widget has been deprecated in favor of isaacsim.robot_motion.lula_test_widget. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.015737817Z 2026-11-28T17:00:32Z [28,498ms] [Warning] [omni.isaac.lula_test_widget] omni.isaac.lula_test_widget has been deprecated in favor of isaacsim.robot_motion.lula_test_widget. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 690,
+      "raw_line": "2026-11-28T17:00:32.056621154Z \u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,539ms] [Warning] [omni.isaac.manipulators] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.056621154Z 2026-11-28T17:00:32Z [28,539ms] [Warning] [omni.isaac.manipulators] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 692,
+      "raw_line": "2026-11-28T17:00:32.070707374Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,554ms] [Warning] [omni.isaac.manipulators.controllers] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.070707374Z 2026-11-28T17:00:32Z [28,554ms] [Warning] [omni.isaac.manipulators.controllers] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 694,
+      "raw_line": "2026-11-28T17:00:32.071032495Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,554ms] [Warning] [omni.isaac.manipulators.controllers.pick_place_controller] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.071032495Z 2026-11-28T17:00:32Z [28,554ms] [Warning] [omni.isaac.manipulators.controllers.pick_place_controller] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 696,
+      "raw_line": "2026-11-28T17:00:32.081130877Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,564ms] [Warning] [omni.isaac.manipulators.controllers.stacking_controller] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.081130877Z 2026-11-28T17:00:32Z [28,564ms] [Warning] [omni.isaac.manipulators.controllers.stacking_controller] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 698,
+      "raw_line": "2026-11-28T17:00:32.088127066Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,569ms] [Warning] [omni.isaac.manipulators.grippers] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.088127066Z 2026-11-28T17:00:32Z [28,569ms] [Warning] [omni.isaac.manipulators.grippers] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 700,
+      "raw_line": "2026-11-28T17:00:32.093568900Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,570ms] [Warning] [omni.isaac.manipulators.grippers.gripper] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.093568900Z 2026-11-28T17:00:32Z [28,570ms] [Warning] [omni.isaac.manipulators.grippers.gripper] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 702,
+      "raw_line": "2026-11-28T17:00:32.093582220Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,570ms] [Warning] [omni.isaac.manipulators.grippers.parallel_gripper] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.093582220Z 2026-11-28T17:00:32Z [28,570ms] [Warning] [omni.isaac.manipulators.grippers.parallel_gripper] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 704,
+      "raw_line": "2026-11-28T17:00:32.093584864Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,570ms] [Warning] [omni.isaac.manipulators.grippers.surface_gripper] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.093584864Z 2026-11-28T17:00:32Z [28,570ms] [Warning] [omni.isaac.manipulators.grippers.surface_gripper] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 706,
+      "raw_line": "2026-11-28T17:00:32.095358951Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,577ms] [Warning] [omni.isaac.manipulators.manipulators] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.095358951Z 2026-11-28T17:00:32Z [28,577ms] [Warning] [omni.isaac.manipulators.manipulators] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 708,
+      "raw_line": "2026-11-28T17:00:32.095380274Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,578ms] [Warning] [omni.isaac.manipulators.manipulators.single_manipulator] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.095380274Z 2026-11-28T17:00:32Z [28,578ms] [Warning] [omni.isaac.manipulators.manipulators.single_manipulator] omni.isaac.manipulators has been deprecated in favor of isaacsim.robot.manipulators. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 712,
+      "raw_line": "2026-11-28T17:00:32.177713182Z \u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,661ms] [Warning] [omni.isaac.menu] omni.isaac.menu has been deprecated in favor of isaacsim.gui.menu. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.177713182Z 2026-11-28T17:00:32Z [28,661ms] [Warning] [omni.isaac.menu] omni.isaac.menu has been deprecated in favor of isaacsim.gui.menu. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 714,
+      "raw_line": "2026-11-28T17:00:32.195586649Z \u001b[0m[28.717s] [ext: isaacsim.robot.policy.examples-4.1.11] startup",
+      "clean_line": "2026-11-28T17:00:32.195586649Z [28.717s] [ext: isaacsim.robot.policy.examples-4.1.11] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 716,
+      "raw_line": "2026-11-28T17:00:32.284523094Z [28.809s] [ext: isaacsim.sensors.physx-2.3.2] startup",
+      "clean_line": "2026-11-28T17:00:32.284523094Z [28.809s] [ext: isaacsim.sensors.physx-2.3.2] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 720,
+      "raw_line": "2026-11-28T17:00:32.440279803Z \u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,923ms] [Warning] [omni.isaac.motion_generation] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.440279803Z 2026-11-28T17:00:32Z [28,923ms] [Warning] [omni.isaac.motion_generation] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 722,
+      "raw_line": "2026-11-28T17:00:32.440942344Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,924ms] [Warning] [omni.isaac.motion_generation.articulation_kinematics_solver] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.440942344Z 2026-11-28T17:00:32Z [28,924ms] [Warning] [omni.isaac.motion_generation.articulation_kinematics_solver] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 724,
+      "raw_line": "2026-11-28T17:00:32.441413014Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,924ms] [Warning] [omni.isaac.motion_generation.articulation_motion_policy] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.441413014Z 2026-11-28T17:00:32Z [28,924ms] [Warning] [omni.isaac.motion_generation.articulation_motion_policy] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 726,
+      "raw_line": "2026-11-28T17:00:32.441895271Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,925ms] [Warning] [omni.isaac.motion_generation.articulation_trajectory] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.441895271Z 2026-11-28T17:00:32Z [28,925ms] [Warning] [omni.isaac.motion_generation.articulation_trajectory] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 728,
+      "raw_line": "2026-11-28T17:00:32.442349177Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,925ms] [Warning] [omni.isaac.motion_generation.kinematics_interface] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.442349177Z 2026-11-28T17:00:32Z [28,925ms] [Warning] [omni.isaac.motion_generation.kinematics_interface] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 730,
+      "raw_line": "2026-11-28T17:00:32.470099461Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,953ms] [Warning] [omni.isaac.motion_generation.lula] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.470099461Z 2026-11-28T17:00:32Z [28,953ms] [Warning] [omni.isaac.motion_generation.lula] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 732,
+      "raw_line": "2026-11-28T17:00:32.470817024Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,954ms] [Warning] [omni.isaac.motion_generation.lula.kinematics] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.470817024Z 2026-11-28T17:00:32Z [28,954ms] [Warning] [omni.isaac.motion_generation.lula.kinematics] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 734,
+      "raw_line": "2026-11-28T17:00:32.471428658Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,954ms] [Warning] [omni.isaac.motion_generation.lula.motion_policies] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.471428658Z 2026-11-28T17:00:32Z [28,954ms] [Warning] [omni.isaac.motion_generation.lula.motion_policies] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 736,
+      "raw_line": "2026-11-28T17:00:32.471915933Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,955ms] [Warning] [omni.isaac.motion_generation.lula.path_planners] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.471915933Z 2026-11-28T17:00:32Z [28,955ms] [Warning] [omni.isaac.motion_generation.lula.path_planners] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 738,
+      "raw_line": "2026-11-28T17:00:32.472458111Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,956ms] [Warning] [omni.isaac.motion_generation.lula.trajectory_generator] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.472458111Z 2026-11-28T17:00:32Z [28,956ms] [Warning] [omni.isaac.motion_generation.lula.trajectory_generator] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 740,
+      "raw_line": "2026-11-28T17:00:32.473007550Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,956ms] [Warning] [omni.isaac.motion_generation.motion_policy_controller] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.473007550Z 2026-11-28T17:00:32Z [28,956ms] [Warning] [omni.isaac.motion_generation.motion_policy_controller] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 742,
+      "raw_line": "2026-11-28T17:00:32.473443769Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,957ms] [Warning] [omni.isaac.motion_generation.motion_policy_interface] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.473443769Z 2026-11-28T17:00:32Z [28,957ms] [Warning] [omni.isaac.motion_generation.motion_policy_interface] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 744,
+      "raw_line": "2026-11-28T17:00:32.473862851Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,957ms] [Warning] [omni.isaac.motion_generation.path_planner_visualizer] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.473862851Z 2026-11-28T17:00:32Z [28,957ms] [Warning] [omni.isaac.motion_generation.path_planner_visualizer] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 746,
+      "raw_line": "2026-11-28T17:00:32.474298830Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,957ms] [Warning] [omni.isaac.motion_generation.path_planning_interface] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.474298830Z 2026-11-28T17:00:32Z [28,957ms] [Warning] [omni.isaac.motion_generation.path_planning_interface] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 748,
+      "raw_line": "2026-11-28T17:00:32.474705352Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,958ms] [Warning] [omni.isaac.motion_generation.trajectory] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.474705352Z 2026-11-28T17:00:32Z [28,958ms] [Warning] [omni.isaac.motion_generation.trajectory] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 750,
+      "raw_line": "2026-11-28T17:00:32.475171696Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [28,958ms] [Warning] [omni.isaac.motion_generation.world_interface] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.475171696Z 2026-11-28T17:00:32Z [28,958ms] [Warning] [omni.isaac.motion_generation.world_interface] omni.isaac.motion_generation has been deprecated in favor of isaacsim.robot_motion.motion_generation. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 754,
+      "raw_line": "2026-11-28T17:00:32.561083477Z \u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,044ms] [Warning] [omni.isaac.nucleus] omni.isaac.nucleus has been deprecated in favor of isaacsim.storage.native. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.561083477Z 2026-11-28T17:00:32Z [29,044ms] [Warning] [omni.isaac.nucleus] omni.isaac.nucleus has been deprecated in favor of isaacsim.storage.native. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 756,
+      "raw_line": "2026-11-28T17:00:32.561618805Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,045ms] [Warning] [omni.isaac.nucleus.nucleus] omni.isaac.nucleus.nucleus has been deprecated in favor of isaacsim.storage.native. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.561618805Z 2026-11-28T17:00:32Z [29,045ms] [Warning] [omni.isaac.nucleus.nucleus] omni.isaac.nucleus.nucleus has been deprecated in favor of isaacsim.storage.native. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 760,
+      "raw_line": "2026-11-28T17:00:32.613529956Z \u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,095ms] [Warning] [omni.isaac.quadruped] omni.isaac.quadruped has been deprecated in favor of isaacsim.robot.policy.examples. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.613529956Z 2026-11-28T17:00:32Z [29,095ms] [Warning] [omni.isaac.quadruped] omni.isaac.quadruped has been deprecated in favor of isaacsim.robot.policy.examples. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 764,
+      "raw_line": "2026-11-28T17:00:32.680518333Z \u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,163ms] [Warning] [omni.isaac.range_sensor] omni.isaac.range_sensor has been deprecated in favor of isaacsim.sensors.physx. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.680518333Z 2026-11-28T17:00:32Z [29,163ms] [Warning] [omni.isaac.range_sensor] omni.isaac.range_sensor has been deprecated in favor of isaacsim.sensors.physx. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 766,
+      "raw_line": "2026-11-28T17:00:32.681524112Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,164ms] [Warning] [omni.isaac.range_sensor.commands] omni.isaac.range_sensor.commands has been deprecated in favor of isaacsim.sensors.physx.commands. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.681524112Z 2026-11-28T17:00:32Z [29,164ms] [Warning] [omni.isaac.range_sensor.commands] omni.isaac.range_sensor.commands has been deprecated in favor of isaacsim.sensors.physx.commands. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 770,
+      "raw_line": "2026-11-28T17:00:32.737721824Z \u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,220ms] [Warning] [omni.isaac.sensor] omni.isaac.sensor has been deprecated in favor of isaacsim.sensors.camera, isaacsim.sensors.physics, isaacsim.sensors.physx, and isaacsim.sensors.rtx. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.737721824Z 2026-11-28T17:00:32Z [29,220ms] [Warning] [omni.isaac.sensor] omni.isaac.sensor has been deprecated in favor of isaacsim.sensors.camera, isaacsim.sensors.physics, isaacsim.sensors.physx, and isaacsim.sensors.rtx. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 772,
+      "raw_line": "2026-11-28T17:00:32.737811298Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,221ms] [Warning] [omni.isaac.sensor.camera] omni.isaac.sensor.camera has been deprecated in favor of isaacsim.sensors.camera.camera. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.737811298Z 2026-11-28T17:00:32Z [29,221ms] [Warning] [omni.isaac.sensor.camera] omni.isaac.sensor.camera has been deprecated in favor of isaacsim.sensors.camera.camera. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 774,
+      "raw_line": "2026-11-28T17:00:32.738376051Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,221ms] [Warning] [omni.isaac.sensor.camera_view] omni.isaac.sensor.camera_view has been deprecated in favor of isaacsim.sensors.camera.camera_view. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.738376051Z 2026-11-28T17:00:32Z [29,221ms] [Warning] [omni.isaac.sensor.camera_view] omni.isaac.sensor.camera_view has been deprecated in favor of isaacsim.sensors.camera.camera_view. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 776,
+      "raw_line": "2026-11-28T17:00:32.738942886Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,222ms] [Warning] [omni.isaac.sensor.commands] omni.isaac.sensor.commands has been deprecated in favor of isaacsim.sensors.physics.commands, isaacsim.sensors.physx.commands, and isaacsim.sensors.rtx.commands. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.738942886Z 2026-11-28T17:00:32Z [29,222ms] [Warning] [omni.isaac.sensor.commands] omni.isaac.sensor.commands has been deprecated in favor of isaacsim.sensors.physics.commands, isaacsim.sensors.physx.commands, and isaacsim.sensors.rtx.commands. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 778,
+      "raw_line": "2026-11-28T17:00:32.739363641Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,222ms] [Warning] [omni.isaac.sensor.contact_sensor] omni.isaac.sensor.contact_sensor has been deprecated in favor of isaacsim.sensors.physics.contact_sensor. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.739363641Z 2026-11-28T17:00:32Z [29,222ms] [Warning] [omni.isaac.sensor.contact_sensor] omni.isaac.sensor.contact_sensor has been deprecated in favor of isaacsim.sensors.physics.contact_sensor. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 780,
+      "raw_line": "2026-11-28T17:00:32.739795723Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,223ms] [Warning] [omni.isaac.sensor.imu_sensor] omni.isaac.sensor.imu_sensor has been deprecated in favor of isaacsim.sensors.physics.imu_sensor. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.739795723Z 2026-11-28T17:00:32Z [29,223ms] [Warning] [omni.isaac.sensor.imu_sensor] omni.isaac.sensor.imu_sensor has been deprecated in favor of isaacsim.sensors.physics.imu_sensor. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 782,
+      "raw_line": "2026-11-28T17:00:32.740207104Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,223ms] [Warning] [omni.isaac.sensor.lidar_rtx] omni.isaac.sensor.lidar_rtx has been deprecated in favor of isaacsim.sensors.rtx.lidar_rtx. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.740207104Z 2026-11-28T17:00:32Z [29,223ms] [Warning] [omni.isaac.sensor.lidar_rtx] omni.isaac.sensor.lidar_rtx has been deprecated in favor of isaacsim.sensors.rtx.lidar_rtx. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 784,
+      "raw_line": "2026-11-28T17:00:32.740636703Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,224ms] [Warning] [omni.isaac.sensor.rotating_lidar_physX] omni.isaac.sensor.imu_sensor has been deprecated in favor of isaacsim.sensors.physix.rotating_lidar_physX. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.740636703Z 2026-11-28T17:00:32Z [29,224ms] [Warning] [omni.isaac.sensor.rotating_lidar_physX] omni.isaac.sensor.imu_sensor has been deprecated in favor of isaacsim.sensors.physix.rotating_lidar_physX. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 786,
+      "raw_line": "2026-11-28T17:00:32.780889378Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,264ms] [Warning] [omni.isaac.sensor.scripts.samples.contact_sensor] omni.isaac.sensor.scripts.samples.contact_sensor has been deprecated in favor of isaacsim.sensors.physics.scripts.samples.contact_sensor. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.780889378Z 2026-11-28T17:00:32Z [29,264ms] [Warning] [omni.isaac.sensor.scripts.samples.contact_sensor] omni.isaac.sensor.scripts.samples.contact_sensor has been deprecated in favor of isaacsim.sensors.physics.scripts.samples.contact_sensor. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 788,
+      "raw_line": "2026-11-28T17:00:32.781317654Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,264ms] [Warning] [omni.isaac.sensor.scripts.samples.imu_sensor] omni.isaac.sensor.scripts.samples.imu_sensor has been deprecated in favor of isaacsim.sensors.physics.scripts.samples.imu_sensor. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.781317654Z 2026-11-28T17:00:32Z [29,264ms] [Warning] [omni.isaac.sensor.scripts.samples.imu_sensor] omni.isaac.sensor.scripts.samples.imu_sensor has been deprecated in favor of isaacsim.sensors.physics.scripts.samples.imu_sensor. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 790,
+      "raw_line": "2026-11-28T17:00:32.781751368Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,265ms] [Warning] [omni.isaac.sensor.scripts.samples.lightbeam_sensor] omni.isaac.sensor.scripts.samples.lightbeam_sensor has been deprecated in favor of isaacsim.sensors.physx.scripts.samples.lightbeam_sensor. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.781751368Z 2026-11-28T17:00:32Z [29,265ms] [Warning] [omni.isaac.sensor.scripts.samples.lightbeam_sensor] omni.isaac.sensor.scripts.samples.lightbeam_sensor has been deprecated in favor of isaacsim.sensors.physx.scripts.samples.lightbeam_sensor. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 794,
+      "raw_line": "2026-11-28T17:00:32.842861915Z \u001b[1m\u001b[93m2026-11-28T17:00:32Z [29,326ms] [Warning] [omni.isaac.surface_gripper] omni.isaac.surface_gripper has been deprecated in favor of isaacsim.robot.surface_gripper. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:32.842861915Z 2026-11-28T17:00:32Z [29,326ms] [Warning] [omni.isaac.surface_gripper] omni.isaac.surface_gripper has been deprecated in favor of isaacsim.robot.surface_gripper. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 802,
+      "raw_line": "2026-11-28T17:00:33.076809140Z [29.601s] [ext: isaacsim.app.about-2.0.11] startup",
+      "clean_line": "2026-11-28T17:00:33.076809140Z [29.601s] [ext: isaacsim.app.about-2.0.11] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 804,
+      "raw_line": "2026-11-28T17:00:33.127346758Z [29.652s] [ext: isaacsim.cortex.framework-1.0.12] startup",
+      "clean_line": "2026-11-28T17:00:33.127346758Z [29.652s] [ext: isaacsim.cortex.framework-1.0.12] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 810,
+      "raw_line": "2026-11-28T17:00:33.269876324Z \u001b[1m\u001b[93m2026-11-28T17:00:33Z [29,752ms] [Warning] [omni.isaac.universal_robots] omni.isaac.universal_robots has been deprecated in favor of isaacsim.robot.manipulators.examples.universal_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:33.269876324Z 2026-11-28T17:00:33Z [29,752ms] [Warning] [omni.isaac.universal_robots] omni.isaac.universal_robots has been deprecated in favor of isaacsim.robot.manipulators.examples.universal_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 812,
+      "raw_line": "2026-11-28T17:00:33.269918817Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:33Z [29,753ms] [Warning] [omni.isaac.universal_robots.kinematics_solver] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.universal_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:33.269918817Z 2026-11-28T17:00:33Z [29,753ms] [Warning] [omni.isaac.universal_robots.kinematics_solver] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.universal_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 814,
+      "raw_line": "2026-11-28T17:00:33.286501846Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:33Z [29,769ms] [Warning] [omni.isaac.universal_robots.ur10] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.universal_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:33.286501846Z 2026-11-28T17:00:33Z [29,769ms] [Warning] [omni.isaac.universal_robots.ur10] omni.isaac.franka has been deprecated in favor of isaacsim.robot.manipulators.examples.universal_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 820,
+      "raw_line": "2026-11-28T17:00:33.443762085Z \u001b[1m\u001b[93m2026-11-28T17:00:33Z [29,927ms] [Warning] [omni.isaac.cortex] omni.isaac.cortex has been deprecated in favor of isaacsim.cortex.framework. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:33.443762085Z 2026-11-28T17:00:33Z [29,927ms] [Warning] [omni.isaac.cortex] omni.isaac.cortex has been deprecated in favor of isaacsim.cortex.framework. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 826,
+      "raw_line": "2026-11-28T17:00:33.548571468Z \u001b[1m\u001b[93m2026-11-28T17:00:33Z [30,031ms] [Warning] [omni.isaac.window.about] omni.isaac.window.about has been deprecated in favor of isaacsim.app.about. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:33.548571468Z 2026-11-28T17:00:33Z [30,031ms] [Warning] [omni.isaac.window.about] omni.isaac.window.about has been deprecated in favor of isaacsim.app.about. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 828,
+      "raw_line": "2026-11-28T17:00:33.549606631Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:33Z [30,033ms] [Warning] [omni.isaac.window.about.about] omni.isaac.window.about.about has been deprecated in favor of isaacsim.app.about.about. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:33.549606631Z 2026-11-28T17:00:33Z [30,033ms] [Warning] [omni.isaac.window.about.about] omni.isaac.window.about.about has been deprecated in favor of isaacsim.app.about.about. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 856,
+      "raw_line": "2026-11-28T17:00:34.435472430Z [30.960s] [ext: isaacsim.gui.property-1.1.3] startup",
+      "clean_line": "2026-11-28T17:00:34.435472430Z [30.960s] [ext: isaacsim.gui.property-1.1.3] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 864,
+      "raw_line": "2026-11-28T17:00:34.533268387Z \u001b[1m\u001b[93m2026-11-28T17:00:34Z [31,015ms] [Warning] [omni.isaac.lula] omni.isaac.lula has been deprecated in favor of isaacsim.robot_motion.lula. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:34.533268387Z 2026-11-28T17:00:34Z [31,015ms] [Warning] [omni.isaac.lula] omni.isaac.lula has been deprecated in favor of isaacsim.robot_motion.lula. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 870,
+      "raw_line": "2026-11-28T17:00:34.608025210Z \u001b[1m\u001b[93m2026-11-28T17:00:34Z [31,090ms] [Warning] [omni.kit.property.isaac] omni.kit.property.isaac has been deprecated in favor of isaacsim.gui.property. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:34.608025210Z 2026-11-28T17:00:34Z [31,090ms] [Warning] [omni.kit.property.isaac] omni.kit.property.isaac has been deprecated in favor of isaacsim.gui.property. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 872,
+      "raw_line": "2026-11-28T17:00:34.608054674Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:34Z [31,091ms] [Warning] [omni.kit.property.isaac.widgets] omni.kit.property.isaac.widgets has been deprecated in favor of isaacsim.gui.property.widgets. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:34.608054674Z 2026-11-28T17:00:34Z [31,091ms] [Warning] [omni.kit.property.isaac.widgets] omni.kit.property.isaac.widgets has been deprecated in favor of isaacsim.gui.property.widgets. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 874,
+      "raw_line": "2026-11-28T17:00:34.608861002Z \u001b[0m[31.134s] [ext: isaacsim.replicator.writers-1.0.17] startup",
+      "clean_line": "2026-11-28T17:00:34.608861002Z [31.134s] [ext: isaacsim.replicator.writers-1.0.17] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 884,
+      "raw_line": "2026-11-28T17:00:35.093393163Z [31.617s] [ext: isaacsim.replicator.domain_randomization-1.0.16] startup",
+      "clean_line": "2026-11-28T17:00:35.093393163Z [31.617s] [ext: isaacsim.replicator.domain_randomization-1.0.16] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 886,
+      "raw_line": "2026-11-28T17:00:35.140676920Z [31.665s] [ext: isaacsim.replicator.examples-1.3.6] startup",
+      "clean_line": "2026-11-28T17:00:35.140676920Z [31.665s] [ext: isaacsim.replicator.examples-1.3.6] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 900,
+      "raw_line": "2026-11-28T17:00:35.420973653Z \u001b[1m\u001b[93m2026-11-28T17:00:35Z [31,904ms] [Warning] [omni.replicator.isaac] omni.replicator.isaac has been deprecated in favor of isaacsim.replicator.domain_randomization, isaacsim.replicator.examples, isaacsim.replicator.writers. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.420973653Z 2026-11-28T17:00:35Z [31,904ms] [Warning] [omni.replicator.isaac] omni.replicator.isaac has been deprecated in favor of isaacsim.replicator.domain_randomization, isaacsim.replicator.examples, isaacsim.replicator.writers. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 908,
+      "raw_line": "2026-11-28T17:00:35.604016166Z [32.127s] [ext: isaacsim.robot.wheeled_robots-4.0.24] startup",
+      "clean_line": "2026-11-28T17:00:35.604016166Z [32.127s] [ext: isaacsim.robot.wheeled_robots-4.0.24] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 910,
+      "raw_line": "2026-11-28T17:00:35.677354908Z [32.199s] [ext: isaacsim.cortex.behaviors-2.0.14] startup",
+      "clean_line": "2026-11-28T17:00:35.677354908Z [32.199s] [ext: isaacsim.cortex.behaviors-2.0.14] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 914,
+      "raw_line": "2026-11-28T17:00:35.722758207Z \u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,206ms] [Warning] [omni.isaac.version] omni.isaac.version has been deprecated in favor of isaacsim.core.version. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.722758207Z 2026-11-28T17:00:35Z [32,206ms] [Warning] [omni.isaac.version] omni.isaac.version has been deprecated in favor of isaacsim.core.version. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 924,
+      "raw_line": "2026-11-28T17:00:35.884188489Z \u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,367ms] [Warning] [omni.isaac.wheeled_robots] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.884188489Z 2026-11-28T17:00:35Z [32,367ms] [Warning] [omni.isaac.wheeled_robots] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 926,
+      "raw_line": "2026-11-28T17:00:35.890844956Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,373ms] [Warning] [omni.isaac.wheeled_robots.controllers] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.890844956Z 2026-11-28T17:00:35Z [32,373ms] [Warning] [omni.isaac.wheeled_robots.controllers] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 928,
+      "raw_line": "2026-11-28T17:00:35.890868311Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,374ms] [Warning] [omni.isaac.wheeled_robots.controllers.ackermann_controller] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.890868311Z 2026-11-28T17:00:35Z [32,374ms] [Warning] [omni.isaac.wheeled_robots.controllers.ackermann_controller] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 930,
+      "raw_line": "2026-11-28T17:00:35.892407905Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,374ms] [Warning] [omni.isaac.wheeled_robots.controllers.differential_controller] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.892407905Z 2026-11-28T17:00:35Z [32,374ms] [Warning] [omni.isaac.wheeled_robots.controllers.differential_controller] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 932,
+      "raw_line": "2026-11-28T17:00:35.892430240Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,375ms] [Warning] [omni.isaac.wheeled_robots.controllers.holonomic_controller] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.892430240Z 2026-11-28T17:00:35Z [32,375ms] [Warning] [omni.isaac.wheeled_robots.controllers.holonomic_controller] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 934,
+      "raw_line": "2026-11-28T17:00:35.892433174Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,375ms] [Warning] [omni.isaac.wheeled_robots.controllers.quintic_path_planner] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.892433174Z 2026-11-28T17:00:35Z [32,375ms] [Warning] [omni.isaac.wheeled_robots.controllers.quintic_path_planner] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 936,
+      "raw_line": "2026-11-28T17:00:35.892515437Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,376ms] [Warning] [omni.isaac.wheeled_robots.controllers.stanley_control] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.892515437Z 2026-11-28T17:00:35Z [32,376ms] [Warning] [omni.isaac.wheeled_robots.controllers.stanley_control] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 938,
+      "raw_line": "2026-11-28T17:00:35.892884454Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,376ms] [Warning] [omni.isaac.wheeled_robots.controllers.wheel_base_pose_controller] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.892884454Z 2026-11-28T17:00:35Z [32,376ms] [Warning] [omni.isaac.wheeled_robots.controllers.wheel_base_pose_controller] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 940,
+      "raw_line": "2026-11-28T17:00:35.897237825Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,380ms] [Warning] [omni.isaac.wheeled_robots.impl] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.897237825Z 2026-11-28T17:00:35Z [32,380ms] [Warning] [omni.isaac.wheeled_robots.impl] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 942,
+      "raw_line": "2026-11-28T17:00:35.902899971Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,385ms] [Warning] [omni.isaac.wheeled_robots.robots] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.902899971Z 2026-11-28T17:00:35Z [32,385ms] [Warning] [omni.isaac.wheeled_robots.robots] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 944,
+      "raw_line": "2026-11-28T17:00:35.902921765Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,386ms] [Warning] [omni.isaac.wheeled_robots.robots.holonomic_robot_usd_setup] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.902921765Z 2026-11-28T17:00:35Z [32,386ms] [Warning] [omni.isaac.wheeled_robots.robots.holonomic_robot_usd_setup] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 946,
+      "raw_line": "2026-11-28T17:00:35.902997108Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,386ms] [Warning] [omni.isaac.wheeled_robots.robots.wheeled_robot] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.902997108Z 2026-11-28T17:00:35Z [32,386ms] [Warning] [omni.isaac.wheeled_robots.robots.wheeled_robot] omni.isaac.wheeled_robots has been deprecated in favor of isaacsim.robot.wheeled_robots. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 950,
+      "raw_line": "2026-11-28T17:00:35.939221332Z \u001b[1m\u001b[93m2026-11-28T17:00:35Z [32,422ms] [Warning] [omni.isaac.cortex.sample_behaviors] omni.isaac.cortex.sample_behaviors has been deprecated in favor of isaacsim.cortex.behaviors. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:35.939221332Z 2026-11-28T17:00:35Z [32,422ms] [Warning] [omni.isaac.cortex.sample_behaviors] omni.isaac.cortex.sample_behaviors has been deprecated in favor of isaacsim.cortex.behaviors. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 952,
+      "raw_line": "2026-11-28T17:00:35.939820407Z \u001b[0m[32.464s] [ext: isaacsim.replicator.behavior-1.1.16] startup",
+      "clean_line": "2026-11-28T17:00:35.939820407Z [32.464s] [ext: isaacsim.replicator.behavior-1.1.16] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 954,
+      "raw_line": "2026-11-28T17:00:35.971011835Z [32.493s] [ext: isaacsim.core.throttling-2.2.2] startup",
+      "clean_line": "2026-11-28T17:00:35.971011835Z [32.493s] [ext: isaacsim.core.throttling-2.2.2] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 958,
+      "raw_line": "2026-11-28T17:00:36.031859525Z [32.556s] [ext: isaacsim.exp.base-5.1.0] startup",
+      "clean_line": "2026-11-28T17:00:36.031859525Z [32.556s] [ext: isaacsim.exp.base-5.1.0] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 960,
+      "raw_line": "2026-11-28T17:00:36.033625651Z [32.558s] [ext: isaacsim.exp.base.python-5.1.0] startup",
+      "clean_line": "2026-11-28T17:00:36.033625651Z [32.558s] [ext: isaacsim.exp.base.python-5.1.0] startup"
+    },
+    {
+      "label": "startup_complete",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 974,
+      "raw_line": "2026-11-28T17:00:36.800732533Z \u001b[0m[33.324s] app ready",
+      "clean_line": "2026-11-28T17:00:36.800732533Z [33.324s] app ready"
+    },
+    {
+      "label": "startup_complete",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 976,
+      "raw_line": "2026-11-28T17:00:41.622809162Z [38.147s] Simulation App Startup Complete",
+      "clean_line": "2026-11-28T17:00:41.622809162Z [38.147s] Simulation App Startup Complete"
+    },
+    {
+      "label": "state_armed",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 992,
+      "raw_line": "2026-11-28T17:00:48.521102257Z \u001b[1m\u001b[93m2026-11-28T17:00:48Z [45,004ms] [Warning] [pegasus.simulator.logic.backends.ardupilot_mavlink_backend] [ArduPilotMavlinkBackendConfig] Initialized with vehicle_id=0, connection_type=udpin, connection_ip=127.0.0.1, connection_baseport=14550, ardupilot_autolaunch=True, ardupilot_dir=/isaac-sim/ardupilot, ardupilot_vehicle_model=gazebo-iris, enable_lockstep=False, num_rotors=4, input_offset=[0.0, 0.0, 0.0, 0.0], input_scaling=[1000, 1000, 1000, 1000], zero_position_armed=[100, 100, 100, 100], update_rate=400",
+      "clean_line": "2026-11-28T17:00:48.521102257Z 2026-11-28T17:00:48Z [45,004ms] [Warning] [pegasus.simulator.logic.backends.ardupilot_mavlink_backend] [ArduPilotMavlinkBackendConfig] Initialized with vehicle_id=0, connection_type=udpin, connection_ip=127.0.0.1, connection_baseport=14550, ardupilot_autolaunch=True, ardupilot_dir=/isaac-sim/ardupilot, ardupilot_vehicle_model=gazebo-iris, enable_lockstep=False, num_rotors=4, input_offset=[0.0, 0.0, 0.0, 0.0], input_scaling=[1000, 1000, 1000, 1000], zero_position_armed=[100, 100, 100, 100], update_rate=400"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 994,
+      "raw_line": "2026-11-28T17:00:48.535914934Z \u001b[0m[45.060s] [ext: isaacsim.ros2.bridge-4.12.4] startup",
+      "clean_line": "2026-11-28T17:00:48.535914934Z [45.060s] [ext: isaacsim.ros2.bridge-4.12.4] startup"
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 1022,
+      "raw_line": "2026-11-28T17:00:51.252259738Z \u001b[1m\u001b[93m2026-11-28T17:00:51Z [47,735ms] [Warning] [omni.isaac.core.utils.stage] omni.isaac.core.utils.stage has been deprecated in favor of isaacsim.core.utils.stage. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:51.252259738Z 2026-11-28T17:00:51Z [47,735ms] [Warning] [omni.isaac.core.utils.stage] omni.isaac.core.utils.stage has been deprecated in favor of isaacsim.core.utils.stage. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 1024,
+      "raw_line": "2026-11-28T17:00:51.252581464Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:00:51Z [47,736ms] [Warning] [omni.isaac.core.utils.prims] omni.isaac.core.utils.prims has been deprecated in favor of isaacsim.core.utils.prims. Please update your code accordingly.",
+      "clean_line": "2026-11-28T17:00:51.252581464Z 2026-11-28T17:00:51Z [47,736ms] [Warning] [omni.isaac.core.utils.prims] omni.isaac.core.utils.prims has been deprecated in favor of isaacsim.core.utils.prims. Please update your code accordingly."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 1070,
+      "raw_line": "2026-11-28T17:01:46.903873182Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] ROS2 CameraInfo support for lens distortion models beyond opencvPinhole and opencvFisheye is deprecated as of Isaac Sim 5.0, and will be removed in a future release.",
+      "clean_line": "2026-11-28T17:01:46.903873182Z 2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] ROS2 CameraInfo support for lens distortion models beyond opencvPinhole and opencvFisheye is deprecated as of Isaac Sim 5.0, and will be removed in a future release."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 1072,
+      "raw_line": "2026-11-28T17:01:46.903915266Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] Unsupported physical distortion model 'None'. Using plumb_bob with default coefficients.",
+      "clean_line": "2026-11-28T17:01:46.903915266Z 2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] Unsupported physical distortion model 'None'. Using plumb_bob with default coefficients."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 1074,
+      "raw_line": "2026-11-28T17:01:46.903998791Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] Forcing fy to fx (204.44443872109036 != 183.99998807907153) when computing CameraInfo, as renderer assumes square pixels.",
+      "clean_line": "2026-11-28T17:01:46.903998791Z 2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] Forcing fy to fx (204.44443872109036 != 183.99998807907153) when computing CameraInfo, as renderer assumes square pixels."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 1076,
+      "raw_line": "2026-11-28T17:01:46.904090340Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] ROS2 CameraInfo support for lens distortion models beyond opencvPinhole and opencvFisheye is deprecated as of Isaac Sim 5.0, and will be removed in a future release.",
+      "clean_line": "2026-11-28T17:01:46.904090340Z 2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] ROS2 CameraInfo support for lens distortion models beyond opencvPinhole and opencvFisheye is deprecated as of Isaac Sim 5.0, and will be removed in a future release."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 1078,
+      "raw_line": "2026-11-28T17:01:46.904094346Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] Unsupported physical distortion model 'None'. Using plumb_bob with default coefficients.",
+      "clean_line": "2026-11-28T17:01:46.904094346Z 2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] Unsupported physical distortion model 'None'. Using plumb_bob with default coefficients."
+    },
+    {
+      "label": "isaac_version",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 1080,
+      "raw_line": "2026-11-28T17:01:46.904096399Z \u001b[0m\u001b[1m\u001b[93m2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] Forcing fy to fx (204.44443872109036 != 183.99998807907153) when computing CameraInfo, as renderer assumes square pixels.",
+      "clean_line": "2026-11-28T17:01:46.904096399Z 2026-11-28T17:01:46Z [103,387ms] [Warning] [isaacsim.ros2.bridge.impl.camera_info_utils] Forcing fy to fx (204.44443872109036 != 183.99998807907153) when computing CameraInfo, as renderer assumes square pixels."
+    },
+    {
+      "label": "px4_ready",
+      "evidence": "isaac-sim-livestream-logs.stdout.json",
+      "line": 1252,
+      "raw_line": "2026-11-28T17:01:56.426193935Z \u001b[0mINFO  \u001b[37m[commander] \u001b[0m\u001b[32mReady for takeoff!\u001b[0m\u001b[0m",
+      "clean_line": "2026-11-28T17:01:56.426193935Z INFO  [commander] Ready for takeoff!"
+    },
+    {
+      "label": "topics",
+      "evidence": "airstack-gcs-1-logs.stdout.json",
+      "line": 2071,
+      "raw_line": "2026-11-28T17:01:08.184204058Z [foxglove_bridge-2] \u001b[0m[INFO] [1795885268.183760299] [foxglove_bridge]: Advertising new channel 4 for topic \"/clock\"\u001b[0m",
+      "clean_line": "2026-11-28T17:01:08.184204058Z [foxglove_bridge-2] [INFO] [1795885268.183760299] [foxglove_bridge]: Advertising new channel 4 for topic \"/clock\""
+    },
+    {
+      "label": "topics",
+      "evidence": "airstack-gcs-1-logs.stdout.json",
+      "line": 2163,
+      "raw_line": "2026-11-28T17:01:08.699058399Z [foxglove_bridge-2] \u001b[0m[INFO] [1795885268.698835202] [foxglove_bridge]: Advertising new channel 21 for topic \"/robot_1/interface/mavros/global_position/global\"\u001b[0m",
+      "clean_line": "2026-11-28T17:01:08.699058399Z [foxglove_bridge-2] [INFO] [1795885268.698835202] [foxglove_bridge]: Advertising new channel 21 for topic \"/robot_1/interface/mavros/global_position/global\""
+    },
+    {
+      "label": "topics",
+      "evidence": "airstack-gcs-1-logs.stdout.json",
+      "line": 2223,
+      "raw_line": "2026-11-28T17:01:36.276586796Z [foxglove_bridge-2] \u001b[0m[INFO] [1795885296.275656773] [foxglove_bridge]: Advertising new channel 50 for topic \"/robot_1/odometry_conversion/odometry\"\u001b[0m",
+      "clean_line": "2026-11-28T17:01:36.276586796Z [foxglove_bridge-2] [INFO] [1795885296.275656773] [foxglove_bridge]: Advertising new channel 50 for topic \"/robot_1/odometry_conversion/odometry\""
+    },
+    {
+      "label": "topics",
+      "evidence": "airstack-gcs-1-logs.stdout.json",
+      "line": 2233,
+      "raw_line": "2026-11-28T17:01:36.778440667Z [foxglove_bridge-2] \u001b[0m[INFO] [1795885296.778123239] [foxglove_bridge]: Advertising new channel 55 for topic \"/robot_1/sensors/front_stereo/right/camera_info\"\u001b[0m",
+      "clean_line": "2026-11-28T17:01:36.778440667Z [foxglove_bridge-2] [INFO] [1795885296.778123239] [foxglove_bridge]: Advertising new channel 55 for topic \"/robot_1/sensors/front_stereo/right/camera_info\""
+    },
+    {
+      "label": "topics",
+      "evidence": "airstack-gcs-1-logs.stdout.json",
+      "line": 2235,
+      "raw_line": "2026-11-28T17:01:36.778492245Z [foxglove_bridge-2] \u001b[0m[INFO] [1795885296.778130640] [foxglove_bridge]: Advertising new channel 56 for topic \"/robot_1/sensors/front_stereo/left/camera_info\"\u001b[0m",
+      "clean_line": "2026-11-28T17:01:36.778492245Z [foxglove_bridge-2] [INFO] [1795885296.778130640] [foxglove_bridge]: Advertising new channel 56 for topic \"/robot_1/sensors/front_stereo/left/camera_info\""
+    },
+    {
+      "label": "ground_reference",
+      "evidence": "airstack-gcs-1-logs.stdout.json",
+      "line": 2253,
+      "raw_line": "2026-11-28T17:01:55.171617915Z [foxglove_visualizer_node-4] \u001b[0m[INFO] [1795885315.170109328] [foxglove_visualizer_node]: ground reference locked: robot_1 at MSL 143.85 m (msl=143.82, agl=-0.03)\u001b[0m",
+      "clean_line": "2026-11-28T17:01:55.171617915Z [foxglove_visualizer_node-4] [INFO] [1795885315.170109328] [foxglove_visualizer_node]: ground reference locked: robot_1 at MSL 143.85 m (msl=143.82, agl=-0.03)"
+    },
+    {
+      "label": "boot_enu",
+      "evidence": "airstack-gcs-1-logs.stdout.json",
+      "line": 2257,
+      "raw_line": "2026-11-28T17:01:55.171663994Z [action_relay_node-8] \u001b[0m[INFO] [1795885315.171079732] [action_relay_robot_1]: [relay] robot_1 boot ENU = (0.02, 0.00, 0.00)\u001b[0m",
+      "clean_line": "2026-11-28T17:01:55.171663994Z [action_relay_node-8] [INFO] [1795885315.171079732] [action_relay_robot_1]: [relay] robot_1 boot ENU = (0.02, 0.00, 0.00)"
+    }
+  ]
+}

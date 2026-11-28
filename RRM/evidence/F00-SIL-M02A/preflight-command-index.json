@@ -1,0 +1,97 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "context",
+        "show"
+      ],
+      "start_utc": "2026-11-28T18:41:31.198995+00:00",
+      "end_utc": "2026-11-28T18:41:31.223008+00:00",
+      "exit_code": 0,
+      "stdout": "preflight-00.stdout.txt",
+      "stderr": "preflight-00.stderr.txt"
+    },
+    {
+      "argv": [
+        "docker",
+        "context",
+        "inspect",
+        "--format",
+        "{{json .Endpoints.docker.Host}}"
+      ],
+      "start_utc": "2026-11-28T18:41:31.223027+00:00",
+      "end_utc": "2026-11-28T18:41:31.247128+00:00",
+      "exit_code": 0,
+      "stdout": "preflight-01.stdout.txt",
+      "stderr": "preflight-01.stderr.txt"
+    },
+    {
+      "argv": [
+        "docker",
+        "info",
+        "--format",
+        "{{json .Name}} {{json .ID}} {{json .ServerVersion}}"
+      ],
+      "start_utc": "2026-11-28T18:41:31.247148+00:00",
+      "end_utc": "2026-11-28T18:41:31.305004+00:00",
+      "exit_code": 0,
+      "stdout": "preflight-02.stdout.txt",
+      "stderr": "preflight-02.stderr.txt"
+    },
+    {
+      "argv": [
+        "docker",
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{{json .}}"
+      ],
+      "start_utc": "2026-11-28T18:41:31.305025+00:00",
+      "end_utc": "2026-11-28T18:41:31.409945+00:00",
+      "exit_code": 0,
+      "stdout": "preflight-03.stdout.txt",
+      "stderr": "preflight-03.stderr.txt"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "airstack-robot-desktop-1",
+        "isaac-sim-livestream",
+        "airstack-gcs-1",
+        "--format",
+        "{{json .Name}} {{json .Id}} {{json .Image}} {{json .State}} {{json .HostConfig.Privileged}} {{json .HostConfig.NetworkMode}} {{json .HostConfig.Devices}} {{json .HostConfig.DeviceRequests}} {{json .NetworkSettings.Networks}}"
+      ],
+      "start_utc": "2026-11-28T18:41:31.409965+00:00",
+      "end_utc": "2026-11-28T18:41:31.438118+00:00",
+      "exit_code": 0,
+      "stdout": "preflight-04.stdout.txt",
+      "stderr": "preflight-04.stderr.txt"
+    }
+  ],
+  "observer": {
+    "observer_hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+    "observer_uts_nodename": "bd3136cd8e5e432f-f0ef8a08b1784733",
+    "docker_host_env_set": false,
+    "/proc/self/cgroup": {
+      "text": "0::/kubepods/burstable/pod09e88dd4-9bd4-4448-85ce-cd916dbfab2b/8f68356ce884a57a8ffa9fec672f4928d2043f29d98def97f33d4b647041418f\n",
+      "sha256": "739ac08f189ddda44013da0d23d3f87d0f50ad5013fb419c48fd477ee6213118"
+    },
+    "/proc/sys/kernel/random/boot_id": {
+      "text": "f6d84e23-ffb3-4d65-8ea9-5ba1e59e16fc\n",
+      "sha256": "7945451a8c55024735753689ead99e5b37b42af5bcf0c9d2a57c160ff8ed4de8"
+    },
+    "/etc/hostname": {
+      "text": "bd3136cd8e5e432f-f0ef8a08b1784733\n",
+      "sha256": "3d00aea213df3921b5d9333cad482a3732338d7165324f21189730ef9529291d"
+    }
+  },
+  "bounds": {
+    "per_command_timeout_s": 8,
+    "max_output_per_stream_bytes": 262144,
+    "scope": "Docker metadata and passive files only; no exec/ROS participants/task/control"
+  },
+  "baseline_commit": "f579e001545407006d5a677812da21c76e747f0f"
+}

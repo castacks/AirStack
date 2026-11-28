@@ -1,0 +1,186 @@
+{
+  "scope": "M02A passive preflight; no active ROS/control execution",
+  "raw_log_encoding": "Decode data for rrm-exact-command-output/v1; bytes/SHA256 preserve exact original command output",
+  "entries": [
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/M02A_DIRECTIVE.json",
+      "bytes": 2698,
+      "sha256": "5de1438c98bba75ff3ab5915eb7e13b9bf2106bfd5dd2d606ee3c5f8b43220f0",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/M02A_VALIDATION_RESULTS.json",
+      "bytes": 767,
+      "sha256": "49176a31a166be7b25c5fdc864984480816a825f450f34bdc14f4b95abc507e8",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/airstack-gcs-1-logs.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/airstack-gcs-1-logs.stdout.json",
+      "bytes": 190578,
+      "sha256": "9cfcbc98dc2bbb5bff7a51894e93efd7eda6916161b8cdc20c746c792d2b859b",
+      "role": "exact base64 raw stdout archive"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/airstack-gcs-1-processes.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/airstack-gcs-1-processes.stdout.txt",
+      "bytes": 800,
+      "sha256": "7c58fb2fc5d92e8609b6be1f8d822b127c52cc0e3d4da73dae9b83a3686c35a3",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/airstack-robot-desktop-1-logs.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/airstack-robot-desktop-1-logs.stdout.json",
+      "bytes": 281336,
+      "sha256": "e9005489f1b9378326df0c4ff31d4ae15b17dc5edd81f1a52891d0f5ff2f5666",
+      "role": "exact base64 raw stdout archive"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/airstack-robot-desktop-1-processes.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/airstack-robot-desktop-1-processes.stdout.txt",
+      "bytes": 1775,
+      "sha256": "c90e627e0a0071978498ee74e2b6cb7670039966a3e75714f421e5376af086d1",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/installed-file-comparison.json",
+      "bytes": 2301,
+      "sha256": "06088461184e559cfe68f9e12bdc9a4ccd90a761bd1770d885e06adfcc826431",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/isaac-sim-livestream-logs.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/isaac-sim-livestream-logs.stdout.json",
+      "bytes": 109763,
+      "sha256": "901d87de3067bc4c978dc639d26402a79ef8ba72f27b2961bd68a2bfb769567d",
+      "role": "exact base64 raw stdout archive"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/isaac-sim-livestream-processes.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/isaac-sim-livestream-processes.stdout.txt",
+      "bytes": 421,
+      "sha256": "0be851202600303279b8a5475947b275a6de8489a5b39eb5546c6e50bf637096",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/passive-log-observations.json",
+      "bytes": 87553,
+      "sha256": "9bbc372cd6b593b54dd5fdb408d83b8ed518f8d2be89301e51c0fcf00f5ab5fa",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/passive-process-log-index.json",
+      "bytes": 2205,
+      "sha256": "f5ebaada9768828c166be40dc98f06f7a9a005748e33c78cdcad385c9c41c66f",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-00.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-00.stdout.txt",
+      "bytes": 8,
+      "sha256": "01666ec060466c14b9fa06c613fbac449163f2a2017558fe16526209ab78c6b0",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-01.stdout.txt",
+      "bytes": 30,
+      "sha256": "6e9377dc256a087822b2dfcb54ff61ad6707c28e88e43bb474d2299e4ddd2877",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-02.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-02.stdout.txt",
+      "bytes": 84,
+      "sha256": "36e9bd22100ff5cf0e5f4adf2cb4a79c032bd28be95ae9e41d8fc2fbbc76fbda",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-03.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-03.stdout.txt",
+      "bytes": 7066,
+      "sha256": "08afcfd4c9dd44102a219e1b49e35f73a4b83c215ad4450e01f2efdf548b9c28",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-04.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-04.stdout.txt",
+      "bytes": 3127,
+      "sha256": "215f1a3b42c2ec0612e26c7fd87e649db9a21641ccf21aa2446feec091d487ba",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/preflight-command-index.json",
+      "bytes": 3120,
+      "sha256": "749c58ece5fcab05d426c3dad4e1458049a2bc107df8c1aab6284b9d5ab85f21",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/repository-entry.json",
+      "bytes": 617,
+      "sha256": "a3b033ddc599f984654f147e59da518dcbc9f3d5d7fc46cc6fe7ec1891bcb4db",
+      "role": "raw stream, metadata or derived evidence"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02A/source-comparison.json",
+      "bytes": 12705,
+      "sha256": "79404892e619ed1f6d9cb7a25b7e29451affb611a2cb87e93c9e7702d525f572",
+      "role": "raw stream, metadata or derived evidence"
+    }
+  ]
+}

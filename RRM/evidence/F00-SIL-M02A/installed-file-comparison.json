@@ -1,0 +1,45 @@
+{
+  "read_scope": "Host files only after preflight stop; no /proc/runtime access",
+  "records": [
+    {
+      "path": "robot/ros_ws/install/takeoff_landing_planner/lib/takeoff_landing_planner/takeoff_landing_task",
+      "association": "host installed candidate versus M01 file, NOT loaded process",
+      "comparison": "VERIFIED",
+      "bytes": 18513008,
+      "sha256": "6f77b241644d9c6eef65611367908d778eb945bc5d48508fae24f1e1c2980357",
+      "symlink_target": "/root/AirStack/robot/ros_ws/build/takeoff_landing_planner/takeoff_landing_task"
+    },
+    {
+      "path": "robot/ros_ws/install/trajectory_controller/lib/trajectory_controller/trajectory_controller",
+      "association": "host installed candidate versus M01 file, NOT loaded process",
+      "comparison": "VERIFIED",
+      "bytes": 12285632,
+      "sha256": "d60af08a0d301eda28448463cebf19de3aceeec4673b3fc1d839a03d3919eecf",
+      "symlink_target": "/root/AirStack/robot/ros_ws/build/trajectory_controller/trajectory_controller"
+    },
+    {
+      "path": "robot/ros_ws/install/pid_controller/lib/pid_controller/pid_controller",
+      "association": "host installed candidate versus M01 file, NOT loaded process",
+      "comparison": "VERIFIED",
+      "bytes": 14642704,
+      "sha256": "48344ec3061daab0bd72c1cc6edb0d59643b67b7591e67dad89c85138ed1983a",
+      "symlink_target": "/root/AirStack/robot/ros_ws/build/pid_controller/pid_controller"
+    },
+    {
+      "path": "robot/ros_ws/install/drone_safety_monitor/lib/drone_safety_monitor/drone_safety_monitor",
+      "association": "host installed candidate versus M01 file, NOT loaded process",
+      "comparison": "VERIFIED",
+      "bytes": 8282728,
+      "sha256": "35a5e18f969e191361c97ad8ea326c8fc09691142f37d3a7f4d00e16b18e4372",
+      "symlink_target": "/root/AirStack/robot/ros_ws/build/drone_safety_monitor/drone_safety_monitor"
+    },
+    {
+      "path": "robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+      "association": "host installed candidate versus M01 file, NOT loaded process",
+      "comparison": "VERIFIED",
+      "bytes": 19653384,
+      "sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+      "symlink_target": "/root/AirStack/robot/ros_ws/build/robot_interface/robot_interface_node"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/castacks/AirStack.git",
+  "branch": "ore_proj",
+  "head": "f579e001545407006d5a677812da21c76e747f0f",
+  "index_and_worktree": "CLEAN before M02A artifacts",
+  "observation_basis": "Actual git command output in initial execution tool transcript; no exact entry-check wall timestamp recorded",
+  "runtime_observation_scope": "Preflight metadata/process/log queries only; no ROS participant/container exec/control action",
+  "runtime_query_stop": "After all initial passive snapshots at18:41:44.123424Z, further runtime-facing queries stopped; subsequent work offline files only"
+}

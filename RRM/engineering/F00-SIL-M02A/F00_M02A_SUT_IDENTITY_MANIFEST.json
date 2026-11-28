@@ -1,0 +1,118 @@
+{
+  "schema": "rrm-f00-m02a-sut-identity/v1",
+  "baseline_commit": "f579e001545407006d5a677812da21c76e747f0f",
+  "branch": "ore_proj",
+  "PD_designation": "D-M01-01 CONDITIONALLY DESIGNATED prospective current AirStack/PX4/Isaac candidate; exact loaded binary/config remains incomplete",
+  "historical_R4_R5C_equivalence": "UNVERIFIED",
+  "associations": [
+    {
+      "subject": "Repository/branch/source HEAD",
+      "classification": "VERIFIED",
+      "observed": "f579e001545407006d5a677812da21c76e747f0f; ore_proj; clean at entry",
+      "evidence": "preflight-command-index.json; Git checks recorded in execution report"
+    },
+    {
+      "subject": "Observer \u2194 Docker daemon host",
+      "classification": "VERIFIED",
+      "observed": "bd3136cd8e5e432f-f0ef8a08b1784733; unix:///var/run/docker.sock; daemon ID bc770f74-0ca2-4549-a83c-40047b7ed256",
+      "limit": "Local Docker control context identity only, not physical-host/hardware isolation",
+      "evidence": "preflight-02.stdout.txt; preflight-command-index.json"
+    },
+    {
+      "subject": "Robot container identity \u2194 M01",
+      "classification": "VERIFIED",
+      "observed": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb; airstack-robot-desktop-1; running; init PID37776; started17:00:02Z",
+      "evidence": "preflight-04.stdout.txt"
+    },
+    {
+      "subject": "Isaac container identity \u2194 M01",
+      "classification": "VERIFIED",
+      "observed": "8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524; isaac-sim-livestream; running; init PID37260; started17:00:01Z",
+      "evidence": "preflight-04.stdout.txt"
+    },
+    {
+      "subject": "GCS container identity \u2194 M01",
+      "classification": "VERIFIED",
+      "observed": "e47c2d184327135730ef94631b499d4fc415c9ddd26c21210859304b0b8c9b08; airstack-gcs-1; init PID36990",
+      "evidence": "preflight-04.stdout.txt"
+    },
+    {
+      "subject": "Robot content image \u2194 M01",
+      "classification": "VERIFIED",
+      "observed": "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33",
+      "evidence": "preflight-04.stdout.txt"
+    },
+    {
+      "subject": "Isaac content image \u2194 M01",
+      "classification": "VERIFIED",
+      "observed": "sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf",
+      "limit": "Registry digest association inherited from sealed M01 image inspect, not re-queried here",
+      "evidence": "preflight-04.stdout.txt; ../F00-SIL-M01/environment-probes.json"
+    },
+    {
+      "subject": "Runtime process presence",
+      "classification": "VERIFIED",
+      "observed": "robot MAVROS/interface/odometry/takeoff_landing/fixed_trajectory/trajectory/PID/watchdog; Isaac Python and PX4 PID67413; GCS bridge and action relay",
+      "limit": "docker top comm fields, not loaded executable paths or binary/source match",
+      "evidence": "*-processes.stdout.txt"
+    },
+    {
+      "subject": "Installed file hashes \u2194 M01",
+      "classification": "VERIFIED",
+      "observed": "5 host executable candidates compared",
+      "limit": "Loaded-process association UNVERIFIED",
+      "evidence": "installed-file-comparison.json"
+    },
+    {
+      "subject": "Loaded executable/library \u2194 source/built file",
+      "classification": "UNVERIFIED",
+      "observed": "Not queried: stopped before runtime interaction; no /proc exe/maps or container exec",
+      "evidence": "M02A preflight stop decision"
+    },
+    {
+      "subject": "PX4 firmware/build/hash/effective parameters",
+      "classification": "UNVERIFIED",
+      "observed": "Startup log confirms PX4 instance1, rcS1, Onboard14581\u219214541; no exact firmware/build/parameter readback",
+      "evidence": "isaac-sim-livestream-logs.stdout.json:1110-1240"
+    },
+    {
+      "subject": "Isaac startup application extension version",
+      "classification": "VERIFIED",
+      "observed": "isaacsim.exp.base-5.1.0 / isaacsim.exp.base.python-5.1.0 reported at17:00:36Z",
+      "limit": "Startup self-report; not complete current installation or loaded library hash verification",
+      "evidence": "isaac-sim-livestream-logs.stdout.json:958-960"
+    },
+    {
+      "subject": "Vehicle/sensor startup configuration",
+      "classification": "VERIFIED",
+      "observed": "/World/base_link; backend Vehicle ID1; PX4 gazebo-classic_iris; Iris USD locator; lockstep true; update rate250Hz; barometer/IMU/magnetometer/GPS reported",
+      "limit": "Initialization report, not effective current sensor rate/extrinsics/parameter or model-content identity; generic Multirotor ID0 is a separate logged identifier",
+      "evidence": "isaac-sim-livestream-logs.stdout.json:1084-1106"
+    },
+    {
+      "subject": "Current ROS domain, action/service/message types",
+      "classification": "UNVERIFIED",
+      "observed": "Historical robot_1 namespace/topic advertisements only; current discovery blocked by preflight",
+      "evidence": "airstack-gcs-1-logs.stdout.json; F00_M02A_CLOCK_TRUTH.md"
+    },
+    {
+      "subject": "Selected profile \u2194 isolated M00 rig",
+      "classification": "DIFFERENT",
+      "observed": "Existing robot/Isaac privileged=true, GPU requested, shared bridge includes GCS/action relay; not the proposed restricted guard-only rig",
+      "limit": "Different configuration, not a claim of failed containment or proof of an active competing controller",
+      "evidence": "preflight-04.stdout.txt; M01 readiness and map"
+    },
+    {
+      "subject": "Current grounded/disarmed/no motion/exclusive authority",
+      "classification": "UNVERIFIED",
+      "observed": "No contemporaneous state/extended-state/truth or pending-goal record acquired; no active subscriber launched",
+      "evidence": "F00_M02A_GROUNDED_REPORT.md"
+    },
+    {
+      "subject": "Runtime stop/containment effectiveness",
+      "classification": "UNVERIFIED",
+      "observed": "No verified runtime stop owner/control path or restricted target boundary; no stop actuation authorized/tested",
+      "evidence": "F00_M02A_GROUNDED_REPORT.md"
+    }
+  ]
+}

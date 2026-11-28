@@ -1,0 +1,327 @@
+{
+  "baseline_commit": "f579e001545407006d5a677812da21c76e747f0f",
+  "records": [
+    {
+      "path": ".env",
+      "bytes": 4690,
+      "sha256": "ce3bb389420f80d3614cfd7f2957ac1a9ab2b60a02e6a6095d9c0a3bbcf33380",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 40037,
+      "sha256": "ba49022483f163171c07846a619c5d54f960ede4d32aaa61f357ea8d1d415ed7",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/README.md",
+      "bytes": 54345,
+      "sha256": "c5c2c73b8e285be0c8759db4ecf2c104c17a7642dbb8d1fa8bf47e5981b44757",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/docs/uav-current-status.md",
+      "bytes": 10633,
+      "sha256": "f7b1c67dee94b980605aa0f4ab3459c4ea3004ce0ad4318cec7f00fcfbd40850",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/docs/uav-task-campaign.md",
+      "bytes": 16861,
+      "sha256": "a85cdf8299bd6588040c3af8b8d47d6da3571c5d3e99ff75018fc8be84e3ed28",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/rrm/airstack_drone.py",
+      "bytes": 19276,
+      "sha256": "d14ecace897407b254ffa18ff386596ada7532807a92182e1c307fc321a58480",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/rrm/uav_acceptance.py",
+      "bytes": 2901,
+      "sha256": "78460cdbb35c308674dabddbca76c27049d703c29d7f604870bc3f3ea56b7dc1",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/scripts/airstack_drone_dispatch.py",
+      "bytes": 24307,
+      "sha256": "17821bf2567c5b5d55c217c8800a8e1e0098eb72ba59089e60effd25b370cd38",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/scripts/airstack_pose_compare.py",
+      "bytes": 7391,
+      "sha256": "9d945efc90c53b332de39645a4636b45b8d96a8227ce0a8edf4d08cc5065ed77",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/scripts/airstack_timing_capture.py",
+      "bytes": 9432,
+      "sha256": "3e21075d2e1039f73e37e30380343beca32f95039cb29413d6c800875f4e2004",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "common/ros_packages/msgs/task_msgs/action/FixedTrajectoryTask.action",
+      "bytes": 317,
+      "sha256": "4b6a643e9f34f1ba3fc97bdd5f722100994bc6ca9508146e4ada9c6478202c51",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "common/ros_packages/msgs/task_msgs/action/LandTask.action",
+      "bytes": 181,
+      "sha256": "b15af92a746cd6089b309d4e7fe5872e321c1c5f02e1a9f7646598a206a8b6d2",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "common/ros_packages/msgs/task_msgs/action/TakeoffTask.action",
+      "bytes": 284,
+      "sha256": "7d2fa9074600d962f1b54ff93d6a3285b8234dcc4535848654fb96c5b252303c",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/docker/docker-compose.yaml",
+      "bytes": 14012,
+      "sha256": "f11af365baae3b9ea638dc1f2c4ce2ab325d6de550f7b39574d4e863b36c79d0",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/autonomy_bringup/launch/robot.launch.xml",
+      "bytes": 3076,
+      "sha256": "d1f8bf418dc57b50bd6189e8b20ec026a8b744c7ab81363d97534b67728412c1",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/behavior/drone_safety_monitor/launch/drone_safety_monitor.launch.xml",
+      "bytes": 1842,
+      "sha256": "933e7428fd8493224243cbc89238cd145679387b34d52ddc98012963e205da99",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/behavior/drone_safety_monitor/src/drone_safety_monitor.cpp",
+      "bytes": 17938,
+      "sha256": "72dced2613dba6faf5ef820ee7b95e2f2486d34eed7be7a8bc03e2741d62c8f5",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/interface/interface_bringup/config/px4_config.yaml",
+      "bytes": 8837,
+      "sha256": "74ea843ca1949dc7244e91e8beb3cf4116f87d9587d90c518ea21f8536b2f60c",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py",
+      "bytes": 5963,
+      "sha256": "02e53a230046eedd05dd7a9b4edb71b17896fea6eae79d736545fd840e15ffd2",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/interface/interface_bringup/launch/mavros_px4.launch.xml",
+      "bytes": 1915,
+      "sha256": "e15e14ef8ae703fef7381dac1bca4b6e051857995fe94c0405c51e540aaf2fed",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/interface/mavros_interface/include/mavros_interface/px4_actuation_guard.hpp",
+      "bytes": 9493,
+      "sha256": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/interface/mavros_interface/src/mavros_interface.cpp",
+      "bytes": 35957,
+      "sha256": "b582c618a030bd2c6ae75c94c447c3863c5d46c77e5a4cd9d04e964c256ff79b",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/interface/robot_interface/src/odometry_conversion.cpp",
+      "bytes": 8357,
+      "sha256": "44c158b8efdc95b602ffa14ac607a0a92b2094392ec9436134125d7453db56ed",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/interface/robot_interface/src/robot_interface.cpp",
+      "bytes": 1649,
+      "sha256": "4602ed04d1a7099e7aeb0181e8c9587d495b6a9101fbe210f71cfe680d118ffd",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/controls/pid_controller/launch/pid_controller.launch.xml",
+      "bytes": 2365,
+      "sha256": "5e79efff457b99d3763f5e2853ed14fcce5bac30b779618c211640aa6e8a4c3f",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/controls/pid_controller/src/pid_controller.cpp",
+      "bytes": 19172,
+      "sha256": "a2be7dcb4fdd792caa47113e6098e8bf9e4e6914e237cf700e99b0457262c503",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/controls/trajectory_controller/launch/fixed_trajectory_task.launch.xml",
+      "bytes": 2264,
+      "sha256": "1bd6fe1c751a6935e61bc2d537bad72e442b072486d2fcff04d5059141126a53",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/controls/trajectory_controller/src/fixed_trajectory_task.cpp",
+      "bytes": 21318,
+      "sha256": "e85be16a74df2f059c6bc962e675e06a927cf356b463da56134588bca959e437",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/controls/trajectory_controller/src/trajectory_controller.cpp",
+      "bytes": 45179,
+      "sha256": "bf7d376666859eb74ec305e4e2c1c65ea9eac040afd5745a69d76a3a91057cbe",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/planners/takeoff_landing_planner/config/takeoff_landing_planner.yaml",
+      "bytes": 972,
+      "sha256": "9ca041c68bc497b2633409cb74d90ab794bf7823a2092627453796c92e2832a5",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/planners/takeoff_landing_planner/launch/takeoff_landing_planner.launch.xml",
+      "bytes": 4214,
+      "sha256": "248f6c1c92b2c00dd1e22187591d9a977e26591c1327db2a28955a1154c755ce",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/planners/takeoff_landing_planner/src/takeoff_landing_task.cpp",
+      "bytes": 35409,
+      "sha256": "316ab795441532443135bb66fd548bbfe28d100b8c7c170c14cdaeb49866f84d",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "simulation/isaac-sim/docker/Dockerfile.isaac-ros",
+      "bytes": 8565,
+      "sha256": "3020c1ff6e2c4776ff4beb60f43082a4320259453c72c4b59f34bb2281150b26",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "simulation/isaac-sim/docker/docker-compose.yaml",
+      "bytes": 11360,
+      "sha256": "67f46254fa10c4567a8532eb895f2ec7bedcd460957d416bb8398abddbf3b88e",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "simulation/isaac-sim/docker/px4-params/default.env",
+      "bytes": 470,
+      "sha256": "9150ef13bc42b8ef634679bc18ae404120db3f7cc1c9520d139bc020f73e2e5a",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py",
+      "bytes": 1835,
+      "sha256": "6170c2737bf5ea3008a4c709aefa3b5e4ce4107fb3a7af1fef021de2e3bd43d5",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "simulation/isaac-sim/launch_scripts/pegasus_app.py",
+      "bytes": 33358,
+      "sha256": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "simulation/isaac-sim/launch_scripts/physical_truth.py",
+      "bytes": 17935,
+      "sha256": "9b136974e4266848855b4e4c03308681e7842ffc57f75bd40b6af7fc6da0dc5a",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "simulation/isaac-sim/launch_scripts/uav_contact_capture.py",
+      "bytes": 7273,
+      "sha256": "cae5ae8f268499781c6ab1d1e42539fb65317fcd26b3df2112a40e5daea2c38b",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "stacks/full_default/launch/stack.launch.xml",
+      "bytes": 7814,
+      "sha256": "5e32c0437b9225a40b84df2b479b4d4528993384efbbe195be12a66e8aa6aeef",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/tests/test_pose_compare.py",
+      "bytes": 3295,
+      "sha256": "99b691c702b585abe1ec1e2bf4530c3960b037c33d562bf78922b3fb9bbc4bc1",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM-transfer/rrm-9d26a58/tests/test_timing_capture.py",
+      "bytes": 3972,
+      "sha256": "6903b86146f0d78e0fd14866798dcb80e1a06b96f240fa3f499549aecf702cd1",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/planners/takeoff_landing_planner/include/takeoff_landing_planner/authority_check.hpp",
+      "bytes": 2877,
+      "sha256": "6e3d4825bffa75f253069538f6d5e25ec885c43db11a5cd05291a208bfcb91d0",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "robot/ros_ws/src/local/planners/takeoff_landing_planner/test/authority_check.cpp",
+      "bytes": 1847,
+      "sha256": "44a7a499abd1b2ad2e0ec85412c9e34730d668c1c322636d91a19168dbac18f0",
+      "association": "M01 inspected source",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": "RRM/scripts/m00b_passive_readiness.py",
+      "bytes": 5112,
+      "sha256": "bafadacc5dc4ad4099c41b2651608ac2f9346316f03e08e8bb9eca5a0e3d5e6f",
+      "association": "Reviewed existing observer: NOT EXECUTED",
+      "comparison": "VERIFIED"
+    },
+    {
+      "path": ".airstack/modules/ready.sh",
+      "bytes": 12887,
+      "sha256": "86ee455655d0fc34c5e51194cb468d2169f471f015ed8d8fa1223c57f7067238",
+      "association": "Reviewed existing observer: NOT EXECUTED",
+      "comparison": "VERIFIED"
+    }
+  ]
+}

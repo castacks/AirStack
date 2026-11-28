@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-28 UTC; author Codex. M01 directive authorizes source/offline integration preparation and supersedes the M00-N next-work stop for that scope only. GOV-001A explicitly designates ChatGPT as project PD and directs D1/D3/D5 dispositions; technical/organizational evidence limits remain separate. Machine evidence retains UTC/native clocks.
+Status snapshot: 2026-11-28 UTC; author Codex. M02A conditionally designates the prospective SUT and authorizes grounded observation after explicit preflight. Preflight STOP recorded; runtime characterization incomplete. GOV-001A explicitly designates ChatGPT as project PD and directs D1/D3/D5 dispositions; technical/organizational evidence limits remain separate. Machine evidence retains UTC/native clocks.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | F00 successor engineering campaign; original F00 CLOSED / FROZEN / QUALIFICATION BLOCKED. Supplied EXT preparation input assessed; upstream originals unauthenticated |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M01 F00 software integration/SIL campaign preparation complete in containing local commit; STOP before SIL runtime for PD review |
-| Current gate | Historical G0 BLOCKED; applicability reviewed in M01. Offline M01 expressly authorized; M02 runtime entry D-M01-01..03 pending, no gate pass |
-| Last completed milestone | M00-N:57a7e900959eb3a79b734ae5816425267be7dcfe; M01 completion is containing local commit |
-| Last local commit (full SHA verified at snapshot preparation) | 57a7e900959eb3a79b734ae5816425267be7dcfe |
+| Current milestone | M02A passive preflight/evidence package completed; STOP before SIL-01/02/03 runtime interaction because current state/authority/containment not verified |
+| Current gate | M02A preflight BLOCKED on current grounded/disarmed evidence and effective authority/containment/stop conditions. Historical G0 unchanged, not the cause of this stop; M02B BLOCKED |
+| Last completed milestone | M01:f579e001545407006d5a677812da21c76e747f0f; M02A preflight-stop/evidence package is containing local commit; grounded runtime characterization incomplete |
+| Last local commit (full SHA verified at snapshot preparation) | f579e001545407006d5a677812da21c76e747f0f |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,29 @@ Status snapshot: 2026-11-28 UTC; author Codex. M01 directive authorizes source/o
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; M01 local offline work only |
+| Remote synchronization | No push/fetch/remote changes; M02A local evidence/commit only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | M01: actual current task/control/interface/PX4 path mapped; frozen R4 identity unresolved. 29 matrix rows, 23 SIL-related; 99 offline tests PASS; one landing source finding, new AUT17 sampled evaluator only |
+| Current engineering activity | M02A:11 bounded passive Docker metadata/process/log queries; matching target/images,46 inspected source associations and5 installed executable hashes;29 mappings retained. No ROS query or system acceptance |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
-| D1 — Architecture selection | Reduced desktop Architecture C basis retained; M00-G explicitly approves RRM-only offline implementation. Deployment and effective isolation not approved or verified |
+| D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | M00-G approves this offline prototype only; protected integration/deployment/runtime material changes remain deferred pending exact review |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PENDING VERIFICATION. No accountable infrastructure/safety owner appointed; authorized organizational representative must confirm actual delegation |
-| D5 — Engineering scope | User RRM-C001-F00-M01 authorizes RRM-only source/offline integration and non-runtime verification; no container exec/start/restart, simulator/ROS/PX4/MAVROS execution, hardware or environment changes |
-| Primary finding | Current implementation and local robot/Isaac images exist; pre-existing containers report running. Actual health/build equivalence not established. Landing success ignores DISARM return; fresh terminal telemetry required. EXT local input now absent; committed transcriptions retained |
-| Next action | Review M02 First Controlled F00 SIL Execution and Measurement: designate SUT/config, authorize bounded grounded SIL-01/02/03, then separately approve airborne SIL-04 entry/evidence/stop controls. See D-M01-01..03 |
-| Remaining approvals | No runtime target or bounded execution authority. Effective devices/network/DDS/GPU, host resource/stop scope and independent recorder evidence missing. RA01 PENDING PD REVIEW; WP01 NOT AUTHORIZED |
-| Last update evidence | RRM/handoffs/F00_SIL_M01_HANDOFF.md; RRM/evidence/F00-SIL-M01/; RRM/engineering/F00-SIL-M01/ |
+| D5 — Engineering scope | M02A permits bounded grounded observations only after preflight; stopped before runtime interaction when current grounded/authority/containment evidence unavailable. No startup/restart/reconfigure/control/flight/HIL/fault injection or protected edits |
+| Primary finding | Same target/process/image identities; startup PX4 ready/GCS ground clues approximately100min old at18:41 acquisition, not current State/ExtendedState/truth. GCS command relay present, exclusivity unknown. Loaded binary/params/current clock/truth unverified. SF01 OPEN |
+| Next action | Resolve M02A preflight with current trusted passive state/authority/containment/stop records, or explicit minimal initial-state-probe authority; then finish SIL-01/02/03. Do not prepare M02B flight execution from these observations |
+| Remaining approvals | Target conditionally designated; bounded grounded observation is conditional on unpassed preflight. Flight D-M01-03 deferred; effective stop/containment/authority and initial-state evidence unresolved. RA01 pending; WP01 unauthorized |
+| Last update evidence | RRM/handoffs/F00_SIL_M02A_HANDOFF.md; RRM/evidence/F00-SIL-M02A/; RRM/engineering/F00-SIL-M02A/ |
 
-## M01 current status
+## M02A current status
+
+M02A verified the designated local observer/daemon/container/image associations through11 bounded passive metadata/process/log commands (all exit0), then stopped before ROS/container exec/runtime interaction. No contemporaneous disarmed/ON_GROUND, independent no-motion, exclusive authority or effective containment/stop evidence was established. The old17:01 PX4/GCS startup statements cannot establish18:41 state; current telemetry was not measured stale and no actual armed/motion/conflict/failure condition was invented. This stop follows M02A preflight, not historical G0.
+
+Expected task/control/PX4 process names were present. Five host installed executable candidates and46 inspected source/reference files match M01/current source expectations; loaded executable/library association and PX4 effective version/parameters remain UNVERIFIED. Startup logs report Isaac application extensions5.1.0, PX4 instance1, Iris backend and sensor clues, all limited to their startup context. Conditional prospective designation accepted; historical R4/R5C equivalence not claimed.29 mapping identities/criteria remain unchanged, zero system acceptance PASS. SF01 remains OPEN with a future independent state/truth end-state method, no protected correction.
+
+Evidence package/preflight-stop decision complete; grounded SIL-01/02/03 mission characterization incomplete. M02B flight entry BLOCKED; no takeoff/ARM/mode/trajectory/LAND, fault/HIL/physical operations, starts/restarts/reconfiguration/build/install, runtime retry or protected modification. No broad synthetic suite rerun: M02A changes evidence/mapping only; M01's99 tests remain prior evidence. New validation checks cover source/files, all29 criteria, raw command bounds/status, gates and protected history. Continue only after exact current-state/authority/containment/stop records or explicit bounded preflight-probe authority resolve the condition.
+
+## Historical M01 status (next-work stop superseded only within M02A conditional authorization)
 
 M01 identifies the implemented current TakeoffTask/LandTask, fixed trajectory/controller, PID, robot interface/MAVROS, safety monitor and PX4-dependent functions, while preserving the specific unresolved original R4/R5C binary/deployment identity. The six required integration/readiness/campaign/roadmap deliverables and 29-row matrix are under engineering/F00-SIL-M01. Coverage: 14 SIL-verifiable, 1 partially SIL-verifiable, 8 requiring clarification, 5 physical-only plus existing survey exclusion; all system requirements remain NOT EXECUTED/UNVERIFIED. No HIL-only original row was invented.
 
@@ -74,7 +82,8 @@ G0: BLOCKED. RA01: Pending. WP01: Unauthorized. Tier B execution: Unauthorized. 
 | M00-M | Early stop: governing authority unauthenticated; bounded integrity/admission inventory and precise recovery handoff; no requirement verdicts | 10bccb78a6afaeb5268d0fa90181cbffe90d1b74; RRM/handoffs/M00M_HANDOFF.md |
 
 | M00-N | Completed provisional reconstruction and 69 bounded offline tests; no code correction | 57a7e900959eb3a79b734ae5816425267be7dcfe; RRM/handoffs/M00N_HANDOFF.md |
-| M01 | Current implementation/SIL path identified; exact frozen identity unresolved; 99 offline tests; no runtime | Containing local commit; RRM/handoffs/F00_SIL_M01_HANDOFF.md |
+| M01 | Current implementation/SIL path identified; exact frozen identity unresolved;99 offline tests; no runtime | f579e001545407006d5a677812da21c76e747f0f; RRM/handoffs/F00_SIL_M01_HANDOFF.md |
+| M02A | Passive preflight STOP; evidence package complete, grounded runtime characterization incomplete; no flight | Containing local commit; RRM/handoffs/F00_SIL_M02A_HANDOFF.md |
 
 ## Open blockers
 

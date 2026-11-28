@@ -1,0 +1,89 @@
+[
+  {
+    "argv": [
+      "docker",
+      "top",
+      "airstack-robot-desktop-1",
+      "-eo",
+      "pid,ppid,comm"
+    ],
+    "start_utc": "2026-11-28T18:41:43.895315+00:00",
+    "end_utc": "2026-11-28T18:41:43.939722+00:00",
+    "exit_code": 0,
+    "stdout": "airstack-robot-desktop-1-processes.stdout.txt",
+    "stderr": "airstack-robot-desktop-1-processes.stderr.txt"
+  },
+  {
+    "argv": [
+      "docker",
+      "logs",
+      "--timestamps",
+      "--tail",
+      "1000",
+      "airstack-robot-desktop-1"
+    ],
+    "start_utc": "2026-11-28T18:41:43.939747+00:00",
+    "end_utc": "2026-11-28T18:41:43.975931+00:00",
+    "exit_code": 0,
+    "stdout": "airstack-robot-desktop-1-logs.stdout.json",
+    "stderr": "airstack-robot-desktop-1-logs.stderr.txt"
+  },
+  {
+    "argv": [
+      "docker",
+      "top",
+      "isaac-sim-livestream",
+      "-eo",
+      "pid,ppid,comm"
+    ],
+    "start_utc": "2026-11-28T18:41:43.976277+00:00",
+    "end_utc": "2026-11-28T18:41:44.018440+00:00",
+    "exit_code": 0,
+    "stdout": "isaac-sim-livestream-processes.stdout.txt",
+    "stderr": "isaac-sim-livestream-processes.stderr.txt"
+  },
+  {
+    "argv": [
+      "docker",
+      "logs",
+      "--timestamps",
+      "--tail",
+      "1000",
+      "isaac-sim-livestream"
+    ],
+    "start_utc": "2026-11-28T18:41:44.018465+00:00",
+    "end_utc": "2026-11-28T18:41:44.052499+00:00",
+    "exit_code": 0,
+    "stdout": "isaac-sim-livestream-logs.stdout.json",
+    "stderr": "isaac-sim-livestream-logs.stderr.txt"
+  },
+  {
+    "argv": [
+      "docker",
+      "top",
+      "airstack-gcs-1",
+      "-eo",
+      "pid,ppid,comm"
+    ],
+    "start_utc": "2026-11-28T18:41:44.052710+00:00",
+    "end_utc": "2026-11-28T18:41:44.095645+00:00",
+    "exit_code": 0,
+    "stdout": "airstack-gcs-1-processes.stdout.txt",
+    "stderr": "airstack-gcs-1-processes.stderr.txt"
+  },
+  {
+    "argv": [
+      "docker",
+      "logs",
+      "--timestamps",
+      "--tail",
+      "1000",
+      "airstack-gcs-1"
+    ],
+    "start_utc": "2026-11-28T18:41:44.095672+00:00",
+    "end_utc": "2026-11-28T18:41:44.123424+00:00",
+    "exit_code": 0,
+    "stdout": "airstack-gcs-1-logs.stdout.json",
+    "stderr": "airstack-gcs-1-logs.stderr.txt"
+  }
+]

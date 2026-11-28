@@ -1,0 +1,32 @@
+{
+  "title": "RRM Program Director Directive — M02A",
+  "source": "User message in this conversation; operative clauses transcribed below, not an external signature or recovered historical approval",
+  "repository": "castacks/AirStack",
+  "branch": "ore_proj",
+  "starting_commit": "f579e001545407006d5a677812da21c76e747f0f",
+  "D-M01-01": "Use the existing AirStack robot/PX4/Isaac integration as the prospective F00 SIL SUT, subject to exact configuration and loaded-binary verification. Do not claim equivalence to the historical frozen R4/R5C deployment without evidence.",
+  "D-M01-02": "Authorize bounded, read-only inspection of the already-running designated SIL environment for SIL-01, SIL-02, and SIL-03, provided preflight establishes: intended host/container identities; no competing controller or flight authority; grounded, disarmed state; no unintended actuation/task dispatch; bounded commands/capture/output; verified stop procedure and preserved existing operational state.",
+  "verbatim_preflight_condition": "If the host, target, containment, or grounded state cannot be verified, stop before interacting with the runtime.",
+  "verbatim_flight_decision": "Deferred. No takeoff, ARM, SET_MODE, trajectory command, or LAND command is authorized.",
+  "verbatim_stop_conditions": "Stop immediately for unexpected armed state, competing authority, unexpected motion, unknown target identity, stale critical telemetry, failed containment, or evidence-capture failure.",
+  "verbatim_no_retries": "No automatic retries or configuration changes.",
+  "exclusions": "No takeoff, flight, physical HIL, fault injection, software bypass, image build, container restart, OSMO workflow action, or protected-code modification.",
+  "tasks": [
+    "SUT/configuration identity associations VERIFIED/DIFFERENT/UNVERIFIED",
+    "Grounded SIL-01/02 observations after preflight",
+    "Grounded SIL-03 sensor/clock/truth registration",
+    "Carry M01-SF01 and define independent future disarm/ON_GROUND verification",
+    "Raw commands, observations, exit codes, timestamps, hashes;29-row matrix without system acceptance; gates PASS/FAIL/BLOCKED/INCONCLUSIVE"
+  ],
+  "deliverables": [
+    "Grounded report",
+    "SUT identity manifest",
+    "Runtime interface and clock/truth evidence",
+    "Updated matrix",
+    "SF01 disposition/method",
+    "M02B readiness recommendation",
+    "Local commit and concise handoff"
+  ],
+  "verbatim_completion": "M02A is complete when the prospective F00 SUT and grounded measurement environment have been characterized sufficiently to make an evidence-based decision on whether to prepare M02B.",
+  "verbatim_limit": "M02A completion does not authorize flight."
+}
