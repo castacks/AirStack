@@ -1,0 +1,37 @@
+{
+  "scope": "Post-test patch whitespace representation only; proposed target bytes unchanged",
+  "patch_path": "RRM/engineering/F00-STARTUP-M03/M03_PROPOSED_INTERFACE_STARTUP.patch",
+  "patch_sha256": "f977b2441cc3733bd67e6754d65d87055bd122efcaca143783329928172bdd04",
+  "normalization": "Blank context lines omit the otherwise trailing single context-space marker; accepted by git apply without unidiff-zero",
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "RRM/engineering/F00-STARTUP-M03/M03_PROPOSED_INTERFACE_STARTUP.patch"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_m03_startup.ProposedLaunchTests.test_exact_patch_applies_only_to_isolated_RRM_copy"
+      ],
+      "environment": {
+        "PYTHONPATH": "RRM/tests"
+      },
+      "exit_code": 0,
+      "tests": 1,
+      "result": "OK; all four applied target bytes match proposed hashes; protected guard unchanged"
+    }
+  ],
+  "recorded_utc": "2026-11-28T20:06:14.695974+00:00",
+  "recording_limit": "Checks/results observed in session tool output; not a reconstructed raw terminal capture",
+  "distinct_tests_unchanged": 38,
+  "protected_patch_applied": false
+}

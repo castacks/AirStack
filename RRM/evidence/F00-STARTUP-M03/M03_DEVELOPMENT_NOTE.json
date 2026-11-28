@@ -1,0 +1,14 @@
+{
+  "scope": "Patch-format development observation, not a SUT/runtime failure",
+  "initial_patch_check_argv": [
+    "git",
+    "apply",
+    "--check",
+    "RRM/engineering/F00-STARTUP-M03/M03_PROPOSED_INTERFACE_STARTUP.patch"
+  ],
+  "initial_exit_code": 1,
+  "stderr_as_observed": "error: dev/null: No such file or directory",
+  "cause_and_correction": "New-file metadata missing in generated diff; added new file mode100644; final check and isolated application pass. No protected write.",
+  "provenance": "Observed session tool output transcribed here; not a reconstructed raw terminal capture",
+  "final_patch_context_normalization": "Removed single-space blank context markers to satisfy staged whitespace check; git apply read-only and isolated application both pass, target code bytes unchanged. M03_PATCH_FORMAT_RECHECK.json."
+}

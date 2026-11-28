@@ -1,0 +1,10 @@
+{
+  "source": "Current user PD M03 directive",
+  "objective": "Diagnose and prepare verifiable correction for STARTUP_DEADLINE",
+  "branch": "ore_proj",
+  "starting_commit": "98a397453daa04e8dd71bbcd96bbd84268423d4d",
+  "authorization": "Offline source/timeline/unit-test/correction proposal only; exact patch for review if source defect supported",
+  "constraints": "No SUT restart, ROS runtime query, OSMO modification, flight or protected implementation change; commit locally/no push",
+  "requirements": "Preserve all29 original mappings and M01-SF01; no requirement FAIL solely for correct unready rejection",
+  "completion_gate": "PD review before applying protected correction or restart; M02B unauthorized"
+}

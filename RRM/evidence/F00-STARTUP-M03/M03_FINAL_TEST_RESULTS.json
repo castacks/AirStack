@@ -1,0 +1,95 @@
+{
+  "baseline_commit": "98a397453daa04e8dd71bbcd96bbd84268423d4d",
+  "runs": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "RRM/tests",
+        "-p",
+        "test_m03_startup.py",
+        "-v"
+      ],
+      "environment_overrides": {},
+      "start_utc": "2026-11-28T20:01:39.056316+00:00",
+      "end_utc": "2026-11-28T20:01:39.162980+00:00",
+      "exit_code": 0,
+      "tests": 26,
+      "stdout": "final-candidate-tests.stdout.txt",
+      "stderr": "final-candidate-tests.stderr.txt"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_h.GuardTests"
+      ],
+      "environment_overrides": {
+        "PYTHONPATH": "RRM/engineering/M00-H"
+      },
+      "start_utc": "2026-11-28T20:01:39.163011+00:00",
+      "end_utc": "2026-11-28T20:01:39.240734+00:00",
+      "exit_code": 0,
+      "tests": 12,
+      "stdout": "final-guard-reference-tests.stdout.txt",
+      "stderr": "final-guard-reference-tests.stderr.txt"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "RRM/scripts/m03_startup_timeline.py"
+      ],
+      "environment_overrides": {},
+      "start_utc": "2026-11-28T20:01:39.240762+00:00",
+      "end_utc": "2026-11-28T20:01:39.282641+00:00",
+      "exit_code": 0,
+      "tests": 0,
+      "stdout": "final-timeline-recomputation.stdout.txt",
+      "stderr": "final-timeline-recomputation.stderr.txt"
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "RRM/engineering/F00-STARTUP-M03/M03_PROPOSED_INTERFACE_STARTUP.patch"
+      ],
+      "environment_overrides": {},
+      "start_utc": "2026-11-28T20:01:39.282667+00:00",
+      "end_utc": "2026-11-28T20:01:39.285028+00:00",
+      "exit_code": 0,
+      "tests": 0,
+      "stdout": "final-patch-check-only.stdout.txt",
+      "stderr": "final-patch-check-only.stderr.txt"
+    }
+  ],
+  "all_pass": true,
+  "distinct_unit_tests_in_final_run": 38,
+  "prior_development_runs_retained": "M03_OFFLINE_TEST_RESULTS.json and referenced logs; not independent runtime trials",
+  "source_sha256": {
+    "RRM/tests/test_m03_startup.py": "f540089b79c86f8a4de0e291efd4ea8106f359f49deb00f53433950d07ea04f0",
+    "RRM/scripts/m03_startup_timeline.py": "b14447ba171127b36b589010a19c021c126b5524a3914375624943c611acbc95",
+    "RRM/engineering/F00-STARTUP-M03/M03_PROPOSED_INTERFACE_STARTUP.patch": "02f5925faa3d79ecf925a5f0950990a5d9dadd4c71f98f25202a37b7a5e8a208",
+    "RRM/engineering/F00-STARTUP-M03/proposal/robot/ros_ws/src/interface/interface_bringup/CMakeLists.txt": "904222d6ea81dfb78fce05a38f67b06f46a07131d92e7ed084a4d53eec338484",
+    "RRM/engineering/F00-STARTUP-M03/proposal/robot/ros_ws/src/interface/interface_bringup/package.xml": "d5b0a806a596b800dc2d33c9a7de4f947385454f3303ee778e6d3ee1885f5c80",
+    "RRM/engineering/F00-STARTUP-M03/proposal/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py": "66f5a545fe69f341550e1e3be04e060185d32e4a5b159479665a4004c558fc9e",
+    "RRM/engineering/F00-STARTUP-M03/proposal/robot/ros_ws/src/interface/interface_bringup/scripts/wait_for_mavros.py": "bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6"
+  },
+  "scope": "26 actual proposed gate/symbolic launch/timeline/patch tests +12 reused source-derived guard tests; no compiled C++/ROS/runtime verification",
+  "host_compiler_availability": {
+    "c++": null,
+    "g++": null,
+    "clang++": null
+  },
+  "SUT_or_ROS_or_Docker_or_OSMO_operations": 0,
+  "post_format_patch_sha256": "f977b2441cc3733bd67e6754d65d87055bd122efcaca143783329928172bdd04",
+  "post_format_patch_verification": "M03_PATCH_FORMAT_RECHECK.json; same four candidate target hashes; no code change"
+}

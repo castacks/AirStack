@@ -1,0 +1,88 @@
+{
+  "baseline_commit": "98a397453daa04e8dd71bbcd96bbd84268423d4d",
+  "runs": [
+    {
+      "name": "m03-deterministic-tests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "RRM/tests",
+        "-p",
+        "test_m03_startup.py",
+        "-v"
+      ],
+      "environment_overrides": {},
+      "start_utc": "2026-11-28T19:57:32.596939+00:00",
+      "end_utc": "2026-11-28T19:57:32.711732+00:00",
+      "exit_code": 0,
+      "tests": 26,
+      "stdout": "m03-deterministic-tests.stdout.txt",
+      "stderr": "m03-deterministic-tests.stderr.txt"
+    },
+    {
+      "name": "reused-native-contract-reference-tests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_h.GuardTests"
+      ],
+      "environment_overrides": {
+        "PYTHONPATH": "RRM/engineering/M00-H"
+      },
+      "start_utc": "2026-11-28T19:57:32.711761+00:00",
+      "end_utc": "2026-11-28T19:57:32.796630+00:00",
+      "exit_code": 0,
+      "tests": 12,
+      "stdout": "reused-native-contract-reference-tests.stdout.txt",
+      "stderr": "reused-native-contract-reference-tests.stderr.txt"
+    },
+    {
+      "name": "timeline-recomputation",
+      "argv": [
+        "python3",
+        "-B",
+        "RRM/scripts/m03_startup_timeline.py"
+      ],
+      "environment_overrides": {},
+      "start_utc": "2026-11-28T19:57:32.796659+00:00",
+      "end_utc": "2026-11-28T19:57:32.838481+00:00",
+      "exit_code": 0,
+      "tests": 0,
+      "stdout": "timeline-recomputation.stdout.txt",
+      "stderr": "timeline-recomputation.stderr.txt"
+    },
+    {
+      "name": "patch-check-only",
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "RRM/engineering/F00-STARTUP-M03/M03_PROPOSED_INTERFACE_STARTUP.patch"
+      ],
+      "environment_overrides": {},
+      "start_utc": "2026-11-28T19:57:32.838511+00:00",
+      "end_utc": "2026-11-28T19:57:32.842565+00:00",
+      "exit_code": 0,
+      "tests": 0,
+      "stdout": "patch-check-only.stdout.txt",
+      "stderr": "patch-check-only.stderr.txt"
+    }
+  ],
+  "all_pass": true,
+  "unit_tests": 38,
+  "runtime_queries_or_trials": 0,
+  "native_CXX_compilation": false,
+  "test_scope_limits": [
+    "Actual proposed Python dependency policy and symbolic launch wiring; native guard uses sealed source-derived reference, not compiled C++",
+    "Patch check on protected tree is read-only; actual apply only isolated temporary RRM copy during unit test",
+    "No ROS import/startup, Docker/OSMO access, service query, restart or flight"
+  ],
+  "development_note": "Initial patch validation failed because new-file metadata was missing; corrected patch format, no protected write. Final patch check and isolated application pass."
+}

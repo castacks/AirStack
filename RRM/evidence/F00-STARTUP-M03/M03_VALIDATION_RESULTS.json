@@ -1,0 +1,21 @@
+{
+  "validated_utc": "2026-11-28T20:05:01.409989+00:00",
+  "starting_commit": "98a397453daa04e8dd71bbcd96bbd84268423d4d",
+  "status": "PASS",
+  "errors": [],
+  "distinct_offline_unit_tests": 38,
+  "candidate_patch_targets": 4,
+  "patch_applied_to_protected_source": false,
+  "native_guard_source_unchanged": true,
+  "protected_entries_checked": 1871,
+  "original_mapping_rows": 29,
+  "SF01_unchanged": true,
+  "E1_mechanism": "SUPPORTED_DEPENDENCY_MISS_AND_INTENDED_LATCH",
+  "E2_original_transition": "NOT_RECONSTRUCTED",
+  "new_ROS_SUT_Docker_OSMO_queries_or_trials": 0,
+  "native_CXX_build": false,
+  "M04_runtime_authorization": false,
+  "M02B_flight_authorization": false,
+  "system_acceptance": "NOT_ESTABLISHED",
+  "post_format_patch_check_and_isolated_application": "PASS; M03_PATCH_FORMAT_RECHECK.json"
+}

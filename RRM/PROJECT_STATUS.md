@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-28 UTC; author Codex. M02A OSMO continuation (R2 evidence label): one new cleanup selftest and one live read-only state probe completed; stopped on unresolved odometry motion and failed guard readiness. No flight. GOV-001A explicitly designates ChatGPT as project PD and directs D1/D3/D5 dispositions; technical/organizational evidence limits remain separate. Machine evidence retains UTC/native clocks.
+Status snapshot: 2026-11-28 UTC; author Codex. M03 offline startup diagnosis/proposed correction complete;38 distinct tests PASS; exact protected-source patch prepared but not applied. PD review required before M04 runtime work. GOV-001A explicitly designates ChatGPT as project PD and directs D1/D3/D5 dispositions; technical/organizational evidence limits remain separate. Machine evidence retains UTC/native clocks.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | F00 successor engineering campaign; original F00 CLOSED / FROZEN / QUALIFICATION BLOCKED. Supplied EXT preparation input assessed; upstream originals unauthenticated |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02A current-state evidence captured under latest PD OSMO clarification; R2 package complete in containing local commit; further grounded characterization blocked |
-| Current gate | Native actuation readiness FAIL (false/STARTUP_DEADLINE); motion/authority/truth INCONCLUSIVE; further SIL-01/02/03 and M02B BLOCKED. Historical G0 unchanged |
-| Last completed milestone | M02A-R1:baead8785455448054219c1efea602b4713760cf; current OSMO/R2 continuation is containing local commit; no system acceptance |
-| Last local commit (full SHA verified at snapshot preparation) | baead8785455448054219c1efea602b4713760cf |
+| Current milestone | M03 offline startup diagnosis, exact opt-in sequencing proposal and M04 non-flight plan complete in containing local commit; stop for PD review |
+| Current gate | M03 proposal ready for PD technical review; current SUT readiness remains false/STARTUP_DEADLINE per retained M02. No new runtime result; M04/M02B execution unauthorized |
+| Last completed milestone | M02A OSMO/R2:98a397453daa04e8dd71bbcd96bbd84268423d4d; M03 completion is containing local commit; no system acceptance |
+| Last local commit (full SHA verified at snapshot preparation) | 98a397453daa04e8dd71bbcd96bbd84268423d4d |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,29 @@ Status snapshot: 2026-11-28 UTC; author Codex. M02A OSMO continuation (R2 eviden
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; local R2 diagnostic source/evidence commit only |
+| Remote synchronization | No push/fetch/remote changes; M03 offline RRM-only development and local commit |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | One new owned-child cleanup selftest PASS; one live state probe stopped conservatively and reaped cleanly. Connected/disarmed/ON_GROUND observed; guard false/STARTUP_DEADLINE;29 mappings/SF01 preserved |
+| Current engineering activity | Recomputed two separate retained episode timelines; E1 dependency miss/latch confirmed, E2 original guard transition missing. Four-target opt-in interface_bringup patch prepared;38 offline unit tests PASS; native guard unchanged |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | M00-G approves this offline prototype only; protected integration/deployment/runtime material changes remain deferred pending exact review |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | Latest PD OSMO clarification authorized one new disposable cleanup test then one minimal read-only probe; both used once, no retries. Further runtime observation stopped; no workflow/resource/image/config/startup/control/flight/protected change |
-| Primary finding | Current State connected=true armed=false AUTO.LOITER; ExtendedState ON_GROUND=1. Native ready=false and STARTUP_DEADLINE. Estimated odometry3.34mm/7.83mm/s unresolved without independent truth; task exclusivity unverified |
-| Next action | Review exact native startup/guard recovery using retained evidence; any restart/parameter/protected repair requires concrete separate authority. Resolve independent truth/motion and controller ownership before further grounded entry; no flight |
-| Remaining approvals | Live probe authorization used; no retry or flight authority. Targeted recovery if selected needs new explicit scope; motion/authority/clock/truth/evidence admission and applicable flight-entry conditions unresolved; RA01/WP01 unchanged |
-| Last update evidence | RRM/handoffs/F00_SIL_M02A_R2_HANDOFF.md; RRM/evidence/F00-SIL-M02A-R2/; RRM/engineering/F00-SIL-M02A-R2/ |
+| D5 — Engineering scope | M03 permits offline source/timeline/unit tests and proposal only. No SUT restart/query, Docker/OSMO/runtime access, apply/build/install, control/flight or protected-source modification occurred |
+| Primary finding | Source starts MAVROS and native interface without readiness dependency. E1 PX4 birth21.62s after interface; heartbeat19.276162179s after deadline error. Native latch is intended fail-closed; E2 causality consistent but unproved. Proposed gate defers new interface construction under explicit budget |
+| Next action | PD reviews M03 exact patch, opt-in contract and explicit dependency budget/end-to-end timing implications; separately authorizes any protected apply/build/fresh startup under M04 plan. No automatic retry or flight |
+| Remaining approvals | M03 patch is not applied; fresh startup/recovery/runtime M04 needs specific scope. Current R2 guard/motion/authority/truth blockers remain. RA01/WP01 and M02B flight authority unchanged |
+| Last update evidence | RRM/handoffs/F00_STARTUP_M03_HANDOFF.md; RRM/engineering/F00-STARTUP-M03/; RRM/evidence/F00-STARTUP-M03/ |
 
-## M02A OSMO continuation (R2 evidence) current status
+## M03 current status
+
+M03 independently recomputes E1 (Nov27) primary startup evidence: interface/PX4 same-boot process separation21.62s and producer log heartbeat19.276162179s after terminal deadline. Native guard starts its steady timeout at construction, correctly fails closed when dependencies miss that window and never resets a failed initializer. E2 (Nov28) app/graph/PX4 and later false/STARTUP_DEADLINE observations remain separate; missing original guard/MAVROS transition data are not recreated. No new clock/configuration/native state-machine defect is established; dominant simulator delay cause remains unknown. Source/binary provenance limits retained.
+
+Selected proposal fixes source dependency ordering: opt-in one-shot, explicitly bounded read-only gate before native interface process construction. Exact patch targets interface_bringup launch/CMake/package plus one helper. Default launch remains legacy, enabled wait budget mandatory; no native guard source/default timeout/unsafe/freshness/typed transaction/latch change, reset or forced-ready behavior. Gate success never implies native ready. Four-target patch only under RRM; check/isolated application PASS, no protected apply/install/build. Total startup wait is a new explicit operational contract needing review, not silently declared equivalent to an unseen SRS end-to-end limit.
+
+38 distinct offline unit tests PASS:13 candidate dependency,3 sequencing/guard-reference,8 symbolic launch/package/patch,2 primary timeline and12 reused guard contracts. C++/ROS integration/build/runtime equivalence not verified. Exact sources/commands/results/limits retained; prior evidence untouched, all29 mappings/criteria/survey exclusion and M01-SF01 preserved. Current guard/motion/authority/truth blockers unchanged operationally. M04 non-flight startup plan prepared only; no runtime query/restart, OSMO change, image/dependency operation, protected edit or flight. Stop for PD review.
+
+## Historical M02A OSMO continuation (R2 evidence) status
 
 Latest PD clarification establishes remote NVIDIA OSMO operational model and available PD workflow cancellation, with unverified latency/effects. It explicitly authorizes one new cleanup test and conditional state probe, superseding the prior blanket pre-ROS stop within that bounded scope. Docker stop proposals remain unapproved contingencies; no direct PD Docker terminal assumed and no OSMO/resource/image action occurred.
 
@@ -103,7 +111,8 @@ G0: BLOCKED. RA01: Pending. WP01: Unauthorized. Tier B execution: Unauthorized. 
 | M01 | Current implementation/SIL path identified; exact frozen identity unresolved;99 offline tests; no runtime | f579e001545407006d5a677812da21c76e747f0f; RRM/handoffs/F00_SIL_M01_HANDOFF.md |
 | M02A | Passive preflight STOP; evidence package complete, grounded runtime characterization incomplete; no flight | 3a5dfec59f69526d5b9f9632d71bdd30531c7317; RRM/handoffs/F00_SIL_M02A_HANDOFF.md |
 | M02A-R1 | Target/domain/loaded executable evidence and concrete stop proposals; pre-ROS STOP, single probe unused | baead8785455448054219c1efea602b4713760cf; RRM/handoffs/F00_SIL_M02A_R1_HANDOFF.md |
-| M02A OSMO continuation (R2) | One cleanup selftest and one live read-only probe; guard readiness FAIL; further grounded/flight entry BLOCKED | Containing local commit; RRM/handoffs/F00_SIL_M02A_R2_HANDOFF.md |
+| M02A OSMO continuation (R2) | One cleanup selftest and one live read-only probe; guard readiness FAIL; further grounded/flight entry BLOCKED | 98a397453daa04e8dd71bbcd96bbd84268423d4d; RRM/handoffs/F00_SIL_M02A_R2_HANDOFF.md |
+| M03 | Offline startup diagnosis and opt-in correction proposal;38 tests PASS; no protected apply/runtime | Containing local commit; RRM/handoffs/F00_STARTUP_M03_HANDOFF.md |
 
 ## Open blockers
 

@@ -1,0 +1,130 @@
+{
+  "scope": "M03 offline primary recomputation/proposal/tests; zero SUT runtime queries",
+  "entries": [
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/M03_DEVELOPMENT_NOTE.json",
+      "bytes": 836,
+      "sha256": "d74a0b5dd1fc15cc10cd49ea3fb4d7f080c76a0304fd4c6fd362be1cf6038b71"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/M03_DIRECTIVE_RECORD.json",
+      "bytes": 717,
+      "sha256": "13ed78efec3271df5f9e8a74c619f4f1034f3f963e05afffc356985990f3b1ad"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/M03_FINAL_TEST_RESULTS.json",
+      "bytes": 3769,
+      "sha256": "8b5382951601716c5d584e167b2414e1e0a3536a2fe2a7f59b5a9ea593e15d74"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/M03_INPUT_SOURCE_INDEX.csv",
+      "bytes": 4303,
+      "sha256": "09e60c1403f9d5f8431afdb9d5767aa46c122637dfa9793fa23bcb0b51ff8541"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/M03_OFFLINE_TEST_RESULTS.json",
+      "bytes": 2802,
+      "sha256": "2fd0c3cf7050a0ece2ca1ec13a21886ed105c2969cd83af48b72259136c81d64"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/M03_PATCH_FORMAT_RECHECK.json",
+      "bytes": 1281,
+      "sha256": "8b303d6d949e7a00c854cecd4cfdccd7e76d1e95aeea396b43928ce85f2e9cd1"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/M03_STARTUP_TIMELINE.csv",
+      "bytes": 13189,
+      "sha256": "13f61f085e47e2aa8752f55fb90b735bc337f0ad78620b32d918e222f876a281"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/M03_TIMELINE_RECOMPUTATION.json",
+      "bytes": 1262,
+      "sha256": "c082fe15bdedd54aea6ca2127f3b845bbb33d5f3a462aa2283d8f76310b7300d"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/M03_VALIDATION_RESULTS.json",
+      "bytes": 814,
+      "sha256": "9823c861292e0f040812127701d01293f5bd83e322f52067c7d4533f75d9ebc3"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/final-candidate-tests.stderr.txt",
+      "bytes": 3931,
+      "sha256": "262b3a937f4377d3c82db2385e0775ee83cda3e2bff55c64bdad59e313081d94"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/final-candidate-tests.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/final-guard-reference-tests.stderr.txt",
+      "bytes": 1227,
+      "sha256": "4efd8da8b6e2a72801b6238c0830a28e7b72e5858ce9ad40ee630b13c37af099"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/final-guard-reference-tests.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/final-patch-check-only.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/final-patch-check-only.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/final-timeline-recomputation.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/final-timeline-recomputation.stdout.txt",
+      "bytes": 1262,
+      "sha256": "c082fe15bdedd54aea6ca2127f3b845bbb33d5f3a462aa2283d8f76310b7300d"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/m03-deterministic-tests.stderr.txt",
+      "bytes": 3931,
+      "sha256": "db7a4051fe8d6ec03e7f08d829fb91cb11fc680d5981c5216b8c9148576018db"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/m03-deterministic-tests.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/patch-check-only.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/patch-check-only.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/reused-native-contract-reference-tests.stderr.txt",
+      "bytes": 1227,
+      "sha256": "4efd8da8b6e2a72801b6238c0830a28e7b72e5858ce9ad40ee630b13c37af099"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/reused-native-contract-reference-tests.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/timeline-recomputation.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M03/timeline-recomputation.stdout.txt",
+      "bytes": 1205,
+      "sha256": "92ea1e1ec0a1c2b85fca6a4f5cf73d5a677c718d3a96b0c0d37c94fbcada00db"
+    }
+  ]
+}

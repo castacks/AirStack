@@ -1,0 +1,31 @@
+test_air_takeoff_landing_evidence_blocks_gate (test_m03_startup.DependencyTests.test_air_takeoff_landing_evidence_blocks_gate) ... ok
+test_armed_history_cannot_be_cleared_by_later_safe_state (test_m03_startup.DependencyTests.test_armed_history_cannot_be_cleared_by_later_safe_state) ... ok
+test_duplicate_equal_time_events_cannot_skip_missing_service (test_m03_startup.DependencyTests.test_duplicate_equal_time_events_cannot_skip_missing_service) ... ok
+test_exact_boundary_does_not_start_interface (test_m03_startup.DependencyTests.test_exact_boundary_does_not_start_interface) ... ok
+test_exact_get_and_set_types_both_required (test_m03_startup.DependencyTests.test_exact_get_and_set_types_both_required) ... ok
+test_invalid_fields_and_budget_fail_closed (test_m03_startup.DependencyTests.test_invalid_fields_and_budget_fail_closed) ... ok
+test_late_after_dependency_budget_terminal (test_m03_startup.DependencyTests.test_late_after_dependency_budget_terminal) ... ok
+test_missing_each_dependency_never_grants (test_m03_startup.DependencyTests.test_missing_each_dependency_never_grants) ... ok
+test_normal_before_explicit_wait_deadline (test_m03_startup.DependencyTests.test_normal_before_explicit_wait_deadline) ... ok
+test_out_of_order_receipt_fails_and_stays_terminal (test_m03_startup.DependencyTests.test_out_of_order_receipt_fails_and_stays_terminal) ... ok
+test_repeated_events_do_not_extend_total_wait (test_m03_startup.DependencyTests.test_repeated_events_do_not_extend_total_wait) ... ok
+test_stale_receipts_require_both_inputs_refreshed (test_m03_startup.DependencyTests.test_stale_receipts_require_both_inputs_refreshed) ... ok
+test_unknown_ground_and_disconnected_are_not_ready (test_m03_startup.DependencyTests.test_unknown_ground_and_disconnected_are_not_ready) ... ok
+test_delayed_dependency_counterfactual_preserves_guard_timeout (test_m03_startup.GuardAndSequencingTests.test_delayed_dependency_counterfactual_preserves_guard_timeout) ... ok
+test_gate_success_is_not_native_ready_and_cannot_bypass_unsafe (test_m03_startup.GuardAndSequencingTests.test_gate_success_is_not_native_ready_and_cannot_bypass_unsafe) ... ok
+test_post_handoff_dependency_loss_still_deadlines_native (test_m03_startup.GuardAndSequencingTests.test_post_handoff_dependency_loss_still_deadlines_native) ... ok
+test_default_legacy_launch_not_changed (test_m03_startup.ProposedLaunchTests.test_default_legacy_launch_not_changed) ... ok
+test_exact_patch_applies_only_to_isolated_RRM_copy (test_m03_startup.ProposedLaunchTests.test_exact_patch_applies_only_to_isolated_RRM_copy) ... ok
+test_explicit_valid_budget_required_only_when_enabled (test_m03_startup.ProposedLaunchTests.test_explicit_valid_budget_required_only_when_enabled) ... ok
+test_gate_error_or_signal_never_launches_or_retries_interface (test_m03_startup.ProposedLaunchTests.test_gate_error_or_signal_never_launches_or_retries_interface) ... ok
+test_gate_has_no_control_or_ROS_time_api_and_does_not_run_on_import (test_m03_startup.ProposedLaunchTests.test_gate_has_no_control_or_ROS_time_api_and_does_not_run_on_import) ... ok
+test_opt_in_withholds_interface_until_gate_exit_success (test_m03_startup.ProposedLaunchTests.test_opt_in_withholds_interface_until_gate_exit_success) ... ok
+test_package_installs_gate_and_declares_its_dependencies (test_m03_startup.ProposedLaunchTests.test_package_installs_gate_and_declares_its_dependencies) ... ok
+test_simple_sim_and_invalid_boolean_cannot_enable_gate (test_m03_startup.ProposedLaunchTests.test_simple_sim_and_invalid_boolean_cannot_enable_gate) ... ok
+test_episode_and_clock_gaps_not_manufactured (test_m03_startup.TimelineTests.test_episode_and_clock_gaps_not_manufactured) ... ok
+test_primary_intervals_recomputed_without_new_runtime (test_m03_startup.TimelineTests.test_primary_intervals_recomputed_without_new_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.032s
+
+OK

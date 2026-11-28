@@ -1,0 +1,18 @@
+# M03 offline V&V result
+2026-11-28 UTC; starting HEAD98a397453daa04e8dd71bbcd96bbd84268423d4d, ore_proj, clean entry. **38 distinct offline tests PASS in the final run. Proposed correction is prepared, not applied or runtime-validated.** Exact argv/environment/UTC/exit codes/output/source hashes are in `RRM/evidence/F00-STARTUP-M03/M03_FINAL_TEST_RESULTS.json`; earlier development results remain separately retained.
+
+| Scope | Tests / result | What this establishes |
+|---|---|---|
+| Actual candidate dependency policy |13 PASS | Normal/late/exact-boundary/missing/typed-service/repeated/out-of-order/unsafe/stale/invalid inputs; bounded immutable wait; terminal failures |
+| Sequencing and native source-derived reference |3 PASS | Delayed-dependency counterfactual; old native reference remains failed while new post-dependency instance retains original timeout; unsafe/lost dependency after handoff cannot bypass guard |
+| Actual proposed launch with symbolic APIs and isolated patch |8 PASS | Legacy default, explicit opt-in/budget, namespace, handler order, success once, error/signal/no retry, package metadata, no control APIs; exact patch applies only in temporary RRM copy |
+| Retained primary chronology |2 PASS | Exact E1 interval/kernel recomputation and E2 missing-transition/clock separation |
+| Reused H guard reference contracts |12 PASS | Existing normal/late/deadline/unsafe/config/failed transaction/query-busy/readback/recovery semantics and source identity unchanged |
+
+Additional read-only patch check PASS against the real source tree. Final blank-context whitespace normalization was followed by a successful isolated-application recheck; candidate target code bytes did not change (M03_PATCH_FORMAT_RECHECK.json). No patch was applied there; isolated application occurred only in an owned temporary RRM copy removed after tests. Proposal/COLCON_IGNORE prevents accidental build discovery of the mirrored package; it is not part of the four-target application patch. Initial patch-format validation failed for missing new-file metadata and was corrected before final validation; no protected write or runtime failure occurred. Earlier test executions are reruns/development evidence, not independent startup trials or additional distinct cases.
+
+The root assessment is high-confidence for E1's dependency-window/latch mechanism within retained provenance. E2 original guard transition remains missing; later observations are consistent, not an independent causal proof. Dominant simulator delay cause and strict whole-transaction timing semantics are not resolved. Source native guard interlocks/timeout/latch are unchanged; no native state-machine defect is established by correct rejection. Integration ordering is the proposed repair scope.
+
+The host has no c++/g++/clang++ in PATH. No native build, ROS imports/processes, fake running ROS graph, container command, new SUT log retrieval, OSMO change or flight occurred. The guard tests execute the sealed Python reference, not compiled C++; symbolic launch APIs do not establish ROS runtime/event/namespace/service liveness. No original requirement PASS/FAIL is assigned. All29 exact mappings and M01-SF01 remain preserved in M03 traceability/issues.
+
+PD review must approve/amend the opt-in sequencing contract and explicit dependency budget, then separately authorize any protected apply/build/fresh startup for proposed M04. Current SUT remains latched/not ready; no operational blocker closed. No G0/RA01/WP01/historical qualification or flight authorization changed. M03 implementation/evidence package is complete; stop at PD review.
