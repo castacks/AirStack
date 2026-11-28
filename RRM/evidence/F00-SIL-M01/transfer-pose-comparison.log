@@ -1,0 +1,11 @@
+test_epoch_reset_and_mixed_identity_rejected (test_pose_compare.PoseCompareTests.test_epoch_reset_and_mixed_identity_rejected) ... ok
+test_invalid_baseline_frame_and_nonfinite_rejected (test_pose_compare.PoseCompareTests.test_invalid_baseline_frame_and_nonfinite_rejected) ... ok
+test_known_translation_and_interpolation (test_pose_compare.PoseCompareTests.test_known_translation_and_interpolation) ... ok
+test_motion_error_is_not_fitted_away (test_pose_compare.PoseCompareTests.test_motion_error_is_not_fitted_away) ... ok
+test_sparse_brackets_skip_without_extrapolation (test_pose_compare.PoseCompareTests.test_sparse_brackets_skip_without_extrapolation) ... ok
+test_strict_identity_sequence_and_header (test_pose_compare.PoseCompareTests.test_strict_identity_sequence_and_header) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

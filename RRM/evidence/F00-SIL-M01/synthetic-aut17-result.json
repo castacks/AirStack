@@ -1,0 +1,55 @@
+{
+  "scope": "OFFLINE_SAMPLED_CRITERION_CHECK_ONLY",
+  "system_acceptance": "NOT_ESTABLISHED",
+  "runtime_executed": false,
+  "input_samples": 5,
+  "episode_samples": 5,
+  "maximum_observed_gap_s": 14,
+  "coverage": "UNVERIFIED; no gap tolerance, interpolation or continuity assumed",
+  "criteria": {
+    "AUT17-K1": {
+      "observation": {
+        "t_s": 15,
+        "success": true
+      },
+      "status": "WITHIN_SAMPLED_LIMITS"
+    },
+    "AUT17-K2": {
+      "observation": {
+        "hover_min_agl_m": 4.699999999999999,
+        "hover_max_agl_m": 5.300000000000001,
+        "peak_to_hover_agl_m": 5.300000000000001
+      },
+      "status": "WITHIN_SAMPLED_LIMITS"
+    },
+    "AUT17-K3": {
+      "observation": {
+        "max_horizontal_from_liftoff_m": 0.5
+      },
+      "status": "WITHIN_SAMPLED_LIMITS"
+    },
+    "AUT17-K4": {
+      "observation": {
+        "max_tilt_deg": 15,
+        "max_abs_body_yaw_rate_rad_s": 1
+      },
+      "status": "WITHIN_SAMPLED_LIMITS"
+    },
+    "AUT17-K5": {
+      "observation": {
+        "first_observed_90pct_after_command_s": 15
+      },
+      "status": "WITHIN_SAMPLED_LIMITS"
+    },
+    "AUT17-K6": {
+      "observation": {
+        "t_s": 20,
+        "armed": false,
+        "landed_state": 1
+      },
+      "status": "WITHIN_SAMPLED_LIMITS"
+    }
+  },
+  "input_sha256": "a2375996f00f7eef02f9853201fb7945a6ee5f6dcbd4bb6583050ee2705fd516",
+  "tool_sha256": "19b62d6dfb6656cac884f60f0c36fd57f141502a1f0732ca91f3fcec24b65f37"
+}

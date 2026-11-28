@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "baseline_commit": "57a7e900959eb3a79b734ae5816425267be7dcfe",
+  "requirement_mappings": 29,
+  "classification_counts_including_excluded_row": {
+    "SIL-verifiable": 14,
+    "Requires clarification": 8,
+    "Partially SIL-verifiable": 1,
+    "Physical-validation-dependent": 6
+  },
+  "excluded_rows": [
+    "MAP-027"
+  ],
+  "protected_entries_checked": 1871,
+  "offline_tests_passed": 99,
+  "runtime_readiness": "NOT_ESTABLISHED",
+  "qualification": "NOT_ESTABLISHED"
+}

@@ -1,0 +1,54 @@
+test_app_and_graph_are_not_guard_inputs (test_h.GuardTests.test_app_and_graph_are_not_guard_inputs) ... ok
+test_config_rejected (test_h.GuardTests.test_config_rejected) ... ok
+test_deadline_exact_boundary_wins (test_h.GuardTests.test_deadline_exact_boundary_wins) ... ok
+test_failed_transaction_latches_regression (test_h.GuardTests.test_failed_transaction_latches_regression) ... ok
+test_freshness (test_h.GuardTests.test_freshness) ... ok
+test_in_air_latches (test_h.GuardTests.test_in_air_latches) ... ok
+test_original_identity_and_correspondence (test_h.GuardTests.test_original_identity_and_correspondence) ... ok
+test_query_busy_delays_evaluation (test_h.GuardTests.test_query_busy_delays_evaluation) ... ok
+test_readback_can_recover_only_after_initial_success (test_h.GuardTests.test_readback_can_recover_only_after_initial_success) ... ok
+test_transaction_exception_latches (test_h.GuardTests.test_transaction_exception_latches) ... ok
+test_unsafe_latch_priority (test_h.GuardTests.test_unsafe_latch_priority) ... ok
+test_waiting_service_does_not_attempt (test_h.GuardTests.test_waiting_service_does_not_attempt) ... ok
+test_buffered_clock_types_rejected (test_h.ReliabilityTests.test_buffered_clock_types_rejected) ... ok
+test_corruption (test_h.ReliabilityTests.test_corruption) ... ok
+test_duplicate_records (test_h.ReliabilityTests.test_duplicate_records) ... ok
+test_exclusive_creation_preserves_prior (test_h.ReliabilityTests.test_exclusive_creation_preserves_prior) ... ok
+test_explicit_data_loss_indicator (test_h.ReliabilityTests.test_explicit_data_loss_indicator) ... ok
+test_failed_attempt_does_not_resume_writer (test_h.ReliabilityTests.test_failed_attempt_does_not_resume_writer) ... ok
+test_initialization_failure (test_h.ReliabilityTests.test_initialization_failure) ... ok
+test_interrupted_sync (test_h.ReliabilityTests.test_interrupted_sync) ... ok
+test_invalid_event_kind (test_h.ReliabilityTests.test_invalid_event_kind) ... ok
+test_invalid_schema (test_h.ReliabilityTests.test_invalid_schema) ... ok
+test_missing_record (test_h.ReliabilityTests.test_missing_record) ... ok
+test_out_of_order_records (test_h.ReliabilityTests.test_out_of_order_records) ... ok
+test_partial_writes_complete (test_h.ReliabilityTests.test_partial_writes_complete) ... ok
+test_producer_gap_and_duplicate (test_h.ReliabilityTests.test_producer_gap_and_duplicate) ... ok
+test_real_offline_child_abrupt_exit (test_h.ReliabilityTests.test_real_offline_child_abrupt_exit) ... ok
+test_record_size_bound (test_h.ReliabilityTests.test_record_size_bound) ... ok
+test_repeated_interruption_bounded (test_h.ReliabilityTests.test_repeated_interruption_bounded) ... ok
+test_retry_interrupted_write (test_h.ReliabilityTests.test_retry_interrupted_write) ... ok
+test_shutdown_sync_failure (test_h.ReliabilityTests.test_shutdown_sync_failure) ... ok
+test_structural_health_not_runtime_durability (test_h.ReliabilityTests.test_structural_health_not_runtime_durability) ... ok
+test_terminal_missing (test_h.ReliabilityTests.test_terminal_missing) ... ok
+test_wall_clock_steps_do_not_fake_monotonic_failure (test_h.ReliabilityTests.test_wall_clock_steps_do_not_fake_monotonic_failure) ... ok
+test_zero_progress (test_h.ReliabilityTests.test_zero_progress) ... ok
+test_cross_clock_late_connection_unmeasurable (test_h.AdapterTests.test_cross_clock_late_connection_unmeasurable) ... ok
+test_graph_missing_required_interface (test_h.AdapterTests.test_graph_missing_required_interface) ... ok
+test_no_control_interfaces (test_h.AdapterTests.test_no_control_interfaces) ... ok
+test_blocked_build_never_invokes_native_tools (test_regression.FocusedTests.test_blocked_build_never_invokes_native_tools) ... ok
+test_broken_cmake_config_not_available (test_regression.FocusedTests.test_broken_cmake_config_not_available) ... ok
+test_cmake_and_guard_body_preserved (test_regression.FocusedTests.test_cmake_and_guard_body_preserved) ... ok
+test_config_metadata_cannot_replace_generated_interfaces (test_regression.FocusedTests.test_config_metadata_cannot_replace_generated_interfaces) ... ok
+test_isolated_workspace_prefix_discovery (test_regression.FocusedTests.test_isolated_workspace_prefix_discovery) ... ok
+test_landed_enums_unknown_and_transition (test_regression.FocusedTests.test_landed_enums_unknown_and_transition) ... ok
+test_no_alias_or_ambiguous_graph_type (test_regression.FocusedTests.test_no_alias_or_ambiguous_graph_type) ... ok
+test_runtime_resource_not_native_requirement (test_regression.FocusedTests.test_runtime_resource_not_native_requirement) ... ok
+test_state_types_and_receipt_clock (test_regression.FocusedTests.test_state_types_and_receipt_clock) ... ok
+test_typed_graph_scope_and_persisted_journal (test_regression.FocusedTests.test_typed_graph_scope_and_persisted_journal) ... ok
+test_version_evidence_and_unresolved_version (test_regression.FocusedTests.test_version_evidence_and_unresolved_version) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.491s
+
+OK

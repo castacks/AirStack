@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-28 America/New_York; author Codex. GOV-001A explicitly designates ChatGPT as project PD and directs D1/D3/D5 dispositions; technical/organizational evidence limits remain separate. Machine evidence retains UTC/native clocks.
+Status snapshot: 2026-11-28 UTC; author Codex. M01 directive authorizes source/offline integration preparation and supersedes the M00-N next-work stop for that scope only. GOV-001A explicitly designates ChatGPT as project PD and directs D1/D3/D5 dispositions; technical/organizational evidence limits remain separate. Machine evidence retains UTC/native clocks.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | F00 successor engineering campaign; original F00 CLOSED / FROZEN / QUALIFICATION BLOCKED. Supplied EXT preparation input assessed; upstream originals unauthenticated |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M00-N provisional baseline reconstruction/offline verification complete in containing validated local commit; STOP for PD review |
-| Current gate | G0 — BLOCKED BY EXTERNAL INPUT with engineering blockers; no gate-pass recommendation |
-| Last completed milestone | M00-M:10bccb78a6afaeb5268d0fa90181cbffe90d1b74; M00-N completion is containing local commit |
-| Last local commit (full SHA verified at snapshot preparation) | 10bccb78a6afaeb5268d0fa90181cbffe90d1b74 |
+| Current milestone | M01 F00 software integration/SIL campaign preparation complete in containing local commit; STOP before SIL runtime for PD review |
+| Current gate | Historical G0 BLOCKED; applicability reviewed in M01. Offline M01 expressly authorized; M02 runtime entry D-M01-01..03 pending, no gate pass |
+| Last completed milestone | M00-N:57a7e900959eb3a79b734ae5816425267be7dcfe; M01 completion is containing local commit |
+| Last local commit (full SHA verified at snapshot preparation) | 57a7e900959eb3a79b734ae5816425267be7dcfe |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,29 @@ Status snapshot: 2026-11-28 America/New_York; author Codex. GOV-001A explicitly 
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; M00-N local offline work only |
+| Remote synchronization | No push/fetch/remote changes; M01 local offline work only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | M00-N: 20 FR claim-specific dispositions; B29/C4 provisional baseline; 69 offline tests passed; no new defect/code correction |
+| Current engineering activity | M01: actual current task/control/interface/PX4 path mapped; frozen R4 identity unresolved. 29 matrix rows, 23 SIL-related; 99 offline tests PASS; one landing source finding, new AUT17 sampled evaluator only |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | Reduced desktop Architecture C basis retained; M00-G explicitly approves RRM-only offline implementation. Deployment and effective isolation not approved or verified |
 | D2 — Material configuration change | M00-G approves this offline prototype only; protected integration/deployment/runtime material changes remain deferred pending exact review |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PENDING VERIFICATION. No accountable infrastructure/safety owner appointed; authorized organizational representative must confirm actual delegation |
-| D5 — Engineering scope | M00-N authorizes provisional reconstruction and bounded offline source/tests; no deployment, simulator, hardware or environment changes |
-| Primary finding | Missing20 records are claim-specific dependencies, not universal offline blockers. A0/B29/C4/D0; source/test contracts checked; REC-01 independence/boundary/telemetry/monitor system evidence incomplete |
-| Next action | PD review prospective scope/version and proposed M00-O offline contract/evidence-method closure; supply exact missing boundary/monitor/fault criteria. Historical authority recovery remains specific to historical claims |
+| D5 — Engineering scope | User RRM-C001-F00-M01 authorizes RRM-only source/offline integration and non-runtime verification; no container exec/start/restart, simulator/ROS/PX4/MAVROS execution, hardware or environment changes |
+| Primary finding | Current implementation and local robot/Isaac images exist; pre-existing containers report running. Actual health/build equivalence not established. Landing success ignores DISARM return; fresh terminal telemetry required. EXT local input now absent; committed transcriptions retained |
+| Next action | Review M02 First Controlled F00 SIL Execution and Measurement: designate SUT/config, authorize bounded grounded SIL-01/02/03, then separately approve airborne SIL-04 entry/evidence/stop controls. See D-M01-01..03 |
 | Remaining approvals | No runtime target or bounded execution authority. Effective devices/network/DDS/GPU, host resource/stop scope and independent recorder evidence missing. RA01 PENDING PD REVIEW; WP01 NOT AUTHORIZED |
-| Last update evidence | RRM/handoffs/M00N_HANDOFF.md; RRM/evidence/M00-N/M00N_VALIDATION_RESULTS.json; RRM/engineering/M00-N/ |
+| Last update evidence | RRM/handoffs/F00_SIL_M01_HANDOFF.md; RRM/evidence/F00-SIL-M01/; RRM/engineering/F00-SIL-M01/ |
 
-## M00-N current status
+## M01 current status
+
+M01 identifies the implemented current TakeoffTask/LandTask, fixed trajectory/controller, PID, robot interface/MAVROS, safety monitor and PX4-dependent functions, while preserving the specific unresolved original R4/R5C binary/deployment identity. The six required integration/readiness/campaign/roadmap deliverables and 29-row matrix are under engineering/F00-SIL-M01. Coverage: 14 SIL-verifiable, 1 partially SIL-verifiable, 8 requiring clarification, 5 physical-only plus existing survey exclusion; all system requirements remain NOT EXECUTED/UNVERIFIED. No HIL-only original row was invented.
+
+Passive Docker metadata establishes local robot and Isaac image identities and already-running robot/Isaac/GCS containers; it does not establish current simulator, interface, flight or containment health. No container exec, ROS participant, simulator command, restart, pull, install, probe, actuation or flight was issued. Historical native build/image-access blockers are not blindly carried forward. Full current configuration/loaded binary/firmware checks remain required for selected claims.
+
+99 offline tests pass: 16 new AUT17 measurement tests, 69 existing RRM diagnostic/configuration checks, 6 protected-transfer pose and 8 timing-decoder checks. These are synthetic/instrumentation tests, not executed F00 flight acceptance. M01-SF01 records that landing source reports success without checking DISARM return/fresh state; protected source unchanged. G0 originally gates M00 review/WP01 and includes relevant execution/evidence conditions; it is not solely the Tier B guard rig and does not universally prohibit authorized offline work. Historical G0/RA01/WP01 and F00 qualification remain unchanged. Proposed M02 is conditional on exact D-M01-01..03 decisions, beginning grounded and stopping before any unapproved expansion.
+
+## Historical M00-N status (next-work recommendation superseded by explicit M01 directive)
 
 Historical F00 qualification: Not established; original baseline NOT AUTHENTICATED; 28 UNVERIFIED and one existing survey exclusion. Prospective view: 69 bounded offline tests PASS, no system acceptance PASS. Reconstructed baseline is not governing without explicit PD scope/authority decision. FR: 10 historical-authentication, 6 reconstructable, 4 conditional; no originals recovered. All 20 CHK identities and historical 3/8/9 dispositions remain unchanged.
 
@@ -65,7 +73,8 @@ G0: BLOCKED. RA01: Pending. WP01: Unauthorized. Tier B execution: Unauthorized. 
 | M00-L | Original acceptance authority incomplete;28 unverified/1 existing survey exclusion; native build not established mandatory; RouteB offline admission proposed | d3eba01e478ed186703686e8076718e075b5a9eb; RRM/handoffs/M00L_HANDOFF.md |
 | M00-M | Early stop: governing authority unauthenticated; bounded integrity/admission inventory and precise recovery handoff; no requirement verdicts | 10bccb78a6afaeb5268d0fa90181cbffe90d1b74; RRM/handoffs/M00M_HANDOFF.md |
 
-| M00-N | Completed provisional reconstruction and 69 bounded offline tests; no code correction; stop for PD review | Containing local commit; RRM/handoffs/M00N_HANDOFF.md |
+| M00-N | Completed provisional reconstruction and 69 bounded offline tests; no code correction | 57a7e900959eb3a79b734ae5816425267be7dcfe; RRM/handoffs/M00N_HANDOFF.md |
+| M01 | Current implementation/SIL path identified; exact frozen identity unresolved; 99 offline tests; no runtime | Containing local commit; RRM/handoffs/F00_SIL_M01_HANDOFF.md |
 
 ## Open blockers
 

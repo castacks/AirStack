@@ -1,0 +1,82 @@
+{
+  "schema": "f00-aut17-normalized/v1",
+  "run_id": "SYNTHETIC",
+  "clock_id": "registered-sim",
+  "epoch_id": "synthetic-1",
+  "frame_id": "map",
+  "provenance_note": "Authored test data; not flight evidence.",
+  "ground_z_m": 10,
+  "windows_s": {
+    "command": 0,
+    "liftoff": 1,
+    "hover_start": 15,
+    "hover_end": 16,
+    "end": 20
+  },
+  "samples": [
+    {
+      "t_s": 0,
+      "x_m": 0,
+      "y_m": 0,
+      "z_m": 10,
+      "tilt_deg": 15,
+      "body_yaw_rate_rad_s": -1,
+      "clock_id": "registered-sim",
+      "epoch_id": "synthetic-1",
+      "frame_id": "map"
+    },
+    {
+      "t_s": 1,
+      "x_m": 0,
+      "y_m": 0,
+      "z_m": 10,
+      "tilt_deg": 15,
+      "body_yaw_rate_rad_s": -1,
+      "clock_id": "registered-sim",
+      "epoch_id": "synthetic-1",
+      "frame_id": "map"
+    },
+    {
+      "t_s": 15,
+      "x_m": 0.5,
+      "y_m": 0,
+      "z_m": 15.3,
+      "tilt_deg": 15,
+      "body_yaw_rate_rad_s": -1,
+      "clock_id": "registered-sim",
+      "epoch_id": "synthetic-1",
+      "frame_id": "map"
+    },
+    {
+      "t_s": 16,
+      "x_m": 0.5,
+      "y_m": 0,
+      "z_m": 14.7,
+      "tilt_deg": 15,
+      "body_yaw_rate_rad_s": -1,
+      "clock_id": "registered-sim",
+      "epoch_id": "synthetic-1",
+      "frame_id": "map"
+    },
+    {
+      "t_s": 20,
+      "x_m": 0,
+      "y_m": 0,
+      "z_m": 10,
+      "tilt_deg": 15,
+      "body_yaw_rate_rad_s": -1,
+      "clock_id": "registered-sim",
+      "epoch_id": "synthetic-1",
+      "frame_id": "map"
+    }
+  ],
+  "takeoff_result": {
+    "t_s": 15,
+    "success": true
+  },
+  "terminal_state": {
+    "t_s": 20,
+    "armed": false,
+    "landed_state": 1
+  }
+}

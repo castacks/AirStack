@@ -1,0 +1,177 @@
+{
+  "at_utc": "2026-11-28T17:07:02.955583+00:00",
+  "probes": [
+    {
+      "argv": [
+        "docker",
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "{{json .}}"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"Containers\":\"1\",\"CreatedAt\":\"2026-11-28 16:59:52 +0000 UTC\",\"CreatedSince\":\"7 minutes ago\",\"Digest\":\"\\u003cnone\\u003e\",\"ID\":\"sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33\",\"Repository\":\"airlab-docker.andrew.cmu.edu/airstack/airstack\",\"SharedSize\":\"N/A\",\"Size\":\"5.94GB\",\"Tag\":\"cache_robot-x86-64_dev\",\"UniqueSize\":\"N/A\"}\n{\"Containers\":\"1\",\"CreatedAt\":\"2026-11-28 16:59:52 +0000 UTC\",\"CreatedSince\":\"7 minutes ago\",\"Digest\":\"\\u003cnone\\u003e\",\"ID\":\"sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33\",\"Repository\":\"airlab-docker.andrew.cmu.edu/airstack/airstack\",\"SharedSize\":\"N/A\",\"Size\":\"5.94GB\",\"Tag\":\"v0.20.8_robot-x86-64_dev\",\"UniqueSize\":\"N/A\"}\n{\"Containers\":\"1\",\"CreatedAt\":\"2026-08-25 06:25:54 +0000 UTC\",\"CreatedSince\":\"3 months ago\",\"Digest\":\"\\u003cnone\\u003e\",\"ID\":\"sha256:9e44be1c0c38e297ba5b9fc463f472ca5c224091969f50e417825a412e61aa7e\",\"Repository\":\"airlab-docker.andrew.cmu.edu/airstack/airstack\",\"SharedSize\":\"N/A\",\"Size\":\"6.25GB\",\"Tag\":\"v0.20.8_gcs\",\"UniqueSize\":\"N/A\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{{json .}}"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"Command\":\"\\\"bash -c ' if [ -z \\\\\\\"$DISPLAY\\\\\\\" ] \\u0026\\u0026 command -v Xvfb \\u003e/dev/null 2\\u003e\\u00261; then\\\\n  if ! pgrep -x Xvfb \\u003e/dev/null 2\\u003e\\u00261; then\\\\n    rm -f /tmp/.X99-lock /tmp/.X11-unix/X99;\\\\n  fi;\\\\n  tmux new -d -s xvfb 'Xvfb :99 -screen 0 1280x720x24 -ac +extension GLX +render -noreset 2\\u003e\\u00261 | tee /tmp/xvfb.log';\\\\n  export DISPLAY=:99;\\\\n  for i in 1 2 3 4 5 6 7 8 9 10; do [ -e /tmp/.X11-unix/X99 ] \\u0026\\u0026 break; sleep 1; done;\\\\nfi; service ssh restart; tmux new -d -s bringup; if [ $AUTOLAUNCH == 'true' ]; then\\\\n  tmux send-keys -t bringup:0.0 'autolaunch $LAUNCH_PACKAGE robot.launch.xml' ENTER;\\\\nfi; sleep infinity'\\\"\",\"CreatedAt\":\"2026-11-28 17:00:00 +0000 UTC\",\"HealthStatus\":\"none\",\"ID\":\"389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb\",\"Image\":\"airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev\",\"Labels\":\"com.docker.compose.config-hash=c52c6f77a1b03d9c97f534d6275afd40ec02d43a483e42ba9d3d41d3602d310a,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/root/AirStack/docker-compose.yaml,com.docker.compose.project.environment_file=/root/AirStack/.env,com.docker.compose.project.working_dir=/root/AirStack,com.docker.compose.project=airstack,com.docker.compose.service=robot-desktop,com.docker.compose.version=5.6.0,maintainer=NVIDIA CORPORATION \\u003ccudatools@nvidia.com\\u003e,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"/root/AirStack/robot/bags,/root/AirStack/common/inputrc,/root/.Xauthority,/root/AirStack/common/.bash_profile,/root/AirStack/robot/docker/.bashrc,/root/AirStack/robot/docker/.dev,/root/AirStack/common/.tmux.conf,/tmp/.X11-unix,/root/AirStack/config,/root/AirStack/stacks,/root/AirStack/.airstack/generated,/root/AirStack/.devcontainer/robot/launch.json,/root/AirStack/.devcontainer/robot/tasks.json,/root/AirStack/robot/ros_ws,/root/AirStack/tools/fleet,/root/AirStack/robot/docker/robot_name_map,/root/AirStack/common/ros_packages,/root/AirStack/common/fastdds.xml\",\"Names\":\"airstack-robot-desktop-1\",\"Networks\":\"airstack_airstack_network\",\"Platform\":null,\"Ports\":\"0.0.0.0:2223-\\u003e22/tcp, [::]:2223-\\u003e22/tcp\",\"RunningFor\":\"7 minutes ago\",\"Size\":\"4.53MB (virtual 5.95GB)\",\"State\":\"running\",\"Status\":\"Up 7 minutes\"}\n{\"Command\":\"\\\"bash -c ' tmux new -d -s isaac; tmux send-keys -t isaac 'PYTHONPATH=\\\\\\\"$ISAAC_SIM_PYTHONPATH\\\\\\\" /isaac-sim/python.sh /isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py --ext-folder ~/.local/share/ov/data/documents/Kit/shared/exts --/app/livestream/enabled=true --/app/livestream/fixedHostPort=49099 --/app/livestream/minHostPort=49099 --/app/livestream/maxHostPort=49099 --/renderer/activeGpu=0 --/renderer/multiGpu/enabled=false --/physics/cudaDevice=0' ENTER; sleep infinity'\\\"\",\"CreatedAt\":\"2026-11-28 17:00:00 +0000 UTC\",\"HealthStatus\":\"none\",\"ID\":\"8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524\",\"Image\":\"airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d\",\"Labels\":\"com.docker.compose.config-hash=3463d53f371853ea3121ca482bc02e01480d4daad8401c70043e55f1be95c1e9,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/root/AirStack/docker-compose.yaml,com.docker.compose.project.environment_file=/root/AirStack/.env,com.docker.compose.project.working_dir=/root/AirStack,com.docker.compose.project=airstack,com.docker.compose.service=isaac-sim-livestream,com.docker.compose.version=5.6.0,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"/root/AirStack/common/inputrc,/root/AirStack/simulation/isaac-sim/docker/.bashrc,/root/docker/isaac-sim/cache/main,/root/AirStack/simulation/isaac-sim/docker/.dev,/root/AirStack/common/.tmux.conf,/root/AirStack,/root/docker/isaac-sim/cache/computecache,/root/docker/isaac-sim/config,/root/docker/isaac-sim/logs,/root/AirStack/simulation/isaac-sim/docker/omniverse.toml,/root/AirStack/.devcontainer/isaac-sim/launch.json,/root/AirStack/.devcontainer/isaac-sim/tasks.json,/root/docker/isaac-sim/data,/root/docker/isaac-sim/pkg,/root/AirStack/simulation/isaac-sim/docker/user.config.json,/root/AirStack/simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator\",\"Names\":\"isaac-sim-livestream\",\"Networks\":\"airstack_airstack_network\",\"Platform\":null,\"Ports\":\"47998/udp, 0.0.0.0:49099-\\u003e49099/udp, [::]:49099-\\u003e49099/udp, 0.0.0.0:49100-\\u003e49100/tcp, [::]:49100-\\u003e49100/tcp\",\"RunningFor\":\"7 minutes ago\",\"Size\":\"335MB (virtual 24.3GB)\",\"State\":\"running\",\"Status\":\"Up 7 minutes\"}\n{\"Command\":\"\\\"bash -c ' service ssh restart; python3 /root/AirStack/gcs/foxglove_extensions/install.py; python3 /root/AirStack/gcs/foxglove_extensions/render_layout.py; tmux new -d -s bringup; if [ $AUTOLAUNCH = 'true' ]; then\\\\n  tmux send-keys -t bringup:0.0 'autolaunch desktop_bringup gcs.launch.xml' ENTER;\\\\nfi; sleep infinity'\\\"\",\"CreatedAt\":\"2026-11-28 17:00:00 +0000 UTC\",\"HealthStatus\":\"none\",\"ID\":\"e47c2d184327135730ef94631b499d4fc415c9ddd26c21210859304b0b8c9b08\",\"Image\":\"airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_gcs\",\"Labels\":\"com.docker.compose.config-hash=80d2bd555e8b13e8bea8ca95de6f24a7f00788fcbc9444f07f884a5d5b86a668,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:9e44be1c0c38e297ba5b9fc463f472ca5c224091969f50e417825a412e61aa7e,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/root/AirStack/docker-compose.yaml,com.docker.compose.project.environment_file=/root/AirStack/.env,com.docker.compose.project.working_dir=/root/AirStack,com.docker.compose.project=airstack,com.docker.compose.service=gcs,com.docker.compose.version=5.6.0,org.opencontainers.image.version=24.04\",\"LocalVolumes\":\"0\",\"Mounts\":\"/root/AirStack/gcs/bags,/root/AirStack/common/inputrc,/root/.Xauthority,/root/AirStack/gcs/saves,/root/AirStack/common/.bash_profile,/root/AirStack/gcs/docker/.bashrc,/root/AirStack/common/.tmux.conf,/tmp/.X11-unix,/root/AirStack/gcs/docker/Foxglove,/root/AirStack/config,/root/AirStack/.devcontainer/gcs/launch.json,/root/AirStack/.devcontainer/gcs/tasks.json,/root/AirStack/gcs/foxglove_extensions,/root/AirStack/gcs/ros_ws,/root/AirStack/tools/fleet,/root/AirStack/common/ros_packages,/root/AirStack/common/fastdds.xml\",\"Names\":\"airstack-gcs-1\",\"Networks\":\"airstack_airstack_network\",\"Platform\":null,\"Ports\":\"0.0.0.0:2222-\\u003e22/tcp, [::]:2222-\\u003e22/tcp, 0.0.0.0:8766-\\u003e8765/tcp, [::]:8766-\\u003e8765/tcp\",\"RunningFor\":\"7 minutes ago\",\"Size\":\"3.28MB (virtual 6.26GB)\",\"State\":\"running\",\"Status\":\"Up 7 minutes\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev",
+        "--format",
+        "{{json .Id}} {{json .RepoDigests}} {{json .Os}} {{json .Architecture}}"
+      ],
+      "exit_code": 0,
+      "stdout": "\"sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33\" [] \"linux\" \"amd64\"\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "airstack-robot-desktop-1",
+        "isaac-sim-livestream",
+        "--format",
+        "{{json .Name}} {{json .Image}} {{json .State.Status}} {{json .HostConfig.Privileged}} {{json .HostConfig.NetworkMode}}"
+      ],
+      "exit_code": 0,
+      "stdout": "\"/airstack-robot-desktop-1\" \"sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33\" \"running\" true \"airstack_airstack_network\"\n\"/isaac-sim-livestream\" \"sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf\" \"running\" true \"airstack_airstack_network\"\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf",
+        "--format",
+        "{{json .Id}} {{json .RepoDigests}} {{json .Os}} {{json .Architecture}}"
+      ],
+      "exit_code": 0,
+      "stdout": "\"sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf\" [\"airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d\"] \"linux\" \"amd64\"\n",
+      "stderr": ""
+    }
+  ],
+  "paths": {
+    "/opt/ros/jazzy": {
+      "exists": false,
+      "symlink": null
+    },
+    "robot/ros_ws/install": {
+      "exists": true,
+      "symlink": null
+    },
+    "robot/ros_ws/install/setup.bash": {
+      "exists": true,
+      "symlink": null
+    },
+    "simulation/isaac-sim/assets/scenes/simple_pegasus.scene.usd": {
+      "exists": true,
+      "symlink": null
+    },
+    "RRM/RRM-C001-F00-EXT": {
+      "exists": false,
+      "symlink": null
+    },
+    "/root/Downloads/RRM-C001-F00-EXT": {
+      "exists": false,
+      "symlink": null
+    },
+    "simulation/isaac-sim/extensions/PegasusSimulator": {
+      "exists": true,
+      "symlink": null
+    },
+    "/var/run/docker.sock": {
+      "exists": true,
+      "symlink": null
+    },
+    "/root/.rrm-artifacts": {
+      "exists": false,
+      "symlink": null
+    },
+    "RRM-transfer/rrm-9d26a58/.rrm-deps": {
+      "exists": false,
+      "symlink": null
+    },
+    ".rrm-artifacts": {
+      "exists": false,
+      "top_level_entries": []
+    },
+    ".rrm-artifacts/evidence": {
+      "exists": false,
+      "top_level_entries": []
+    },
+    "/root/.codex/attachments": {
+      "exists": true,
+      "top_level_entries": [
+        "5d1ef4a0-c6d5-4bc0-8844-429d298530b1",
+        "dc9dd7eb-1e1a-4625-b511-ba26ab2e507b",
+        "pasted-text-attachments.json"
+      ]
+    }
+  },
+  "scope": "Read-only file and Docker metadata; no exec, launch, build, pull, installation or network probe.",
+  "installed_candidates": {
+    "robot/ros_ws/install/takeoff_landing_planner/lib/takeoff_landing_planner/takeoff_landing_task": {
+      "exists": true,
+      "is_symlink": true,
+      "link_target": "/root/AirStack/robot/ros_ws/build/takeoff_landing_planner/takeoff_landing_task",
+      "bytes": 18513008,
+      "sha256": "6f77b241644d9c6eef65611367908d778eb945bc5d48508fae24f1e1c2980357",
+      "limit": "File identity only; loaded process/source association not established"
+    },
+    "robot/ros_ws/install/trajectory_controller/lib/trajectory_controller/trajectory_controller": {
+      "exists": true,
+      "is_symlink": true,
+      "link_target": "/root/AirStack/robot/ros_ws/build/trajectory_controller/trajectory_controller",
+      "bytes": 12285632,
+      "sha256": "d60af08a0d301eda28448463cebf19de3aceeec4673b3fc1d839a03d3919eecf",
+      "limit": "File identity only; loaded process/source association not established"
+    },
+    "robot/ros_ws/install/pid_controller/lib/pid_controller/pid_controller": {
+      "exists": true,
+      "is_symlink": true,
+      "link_target": "/root/AirStack/robot/ros_ws/build/pid_controller/pid_controller",
+      "bytes": 14642704,
+      "sha256": "48344ec3061daab0bd72c1cc6edb0d59643b67b7591e67dad89c85138ed1983a",
+      "limit": "File identity only; loaded process/source association not established"
+    },
+    "robot/ros_ws/install/drone_safety_monitor/lib/drone_safety_monitor/drone_safety_monitor": {
+      "exists": true,
+      "is_symlink": true,
+      "link_target": "/root/AirStack/robot/ros_ws/build/drone_safety_monitor/drone_safety_monitor",
+      "bytes": 8282728,
+      "sha256": "35a5e18f969e191361c97ad8ea326c8fc09691142f37d3a7f4d00e16b18e4372",
+      "limit": "File identity only; loaded process/source association not established"
+    },
+    "robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node": {
+      "exists": true,
+      "is_symlink": true,
+      "link_target": "/root/AirStack/robot/ros_ws/build/robot_interface/robot_interface_node",
+      "bytes": 19653384,
+      "sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+      "limit": "File identity only; loaded process/source association not established"
+    }
+  },
+  "host_compilers": {
+    "c++": null,
+    "g++": null,
+    "gcc": null,
+    "clang++": null
+  }
+}

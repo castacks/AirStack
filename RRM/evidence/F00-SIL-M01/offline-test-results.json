@@ -1,0 +1,130 @@
+{
+  "date_utc": "2026-11-28T17:12:39.744601+00:00",
+  "baseline_commit": "57a7e900959eb3a79b734ae5816425267be7dcfe",
+  "branch": "ore_proj",
+  "test_runs": [
+    {
+      "name": "aut17-metrics",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "RRM/tests",
+        "-p",
+        "test_f00_aut17_metrics.py",
+        "-v"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "tests": 16,
+      "output": "aut17-metrics.log"
+    },
+    {
+      "name": "reused-H-I",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_h.GuardTests",
+        "test_h.ReliabilityTests",
+        "test_h.AdapterTests",
+        "test_regression.FocusedTests"
+      ],
+      "environment_overrides": {
+        "PYTHONPATH": "RRM/engineering/M00-I:RRM/engineering/M00-H"
+      },
+      "exit_code": 0,
+      "tests": 49,
+      "output": "reused-H-I.log"
+    },
+    {
+      "name": "reused-config",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_offline.ConfigurationTests"
+      ],
+      "environment_overrides": {
+        "PYTHONPATH": "RRM/engineering/M00-G"
+      },
+      "exit_code": 0,
+      "tests": 20,
+      "output": "reused-config.log"
+    },
+    {
+      "name": "transfer-pose-comparison",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "RRM-transfer/rrm-9d26a58/tests",
+        "-p",
+        "test_pose_compare.py",
+        "-v"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "tests": 6,
+      "output": "transfer-pose-comparison.log"
+    },
+    {
+      "name": "transfer-timing-decoder",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "RRM-transfer/rrm-9d26a58/tests",
+        "-p",
+        "test_timing_capture.py",
+        "-v"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "tests": 8,
+      "output": "transfer-timing-decoder.log"
+    }
+  ],
+  "all_pass": true,
+  "total_tests": 99,
+  "development_failure": {
+    "test": "test_exact_limits_and_nonzero_ground",
+    "initial_result": "1 failure in first 13-test development run",
+    "cause": "subtracting a nonzero ground offset rounded an exact lower altitude boundary below4.7",
+    "correction": "compare sampled absolute z against ground+criterion bounds; no added tolerance",
+    "scope": "new M01 offline evaluator only"
+  },
+  "limitations": [
+    "No ROS/simulator/container exec, flight, hardware, network probe or dependency installation",
+    "All Python tests are synthetic/offline; no F00 acceptance PASS",
+    "Native pure C++ authority test not run: c++, g++, gcc and clang++ unavailable in host PATH; no build prerequisite asserted",
+    "Pydantic/NumPy/pytest absent in host; broad transfer suite not invoked"
+  ],
+  "system_acceptance": "NOT_ESTABLISHED",
+  "synthetic_cli": {
+    "argv": [
+      "python3",
+      "-B",
+      "RRM/scripts/f00_aut17_metrics.py",
+      "--input",
+      "RRM/evidence/F00-SIL-M01/synthetic-aut17-input.json",
+      "--output",
+      "RRM/evidence/F00-SIL-M01/synthetic-aut17-result.json"
+    ],
+    "exit_code": 0,
+    "output_scope": "SYNTHETIC_ONLY; system acceptance not established"
+  }
+}

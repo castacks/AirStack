@@ -1,0 +1,21 @@
+test_action_failure_and_armed_terminal (test_f00_aut17_metrics.MetricsTests.test_action_failure_and_armed_terminal) ... ok
+test_cli_hashes_and_exclusive_output (test_f00_aut17_metrics.MetricsTests.test_cli_hashes_and_exclusive_output) ... ok
+test_empty_hover_window_is_incomplete (test_f00_aut17_metrics.MetricsTests.test_empty_hover_window_is_incomplete) ... ok
+test_exact_limits_and_nonzero_ground (test_f00_aut17_metrics.MetricsTests.test_exact_limits_and_nonzero_ground) ... ok
+test_hover_undershoot (test_f00_aut17_metrics.MetricsTests.test_hover_undershoot) ... ok
+test_invalid_or_missing_metadata (test_f00_aut17_metrics.MetricsTests.test_invalid_or_missing_metadata) ... ok
+test_late_observation_does_not_prove_late_crossing (test_f00_aut17_metrics.MetricsTests.test_late_observation_does_not_prove_late_crossing) ... ok
+test_missing_liftoff_not_extrapolated (test_f00_aut17_metrics.MetricsTests.test_missing_liftoff_not_extrapolated) ... ok
+test_missing_results_not_success (test_f00_aut17_metrics.MetricsTests.test_missing_results_not_success) ... ok
+test_mixed_identity_rejected (test_f00_aut17_metrics.MetricsTests.test_mixed_identity_rejected) ... ok
+test_no_crossing_is_incomplete (test_f00_aut17_metrics.MetricsTests.test_no_crossing_is_incomplete) ... ok
+test_nonfinite_boolean_and_reset_rejected (test_f00_aut17_metrics.MetricsTests.test_nonfinite_boolean_and_reset_rejected) ... ok
+test_observed_limit_breaches (test_f00_aut17_metrics.MetricsTests.test_observed_limit_breaches) ... ok
+test_sparse_samples_never_establish_system_acceptance (test_f00_aut17_metrics.MetricsTests.test_sparse_samples_never_establish_system_acceptance) ... ok
+test_terminal_types_and_time (test_f00_aut17_metrics.MetricsTests.test_terminal_types_and_time) ... ok
+test_unknown_ground_state_is_incomplete (test_f00_aut17_metrics.MetricsTests.test_unknown_ground_state_is_incomplete) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.061s
+
+OK

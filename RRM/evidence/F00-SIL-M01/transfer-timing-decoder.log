@@ -1,0 +1,13 @@
+test_all_known_timestamp_prefixes (test_timing_capture.TimingTests.test_all_known_timestamp_prefixes) ... ok
+test_bad_framing_length_identity_and_nonfinite (test_timing_capture.TimingTests.test_bad_framing_length_identity_and_nonfinite) ... ok
+test_limits_retain_prior_stream (test_timing_capture.TimingTests.test_limits_retain_prior_stream) ... ok
+test_local_position_full_and_zero_tail (test_timing_capture.TimingTests.test_local_position_full_and_zero_tail) ... ok
+test_publisher_info_dict_and_object (test_timing_capture.TimingTests.test_publisher_info_dict_and_object) ... ok
+test_system_time_and_signed_timesync (test_timing_capture.TimingTests.test_system_time_and_signed_timesync) ... ok
+test_unknown_preserved_and_decode_error_retained (test_timing_capture.TimingTests.test_unknown_preserved_and_decode_error_retained) ... ok
+test_v1_high_id_and_unwritten_counters (test_timing_capture.TimingTests.test_v1_high_id_and_unwritten_counters) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
