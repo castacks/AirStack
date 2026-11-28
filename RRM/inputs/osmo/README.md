@@ -1,0 +1,9 @@
+# Selected F00 OSMO workflow input
+
+`airstack-live-replan-ore-proj-one-gpu.yaml` is the complete workflow content supplied by the PD in the M02-R2 clarification, transcribed here without configuration changes. It is an external local-Mac input now available as supplied text, not an export of a submitted OSMO run. Its repository SHA-256 identifies this transcription; it does not prove byte-for-byte identity to the Mac original, a resolved image digest, or service-side schema admission.
+
+No credential values/tokens are present: credentials maps contain OSMO credential names and field aliases only. Do not commit private keys, tokens, credential payloads or generated omni_pass.env. If a future original contains secrets, keep it outside tracked inputs and request a sanitized operationally equivalent review copy with the redaction limitations recorded.
+
+No Mac-local script, include, mount, data file or model file is directly referenced by this YAML. The only entry script is `/usr/local/bin/entrypoint.sh` inside its workspace image; compare the baked bytes to `osmo/workspace/entrypoint.sh` when authorized. All further launch files come from the cloned AirStack checkout and its submodules. No full checkout synchronization is required.
+
+For exact reproduction, PD can supply the original YAML alone (or its SHA-256 and confirmation it equals these bytes), plus any submit-time overrides/rendered spec. Supply any additional file only if that original or an override directly references it; none is identified in the supplied text. At later authorized submission, entrypoint requires SSH_PUB_KEY (public key input, not a private key); the two named OSMO credentials must already exist for the executing account. Secret values need not be transferred into this project. Actual workflow ID/task attempt/resolved outer image are run-time identity records, not missing infrastructure.

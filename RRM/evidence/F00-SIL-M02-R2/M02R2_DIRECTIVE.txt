@@ -1,0 +1,296 @@
+# RRM-C001-F00 — M02-R2 Engineering Directive
+## AirStack/OSMO Workflow Integration and First SIL Test Enablement
+
+**Project:** RRM-C001-F00 — Software Development and V&V  
+**Engineer:** Codex  
+**Technical direction:** ChatGPT — Systems Engineering and V&V  
+**Repository:** `castacks/AirStack`  
+**Branch:** `ore_proj`  
+**Expected starting commit:** `73aa6034d763cd4ac0198b787486ec567168f1dc`  
+**Priority:** High  
+**Authorization:** Offline engineering, workflow inspection, test integration, and non-runtime validation.
+
+## 1. Mission
+
+Prepare the first executable F00 Software-in-the-Loop verification session using the existing AirStack simulation environment and its OSMO workflow.
+
+The project objective is to verify the F00 software against its governing requirements through SIL, followed by HIL and simulation-to-real verification.
+
+This task must focus on integrating and enabling executable SIL tests, not recovering historical administrative records or creating new infrastructure.
+
+**Engineering sequence: Execute → Measure → Verify → Improve → Scale.**
+
+## 2. Establish the documented startup architecture
+
+Inspect the AirStack documentation available in the repository and its referenced startup instructions.
+
+Inspect the selected workflow:
+
+`osmo/airstack-live-replan-ore-proj-one-gpu.yaml`
+
+If the exact path differs, locate the file by name rather than creating a replacement.
+
+Trace its referenced:
+
+- Container images.
+- Compute and GPU resource requests.
+- Startup commands.
+- Scripts and entrypoints.
+- Isaac Sim/Pegasus configuration.
+- PX4 SITL configuration.
+- ROS 2 environment and domain settings.
+- AirStack software launch sequence.
+- Data capture and logging mechanisms.
+
+Produce a concise comparison of:
+
+1. Documented AirStack startup behavior.
+2. Actual OSMO workflow configuration.
+3. F00-specific configuration differences.
+4. Requirements for integrating the SIL tests.
+
+Do not assume the workflow requires additional model-worker or AI services merely because they appear in a copied template.
+
+Do not modify unrelated workflow stages.
+
+## 3. Establish the actual F00 software execution path
+
+Use the existing M01/M02 software inventory.
+
+Trace the software from the OSMO startup sequence through:
+
+- AirStack task and controller components.
+- MAVROS/native interfaces.
+- PX4 SITL.
+- Isaac Sim/Pegasus.
+- Relevant sensors, estimator inputs, and telemetry.
+
+Identify the exact launch path, configuration files, parameters, and expected interfaces.
+
+Separate:
+
+**F00 system under test** — software whose requirements are being verified.
+
+**Simulation environment** — Isaac Sim, PX4 SITL, and supporting middleware.
+
+**Verification tooling** — capture, measurement, analysis, and test-control utilities.
+
+Do not substitute guard-host functionality or test infrastructure for the actual F00 software.
+
+## 4. Integrate the first SIL verification tests
+
+Prioritize the existing M02 test procedures.
+
+### SIL-01 — Startup and initialization
+
+Establish how the documented startup sequence can be observed and evaluated.
+
+Measure, when execution is authorized:
+
+- Startup event ordering.
+- Required service and node initialization.
+- Interface availability.
+- Startup fault indicators.
+- Readiness transitions.
+
+Preserve the known startup-ordering finding as an open issue until new evidence resolves it.
+
+### SIL-02 — Software interface verification
+
+Prepare observation of:
+
+- Required ROS 2 nodes.
+- Topics and services.
+- MAVROS connectivity.
+- PX4 interface state.
+- Relevant DDS/native interfaces.
+
+### SIL-03 — Sensor and clock verification
+
+Prepare observation of:
+
+- `/clock`.
+- Required sensor topics.
+- Timestamp progression.
+- Coordinate frames and TF relationships.
+- Available simulator ground truth.
+
+### SIL-04 — Grounded safety and readiness
+
+Prepare observation of:
+
+- F00 readiness states.
+- Applicable safety interlocks.
+- Relevant non-actuating fault indicators.
+- Evidence of safe initialization.
+
+Do not issue arm, disarm, mode-change, takeoff, or trajectory commands.
+
+### SIL-05 and SIL-06
+
+Retain the existing AUT17 takeoff/hover/land and trajectory verification procedures.
+
+Do not execute them under this directive.
+
+Preserve M01-SF01: landing success reporting does not establish successful DISARM.
+
+## 5. Reuse existing verification tooling
+
+Inspect the capture, recorder, monitoring, comparison, and offline evaluation tools developed in earlier milestones.
+
+Determine whether they can capture and analyze the required F00 SIL measurements.
+
+Reuse them where suitable.
+
+If a specific integration defect prevents evidence capture:
+
+1. Identify the defect and affected requirement.
+2. Show why existing functionality is insufficient.
+3. Implement the smallest necessary correction within authorized `RRM/` files.
+4. Add deterministic offline regression coverage.
+
+Do not build another monitoring or deployment framework.
+
+Do not modify protected upstream F00 software without separate authorization.
+
+## 6. Prepare the minimal F00 SIL workflow delta
+
+Determine whether the selected OSMO workflow already supports the required SIL tests.
+
+If it does, do not modify it.
+
+If a change is necessary, prepare a minimal, reviewable F00-specific delta.
+
+The delta must:
+
+- Preserve the existing AirStack startup behavior.
+- Preserve required simulation components.
+- Avoid unrelated model-worker deployment changes.
+- Preserve unrelated workloads and resource settings.
+- Be reversible.
+- Specify the exact test and requirement enabled.
+- Avoid introducing physical hardware access.
+
+Do not submit or launch the modified workflow.
+
+Any proposed changes to the protected workflow must remain as a separate patch or proposal under `RRM/` until explicitly approved.
+
+## 7. Establish simulation-only execution controls
+
+Use the selected workflow and available configuration evidence to identify:
+
+- PX4 SITL endpoints.
+- MAVLink destinations.
+- ROS domain and namespaces.
+- Device passthrough settings.
+- Serial/USB exposure.
+- External control paths.
+- Workflow lifecycle and stop mechanisms.
+- Test resource boundaries.
+
+Distinguish verified simulation-only paths from unresolved ones.
+
+Do not require separate organizational approval from the team that designed OSMO unless an actual access policy requires it.
+
+The relevant conditions are authorized workspace access, simulation-only operation, bounded resource control, and reliable evidence capture.
+
+Do not operate on existing live containers under this directive.
+
+## 8. Prepare the first executable test package
+
+Create or reuse a minimal offline-validated test package capable of:
+
+1. Identifying the F00 SUT revision and configuration.
+2. Recording the selected OSMO workflow identity.
+3. Capturing bounded ROS 2/PX4/Isaac observations.
+4. Preserving raw logs and timestamps.
+5. Evaluating selected SIL-01 through SIL-04 criteria.
+6. Producing requirement-linked results.
+7. Reporting missing or insufficient evidence without manufacturing PASS verdicts.
+
+Where a criterion is unsupported, return NOT TESTED or BLOCKED as appropriate.
+
+The test package must not issue vehicle-control commands.
+
+Do not launch the runtime.
+
+## 9. Deliverables
+
+Create a focused engineering package under:
+
+`RRM/engineering/F00-SIL-M02-R2/`
+
+Required:
+
+1. `M02R2_WORKFLOW_STARTUP_MAP.md`
+2. `M02R2_F00_INTEGRATION.md`
+3. `M02R2_SIL_TEST_INTEGRATION.md`
+4. `M02R2_WORKFLOW_DELTA.md` — only if a change is necessary.
+5. `M02R2_FIRST_TEST_RUNBOOK.md`
+
+Place new verification code in an appropriate existing `RRM/` test or tooling directory.
+
+Place offline validation results under:
+
+`RRM/evidence/F00-SIL-M02-R2/`
+
+Create:
+
+`RRM/handoffs/F00_SIL_M02_R2_HANDOFF.md`
+
+Update `RRM/PROJECT_STATUS.md` with verified progress.
+
+Avoid unnecessary additional reports.
+
+## 10. Completion criteria
+
+M02-R2 succeeds when:
+
+- The actual documented AirStack startup path is traced through the selected OSMO workflow.
+- The F00 software execution path is identified.
+- SIL-01 through SIL-04 have concrete instrumentation and evidence-capture bindings.
+- Existing verification tooling is reused wherever possible.
+- Any required workflow change is minimal and isolated.
+- Simulation-only assumptions are explicitly checked against available configuration.
+- The first test package passes applicable offline validation.
+- The remaining steps to execute the first SIL observation are specific and minimal.
+
+Do not declare SIL requirements verified without runtime evidence.
+
+## 11. Execution and Git restrictions
+
+- Remain on `ore_proj`.
+- Preserve protected F00 source and historical evidence.
+- Modify only authorized `RRM/` files.
+- Preserve the seven previously identified untracked M04B-2 files.
+- Do not rewrite Git history.
+- Do not push; the user handles pushes.
+- Do not launch OSMO jobs or modify live workloads.
+- Do not start or stop containers, ROS services, PX4, or Isaac Sim.
+- Do not issue simulated or physical vehicle commands.
+- Do not execute HIL or physical tests.
+
+Commit locally:
+
+`RRM-F00 M02-R2: integrate AirStack workflow with SIL verification`
+
+## 12. Completion report
+
+Report:
+
+1. Starting and final commit SHAs.
+2. Actual OSMO workflow path and startup behavior.
+3. Identified F00 software execution path.
+4. SIL-01 through SIL-04 instrumentation readiness.
+5. Workflow modifications required, if any.
+6. Offline validation results.
+7. Remaining technical obstacles to the first SIL observation.
+8. Exact proposed first runtime test.
+9. Any execution authorization required.
+10. Recommended next engineering action.
+
+Stop for Program Director review before live execution.
+
+**Primary objective:** Turn the existing AirStack/OSMO simulation workflow into a practical, measurable F00 SIL verification environment.
+
+Begin M02-R2 now.

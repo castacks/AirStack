@@ -1,0 +1,22 @@
+{
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "released": false,
+  "simulation_only_confirmed": false,
+  "run_id": null,
+  "operator": null,
+  "stop_procedure": null,
+  "robot_container_id": null,
+  "duration_s": 8,
+  "limit_bytes": 4194304,
+  "output": "/tmp/rrm-f00-m02r2-REVIEWED-RUN-ID",
+  "sensors": {
+    "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+    "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+  },
+  "tf_topics": [
+    "/tf",
+    "/tf_static"
+  ],
+  "source_configuration": "CFG-F00-M02-OBS-01; retained identity only, rebind before release",
+  "sensor_binding_status": "SOURCE_DERIVED; current runtime association unverified"
+}

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "RRM/evidence/F00-SIL-M02-R2/M02R2_CHECK_OFFLINE.py"
+  ],
+  "exit_code": 1,
+  "finding": "Validation predicate matched Cosmos in explanatory comment, not workflow task; corrected to inspect uncommented text. No runtime action."
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "F00-M02-R2-PREPARED-1",
+  "source_commit": "73aa6034d763cd4ac0198b787486ec567168f1dc",
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "workflow_sha256": "7239fbdb6011df2d14bf7e1b1f6af1aa39ed107f88c31bb29be34e87ab002025",
+  "workflow_run_id": null,
+  "runtime_identity": {
+    "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+    "released": false,
+    "simulation_only_confirmed": false,
+    "run_id": null,
+    "operator": null,
+    "stop_procedure": null,
+    "robot_container_id": null,
+    "duration_s": 8,
+    "limit_bytes": 4194304,
+    "output": "/tmp/rrm-f00-m02r2-REVIEWED-RUN-ID",
+    "sensors": {
+      "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+      "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+    },
+    "tf_topics": [
+      "/tf",
+      "/tf_static"
+    ],
+    "source_configuration": "CFG-F00-M02-OBS-01; retained identity only, rebind before release",
+    "sensor_binding_status": "SOURCE_DERIVED; current runtime association unverified"
+  },
+  "workflow_association": "DECLARED; verify actual submitted record before execution",
+  "source_sha256": "d653a31b93f171a8a04c623d56f6507709a1a4d087cf3b3403ac03cbb46f06d7",
+  "request_sha256": "b4b50274fb9dd4586a78147f038ccdb2cfe6bfd8c65744b6408ed76f21d4a2a1",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "records_source_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "matrix_sha256": "da1ab2396b3279cb45f625f2a6e8d0734dea93827f241b901f8c1bb01d43a180",
+  "execution_authorized_by_preparation": false
+}

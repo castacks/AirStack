@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/evidence/F00-SIL-M02-R2/M02R2_CHECK_OFFLINE.py", line 66, in <module>
+    assert 'cosmos' not in text.lower() and 'gpu: 1' in text and 'cpu: 10' in text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

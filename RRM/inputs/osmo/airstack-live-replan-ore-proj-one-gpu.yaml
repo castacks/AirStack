@@ -1,0 +1,36 @@
+# Single-GPU AirStack workspace without the Cosmos worker.
+# The workspace clones the ore_proj branch on startup.
+workflow:
+  name: airstack-live-replan-ore-proj-one-gpu
+  groups:
+  - name: airstack-live-replan
+    tasks:
+    - name: workspace
+      lead: true
+      resource: workspace-gpu
+      image: airlab-docker.andrew.cmu.edu/airstack/airstack-osmo-workspace:ore-proj-epoch-numpy126-1
+      privileged: true
+      command: ["bash"]
+      args: ["/usr/local/bin/entrypoint.sh"]
+      environment:
+        AUTOLAUNCH: "true"
+        ISAAC_SIM_LIVESTREAM: "true"
+        NUM_ROBOTS: "1"
+        AIRSTACK_BRANCH: "ore_proj"
+        AIRSTACK_REPO_URL: "https://github.com/castacks/AirStack.git"
+      credentials:
+        airlab-nucleus:
+          OMNI_USER: omni_user
+          OMNI_PASS: omni_pass
+          OMNI_SERVER: omni_server
+        airlab-docker-login:
+          AIRLAB_REGISTRY_USER: username
+          AIRLAB_REGISTRY_PASS: password
+  resources:
+    workspace-gpu:
+      cpu: 10
+      gpu: 1
+      memory: 48Gi
+      storage: 500Gi
+  timeout:
+    exec_timeout: 1d
