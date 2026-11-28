@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_f00_aut17_metrics",
+    "test_m03_startup.DependencyTests",
+    "test_m03_startup.GuardAndSequencingTests"
+  ],
+  "environment_override": {
+    "PYTHONPATH": "RRM/tests"
+  },
+  "started_utc": "2026-11-28T22:57:05.191861+00:00",
+  "finished_utc": "2026-11-28T22:57:05.403124+00:00",
+  "exit_code": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "9832b2538a92cb1b0dba004af1edf6dc46dc3cffecca8d39336851214276ac22",
+  "scope": "Synthetic AUT17 evaluator and pure dependency/guard reference only; no ROS/container/simulator/hardware execution"
+}

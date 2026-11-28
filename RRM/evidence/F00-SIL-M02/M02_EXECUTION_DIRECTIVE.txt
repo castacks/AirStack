@@ -1,0 +1,297 @@
+# RRM-C001-F00 — M02 Execution Directive
+## Controlled SIL Integration and First Verification Measurements
+
+**Project:** RRM-C001-F00 Software Development and V&V  
+**Engineer:** Codex  
+**Technical direction:** ChatGPT — Systems Engineering and V&V  
+**Repository:** `castacks/AirStack`  
+**Branch:** `ore_proj`  
+**Expected starting commit:** `65e10542f58ce69d74be6be85023e7733ec0175f`  
+**Milestone:** M02 — Controlled F00 SIL Integration and Initial Verification  
+**Priority:** High
+
+## 1. Mission
+
+Advance the existing F00 software toward executable Software-in-the-Loop verification using AirStack, PX4 SITL, ROS 2 Jazzy, Isaac Sim, and the established OSMO workflow where applicable.
+
+The goal is to execute F00 software, collect actual measurements, compare results against F00 requirements, identify defects, and establish reproducible V&V evidence.
+
+Do not create a new software system or substitute infrastructure testing for F00 verification.
+
+**Engineering sequence: Execute → Measure → Verify → Improve → Scale.**
+
+## 2. Mandatory repository and worktree inspection
+
+Before beginning:
+
+1. Confirm `ore_proj`, repository identity, and HEAD.
+2. Confirm working-tree status and identify all untracked files.
+3. Inspect the interrupted M04B-2 work without executing it.
+4. Read the current roadmap, project status, M01 handoff, and subsequent SIL/startup handoffs.
+5. Verify which retained scripts, configuration files, and procedures are applicable to the actual F00 software.
+
+If HEAD differs from the expected commit, report the difference and do not overwrite or discard existing work.
+
+### M04B-2 disposition
+
+Classify the interrupted files as:
+
+- Relevant and reusable for F00 verification.
+- Relevant but requiring correction.
+- Unrelated to F00.
+- Insufficiently understood.
+
+Preserve the files during review. Do not automatically incorporate, execute, or delete them.
+
+Produce a concise disposition with file-level evidence.
+
+## 3. Identify the current F00 system under test
+
+Establish the exact software and configuration intended for the first SIL verification session.
+
+Identify:
+
+- F00 source revision and executable components.
+- PX4 SITL configuration.
+- ROS 2 Jazzy nodes and interfaces.
+- MAVROS and DDS connectivity requirements.
+- Isaac Sim/Pegasus vehicle and sensor configuration.
+- Runtime image identities.
+- Required parameters and configuration files.
+- Applicable OSMO workflow.
+- Required instrumentation and evidence outputs.
+
+Distinguish between:
+
+**System under test:** The F00 software whose requirements are being verified.
+
+**Simulation environment:** Components providing simulated vehicle, sensors, dynamics, and interfaces.
+
+**Verification infrastructure:** Recorders, monitors, analysis scripts, and test-control mechanisms.
+
+Do not claim equivalence with the frozen R4/R5C deployment without supporting evidence.
+
+If exact historical equivalence cannot be established, designate the current configuration as a **prospective F00 SIL test configuration**, with documented differences.
+
+## 4. Resolve the execution architecture
+
+The earlier audit identified a difference between historical direct-Docker procedures and the current OSMO execution model.
+
+Determine the supported execution path for the actual environment.
+
+Verify:
+
+- Which system controls container lifecycle.
+- How F00 software is launched.
+- How telemetry and logs are collected.
+- How a test is terminated.
+- How an interrupted or failed test is contained.
+- Which stop controls are available to the authorized operator.
+- Whether cleanup affects only the designated test resources.
+
+Do not assume direct Docker access is the current operational procedure.
+
+Do not deploy unrelated Cosmos, Hugging Face, or model-worker components simply because they exist in a copied workflow.
+
+Use the smallest verified F00-specific workflow configuration.
+
+## 5. Initial SIL verification sequence
+
+Prepare the following tests in order.
+
+### SIL-01 — Startup and initialization
+
+Verify software startup, required node initialization, configuration loading, and expected startup fault behavior.
+
+### SIL-02 — Interface connectivity
+
+Verify the relevant PX4, MAVROS, ROS 2, and DDS interfaces.
+
+Capture interface state, connection events, and timestamps.
+
+### SIL-03 — Sensor and clock integrity
+
+Verify sensor publication, time registration, frame consistency, and estimator input availability where applicable.
+
+### SIL-04 — Grounded readiness and safety
+
+Verify the F00 software's observable readiness state, required safety interlocks, and stop behavior without simulated flight.
+
+### SIL-05 — Controlled simulated takeoff, hover, and landing
+
+Prepare the applicable F00 AUT17 verification procedure for the existing 5 m takeoff/hover/land scenario.
+
+This test requires a separate flight-capable SIL authorization after grounded readiness and stop controls have been demonstrated.
+
+Do not assume that a takeoff command or a successful landing return value establishes requirement compliance.
+
+Specifically preserve the M01-SF01 finding: the landing source may report success without confirmed DISARM success.
+
+### SIL-06 — Trajectory verification
+
+Prepare the applicable F00 trajectory test for subsequent execution after the basic simulated-flight sequence is verified.
+
+Use actual governing acceptance criteria.
+
+## 6. Execution authorization boundary
+
+This directive authorizes:
+
+- Repository and configuration inspection.
+- Passive environment inspection.
+- Offline test development and validation.
+- Read-only analysis of existing runtime evidence.
+- Test configuration preparation.
+- Verification of test procedures and stop-control design.
+
+It does **not** independently authorize starting, stopping, or modifying live containers, OSMO jobs, ROS processes, PX4, Isaac Sim, or any other runtime resource.
+
+Do not assume that already-running containers are available for intervention.
+
+Before the first live SIL session, present a specific authorization request identifying:
+
+1. Exact SUT and runtime configuration.
+2. Execution environment and resource owner.
+3. Test sequence and expected behavior.
+4. Evidence capture method.
+5. Verified containment and stop procedure.
+6. Conditions for immediate termination.
+7. Whether simulated actuation is possible.
+8. Whether any physical actuator or external vehicle can be reached.
+9. Required operator and authorization.
+
+The first authorized execution should be limited to grounded startup, interfaces, sensor/clock integrity, and readiness.
+
+A separate authorization is required before simulated takeoff, hover, landing, or trajectory execution.
+
+No physical flight or HIL is authorized.
+
+## 7. Measurement and V&V requirements
+
+For every executed test, preserve:
+
+- Test and requirement identifiers.
+- SUT revision.
+- Configuration identity.
+- Runtime environment identity.
+- Start/end timestamps.
+- Commands and stimuli.
+- Raw telemetry and logs.
+- Relevant system state transitions.
+- Measurement calculations.
+- Acceptance criteria and source.
+- Observed results.
+- Verification verdict.
+- Defects, anomalies, and limitations.
+
+Permitted verdicts:
+
+- PASS
+- PASS WITH LIMITATIONS
+- FAIL
+- BLOCKED
+- NOT TESTED
+- NOT APPLICABLE
+
+Do not issue PASS without sufficient evidence and a supported acceptance criterion.
+
+Do not promote infrastructure readiness or offline unit-test results into F00 system qualification.
+
+## 8. Software engineering work
+
+Reuse the existing verification assets wherever possible.
+
+Implement software changes only when a confirmed defect or necessary test-enablement gap is demonstrated.
+
+Prioritize:
+
+1. Correct F00 integration.
+2. Reliable evidence capture.
+3. Measurable requirement verification.
+4. Fault diagnosis.
+5. Minimal software correction.
+6. Regression verification.
+
+Do not expand the guard-host or deployment infrastructure without a demonstrated SIL verification dependency.
+
+Changes to protected upstream F00 code require separate authorization.
+
+## 9. Required deliverables
+
+Create a focused package under:
+
+`RRM/engineering/F00-SIL-M02/`
+
+Include:
+
+- `M02_WORKTREE_DISPOSITION.md`
+- `M02_SUT_CONFIGURATION.md`
+- `M02_EXECUTION_ARCHITECTURE.md`
+- `M02_INITIAL_TEST_PROCEDURES.md`
+- `M02_EXECUTION_AUTHORIZATION_REQUEST.md`
+
+Place any new offline evidence under:
+
+`RRM/evidence/F00-SIL-M02/`
+
+Create:
+
+`RRM/handoffs/F00_SIL_M02_HANDOFF.md`
+
+Update:
+
+`RRM/PROJECT_STATUS.md`
+
+Update the roadmap only if new verified engineering facts materially change the phase plan.
+
+Do not create additional administrative artifacts without a direct verification need.
+
+## 10. Completion criteria
+
+M02 preparation is complete when:
+
+1. The interrupted M04B-2 work has a documented disposition.
+2. The prospective F00 SUT configuration is precisely identified.
+3. The supported OSMO/runtime execution path is established.
+4. Startup, interface, sensor, and grounded-readiness tests have executable procedures.
+5. Evidence capture and stop-control arrangements are specified and their verification status is explicit.
+6. The initial AUT17 and trajectory tests are mapped to applicable requirements.
+7. All permitted offline tests pass, or failures are documented.
+8. Remaining execution blockers are specific and actionable.
+9. A bounded authorization request for the first grounded SIL session is ready.
+
+If authorization is subsequently granted, execute only the explicitly authorized test scope and produce raw evidence and requirement-level results.
+
+## 11. Git controls
+
+- Remain on `ore_proj`.
+- Preserve protected source and historical evidence.
+- Modify only authorized `RRM/` files.
+- Do not delete or overwrite untracked M04B-2 work.
+- Do not rewrite history.
+- Do not push; the user handles pushes.
+
+Commit the completed preparation work locally as:
+
+`RRM-F00 M02: establish controlled SIL configuration and execution readiness`
+
+## 12. Completion report
+
+Report:
+
+1. Starting and final commit SHAs.
+2. M04B-2 file disposition.
+3. Identified F00 SUT and configuration.
+4. Selected runtime execution architecture.
+5. Offline validation results.
+6. SIL-01 through SIL-06 readiness.
+7. Exact unresolved technical dependencies.
+8. Specific authorization requested for the first grounded SIL run.
+9. Any confirmed F00 software defects.
+10. Recommended next execution action.
+
+Stop for Program Director review before any live runtime activity.
+
+**Primary success measure:** The project is ready to execute and measure the actual F00 software against its requirements—not merely produce another infrastructure-readiness report.
+
+Begin M02 preparation now.

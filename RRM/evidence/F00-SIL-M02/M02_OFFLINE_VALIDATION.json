@@ -1,0 +1,66 @@
+{
+  "timestamp_utc": "2026-11-28T23:00:02.109027+00:00",
+  "source_revision": "65e10542f58ce69d74be6be85023e7733ec0175f",
+  "checks": {
+    "repository_expected_HEAD_and_branch": "PASS",
+    "required_documents_and_new_test_number_crosswalk": "PASS",
+    "all29_mapping_IDs_original_criteria_and_SF01": "PASS",
+    "request_source_bounds_hashes_syntax_readonly_and_default_refusal": "PASS",
+    "graph_API_exists_in_inspected_Jazzy_source_not_runtime_execution": "PASS",
+    "passive_command_types_bounds_exits_raw_hashes_and_source_identity": "PASS",
+    "seven_M04B2_files_original_bytes_untracked": "PASS",
+    "1871_protected_and_all_prior_tracked_evidence_unchanged_roadmap_unchanged": "PASS",
+    "existing_32_pure_offline_tests": "PASS"
+  },
+  "protected_paths": 1871,
+  "original_requirement_rows": 29,
+  "offline_tests": 32,
+  "passive_commands": 7,
+  "live_ROS_observers_executed": 0,
+  "container_execs": 0,
+  "runtime_starts_stops_modifications": 0,
+  "original_requirement_acceptance_passes": 0,
+  "SIL_runtime_verdicts": {
+    "F00-M02-SIL-01": "NOT TESTED",
+    "F00-M02-SIL-02": "NOT TESTED",
+    "F00-M02-SIL-03": "NOT TESTED",
+    "F00-M02-SIL-04": "NOT TESTED",
+    "F00-M02-SIL-05": "NOT TESTED",
+    "F00-M02-SIL-06": "NOT TESTED"
+  },
+  "first_session_execution_entry": "BLOCKED \u2014 specific PD identity/stop/containment/authority/physical-exclusion and release inputs",
+  "qualification": "Preparation/offline evidence only; no system/historical equivalence/zero-loss/flight qualification",
+  "final_closure_checks": {
+    "timestamp_utc": "2026-11-28T23:02:07.116668+00:00",
+    "ROS_package_files": 12,
+    "package_hashes_verified": true,
+    "local_links_checked": true,
+    "prior_M04B2_file_hashes": {
+      "RRM/engineering/F00-STARTUP-M04B-2/DESIGN_SPEC.md": "d5c6e77e117914e6501d28cfad1b1bda03504da8624ece1d33e046cf0357341d",
+      "RRM/evidence/F00-STARTUP-M04B-2/osmo-workflow-help.stdout.txt": "613498022f1205b6f70038d9b310cc2b231df2495069e8fe47c86c104a4dd887",
+      "RRM/evidence/F00-STARTUP-M04B-2/workflow-list.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "RRM/evidence/F00-STARTUP-M04B-2/osmo-workflow-help.command.json": "c4f62db85d24d97d13f695166fe14e1d2ea0fd5ee5e8f154ccbeb392df9b1617",
+      "RRM/evidence/F00-STARTUP-M04B-2/workflow-list.stdout.txt": "fe727be1ecc25b247450977711e79e74ef38fb9c580b817b6ffb7268a607a169",
+      "RRM/evidence/F00-STARTUP-M04B-2/workflow-list.command.json": "3a9363fc4c4f07b7c6e34a01d3369cd7fb4894590013a2dc28565dff86d49a8e",
+      "RRM/evidence/F00-STARTUP-M04B-2/osmo-workflow-help.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old_tracked_diff_only_PROJECT_STATUS": true,
+    "phase_roadmap_unchanged": true,
+    "request": "Decision A only after explicit authorization and verified entry inputs",
+    "prepared_sources_final_syntax_and_sensor_refusal": true,
+    "sensor_numpy_thread_limits": "1, diagnostic child only; no SUT config change",
+    "sensor_source_sha256": "aba9148db01da597cead21a7ee0c30eff23e182e200bf6c9f489479fbd638c0f",
+    "whitespace_command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".",
+      ":(exclude)RRM/evidence/F00-SIL-M02/M02_EXECUTION_DIRECTIVE.txt"
+    ],
+    "whitespace_exit": 0,
+    "raw_directive_note": "Original attachment bytes retained exactly, including intentional Markdown hard-break spaces; excluded from source/doc whitespace check.",
+    "final_checked_utc": "2026-11-28T23:03:02.067882+00:00"
+  }
+}

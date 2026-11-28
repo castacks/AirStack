@@ -1,0 +1,37 @@
+test_action_failure_and_armed_terminal (test_f00_aut17_metrics.MetricsTests.test_action_failure_and_armed_terminal) ... ok
+test_cli_hashes_and_exclusive_output (test_f00_aut17_metrics.MetricsTests.test_cli_hashes_and_exclusive_output) ... ok
+test_empty_hover_window_is_incomplete (test_f00_aut17_metrics.MetricsTests.test_empty_hover_window_is_incomplete) ... ok
+test_exact_limits_and_nonzero_ground (test_f00_aut17_metrics.MetricsTests.test_exact_limits_and_nonzero_ground) ... ok
+test_hover_undershoot (test_f00_aut17_metrics.MetricsTests.test_hover_undershoot) ... ok
+test_invalid_or_missing_metadata (test_f00_aut17_metrics.MetricsTests.test_invalid_or_missing_metadata) ... ok
+test_late_observation_does_not_prove_late_crossing (test_f00_aut17_metrics.MetricsTests.test_late_observation_does_not_prove_late_crossing) ... ok
+test_missing_liftoff_not_extrapolated (test_f00_aut17_metrics.MetricsTests.test_missing_liftoff_not_extrapolated) ... ok
+test_missing_results_not_success (test_f00_aut17_metrics.MetricsTests.test_missing_results_not_success) ... ok
+test_mixed_identity_rejected (test_f00_aut17_metrics.MetricsTests.test_mixed_identity_rejected) ... ok
+test_no_crossing_is_incomplete (test_f00_aut17_metrics.MetricsTests.test_no_crossing_is_incomplete) ... ok
+test_nonfinite_boolean_and_reset_rejected (test_f00_aut17_metrics.MetricsTests.test_nonfinite_boolean_and_reset_rejected) ... ok
+test_observed_limit_breaches (test_f00_aut17_metrics.MetricsTests.test_observed_limit_breaches) ... ok
+test_sparse_samples_never_establish_system_acceptance (test_f00_aut17_metrics.MetricsTests.test_sparse_samples_never_establish_system_acceptance) ... ok
+test_terminal_types_and_time (test_f00_aut17_metrics.MetricsTests.test_terminal_types_and_time) ... ok
+test_unknown_ground_state_is_incomplete (test_f00_aut17_metrics.MetricsTests.test_unknown_ground_state_is_incomplete) ... ok
+test_air_takeoff_landing_evidence_blocks_gate (test_m03_startup.DependencyTests.test_air_takeoff_landing_evidence_blocks_gate) ... ok
+test_armed_history_cannot_be_cleared_by_later_safe_state (test_m03_startup.DependencyTests.test_armed_history_cannot_be_cleared_by_later_safe_state) ... ok
+test_duplicate_equal_time_events_cannot_skip_missing_service (test_m03_startup.DependencyTests.test_duplicate_equal_time_events_cannot_skip_missing_service) ... ok
+test_exact_boundary_does_not_start_interface (test_m03_startup.DependencyTests.test_exact_boundary_does_not_start_interface) ... ok
+test_exact_get_and_set_types_both_required (test_m03_startup.DependencyTests.test_exact_get_and_set_types_both_required) ... ok
+test_invalid_fields_and_budget_fail_closed (test_m03_startup.DependencyTests.test_invalid_fields_and_budget_fail_closed) ... ok
+test_late_after_dependency_budget_terminal (test_m03_startup.DependencyTests.test_late_after_dependency_budget_terminal) ... ok
+test_missing_each_dependency_never_grants (test_m03_startup.DependencyTests.test_missing_each_dependency_never_grants) ... ok
+test_normal_before_explicit_wait_deadline (test_m03_startup.DependencyTests.test_normal_before_explicit_wait_deadline) ... ok
+test_out_of_order_receipt_fails_and_stays_terminal (test_m03_startup.DependencyTests.test_out_of_order_receipt_fails_and_stays_terminal) ... ok
+test_repeated_events_do_not_extend_total_wait (test_m03_startup.DependencyTests.test_repeated_events_do_not_extend_total_wait) ... ok
+test_stale_receipts_require_both_inputs_refreshed (test_m03_startup.DependencyTests.test_stale_receipts_require_both_inputs_refreshed) ... ok
+test_unknown_ground_and_disconnected_are_not_ready (test_m03_startup.DependencyTests.test_unknown_ground_and_disconnected_are_not_ready) ... ok
+test_delayed_dependency_counterfactual_preserves_guard_timeout (test_m03_startup.GuardAndSequencingTests.test_delayed_dependency_counterfactual_preserves_guard_timeout) ... ok
+test_gate_success_is_not_native_ready_and_cannot_bypass_unsafe (test_m03_startup.GuardAndSequencingTests.test_gate_success_is_not_native_ready_and_cannot_bypass_unsafe) ... ok
+test_post_handoff_dependency_loss_still_deadlines_native (test_m03_startup.GuardAndSequencingTests.test_post_handoff_dependency_loss_still_deadlines_native) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.105s
+
+OK
