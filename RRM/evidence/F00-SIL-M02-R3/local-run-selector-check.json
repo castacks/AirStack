@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-28T23:36:46.701180+00:00",
+  "source_commit": "e460e19be7e4adaffbae11aad1bb3591c8c2fe0a",
+  "branch": "ore_proj",
+  "allowlisted_environment": {
+    "OSMO_WORKFLOW_ID": null,
+    "OSMO_WORKFLOW_NAME": null,
+    "OSMO_TASK_ID": null,
+    "OSMO_TASK_NAME": null,
+    "AIRSTACK_OSMO_WF": null
+  },
+  "workflow_state_path": "/root/.airstack/osmo-state",
+  "workflow_state_exists": false,
+  "cli_path": "/osmo/usr/bin/osmo",
+  "cli_exists": true,
+  "scope": "Local workflow selector lookup only; no credentials, Docker, ROS or SUT process inspection"
+}

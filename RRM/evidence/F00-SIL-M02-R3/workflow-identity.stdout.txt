@@ -1,0 +1,4 @@
+{
+  "message": "Must login first with \"login\" command",
+  "code": 1
+}

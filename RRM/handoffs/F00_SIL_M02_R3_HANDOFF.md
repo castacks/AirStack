@@ -1,0 +1,9 @@
+# F00 M02-R3 handoff
+
+2026-11-28 UTC; ore_proj; starting e460e19be7e4adaffbae11aad1bb3591c8c2fe0a. Completion is the containing local commit; no push.
+
+**Outcome B — preflight BLOCKED at A, actual OSMO identity/access.** One authorized bounded CLI lookup filtered to the selected one-GPU workflow returned exit2, "Must login first". No run/task/submitted configuration returned. Local allowlisted selector variables and ~/.airstack/osmo-state were absent. This is not proof the run is absent or the PD lacks authority. Full exact command, times,72-byte stdout, empty stderr, caps, return code and clean owned-client completion are under RRM/evidence/F00-SIL-M02-R3.
+
+Stopped at the first critical failure. No ROS, Docker/container inspection or exec, simulator/PX4 operation, control, login/retry or workflow action. Observation sessions0, telemetry0 bytes, observation duration/start/end/observer-exit NOT APPLICABLE. B/C/runtime D not reached. Local archive writable and evidence hashed. No new SUT defect or requirement PASS/FAIL; all29 original requirement/criterion fields copied intact into the R3 assessment with28 NOT TESTED/blocked and one original survey exclusion. M01-SF01 and startup-ordering finding remain OPEN; native10s/experimental180s, source-equivalence/REC-01/qualification limitations unchanged.
+
+Minimum next action: PD/operator provides authenticated current run/task/workspace/submitted-spec association or ordinary approved OSMO access to this executor, without sharing secrets, workflow changes or new resources. Selected YAML is already supplied; no checkout sync needed. A subsequent PD continuation can complete target-specific B/C/D and, only after entry passes, use the existing R2 one8s/4MiB read-only observer. No alternate target or automatic retry. All protected/history and seven untracked M04B-2 files preserved; only authorized RRM result/status/evidence files committed. Stop for PD review; no flight authorization.

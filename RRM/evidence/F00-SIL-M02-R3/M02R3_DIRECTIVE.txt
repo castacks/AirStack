@@ -1,0 +1,300 @@
+# RRM-C001-F00-M02-R3
+## First Controlled SIL Observation and Measurement
+
+**Project:** RRM-C001-F00 Software Development and V&V  
+**Engineer:** Codex  
+**Technical direction:** ChatGPT — Systems Engineering and V&V  
+**Repository:** `castacks/AirStack`  
+**Branch:** `ore_proj`  
+**Expected starting commit:** `e460e19be7e4adaffbae11aad1bb3591c8c2fe0a`  
+**OSMO workflow:** `airstack-live-replan-ore-proj-one-gpu.yaml`  
+**Target:** Existing F00 AirStack/PX4 SITL/Isaac Sim environment  
+**Priority:** High
+
+## 1. Mission
+
+Conduct the first bounded, non-actuating SIL observation of the existing F00 software.
+
+The purpose is to obtain actual runtime measurements for:
+
+- SIL-02 — Software interface connectivity.
+- SIL-03 — Sensor and clock integrity.
+- Selected SIL-04 — Grounded readiness and safety-state observations.
+
+This is the transition from offline preparation to measured F00 verification.
+
+**Execute → Measure → Verify → Improve → Scale.**
+
+## 2. Authorization
+
+The Program Director conditionally authorizes one read-only SIL observation, subject to the preflight requirements below.
+
+### Permitted
+
+- Read-only OSMO run and container identification.
+- Read-only runtime configuration and isolation inspection.
+- Bounded ROS 2 topic and service discovery.
+- Bounded subscription to approved telemetry.
+- Observation of existing MAVROS/PX4 state.
+- Observation of simulator clock and sensor messages.
+- Bounded evidence collection.
+- Offline evidence analysis.
+
+### Not permitted
+
+- Starting, restarting, stopping, or redeploying OSMO workloads.
+- Modifying running containers.
+- Issuing vehicle-control commands.
+- Publishing control messages.
+- Calling arm/disarm, mode-change, takeoff, landing, or trajectory services.
+- Changing ROS or PX4 parameters.
+- Modifying the OSMO workflow.
+- Hardware or physical vehicle interaction.
+- HIL or physical flight.
+
+The authorization covers only the designated existing simulation environment.
+
+## 3. Mandatory preflight
+
+Before any ROS observation, verify:
+
+### A. Runtime identity
+
+- Actual OSMO run identifier.
+- Selected workflow and submitted configuration.
+- Target workspace and container.
+- F00 software revision where observable.
+- PX4 SITL and Isaac/Pegasus association.
+- ROS domain and namespace.
+
+### B. Simulation-only configuration
+
+Confirm that the selected observation environment does not provide a control path to physical vehicles or actuators.
+
+Inspect applicable:
+
+- MAVLink destinations.
+- Serial/USB device exposure.
+- Hardware passthrough.
+- External flight-controller connections.
+- DDS and MAVROS routing.
+
+Do not assume isolation solely from container names.
+
+### C. Observation control
+
+Confirm:
+
+- The operator is authorized to access the selected run.
+- The observer attaches only to the designated F00 resources.
+- The observation can be terminated without stopping unrelated workloads.
+- A bounded capture limit is enforced.
+- Evidence can be harvested without changing runtime state.
+
+### D. Evidence readiness
+
+Confirm:
+
+- Correct observation configuration.
+- Writable evidence destination.
+- Capture size and duration limits.
+- Timestamp recording.
+- SUT/configuration identity recording.
+- Offline analysis tooling.
+
+## 4. Preflight decision
+
+If all required controls pass, proceed with one bounded observation.
+
+If any critical condition remains unverified:
+
+**STOP — DO NOT EXECUTE THE ROS OBSERVATION.**
+
+Record the specific failed condition and its evidence.
+
+Do not bypass physical-isolation, access, or termination controls to obtain measurements.
+
+Do not create another broad investigation. Report the exact unresolved technical dependency.
+
+## 5. Execute the bounded observation
+
+Use the existing M02-R2 runbook and approved observation utilities.
+
+### Limits
+
+**Maximum observation duration:** 8 seconds  
+**Maximum captured evidence:** 4 MiB  
+**Execution count:** One session
+
+The observer must remain non-actuating.
+
+Collect only the data required for the selected SIL tests.
+
+### SIL-02 — Interface observations
+
+Capture relevant:
+
+- ROS 2 node and interface availability.
+- Named topic endpoints.
+- MAVROS connection state.
+- PX4 interface status.
+- Applicable service discovery.
+
+### SIL-03 — Sensor and clock observations
+
+Capture:
+
+- `/clock` samples.
+- Required sensor message headers.
+- Timestamp progression.
+- Relevant odometry.
+- TF registration where available.
+
+### SIL-04 — Grounded readiness observations
+
+Capture existing:
+
+- Guard/readiness state.
+- Armed/landed state.
+- Motion indicators.
+- Task/controller state.
+- Safety monitor status.
+
+Do not stimulate or change any of these states.
+
+## 6. Evidence requirements
+
+Preserve:
+
+- Actual OSMO run and container identity.
+- Workflow identity.
+- F00 SUT identity.
+- Observation start and end timestamps.
+- Exact read-only commands.
+- Raw captured data.
+- Capture duration and byte count.
+- Observer exit status.
+- Any timeout, error, or incomplete capture.
+- Relevant configuration metadata.
+- SHA-256 evidence checksums.
+
+Do not fabricate missing measurements.
+
+Do not claim successful verification solely because a topic or service exists.
+
+## 7. Offline V&V analysis
+
+After capture, evaluate the evidence against the applicable F00 requirements.
+
+For each observation, determine:
+
+1. Which requirement or interface contract it supports.
+2. Whether the expected behavior was observed.
+3. Whether the evidence is complete.
+4. Whether the acceptance criterion is supported.
+5. Whether additional execution is necessary.
+6. Whether a software defect is indicated.
+
+Use the existing RRM evaluation tools.
+
+Distinguish:
+
+- Interface discovery.
+- Functional behavior.
+- Requirement compliance.
+- System qualification.
+
+Do not promote diagnostic observations to qualification PASS without sufficient criteria and evidence.
+
+## 8. Failure handling
+
+If the observer fails, times out, exceeds its capture limits, or encounters an unexpected runtime state:
+
+- Terminate only the observer using its established control mechanism.
+- Do not stop or modify the underlying OSMO workload.
+- Preserve partial evidence.
+- Record the failure.
+- Do not automatically retry.
+
+If the observer cannot be terminated safely, do not initiate it.
+
+Do not change flight-control software during the observation.
+
+## 9. Deliverables
+
+Create:
+
+`RRM/engineering/F00-SIL-M02-R3/`
+
+Include:
+
+1. `M02R3_PREFLIGHT_RESULT.md`
+2. `M02R3_OBSERVATION_RESULT.md`
+3. `M02R3_REQUIREMENT_ASSESSMENT.csv`
+
+Store raw and processed evidence under:
+
+`RRM/evidence/F00-SIL-M02-R3/`
+
+Create:
+
+`RRM/handoffs/F00_SIL_M02_R3_HANDOFF.md`
+
+Update `RRM/PROJECT_STATUS.md`.
+
+If the preflight fails, produce a concise blocked result rather than manufacturing runtime evidence.
+
+## 10. Completion criteria
+
+The task succeeds when either:
+
+**Outcome A — Observation completed**
+
+- All critical preflight conditions passed.
+- One bounded observation was executed.
+- Raw evidence was preserved.
+- Offline evaluation completed.
+- Requirement-level findings were reported.
+
+**Outcome B — Preflight blocked**
+
+- A specific critical preflight condition failed.
+- No unauthorized observation occurred.
+- The missing evidence or control is precisely identified.
+- The minimum corrective action is reported.
+
+Do not treat Outcome B as successful SIL verification.
+
+## 11. Git controls
+
+- Remain on `ore_proj`.
+- Preserve protected F00 software and historical evidence.
+- Modify only authorized `RRM/` files.
+- Preserve the seven previously identified untracked M04B-2 files.
+- Do not rewrite history.
+- Do not push; the user handles pushes.
+
+Commit locally:
+
+`RRM-F00 M02-R3: perform bounded SIL observation and evidence assessment`
+
+## 12. Completion report
+
+Report:
+
+1. Starting and final commit SHAs.
+2. Preflight PASS/BLOCKED and supporting evidence.
+3. Whether the observation executed.
+4. Actual runtime identity.
+5. Duration and evidence size.
+6. SIL-02, SIL-03, and SIL-04 findings.
+7. Requirement-level verdicts.
+8. Confirmed defects or anomalies.
+9. Remaining technical dependencies.
+10. Recommended next F00 SIL test.
+
+Stop for Program Director review after the single session.
+
+**Primary objective: Obtain the first defensible runtime measurements of the actual F00 software without changing or actuating the simulation.**
+
+Begin M02-R3 now.

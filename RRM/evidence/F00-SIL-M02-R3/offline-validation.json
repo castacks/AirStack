@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-11-28T23:39:42.686215+00:00",
+  "starting_commit": "e460e19be7e4adaffbae11aad1bb3591c8c2fe0a",
+  "checks": {
+    "expected_branch_and_starting_commit": "PASS",
+    "1871_protected_paths_content_modes_links": "PASS",
+    "all_prior_RRM_records_tools_inputs_roadmap_unchanged": "PASS",
+    "seven_M04B2_files_original_hashes_and_untracked": "PASS",
+    "29_original_mapping_fields_exactly_preserved_and_no_PASS_FAIL": "PASS",
+    "single_identity_attempt_bounds_raw_hashes_exit_cleanup_no_observation": "PASS",
+    "required_results_status_handoff_SF01_and_syntax": "PASS"
+  },
+  "protected_paths": 1871,
+  "original_requirements": 29,
+  "preflight": "BLOCKED A: actual run identity/access",
+  "metadata_CLI_attempts": 1,
+  "actual_OSMO_run": "UNVERIFIED",
+  "ROS_observation_sessions": 0,
+  "ROS_telemetry_bytes": 0,
+  "ROS_observation_duration_s": null,
+  "Docker_commands": 0,
+  "SUT_lifecycle_or_control_actions": 0,
+  "new_F00_software_defects_established": 0,
+  "requirement_PASS": 0,
+  "requirement_FAIL": 0,
+  "in_scope_NOT_TESTED": 28,
+  "original_OUT_OF_SCOPE": 1,
+  "scope": "Static closure only, no further runtime calls"
+}

@@ -1,0 +1,43 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "list",
+    "--name",
+    "airstack-live-replan-ore-proj-one-gpu",
+    "--pool",
+    "airstack",
+    "--count",
+    "1",
+    "--order",
+    "desc",
+    "--format-type",
+    "json"
+  ],
+  "started_utc": "2026-11-28T23:37:07.573650+00:00",
+  "finished_utc": "2026-11-28T23:37:08.598048+00:00",
+  "elapsed_monotonic_s": 1.024395190179348,
+  "timeout_s": 10,
+  "per_stream_limit_bytes": {
+    "stdout": 1048576,
+    "stderr": 16384
+  },
+  "exit_code": 2,
+  "stop_reason": null,
+  "owned_client_pid": 128893,
+  "owned_client_pgid": 128893,
+  "signals_to_owned_client_only": [],
+  "child_reaped": true,
+  "owned_group_absent": true,
+  "retry_count": 0,
+  "outputs": {
+    "stdout": {
+      "bytes": 72,
+      "sha256": "fe727be1ecc25b247450977711e79e74ef38fb9c580b817b6ffb7268a607a169"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
