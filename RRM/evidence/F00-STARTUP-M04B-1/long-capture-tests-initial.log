@@ -1,0 +1,26 @@
+[WARN] [1795903817.188131337] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795903817.188156274] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [launch]: All log files can be found below /rrm/evidence/F00-STARTUP-M04B-1/ros_logs/2026-11-28-22-10-17-274285-226acc76206f-1172
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [wait_for_mavros.py-1]: process started with pid [1296]
+[wait_for_mavros.py-1] [WARN] [1795903817.701792436] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[wait_for_mavros.py-1] [WARN] [1795903817.701813798] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[wait_for_mavros.py-1] {"startup_dependency_gate": "DEPENDENCIES_READY", "elapsed_monotonic_ns": 80301716380}
+[INFO] [wait_for_mavros.py-1]: process has finished cleanly [pid 1296]
+[INFO] [python3-2]: process started with pid [1706]
+[python3-2] SYNTHETIC PX4 actuation startup: VERIFIED
+[INFO] [python3-2]: process has finished cleanly [pid 1706]
+Traceback (most recent call last):
+  File "/rrm/scripts/m04b1_capture_fixtures.py", line 128, in <module>
+    
+  File "/rrm/scripts/m04b1_capture_fixtures.py", line 96, in case
+    finally:
+             
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/usr/bin/python3', '-B', '/rrm/engineering/F00-STARTUP-M04B-1/owned_client_210.py']' timed out after 40 seconds

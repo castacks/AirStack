@@ -1,0 +1,10 @@
+# M04B-1 measurement qualification
+2026-11-28 UTC; ore_proj; base53fb6b5da7b7274b4fac8c84a4ac8236adb06988. Status DONE for scoped offline qualification; actual runtime entry BLOCKED.
+
+PD conditionally accepts180s for one non-flight experimental trial, not deployment. Work only RRM/offline/isolated fixtures. Preserve accepted M04A four-file candidate, native10s guard, historical12s supervisor,29 mappings and SF01. OSMO submitted identity remains separately unverified.
+
+Implementation DONE: a new210s supervisor copy with only cap change; bounded full-callback JSONL recorder, read-only ROS adapter and launch-event observer (graph process is never a diagnostic kill target); deterministic artifact delivery and fail-closed single-use release procedure. No runtime control/service call by diagnostics. Longer profile qualification does not qualify SUT emergency shutdown.
+
+Tests: (a) Actual210s deadline/TERM-resistant child and normal/short timeout/interruption/output cap/simulated cleanup failure with unrelated sentinel survival in private PID/network container. (b) Writer limits/storage failure, ROS callback/clock/type identities and startup transitions using real installed gate plus symbolic native process only; native transaction/status fixture explicitly synthetic. No direct native Set/Get claim. (c) Capture/observer error handling and duplicate release withholding. (d) Accepted patch/config/install/native/image provenance reconciled from retained hashes; deterministic source delivery roundtrip. (e) Protected/historical integrity and all prior requirement/issue cells preserved. Raw commands/times/exits/hashes retained; no push or deployment.
+
+Results:7 profile cases (actual210s timeout),10 safety/unit tests,9 accepted capture cases incl205s/47,221 callbacks. Initial shared-domain/wait/test-path/capacity/OpenBLAS fixture failures retained and corrected; accepted final long run separate. Exact accepted patch unchanged; deterministic source archive and disabled gated execution package prepared. No native transaction observed, native provenance/OSMO identity and operational entry still unresolved.

@@ -1,0 +1,7 @@
+{"case": "profile-normal", "exit_code": 0, "qualification": "PASS"}
+{"case": "profile-short-timeout", "exit_code": 0, "qualification": "PASS"}
+{"case": "profile-interrupted", "exit_code": 0, "qualification": "PASS"}
+{"case": "profile-failed-cleanup", "exit_code": 2, "qualification": "PASS"}
+{"case": "profile-overflow", "exit_code": 2, "qualification": "PASS"}
+{"case": "profile-invalid", "exit_code": 1, "qualification": "PASS"}
+{"case": "profile-210-deadline", "exit_code": 0, "qualification": "PASS"}

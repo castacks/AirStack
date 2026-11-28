@@ -1,0 +1,28 @@
+test_210_supervisor_is_only_cap_extension (__main__.Qualification.test_210_supervisor_is_only_cap_extension) ... ERROR
+test_bounded_records_and_no_overwrite (__main__.Qualification.test_bounded_records_and_no_overwrite) ... ok
+test_duplicate_trial_lock_is_not_reusable (__main__.Qualification.test_duplicate_trial_lock_is_not_reusable) ... ok
+test_launch_observer_failure_does_not_stop_graph (__main__.Qualification.test_launch_observer_failure_does_not_stop_graph) ... ok
+test_nonfinite_payload_rejected (__main__.Qualification.test_nonfinite_payload_rejected) ... ok
+test_observer_has_no_actuation_service_or_goal_api (__main__.Qualification.test_observer_has_no_actuation_service_or_goal_api) ... ok
+test_storage_failure_is_not_silently_accepted (__main__.Qualification.test_storage_failure_is_not_silently_accepted) ... ok
+test_unverified_release_denied_before_any_launch (__main__.Qualification.test_unverified_release_denied_before_any_launch) ... ok
+
+======================================================================
+ERROR: test_210_supervisor_is_only_cap_extension (__main__.Qualification.test_210_supervisor_is_only_cap_extension)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/rrm/engineering/F00-STARTUP-M04B-1/offline_tests.py", line 70, in test_210_supervisor_is_only_cap_extension
+    old=(root.parent/'scripts/m02a_owned_client.py').read_text()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/scripts/m02a_owned_client.py'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.055s
+
+FAILED (errors=1)

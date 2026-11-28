@@ -1,0 +1,6 @@
+behavior_id,behavior,test_evidence,original_mapping_relation,claim_limit
+MP-01,Owned bounded diagnostic lifetime and cleanup,PROFILE_RESULTS.json;offline-tests-qualified.log,Prospective diagnostic contract / SI-05;indirect enabling evidence for original29,Not emergency SUT stop or native flight outcome acceptance
+MP-02,Full received-callback and launch-event retention,QUALIFICATION_RESULTS.json;capture-long_startup raw archives,SIL-01/02/03 measurement readiness;all29 original rows retained,No DDS losslessness or actual native transaction/truth claim
+MP-03,Accepted source and installed-development delivery identities,PROVENANCE_AND_DELIVERY.json;source bundle,SI-01/SI-05 proposed integration;MAP-023 enabling configuration,Native loaded-source build attestation remains unverified
+MP-04,One-shot release with staging held and no retry,offline-tests-qualified.log;RELEASE_REJECTION.json;run_trial.py,SI-04 proposed startup integration;not new frozen requirement,Actual target/exclusive authority and deployment decision required
+MP-05,Separate experimental and native timing allocations,205s capture and210s profile;PROVENANCE_AND_BUDGET.md,Startup prospective contract;original29 timing criteria unchanged,180s conditional experimental only;native10s unchanged;end-to-end compatibility unverified

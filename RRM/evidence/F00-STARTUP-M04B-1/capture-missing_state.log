@@ -1,0 +1,11 @@
+[INFO] [launch]: All log files can be found below /rrm/evidence/F00-STARTUP-M04B-1/ros_logs/2026-11-28-22-09-36-592109-226acc76206f-484
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [wait_for_mavros.py-1]: process started with pid [608]
+[wait_for_mavros.py-1] [WARN] [1795903777.002141303] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[wait_for_mavros.py-1] [WARN] [1795903777.002161854] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[wait_for_mavros.py-1] {"startup_dependency_gate": "DEPENDENCY_DEADLINE", "elapsed_monotonic_ns": 2005829585}
+[ERROR] [wait_for_mavros.py-1]: process has died [pid 608, exit code 2, cmd '/rrm/evidence/F00-STARTUP-M04A/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py --ros-args -r __ns:=/robot_1/interface --params-file /tmp/launch_params_ah524n3b'].
+[ERROR] [launch.user]: MAVROS startup dependency gate failed; native interface withheld; no automatic retry
+{"case": "missing_state", "qualification": "PASS", "launch_exit": 0, "supervisor_exit": 0, "observer_child_exit": 0, "records": 726, "launch_events": 5, "native_synthetic": false, "service_requests": 0, "all_received_callbacks_retained": true, "direct_native_transaction_observed": false}
+[WARN] [1795903776.490045302] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795903776.490120215] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.

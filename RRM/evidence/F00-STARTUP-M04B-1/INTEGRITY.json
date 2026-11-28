@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-11-28T22:21:56.621767+00:00",
+  "base_commit": "53fb6b5da7b7274b4fac8c84a4ac8236adb06988",
+  "protected_paths_checked": 1871,
+  "protected_changes": 0,
+  "historical_RRM_changes": 0,
+  "all29_prior_requirement_rows_and_cells_preserved": true,
+  "all_prior_issue_cells_and_SF01_preserved": true,
+  "accepted_M04A_patch_unchanged": true,
+  "M04B0_configuration_unchanged": true,
+  "historical_12s_supervisor_unchanged": true,
+  "new210s_supervisor_only_cap_change": true,
+  "source_archive_verified": true,
+  "all_executable_payload_bytes_match": true,
+  "profile_cases": 7,
+  "unit_tests": 10,
+  "capture_cases": 9,
+  "operational_SUT_ROS_queries": 0,
+  "operational_deployments_or_restarts": 0,
+  "OSMO_actions": 0,
+  "image_builds": 0,
+  "owned_development_container_removed": true
+}

@@ -1,0 +1,148 @@
+{
+  "timestamp_utc": "2026-11-28T22:18:16.596473+00:00",
+  "profile_cases": 7,
+  "offline_tests": 10,
+  "capture_cases": [
+    {
+      "case": "normal",
+      "qualification": "PASS",
+      "launch_exit": 0,
+      "supervisor_exit": 0,
+      "observer_child_exit": 0,
+      "records": 861,
+      "launch_events": 8,
+      "native_synthetic": true,
+      "service_requests": 0,
+      "all_received_callbacks_retained": true,
+      "direct_native_transaction_observed": false,
+      "callback_count": 856
+    },
+    {
+      "case": "delayed",
+      "qualification": "PASS",
+      "launch_exit": 0,
+      "supervisor_exit": 0,
+      "observer_child_exit": 0,
+      "records": 858,
+      "launch_events": 8,
+      "native_synthetic": true,
+      "service_requests": 0,
+      "all_received_callbacks_retained": true,
+      "direct_native_transaction_observed": false,
+      "callback_count": 853
+    },
+    {
+      "case": "missing_state",
+      "qualification": "PASS",
+      "launch_exit": 0,
+      "supervisor_exit": 0,
+      "observer_child_exit": 0,
+      "records": 726,
+      "launch_events": 5,
+      "native_synthetic": false,
+      "service_requests": 0,
+      "all_received_callbacks_retained": true,
+      "direct_native_transaction_observed": false,
+      "callback_count": 721
+    },
+    {
+      "case": "unsafe",
+      "qualification": "PASS",
+      "launch_exit": 0,
+      "supervisor_exit": 0,
+      "observer_child_exit": 10,
+      "records": 6,
+      "launch_events": 5,
+      "native_synthetic": false,
+      "service_requests": 0,
+      "all_received_callbacks_retained": false,
+      "direct_native_transaction_observed": false
+    },
+    {
+      "case": "wrong_service",
+      "qualification": "PASS",
+      "launch_exit": 0,
+      "supervisor_exit": 0,
+      "observer_child_exit": 0,
+      "records": 834,
+      "launch_events": 5,
+      "native_synthetic": false,
+      "service_requests": 0,
+      "all_received_callbacks_retained": true,
+      "direct_native_transaction_observed": false,
+      "callback_count": 829
+    },
+    {
+      "case": "output_cap",
+      "qualification": "PASS",
+      "pre_ready_capture_failure": true,
+      "no_graph_launched": true,
+      "child_reaped": true
+    },
+    {
+      "case": "runtime_cap",
+      "qualification": "PASS",
+      "launch_exit": 0,
+      "supervisor_exit": 0,
+      "observer_child_exit": 21,
+      "records": 52,
+      "launch_events": 8,
+      "native_synthetic": true,
+      "service_requests": 0,
+      "all_received_callbacks_retained": false,
+      "direct_native_transaction_observed": false
+    },
+    {
+      "case": "long_startup",
+      "qualification": "PASS",
+      "launch_exit": 0,
+      "supervisor_exit": 0,
+      "observer_child_exit": 0,
+      "records": 47226,
+      "launch_events": 8,
+      "native_synthetic": true,
+      "service_requests": 0,
+      "all_received_callbacks_retained": true,
+      "direct_native_transaction_observed": false,
+      "callback_count": 47221,
+      "capture_elapsed_s": 205.01089102495462,
+      "gate_elapsed_s": 169.578669122,
+      "supervisor_elapsed_s": 205.6319598071277,
+      "DDS_loss_bound": "UNVERIFIED; every received callback retained, not every publication"
+    },
+    {
+      "case": "interrupted",
+      "qualification": "PASS",
+      "launch_exit": 0,
+      "supervisor_exit": 0,
+      "observer_child_exit": 1,
+      "records": 184,
+      "launch_events": 8,
+      "native_synthetic": true,
+      "service_requests": 0,
+      "all_received_callbacks_retained": false,
+      "direct_native_transaction_observed": false
+    }
+  ],
+  "long_raw_archives": [
+    {
+      "path": "RRM/evidence/F00-STARTUP-M04B-1/capture-long_startup/telemetry.jsonl.gz",
+      "compressed_sha256": "4f48364b973f09a1fdc95a897e3713943aa6dfc69fa85125bcdb7193640c5185",
+      "uncompressed_sha256": "48b434513d28879aac5bee2495f61976f198e8ababd3e3adbced570c6258d11a",
+      "uncompressed_bytes": 20223936,
+      "compressed_bytes": 807234,
+      "qualification": "PASS isolated domain230 final"
+    },
+    {
+      "path": "RRM/evidence/F00-STARTUP-M04B-1/capture-long_startup-initial-cross-domain-contamination/telemetry.jsonl.gz",
+      "compressed_sha256": "ed653b780b88261b36575220b6d2df138617d32f1f63bb5aca0e8651d62ae6b4",
+      "uncompressed_sha256": "ff9cdca86685945c4f4197949c2a5bed6ef162db06fd1fb9b4fb23efc49a108c",
+      "uncompressed_bytes": 20201677,
+      "compressed_bytes": 809717,
+      "qualification": "INVALID initial cross-fixture domain contamination"
+    }
+  ],
+  "actual_210_deadline_elapsed_s": 211.04222950991243,
+  "source_transaction_observation": "NONE; every guard/native transaction fixture is explicitly synthetic",
+  "initial_failures": "Retained test-path bug, capacity timing assumptions, OpenBLAS thread exhaustion, shared-domain contamination/fixture wait bound. Corrected fixtures rerun; no SUT involvement or concealed operating trial."
+}

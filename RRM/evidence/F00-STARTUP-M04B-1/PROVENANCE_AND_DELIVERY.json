@@ -1,0 +1,54 @@
+{
+  "timestamp_utc": "2026-11-28T22:15:19.503779+00:00",
+  "artifact": {
+    "path": "RRM/evidence/F00-STARTUP-M04B-1/m04b1-source-delivery.tar.gz",
+    "sha256": "48674dae3a6fdd7e54d1840575c34f348af3776edd5e75527c28f5d8d78e27c2",
+    "bytes": 15148
+  },
+  "deterministic_two_builds_identical": true,
+  "safe_extract_roundtrip": true,
+  "payload_files": 11,
+  "delivery_index": {
+    "base_commit": "53fb6b5da7b7274b4fac8c84a4ac8236adb06988",
+    "files": {
+      "PD_EXECUTION_RELEASE.example.json": "6c9abf77ae2742e5eca8af965afc2c3ce56154fb8d8e306ab9e84a0703fcfdd6",
+      "accepted/M04A.patch": "6b1dcda9270a8c9bd28bd2b8d378f43a5368d1576a871b47ea2208a41a1a6ad3",
+      "accepted/M04A_target_hashes.json": "48f47b85b068576e516ef2fac54ad41c1d69bc3e7a2d753086419ce83086b610",
+      "accepted/M04B0_configuration.patch": "cd8b4bf941a5cdcd18714e38b38291870b23386cf0a1ab5b19f2140e55729f7e",
+      "capture.py": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+      "delivery.py": "429a5248a7fb09de294896f6cb64d7fec84e95a04fad2de3afe841bc8dd0a8c5",
+      "launch_observed.py": "78cc1a10c9bc8c048bf4cd0dcec3754d4d52e39c549827118b9186aae5428a0a",
+      "offline_tests.py": "deea10c83a0d84d09e56a24413ddf8839b5490f1909e57dc68f216378b1e7811",
+      "owned_client_210.py": "b0ae46ed11d0004df2ecd0000da55f0e0586265df7ee263aa706ab3a9bc93b54",
+      "record_ros.py": "956e9fed400f45f1cb608cc00e1a972a84642a817bf9a3eb99aa551c67b3912c",
+      "run_trial.py": "a1cc269a2bea3b0bdeaf786bd1bd28fbc66f0589d3d7c48d69c1d5e6387d1861"
+    },
+    "scope": "Source delivery only; no native binaries or images; default execution release false"
+  },
+  "accepted_development_install": [
+    {
+      "installed_development_path": "RRM/evidence/F00-STARTUP-M04A/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py",
+      "sha256": "bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6",
+      "accepted_match": true
+    },
+    {
+      "installed_development_path": "RRM/evidence/F00-STARTUP-M04A/install/interface_bringup/share/interface_bringup/launch/interface.launch.py",
+      "sha256": "d981e3e6f917c5be7a578081feca3f3da4a4e697ed3162ec262a7b815520f5fc",
+      "accepted_match": true
+    },
+    {
+      "installed_development_path": "RRM/evidence/F00-STARTUP-M04A/install/interface_bringup/share/interface_bringup/package.xml",
+      "sha256": "d5b0a806a596b800dc2d33c9a7de4f947385454f3303ee778e6d3ee1885f5c80",
+      "accepted_match": true
+    }
+  ],
+  "cached_image_id": "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33",
+  "qualifying_container_image": "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33",
+  "operational_install": "Retained M04B-0 source/overlay identity: original ungated interface, not accepted deployed package. No current operational query.",
+  "native_executable_sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+  "native_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "native_source_build_attestation": "UNVERIFIED; retained loaded-file identities do not prove compiler inputs",
+  "workflow_id": "UNVERIFIED \u2014 actual OSMO run record required",
+  "submitted_specification_revision": "UNVERIFIED \u2014 actual OSMO run record required",
+  "outer_workspace_image_digest": "UNVERIFIED \u2014 actual OSMO run record required"
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/engineering/F00-STARTUP-M04B-1/run_trial.py", line 89, in <module>
+    release=json.loads(Path(args.release).read_text());validate(release)
+                                                       ^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/engineering/F00-STARTUP-M04B-1/run_trial.py", line 26, in validate
+    if release.get('authorize_execution') is not True:raise ValueError('NO_PD_EXECUTION_RELEASE')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: NO_PD_EXECUTION_RELEASE

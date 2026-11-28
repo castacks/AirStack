@@ -1,0 +1,13 @@
+{
+  "case": "interrupted",
+  "qualification": "PASS",
+  "launch_exit": 0,
+  "supervisor_exit": 0,
+  "observer_child_exit": 1,
+  "records": 184,
+  "launch_events": 8,
+  "native_synthetic": true,
+  "service_requests": 0,
+  "all_received_callbacks_retained": false,
+  "direct_native_transaction_observed": false
+}

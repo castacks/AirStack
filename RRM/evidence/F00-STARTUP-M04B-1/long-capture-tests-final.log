@@ -1,0 +1,13 @@
+[WARN] [1795904066.450403513] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795904066.450428270] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [launch]: All log files can be found below /rrm/evidence/F00-STARTUP-M04B-1/ros_logs/2026-11-28-22-14-26-560483-226acc76206f-1746
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [wait_for_mavros.py-1]: process started with pid [1776]
+[wait_for_mavros.py-1] [WARN] [1795904066.877008218] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[wait_for_mavros.py-1] [WARN] [1795904066.877030773] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[wait_for_mavros.py-1] {"startup_dependency_gate": "DEPENDENCIES_READY", "elapsed_monotonic_ns": 169578669122}
+[INFO] [wait_for_mavros.py-1]: process has finished cleanly [pid 1776]
+[INFO] [python3-2]: process started with pid [1974]
+[python3-2] SYNTHETIC PX4 actuation startup: VERIFIED
+[INFO] [python3-2]: process has finished cleanly [pid 1974]
+{"case": "long_startup", "qualification": "PASS", "launch_exit": 0, "supervisor_exit": 0, "observer_child_exit": 0, "records": 47226, "launch_events": 8, "native_synthetic": true, "service_requests": 0, "all_received_callbacks_retained": true, "direct_native_transaction_observed": false}

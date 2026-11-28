@@ -1,0 +1,262 @@
+[
+    {
+        "Id": "226acc76206f4c516d0dd7247cfe38ad41622dbead90ad4a8216ddd64a8d9c89",
+        "Created": "2026-11-28T21:22:49.837759323Z",
+        "Path": "/bin/bash",
+        "Args": [
+            "--noprofile",
+            "--norc",
+            "-c",
+            "exec sleep 3600"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 102872,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-28T21:22:49.954702013Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33",
+        "ResolvConfPath": "/osmo/run/docker/containers/226acc76206f4c516d0dd7247cfe38ad41622dbead90ad4a8216ddd64a8d9c89/resolv.conf",
+        "HostnamePath": "/osmo/run/docker/containers/226acc76206f4c516d0dd7247cfe38ad41622dbead90ad4a8216ddd64a8d9c89/hostname",
+        "HostsPath": "/osmo/run/docker/containers/226acc76206f4c516d0dd7247cfe38ad41622dbead90ad4a8216ddd64a8d9c89/hosts",
+        "LogPath": "/osmo/run/docker/containers/226acc76206f4c516d0dd7247cfe38ad41622dbead90ad4a8216ddd64a8d9c89/226acc76206f4c516d0dd7247cfe38ad41622dbead90ad4a8216ddd64a8d9c89-json.log",
+        "Name": "/rrm-m04b1-dev",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges"
+            ],
+            "Tmpfs": {
+                "/tmp": "rw,nosuid,nodev,size=256m"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 2147483648,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 4294967296,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 256,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "/root/AirStack/RRM",
+                    "Target": "/rrm",
+                    "ReadOnly": true
+                },
+                {
+                    "Type": "bind",
+                    "Source": "/root/AirStack/RRM/evidence/F00-STARTUP-M04B-1",
+                    "Target": "/rrm/evidence/F00-STARTUP-M04B-1"
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "ID": "226acc76206f4c516d0dd7247cfe38ad41622dbead90ad4a8216ddd64a8d9c89",
+                "LowerDir": "/osmo/run/docker/overlay2/783749450a582f833391da2b3fa441dc80385e279e8a7c085abf2711ac6ccaf7-init/diff:/osmo/run/docker/overlay2/8v25ajc68b3y5lb2dp7rf2gq8/diff:/osmo/run/docker/overlay2/mf05px9on42i2fhm3kpmi0awg/diff:/osmo/run/docker/overlay2/sgzc4mk1z279o2yhln2j46l4m/diff:/osmo/run/docker/overlay2/4rr91zgukfwnp1xsmjpaonnz2/diff:/osmo/run/docker/overlay2/ice3lwre5gfeok6qjk7m2qaez/diff:/osmo/run/docker/overlay2/q6nbtnhcht90px76tmjfc4e4l/diff:/osmo/run/docker/overlay2/qz5whuw9ba8lwl9ep1s9zqsti/diff:/osmo/run/docker/overlay2/rhmvjid4ohgxv2meox5esjznh/diff:/osmo/run/docker/overlay2/uia9wuyn7mfilc6ocktvtztez/diff:/osmo/run/docker/overlay2/di80h0dfo93l80u8vqhg41oxg/diff:/osmo/run/docker/overlay2/lciexg1wvdw8zmn8i2aprrfts/diff:/osmo/run/docker/overlay2/irvjglrcjsw8ec4qzl2va6jmm/diff:/osmo/run/docker/overlay2/tt0eghz8ddd31a4o6ek808k2q/diff:/osmo/run/docker/overlay2/90u6kpl43v3e97bqamkosjo9c/diff:/osmo/run/docker/overlay2/tewy1cgvo6gbt0p0ygm2l1k2m/diff:/osmo/run/docker/overlay2/8rea9zi6amfjdylye35vkehci/diff:/osmo/run/docker/overlay2/uc5o6ldmvt4pj3a6wye69exy6/diff:/osmo/run/docker/overlay2/06w8uyumnwc9zgzhx3lr4cyhg/diff:/osmo/run/docker/overlay2/4nji7hdbltz8cdabao6muirds/diff:/osmo/run/docker/overlay2/wvfodxr76lf79hnwdhanenva3/diff:/osmo/run/docker/overlay2/l7fj7y4gjwgflby7wkvggmnr0/diff:/osmo/run/docker/overlay2/d9e702657ec5fbb3c99cb52b337a55b26759f49e9b119657462cdf51430725a5/diff:/osmo/run/docker/overlay2/64e200d33e06e54798d092cb073f4c342dee3b1328a29d3217cdf338bc854022/diff:/osmo/run/docker/overlay2/b265fd84665e06bbe052d3c875a02dc2a7b5f9f9dd79ff7c775118cc7ba803db/diff:/osmo/run/docker/overlay2/cc5ef14a7e12c3c30dae4c09ad2d643837d32cb3d574d1d752c8ce7518c5247f/diff:/osmo/run/docker/overlay2/a870c4e702580048e70b60a89ae6efc2625200d6722b87356048d7f60b1138e7/diff",
+                "MergedDir": "/osmo/run/docker/overlay2/783749450a582f833391da2b3fa441dc80385e279e8a7c085abf2711ac6ccaf7/merged",
+                "UpperDir": "/osmo/run/docker/overlay2/783749450a582f833391da2b3fa441dc80385e279e8a7c085abf2711ac6ccaf7/diff",
+                "WorkDir": "/osmo/run/docker/overlay2/783749450a582f833391da2b3fa441dc80385e279e8a7c085abf2711ac6ccaf7/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/root/AirStack/RRM",
+                "Destination": "/rrm",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/root/AirStack/RRM/evidence/F00-STARTUP-M04B-1",
+                "Destination": "/rrm/evidence/F00-STARTUP-M04B-1",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "226acc76206f",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "22/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "ROS_DOMAIN_ID=230",
+                "ROS_LOCALHOST_ONLY=1",
+                "ROS_HOME=/rrm/evidence/F00-STARTUP-M04B-1/ros_home",
+                "ROS_LOG_DIR=/rrm/evidence/F00-STARTUP-M04B-1/ros_logs",
+                "ROBOT_NAME=robot_1",
+                "PATH=/opt/ros/jazzy/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NVARCH=x86_64",
+                "NVIDIA_REQUIRE_CUDA=cuda>=13.0 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566 brand=unknown,driver>=570,driver<571 brand=grid,driver>=570,driver<571 brand=tesla,driver>=570,driver<571 brand=nvidia,driver>=570,driver<571 brand=quadro,driver>=570,driver<571 brand=quadrortx,driver>=570,driver<571 brand=nvidiartx,driver>=570,driver<571 brand=vapps,driver>=570,driver<571 brand=vpc,driver>=570,driver<571 brand=vcs,driver>=570,driver<571 brand=vws,driver>=570,driver<571 brand=cloudgaming,driver>=570,driver<571 brand=unknown,driver>=575,driver<576 brand=grid,driver>=575,driver<576 brand=tesla,driver>=575,driver<576 brand=nvidia,driver>=575,driver<576 brand=quadro,driver>=575,driver<576 brand=quadrortx,driver>=575,driver<576 brand=nvidiartx,driver>=575,driver<576 brand=vapps,driver>=575,driver<576 brand=vpc,driver>=575,driver<576 brand=vcs,driver>=575,driver<576 brand=vws,driver>=575,driver<576 brand=cloudgaming,driver>=575,driver<576",
+                "NV_CUDA_CUDART_VERSION=13.0.96-1",
+                "CUDA_VERSION=13.0.2",
+                "LD_LIBRARY_PATH=/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/lib",
+                "NVIDIA_VISIBLE_DEVICES=all",
+                "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+                "ROS_DISTRO=jazzy",
+                "DEBIAN_FRONTEND=",
+                "LANG=en_US.UTF-8",
+                "AMENT_PREFIX_PATH=/opt/ros/jazzy",
+                "COLCON_PREFIX_PATH=/opt/ros/jazzy",
+                "PYTHONPATH=/opt/ros/jazzy/local/lib/python3.12/dist-packages:/opt/ros/jazzy/lib/python3.12/site-packages",
+                "ROS_PYTHON_VERSION=3",
+                "ROS_VERSION=2",
+                "ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET"
+            ],
+            "Cmd": [
+                "--noprofile",
+                "--norc",
+                "-c",
+                "exec sleep 3600"
+            ],
+            "Image": "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33",
+            "Volumes": null,
+            "WorkingDir": "/root/AirStack/robot/ros_ws",
+            "Entrypoint": [
+                "/bin/bash"
+            ],
+            "Labels": {
+                "com.docker.compose.project": "airstack",
+                "com.docker.compose.service": "robot-desktop",
+                "com.docker.compose.version": "5.6.0",
+                "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+                "org.opencontainers.image.ref.name": "ubuntu",
+                "org.opencontainers.image.version": "24.04"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "aa7a9b713d41db4d5512bb9dc1f4730b2f0b006ddfb03c770a2f194f223444d4",
+            "SandboxKey": "/var/run/docker/netns/aa7a9b713d41",
+            "Ports": {},
+            "Networks": {
+                "none": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "dbed624d487332b9cecc3b029d5885a78ab5c7ea6909585c470bae758275d669",
+                    "EndpointID": "6f1257ec7f84187c232eabdeb240f246a9f83401925e723d292b198b57bcb2ee",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        }
+    }
+]

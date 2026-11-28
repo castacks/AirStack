@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/rrm/scripts/m04b1_capture_fixtures.py", line 128, in <module>
+    if len(sys.argv)>1:case(sys.argv[1])
+                       ^^^^^^^^^^^^^^^^^
+  File "/rrm/scripts/m04b1_capture_fixtures.py", line 46, in case
+    assert not (out/'recorder-ready.json').exists() and report['child_returncode']==21 and report['cleanup_status']=='PASS'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,38 @@
+[
+  {
+    "case": "normal",
+    "started_wall_ns": 1795903764088925004,
+    "finished_wall_ns": 1795903769714819766,
+    "exit_code": 0
+  },
+  {
+    "case": "delayed",
+    "started_wall_ns": 1795903769714823120,
+    "finished_wall_ns": 1795903775320858163,
+    "exit_code": 0
+  },
+  {
+    "case": "missing_state",
+    "started_wall_ns": 1795903775320861318,
+    "finished_wall_ns": 1795903780880879472,
+    "exit_code": 0
+  },
+  {
+    "case": "unsafe",
+    "started_wall_ns": 1795903780880883068,
+    "finished_wall_ns": 1795903783112314934,
+    "exit_code": 0
+  },
+  {
+    "case": "wrong_service",
+    "started_wall_ns": 1795903783112318328,
+    "finished_wall_ns": 1795903788721567859,
+    "exit_code": 0
+  },
+  {
+    "case": "output_cap",
+    "started_wall_ns": 1795903788721571084,
+    "finished_wall_ns": 1795903790182472439,
+    "exit_code": 1
+  }
+]

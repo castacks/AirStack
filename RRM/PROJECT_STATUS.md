@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-28 UTC; author Codex. M04B-0 integration readiness preparation complete; actual host/robot launch path and cached dependencies inspected passively, accepted M04A correction unchanged, exact configuration/rollback and single-trial proposals prepared.180s dependency budget proposed, native10s unchanged. Deployment/trial entry BLOCKED pending verified OSMO identity, longer recording-profile qualification, transaction/build provenance and current authority/truth/intervention decisions. No deployment/restart/ROS query/OSMO action or flight. All29 mappings and M01-SF01 preserved.
+Status snapshot: 2026-11-28 UTC; author Codex. M04B-1 offline measurement/delivery qualification complete:7 profile cases,10 safety/unit tests and9 accepted ROS/launch fixtures; actual210s timeout and205s/47,221-callback capture qualified. Accepted M04A correction/native10s unchanged;180s experimental only. Deterministic source artifact and disabled single-trial procedure prepared. Native transaction/build provenance, actual OSMO identity and operational entry remain unresolved. No operational deployment/query/restart/workflow/control/flight; all29 mappings and M01-SF01 preserved.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | F00 successor engineering campaign; original F00 CLOSED / FROZEN / QUALIFICATION BLOCKED. Supplied EXT preparation input assessed; upstream originals unauthenticated |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M04B-0 startup integration readiness preparation complete; containing local commit; RRM/handoffs/F00_STARTUP_M04B0_HANDOFF.md |
-| Current gate | PASS preparation/isolated patch/static checks; BLOCKED deployment/runtime entry on workflow identity, recording qualification, transaction/build provenance, authority/truth/intervention and budget approval |
-| Last completed milestone | M04A:897adda5f6d53b77971d3fffd6a6a9d05a811c2a; M04B-0 preparation completion is containing local commit; no system acceptance |
-| Last local commit (full SHA verified at snapshot preparation) | 897adda5f6d53b77971d3fffd6a6a9d05a811c2a (M04B-0 parent; containing commit is preparation completion) |
+| Current milestone | M04B-1 offline measurement/deployment preparation qualification complete; containing local commit; RRM/handoffs/F00_STARTUP_M04B1_HANDOFF.md |
+| Current gate | PASS scoped offline profile/capture/source delivery; BLOCKED operational deployment/execution on PD review, OSMO identity, native transaction/build provenance and operational authority/truth/watch/intervention prerequisites |
+| Last completed milestone | M04B-0:53fb6b5da7b7274b4fac8c84a4ac8236adb06988; M04B-1 completion is containing local commit; no system acceptance |
+| Last local commit (full SHA verified at snapshot preparation) | 53fb6b5da7b7274b4fac8c84a4ac8236adb06988 (M04B-1 parent; containing commit is qualification completion) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,27 @@ Status snapshot: 2026-11-28 UTC; author Codex. M04B-0 integration readiness prep
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; M04B-0 RRM-only local commit |
+| Remote synchronization | No push/fetch/remote changes; M04B-1 RRM-only local commit |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | Traced actual entrypoint/desktop/core/stack/interface, loaded-file and dependency identities; proposed dedicated opt-in stack entry,180s budget, target-only build/staging and one-trial recording/rollback procedure |
+| Current engineering activity | Qualified210s owned diagnostic profile/205s full-callback and launch-event capture; deterministic source delivery and fail-closed executable release procedure; actual native transaction remains unobserved |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
-| D2 — Material configuration change | PD accepts M04A final four-file candidate incl Jazzy logging amendment. M04B-0 prepares integration only; protected application/image/workflow/startup changes remain unauthorized |
+| D2 — Material configuration change | Accepted M04A correction unchanged. PD conditionally approves180s experimental trial budget; M04B-1 offline/isolated tests only; deployment/startup still unauthorized |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | M04B-0 permits offline preparation and bounded passive identity/file/dependency inspection. No SUT ROS query, exec, restart, workflow/image/resource change, deployment, guard bypass or flight occurred |
+| D5 — Engineering scope | M04B-1 offline qualification/isolated fixtures only; private network/PID development container used and removed. No operational SUT query/exec/deployment/restart, OSMO/image/resource change or flight |
 | Primary finding | Source starts MAVROS and native interface without readiness dependency. E1 PX4 birth21.62s after interface; heartbeat19.276162179s after deadline error. Native latch is intended fail-closed; E2 causality consistent but unproved. Proposed gate defers new interface construction under explicit budget |
-| Next action | PD reviews M04B-0 exact config/budget/measurement and trial package; resolve UNVERIFIED OSMO identity and recording/transaction/authority/truth/intervention entry gaps before deployment; no flight |
-| Remaining approvals | 180s diagnostic budget and applicable end-to-end contract; actual submitted workflow/image identity; reviewed artifact delivery/target build/startup; qualified full-startup recorder using owned-client cleanup; evidence/authority/truth/intervention readiness |
-| Last update evidence | RRM/handoffs/F00_STARTUP_M04B0_HANDOFF.md; RRM/engineering/F00-STARTUP-M04B-0/; RRM/evidence/F00-STARTUP-M04B-0/ |
+| Next action | PD reviews M04B-1 qualification/artifact/procedure; resolve actual OSMO identity/native transaction-build provenance and authority/truth/health-watch/intervention entry; separately authorize deployment/start if appropriate |
+| Remaining approvals | Actual submitted workflow/spec/outer image identity; native build/transaction evidence method; qualified target/image/delivery/topology/health-watch/truth/authority/intervention and explicit deployment/start permission;180s experimental only |
+| Last update evidence | RRM/handoffs/F00_STARTUP_M04B1_HANDOFF.md; RRM/engineering/F00-STARTUP-M04B-1/; RRM/evidence/F00-STARTUP-M04B-1/ |
 
-## M04B-0 current status
+## M04B-1 current status
+
+Qualified210s profile in a private PID/network development container:7 process cases; real deadline/escalation/reaping, interruption/output/failure reporting and unrelated sentinel survival.10 unit/safety/release/storage checks and9 accepted ROS capture fixtures including final205.010891s/47,221 callbacks, delayed gate success169.578669s before one symbolic native process. Initial shared-domain long timing was invalidated and retained; corrected final isolated run separately scored. Native guard/status/transaction fixture output is synthetic;0 service requests, no actual native transaction observed.
+
+Deterministic source-only archive, provenance reconciliation and executable disabled release procedure prepared. Protected accepted source/guard and historical evidence unchanged; all29 prior cells/SF01 retained. Conditional180s wait remains experimental only; native10s unchanged; original end-to-end compatibility unverified. Workflow/spec/outer-image identity, native build/transaction provenance and operational target/authority/truth/health-watch/intervention remain runtime entry blockers. No operational query/deployment/restart/workflow action/flight occurred.
+
+## M04B-0 historical milestone status
 
 Actual PID1 invokes bash /usr/local/bin/entrypoint.sh; file matches repository source. Current robot runs desktop_bringup -> autonomy_bringup -> full_default -> interface with robot_1/domain1. Workflow ID/submitted revision/outer image digest remain UNVERIFIED per PD. Required gate/native runtime dependencies and mapped native files identified; image rebuild not indicated for exact cached-image reuse, while source-build/portable-image equivalence remains open.
 

@@ -1,0 +1,1 @@
+{"source": "import runpy,sys; sys.path.insert(0,'/rrm/engineering/F00-STARTUP-M04B-1'); sys.argv=[\"record_ros.py\",'/rrm/evidence/F00-STARTUP-M04B-1/capture-wrong_service/config.json']; runpy.run_path('/rrm/engineering/F00-STARTUP-M04B-1/record_ros.py',run_name=\"__main__\")", "deadline_s": 210}

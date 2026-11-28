@@ -1,0 +1,7 @@
+{
+  "case": "output_cap",
+  "qualification": "PASS",
+  "pre_ready_capture_failure": true,
+  "no_graph_launched": true,
+  "child_reaped": true
+}

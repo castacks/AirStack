@@ -1,0 +1,50 @@
+{
+  "name": "profile-normal",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/rrm/engineering/F00-STARTUP-M04B-1/owned_client_210.py"
+  ],
+  "request": {
+    "source": "print('normal completion')",
+    "deadline_s": 210
+  },
+  "started_utc": "2026-11-28T21:23:09.545993+00:00",
+  "finished_utc": "2026-11-28T21:23:09.625174+00:00",
+  "exit_code": 0,
+  "report": {
+    "schema": "rrm-owned-client/v1",
+    "parent_pid": 14,
+    "child_pid": 15,
+    "child_pgid": 15,
+    "child_initial_proc_stat": "15 (python3) R 14 15 15 0 -1 4194304 20 0 0 0 0 0 0 0 20 0 1 0 147485215 8445952 96 18446744073709551615 4325376 7352253 140724742825696 0 0 0 0 0 0 0 0 0 17 43 0 0 0 0 0 10653128 12216448 62582784 140724742829001 140724742829051 140724742829051 140724742832103 0\n",
+    "started_wall_ns": 1795900989575094095,
+    "finished_wall_ns": 1795900989618224334,
+    "elapsed_steady_s": 0.04313174216076732,
+    "child_source_sha256": "6f8c1556f335fd2728c1831db537e9a1bd35a8ed7bf1fe96553ec3f7eb620db8",
+    "deadline_s": 210,
+    "stop_reason": null,
+    "signals_to_owned_group_only": [],
+    "child_returncode": 0,
+    "child_reaped": true,
+    "child_proc_absent": true,
+    "owned_group_absent": true,
+    "output_overflow": false,
+    "retry_count": 0,
+    "raw_output_encoding": "base64",
+    "output": {
+      "stdout": {
+        "bytes": 18,
+        "sha256": "da311720d5b09cf4095aadfcfee20d6d898992ae2c8f5613c0cc1c8872e1c370",
+        "data": "bm9ybWFsIGNvbXBsZXRpb24K"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "data": ""
+      }
+    },
+    "cleanup_status": "PASS"
+  },
+  "sentinel_alive": true
+}

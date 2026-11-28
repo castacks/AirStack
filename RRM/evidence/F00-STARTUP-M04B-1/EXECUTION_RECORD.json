@@ -1,0 +1,98 @@
+{
+  "assembled_utc": "2026-11-28T22:22:41.645219+00:00",
+  "container_id": "226acc76206f4c516d0dd7247cfe38ad41622dbead90ad4a8216ddd64a8d9c89",
+  "created_utc": "2026-11-28T21:22:49.837759323Z",
+  "creation": {
+    "entrypoint": [
+      "/bin/bash"
+    ],
+    "cmd": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "exec sleep 3600"
+    ],
+    "image": "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33",
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/root/AirStack/RRM",
+        "Destination": "/rrm",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/AirStack/RRM/evidence/F00-STARTUP-M04B-1",
+        "Destination": "/rrm/evidence/F00-STARTUP-M04B-1",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      }
+    ],
+    "host_config_evidence": "CONTAINER.json; network none/runc/cap-drop/read-only/no-new-privileges/private PID/IPC/no devices or host socket"
+  },
+  "exact_profile_command": [
+    "docker",
+    "exec",
+    "rrm-m04b1-dev",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "exec timeout --signal=TERM --kill-after=3s 235s python3 -B /rrm/scripts/m04b1_profile_tests.py"
+  ],
+  "profile_command_exit": 0,
+  "initial_capture_batch": {
+    "command": [
+      "docker",
+      "exec",
+      "rrm-m04b1-dev",
+      "/bin/bash",
+      "--noprofile",
+      "--norc",
+      "-c",
+      "source /opt/ros/jazzy/setup.bash; source /rrm/evidence/F00-STARTUP-M04A/install/setup.bash; exec timeout --signal=TERM --kill-after=3s 100s python3 -B /rrm/scripts/m04b1_capture_fixtures.py"
+    ],
+    "exit_code": 1,
+    "note": "Five accepted cases, initial pre-ready-cap test assumption failed; preserved"
+  },
+  "final_long_command": [
+    "docker",
+    "exec",
+    "rrm-m04b1-dev",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; source /rrm/evidence/F00-STARTUP-M04A/install/setup.bash; exec timeout --signal=TERM --kill-after=3s 225s python3 -B /rrm/scripts/m04b1_capture_fixtures.py long_startup"
+  ],
+  "final_long_exit": 0,
+  "final_individual_cases": {
+    "cases": [
+      "output_cap",
+      "runtime_cap",
+      "interrupted"
+    ],
+    "script": "python3 -B /rrm/scripts/m04b1_capture_fixtures.py <case>",
+    "environment": "same isolated image and sourced ROS+M04A development overlay; short cases domain231",
+    "all_fixture_exit_codes": 0
+  },
+  "unit_command": "source /opt/ros/jazzy/setup.bash; exec python3 -B /rrm/engineering/F00-STARTUP-M04B-1/offline_tests.py",
+  "final_unit_exit": 0,
+  "source_artifact_command": [
+    "python3",
+    "-B",
+    "RRM/scripts/m04b1_artifact.py"
+  ],
+  "artifact_exit": 0,
+  "removal_command": [
+    "docker",
+    "rm",
+    "--force",
+    "226acc76206f4c516d0dd7247cfe38ad41622dbead90ad4a8216ddd64a8d9c89"
+  ],
+  "removal_exit": 0,
+  "notes": "Initial fixture failures retained; final profile/capture data carry precise receipt/event timestamps. No operational SUT or OSMO command. Source syntax and integrity checks are offline."
+}

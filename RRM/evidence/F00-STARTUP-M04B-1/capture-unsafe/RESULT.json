@@ -1,0 +1,13 @@
+{
+  "case": "unsafe",
+  "qualification": "PASS",
+  "launch_exit": 0,
+  "supervisor_exit": 0,
+  "observer_child_exit": 10,
+  "records": 6,
+  "launch_events": 5,
+  "native_synthetic": false,
+  "service_requests": 0,
+  "all_received_callbacks_retained": false,
+  "direct_native_transaction_observed": false
+}

@@ -1,0 +1,17 @@
+{
+  "name": "profile-invalid",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/rrm/engineering/F00-STARTUP-M04B-1/owned_client_210.py"
+  ],
+  "request": {
+    "source": "print('must not execute')",
+    "deadline_s": 211
+  },
+  "started_utc": "2026-11-28T21:23:10.535274+00:00",
+  "finished_utc": "2026-11-28T21:23:10.565566+00:00",
+  "exit_code": 1,
+  "report": null,
+  "sentinel_alive": true
+}
