@@ -1,0 +1,14 @@
+{
+  "wall_ns": 1795981404727817724,
+  "processes": [
+    {
+      "pid": 92175,
+      "state": "ABSENT"
+    },
+    {
+      "pid": 92854,
+      "comm": "px4",
+      "state": "SIGTERM_REQUESTED"
+    }
+  ]
+}

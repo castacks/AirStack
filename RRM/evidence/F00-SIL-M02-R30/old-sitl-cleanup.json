@@ -1,0 +1,7 @@
+{
+  "pid": 71963,
+  "exe": "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+  "signal": "SIGTERM",
+  "wall_ns": 1795981314076309126,
+  "scope": "Orphaned old SITL owned by selected stopped simulator; integral to controlled simulator restart, no fault-test stimulus"
+}

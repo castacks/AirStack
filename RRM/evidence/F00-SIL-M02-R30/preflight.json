@@ -1,0 +1,7 @@
+{
+  "result": "PASS_SELECTED_SIMULATION_CHAIN",
+  "simulation_only": "Selected internal MAVROS UDP->identified Pegasus PX4 SITL instance1; no physical FC/device selected",
+  "guard_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "limits": "0.5s existing progress envelope applied as coarse operational ceiling to each operation AND total; performance characterized separately",
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac"
+}

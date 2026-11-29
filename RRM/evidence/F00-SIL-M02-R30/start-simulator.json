@@ -1,0 +1,9 @@
+{
+  "wall_ns": 1795981332818060609,
+  "selected_container": "0520ce17bc8e2f1a6734dcf189e5c2c98d45666b62780ba97f13a2a91ffda574",
+  "command_ref": "launch-record.json/start_command",
+  "tmux_target": "isaac:0.0",
+  "old_sitl_terminal_state": "Z",
+  "old_sitl_reaped": false,
+  "exit_code": 0
+}

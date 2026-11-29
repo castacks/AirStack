@@ -1,0 +1,49 @@
+{
+  "wall_ns": 1795981398208071300,
+  "processes": [
+    {
+      "pid": 92175,
+      "comm": "python3",
+      "argv": [
+        "/isaac-sim/kit/python/bin/python3",
+        "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py",
+        "--ext-folder",
+        "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts",
+        "--/app/livestream/enabled=true",
+        "--/app/livestream/fixedHostPort=49099",
+        "--/app/livestream/minHostPort=49099",
+        "--/app/livestream/maxHostPort=49099",
+        "--/renderer/activeGpu=0",
+        "--/renderer/multiGpu/enabled=false",
+        "--/physics/cudaDevice=0",
+        ""
+      ],
+      "stat": "92175 (python3) R 92170 92170 39818 34817 92170 4194560 1119054 7366 31 6 15056 9376 2 38 20 0 279 0 155888338 218318708736 1431433 18446744073709551615 4194304 4510804 140736488096320 0 0 0 4096 16781312 1274 0 0 0 17 4 0 0 0 0 0 6608000 6614656 119914496 140736488099700 140736488100126 140736488100126 140736488107990 0\n",
+      "selected_env": {
+        "ISAAC_SIM_TRUTH_DIR": "/isaac-sim/AirStack/RRM/evidence/F00-SIL-M02-R30/truth",
+        "ROS_DISTRO": "jazzy"
+      },
+      "exe": "/isaac-sim/kit/python/bin/python3.11"
+    },
+    {
+      "pid": 92854,
+      "comm": "px4",
+      "argv": [
+        "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+        "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/",
+        "-s",
+        "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/rcS",
+        "-i",
+        "1",
+        "-d",
+        ""
+      ],
+      "stat": "92854 (px4) S 92175 92854 92854 0 -1 4194560 697 28603 0 1 128 175 9 27 20 0 29 0 155890603 1584115712 1728 18446744073709551615 102796017356800 102796022173440 140724694918784 0 0 0 4096 4096 147458 0 0 0 17 6 0 0 0 0 0 102796022179680 102796022288904 102796513714176 140724694921784 140724694921959 140724694921959 140724694933440 0\n",
+      "selected_env": {
+        "ISAAC_SIM_TRUTH_DIR": "/isaac-sim/AirStack/RRM/evidence/F00-SIL-M02-R30/truth",
+        "ROS_DISTRO": "jazzy"
+      },
+      "exe": "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4"
+    }
+  ]
+}

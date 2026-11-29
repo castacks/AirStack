@@ -1,0 +1,29 @@
+{
+  "wall_ns": 1795981398282289362,
+  "source_sha256": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+  "restored_source": true,
+  "removed_only_new_helpers": true,
+  "capture_enabled": false,
+  "journal_created": false,
+  "rollback_start_pending": false,
+  "reason": "Post-startup mandatory READY gate failed: false/READBACK_UNVERIFIED; no guard reset or additional state attempt",
+  "restoration_start_wall_ns": 1795981412129603000,
+  "restoration_command_ref": "launch-record.json/restore_command",
+  "old_instrumented_process_states": [
+    {
+      "pid": 92175,
+      "state": "ABSENT"
+    },
+    {
+      "pid": 92854,
+      "state": "Z"
+    }
+  ],
+  "restored_empty_truth_env": true,
+  "runtime_ready_after_restoration": "NOT_YET_MEASURED; no guard reset or broad restoration claim",
+  "restored_processes_ref": "restored-processes.json",
+  "restored_simulator_host_pid": 93582,
+  "restored_px4_host_pid": 94240,
+  "restored_process_running_verified": true,
+  "ready_after_restoration": "NOT_RETESTED; configuration restoration does not prove READY recovery"
+}

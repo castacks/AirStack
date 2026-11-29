@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-11-29T19:45:55.669226+00:00",
+  "rows_preserved": 29,
+  "helper_integration_deployment": 1,
+  "instrumented_startup": 1,
+  "stationary_capture_attempts": 0,
+  "capture_requests": 0,
+  "journals": 0,
+  "admission_callbacks": 31,
+  "admission_result": "READY_FALSE_READBACK_UNVERIFIED",
+  "rollback_source_verified": true,
+  "rollback_process_env_verified_empty": true,
+  "guard_control_source_changes": 0,
+  "roadmap_unchanged": true,
+  "lifecycle_cleanup": "Retired simulator PIDs absent;2terminatedSITLsZunreaped",
+  "diagnostic_cleanup": "PASS",
+  "qualification": "NOT_QUALIFIED"
+}

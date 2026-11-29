@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "query",
+    "airstack-live-replan-ore-proj-one-gpu-5",
+    "--verbose",
+    "--format-type",
+    "json"
+  ],
+  "config_directory": "/osmo/login/config",
+  "started_utc": "2026-11-29T19:40:11.984655+00:00",
+  "finished_utc": "2026-11-29T19:40:14.575780+00:00",
+  "exit_code": 0,
+  "timeout_s": 20,
+  "stdout_bytes": 3040,
+  "stderr_bytes": 0,
+  "stdout_sha256": "1ec8d938795c76f2c917aa23d63626f79c5891fde0438e8e76796553ae1493c1",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "R30 bounded preflight or admission diagnostic; exact executed request source retained"
+}

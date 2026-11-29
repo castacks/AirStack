@@ -1,3 +1,7 @@
+# M02-R30 current checkpoint
+
+2026-11-29: exact recorder integration deployed/selected simulator restarted, but mandatory READY admission failed (READBACK_UNVERIFIED) before capture. No truth journal/request; stationary recorder NOT QUALIFIED. Original source/empty-truth startup restored; new simulator/PX4 running, READY not retested. Two retired SITL zombies disclosed.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R30_HANDOFF.md. Earlier snapshots historical.
+
 # M02-R29 current checkpoint
 
 2026-11-29: isolated recorder timing/progress revision passes30new offline tests plus24unchanged R27tests. Acquisition/write/commit timing and independent fail-latched observer prevent structural journals masking stalls. No activation; revised stationary trial prepared with genuinely missing latency/CPU-RSS acceptance decisions explicitly pending PD.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R29_HANDOFF.md. Earlier snapshots historical.

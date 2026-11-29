@@ -1,0 +1,16 @@
+{
+  "wall_ns": 1795981300367464024,
+  "argv": [
+    "docker",
+    "exec",
+    "0520ce17bc8e2f1a6734dcf189e5c2c98d45666b62780ba97f13a2a91ffda574",
+    "tmux",
+    "send-keys",
+    "-t",
+    "isaac:0.0",
+    "C-c"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

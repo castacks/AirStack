@@ -1,0 +1,48 @@
+{
+  "record": {
+    "sim_container": "0520ce17bc8e2f1a6734dcf189e5c2c98d45666b62780ba97f13a2a91ffda574",
+    "old_host_pid": 40102,
+    "old_args": [
+      "/isaac-sim/python.sh",
+      "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py",
+      "--ext-folder",
+      "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts",
+      "--/app/livestream/enabled=true",
+      "--/app/livestream/fixedHostPort=49099",
+      "--/app/livestream/minHostPort=49099",
+      "--/app/livestream/maxHostPort=49099",
+      "--/renderer/activeGpu=0",
+      "--/renderer/multiGpu/enabled=false",
+      "--/physics/cudaDevice=0"
+    ],
+    "selected_env": {
+      "PYTHONPATH": "/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/isaac-sim/exts/isaacsim.ros2.bridge/jazzy/rclpy:/isaac-sim/kit/python/lib/python3.11:/isaac-sim/kit/python/lib/python3.11/site-packages:/isaac-sim/python_packages:/isaac-sim/exts/isaacsim.simulation_app:/isaac-sim/extsDeprecated/omni.isaac.kit:/isaac-sim/kit/kernel/py:/isaac-sim/kit/plugins/bindings-python:/isaac-sim/exts/isaacsim.robot_motion.lula/pip_prebundle:/isaac-sim/exts/isaacsim.asset.exporter.urdf/pip_prebundle:/isaac-sim/extscache/omni.kit.pip_archive-0.0.0+69cbf6ad.lx64.cp311/pip_prebundle:/isaac-sim/exts/omni.isaac.core_archive/pip_prebundle:/isaac-sim/exts/omni.isaac.ml_archive/pip_prebundle:/isaac-sim/exts/omni.pip.compute/pip_prebundle:/isaac-sim/exts/omni.pip.cloud/pip_prebundle",
+      "LD_LIBRARY_PATH": "/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib::/opt/ros/jazzy/lib:/isaac-sim/exts/isaacsim.ros2.bridge/jazzy/lib:/isaac-sim/.:/isaac-sim/exts/isaacsim.robot.schema/plugins/lib:/isaac-sim/exts/isaacsim.robot_motion.lula/pip_prebundle:/isaac-sim/exts/isaacsim.asset.exporter.urdf/pip_prebundle:/isaac-sim/kit:/isaac-sim/kit/kernel/plugins:/isaac-sim/kit/libs/iray:/isaac-sim/kit/plugins:/isaac-sim/kit/plugins/bindings-python:/isaac-sim/kit/plugins/carb_gfx:/isaac-sim/kit/plugins/rtx:/isaac-sim/kit/plugins/gpu.foundation",
+      "ROS_DISTRO": "jazzy",
+      "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"
+    },
+    "old_source_sha256": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+    "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+    "changes": [
+      "two recorder modules",
+      "exact R29 import/constructor delta",
+      "ISAAC_SIM_TRUTH_DIR for selected process startup"
+    ],
+    "control_changes": 0
+  },
+  "helper_sha256": {
+    "truth_recorder.py": "ee273edc6059390c1558b1b0ba40ec19e73db4b3e8500666fe3f421f4866338f",
+    "r27_integrity.py": "c828cae85cfbfce4a192236562bf3e2efda9b9afddea678a069ce4903dd4f7c2",
+    "trial_entry.py": "eccf96c9e4970368af5bcbed728336d4d1281f5048e3956690c628215c697501"
+  },
+  "patched_integration_sha256": "862178615ac6b9aac71925390d677bdb2f225572cde78299e2a29e9f38eaf534",
+  "physical_truth_sha256": "9b136974e4266848855b4e4c03308681e7842ffc57f75bd40b6af7fc6da0dc5a",
+  "limits": {
+    "records": 128,
+    "journal_bytes": 3145728,
+    "duration_s": 8,
+    "progress_s": 0.5,
+    "operation_ceiling_s": 0.5
+  },
+  "frame_qualification": "PROVISIONAL stage/body declarations; actual frame registration remains characterization output"
+}

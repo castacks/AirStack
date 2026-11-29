@@ -1,0 +1,47 @@
+{
+  "wall_ns": 1795981454360437523,
+  "processes": [
+    {
+      "pid": 93582,
+      "comm": "python3",
+      "state": "R",
+      "selected_env": {
+        "ISAAC_SIM_TRUTH_DIR": "",
+        "ROS_DISTRO": "jazzy"
+      },
+      "argv": [
+        "/isaac-sim/kit/python/bin/python3",
+        "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py",
+        "--ext-folder",
+        "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts",
+        "--/app/livestream/enabled=true",
+        "--/app/livestream/fixedHostPort=49099",
+        "--/app/livestream/minHostPort=49099",
+        "--/app/livestream/maxHostPort=49099",
+        "--/renderer/activeGpu=0",
+        "--/renderer/multiGpu/enabled=false",
+        "--/physics/cudaDevice=0",
+        ""
+      ]
+    },
+    {
+      "pid": 94240,
+      "comm": "px4",
+      "state": "S",
+      "selected_env": {
+        "ISAAC_SIM_TRUTH_DIR": "",
+        "ROS_DISTRO": "jazzy"
+      },
+      "argv": [
+        "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+        "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/",
+        "-s",
+        "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/rcS",
+        "-i",
+        "1",
+        "-d",
+        ""
+      ]
+    }
+  ]
+}

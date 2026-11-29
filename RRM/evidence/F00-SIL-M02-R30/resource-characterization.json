@@ -1,0 +1,25 @@
+{
+  "snapshot_wall_ns": 1795981398208071300,
+  "processes": [
+    {
+      "pid": 92175,
+      "comm": "python3",
+      "user_cpu_s": 150.56,
+      "system_cpu_s": 93.76,
+      "rss_bytes": 5863149568,
+      "threads": 279,
+      "scope": "Process-lifetime CPU and one RSS snapshot during instrumented startup/admission; NOT recorder-active overhead or a utilization percentage"
+    },
+    {
+      "pid": 92854,
+      "comm": "px4",
+      "user_cpu_s": 1.28,
+      "system_cpu_s": 1.75,
+      "rss_bytes": 7077888,
+      "threads": 29,
+      "scope": "Process-lifetime CPU and one RSS snapshot during instrumented startup/admission; NOT recorder-active overhead or a utilization percentage"
+    }
+  ],
+  "recorder_active_cpu_rss": "NOT_MEASURED_CAPTURE_NEVER_ENABLED",
+  "performance_acceptance": "UNSPECIFIED_CHARACTERIZATION_ONLY"
+}
