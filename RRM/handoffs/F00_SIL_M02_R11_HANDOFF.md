@@ -1,0 +1,13 @@
+# F00 M02-R11 handoff
+
+2026-11-29 UTC; ore_proj; parentf196fba9b0a7c06c174ad5bd3bb2970296ae86dc. Completion is containing local commit, no push.
+
+One independently released8s/4MiB corrected-R10 session attempted after fresh exact host/robot/Isaac/SITL/domain/FCU checks, source hashes, fresh config and current PD cancellation availability. Exact prepared/actual child source hashes match. No broad containment investigation, operational source modification, control/parameter/goal/service invocation, restart or workflow action.
+
+**Early end:** NodeNameNonExistentError in by-node service graph lookup; child1, parent/transport0, cleanupPASS/reaped/proc/group absent, no timeout/overflow/signals. Supervisor elapsed0.8785419340711087s, not a complete8s window. One bounded harvest retained6,213 bytes,9 records including7 actual messages, no graph/end. No retry or further live inspection. Exact failed node not retained; cannot infer a missing F00 process. R10 syntactic namespace correction ran, strict valid-query-error policy aborted on unavailable node.
+
+Observed: readinessfalse/STARTUP_DEADLINE; monitor healthy, state_estimate_timed_outfalse, pause_escalation_requiredfalse, existing intervention self-status physical_stopUNVERIFIED; one static identity world->map atstamp0. All7 callback rows preserve available middleware stamps/explicit null GID. No MAVROS State/ExtendedState, armed/landed, odom/motion, task, clock, camera/lidar header or dynamic TF sample. Message receipt span0.046386812s; no timing/rate/safety/grounded/authority verdict inferred. Prior R9 progressing clock/camera/lidar remain historical actual evidence, not contradicted by this failed short window.
+
+SIL-02/03/04 partial/NOT TESTED for original acceptance, all29 criterion fields unchanged:28 NOT TESTED/one survey exclusion,0 PASS/FAIL. No new F00 defect established. New tooling availability finding M02R11-VT01: optional per-node service lookup can terminate valid telemetry. Next minimal work: typed unavailable-node handling and independent endpoint/partial-query evidence commit, explicit unknown status, no blanket suppression; offline disappearing/unregistered-node and safety/type/bound/default/cleanup regressions, then separate PD release for same8s/4MiB test. No patch or additional attempt here.
+
+Assessment/traceability under engineering/F00-SIL-M02-R11; raw/processed evidence under evidence/F00-SIL-M02-R11. M01-SF01/open startup/native10s/experimental180s/REC-01/source-build/frozen/truth/physical/HIL/flight/independent limitations intact; protected/history/seven unrelated untracked files preserved. Stop for PD review, no push.

@@ -1,0 +1,40 @@
+# M02-R11 — single released observation, partial data and early graph failure
+
+2026-11-29 UTC; ore_proj; parent `f196fba9b0a7c06c174ad5bd3bb2970296ae86dc`. **One corrected-R10 attempt executed,7 actual messages/6,213 recorder bytes retained; no retry.** Child exit1 on NodeNameNonExistentError in service discovery; diagnostic cleanup PASS. The8s window did not complete. Exact raw evidence/source/commands/UTC and steady times/exits/hashes are under `../../evidence/F00-SIL-M02-R11/`.
+
+## Preflight and actual source
+
+Current independent R11 PD release confirms availability with OSMO cancellation access and permits one8s/4MiB read-only session. Direct hostname bd3136cd8e5e432f-f0ef8a08b1784733, PD-designated workflow airstack-live-replan-ore-proj-one-gpu-4/task workspace. Fresh bounded container/process metadata checks confirm exact robot389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb and Isaac8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524 running/unpaused/not restarting; selected MAVROS/native/Isaac/PX4 SITL processes and UDP FCU target172.31.0.200:14581 remain, Jazzy/domain1/robot_1. No known physical-FC descriptor observed in selected processes. Workflow association uses PD designation and matching host/container continuity, not a new OSMO API/spec attestation; universal physical/device/network isolation is not asserted. No broad containment investigation or secret access.
+
+Observer/session/preparer/supervisor/writer hashes match tested R10 package. Fresh run ID/config/output and final request created, not reused from R9. Actual supervisor child_source_sha256 matches final prepared source embedding exact R10 observer; deployment is diagnostic source injection only, not operational installation. Runtime limits8s/4MiB,12s owned-child supervisor,16s transport; unique output scope and current PD stop reference recorded. No cancellation performed/tested or safe-disarm guarantee claimed. Initial current-state acquisition was admitted under this scoped release; all existing safety and capture-stop conditions remained.
+
+## Execution, termination and harvest
+
+Child raised rclpy._rclpy_pybind11.NodeNameNonExistentError from get_service_names_and_types_by_node while graph() assembled its snapshot. It passed syntactic namespace handling and reached a valid-form query; an endpoint or known target can be absent from by-node discovery even with a publisher endpoint record, or disappear between calls. The exact failing name/namespace is not in the traceback or a committed graph snapshot, so no specific F00 node/producer is identified as absent. This is a discovery-availability failure under R10's intentionally fatal valid-query-error policy, not recurrence of R9's absolute-namespace exception.
+
+Child exit1, supervisor/transport0; supervisor elapsed0.8785419340711087s. Reaped/proc_absent/group_absent true, cleanupPASS, no timeout/overflow or diagnostic/SUT signals. No graph/observation_end record; raw recorder has9 records (start,identity,7 messages). First/last message receipt span0.046386812s; all-record receipt span0.397556761s. These spans and parent duration are not complete8s coverage. Exact transport window and recorder wall/steady stamps in command/summary records.
+
+After positive diagnostic cleanup verification, one bounded copy of exact telemetry.jsonl preserved6,213 bytes below4MiB. No subsequent live inspection, second observation, runtime file cleanup, source patch, parameter/control/goal request or workflow/container action. The existing offline evaluator returns BLOCKED for child error/incomplete capture/missing graph. Its combined child-exit-or-cleanup flag is due to child1; independent cleanup remains positively verified, not unverified.
+
+## Actual SIL-02/03/04 findings
+
+| Contract | Retained observation | Interpretation / missing data |
+|---|---|---|
+| SIL-02 interface connectivity |Seven actual Bool/String/TFMessage callbacks from exact selected channels; current selected identities and FCU config checked |Partial channel connectivity only. Complete topic/service snapshot not committed. MAVROS State/ExtendedState not received before early end: connected/armed/landed unknown, not evidence of disconnection/absence |
+| Odometry |No nav_msgs Odometry stored |Position/velocity/motion/header clocks NOT OBSERVED; no grounded/motion inference |
+| Tasks |No task-status message stored |Active/pending/terminal task state and exclusive authority UNVERIFIED; silence is not proof of no goal |
+| SIL-03 clock/sensors |No /clock, camera/lidar header or dynamic TF messages stored |Timing progression/sensor availability NOT TESTED in R11. This short failed window cannot overturn R9's progressing clock/camera/lidar observations or establish missing-topic defects |
+| Static TF |One world→map identity transform, header stamp0 |Only that edge; no complete sensor/vehicle chain, calibrated frame consistency, ground reference or independent truth |
+| SIL-04 readiness |actuation_ready=false, actuation_status=STARTUP_DEADLINE, one sample each |Current readiness withheld, corroborating existing open startup finding. Not a new guard defect, requirement FAIL or demonstrated full actuation interlock; no stimulus sent |
+| Safety monitor |state_estimate_timed_out=false, state_health_reason=healthy, pause_escalation_required=false; one sample each |Monitor self-report only, not overall vehicle/system safety. No armed/landed/task/motion substitute |
+| Monitor intervention status |JSON reports active=false, escalation_required=false, deadline_exceeded=false, pause_acknowledged=true, physical_stop=UNVERIFIED, authority_scope=monitor_local_requests_only |Existing monitor history/counters, not a new R11 pause/stop request or qualified physical stop. No evidence of cancellation or goals dispatched by Codex |
+
+All7 callbacks preserve source/receive middleware timestamps and explicit null/unavailable publisher GID; optional metadata no longer blocks valid rows. No timing/rate/latency/synchronization criterion is invented from7 messages. All29 original criterion fields are unchanged in M02R11_REQUIREMENT_ASSESSMENT.csv;28 in-scope NOT TESTED/one survey exclusion,0 PASS/FAIL. Partial data do not establish original compliance, recorder losslessness, REC-01, source/build/frozen equivalence or independent qualification.
+
+## Finding and next action
+
+**M02R11-VT01 — by-node availability failure terminates otherwise valid telemetry collection.** The specific NodeNameNonExistentError is diagnostic graph failure, not proof that a F00 operational process is missing/defective. R10's raw/partial endpoint graph was not committed before this exception. Its syntax handling worked; genuine query-error propagation operated as reviewed, but that strict policy now prevents a complete characterization window.
+
+Next minimal engineering work: distinguish this typed expected graph-availability exception from unrelated query/runtime/type errors, retain exact raw endpoint/query identity and explicit per-node unavailable reason, and preserve/commit the endpoint snapshot independently of optional service discovery. Do not silently invent identity, normalize unsupported markers, treat unavailable service as verified, or blanket-catch all graph/capture errors. Add deterministic disappearing/unregistered-node and successful/partial-discovery tests while keeping safety, type-conflict, size, default-deny and cleanup checks intact. Review the change before a separately authorized same8s/4MiB observation. No fix or retry is executed under R11.
+
+Existing native STARTUP_DEADLINE/startup-ordering finding remains OPEN/currently corroborated, not a new root-cause proof or reset/deploy authorization. M01-SF01 remains OPEN: future landing requires independent fresh disarm/ON_GROUND, not action success. Native10s/isolated experimental180s, truth/physical/HIL/flight/source/recording/independent limitations remain. Protected/history and seven untracked files preserved. R11 release consumed; stop after local commit for PD review, no push.

@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-29T02:41:26.330551+00:00",
+  "baseline": "f196fba9b0a7c06c174ad5bd3bb2970296ae86dc",
+  "checks": {
+    "baseline_branch_and1871_protected_paths": "PASS",
+    "all_history_R10_source_tests_supervisor_defaults_unchanged": "PASS",
+    "29_original_criteria_and7_untracked_files_preserved": "PASS",
+    "one_exact_R10_attempt_typed_lookup_failure_cleanup_PASS": "PASS",
+    "seven_actual_partial_rows_no_invented_state_clock_or_full_window": "PASS",
+    "existing_evaluator_blocked_no_requirement_PASS_FAIL": "PASS"
+  },
+  "scope": "Static preservation and retained-evidence validation only, no runtime retry",
+  "observation_attempts": 1,
+  "stored_messages": 7,
+  "original_requirement_PASS": 0,
+  "original_requirement_FAIL": 0
+}

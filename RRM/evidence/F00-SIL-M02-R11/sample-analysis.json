@@ -1,0 +1,166 @@
+{
+  "raw_recorder_bytes": 6213,
+  "records": 9,
+  "messages": 7,
+  "message_receipt_span_s": 0.046386812,
+  "all_record_receipt_span_s": 0.397556761,
+  "first_message_wall_ns": 1795919899482213847,
+  "last_message_wall_ns": 1795919899528601750,
+  "first_message_utc": "2026-11-29T02:38:19.482214+00:00",
+  "last_message_utc": "2026-11-29T02:38:19.528602+00:00",
+  "channels": {
+    "/tf_static": {
+      "samples": 1,
+      "record_sequences": [
+        2
+      ],
+      "publisher_gid_unavailable": 1,
+      "middleware_source_stamps_ns": [
+        1795885296270741825
+      ],
+      "middleware_receive_stamps_ns": [
+        1795919899481517337
+      ],
+      "payloads": [
+        {
+          "transforms": [
+            {
+              "header": {
+                "stamp": {
+                  "sec": 0,
+                  "nanosec": 0
+                },
+                "frame_id": "world"
+              },
+              "child_frame_id": "map",
+              "transform": {
+                "translation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "rotation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 1.0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "/robot_1/interface/actuation_ready": {
+      "samples": 1,
+      "record_sequences": [
+        3
+      ],
+      "publisher_gid_unavailable": 1,
+      "middleware_source_stamps_ns": [
+        1795919899526351717
+      ],
+      "middleware_receive_stamps_ns": [
+        1795919899527551546
+      ],
+      "payloads": [
+        {
+          "data": false
+        }
+      ]
+    },
+    "/robot_1/interface/actuation_status": {
+      "samples": 1,
+      "record_sequences": [
+        4
+      ],
+      "publisher_gid_unavailable": 1,
+      "middleware_source_stamps_ns": [
+        1795919899526423676
+      ],
+      "middleware_receive_stamps_ns": [
+        1795919899527564175
+      ],
+      "payloads": [
+        {
+          "data": "STARTUP_DEADLINE"
+        }
+      ]
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": {
+      "samples": 1,
+      "record_sequences": [
+        5
+      ],
+      "publisher_gid_unavailable": 1,
+      "middleware_source_stamps_ns": [
+        1795919899526378588
+      ],
+      "middleware_receive_stamps_ns": [
+        1795919899527542913
+      ],
+      "payloads": [
+        {
+          "data": false
+        }
+      ]
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason": {
+      "samples": 1,
+      "record_sequences": [
+        6
+      ],
+      "publisher_gid_unavailable": 1,
+      "middleware_source_stamps_ns": [
+        1795919899526409284
+      ],
+      "middleware_receive_stamps_ns": [
+        1795919899527557575
+      ],
+      "payloads": [
+        {
+          "data": "healthy"
+        }
+      ]
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": {
+      "samples": 1,
+      "record_sequences": [
+        7
+      ],
+      "publisher_gid_unavailable": 1,
+      "middleware_source_stamps_ns": [
+        1795919899526270665
+      ],
+      "middleware_receive_stamps_ns": [
+        1795919899527513809
+      ],
+      "payloads": [
+        {
+          "data": false
+        }
+      ]
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": {
+      "samples": 1,
+      "record_sequences": [
+        8
+      ],
+      "publisher_gid_unavailable": 1,
+      "middleware_source_stamps_ns": [
+        1795919899526360731
+      ],
+      "middleware_receive_stamps_ns": [
+        1795919899527535802
+      ],
+      "payloads": [
+        {
+          "data": "{\"schema_version\":1,\"monitor_instance_id\":\"c43b7d6e084277cbd5de1a5dbb7e09a4\",\"sequence\":138413,\"generation\":2,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.250698,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+        }
+      ]
+    }
+  },
+  "clock_progression": "NOT OBSERVED; no clock samples stored",
+  "sensor_header_progression": "NOT OBSERVED; no Image/PointCloud2/Odometry samples stored",
+  "TF_registration": "One static world->map edge only; no dynamic/sensor/vehicle registration chain proved"
+}

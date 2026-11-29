@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 288, in <module>
+  File "<string>", line 267, in observe
+  File "<string>", line 203, in graph
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 2032, in get_service_names_and_types_by_node
+    return _rclpy.rclpy_get_service_names_and_types_by_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.NodeNameNonExistentError: cannot get service names and types for nonexistent node: error not set

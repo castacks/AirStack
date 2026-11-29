@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-11-29T02:38:05.119844+00:00",
+  "baseline": "f196fba9b0a7c06c174ad5bd3bb2970296ae86dc",
+  "workflow": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "workflow_binding": "PD verified designation plus current matching host/container/process continuity; no new OSMO API/specification attestation",
+  "target_domain_and_selected_SITL": "PASS",
+  "physical_scope": "Known selected simulated path, no known physical FC in selected process descriptors; universal isolation not asserted",
+  "PD_release_and_intervention": "M02-R11 current live release/availability with workflow cancellation access",
+  "tested_source_hashes": {
+    "prepared_utc": "2026-11-29T02:04:27.964207+00:00",
+    "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R10-repeat-20261129T020427Z",
+    "source_parent": "a8fc84db15a0d9c60726d96c765b73567995b460",
+    "observer_sha256": "290b2d61f217db08666f771c85ae52560bace9554b8c097f3c7dd31fa56e5999",
+    "session_preparer_evaluator_sha256": "804907a94e3bedbcb9f7eba40606728966ae35c53203755be8abed4dc1080121",
+    "child_source_sha256": "1042b2205c08a4b69d78153cc5044f17734288e49c06d38d6a6bb1bea254625b",
+    "request_sha256": "33b35347ab7c876e5ad3b37109d20cc0cf0aff514fd5a8789ca04a2868ca2047",
+    "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+    "writer_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+    "default_denial": "PASS before ROS import and output creation",
+    "telemetry_observations_R10": 0,
+    "endpoint_only_discovery_R10": 1,
+    "repeat_release": "NOT GRANTED; final approved config must be regenerated/hashes bound to future actual child"
+  },
+  "actual_prepared_child_sha256": "7c646918ba0b684aec5de0ad8e6df867e2938410bd2d37b579bb7184de133898",
+  "request_sha256": "b118291bc57851f22135e1278cca0ccb28e7a21f46739f77c91d2db30b46bde0",
+  "limits": {
+    "capture_s": 8,
+    "recorder_bytes": 4194304,
+    "supervisor_s": 12,
+    "transport_s": 16
+  },
+  "entry": "ADMITTED; initial current state acquired by observer, all existing stop conditions apply",
+  "scope": "Non-actuating diagnostics only, unique output/bounded harvest, no retries/SUT modifications"
+}

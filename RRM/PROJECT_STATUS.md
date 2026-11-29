@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-29 UTC; author Codex. M02-R10 graph repair complete offline from parenta8fc84db15a0d9c60726d96c765b73567995b460. One bounded endpoint-only probe identifies current nonabsolute `_CREATED_BY_BARE_DDS_APP_` pair on odom/camera; R9 exact pair unretained, current mechanism reproduced offline. Raw identities/types/GIDs preserved; valid absolute/root/contract-empty queries retained, relative/marker/malformed metadata explicitly unavailable, genuine graph/type errors and bounds still fail.47 tests PASS. Fresh denied package ready for separate PD release, no telemetry repeat. R9 evidence/all29/protected/history and seven untracked files preserved.
+Status snapshot: 2026-11-29 UTC; author Codex. M02-R11 single separately released corrected-R10 observation attempted from parentf196fba9b0a7c06c174ad5bd3bb2970296ae86dc. Early NodeNameNonExistentError in by-node discovery, child1/cleanupPASS/reaped/proc/group absent, no retry.7 actual messages/6,213 bytes: static world->map, readyfalse/STARTUP_DEADLINE and four monitor reports. No retained MAVROS state/odom/tasks/clock/sensor/dynamicTF data or complete8s/graph. R10 source/actual child hashes verified; graph availability exception is tooling, not proof of missing F00 software. No original PASS/FAIL; protected/history/all29 and seven untracked files preserved.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | Existing F00 implementation and its conditionally designated AirStack SUT; original frozen F00 remains CLOSED / FROZEN / QUALIFICATION BLOCKED; successor qualification and historical equivalence unestablished |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02 — R10 graph namespace/identity correction and offline validation complete; separate observation package READY FOR PD REVIEW, no telemetry repeat authorized |
-| Current gate | Independent PD release and current intervention/target checks for one8s/4MiB corrected observation; final config/request/source hash binding before execution |
-| Last completed milestone | R9 partial telemetrya8fc84db15a0d9c60726d96c765b73567995b460; containing R10 commit records graph repair/endpoint investigation only, not further SIL validation |
-| Last local commit (full SHA verified at snapshot preparation) | a8fc84db15a0d9c60726d96c765b73567995b460 (R10 parent; completion is containing commit) |
+| Current milestone | M02 — R11 one live corrected observation interrupted by by-node availability error;7 partial messages, no full8s/requirement acceptance |
+| Current gate | Minimal typed unavailable-node/independent partial-graph evidence handling with offline regressions, then separate PD release; no retry under R11 |
+| Last completed milestone | R10 repairf196fba9b0a7c06c174ad5bd3bb2970296ae86dc; containing R11 commit preserves one early-ended live attempt, not completed SIL qualification |
+| Last local commit (full SHA verified at snapshot preparation) | f196fba9b0a7c06c174ad5bd3bb2970296ae86dc (R11 parent; completion is containing commit) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,31 @@ Status snapshot: 2026-11-29 UTC; author Codex. M02-R10 graph repair complete off
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; RRM graph/evaluator/test correction, R10 evidence/readiness/handoff/status local commit only |
+| Remote synchronization | No push/fetch/remote changes; R11 raw/processed partial evidence/assessment/traceability/handoff/status local commit only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | Current endpoint exact pair identified with one1s publisher-only graph probe; graph validates/classifies identities before by-node queries and evaluator retains explicit incomplete-discovery summary.47 offline tests PASS |
+| Current engineering activity | R10 source hashes/runtime child verified, valid-form by-node lookup raised NodeNameNonExistentError; exact node unavailable, no further query/patch/retry.7 current guard/monitor/staticTF messages assessed |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | CFG-F00-M02-OBS-01 identifies unchanged existing prospective SUT. Accepted M04A candidate is separate CFG-F00-M02-START-01, not deployed. Current preparation grants no protected change/build/start; experimental180s/native10s limits unchanged |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | R10 permits exact graph/API investigation, RRM correction/offline tests/repeat preparation. One bounded endpoint diagnostic, no subscriptions/control or telemetry repeat; separate release required for capture |
+| D5 — Engineering scope | R11 released one8s/4MiB read-only attempt with current PD intervention access. Attempt consumed; only bounded harvest/offline assessment followed, no further live session/control/lifecycle action |
 | Primary finding | Fresh guard readyfalse/STARTUP_DEADLINE corroborates existing unresolved startup-readiness finding; R9 cannot establish root cause or reset/deploy. New tooling M02R9-VT01 graph namespace error interrupted telemetry |
-| Next action | PD reviews graph/evaluator correction and separately releases same8s/4MiB observation with current target/intervention checks; re-prepare final approved configuration and match actual source/request hashes |
-| Remaining approvals | Corrected telemetry repeat NOT AUTHORIZED; no R9 release reuse, SUT changes, flight/control/parameter/restart/fault/HIL authority |
-| Last update evidence | RRM/engineering/F00-SIL-M02-R10/; RRM/evidence/F00-SIL-M02-R10/; RRM/handoffs/F00_SIL_M02_R10_HANDOFF.md |
+| Next action | Review narrow typed graph-availability handling and commit raw endpoint/partial service-discovery evidence independently; regress disappearing/unregistered node, safety/type/output/default/cleanup behavior before separately released repeat |
+| Remaining approvals | Further RRM implementation/repeat needs separate direction/release; no retry, operational change/reset/parameter/control/restart/fault/HIL/flight authority |
+| Last update evidence | RRM/engineering/F00-SIL-M02-R11/; RRM/evidence/F00-SIL-M02-R11/; RRM/handoffs/F00_SIL_M02_R11_HANDOFF.md |
 
-## M02-R10 current graph repair and readiness
+## M02-R11 current partial live observation
+
+One independent R11 release/current PD cancellation availability admitted one corrected8s/4MiB session after fresh exact selected host/robot/Isaac/SITL/FCU/domain checks. Exact observer/session/supervisor/writer hashes match tested R10; actual child_source_sha256 matches prepared source. New unique run/output. Known selected simulation path scope, no universal physical exclusion/new OSMO API claim. No SUT source/config/control/lifecycle modification.
+
+Child1 from typed NodeNameNonExistentError during valid-form by-node service discovery; exact failed node/query not retained. Namespace syntax correction ran; expected possible graph unavailability triggered reviewed fatal-query-error behavior. Not proof a F00 process is absent/defective. Supervisor elapsed0.8785419340711087s, parent/transport0; reaped/proc/group absent/cleanupPASS, no timeout/overflow/signals. One bounded harvest, no retry or additional live inspection.
+
+6,213 bytes/9 records/7 messages: static identity world->map stamp0, guard readyfalse/STARTUP_DEADLINE, monitor state_estimate_timed_outfalse, state_health_reasonhealthy, pause_escalation_requiredfalse, pause_intervention_status self-report physical_stopUNVERIFIED. Message receipts span0.046386812s, not complete8s. No retained State/ExtendedState/armed/landed/odom/tasks/clock/sensor headers/dynamicTF or complete graph; grounded/motion/authority/timing remain unverified. All7 preserve middleware timestamps/null GID. Prior R9 actual progressing clock/camera/lidar data remain historical, no contrary permanent-absence claim from R11.
+
+SIL-02/03/04 partial/NOT TESTED for acceptance, all29 original fields/criteria preserved (28 NOT TESTED/one survey exclusion),0 PASS/FAIL. New tooling M02R11-VT01 recommends narrow expected unavailable-node handling with explicit identity/partial endpoint evidence, no blanket graph-error suppression, offline race/unregistered tests then separate release. No fix here. M01-SF01/startup/native10s/experimental180s/REC-01/source/frozen/truth/physical/HIL/flight/independent limits intact. Stop after local results commit for PD review; no push.
+
+## Historical M02-R10 graph repair and readiness
 
 One bounded1s exact-topic publisher-endpoint-only diagnostic (no telemetry subscription/control/service request) finds current nonabsolute pair `_CREATED_BY_BARE_DDS_APP_`/`_CREATED_BY_BARE_DDS_APP_` on odometry and camera endpoints. Raw GIDs/types/identities retained; clean diagnostic exit/reaping. This marker pair reproduces R9 absolute-namespace failure mechanism, but R9 exact raw pair was not saved and is not retrospectively fabricated. Installed rclpy forwards name/namespace; installed RMW headers and rcl graph contract validate absolute syntax and define empty namespace as root, not arbitrary relative rooting.
 
