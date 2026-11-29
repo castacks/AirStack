@@ -1,3 +1,7 @@
+# M02-R34 current checkpoint
+
+2026-11-29: one approved native diagnostic deployment/capture completed:34complete attempts,27valid double1.0/7native250msfuture timeouts; verification cleared on timeout, producing intermittent READBACK_UNVERIFIED.208events/0loss; deeper server/DDS/callback delay unresolved. Original plugin restored in105537 with unchanged config, but new original startup is STARTUP_NOT_VERIFIED/readyfalse; no retry/reset/repair. Monitor/MAVROS observable and safe sampled state; simulator/PX4/MAVROS unchanged. Offline raw-evidence replay PASS.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R34_HANDOFF.md. Prior snapshots historical.
+
 # M02-R33 current checkpoint
 
 2026-11-29: native readback observability candidate and passive collector qualified offline (29native+8collector checksPASS); full prospective plugin built/staged only in/tmp, NOT loaded. Original predicates/timeouts/fail-closed control source token projection unchanged. Exact R30/R32failed subcheck remains unlogged; separately approved native diagnostic plugin/process restart needed for proposed live capture. No generic safety repeat or recorder activation.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R33_HANDOFF.md. Prior snapshots historical.

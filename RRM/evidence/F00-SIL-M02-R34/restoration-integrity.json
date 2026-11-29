@@ -1,0 +1,28 @@
+{
+  "original_installed_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "px4_profile_sha256": "74ea843ca1949dc7244e91e8beb3cf4116f87d9587d90c518ea21f8536b2f60c",
+  "original_launch_parameters_sha256": {
+    "/tmp/launch_params_z6me9qep": "8b6c16fbc6c8b8fca6bc1459144a9c02acc46dc75710c0f405943ed0119d3082"
+  },
+  "original_environment_whitelist": "ALL_MATCH",
+  "trace_env": "ABSENT",
+  "native_pid": 105537,
+  "native_start_ticks": "156283256",
+  "native_parent_pid": "46300",
+  "process_stat": "105537 (robot_interface) S 46300 105537 105537 0 -1 4194560 13466 0 0 0 2400 451 0 0 20 0 16 0 156283256 902545408 24087 18446744073709551615 100218478764032 100218480657349 140720967882384 0 0 0 0 16781312 16386 0 0 0 17 9 0 0 0 0 0 100218481740200 100218481781176 100218693951488 140720967885431 140720967885757 140720967885757 140720967896987 0\n",
+  "source_sha256": {
+    "RRM/scripts/f00_sil_observer.py": "f0ed5ff9e12bc8d9b87ab8fc182227e5c1ba70023c36bf82c9be72083f50161a",
+    "RRM/scripts/f00_targeted_discovery.py": "40948e764700958c82103718de0ceccddaf1f6ed15b1f6f7cf878915a0173865",
+    "RRM/scripts/m02a_owned_client.py": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+    "RRM/engineering/F00-SIL-M02-R20/safety_sample_child.py": "d1227d5d2987c44d803de3433d7d493786f3f3ff9bf3db6382cf44d96a375417",
+    "simulation/isaac-sim/launch_scripts/physical_truth.py": "9b136974e4266848855b4e4c03308681e7842ffc57f75bd40b6af7fc6da0dc5a",
+    "simulation/isaac-sim/launch_scripts/pegasus_app.py": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+    "simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py": "6170c2737bf5ea3008a4c709aefa3b5e4ce4107fb3a7af1fef021de2e3bd43d5"
+  },
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "readiness_restored": false,
+  "readiness_observed": "STARTUP_NOT_VERIFIED",
+  "configuration_restored": true,
+  "supervision": "detached docker-exec native; prior ROS launch parent retained; no respawn reattachment",
+  "inspection": "Final read-only proc/file identity verification; no ROS/control/repair requests"
+}

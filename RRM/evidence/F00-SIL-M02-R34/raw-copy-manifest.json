@@ -1,0 +1,22 @@
+{
+  "robot/ros_ws/.rrm-diagnostics/M02-R34-20261129/trace.jsonl": {
+    "bytes": 98763,
+    "sha256": "b5a55d4d7bfffab4ddf92cf930026e737d648fdaf220c64e261ba188b3ad437e"
+  },
+  "robot/ros_ws/.rrm-diagnostics/M02-R34-20261129/candidate.log": {
+    "bytes": 186,
+    "sha256": "8a0f613f14d933502cccc0f6bf118341da5e4232b465990d2564e71ea943e907"
+  },
+  "robot/ros_ws/.rrm-diagnostics/M02-R34-20261129/restored.log": {
+    "bytes": 127,
+    "sha256": "0553f53e220ffbff66633342660685e80951513e8b139c7e42146ec337555595"
+  },
+  "robot/ros_ws/.rrm-diagnostics/M02-R34-20261129/candidate-exec.json": {
+    "bytes": 511,
+    "sha256": "a8ef8f29d2f4f6a8432910de2b789f783865cd249380898e9564d0389ddb2a2b"
+  },
+  "robot/ros_ws/.rrm-diagnostics/M02-R34-20261129/restored-exec.json": {
+    "bytes": 512,
+    "sha256": "27a519dac9308bfae5807bd25f8db8c783607df6118a3e48bc1288cac9d9d9f0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "airstack-robot-desktop-1",
+    "python3",
+    "-B",
+    "/tmp/rrm-r34-offline-evidence-validation/assess_capture.py",
+    "--evidence",
+    "/tmp/rrm-r34-offline-evidence-validation/evidence",
+    "--collector",
+    "/tmp/rrm-r34-offline-evidence-validation/collect_trace.py",
+    "--matrix",
+    "/tmp/rrm-r34-offline-evidence-validation/matrix.csv",
+    "--prior-matrix",
+    "/tmp/rrm-r34-offline-evidence-validation/prior-matrix.csv"
+  ],
+  "started_utc": "2026-11-29T20:55:48.493818+00:00",
+  "finished_utc": "2026-11-29T20:55:48.630626+00:00",
+  "exit_code": 0,
+  "scope": "Offline raw-evidence replay in robot container tmp; no ROS initialization or runtime mutations",
+  "timeout_s": 5
+}

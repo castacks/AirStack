@@ -1,0 +1,9 @@
+{
+  "original_scratch": "robot/ros_ws/.rrm-diagnostics/M02-R34-20261129",
+  "preserved_runtime_output": "/tmp/rrm-r34-runtime-output-20261129",
+  "method": "same-filesystem rename; open stdout/stderr inode retained; no process restart",
+  "evidence_snapshot": "raw-copy-manifest.json",
+  "native_plugin_restored": true,
+  "readiness_restored": false,
+  "automatic_retry": false
+}

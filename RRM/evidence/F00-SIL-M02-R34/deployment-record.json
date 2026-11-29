@@ -1,0 +1,401 @@
+{
+  "authorization": "M02-R34 one native diagnostic deployment and restoration",
+  "events": [
+    {
+      "kind": "prerequisites_verified",
+      "wall_ns": 1795985270230879185,
+      "monotonic_ns": 1562820794756443,
+      "original": {
+        "pid": 72465,
+        "start_ticks": "154999163",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      },
+      "ready": true
+    },
+    {
+      "kind": "native_stop_begin",
+      "wall_ns": 1795985270231249233,
+      "monotonic_ns": 1562820795125610,
+      "label": "original",
+      "identity": {
+        "pid": 72465,
+        "start_ticks": "154999163",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      },
+      "signal": "SIGINT"
+    },
+    {
+      "kind": "native_stop_complete",
+      "wall_ns": 1795985270411162837,
+      "monotonic_ns": 1562820975039684,
+      "label": "original",
+      "identity": {
+        "pid": 72465,
+        "start_ticks": "154999163",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      }
+    },
+    {
+      "kind": "native_launch_begin",
+      "wall_ns": 1795985270470178693,
+      "monotonic_ns": 1562821034055671,
+      "label": "candidate",
+      "candidate": true,
+      "source": "BACKUP='/tmp/rrm-r34-native-diagnostic-20261129'\nPREFIX='/tmp/rrm-r33-offline-20261129/plugin-install'\nLABEL='candidate'\nCANDIDATE=True\nimport json,os,time\nfrom pathlib import Path\nx=json.loads(Path(BACKUP+'/original-launch.json').read_text())\nenv=dict(os.environ);env.update(x['environment'])\nfor k in ('RRM_GUARD_TRACE','RRM_GUARD_TRACE_DELAY_S'):env.pop(k,None)\nif CANDIDATE:\n env['AMENT_PREFIX_PATH']=PREFIX+':'+env.get('AMENT_PREFIX_PATH','')\n env['LD_LIBRARY_PATH']=PREFIX+'/lib:'+env.get('LD_LIBRARY_PATH','')\n env['RRM_GUARD_TRACE']='1';env['RRM_GUARD_TRACE_DELAY_S']='0'\nfor name,v in x['params'].items():\n assert Path(name).read_text()==v['text'],'PARAMS_NOT_RESTORABLE'\nos.chdir(x['cwd'])\nout=Path(x['output_dir'])\n(out/(LABEL+'-exec.json')).write_text(json.dumps(dict(container_pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().split()[21],wall_ns=time.time_ns(),monotonic_ns=time.monotonic_ns(),argv=x['argv'],diagnostics=CANDIDATE)))\nfd=os.open(str(out/(LABEL+'.log')),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nos.dup2(fd,1);os.dup2(fd,2);os.close(fd)\nos.execve(x['argv'][0],x['argv'],env)\n"
+    },
+    {
+      "kind": "native_launch_mapped",
+      "wall_ns": 1795985270714015290,
+      "monotonic_ns": 1562821277893049,
+      "label": "candidate",
+      "identity": {
+        "pid": 105163,
+        "start_ticks": "156282107",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      },
+      "plugin": {
+        "path": "/tmp/rrm-r33-offline-20261129/plugin-install/lib/libmavros_interface.so",
+        "sha256": "fd5cf2ddc7d844529701296558d2301a0ed6c4e3020f0deca22bc526d32ba537"
+      }
+    },
+    {
+      "kind": "bounded_capture_complete",
+      "wall_ns": 1795985279418228440,
+      "monotonic_ns": 1562829982105077,
+      "collector": {
+        "output": "/root/AirStack/robot/ros_ws/.rrm-diagnostics/M02-R34-20261129/trace.jsonl",
+        "bytes": 98763,
+        "records": 283,
+        "result": {
+          "trace_completeness": "PASS",
+          "events": 208,
+          "attempt_coverage": "COMPLETE_CAPTURED_ATTEMPTS",
+          "complete_attempts": 34,
+          "unresolved_requests": [],
+          "meaning": "Wire coverage only; open boundary attempts remain unknown. Native failure codes are findings, not F00 verdicts"
+        }
+      },
+      "safety_counts": {
+        "/robot_1/interface/actuation_ready": 37,
+        "/robot_1/interface/actuation_status": 37,
+        "/robot_1/interface/mavros/extended_state": 26,
+        "/robot_1/interface/mavros/state": 5,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 23,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 22,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 22,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 22
+      }
+    },
+    {
+      "kind": "publisher_provenance_verified",
+      "wall_ns": 1795985281665233742,
+      "monotonic_ns": 1562832229111371,
+      "publisher": {
+        "node_name": "robot_interface",
+        "node_namespace": "/robot_1/interface",
+        "topic_type": "std_msgs/msg/String",
+        "endpoint_gid": [
+          1,
+          15,
+          75,
+          200,
+          204,
+          84,
+          233,
+          117,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          27,
+          3
+        ],
+        "qos": "QoSProfile(history=3, depth=0, reliability=1, durability=1, lifespan=Infinite, deadline=Infinite, liveliness=1, liveliness_lease_duration=Infinite, avoid_ros_namespace_conventions=False)"
+      },
+      "candidate": {
+        "pid": 105163,
+        "start_ticks": "156282107",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      },
+      "plugin": {
+        "path": "/tmp/rrm-r33-offline-20261129/plugin-install/lib/libmavros_interface.so",
+        "sha256": "fd5cf2ddc7d844529701296558d2301a0ed6c4e3020f0deca22bc526d32ba537"
+      }
+    },
+    {
+      "kind": "native_stop_begin",
+      "wall_ns": 1795985281666119559,
+      "monotonic_ns": 1562832229996306,
+      "label": "candidate-restoration",
+      "identity": {
+        "pid": 105163,
+        "start_ticks": "156282107",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      },
+      "signal": "SIGINT"
+    },
+    {
+      "kind": "native_stop_complete",
+      "wall_ns": 1795985281894949836,
+      "monotonic_ns": 1562832458826953,
+      "label": "candidate-restoration",
+      "identity": {
+        "pid": 105163,
+        "start_ticks": "156282107",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      }
+    },
+    {
+      "kind": "native_launch_begin",
+      "wall_ns": 1795985281951433370,
+      "monotonic_ns": 1562832515310247,
+      "label": "restored",
+      "candidate": false,
+      "source": "BACKUP='/tmp/rrm-r34-native-diagnostic-20261129'\nPREFIX='/tmp/rrm-r33-offline-20261129/plugin-install'\nLABEL='restored'\nCANDIDATE=False\nimport json,os,time\nfrom pathlib import Path\nx=json.loads(Path(BACKUP+'/original-launch.json').read_text())\nenv=dict(os.environ);env.update(x['environment'])\nfor k in ('RRM_GUARD_TRACE','RRM_GUARD_TRACE_DELAY_S'):env.pop(k,None)\nif CANDIDATE:\n env['AMENT_PREFIX_PATH']=PREFIX+':'+env.get('AMENT_PREFIX_PATH','')\n env['LD_LIBRARY_PATH']=PREFIX+'/lib:'+env.get('LD_LIBRARY_PATH','')\n env['RRM_GUARD_TRACE']='1';env['RRM_GUARD_TRACE_DELAY_S']='0'\nfor name,v in x['params'].items():\n assert Path(name).read_text()==v['text'],'PARAMS_NOT_RESTORABLE'\nos.chdir(x['cwd'])\nout=Path(x['output_dir'])\n(out/(LABEL+'-exec.json')).write_text(json.dumps(dict(container_pid=os.getpid(),start_ticks=Path('/proc/self/stat').read_text().split()[21],wall_ns=time.time_ns(),monotonic_ns=time.monotonic_ns(),argv=x['argv'],diagnostics=CANDIDATE)))\nfd=os.open(str(out/(LABEL+'.log')),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nos.dup2(fd,1);os.dup2(fd,2);os.close(fd)\nos.execve(x['argv'][0],x['argv'],env)\n"
+    },
+    {
+      "kind": "native_launch_mapped",
+      "wall_ns": 1795985282196068422,
+      "monotonic_ns": 1562832759946140,
+      "label": "restored",
+      "identity": {
+        "pid": 105537,
+        "start_ticks": "156283256",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      },
+      "plugin": {
+        "path": "/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so",
+        "sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+      }
+    },
+    {
+      "kind": "rollback_original_mapped",
+      "wall_ns": 1795985282250605948,
+      "monotonic_ns": 1562832814483777,
+      "identity": {
+        "pid": 105537,
+        "start_ticks": "156283256",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      },
+      "plugin": {
+        "path": "/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so",
+        "sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+      }
+    },
+    {
+      "kind": "rollback_state_observable",
+      "wall_ns": 1795985285150858662,
+      "monotonic_ns": 1562835714735810,
+      "identity": {
+        "pid": 105537,
+        "start_ticks": "156283256",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "clock_namespace": "time:[4026534827]"
+      },
+      "counts": {
+        "/robot_1/interface/actuation_ready": 10,
+        "/robot_1/interface/actuation_status": 10,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 7,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 7,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 7,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 7,
+        "/robot_1/interface/mavros/extended_state": 3,
+        "/robot_1/interface/mavros/state": 1
+      },
+      "missing_topics": [],
+      "stop_reasons": [],
+      "ready": {
+        "topic": "/robot_1/interface/actuation_ready",
+        "type": "std_msgs/msg/Bool",
+        "message": {
+          "data": false
+        },
+        "receipt_wall_ns": 1795985284755334535,
+        "receipt_monotonic_ns": 1562835319211643,
+        "metadata": {
+          "publisher_gid_hex": null,
+          "publisher_gid_status": "UNAVAILABLE",
+          "publisher_gid_reason": "missing_or_null",
+          "metadata_unavailable": [
+            "publisher_gid"
+          ],
+          "metadata_issues": {
+            "publisher_gid": "missing_or_null"
+          },
+          "middleware_source_ns": 1795985284754823654,
+          "middleware_received_ns": 1795985284754952117
+        }
+      },
+      "status": {
+        "topic": "/robot_1/interface/actuation_status",
+        "type": "std_msgs/msg/String",
+        "message": {
+          "data": "STARTUP_NOT_VERIFIED"
+        },
+        "receipt_wall_ns": 1795985284755590992,
+        "receipt_monotonic_ns": 1562835319467029,
+        "metadata": {
+          "publisher_gid_hex": null,
+          "publisher_gid_status": "UNAVAILABLE",
+          "publisher_gid_reason": "missing_or_null",
+          "metadata_unavailable": [
+            "publisher_gid"
+          ],
+          "metadata_issues": {
+            "publisher_gid": "missing_or_null"
+          },
+          "middleware_source_ns": 1795985284754905648,
+          "middleware_received_ns": 1795985284754977126
+        }
+      }
+    },
+    {
+      "kind": "rollback_complete",
+      "wall_ns": 1795985285151411908,
+      "monotonic_ns": 1562835715288244,
+      "original_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+      "prior_private_state_restored": false
+    }
+  ]
+}

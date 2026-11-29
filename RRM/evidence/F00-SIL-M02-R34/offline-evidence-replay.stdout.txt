@@ -1,0 +1,20 @@
+{
+  "result": "PASS_OFFLINE_EVIDENCE_REPLAY",
+  "trace": {
+    "trace_completeness": "PASS",
+    "events": 208,
+    "attempt_coverage": "COMPLETE_CAPTURED_ATTEMPTS",
+    "complete_attempts": 34,
+    "unresolved_requests": [],
+    "meaning": "Wire coverage only; open boundary attempts remain unknown. Native failure codes are findings, not F00 verdicts"
+  },
+  "valid": 27,
+  "timeouts": 7,
+  "diagnostic_events": 208,
+  "diagnostic_losses": 0,
+  "restoration_binary": "VERIFIED_ORIGINAL",
+  "restoration_readiness": "NOT_READY_STARTUP_NOT_VERIFIED",
+  "historical_failure_subtype": "UNPROVEN",
+  "original_requirement_pass": 0,
+  "original_requirement_fail": 0
+}

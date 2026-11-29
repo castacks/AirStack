@@ -1,0 +1,51 @@
+{
+  "host_pid": 72465,
+  "container_pid": 19636,
+  "start_ticks": "154999163",
+  "argv": [
+    "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+    "--ros-args",
+    "-r",
+    "__ns:=/robot_1/interface",
+    "-p",
+    "use_sim_time:=True",
+    "--params-file",
+    "/tmp/launch_params_z6me9qep",
+    "-r",
+    "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+    "-r",
+    "reset_integrators:=/robot_1/control/reset_integrators"
+  ],
+  "environment": {
+    "ROS_VERSION": "2",
+    "ROS_PYTHON_VERSION": "3",
+    "FASTRTPS_DEFAULT_PROFILES_FILE": "/root/AirStack/robot/ros_ws/src/fastdds.xml",
+    "ROS_DOMAIN_ID": "1",
+    "HOME": "/root",
+    "LANG": "en_US.UTF-8",
+    "AMENT_PREFIX_PATH": "/root/AirStack/robot/ros_ws/install/rviz_tasks_panel:/root/AirStack/robot/ros_ws/install/waypoint_rviz2_plugin:/root/AirStack/robot/ros_ws/install/vdb_mapping_ros2:/root/AirStack/robot/ros_ws/install/vdb_mapping_interfaces:/root/AirStack/robot/ros_ws/install/droan_local_planner:/root/AirStack/robot/ros_ws/install/trajectory_controller:/root/AirStack/robot/ros_ws/install/takeoff_landing_planner:/root/AirStack/robot/ros_ws/install/droan_gl:/root/AirStack/robot/ros_ws/install/disparity_graph_cost_map:/root/AirStack/robot/ros_ws/install/cost_map_interface:/root/AirStack/robot/ros_ws/install/trajectory_library:/root/AirStack/robot/ros_ws/install/random_walk_planner:/root/AirStack/robot/ros_ws/install/task_msgs:/root/AirStack/robot/ros_ws/install/rviz_polygon_selection_tool:/root/AirStack/robot/ros_ws/install/rqt_py_template:/root/AirStack/robot/ros_ws/install/mavros_interface:/root/AirStack/robot/ros_ws/install/robot_interface:/root/AirStack/robot/ros_ws/install/robot_descriptions:/root/AirStack/robot/ros_ws/install/pid_controller:/root/AirStack/robot/ros_ws/install/pid_controller_msgs:/root/AirStack/robot/ros_ws/install/perception_bringup:/root/AirStack/robot/ros_ws/install/mav_comm:/root/AirStack/robot/ros_ws/install/mav_system_msgs:/root/AirStack/robot/ros_ws/install/mav_state_machine_msgs:/root/AirStack/robot/ros_ws/install/mav_planning_msgs:/root/AirStack/robot/ros_ws/install/mav_msgs:/root/AirStack/robot/ros_ws/install/logging_bringup:/root/AirStack/robot/ros_ws/install/lidar_point_cloud_filter:/root/AirStack/robot/ros_ws/install/interface_bringup:/root/AirStack/robot/ros_ws/install/global_bringup:/root/AirStack/robot/ros_ws/install/exploration_planner:/root/AirStack/robot/ros_ws/install/drone_safety_monitor:/root/AirStack/robot/ros_ws/install/disparity_graph:/root/AirStack/robot/ros_ws/install/disparity_expansion:/root/AirStack/robot/ros_ws/install/desktop_bringup:/root/AirStack/robot/ros_ws/install/autonomy_bringup:/root/AirStack/robot/ros_ws/install/coordination_bringup:/root/AirStack/robot/ros_ws/install/coordination_msgs:/root/AirStack/robot/ros_ws/install/behavior_tree_msgs:/root/AirStack/robot/ros_ws/install/bag_record_pid:/root/AirStack/robot/ros_ws/install/airstack_common:/root/AirStack/robot/ros_ws/install/airstack_msgs:/opt/airstack/stereo_image_proc:/opt/ros/jazzy",
+    "CMAKE_PREFIX_PATH": "/root/AirStack/robot/ros_ws/install/rviz_tasks_panel:/root/AirStack/robot/ros_ws/install/waypoint_rviz2_plugin:/root/AirStack/robot/ros_ws/install/vdb_mapping_ros2:/root/AirStack/robot/ros_ws/install/vdb_mapping_interfaces:/root/AirStack/robot/ros_ws/install/vdb_mapping:/root/AirStack/robot/ros_ws/install/droan_local_planner:/root/AirStack/robot/ros_ws/install/trajectory_controller:/root/AirStack/robot/ros_ws/install/takeoff_landing_planner:/root/AirStack/robot/ros_ws/install/droan_gl:/root/AirStack/robot/ros_ws/install/disparity_graph_cost_map:/root/AirStack/robot/ros_ws/install/cost_map_interface:/root/AirStack/robot/ros_ws/install/trajectory_library:/root/AirStack/robot/ros_ws/install/random_walk_planner:/root/AirStack/robot/ros_ws/install/task_msgs:/root/AirStack/robot/ros_ws/install/rviz_polygon_selection_tool:/root/AirStack/robot/ros_ws/install/mavros_interface:/root/AirStack/robot/ros_ws/install/robot_interface:/root/AirStack/robot/ros_ws/install/robot_descriptions:/root/AirStack/robot/ros_ws/install/pid_controller:/root/AirStack/robot/ros_ws/install/pid_controller_msgs:/root/AirStack/robot/ros_ws/install/perception_bringup:/root/AirStack/robot/ros_ws/install/mav_comm:/root/AirStack/robot/ros_ws/install/mav_system_msgs:/root/AirStack/robot/ros_ws/install/mav_state_machine_msgs:/root/AirStack/robot/ros_ws/install/mav_planning_msgs:/root/AirStack/robot/ros_ws/install/mav_msgs:/root/AirStack/robot/ros_ws/install/logging_bringup:/root/AirStack/robot/ros_ws/install/interface_bringup:/root/AirStack/robot/ros_ws/install/global_bringup:/root/AirStack/robot/ros_ws/install/exploration_planner:/root/AirStack/robot/ros_ws/install/drone_safety_monitor:/root/AirStack/robot/ros_ws/install/disparity_graph:/root/AirStack/robot/ros_ws/install/disparity_expansion:/root/AirStack/robot/ros_ws/install/desktop_bringup:/root/AirStack/robot/ros_ws/install/autonomy_bringup:/root/AirStack/robot/ros_ws/install/coordination_msgs:/root/AirStack/robot/ros_ws/install/behavior_tree_msgs:/root/AirStack/robot/ros_ws/install/airstack_common:/root/AirStack/robot/ros_ws/install/airstack_msgs:/opt/airstack/stereo_image_proc:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor",
+    "ROS_AUTOMATIC_DISCOVERY_RANGE": "SUBNET",
+    "COLCON_PREFIX_PATH": "/root/AirStack/robot/ros_ws/install:/opt/airstack/stereo_image_proc:/opt/ros/jazzy",
+    "CMAKE_MODULE_PATH": "/root/AirStack/robot/ros_ws/install/vdb_mapping/lib/cmake/vdb_mapping",
+    "PYTHONPATH": "/root/AirStack/robot/ros_ws/install/vdb_mapping_interfaces/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/task_msgs/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/rviz_polygon_selection_tool/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/build/rqt_py_template/src:/root/AirStack/robot/ros_ws/install/rqt_py_template/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/pid_controller_msgs/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/mav_system_msgs/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/mav_state_machine_msgs/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/mav_planning_msgs/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/mav_msgs/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/build/lidar_point_cloud_filter:/root/AirStack/robot/ros_ws/install/lidar_point_cloud_filter/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/build/coordination_bringup:/root/AirStack/robot/ros_ws/install/coordination_bringup/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/coordination_msgs/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/behavior_tree_msgs/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/build/bag_record_pid:/root/AirStack/robot/ros_ws/install/bag_record_pid/lib/python3.12/site-packages:/root/AirStack/robot/ros_ws/install/airstack_msgs/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/local/lib/python3.12/dist-packages:/opt/ros/jazzy/lib/python3.12/site-packages",
+    "RCUTILS_COLORIZED_OUTPUT": "1",
+    "LD_LIBRARY_PATH": "/root/AirStack/robot/ros_ws/install/rviz_tasks_panel/lib:/root/AirStack/robot/ros_ws/install/waypoint_rviz2_plugin/lib:/root/AirStack/robot/ros_ws/install/vdb_mapping_ros2/lib:/root/AirStack/robot/ros_ws/install/vdb_mapping_interfaces/lib:/root/AirStack/robot/ros_ws/install/disparity_graph_cost_map/lib:/root/AirStack/robot/ros_ws/install/cost_map_interface/lib:/root/AirStack/robot/ros_ws/install/trajectory_library/lib:/root/AirStack/robot/ros_ws/install/task_msgs/lib:/root/AirStack/robot/ros_ws/install/rviz_polygon_selection_tool/lib:/root/AirStack/robot/ros_ws/install/mavros_interface/lib:/root/AirStack/robot/ros_ws/install/robot_interface/lib:/root/AirStack/robot/ros_ws/install/pid_controller_msgs/lib:/root/AirStack/robot/ros_ws/install/mav_system_msgs/lib:/root/AirStack/robot/ros_ws/install/mav_state_machine_msgs/lib:/root/AirStack/robot/ros_ws/install/mav_planning_msgs/lib:/root/AirStack/robot/ros_ws/install/mav_msgs/lib:/root/AirStack/robot/ros_ws/install/disparity_graph/lib:/root/AirStack/robot/ros_ws/install/coordination_msgs/lib:/root/AirStack/robot/ros_ws/install/behavior_tree_msgs/lib:/root/AirStack/robot/ros_ws/install/airstack_common/lib:/root/AirStack/robot/ros_ws/install/airstack_msgs/lib:/opt/airstack/stereo_image_proc/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/lib",
+    "PATH": "/root/AirStack/robot/ros_ws/install/coordination_bringup/bin:/opt/ros/jazzy/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONWARNINGS": "ignore:easy_install command is deprecated,ignore:setup.py install is deprecated",
+    "ROS_DISTRO": "jazzy",
+    "ROBOT_NAME": "robot_1"
+  },
+  "environment_scope": "ROS/DDS/linker/runtime whitelist only; no credentials",
+  "cwd": "/root/AirStack/robot/ros_ws",
+  "params": {
+    "/tmp/launch_params_z6me9qep": {
+      "text": "/**:\n  ros__parameters:\n    do_global_pose_command: false\n    interface: mavros_interface::MAVROSInterface\n    is_ardupilot: false\n    post_takeoff_command_delay_time: 10.0\n",
+      "sha256": "8b6c16fbc6c8b8fca6bc1459144a9c02acc46dc75710c0f405943ed0119d3082"
+    }
+  },
+  "original_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "candidate_plugin_sha256": "fd5cf2ddc7d844529701296558d2301a0ed6c4e3020f0deca22bc526d32ba537",
+  "backup_dir": "/tmp/rrm-r34-native-diagnostic-20261129",
+  "output_dir": "/root/AirStack/robot/ros_ws/.rrm-diagnostics/M02-R34-20261129"
+}

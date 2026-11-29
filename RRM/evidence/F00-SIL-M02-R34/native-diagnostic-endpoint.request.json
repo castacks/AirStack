@@ -1,0 +1,4 @@
+{
+  "source": "import time,json,rclpy\nrclpy.init(args=[]);n=rclpy.create_node('rrm_r34_endpoint',enable_rosout=False,start_parameter_services=False,use_global_arguments=False)\ntopic='/robot_1/interface/actuation_readback_diagnostic';end=time.monotonic()+1.5\nwhile time.monotonic()<end:rclpy.spin_once(n,timeout_sec=.025)\nrows=[dict(node_name=p.node_name,node_namespace=p.node_namespace,topic_type=p.topic_type,endpoint_gid=list(p.endpoint_gid),qos=str(p.qos_profile)) for p in n.get_publishers_info_by_topic(topic)]\nprint(json.dumps(dict(topic=topic,publishers=rows,wall_ns=time.time_ns(),monotonic_ns=time.monotonic_ns())))\nn.destroy_node();rclpy.shutdown()\n",
+  "deadline_s": 10
+}
