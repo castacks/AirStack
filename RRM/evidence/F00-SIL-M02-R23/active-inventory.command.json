@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "list",
+    "--pool",
+    "airstack",
+    "--status",
+    "RUNNING",
+    "PENDING",
+    "WAITING",
+    "--count",
+    "100",
+    "--order",
+    "desc",
+    "--format-type",
+    "json"
+  ],
+  "config_directory": "/osmo/login/config",
+  "started_utc": "2026-11-29T18:15:52.509889+00:00",
+  "finished_utc": "2026-11-29T18:15:53.567413+00:00",
+  "exit_code": 0,
+  "timeout_s": 20,
+  "stdout_bytes": 829,
+  "stderr_bytes": 0,
+  "stdout_sha256": "b04a224fcfe3b076aeca37b13244615eafb0cf2778455d4471972ef4109913f8",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

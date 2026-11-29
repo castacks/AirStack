@@ -1,3 +1,7 @@
+# M02-R23 current checkpoint
+
+2026-11-29: authenticated running replacement -5/workspace found and pod-associated. Basic source/Jazzy/domain/FCU/Isaac/guard fingerprints match; robot image changed and full compatibility remains unverified. No verification telemetry collected pending image/configuration delta assessment. 0 PASS / 0 FAIL / 28 blocked-not-tested / 1 exclusion. See handoffs/F00_SIL_M02_R23_HANDOFF.md. Earlier snapshots below are historical.
+
 # M02-R22 current checkpoint
 
 2026-11-29: authenticated OSMO query confirms selected workflow/task FAILED_CANCELED; exact unavailable-target stop under R22 Task 1. No new telemetry or requirement verdict; 0 PASS / 0 FAIL / 28 blocked-not-tested / 1 exclusion. See handoffs/F00_SIL_M02_R22_HANDOFF.md and engineering/F00-SIL-M02-R22/M02R22_VERIFICATION_PROGRESS.md. Earlier snapshots below are historical.

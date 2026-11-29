@@ -1,0 +1,13 @@
+{
+  "original_rows_preserved": 29,
+  "source_hashes_match": 7,
+  "authenticated_pod_match": true,
+  "metadata_children_cleanup": "PASS",
+  "prior_tracked_files_except_status": "UNCHANGED",
+  "telemetry_sessions": 0,
+  "compatibility": "PARTIAL_ROBOT_IMAGE_DELTA_UNRESOLVED",
+  "pass_count": 0,
+  "fail_count": 0,
+  "blocked_not_tested": 28,
+  "exclusion": 1
+}
