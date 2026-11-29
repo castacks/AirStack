@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "query",
+    "airstack-live-replan-ore-proj-one-gpu-5",
+    "--verbose",
+    "--format-type",
+    "json"
+  ],
+  "config_directory": "/osmo/login/config",
+  "started_utc": "2026-11-29T19:58:13.043105+00:00",
+  "finished_utc": "2026-11-29T19:58:14.862629+00:00",
+  "exit_code": 0,
+  "timeout_s": 20,
+  "stdout_bytes": 3040,
+  "stderr_bytes": 0,
+  "stdout_sha256": "bf23d2d74e77481e46d6632389de886b70f88e3f4f9f972070dd4d3a9fbde9d3",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "R31 bounded read-only diagnosis; only exact GetParameters requests where present, no Set/control/repair requests; see executed source"
+}

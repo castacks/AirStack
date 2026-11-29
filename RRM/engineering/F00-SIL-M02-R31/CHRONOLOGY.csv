@@ -1,0 +1,18 @@
+event,timestamp,clock,evidence
+old simulator interrupt,1795981300367464024,host Unix wall ns,RRM/evidence/F00-SIL-M02-R30/stop-simulator.json
+instrumented startup request,1795981332818060609,host Unix wall ns,RRM/evidence/F00-SIL-M02-R30/start-simulator.json
+rollback source restoration,1795981398282289362,host Unix wall ns,RRM/evidence/F00-SIL-M02-R30/rollback.json
+original startup restoration request,1795981412129603000,host Unix wall ns,RRM/evidence/F00-SIL-M02-R30/rollback.json
+R30 first /robot_1/interface/actuation_status {'data': 'READY'},1795981378546061220,host Unix wall ns,R30/post-startup-admission.stdout.txt
+R30 last /robot_1/interface/actuation_status {'data': 'READBACK_UNVERIFIED'},1795981379487444559,host Unix wall ns,R30/post-startup-admission.stdout.txt
+R30 first /robot_1/interface/actuation_ready {'data': True},1795981378545829891,host Unix wall ns,R30/post-startup-admission.stdout.txt
+R30 last /robot_1/interface/actuation_ready {'data': False},1795981379486741458,host Unix wall ns,R30/post-startup-admission.stdout.txt
+"[INFO] [1795972445.115277914] [robot_1.interface.mavros]: CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot",1795972445.115277914,ROS producer log epoch seconds,R31/logs-zombies-config.stdout.txt /root/.ros/log/mavros_node_19635_1795972441106.log
+"[WARN] [1795981309.169403216] [robot_1.interface.mavros]: CON: Lost connection, HEARTBEAT timed out.",1795981309.169403216,ROS producer log epoch seconds,R31/logs-zombies-config.stdout.txt /root/.ros/log/mavros_node_19635_1795972441106.log
+"[INFO] [1795981358.170696114] [robot_1.interface.mavros]: CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot",1795981358.170696114,ROS producer log epoch seconds,R31/logs-zombies-config.stdout.txt /root/.ros/log/mavros_node_19635_1795972441106.log
+"[WARN] [1795981408.059729741] [robot_1.interface.mavros]: CON: Lost connection, HEARTBEAT timed out.",1795981408.059729741,ROS producer log epoch seconds,R31/logs-zombies-config.stdout.txt /root/.ros/log/mavros_node_19635_1795972441106.log
+"[INFO] [1795981437.113777389] [robot_1.interface.mavros]: CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot",1795981437.113777389,ROS producer log epoch seconds,R31/logs-zombies-config.stdout.txt /root/.ros/log/mavros_node_19635_1795972441106.log
+[INFO] [1795972445.146507886] [robot_1.interface.robot_interface]: PX4 actuation startup: VERIFIED,1795972445.146507886,ROS producer log epoch seconds,R31/logs-zombies-config.stdout.txt /root/.ros/log/robot_interface_node_19636_1795972441114.log
+R31 first READY,1795982312542603738,host Unix wall ns,R31/current-state.stdout.txt
+R31 last READY,1795982312744562377,host Unix wall ns,R31/current-state.stdout.txt
+R31 exact typed thrust_scaling response,1795982337213752713,host Unix wall ns,R31/readback-query.stdout.txt

@@ -1,0 +1,25 @@
+{
+  "current_guard": "READY",
+  "typed_thrust_scaling": 1.0,
+  "parameter_type": 3,
+  "observed_get_response_s": 0.234871208,
+  "guard_response_budget_s": 0.25,
+  "current_parameter_mismatch": false,
+  "terminal_latch_for_R30_state": false,
+  "same_processes": [
+    {
+      "comm": "robot_interface",
+      "pid": 72465,
+      "start_ticks": "154999163",
+      "same_as_r30": true
+    },
+    {
+      "comm": "mavros_node",
+      "pid": 72464,
+      "start_ticks": "154999163",
+      "same_as_r30": true
+    }
+  ],
+  "read_only_get_requests": 2,
+  "remaining_dependency": "R30 native per-attempt readback outcome and verified_at age were not logged; subtype cannot be retrospectively distinguished"
+}

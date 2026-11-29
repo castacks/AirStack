@@ -1,3 +1,7 @@
+# M02-R31 current checkpoint
+
+2026-11-29: current READY/healthy/connected-disarmed-ON_GROUND; exactGetthrust_scalingdouble1.0 within250ms, same native/MAVROSprocesses. R30READBACK_UNVERIFIED was nonterminal readback-validity/freshness loss; exact internal failure subtype unlogged. No repair justified now. OldSITLzombiesnonexecuting/0FDs/parentalive; activeinstance distinct.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R31_HANDOFF.md. Earlier snapshots historical.
+
 # M02-R30 current checkpoint
 
 2026-11-29: exact recorder integration deployed/selected simulator restarted, but mandatory READY admission failed (READBACK_UNVERIFIED) before capture. No truth journal/request; stationary recorder NOT QUALIFIED. Original source/empty-truth startup restored; new simulator/PX4 running, READY not retested. Two retired SITL zombies disclosed.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R30_HANDOFF.md. Earlier snapshots historical.

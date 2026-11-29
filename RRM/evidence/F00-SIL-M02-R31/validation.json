@@ -1,0 +1,15 @@
+{
+  "checked_utc": "2026-11-29T20:01:37.623256+00:00",
+  "rows_preserved": 29,
+  "same_native_and_mavros_start_ticks": true,
+  "typed_value": 1.0,
+  "parameter_type": 3,
+  "exact_get_requests": 2,
+  "guard_current": "READY",
+  "diagnostic_cleanup": "ALL_PASS",
+  "parameter_writes": 0,
+  "process_signals": 0,
+  "restarts": 0,
+  "operational_changes": 0,
+  "roadmap_edit_untouched": true
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "RRM/scripts/m02a_owned_client.py"
+  ],
+  "started_utc": "2026-11-29T19:59:28.927284+00:00",
+  "finished_utc": "2026-11-29T19:59:29.048082+00:00",
+  "outer_exit_code": 0,
+  "outer_timeout_s": 16,
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "source_sha256": "beac089e0394f2c6223dbae97dae4b589b5bf170b7640226cb6cbd0c207defd8",
+  "scope": "R31 bounded read-only diagnosis; only exact GetParameters requests where present, no Set/control/repair requests; see executed source"
+}
