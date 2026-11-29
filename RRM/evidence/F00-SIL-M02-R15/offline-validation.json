@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-11-29T04:58:13.752934+00:00",
+  "baseline": "1b752ab0394789e072217d702ccfcebc03f21599",
+  "tests": 86,
+  "failures": 0,
+  "scope": "Offline checks and one stopped metadata inspection; no telemetry capture or retry",
+  "checks": {
+    "protected_paths": 1871,
+    "prior_tracked_content_except_authorized_status": "UNCHANGED",
+    "all29_requirement_fields": "PRESERVED",
+    "seven_untracked": "PRESERVED_UNTRACKED",
+    "observer_supervisor_safety_limits": "UNCHANGED",
+    "diagnostic_attempts": 3,
+    "graph_attempts": 1,
+    "graph_result": "TARGET_ASSERTION_BEFORE_ROS_IMPORT",
+    "all_diagnostic_cleanup": "PASS",
+    "telemetry_captures": 0,
+    "disabled_packages": "UNRELEASED",
+    "source_and_syntax": "PASS"
+  },
+  "gate": "BLOCKED_ACTIVE_TRUTH_UNVERIFIED_AFTER_CLIENT_CONTEXT_FAILURE"
+}

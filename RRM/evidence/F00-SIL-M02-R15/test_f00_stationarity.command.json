@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_stationarity.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T04:55:44.987855+00:00",
+  "finished_utc": "2026-11-29T04:55:45.032853+00:00",
+  "exit_code": 0,
+  "baseline": "1b752ab0394789e072217d702ccfcebc03f21599",
+  "scope": "Offline synthetic pairing/fake ROS and owned disposable supervisor fixture processes only; no SUT query",
+  "test_sha256": "f6765d3eee657dcb38bde18df75e935ed8d11bd7ff66f16001d98fc6733d21ce"
+}

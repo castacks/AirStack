@@ -1,0 +1,9 @@
+{
+  "RRM/engineering/F00-STARTUP-M04B-2/DESIGN_SPEC.md": "d5c6e77e117914e6501d28cfad1b1bda03504da8624ece1d33e046cf0357341d",
+  "RRM/evidence/F00-STARTUP-M04B-2/osmo-workflow-help.command.json": "c4f62db85d24d97d13f695166fe14e1d2ea0fd5ee5e8f154ccbeb392df9b1617",
+  "RRM/evidence/F00-STARTUP-M04B-2/osmo-workflow-help.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "RRM/evidence/F00-STARTUP-M04B-2/osmo-workflow-help.stdout.txt": "613498022f1205b6f70038d9b310cc2b231df2495069e8fe47c86c104a4dd887",
+  "RRM/evidence/F00-STARTUP-M04B-2/workflow-list.command.json": "3a9363fc4c4f07b7c6e34a01d3369cd7fb4894590013a2dc28565dff86d49a8e",
+  "RRM/evidence/F00-STARTUP-M04B-2/workflow-list.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "RRM/evidence/F00-STARTUP-M04B-2/workflow-list.stdout.txt": "fe727be1ecc25b247450977711e79e74ef38fb9c580b817b6ffb7268a607a169"
+}

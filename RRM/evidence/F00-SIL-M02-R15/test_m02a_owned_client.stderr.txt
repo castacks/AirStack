@@ -1,0 +1,12 @@
+test_child_error_does_not_become_capture_success (test_m02a_owned_client.OwnedClientTests.test_child_error_does_not_become_capture_success) ... ok
+test_failed_cleanup_check_is_not_success (test_m02a_owned_client.OwnedClientTests.test_failed_cleanup_check_is_not_success) ... ok
+test_interrupted_observation (test_m02a_owned_client.OwnedClientTests.test_interrupted_observation) ... ok
+test_invalid_deadline_never_starts_child (test_m02a_owned_client.OwnedClientTests.test_invalid_deadline_never_starts_child) ... ok
+test_normal_completion (test_m02a_owned_client.OwnedClientTests.test_normal_completion) ... ok
+test_overflow_is_failure_and_still_reaped (test_m02a_owned_client.OwnedClientTests.test_overflow_is_failure_and_still_reaped) ... ok
+test_timeout_escalation_owned_group_only (test_m02a_owned_client.OwnedClientTests.test_timeout_escalation_owned_group_only) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.954s
+
+OK

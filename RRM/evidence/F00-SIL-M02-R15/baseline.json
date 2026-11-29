@@ -1,0 +1,6 @@
+{
+  "baseline": "1b752ab0394789e072217d702ccfcebc03f21599",
+  "branch": "ore_proj",
+  "host": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "scope": "Bounded passive files/process/ROS graph metadata only; no telemetry subscriptions"
+}

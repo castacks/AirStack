@@ -1,0 +1,6 @@
+test_installed_executor_forwards_dictionary_without_gid (test_f00_callback_contract.InstalledCallbackContractTests.test_installed_executor_forwards_dictionary_without_gid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

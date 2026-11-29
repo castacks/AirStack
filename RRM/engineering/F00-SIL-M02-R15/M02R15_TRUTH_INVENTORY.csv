@@ -1,0 +1,7 @@
+source,classification,evidence,frame,clock,availability_limitation
+SIM-PHYSX,SOURCE_CANDIDATE_UNVERIFIED_EXTERNAL_ACCESS,vehicle.py reads rigid-body pose and inertial velocity,world/ENU source; verify actual prim/scale/body offset,physics step; effective source/time mapping unverified,No live values requested
+FILE-TRUTH,SOURCE_DISABLED_IN_OBSERVED_ENVIRONMENT,ISAAC38162 env ISAAC_SIM_TRUTH_DIR empty; source requires nonempty and enabled request,rigid body world plus source vehicle path,sim_time_s/wall/steady/backend fields in source,No active exact-run file identified; loaded initialization not directly observed
+ROS-TRUTH,UNVERIFIED_DISCOVERY_BLOCKED,ROS2Backend source has configurable state publishers; PX4 chain does not guarantee instantiation,map world / body source labels,node clock; need actual use_sim_time/epoch mapping,TARGET failure before ROS import; not publisher absence
+PX4-ESTIMATE,NOT_INDEPENDENT_TRUTH,vehicle_local_position / MAVROS local_position/odom,estimator frame and reset association required,PX4 boot/ROS clock association required,No R15 telemetry/log read
+CONVERTED-ODOM,NOT_INDEPENDENT_TRUTH,conversion default input MAVROS odometry; R13 sample preserved,map/base_link labels not registration,source header and middleware/receipt domains differ,No fresh R15 sample
+GROUND-STATE,UNVERIFIED,MAVROS armed/landed plus independent ground/contact needed,ground height/AGL not established,fresh same-run associations needed,No R15 telemetry

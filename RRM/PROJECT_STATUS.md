@@ -1,15 +1,17 @@
 # RRM project status
 
-Status snapshot: 2026-11-29 UTC; author Codex. M02-R14 offline interpretation complete: R13 motion vs estimator error remains INCONCLUSIVE; no contemporaneous independent truth/registered uncertainty. Proposed conditional stationarity criterion and synthetic tests do not alter strict observer policy or release another observation. See RRM/engineering/F00-SIL-M02-R14/M02R14_STATIONARITY_ASSESSMENT.md. R13 historical result follows. M02-R13 single released corrected-R12 observation attempted from parentd6d6015584a746d40116b09fa1fa12c2510cd2f9. Intended MOTION_UNRESOLVED safety stop on first odometry-reported nonzero linear velocity; child10/cleanupPASS/reaped/proc/group absent. Recorder elapsed0.21070130006410182s;3569 bytes/4 records/1 message and explicit end. No exception/retry/additional runtime query after harvest; discovery trigger not reached. Actual simulator motion vs estimator noise/bias unresolved; no original PASS/FAIL or F00 defect inferred. All29/protected/history/seven unrelated files preserved.
+Status snapshot: 2026-11-29 UTC; author Codex. M02-R15 selected runtime identities verified; Isaac process has empty ISAAC_SIM_TRUTH_DIR. Active independent truth remains UNVERIFIED: one metadata-only client failed TARGET before ROS import, child1/cleanupPASS/reaped/group absent, no retry or telemetry. Corrected diagnostic-only environment prepared disabled.86 offline tests PASS; no operational source/safety-policy change or original requirement verdict. See RRM/engineering/F00-SIL-M02-R15/M02R15_TRUTH_READINESS.md.
+
+Historical R14 snapshot retained: Status snapshot: 2026-11-29 UTC; author Codex. M02-R14 offline interpretation complete: R13 motion vs estimator error remains INCONCLUSIVE; no contemporaneous independent truth/registered uncertainty. Proposed conditional stationarity criterion and synthetic tests do not alter strict observer policy or release another observation. See RRM/engineering/F00-SIL-M02-R14/M02R14_STATIONARITY_ASSESSMENT.md. R13 historical result follows. M02-R13 single released corrected-R12 observation attempted from parentd6d6015584a746d40116b09fa1fa12c2510cd2f9. Intended MOTION_UNRESOLVED safety stop on first odometry-reported nonzero linear velocity; child10/cleanupPASS/reaped/proc/group absent. Recorder elapsed0.21070130006410182s;3569 bytes/4 records/1 message and explicit end. No exception/retry/additional runtime query after harvest; discovery trigger not reached. Actual simulator motion vs estimator noise/bias unresolved; no original PASS/FAIL or F00 defect inferred. All29/protected/history/seven unrelated files preserved.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | Existing F00 implementation and its conditionally designated AirStack SUT; original frozen F00 remains CLOSED / FROZEN / QUALIFICATION BLOCKED; successor qualification and historical equivalence unestablished |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02 — R14 offline stationarity proposal; independent truth and numerical contract BLOCKED, no full8s/SIL acceptance |
-| Current gate | Resolve estimator motion/stationarity admission with registered source/truth evidence and PD-approved criterion; no tolerance invented or gate bypass |
-| Last completed milestone | R14 offline assessment and72 passing tests in containing commit; R13 safety-stopped observation retained; no full SIL qualification |
-| Last local commit (full SHA verified at snapshot preparation) | 72c4e98ea3166f937e63cba6513471223f8321b0 (R14 parent; completion is containing commit) |
+| Current milestone | M02 — R15 passive truth-source investigation blocked at diagnostic target context; no full8s observation or acceptance |
+| Current gate | PD review one corrected disabled metadata-only probe with explicit diagnostic domain/name; independent active truth/frame/time/uncertainty unverified; strict observer motion policy unchanged |
+| Last completed milestone | R15 offline inventory/paired proposal and86 tests in containing commit; live graph inventory incomplete; R13 partial observation preserved |
+| Last local commit (full SHA verified at snapshot preparation) | 1b752ab0394789e072217d702ccfcebc03f21599 (R15 parent; completion is containing commit) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,9 +21,9 @@ Status snapshot: 2026-11-29 UTC; author Codex. M02-R14 offline interpretation co
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; R14 offline analysis/tests/criterion and preserved R13 evidence; local commit only |
+| Remote synchronization | No push/fetch/remote changes; R15 evidence, offline tests and disabled proposals committed locally only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | R14 source/evidence review and72 offline tests passed; independent rigid-body truth and calibrated uncertainty not established; strict observer remains unchanged; no live query/repeat |
+| Current engineering activity | Selected running robot/Isaac/PX4 identities and empty truth env verified; metadata client stopped before ROS import; disabled corrected discovery/paired proposal only |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | CFG-F00-M02-OBS-01 identifies unchanged existing prospective SUT. Accepted M04A candidate is separate CFG-F00-M02-START-01, not deployed. Current preparation grants no protected change/build/start; experimental180s/native10s limits unchanged |

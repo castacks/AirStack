@@ -1,0 +1,54 @@
+{
+  "schema": "rrm-f00-truth-pairing-proposal/v1",
+  "released": false,
+  "execution_authorized": false,
+  "status": "BLOCKED_NO_VERIFIED_ACTIVE_TRUTH_SOURCE",
+  "run_id": "M02-R15-PAIRED-PREPARATION-ONLY",
+  "truth": {
+    "topic": null,
+    "type": null,
+    "file_path": null,
+    "producer": null,
+    "vehicle_prim": null,
+    "frame": null,
+    "clock_domain": null,
+    "independent_of_px4": null
+  },
+  "odom_topics": [
+    "/robot_1/interface/mavros/local_position/odom",
+    "/robot_1/odometry_conversion/odometry"
+  ],
+  "state_topics": [
+    "/robot_1/interface/mavros/state",
+    "/robot_1/interface/mavros/extended_state"
+  ],
+  "clock_topics": [
+    "/clock"
+  ],
+  "tf_topics": [
+    "/tf",
+    "/tf_static"
+  ],
+  "duration_s": 8,
+  "limit_bytes": 4194304,
+  "supervisor_deadline_s": 12,
+  "outer_timeout_s": 16,
+  "contract": {
+    "max_displacement_m": null,
+    "max_speed_m_s": null,
+    "position_uncertainty_m": null,
+    "velocity_uncertainty_m_s": null,
+    "max_alignment_s": null,
+    "max_age_s": null,
+    "max_gap_s": null
+  },
+  "strict_observer_policy": "UNCHANGED; nonzero estimator velocity or changed position remains MOTION_UNRESOLVED; this proposal cannot override it",
+  "required_evidence": [
+    "Exact active independent truth producer and publisher/file/prim identity",
+    "Original raw values, finite covariances if present (zero-filled covariance not calibrated uncertainty)",
+    "Header, middleware, wall/steady receipts and simulator/epoch/reset association",
+    "Rigid-body world/odom frame and ground registration with justified uncertainty",
+    "Fresh connected/disarmed/ON_GROUND plus all prior authority/intervention/release controls",
+    "Separate PD-approved measurement scope and qualified cleanup; no capture activation or automatic retries"
+  ]
+}

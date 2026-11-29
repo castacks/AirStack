@@ -1,0 +1,4 @@
+finding,status,next_action
+M02R15-DIAG01,OPEN - corrected proposal offline only,Explicit diagnostic-only domain/name required; failed metadata probe not retried
+M02R13-SF01,OPEN,Independent registered truth window and stationarity contract not established
+M01-SF01,OPEN - historical unchanged,Future independent disarm and ON_GROUND plus ground/truth evidence

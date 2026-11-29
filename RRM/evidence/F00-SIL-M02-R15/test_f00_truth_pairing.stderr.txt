@@ -1,0 +1,19 @@
+test_contradiction_and_uncertainty (test_f00_truth_pairing.PairingTests.test_contradiction_and_uncertainty) ... ok
+test_corrupt_odometry_is_not_suppressed (test_f00_truth_pairing.PairingTests.test_corrupt_odometry_is_not_suppressed) ... ok
+test_disabled_packages_and_diagnostic_only_environment (test_f00_truth_pairing.PairingTests.test_disabled_packages_and_diagnostic_only_environment) ... ok
+test_estimator_not_truth (test_f00_truth_pairing.PairingTests.test_estimator_not_truth) ... ok
+test_identity_and_channel_binding (test_f00_truth_pairing.PairingTests.test_identity_and_channel_binding) ... ok
+test_inconsistent_frame (test_f00_truth_pairing.PairingTests.test_inconsistent_frame) ... ok
+test_missing_grounded_state (test_f00_truth_pairing.PairingTests.test_missing_grounded_state) ... ok
+test_missing_truth (test_f00_truth_pairing.PairingTests.test_missing_truth) ... ok
+test_motion_supported (test_f00_truth_pairing.PairingTests.test_motion_supported) ... ok
+test_no_default_limits (test_f00_truth_pairing.PairingTests.test_no_default_limits) ... ok
+test_second_odometry_timestamp_must_be_finite (test_f00_truth_pairing.PairingTests.test_second_odometry_timestamp_must_be_finite) ... ok
+test_stale_truth (test_f00_truth_pairing.PairingTests.test_stale_truth) ... ok
+test_stationary (test_f00_truth_pairing.PairingTests.test_stationary) ... ok
+test_unregistered_clock (test_f00_truth_pairing.PairingTests.test_unregistered_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK
