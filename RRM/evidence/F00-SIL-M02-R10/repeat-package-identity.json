@@ -1,0 +1,15 @@
+{
+  "prepared_utc": "2026-11-29T02:04:27.964207+00:00",
+  "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R10-repeat-20261129T020427Z",
+  "source_parent": "a8fc84db15a0d9c60726d96c765b73567995b460",
+  "observer_sha256": "290b2d61f217db08666f771c85ae52560bace9554b8c097f3c7dd31fa56e5999",
+  "session_preparer_evaluator_sha256": "804907a94e3bedbcb9f7eba40606728966ae35c53203755be8abed4dc1080121",
+  "child_source_sha256": "1042b2205c08a4b69d78153cc5044f17734288e49c06d38d6a6bb1bea254625b",
+  "request_sha256": "33b35347ab7c876e5ad3b37109d20cc0cf0aff514fd5a8789ca04a2868ca2047",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "writer_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "default_denial": "PASS before ROS import and output creation",
+  "telemetry_observations_R10": 0,
+  "endpoint_only_discovery_R10": 1,
+  "repeat_release": "NOT GRANTED; final approved config must be regenerated/hashes bound to future actual child"
+}

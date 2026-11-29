@@ -1,0 +1,1 @@
+{"Id":"389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb","Name":"/airstack-robot-desktop-1","State":{"Dead":false,"Error":"","ExitCode":0,"FinishedAt":"0001-01-01T00:00:00Z","OOMKilled":false,"Paused":false,"Pid":37776,"Restarting":false,"Running":true,"StartedAt":"2026-11-28T17:00:02.63096352Z","Status":"running"}}

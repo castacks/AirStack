@@ -1,0 +1,20 @@
+{
+  "checked_utc": "2026-11-29T02:06:51.838075+00:00",
+  "baseline": "a8fc84db15a0d9c60726d96c765b73567995b460",
+  "checks": {
+    "baseline_branch_and1871_protected_paths": "PASS",
+    "R9_raw_other_history_tests_supervisor_writer_defaults_unchanged": "PASS",
+    "all29_mappings_and7_untracked_files_preserved": "PASS",
+    "existing_callback_payload_safety_capture_release_cleanup_AST_unchanged": "PASS",
+    "47_offline_tests_exact_tested_source_hashes": "PASS",
+    "one_endpoint_only_probe_exact_current_pair_recorded_clean_termination": "PASS",
+    "R9_measurements_preserved_without_acceptance_upgrade": "PASS",
+    "fresh_corrected_package_denied_no_telemetry_repeat": "PASS"
+  },
+  "offline_tests": 47,
+  "endpoint_only_diagnostics": 1,
+  "telemetry_observations_R10": 0,
+  "original_requirement_PASS": 0,
+  "original_requirement_FAIL": 0,
+  "repeat_status": "READY FOR SEPARATE PD RELEASE REVIEW; not authorized/executed"
+}

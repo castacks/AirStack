@@ -5,6 +5,7 @@ ROS imports occur only after explicit target/release checks. No control clients.
 """
 import math
 import os
+import re
 import time
 
 PREFIX = '/robot_1/'
@@ -132,9 +133,45 @@ def unsafe(topic, data, initial):
     return None
 
 
+def graph_identity(name, namespace):
+    """Classify raw endpoint metadata without creating a ROS node identity.
+
+    rcl's by-node API explicitly maps empty namespace to root, but rejects a
+    relative namespace. Keep valid relative syntax distinct from malformed data.
+    Bare DDS markers are not ROS names even when their text looks token-valid.
+    """
+    result = {'query_namespace': None, 'status': 'UNAVAILABLE', 'reason': None}
+    markers = {'_CREATED_BY_BARE_DDS_APP_', '_NODE_NAME_UNKNOWN_', '_NODE_NAMESPACE_UNKNOWN_'}
+    if (isinstance(name, str) and name in markers) or (isinstance(namespace, str) and namespace in markers):
+        result['reason'] = 'UNSUPPORTED_NON_ROS_OR_UNKNOWN_IDENTITY'
+        return result
+    token = r'[A-Za-z_][A-Za-z0-9_]*'
+    if not isinstance(name, str) or not re.fullmatch(token, name) or len(name) > 255:
+        result['reason'] = 'MALFORMED_NODE_NAME'
+        return result
+    if not isinstance(namespace, str) or len(namespace) > 245:
+        result['reason'] = 'MALFORMED_NAMESPACE'
+        return result
+    if namespace in ('', '/'):
+        result.update(query_namespace='/', status='QUERYABLE',
+                      reason='EMPTY_NAMESPACE_IS_ROOT' if namespace == '' else None)
+        return result
+    absolute = namespace.startswith('/')
+    parts = namespace[1:].split('/') if absolute else namespace.split('/')
+    if any(not re.fullmatch(token, part) for part in parts):
+        result['reason'] = 'MALFORMED_NAMESPACE'
+        return result
+    if not absolute:
+        result['reason'] = 'VALID_RELATIVE_NAMESPACE_UNSUPPORTED_BY_NODE_API'
+        return result
+    result.update(query_namespace=namespace, status='QUERYABLE')
+    return result
+
+
 def graph(node, topics):
     result = {}; nodes = {('trajectory_control_node', '/robot_1/trajectory_controller'),
                           ('robot_interface', '/robot_1/interface')}; total = 0
+    unavailable = []
     for topic, expected in topics.items():
         endpoints = node.get_publishers_info_by_topic(topic)
         total += len(endpoints)
@@ -144,19 +181,29 @@ def graph(node, topics):
         for ep in endpoints:
             if ep.topic_type != expected:
                 raise ValueError('TOPIC_TYPE_CONFLICT:'+topic)
-            nodes.add((ep.node_name, ep.node_namespace))
+            identity = graph_identity(ep.node_name, ep.node_namespace)
             result[topic].append(dict(node_name=ep.node_name, node_namespace=ep.node_namespace,
-                type=ep.topic_type, gid=bytes(ep.endpoint_gid).hex()))
+                type=ep.topic_type, gid=bytes(ep.endpoint_gid).hex(), service_discovery=identity))
+            if identity['status'] == 'QUERYABLE':
+                nodes.add((ep.node_name, identity['query_namespace']))
+            else:
+                unavailable.append(dict(topic=topic, node_name=ep.node_name,
+                    node_namespace=ep.node_namespace, reason=identity['reason']))
     if len(nodes) > 16:
         raise ValueError('NODE_BOUND')
     services = {}
     for name, namespace in sorted(nodes):
+        # No blanket exception handling: valid-query failures and type conflicts
+        # remain capture errors. Unknown metadata was handled before this call.
         for service, types in node.get_service_names_and_types_by_node(name, namespace):
             if service in SERVICES:
                 services[service] = types
                 if types != [SERVICES[service]]:
                     raise ValueError('SERVICE_TYPE_CONFLICT:'+service)
     return {'publishers': result, 'services': services,
+            'queried_nodes': [dict(node_name=n, node_namespace=ns) for n, ns in sorted(nodes)],
+            'unavailable_service_discovery': unavailable,
+            'service_discovery_complete': not unavailable,
             'authority': 'UNVERIFIED; endpoint discovery/status silence is not exclusivity'}
 
 

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_sil_session.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T02:04:25.438384+00:00",
+  "finished_utc": "2026-11-29T02:04:25.858254+00:00",
+  "exit_code": 0,
+  "source_parent": "a8fc84db15a0d9c60726d96c765b73567995b460",
+  "source_sha256": {
+    "RRM/scripts/f00_sil_observer.py": "290b2d61f217db08666f771c85ae52560bace9554b8c097f3c7dd31fa56e5999",
+    "RRM/scripts/f00_sil_session.py": "804907a94e3bedbcb9f7eba40606728966ae35c53203755be8abed4dc1080121",
+    "RRM/scripts/m02a_owned_client.py": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+    "RRM/tests/test_f00_sil_session.py": "35b2ce338503f94c441e97c3ddcc15e2d96d2a1a12c371e511350c6d590ec09f"
+  },
+  "scope": "Offline fake graph/ROS plus own disposable Python supervisor fixtures; no telemetry observation"
+}

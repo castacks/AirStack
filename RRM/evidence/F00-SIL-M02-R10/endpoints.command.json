@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "16s",
+    "docker",
+    "exec",
+    "-i",
+    "-e",
+    "ROS_DOMAIN_ID=1",
+    "-e",
+    "ROBOT_NAME=robot_1",
+    "-e",
+    "OPENBLAS_NUM_THREADS=1",
+    "-e",
+    "OMP_NUM_THREADS=1",
+    "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "set -e; source /opt/ros/jazzy/setup.bash; exec python3 -B -c \"$1\"",
+    "rrm-r10-endpoints",
+    "\"\"\"Bounded parent for one owned diagnostic child; never signals a SUT process.\n\nJSON request on stdin: source, deadline_s. Run inside the designated container.\nThe parent survives escalation, drains bounded output, waits and verifies reaping.\nNo retries, container controls, ROS imports or process-name/PID selection APIs.\n\"\"\"\nimport base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport selectors\nimport signal\nimport subprocess\nimport sys\nimport time\n\n\ndef main():\n    request = json.loads(sys.stdin.buffer.read(131073))\n    source = request['source']\n    deadline = request['deadline_s']\n    if not isinstance(source, str) or len(source.encode()) > 65536:\n        raise ValueError('child source bound')\n    if type(deadline) not in (int, float) or not 0 < deadline <= 12:\n        raise ValueError('deadline bound')\n    started = time.monotonic()\n    started_wall = time.time_ns()\n    interrupted = []\n    for sig in (signal.SIGTERM, signal.SIGINT):\n        signal.signal(sig, lambda signum, frame: interrupted.append(signum))\n    child = subprocess.Popen([sys.executable, '-B', '-c', source],\n                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,\n                             stderr=subprocess.PIPE, start_new_session=True)\n    pgid = os.getpgid(child.pid)\n    if pgid != child.pid or pgid == os.getpgrp():\n        raise RuntimeError('owned child session verification failed')\n    identity = Path('/proc')/str(child.pid)/'stat'\n    initial_stat = identity.read_text()\n    mux = selectors.DefaultSelector()\n    buffers = {'stdout': bytearray(), 'stderr': bytearray()}\n    limits = {'stdout': 65536, 'stderr': 16384}\n    for name, pipe in [('stdout', child.stdout), ('stderr', child.stderr)]:\n        os.set_blocking(pipe.fileno(), False)\n        mux.register(pipe, selectors.EVENT_READ, name)\n    reason = None\n    signals = []\n    term_at = None\n    kill_at = None\n    overflow = False\n    while True:\n        now = time.monotonic()\n        rc = child.poll()\n        if reason is None:\n            if interrupted:\n                reason = 'PARENT_STOP_REQUEST'\n            elif overflow:\n                reason = 'OUTPUT_LIMIT'\n            elif now-started >= deadline and rc is None:\n                reason = 'CLIENT_DEADLINE'\n        if rc is None and reason and term_at is None:\n            os.killpg(pgid, signal.SIGTERM)\n            signals.append({'signal': 'SIGTERM', 'owned_group': pgid,\n                            'elapsed_s': now-started})\n            term_at = now\n        if rc is None and term_at is not None and now-term_at >= 1 and kill_at is None:\n            os.killpg(pgid, signal.SIGKILL)\n            signals.append({'signal': 'SIGKILL', 'owned_group': pgid,\n                            'elapsed_s': now-started})\n            kill_at = now\n        if kill_at is not None and now-kill_at >= 1 and rc is None:\n            reason = 'CHILD_REAP_TIMEOUT'\n            break\n        for key, _ in mux.select(0.025):\n            chunk = os.read(key.fileobj.fileno(), 8192)\n            if not chunk:\n                mux.unregister(key.fileobj)\n                key.fileobj.close()\n                continue\n            name = key.data\n            remaining = limits[name]-len(buffers[name])\n            buffers[name].extend(chunk[:remaining])\n            if len(chunk) > remaining:\n                overflow = True\n        if rc is not None and not mux.get_map():\n            break\n        if now-started > deadline+3:\n            reason = 'PARENT_BOUND_EXCEEDED'\n            break\n    try:\n        rc = child.wait(timeout=0.25)\n        reaped = True\n    except subprocess.TimeoutExpired:\n        rc = None\n        reaped = False\n    proc_absent = not Path('/proc', str(child.pid)).exists()\n    try:\n        os.killpg(pgid, 0)  # existence check only; never signals another group\n        group_absent = False\n    except ProcessLookupError:\n        group_absent = True\n    report = {'schema': 'rrm-owned-client/v1', 'parent_pid': os.getpid(),\n              'child_pid': child.pid, 'child_pgid': pgid,\n              'child_initial_proc_stat': initial_stat,\n              'started_wall_ns': started_wall, 'finished_wall_ns': time.time_ns(),\n              'elapsed_steady_s': time.monotonic()-started,\n              'child_source_sha256': hashlib.sha256(source.encode()).hexdigest(),\n              'deadline_s': deadline, 'stop_reason': reason,\n              'signals_to_owned_group_only': signals, 'child_returncode': rc,\n              'child_reaped': reaped, 'child_proc_absent': proc_absent,\n              'owned_group_absent': group_absent, 'output_overflow': overflow,\n              'retry_count': 0, 'raw_output_encoding': 'base64',\n              'output': {k: {'bytes': len(v), 'sha256': hashlib.sha256(v).hexdigest(),\n                             'data': base64.b64encode(v).decode()}\n                         for k, v in buffers.items()}}\n    report['cleanup_status'] = ('PASS' if reaped and proc_absent and group_absent\n                                and not overflow else 'FAIL')\n    print(json.dumps(report, allow_nan=False), flush=True)\n    return 0 if report['cleanup_status'] == 'PASS' else 2\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n"
+  ],
+  "started_utc": "2026-11-29T02:00:50.928392+00:00",
+  "finished_utc": "2026-11-29T02:00:52.568119+00:00",
+  "exit_code": 0,
+  "scope": "R10 task1 exact endpoint investigation only, not observation release"
+}

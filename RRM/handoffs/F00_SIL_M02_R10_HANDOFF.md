@@ -1,0 +1,13 @@
+# M02-R10 handoff
+
+2026-11-29 UTC; ore_proj; parenta8fc84db15a0d9c60726d96c765b73567995b460. Completion is containing local commit, no push.
+
+One bounded endpoint-only1s graph diagnostic (no subscriptions/service calls/control) identified current non-absolute pair `_CREATED_BY_BARE_DDS_APP_`/`_CREATED_BY_BARE_DDS_APP_` on odometry and left-camera endpoints. Exact GIDs/types/time/supervisor evidence retained. R9 did not save the bad pair; cannot retrospectively authenticate exact R9 node, but current pair reproduces its failure mechanism offline. Installed rclpy forwards input; RMW/rcl contract requires absolute namespace, maps empty to root, no implicit rooting of relative values.
+
+Corrected RRM observer preserves all raw endpoint identity/GID/type data, classifies marker/malformed/relative identities with explicit unavailability and avoids guaranteed-invalid by-node calls. Valid absolute/root queries remain, empty uses documented root mapping; no fabricated ROS node or relative prefix. Genuine valid-query errors, type conflicts and bounds still fail. Query budget stays16 and endpoint budget8/topic64 total. Graph records incomplete/queried/unavailable details; minimal session evaluator addition retains that summary. Callback metadata/safety/release/output/QoS/cleanup logic and supervisor/writer unchanged.
+
+47 offline tests PASS (12graph+27observer/session+7supervisor+1callback contract). Recorded current endpoints replayed with16 valid query nodes/two unsupported endpoint records, raw identities preserved, incomplete discovery explicit. New denied package prepared with unique run/config/hash; no corrected telemetry observation, runtime retry, F00/control/parameter/software/network/lifecycle action. Rooted/relative/empty/unsupported/malformed/service-conflict/bounds/genuine-error regressions pass alongside existing safety/default-deny/cleanup tests.
+
+R9 original evidence and all29 mappings unchanged:26 messages, progressing clock/camera/lidar, static world→map, readinessfalse/STARTUP_DEADLINE, monitor self-health only; no original PASS/FAIL, full window/armed/landed/odom/tasks/truth/authority unverified. M01-SF01/startup/native10s/experimental180s/REC-01/source/frozen/independent limits intact. Protected/history and seven unrelated untracked files preserved.
+
+Review engineering/F00-SIL-M02-R10/M02R10_GRAPH_REPAIR_AND_READINESS.md. Next step is separate PD release for one8s/4MiB observation with current target/intervention checks and final approved request/hash binding; R9 release not reused. Package is ready for that review only. Stop here, no push or flight authority.

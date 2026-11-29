@@ -124,6 +124,9 @@ def evaluate(directory):
         if graph is None:
             result['evidence_errors'].append('MISSING_TARGETED_GRAPH')
         else:
+            result['graph_discovery'] = {
+                'service_discovery_complete': graph.get('service_discovery_complete', False),
+                'unavailable_service_discovery': graph.get('unavailable_service_discovery', [])}
             result['services'] = {s: 'OBSERVED' if graph['services'].get(s) == [k] else 'NOT TESTED'
                                   for s, k in SERVICES.items()}
         # Clock/header deltas are characterization, not acceptance tolerances.
