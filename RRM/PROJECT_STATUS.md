@@ -1,3 +1,7 @@
+# M02-R22 current checkpoint
+
+2026-11-29: authenticated OSMO query confirms selected workflow/task FAILED_CANCELED; exact unavailable-target stop under R22 Task 1. No new telemetry or requirement verdict; 0 PASS / 0 FAIL / 28 blocked-not-tested / 1 exclusion. See handoffs/F00_SIL_M02_R22_HANDOFF.md and engineering/F00-SIL-M02-R22/M02R22_VERIFICATION_PROGRESS.md. Earlier snapshots below are historical.
+
 # RRM project status
 
 Status snapshot:2026-11-29 UTC; author Codex. R20 actual safety evidence:240callbacks/8channels, ready=false/STARTUP_DEADLINE; monitor timeout/escalation=false/healthhealthy; MAVROS connected/disarmed/ON_GROUND.5task-status channels silent/authorityUNVERIFIED. Separate odometry sample stoppedMOTION_UNRESOLVED at reported0.020002168953214335m/s, child10/cleanupPASS/no retry. Truth proposal only; no activation.125offline tests PASS.0PASS/0FAIL/28blocked-not-tested/1exclusion. See RRM/engineering/F00-SIL-M02-R20/M02R20_VERIFICATION_PROGRESS.md.

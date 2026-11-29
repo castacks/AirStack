@@ -1,0 +1,15 @@
+{
+  "original_rows_preserved": 29,
+  "prior_tracked_files_except_status": "UNCHANGED",
+  "remote_query_exit": 0,
+  "target_identity": "MATCH",
+  "workflow_status": "FAILED_CANCELED",
+  "task_status": "FAILED_CANCELED",
+  "new_runtime_samples": 0,
+  "remote_exec_attempts": 0,
+  "operational_changes": 0,
+  "pass_count": 0,
+  "fail_count": 0,
+  "blocked_not_tested": 28,
+  "exclusion": 1
+}
