@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-29T01:28:47.466701+00:00",
+  "baseline": "2a3e49062e77097d23f598582f7b7afcd4335b13",
+  "checks": {
+    "baseline_branch_and1871_protected_paths": "PASS",
+    "all_prior_evidence_observer_tests_supervisor_defaults_unchanged": "PASS",
+    "all29_original_fields_no_acceptance_and7_untracked_preserved": "PASS",
+    "one_exact_R8_source_attempt_namespace_failure_cleanup_PASS": "PASS",
+    "26_actual_messages_16964bytes_clock_sensor_readiness_arithmetic": "PASS",
+    "existing_evaluator_incomplete_no_fabricated_compliance": "PASS"
+  },
+  "scope": "Static retained-file/source/arithmetic validation only; no runtime retry",
+  "observation_attempts": 1,
+  "recorded_messages": 26,
+  "original_requirement_PASS": 0,
+  "original_requirement_FAIL": 0
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 241, in <module>
+  File "<string>", line 220, in observe
+  File "<string>", line 159, in graph
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 2032, in get_service_names_and_types_by_node
+    return _rclpy.rclpy_get_service_names_and_types_by_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to get service names and types: namespace must be absolute, it must lead with a '/', result: 2, at ./src/rcl/graph.c:57

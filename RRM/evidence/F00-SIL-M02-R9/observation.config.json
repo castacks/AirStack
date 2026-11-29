@@ -1,0 +1,27 @@
+{
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "released": true,
+  "simulation_only_confirmed": true,
+  "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R9-20261129T012502Z",
+  "operator": "Program Director (PD), current availability confirmed in M02-R9 release",
+  "stop_procedure": "PD currently available with workflow-cancellation access for airstack-live-replan-ore-proj-one-gpu-4. Codex stops only owned diagnostic with reviewed supervisor. No cancellation performed/tested; no safe-landing/disarm guarantee.",
+  "robot_container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+  "duration_s": 8,
+  "limit_bytes": 4194304,
+  "output": "/tmp/rrm-f00-m02-r9-20261129T012502Z",
+  "sensors": {
+    "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+    "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+  },
+  "tf_topics": [
+    "/tf",
+    "/tf_static"
+  ],
+  "source_configuration": "CFG-F00-M02-OBS-01 existing unchanged SUT; exact corrected RRM optional-metadata observer from2a3e49062e77097d23f598582f7b7afcd4335b13",
+  "sensor_binding_status": "Prior exact approved sensor/TF bindings retained without scope expansion; missing clock/raw-lidar discovery remains limited prior evidence, no confirmed fault.",
+  "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "workspace_hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "repeat_release_status": "M02-R9 independent conditional PD release: exactly one8s/4MiB read-only observation, no retries",
+  "simulation_scope": "Selected running MAVROS->Isaac/PX4 SITL freshly verified, no known physical-FC descriptor in selected processes; universal privileged/network isolation not asserted."
+}

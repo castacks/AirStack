@@ -1,0 +1,485 @@
+{
+  "schema": "F00-M02-R2-RESULT-1",
+  "entry": "BLOCKED",
+  "evidence_errors": [
+    "CLIENT_EXIT_OR_CLEANUP_UNVERIFIED",
+    "INCOMPLETE_OR_STOPPED_CAPTURE",
+    "MISSING_TARGETED_GRAPH"
+  ],
+  "observations": {
+    "/robot_1/interface/mavros/state": {
+      "status": "NOT TESTED",
+      "samples": 0,
+      "expected_type": "mavros_msgs/msg/State"
+    },
+    "/robot_1/interface/mavros/extended_state": {
+      "status": "NOT TESTED",
+      "samples": 0,
+      "expected_type": "mavros_msgs/msg/ExtendedState"
+    },
+    "/robot_1/interface/mavros/local_position/odom": {
+      "status": "NOT TESTED",
+      "samples": 0,
+      "expected_type": "nav_msgs/msg/Odometry"
+    },
+    "/robot_1/odometry_conversion/odometry": {
+      "status": "NOT TESTED",
+      "samples": 0,
+      "expected_type": "nav_msgs/msg/Odometry"
+    },
+    "/robot_1/interface/actuation_ready": {
+      "status": "OBSERVED",
+      "samples": 1,
+      "expected_type": "std_msgs/msg/Bool"
+    },
+    "/robot_1/interface/actuation_status": {
+      "status": "OBSERVED",
+      "samples": 1,
+      "expected_type": "std_msgs/msg/String"
+    },
+    "/clock": {
+      "status": "OBSERVED",
+      "samples": 9,
+      "expected_type": "rosgraph_msgs/msg/Clock"
+    },
+    "/robot_1/tasks/takeoff/_action/status": {
+      "status": "NOT TESTED",
+      "samples": 0,
+      "expected_type": "action_msgs/msg/GoalStatusArray"
+    },
+    "/robot_1/tasks/land/_action/status": {
+      "status": "NOT TESTED",
+      "samples": 0,
+      "expected_type": "action_msgs/msg/GoalStatusArray"
+    },
+    "/robot_1/tasks/fixed_trajectory/_action/status": {
+      "status": "NOT TESTED",
+      "samples": 0,
+      "expected_type": "action_msgs/msg/GoalStatusArray"
+    },
+    "/robot_1/tasks/navigate/_action/status": {
+      "status": "NOT TESTED",
+      "samples": 0,
+      "expected_type": "action_msgs/msg/GoalStatusArray"
+    },
+    "/robot_1/tasks/exploration/_action/status": {
+      "status": "NOT TESTED",
+      "samples": 0,
+      "expected_type": "action_msgs/msg/GoalStatusArray"
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": {
+      "status": "OBSERVED",
+      "samples": 1,
+      "expected_type": "std_msgs/msg/Bool"
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason": {
+      "status": "OBSERVED",
+      "samples": 1,
+      "expected_type": "std_msgs/msg/String"
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": {
+      "status": "OBSERVED",
+      "samples": 1,
+      "expected_type": "std_msgs/msg/Bool"
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": {
+      "status": "OBSERVED",
+      "samples": 1,
+      "expected_type": "std_msgs/msg/String"
+    }
+  },
+  "startup": "NOT TESTED; short existing-SUT snapshot has no full startup window",
+  "truth": "NOT TESTED; no independent simulator truth activated",
+  "typed_parameter_transaction": "NOT OBSERVED",
+  "exclusive_authority": "UNVERIFIED",
+  "evidence_sha256": {
+    "telemetry.jsonl": "f69e0473ce3dd25587cf040483b7c18af7946fef9a25f471ae8e25753b99c596",
+    "manifest.json": "fba5e6d07b95381a874717ddd1869ce8245084117b7bf22f258ff24cdac00d57",
+    "supervisor.json": "26b602966e2cbdd32e207bcf687c99e77069717bc20b5814408d6ee8fc1ced85"
+  },
+  "unsafe_observations": [],
+  "current_state": {
+    "status": "BLOCKED",
+    "state": null,
+    "extended_state": null,
+    "freshness": "Receipt in bounded window; source freshness/clock association needs review",
+    "authority": "UNVERIFIED; no automatic entry decision"
+  },
+  "timestamp_characterization": {
+    "/clock": {
+      "timestamps_ns": [
+        25455289431029,
+        25455319431029,
+        25455349431028,
+        25455379431027,
+        25455409431027,
+        25455439431026,
+        25455469431025,
+        25455499431025,
+        25455529431024
+      ],
+      "frames": [],
+      "nonpositive_steps": 0
+    },
+    "/tf_static": {
+      "timestamps_ns": [],
+      "frames": [],
+      "nonpositive_steps": 0
+    },
+    "/robot_1/sensors/front_stereo/left/image_rect": {
+      "timestamps_ns": [
+        25455289431029,
+        25455319431029,
+        25455349431028,
+        25455379431027,
+        25455409431027,
+        25455439431026,
+        25455469431025
+      ],
+      "frames": [
+        "camera_left"
+      ],
+      "nonpositive_steps": 0
+    },
+    "/robot_1/sensors/ouster/point_cloud_raw": {
+      "timestamps_ns": [
+        25455319431029,
+        25455409431027,
+        25455499431025
+      ],
+      "frames": [
+        "ouster"
+      ],
+      "nonpositive_steps": 0
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": {
+      "timestamps_ns": [],
+      "frames": [],
+      "nonpositive_steps": 0
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": {
+      "timestamps_ns": [],
+      "frames": [],
+      "nonpositive_steps": 0
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason": {
+      "timestamps_ns": [],
+      "frames": [],
+      "nonpositive_steps": 0
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": {
+      "timestamps_ns": [],
+      "frames": [],
+      "nonpositive_steps": 0
+    },
+    "/robot_1/interface/actuation_ready": {
+      "timestamps_ns": [],
+      "frames": [],
+      "nonpositive_steps": 0
+    },
+    "/robot_1/interface/actuation_status": {
+      "timestamps_ns": [],
+      "frames": [],
+      "nonpositive_steps": 0
+    }
+  },
+  "tf_edges": [
+    [
+      "world",
+      "map"
+    ]
+  ],
+  "requirements": [
+    {
+      "mapping_id": "MAP-001",
+      "requirement_id": "AUT17-K1",
+      "evidence_cards": [
+        "SIL-05"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-002",
+      "requirement_id": "AUT17-K2",
+      "evidence_cards": [
+        "SIL-05"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-003",
+      "requirement_id": "AUT17-K3",
+      "evidence_cards": [
+        "SIL-05"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-004",
+      "requirement_id": "AUT17-K4",
+      "evidence_cards": [
+        "SIL-05"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-005",
+      "requirement_id": "AUT17-K5",
+      "evidence_cards": [
+        "SIL-05"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-006",
+      "requirement_id": "AUT17-K6",
+      "evidence_cards": [
+        "SIL-05"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-007",
+      "requirement_id": "AUT16-T1",
+      "evidence_cards": [
+        "SIL-06"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-008",
+      "requirement_id": "AUT16-T2",
+      "evidence_cards": [
+        "SIL-06"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-009",
+      "requirement_id": "AUT16-T3",
+      "evidence_cards": [
+        "SIL-06"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-010",
+      "requirement_id": "AUT16-T4",
+      "evidence_cards": [
+        "SIL-06"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-011",
+      "requirement_id": "AUT16-T5",
+      "evidence_cards": [
+        "SIL-06"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-012",
+      "requirement_id": "Tasking \u00a76 GPS loss (F00 PASS)",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-013",
+      "requirement_id": "Tasking \u00a76 battery loss (F00 PASS)",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-014",
+      "requirement_id": "Tasking \u00a76 offboard loss (F00 PASS)",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-015",
+      "requirement_id": "UAV-09",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-016",
+      "requirement_id": "Tasking \u00a76 watchdog/stop (F00 PASS_REPORTED)",
+      "evidence_cards": [
+        "SIL-04"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-017",
+      "requirement_id": "UAV-08 geofence",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-018",
+      "requirement_id": "**F00-01 / R11 C1** recorder process health (DR-01, DR-02)",
+      "evidence_cards": [
+        "SIL-01",
+        "SIL-02",
+        "SIL-03",
+        "SIL-04"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-019",
+      "requirement_id": "**F00-02 / R4 E3, R8 horizontal fence** (DR-03, DR-05)",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-020",
+      "requirement_id": "**F00-02 vertical fence** (DR-04, DR-05)",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-021",
+      "requirement_id": "R11 C2 telemetry completeness (AUT-16/17)",
+      "evidence_cards": [
+        "SIL-01",
+        "SIL-02",
+        "SIL-03",
+        "SIL-04"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-022",
+      "requirement_id": "R11 C3/C4 kit monitor; C-C disarmed-time integration",
+      "evidence_cards": [
+        "SIL-04"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-023",
+      "requirement_id": "Tasking \u00a73/\u00a79 configuration; XC-04 package identity",
+      "evidence_cards": [
+        "SIL-01",
+        "SIL-02",
+        "SIL-03"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-024",
+      "requirement_id": "UAV-10 rung 1",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-025",
+      "requirement_id": "UAV-10 rung 2",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-026",
+      "requirement_id": "UAV-10 rung 3",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-027",
+      "requirement_id": "UAV-10 rung 4",
+      "evidence_cards": [],
+      "status": "OUT_OF_SCOPE",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-028",
+      "requirement_id": "UAV-11",
+      "evidence_cards": [],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    },
+    {
+      "mapping_id": "MAP-029",
+      "requirement_id": "UAV-12 / SAFE-02 / SAFE-03",
+      "evidence_cards": [
+        "SIL-04"
+      ],
+      "status": "NOT TESTED",
+      "limitation": "Observation does not establish original acceptance; original matrix unchanged"
+    }
+  ],
+  "cards": {
+    "SIL-01": {
+      "status": "NOT TESTED",
+      "reason": "NOT TESTED; short existing-SUT snapshot has no full startup window"
+    },
+    "SIL-02": {
+      "status": "NOT TESTED",
+      "reason": "Scoped interface observations only; no functional service verification"
+    },
+    "SIL-03": {
+      "status": "NOT TESTED",
+      "reason": "Clock/header/TF characterization; truth/calibration/tolerances unresolved"
+    },
+    "SIL-04": {
+      "status": "NOT TESTED",
+      "reason": "Current-state samples are not complete safety/interlock qualification"
+    },
+    "SIL-05": {
+      "status": "NOT TESTED",
+      "reason": "Flight unauthorized"
+    },
+    "SIL-06": {
+      "status": "NOT TESTED",
+      "reason": "Trajectory unauthorized"
+    }
+  },
+  "test_evidence_entry": "BLOCKED",
+  "missing_critical_topics": [
+    "/robot_1/interface/mavros/state",
+    "/robot_1/interface/mavros/extended_state",
+    "/robot_1/odometry_conversion/odometry"
+  ],
+  "selected_checks": {
+    "/robot_1/interface/mavros/state": {
+      "verdict": "BLOCKED",
+      "values": [],
+      "qualification": "No original requirement verdict"
+    },
+    "/robot_1/interface/actuation_ready": {
+      "verdict": "OBSERVED_FALSE_OR_INVALID",
+      "values": [
+        false
+      ],
+      "qualification": "No original requirement verdict"
+    }
+  }
+}

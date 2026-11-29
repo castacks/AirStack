@@ -1,0 +1,41 @@
+{
+  "schema": "F00-M02-R2-PREPARED-1",
+  "source_commit": "2a3e49062e77097d23f598582f7b7afcd4335b13",
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "workflow_sha256": "7239fbdb6011df2d14bf7e1b1f6af1aa39ed107f88c31bb29be34e87ab002025",
+  "workflow_run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R9-20261129T012502Z",
+  "runtime_identity": {
+    "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+    "released": true,
+    "simulation_only_confirmed": true,
+    "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R9-20261129T012502Z",
+    "operator": "Program Director (PD), current availability confirmed in M02-R9 release",
+    "stop_procedure": "PD currently available with workflow-cancellation access for airstack-live-replan-ore-proj-one-gpu-4. Codex stops only owned diagnostic with reviewed supervisor. No cancellation performed/tested; no safe-landing/disarm guarantee.",
+    "robot_container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "duration_s": 8,
+    "limit_bytes": 4194304,
+    "output": "/tmp/rrm-f00-m02-r9-20261129T012502Z",
+    "sensors": {
+      "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+      "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+    },
+    "tf_topics": [
+      "/tf",
+      "/tf_static"
+    ],
+    "source_configuration": "CFG-F00-M02-OBS-01 existing unchanged SUT; exact corrected RRM optional-metadata observer from2a3e49062e77097d23f598582f7b7afcd4335b13",
+    "sensor_binding_status": "Prior exact approved sensor/TF bindings retained without scope expansion; missing clock/raw-lidar discovery remains limited prior evidence, no confirmed fault.",
+    "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+    "task": "workspace",
+    "workspace_hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+    "repeat_release_status": "M02-R9 independent conditional PD release: exactly one8s/4MiB read-only observation, no retries",
+    "simulation_scope": "Selected running MAVROS->Isaac/PX4 SITL freshly verified, no known physical-FC descriptor in selected processes; universal privileged/network isolation not asserted."
+  },
+  "workflow_association": "DECLARED; verify actual submitted record before execution",
+  "source_sha256": "6fc67b03360150aab86384085077f28fcaa31243858b2a0754ea264861cc76a8",
+  "request_sha256": "9c94454227bba3874a16baeda5cf95f47da6859327cca7e13a3b1458c667f24f",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "records_source_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "matrix_sha256": "da1ab2396b3279cb45f625f2a6e8d0734dea93827f241b901f8c1bb01d43a180",
+  "execution_authorized_by_preparation": false
+}

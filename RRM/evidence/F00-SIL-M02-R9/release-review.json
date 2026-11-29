@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-11-29T01:25:02.726801+00:00",
+  "baseline": "2a3e49062e77097d23f598582f7b7afcd4335b13",
+  "workflow": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "workflow_binding": "PD designated verified run plus fresh host/container/process continuity; no new OSMO API attestation",
+  "selected_SITL_target": "PASS",
+  "physical_scope": "Selected simulation chain/no known physical FC; universal exclusion not asserted",
+  "PD_release_and_intervention": "M02-R9 current availability with cancellation access; one observation only",
+  "corrected_observer_sha256": "24914c6bc5f61e3ff3b4d0da22c85d9b23af6c892122c8b014c80e5752c4bd95",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "writer_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "request_sha256": "9c94454227bba3874a16baeda5cf95f47da6859327cca7e13a3b1458c667f24f",
+  "child_source_sha256": "6fc67b03360150aab86384085077f28fcaa31243858b2a0754ea264861cc76a8",
+  "limits": {
+    "capture_s": 8,
+    "recorder_bytes": 4194304,
+    "supervisor_s": 12,
+    "outer_transport_s": 16
+  },
+  "capture_entry": "ADMITTED under scoped current release; runtime state acquired by this observer and stop checks apply",
+  "output_scope": "Unique diagnostic directory only, bounded exact-file harvest, no SUT writes/cleanup or control APIs"
+}

@@ -1,0 +1,280 @@
+{
+  "raw_bytes": 16964,
+  "records": 28,
+  "message_records": 26,
+  "all_record_span_s": 0.506249886,
+  "first_to_last_message_receipt_span_s": 0.307201485,
+  "channels": {
+    "/clock": {
+      "samples": 9,
+      "record_sequences": [
+        2,
+        5,
+        8,
+        9,
+        12,
+        14,
+        17,
+        22,
+        24
+      ],
+      "receipt_monotonic_span_s": 0.285135969,
+      "first_receipt_utc": "2026-11-29T01:25:17.027304+00:00",
+      "source_or_header_stamps_ns": [
+        25455289431029,
+        25455319431029,
+        25455349431028,
+        25455379431027,
+        25455409431027,
+        25455439431026,
+        25455469431025,
+        25455499431025,
+        25455529431024
+      ],
+      "frame_ids": [],
+      "source_stamp_span_ns": 239999995,
+      "source_step_min_ns": 29999999,
+      "source_step_max_ns": 30000000,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 9,
+      "middleware_source_timestamp_available": 9,
+      "middleware_received_timestamp_available": 9
+    },
+    "/tf_static": {
+      "samples": 1,
+      "record_sequences": [
+        3
+      ],
+      "receipt_monotonic_span_s": 0.0,
+      "first_receipt_utc": "2026-11-29T01:25:17.037434+00:00",
+      "source_or_header_stamps_ns": [],
+      "frame_ids": [],
+      "source_stamp_span_ns": null,
+      "source_step_min_ns": null,
+      "source_step_max_ns": null,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 1,
+      "middleware_source_timestamp_available": 1,
+      "middleware_received_timestamp_available": 1,
+      "observed_transforms": [
+        {
+          "header": {
+            "stamp": {
+              "sec": 0,
+              "nanosec": 0
+            },
+            "frame_id": "world"
+          },
+          "child_frame_id": "map",
+          "transform": {
+            "translation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "/robot_1/sensors/front_stereo/left/image_rect": {
+      "samples": 7,
+      "record_sequences": [
+        4,
+        7,
+        10,
+        11,
+        15,
+        16,
+        23
+      ],
+      "receipt_monotonic_span_s": 0.258721328,
+      "first_receipt_utc": "2026-11-29T01:25:17.052340+00:00",
+      "source_or_header_stamps_ns": [
+        25455289431029,
+        25455319431029,
+        25455349431028,
+        25455379431027,
+        25455409431027,
+        25455439431026,
+        25455469431025
+      ],
+      "frame_ids": [
+        "camera_left"
+      ],
+      "source_stamp_span_ns": 179999996,
+      "source_step_min_ns": 29999999,
+      "source_step_max_ns": 30000000,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 7,
+      "middleware_source_timestamp_available": 7,
+      "middleware_received_timestamp_available": 7,
+      "header_stamps_matching_captured_clock_values": 7
+    },
+    "/robot_1/sensors/ouster/point_cloud_raw": {
+      "samples": 3,
+      "record_sequences": [
+        6,
+        13,
+        27
+      ],
+      "receipt_monotonic_span_s": 0.246470796,
+      "first_receipt_utc": "2026-11-29T01:25:17.088035+00:00",
+      "source_or_header_stamps_ns": [
+        25455319431029,
+        25455409431027,
+        25455499431025
+      ],
+      "frame_ids": [
+        "ouster"
+      ],
+      "source_stamp_span_ns": 179999996,
+      "source_step_min_ns": 89999998,
+      "source_step_max_ns": 89999998,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 3,
+      "middleware_source_timestamp_available": 3,
+      "middleware_received_timestamp_available": 3,
+      "header_stamps_matching_captured_clock_values": 3
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": {
+      "samples": 1,
+      "record_sequences": [
+        18
+      ],
+      "receipt_monotonic_span_s": 0.0,
+      "first_receipt_utc": "2026-11-29T01:25:17.276516+00:00",
+      "source_or_header_stamps_ns": [],
+      "frame_ids": [],
+      "source_stamp_span_ns": null,
+      "source_step_min_ns": null,
+      "source_step_max_ns": null,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 1,
+      "middleware_source_timestamp_available": 1,
+      "middleware_received_timestamp_available": 1,
+      "observed_payloads": [
+        {
+          "data": false
+        }
+      ]
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": {
+      "samples": 1,
+      "record_sequences": [
+        19
+      ],
+      "receipt_monotonic_span_s": 0.0,
+      "first_receipt_utc": "2026-11-29T01:25:17.276827+00:00",
+      "source_or_header_stamps_ns": [],
+      "frame_ids": [],
+      "source_stamp_span_ns": null,
+      "source_step_min_ns": null,
+      "source_step_max_ns": null,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 1,
+      "middleware_source_timestamp_available": 1,
+      "middleware_received_timestamp_available": 1,
+      "observed_payloads": [
+        {
+          "data": false
+        }
+      ]
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason": {
+      "samples": 1,
+      "record_sequences": [
+        20
+      ],
+      "receipt_monotonic_span_s": 0.0,
+      "first_receipt_utc": "2026-11-29T01:25:17.276911+00:00",
+      "source_or_header_stamps_ns": [],
+      "frame_ids": [],
+      "source_stamp_span_ns": null,
+      "source_step_min_ns": null,
+      "source_step_max_ns": null,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 1,
+      "middleware_source_timestamp_available": 1,
+      "middleware_received_timestamp_available": 1,
+      "observed_payloads": [
+        {
+          "data": "healthy"
+        }
+      ]
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": {
+      "samples": 1,
+      "record_sequences": [
+        21
+      ],
+      "receipt_monotonic_span_s": 0.0,
+      "first_receipt_utc": "2026-11-29T01:25:17.276973+00:00",
+      "source_or_header_stamps_ns": [],
+      "frame_ids": [],
+      "source_stamp_span_ns": null,
+      "source_step_min_ns": null,
+      "source_step_max_ns": null,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 1,
+      "middleware_source_timestamp_available": 1,
+      "middleware_received_timestamp_available": 1,
+      "observed_payloads": [
+        {
+          "data": "{\"schema_version\":1,\"monitor_instance_id\":\"c43b7d6e084277cbd5de1a5dbb7e09a4\",\"sequence\":120884,\"generation\":2,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.250698,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+        }
+      ]
+    },
+    "/robot_1/interface/actuation_ready": {
+      "samples": 1,
+      "record_sequences": [
+        25
+      ],
+      "receipt_monotonic_span_s": 0.0,
+      "first_receipt_utc": "2026-11-29T01:25:17.326697+00:00",
+      "source_or_header_stamps_ns": [],
+      "frame_ids": [],
+      "source_stamp_span_ns": null,
+      "source_step_min_ns": null,
+      "source_step_max_ns": null,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 1,
+      "middleware_source_timestamp_available": 1,
+      "middleware_received_timestamp_available": 1,
+      "observed_payloads": [
+        {
+          "data": false
+        }
+      ]
+    },
+    "/robot_1/interface/actuation_status": {
+      "samples": 1,
+      "record_sequences": [
+        26
+      ],
+      "receipt_monotonic_span_s": 0.0,
+      "first_receipt_utc": "2026-11-29T01:25:17.326832+00:00",
+      "source_or_header_stamps_ns": [],
+      "frame_ids": [],
+      "source_stamp_span_ns": null,
+      "source_step_min_ns": null,
+      "source_step_max_ns": null,
+      "nonpositive_source_steps": 0,
+      "callback_gid_unavailable": 1,
+      "middleware_source_timestamp_available": 1,
+      "middleware_received_timestamp_available": 1,
+      "observed_payloads": [
+        {
+          "data": "STARTUP_DEADLINE"
+        }
+      ]
+    }
+  },
+  "capture_completed": false,
+  "limits": "Sample arithmetic only; no rate/latency/synchronization/calibration tolerance or complete8s coverage asserted. Receipt/middleware/header/sim clock domains distinct."
+}
