@@ -1,0 +1,13 @@
+{
+  "baseline": "5b88a76e3009a28fe22e5224c1373cc41086c98b",
+  "child_sha256": "5d06218ee62bfc83240cf04d7477c10b0ae70a85ef37d82563bc4ab5754584a6",
+  "module_sha256": "40948e764700958c82103718de0ceccddaf1f6ed15b1f6f7cf878915a0173865",
+  "observer_sha256": "f0ed5ff9e12bc8d9b87ab8fc182227e5c1ba70023c36bf82c9be72083f50161a",
+  "topic_count": 20,
+  "service_owner_count": 2,
+  "release": "M02-R18 under prospective M02-R17 routine read-only envelope; metadata only",
+  "telemetry_authorized_by_this_package": false,
+  "status": "CORRECTED_OFFLINE_NOT_EXECUTED_AFTER_INTEGRITY_STOP",
+  "execution_authorized_by_this_file": false,
+  "reason": "Standing R17 authority persists; no automatic retry of the stopped R18 attempt"
+}

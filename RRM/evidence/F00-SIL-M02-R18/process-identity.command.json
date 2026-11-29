@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "RRM/scripts/m02a_owned_client.py"
+  ],
+  "started_utc": "2026-11-29T05:34:01.429281+00:00",
+  "finished_utc": "2026-11-29T05:34:01.512079+00:00",
+  "outer_exit_code": 0,
+  "outer_timeout_s": 16,
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "source_sha256": "c5d0500743a4b5e950a8f640f99e1f8316d79e4c2294ded241dfa040c7c7073d",
+  "scope": "Passive metadata/config only; no telemetry subscriptions; no retry"
+}

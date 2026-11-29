@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-11-29T05:36:49.444975+00:00",
+  "baseline": "5b88a76e3009a28fe22e5224c1373cc41086c98b",
+  "final_tests": 105,
+  "final_test_failures": 0,
+  "scope": "Offline correction/preservation plus one stopped live metadata diagnostic; no telemetry/retry",
+  "checks": {
+    "protected_paths": 1871,
+    "all_prior_tracked_files_except_status": "UNCHANGED",
+    "all29_previous_requirement_fields": "PRESERVED",
+    "seven_untracked": "PRESERVED_UNTRACKED",
+    "original_observer_supervisor_safety_limits": "UNCHANGED",
+    "executed_vs_corrected_child_hashes": "DISTINCT_VERIFIED",
+    "raw_stdout_stderr_supervisor_hashes": "PASS",
+    "diagnostic_cleanup": "PASS",
+    "telemetry_captures": 0,
+    "live_retries": 0
+  },
+  "live_result": "GID_CONTRACT_DIAGNOSTIC_FAILURE",
+  "corrected_collector": "NOT_EXECUTED",
+  "new_requirement_pass": 0,
+  "new_requirement_fail": 0
+}

@@ -1,0 +1,5 @@
+finding,status,evidence,next_action
+M02R18-DIAG01,CORRECTED OFFLINE - LIVE UNVERIFIED,Live24byte-only GID check rejects runtime representation; historical R10 proves16byte valid,Final15 targeted tests pass; no live retry
+M02R17-DIAG01,ARCHITECTURE CORRECTED OFFLINE,No whole-graph call and10000 unrelated-topic fixture; live result incomplete,Next resumed exact-endpoint query after fresh identity checks
+M02R13-SF01,OPEN,No new truth or telemetry,Independent paired truth and registered stationarity evidence needed
+M01-SF01,OPEN HISTORICAL,No landing test,Future independent disarmed and ON_GROUND with ground/truth evidence

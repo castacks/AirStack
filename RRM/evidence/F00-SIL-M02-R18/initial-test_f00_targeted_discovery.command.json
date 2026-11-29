@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_targeted_discovery.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T05:34:01.191281+00:00",
+  "finished_utc": "2026-11-29T05:34:01.288559+00:00",
+  "exit_code": 0,
+  "test_sha256": "0bdf776f96ee4f7d056d88ddeeaceb196d0445f871ec773d24e110389ac25e59",
+  "module_sha256": "c4f781a9bb64d69adc2887c4cd50a0fee5a6bb75c571f2d7e1fed5a4e975c32a",
+  "scope": "Offline only; final parser/module"
+}

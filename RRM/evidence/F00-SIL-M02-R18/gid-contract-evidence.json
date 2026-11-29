@@ -1,0 +1,15 @@
+{
+  "source": "RRM/evidence/F00-SIL-M02-R10/endpoints.stdout.txt",
+  "sha256": "4e409219a9017739e98416e04878ceff753b88ef5f519ed6064ade824818a168",
+  "retained_first_endpoint": {
+    "topic": "/robot_1/interface/mavros/state",
+    "node_name": "sys",
+    "node_namespace": "/robot_1/interface/mavros",
+    "topic_type": "mavros_msgs/msg/State",
+    "gid": "010f4bc8464f6b20000000000004aa03"
+  },
+  "retained_gid_bytes": 16,
+  "interpretation": "Historical exact runtime endpoint metadata proves 16-byte GIDs must be accepted. R18 actual failing value/length not emitted; do not fabricate it.",
+  "executed_assumption": "Only24 bytes; incorrect",
+  "corrected_contract": "16 or24 bytes; nonnumeric/out-of-range/other lengths still fatal; optional null remains explicitly unavailable"
+}

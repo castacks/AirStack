@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_discovery_races.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T05:35:06.854937+00:00",
+  "finished_utc": "2026-11-29T05:35:07.276949+00:00",
+  "exit_code": 0,
+  "test_sha256": "3ea0cf7f9d9de0853e0399c8ad2019ed5cb263108a9dc14af8eb21b6140d58b3",
+  "module_sha256": "40948e764700958c82103718de0ceccddaf1f6ed15b1f6f7cf878915a0173865",
+  "baseline": "5b88a76e3009a28fe22e5224c1373cc41086c98b",
+  "scope": "Final offline tests after preserved failed live attempt; no live retry"
+}

@@ -1,0 +1,10 @@
+{
+  "baseline": "5b88a76e3009a28fe22e5224c1373cc41086c98b",
+  "child_sha256": "07239e087f31b2504f0136c7b0c03422aca7eae4f53ae37a54efe9bdd10ea1a2",
+  "module_sha256": "c4f781a9bb64d69adc2887c4cd50a0fee5a6bb75c571f2d7e1fed5a4e975c32a",
+  "observer_sha256": "f0ed5ff9e12bc8d9b87ab8fc182227e5c1ba70023c36bf82c9be72083f50161a",
+  "topic_count": 20,
+  "service_owner_count": 2,
+  "release": "M02-R18 under prospective M02-R17 routine read-only envelope; metadata only",
+  "telemetry_authorized_by_this_package": false
+}

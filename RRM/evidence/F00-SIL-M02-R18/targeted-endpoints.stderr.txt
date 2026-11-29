@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<string>", line 125, in <module>
+  File "<string>", line 56, in discover
+ValueError: MALFORMED_GID

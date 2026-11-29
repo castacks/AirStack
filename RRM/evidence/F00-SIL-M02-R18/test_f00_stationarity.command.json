@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_stationarity.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T05:35:05.308364+00:00",
+  "finished_utc": "2026-11-29T05:35:05.358127+00:00",
+  "exit_code": 0,
+  "test_sha256": "f6765d3eee657dcb38bde18df75e935ed8d11bd7ff66f16001d98fc6733d21ce",
+  "module_sha256": "40948e764700958c82103718de0ceccddaf1f6ed15b1f6f7cf878915a0173865",
+  "baseline": "5b88a76e3009a28fe22e5224c1373cc41086c98b",
+  "scope": "Final offline tests after preserved failed live attempt; no live retry"
+}

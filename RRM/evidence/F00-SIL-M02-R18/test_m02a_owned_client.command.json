@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_m02a_owned_client.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T05:35:07.277242+00:00",
+  "finished_utc": "2026-11-29T05:35:09.256589+00:00",
+  "exit_code": 0,
+  "test_sha256": "bcd8866d7286e0f6a1e2ecf5e46f31a1a238d9827c29a313e2677b647c770e9a",
+  "module_sha256": "40948e764700958c82103718de0ceccddaf1f6ed15b1f6f7cf878915a0173865",
+  "baseline": "5b88a76e3009a28fe22e5224c1373cc41086c98b",
+  "scope": "Final offline tests after preserved failed live attempt; no live retry"
+}

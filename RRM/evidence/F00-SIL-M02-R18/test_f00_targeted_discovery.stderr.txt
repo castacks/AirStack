@@ -1,0 +1,20 @@
+test_count_bound_before_endpoint_query (test_f00_targeted_discovery.TargetedTests.test_count_bound_before_endpoint_query) ... ok
+test_deadline (test_f00_targeted_discovery.TargetedTests.test_deadline) ... ok
+test_disappearing_endpoints_and_optional_gid (test_f00_targeted_discovery.TargetedTests.test_disappearing_endpoints_and_optional_gid) ... ok
+test_large_unrelated_graph_exact_required_only (test_f00_targeted_discovery.TargetedTests.test_large_unrelated_graph_exact_required_only) ... ok
+test_malformed_identity_and_gid (test_f00_targeted_discovery.TargetedTests.test_malformed_identity_and_gid) ... ok
+test_malformed_oversized_service_and_genuine_errors (test_f00_targeted_discovery.TargetedTests.test_malformed_oversized_service_and_genuine_errors) ... ok
+test_missing_and_duplicates_explicit (test_f00_targeted_discovery.TargetedTests.test_missing_and_duplicates_explicit) ... ok
+test_missing_node_race_preserves_query (test_f00_targeted_discovery.TargetedTests.test_missing_node_race_preserves_query) ... ok
+test_parser_rejects_oversize_malformed_and_jsonl (test_f00_targeted_discovery.TargetedTests.test_parser_rejects_oversize_malformed_and_jsonl) ... ok
+test_raced_oversize_rejected (test_f00_targeted_discovery.TargetedTests.test_raced_oversize_rejected) ... ok
+test_replay_retained_exact_runtime_endpoints_without_graph (test_f00_targeted_discovery.TargetedTests.test_replay_retained_exact_runtime_endpoints_without_graph) ... ok
+test_retained_runtime_16byte_gid_and_24byte_gid (test_f00_targeted_discovery.TargetedTests.test_retained_runtime_16byte_gid_and_24byte_gid) ... ok
+test_total_and_topic_limits (test_f00_targeted_discovery.TargetedTests.test_total_and_topic_limits) ... ok
+test_type_conflict_hard (test_f00_targeted_discovery.TargetedTests.test_type_conflict_hard) ... ok
+test_valid_and_missing_service (test_f00_targeted_discovery.TargetedTests.test_valid_and_missing_service) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.051s
+
+OK

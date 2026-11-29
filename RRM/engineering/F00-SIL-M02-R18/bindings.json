@@ -1,0 +1,49 @@
+{
+  "topics": {
+    "/robot_1/interface/mavros/state": "mavros_msgs/msg/State",
+    "/robot_1/interface/mavros/extended_state": "mavros_msgs/msg/ExtendedState",
+    "/robot_1/interface/mavros/local_position/odom": "nav_msgs/msg/Odometry",
+    "/robot_1/odometry_conversion/odometry": "nav_msgs/msg/Odometry",
+    "/robot_1/interface/actuation_ready": "std_msgs/msg/Bool",
+    "/robot_1/interface/actuation_status": "std_msgs/msg/String",
+    "/clock": "rosgraph_msgs/msg/Clock",
+    "/robot_1/tasks/takeoff/_action/status": "action_msgs/msg/GoalStatusArray",
+    "/robot_1/tasks/land/_action/status": "action_msgs/msg/GoalStatusArray",
+    "/robot_1/tasks/fixed_trajectory/_action/status": "action_msgs/msg/GoalStatusArray",
+    "/robot_1/tasks/navigate/_action/status": "action_msgs/msg/GoalStatusArray",
+    "/robot_1/tasks/exploration/_action/status": "action_msgs/msg/GoalStatusArray",
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": "std_msgs/msg/Bool",
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason": "std_msgs/msg/String",
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": "std_msgs/msg/Bool",
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": "std_msgs/msg/String",
+    "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+    "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image",
+    "/tf": "tf2_msgs/msg/TFMessage",
+    "/tf_static": "tf2_msgs/msg/TFMessage"
+  },
+  "service_owners": [
+    [
+      "robot_interface",
+      "/robot_1/interface",
+      [
+        "/robot_1/interface/robot_command",
+        "airstack_msgs/srv/RobotCommand"
+      ]
+    ],
+    [
+      "trajectory_control_node",
+      "/robot_1/trajectory_controller",
+      [
+        "/robot_1/trajectory_controller/set_trajectory_mode",
+        "airstack_msgs/srv/TrajectoryMode"
+      ]
+    ]
+  ],
+  "source": "Unchanged observer.TOPICS/SERVICES + approved R13 exact sensor/TF bindings",
+  "truth": "No active binding inferred; no guessed topic names",
+  "topic_limit": 256,
+  "per_topic_endpoint_limit": 8,
+  "total_endpoint_limit": 64,
+  "service_owners_limit": 2,
+  "per_node_service_limit": 32
+}
