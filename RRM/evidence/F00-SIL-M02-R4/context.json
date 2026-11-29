@@ -1,0 +1,8 @@
+{
+  "starting_commit": "ed19360a732a27c58b2843f0d9c703d4101ffbb2",
+  "hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "checked_utc": "2026-11-29T00:08:57.446049+00:00",
+  "workflow": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "workflow_association": "PD verified designation, with direct matching workspace access; no OSMO service API attestation"
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<string>", line 52, in <module>
+  File "<string>", line 10, in read
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/65995/root/root/AirStack/gcs/ros_ws/install/coordination_bringup/share/coordination_bringup/config/gcs_gossip_dds_router.yaml'

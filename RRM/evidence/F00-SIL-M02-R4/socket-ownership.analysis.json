@@ -1,0 +1,353 @@
+[
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:41634",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317107953"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "172.31.0.3:46167",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317136501"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:50281",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317136500"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "172.31.0.3:51936",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317107954"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:7000",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317107955"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:7009",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317136511"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:7650",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317136498"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:7650",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317107951"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:7660",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317107950"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:7661",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317107952"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:7684",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317136497"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:7685",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317136499"
+  },
+  {
+    "pid": 66505,
+    "role": "robot",
+    "protocol": "udp",
+    "local": "0.0.0.0:14541",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317136512"
+  },
+  {
+    "pid": 67413,
+    "role": "isaac",
+    "protocol": "tcp",
+    "local": "127.0.0.1:47112",
+    "remote": "127.0.0.1:4561",
+    "state_hex": "01",
+    "inode": "317136519"
+  },
+  {
+    "pid": 67413,
+    "role": "isaac",
+    "protocol": "udp",
+    "local": "0.0.0.0:13031",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317138079"
+  },
+  {
+    "pid": 67413,
+    "role": "isaac",
+    "protocol": "udp",
+    "local": "0.0.0.0:14281",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317127339"
+  },
+  {
+    "pid": 67413,
+    "role": "isaac",
+    "protocol": "udp",
+    "local": "0.0.0.0:14581",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317138078"
+  },
+  {
+    "pid": 67413,
+    "role": "isaac",
+    "protocol": "udp",
+    "local": "0.0.0.0:18571",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317144501"
+  },
+  {
+    "pid": 67413,
+    "role": "isaac",
+    "protocol": "udp",
+    "local": "127.0.0.1:50741",
+    "remote": "127.0.0.1:8888",
+    "state_hex": "01",
+    "inode": "317136520"
+  },
+  {
+    "pid": 65994,
+    "role": "gcs",
+    "protocol": "tcp",
+    "local": "0.0.0.0:8765",
+    "remote": "0.0.0.0:0",
+    "state_hex": "0A",
+    "inode": "317154367"
+  },
+  {
+    "pid": 65994,
+    "role": "gcs",
+    "protocol": "tcp",
+    "local": "172.31.0.2:8765",
+    "remote": "172.31.0.1:57920",
+    "state_hex": "01",
+    "inode": "317591222"
+  },
+  {
+    "pid": 65994,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7000",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317154363"
+  },
+  {
+    "pid": 65994,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7400",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317154359"
+  },
+  {
+    "pid": 65994,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7410",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317154358"
+  },
+  {
+    "pid": 65994,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7411",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317154360"
+  },
+  {
+    "pid": 65994,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "172.31.0.2:43160",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317154362"
+  },
+  {
+    "pid": 65994,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:47966",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317154361"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7004",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114903"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7005",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114915"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7400",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114895"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7420",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114894"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7421",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114896"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7650",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114906"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7662",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114905"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:7663",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114907"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "172.31.0.2:35714",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114898"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:42165",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114908"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "0.0.0.0:52317",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114897"
+  },
+  {
+    "pid": 66000,
+    "role": "gcs",
+    "protocol": "udp",
+    "local": "172.31.0.2:58583",
+    "remote": "0.0.0.0:0",
+    "state_hex": "07",
+    "inode": "317114909"
+  }
+]

@@ -1,0 +1,1 @@
+{"source": "import os\nos.execvp('/usr/sbin/iptables-save',['/usr/sbin/iptables-save'])\n", "deadline_s": 10}

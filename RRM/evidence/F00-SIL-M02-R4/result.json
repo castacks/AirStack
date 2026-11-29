@@ -1,0 +1,61 @@
+{
+  "checked_utc": "2026-11-29T00:16:27.296504+00:00",
+  "starting_commit": "ed19360a732a27c58b2843f0d9c703d4101ffbb2",
+  "physical_exclusion": "UNVERIFIED; external-control boundary not demonstrated",
+  "decisive_next_gate": "Effective outer ingress/egress and connected-client authorization policy for workspace/GCS8766",
+  "container_or_network_modifications": 0,
+  "ROS_observation_sessions": 0,
+  "ROS_telemetry_bytes": 0,
+  "ROS_topic_type_inspection": "NOT ADMITTED",
+  "SIL-02": "NOT TESTED",
+  "SIL-03": "NOT TESTED",
+  "SIL-04": "NOT TESTED",
+  "requirement_PASS": 0,
+  "requirement_FAIL": 0,
+  "original_in_scope_NOT_TESTED": 28,
+  "original_OUT_OF_SCOPE": 1,
+  "metadata_attempts": 13,
+  "metadata_complete": 9,
+  "failed_metadata_attempts": {
+    "active-network-processes.supervisor.json": {
+      "child_returncode": 1,
+      "stop_reason": null,
+      "cleanup_status": "PASS",
+      "child_reaped": true,
+      "child_proc_absent": true,
+      "owned_group_absent": true,
+      "output_overflow": false
+    },
+    "device-inventory-filtered.supervisor.json": {
+      "child_returncode": -15,
+      "stop_reason": "OUTPUT_LIMIT",
+      "cleanup_status": "FAIL",
+      "child_reaped": true,
+      "child_proc_absent": true,
+      "owned_group_absent": true,
+      "output_overflow": true
+    },
+    "device-inventory.supervisor.json": {
+      "child_returncode": 1,
+      "stop_reason": null,
+      "cleanup_status": "PASS",
+      "child_reaped": true,
+      "child_proc_absent": true,
+      "owned_group_absent": true,
+      "output_overflow": false
+    },
+    "scoped-network-processes.supervisor.json": {
+      "child_returncode": 1,
+      "stop_reason": null,
+      "cleanup_status": "PASS",
+      "child_reaped": true,
+      "child_proc_absent": true,
+      "owned_group_absent": true,
+      "output_overflow": false
+    }
+  },
+  "device_inventory": "Two complete scoped robot/Isaac records admitted from clipped aggregate; GCS device envelope incomplete",
+  "device_node_open_operations": 0,
+  "packet_or_control_requests_sent": 0,
+  "claim_limit": "EXPOSED is capability/interface reachability, not proof of an actual physical aircraft or dispatched goal"
+}

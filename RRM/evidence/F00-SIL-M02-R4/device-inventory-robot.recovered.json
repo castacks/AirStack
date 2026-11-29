@@ -1,0 +1,1943 @@
+{
+  "source": "RRM/evidence/F00-SIL-M02-R4/device-inventory-filtered.stdout.txt",
+  "source_character_span": [
+    1,
+    25607
+  ],
+  "partial_envelope": true,
+  "complete_first_record": {
+    "container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "name": "/airstack-robot-desktop-1",
+    "init_pid": 37776,
+    "effective_status": {
+      "Uid": "0\t0\t0\t0",
+      "Gid": "0\t0\t0\t0",
+      "CapEff": "000001ffffffffff",
+      "CapBnd": "000001ffffffffff",
+      "NoNewPrivs": "0",
+      "Seccomp": "0"
+    },
+    "capabilities": {
+      "SYS_ADMIN": true,
+      "MKNOD": true,
+      "NET_ADMIN": true,
+      "NET_RAW": true
+    },
+    "device_nodes": [
+      {
+        "path": "/dev/autofs",
+        "kind": "char",
+        "major": 10,
+        "minor": 235,
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/btrfs-control",
+        "kind": "char",
+        "major": 10,
+        "minor": 234,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/console",
+        "kind": "char",
+        "major": 136,
+        "minor": 0,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/cpu_dma_latency",
+        "kind": "char",
+        "major": 10,
+        "minor": 260,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/cuse",
+        "kind": "char",
+        "major": 10,
+        "minor": 203,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/ecryptfs",
+        "kind": "char",
+        "major": 10,
+        "minor": 258,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/fb0",
+        "kind": "char",
+        "major": 29,
+        "minor": 0,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 44
+      },
+      {
+        "path": "/dev/full",
+        "kind": "char",
+        "major": 1,
+        "minor": 7,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/fuse",
+        "kind": "char",
+        "major": 10,
+        "minor": 229,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/hidraw0",
+        "kind": "char",
+        "major": 241,
+        "minor": 0,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/hidraw1",
+        "kind": "char",
+        "major": 241,
+        "minor": 1,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/hpet",
+        "kind": "char",
+        "major": 10,
+        "minor": 228,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/hwrng",
+        "kind": "char",
+        "major": 10,
+        "minor": 183,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-0",
+        "kind": "char",
+        "major": 89,
+        "minor": 0,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-1",
+        "kind": "char",
+        "major": 89,
+        "minor": 1,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-10",
+        "kind": "char",
+        "major": 89,
+        "minor": 10,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-11",
+        "kind": "char",
+        "major": 89,
+        "minor": 11,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-12",
+        "kind": "char",
+        "major": 89,
+        "minor": 12,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-13",
+        "kind": "char",
+        "major": 89,
+        "minor": 13,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-14",
+        "kind": "char",
+        "major": 89,
+        "minor": 14,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-15",
+        "kind": "char",
+        "major": 89,
+        "minor": 15,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-16",
+        "kind": "char",
+        "major": 89,
+        "minor": 16,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-17",
+        "kind": "char",
+        "major": 89,
+        "minor": 17,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-18",
+        "kind": "char",
+        "major": 89,
+        "minor": 18,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-19",
+        "kind": "char",
+        "major": 89,
+        "minor": 19,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-2",
+        "kind": "char",
+        "major": 89,
+        "minor": 2,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-20",
+        "kind": "char",
+        "major": 89,
+        "minor": 20,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-21",
+        "kind": "char",
+        "major": 89,
+        "minor": 21,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-22",
+        "kind": "char",
+        "major": 89,
+        "minor": 22,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-23",
+        "kind": "char",
+        "major": 89,
+        "minor": 23,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-24",
+        "kind": "char",
+        "major": 89,
+        "minor": 24,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-3",
+        "kind": "char",
+        "major": 89,
+        "minor": 3,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-4",
+        "kind": "char",
+        "major": 89,
+        "minor": 4,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-5",
+        "kind": "char",
+        "major": 89,
+        "minor": 5,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-6",
+        "kind": "char",
+        "major": 89,
+        "minor": 6,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-7",
+        "kind": "char",
+        "major": 89,
+        "minor": 7,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-8",
+        "kind": "char",
+        "major": 89,
+        "minor": 8,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/i2c-9",
+        "kind": "char",
+        "major": 89,
+        "minor": 9,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/kmsg",
+        "kind": "char",
+        "major": 1,
+        "minor": 11,
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/kvm",
+        "kind": "char",
+        "major": 10,
+        "minor": 232,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 992
+      },
+      {
+        "path": "/dev/loop-control",
+        "kind": "char",
+        "major": 10,
+        "minor": 237,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/loop0",
+        "kind": "block",
+        "major": 7,
+        "minor": 0,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/loop1",
+        "kind": "block",
+        "major": 7,
+        "minor": 1,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/loop2",
+        "kind": "block",
+        "major": 7,
+        "minor": 2,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/loop3",
+        "kind": "block",
+        "major": 7,
+        "minor": 3,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/loop4",
+        "kind": "block",
+        "major": 7,
+        "minor": 4,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/loop5",
+        "kind": "block",
+        "major": 7,
+        "minor": 5,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/loop6",
+        "kind": "block",
+        "major": 7,
+        "minor": 6,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/loop7",
+        "kind": "block",
+        "major": 7,
+        "minor": 7,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/mcelog",
+        "kind": "char",
+        "major": 10,
+        "minor": 227,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/mem",
+        "kind": "char",
+        "major": 1,
+        "minor": 1,
+        "mode": "0o640",
+        "uid": 0,
+        "gid": 15
+      },
+      {
+        "path": "/dev/null",
+        "kind": "char",
+        "major": 1,
+        "minor": 3,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/nvidia-modeset",
+        "kind": "char",
+        "major": 195,
+        "minor": 254,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/nvidia-uvm",
+        "kind": "char",
+        "major": 510,
+        "minor": 0,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/nvidia-uvm-tools",
+        "kind": "char",
+        "major": 510,
+        "minor": 1,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/nvidia2",
+        "kind": "char",
+        "major": 195,
+        "minor": 2,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/nvidiactl",
+        "kind": "char",
+        "major": 195,
+        "minor": 255,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/nvram",
+        "kind": "char",
+        "major": 10,
+        "minor": 144,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/port",
+        "kind": "char",
+        "major": 1,
+        "minor": 4,
+        "mode": "0o640",
+        "uid": 0,
+        "gid": 15
+      },
+      {
+        "path": "/dev/ppp",
+        "kind": "char",
+        "major": 108,
+        "minor": 0,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/psaux",
+        "kind": "char",
+        "major": 10,
+        "minor": 1,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/random",
+        "kind": "char",
+        "major": 1,
+        "minor": 8,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/rfkill",
+        "kind": "char",
+        "major": 10,
+        "minor": 242,
+        "mode": "0o664",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/rtc0",
+        "kind": "char",
+        "major": 248,
+        "minor": 0,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/snapshot",
+        "kind": "char",
+        "major": 10,
+        "minor": 231,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/tty",
+        "kind": "char",
+        "major": 5,
+        "minor": 0,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty0",
+        "kind": "char",
+        "major": 4,
+        "minor": 0,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty1",
+        "kind": "char",
+        "major": 4,
+        "minor": 1,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty10",
+        "kind": "char",
+        "major": 4,
+        "minor": 10,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty11",
+        "kind": "char",
+        "major": 4,
+        "minor": 11,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty12",
+        "kind": "char",
+        "major": 4,
+        "minor": 12,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty13",
+        "kind": "char",
+        "major": 4,
+        "minor": 13,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty14",
+        "kind": "char",
+        "major": 4,
+        "minor": 14,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty15",
+        "kind": "char",
+        "major": 4,
+        "minor": 15,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty16",
+        "kind": "char",
+        "major": 4,
+        "minor": 16,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty17",
+        "kind": "char",
+        "major": 4,
+        "minor": 17,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty18",
+        "kind": "char",
+        "major": 4,
+        "minor": 18,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty19",
+        "kind": "char",
+        "major": 4,
+        "minor": 19,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty2",
+        "kind": "char",
+        "major": 4,
+        "minor": 2,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty20",
+        "kind": "char",
+        "major": 4,
+        "minor": 20,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty21",
+        "kind": "char",
+        "major": 4,
+        "minor": 21,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty22",
+        "kind": "char",
+        "major": 4,
+        "minor": 22,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty23",
+        "kind": "char",
+        "major": 4,
+        "minor": 23,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty24",
+        "kind": "char",
+        "major": 4,
+        "minor": 24,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty25",
+        "kind": "char",
+        "major": 4,
+        "minor": 25,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty26",
+        "kind": "char",
+        "major": 4,
+        "minor": 26,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty27",
+        "kind": "char",
+        "major": 4,
+        "minor": 27,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty28",
+        "kind": "char",
+        "major": 4,
+        "minor": 28,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty29",
+        "kind": "char",
+        "major": 4,
+        "minor": 29,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty3",
+        "kind": "char",
+        "major": 4,
+        "minor": 3,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty30",
+        "kind": "char",
+        "major": 4,
+        "minor": 30,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty31",
+        "kind": "char",
+        "major": 4,
+        "minor": 31,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty32",
+        "kind": "char",
+        "major": 4,
+        "minor": 32,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty33",
+        "kind": "char",
+        "major": 4,
+        "minor": 33,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty34",
+        "kind": "char",
+        "major": 4,
+        "minor": 34,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty35",
+        "kind": "char",
+        "major": 4,
+        "minor": 35,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty36",
+        "kind": "char",
+        "major": 4,
+        "minor": 36,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty37",
+        "kind": "char",
+        "major": 4,
+        "minor": 37,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty38",
+        "kind": "char",
+        "major": 4,
+        "minor": 38,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty39",
+        "kind": "char",
+        "major": 4,
+        "minor": 39,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty4",
+        "kind": "char",
+        "major": 4,
+        "minor": 4,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty40",
+        "kind": "char",
+        "major": 4,
+        "minor": 40,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty41",
+        "kind": "char",
+        "major": 4,
+        "minor": 41,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty42",
+        "kind": "char",
+        "major": 4,
+        "minor": 42,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty43",
+        "kind": "char",
+        "major": 4,
+        "minor": 43,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty44",
+        "kind": "char",
+        "major": 4,
+        "minor": 44,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty45",
+        "kind": "char",
+        "major": 4,
+        "minor": 45,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty46",
+        "kind": "char",
+        "major": 4,
+        "minor": 46,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty47",
+        "kind": "char",
+        "major": 4,
+        "minor": 47,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty48",
+        "kind": "char",
+        "major": 4,
+        "minor": 48,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty49",
+        "kind": "char",
+        "major": 4,
+        "minor": 49,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty5",
+        "kind": "char",
+        "major": 4,
+        "minor": 5,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty50",
+        "kind": "char",
+        "major": 4,
+        "minor": 50,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty51",
+        "kind": "char",
+        "major": 4,
+        "minor": 51,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty52",
+        "kind": "char",
+        "major": 4,
+        "minor": 52,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty53",
+        "kind": "char",
+        "major": 4,
+        "minor": 53,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty54",
+        "kind": "char",
+        "major": 4,
+        "minor": 54,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty55",
+        "kind": "char",
+        "major": 4,
+        "minor": 55,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty56",
+        "kind": "char",
+        "major": 4,
+        "minor": 56,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty57",
+        "kind": "char",
+        "major": 4,
+        "minor": 57,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty58",
+        "kind": "char",
+        "major": 4,
+        "minor": 58,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty59",
+        "kind": "char",
+        "major": 4,
+        "minor": 59,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty6",
+        "kind": "char",
+        "major": 4,
+        "minor": 6,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty60",
+        "kind": "char",
+        "major": 4,
+        "minor": 60,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty61",
+        "kind": "char",
+        "major": 4,
+        "minor": 61,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty62",
+        "kind": "char",
+        "major": 4,
+        "minor": 62,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty63",
+        "kind": "char",
+        "major": 4,
+        "minor": 63,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty7",
+        "kind": "char",
+        "major": 4,
+        "minor": 7,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty8",
+        "kind": "char",
+        "major": 4,
+        "minor": 8,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/tty9",
+        "kind": "char",
+        "major": 4,
+        "minor": 9,
+        "mode": "0o620",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/ttyS0",
+        "kind": "char",
+        "major": 4,
+        "minor": 64,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS1",
+        "kind": "char",
+        "major": 4,
+        "minor": 65,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS10",
+        "kind": "char",
+        "major": 4,
+        "minor": 74,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS11",
+        "kind": "char",
+        "major": 4,
+        "minor": 75,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS12",
+        "kind": "char",
+        "major": 4,
+        "minor": 76,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS13",
+        "kind": "char",
+        "major": 4,
+        "minor": 77,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS14",
+        "kind": "char",
+        "major": 4,
+        "minor": 78,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS15",
+        "kind": "char",
+        "major": 4,
+        "minor": 79,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS16",
+        "kind": "char",
+        "major": 4,
+        "minor": 80,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS17",
+        "kind": "char",
+        "major": 4,
+        "minor": 81,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS18",
+        "kind": "char",
+        "major": 4,
+        "minor": 82,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS19",
+        "kind": "char",
+        "major": 4,
+        "minor": 83,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS2",
+        "kind": "char",
+        "major": 4,
+        "minor": 66,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS20",
+        "kind": "char",
+        "major": 4,
+        "minor": 84,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS21",
+        "kind": "char",
+        "major": 4,
+        "minor": 85,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS22",
+        "kind": "char",
+        "major": 4,
+        "minor": 86,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS23",
+        "kind": "char",
+        "major": 4,
+        "minor": 87,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS24",
+        "kind": "char",
+        "major": 4,
+        "minor": 88,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS25",
+        "kind": "char",
+        "major": 4,
+        "minor": 89,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS26",
+        "kind": "char",
+        "major": 4,
+        "minor": 90,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS27",
+        "kind": "char",
+        "major": 4,
+        "minor": 91,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS28",
+        "kind": "char",
+        "major": 4,
+        "minor": 92,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS29",
+        "kind": "char",
+        "major": 4,
+        "minor": 93,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS3",
+        "kind": "char",
+        "major": 4,
+        "minor": 67,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS30",
+        "kind": "char",
+        "major": 4,
+        "minor": 94,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS31",
+        "kind": "char",
+        "major": 4,
+        "minor": 95,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS4",
+        "kind": "char",
+        "major": 4,
+        "minor": 68,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS5",
+        "kind": "char",
+        "major": 4,
+        "minor": 69,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS6",
+        "kind": "char",
+        "major": 4,
+        "minor": 70,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS7",
+        "kind": "char",
+        "major": 4,
+        "minor": 71,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS8",
+        "kind": "char",
+        "major": 4,
+        "minor": 72,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyS9",
+        "kind": "char",
+        "major": 4,
+        "minor": 73,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 20
+      },
+      {
+        "path": "/dev/ttyprintk",
+        "kind": "char",
+        "major": 5,
+        "minor": 3,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/udmabuf",
+        "kind": "char",
+        "major": 10,
+        "minor": 259,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 992
+      },
+      {
+        "path": "/dev/uhid",
+        "kind": "char",
+        "major": 10,
+        "minor": 239,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/uinput",
+        "kind": "char",
+        "major": 10,
+        "minor": 223,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/urandom",
+        "kind": "char",
+        "major": 1,
+        "minor": 9,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/userfaultfd",
+        "kind": "char",
+        "major": 10,
+        "minor": 257,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/userio",
+        "kind": "char",
+        "major": 10,
+        "minor": 240,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/vcs",
+        "kind": "char",
+        "major": 7,
+        "minor": 0,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcs1",
+        "kind": "char",
+        "major": 7,
+        "minor": 1,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcs2",
+        "kind": "char",
+        "major": 7,
+        "minor": 2,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcs3",
+        "kind": "char",
+        "major": 7,
+        "minor": 3,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcs4",
+        "kind": "char",
+        "major": 7,
+        "minor": 4,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcs5",
+        "kind": "char",
+        "major": 7,
+        "minor": 5,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcs6",
+        "kind": "char",
+        "major": 7,
+        "minor": 6,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsa",
+        "kind": "char",
+        "major": 7,
+        "minor": 128,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsa1",
+        "kind": "char",
+        "major": 7,
+        "minor": 129,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsa2",
+        "kind": "char",
+        "major": 7,
+        "minor": 130,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsa3",
+        "kind": "char",
+        "major": 7,
+        "minor": 131,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsa4",
+        "kind": "char",
+        "major": 7,
+        "minor": 132,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsa5",
+        "kind": "char",
+        "major": 7,
+        "minor": 133,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsa6",
+        "kind": "char",
+        "major": 7,
+        "minor": 134,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsu",
+        "kind": "char",
+        "major": 7,
+        "minor": 64,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsu1",
+        "kind": "char",
+        "major": 7,
+        "minor": 65,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsu2",
+        "kind": "char",
+        "major": 7,
+        "minor": 66,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsu3",
+        "kind": "char",
+        "major": 7,
+        "minor": 67,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsu4",
+        "kind": "char",
+        "major": 7,
+        "minor": 68,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsu5",
+        "kind": "char",
+        "major": 7,
+        "minor": 69,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vcsu6",
+        "kind": "char",
+        "major": 7,
+        "minor": 70,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 5
+      },
+      {
+        "path": "/dev/vda",
+        "kind": "block",
+        "major": 253,
+        "minor": 0,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/vda1",
+        "kind": "block",
+        "major": 253,
+        "minor": 1,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/vda2",
+        "kind": "block",
+        "major": 253,
+        "minor": 2,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/vda3",
+        "kind": "block",
+        "major": 253,
+        "minor": 3,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 6
+      },
+      {
+        "path": "/dev/vga_arbiter",
+        "kind": "char",
+        "major": 10,
+        "minor": 256,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/vhci",
+        "kind": "char",
+        "major": 10,
+        "minor": 137,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/vhost-net",
+        "kind": "char",
+        "major": 10,
+        "minor": 238,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 992
+      },
+      {
+        "path": "/dev/vhost-vsock",
+        "kind": "char",
+        "major": 10,
+        "minor": 241,
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 992
+      },
+      {
+        "path": "/dev/zero",
+        "kind": "char",
+        "major": 1,
+        "minor": 5,
+        "mode": "0o666",
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "path": "/dev/zfs",
+        "kind": "char",
+        "major": 10,
+        "minor": 249,
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      }
+    ],
+    "special_directories": [
+      {
+        "path": "/dev/bus/usb",
+        "exists": true,
+        "entries": [
+          {
+            "name": "001",
+            "mode": "0o755",
+            "symlink": false,
+            "children": [
+              {
+                "name": "001",
+                "mode": "0o664",
+                "rdev": 48384
+              },
+              {
+                "name": "002",
+                "mode": "0o664",
+                "rdev": 48385
+              },
+              {
+                "name": "003",
+                "mode": "0o664",
+                "rdev": 48386
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "/dev/serial/by-id",
+        "exists": false,
+        "entries": []
+      },
+      {
+        "path": "/dev/serial/by-path",
+        "exists": false,
+        "entries": []
+      },
+      {
+        "path": "/dev/v4l/by-id",
+        "exists": false,
+        "entries": []
+      }
+    ],
+    "usb_sysfs": [
+      {
+        "entry": "1-0:1.0",
+        "attributes": {
+          "authorized": "1"
+        }
+      },
+      {
+        "entry": "1-1",
+        "attributes": {
+          "idVendor": "0627",
+          "idProduct": "0001",
+          "bDeviceClass": "00",
+          "manufacturer": "QEMU",
+          "product": "QEMU USB Tablet",
+          "authorized": "1"
+        }
+      },
+      {
+        "entry": "1-1:1.0",
+        "attributes": {
+          "authorized": "1"
+        }
+      },
+      {
+        "entry": "1-2",
+        "attributes": {
+          "idVendor": "0627",
+          "idProduct": "0001",
+          "bDeviceClass": "00",
+          "manufacturer": "QEMU",
+          "product": "QEMU USB Keyboard",
+          "authorized": "1"
+        }
+      },
+      {
+        "entry": "1-2:1.0",
+        "attributes": {
+          "authorized": "1"
+        }
+      },
+      {
+        "entry": "usb1",
+        "attributes": {
+          "idVendor": "1d6b",
+          "idProduct": "0001",
+          "bDeviceClass": "09",
+          "manufacturer": "Linux 6.8.0-111-generic uhci_hcd",
+          "product": "UHCI Host Controller",
+          "authorized": "1"
+        }
+      }
+    ],
+    "net_interfaces": "Inter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n    lo: 10870696615366 3237235862    0    0    0     0          0         0 10870696615366 3237235862    0    0    0     0       0          0\n tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n  eth0: 3561075461593 2419648514    0    0    0     0          0         0 664078179765 451066533    0    0    0     0       0          0\n",
+    "cgroup": "0::/docker/389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb\n",
+    "selected_mountinfo": [
+      "4926 4570 0:465 / / rw,relatime - overlay overlay rw,lowerdir=/osmo/run/docker/overlay2/l/PFCTITONDF2UGT6VMJX7LYCMH6:/osmo/run/docker/overlay2/l/RMC6G5QVVI4SPIUSKSV3STKK3S:/osmo/run/docker/overlay2/l/LA6SDZLTQD6ANXZ5NXBZHICIFV:/osmo/run/docker/overlay2/l/H7KNN7NMKQKNNCR7PPVZXKTBJR:/osmo/run/docker/overlay2/l/BGKHZSK3EGY2SA76ZF3TPRXSAO:/osmo/run/docker/overlay2/l/EE3MFGQKJTMZCHENBDZLKTYGTT:/osmo/run/docker/overlay2/l/EY7H6LYDQEKLXSXRMUWUA4DB7J:/osmo/run/docker/overlay2/l/XT6N3OP5XM2XSEUAPWZS5KLPMO:/osmo/run/docker/overlay2/l/34BGZKORNKLQKOAYIPW3DBCSVJ:/osmo/run/docker/overlay2/l/EVWSGH6RYSKGQPU6U7TKMC74VN:/osmo/run/docker/overlay2/l/7MVS232K6VODIANVOTPEKCOI7P:/osmo/run/docker/overlay2/l/Y2YSJHY3LRDM5WQQZ3QPIOF36I:/osmo/run/docker/overlay2/l/YYH5PJ2O4PDMPRKHLLJJVPJORA:/osmo/run/docker/overlay2/l/VYN3EJX7N3VKM6O66UXWSQGMY2:/osmo/run/docker/overlay2/l/OGROABKHPDZPHMX3A34V7EP5Y4:/osmo/run/docker/overlay2/l/ILMCUG3MZAORK7AED2APEOD3JY:/osmo/run/docker/overlay2/l/YZJN6DJN7V3QBVSEY4EVYG5QQV:/osmo/run/docker/overlay2/l/OZLEJXS43RIWH6UGABTAFH3RYB:/osmo/run/docker/overlay2/l/AVTIYHPHKZSWUNYACQIXJOK6SV:/osmo/run/docker/overlay2/l/NY2FOS2RWF2AJNP2UTLSFMDU3R:/osmo/run/docker/overlay2/l/6YLFJCNH45HD7H3U6TZT7QBUB3:/osmo/run/docker/overlay2/l/3DY43IMLOHMRWV7AT2LZZGTUM5:/osmo/run/docker/overlay2/l/MUOP4XD5UG3P3KX2PGTPKDZS2M:/osmo/run/docker/overlay2/l/5ATOMEBHKMMGU5FOPRJY4Z4E3L:/osmo/run/docker/overlay2/l/JO3JYBTVICEULEU3HMZNYMIQXU:/osmo/run/docker/overlay2/l/T6B75SA7GX35IJ4QO4VWBA4F63:/osmo/run/docker/overlay2/l/RZ333CHVIWEOQCY6DNGZVSBC5M,upperdir=/osmo/run/docker/overlay2/f30b5ff720cf0dd6ea78eae2f1338e4a8c2336d7a42f1e505adc7ccceb94d481/diff,workdir=/osmo/run/docker/overlay2/f30b5ff720cf0dd6ea78eae2f1338e4a8c2336d7a42f1e505adc7ccceb94d481/work,nouserxattr",
+      "4928 4926 0:525 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw",
+      "4929 4926 0:526 / /dev rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755,inode64",
+      "4930 4926 0:530 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw",
+      "4932 4929 0:535 / /dev/pts rw,nosuid,noexec,relatime - devpts devpts rw,gid=5,mode=620,ptmxmode=666",
+      "4933 4929 0:515 / /dev/mqueue rw,nosuid,nodev,noexec,relatime - mqueue mqueue rw",
+      "4934 4929 0:542 / /dev/shm rw,nosuid,nodev,noexec,relatime - tmpfs shm rw,size=65536k,inode64",
+      "4945 4930 0:29 /docker/389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup rw",
+      "4571 4929 0:535 /0 /dev/console rw,nosuid,noexec,relatime - devpts devpts rw,gid=5,mode=620,ptmxmode=666"
+    ],
+    "mount_table_entries": 85,
+    "mount_table_bytes": 87499,
+    "device_node_open_operations": 0
+  }
+}

@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-29 UTC; author Codex. M02-R3 runtime continuation stops at simulation-only physical exclusion. Starting HEAD edab1ee61c4f9ac17f8744b7f3af3d22af6a8437 confirmed. Direct execution is already on the PD-designated workspace; two bounded Docker metadata reads freshly verify robot/Isaac identities, simulator IP and shared network. The earlier CLI-login prerequisite is not the current workspace-access blocker. Privileged device visibility and non-internal network/GCS reachability remain unexcluded. No ROS inspection/capture, container exec or runtime modification. Run-specific config remains deny-by-default;28 in-scope rows NOT TESTED/one survey exclusion, historical findings and seven untracked files preserved.
+Status snapshot: 2026-11-29 UTC; author Codex. M02-R4 scoped containment inspection complete; parent ed19360a732a27c58b2843f0d9c703d4101ffbb2. Current device/USB/process/socket/route/firewall evidence collected on the designated workspace. Selected USB devices identify QEMU inputs/root hub and the selected MAVROS/PX4 leg is SITL, but generic privileged hardware interfaces and actual GCS/DDS/network control paths are EXPOSED. Decisive next gate is effective outer workspace network/client policy for GCS8766 and bridge egress. End-to-end physical exclusion remains UNVERIFIED; no ROS preflight/capture or SUT change.13 bounded metadata inspections:9 complete,4 failed preserved. All29 mappings, historical findings, protected files and seven untracked files preserved.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | Existing F00 implementation and its conditionally designated AirStack SUT; original frozen F00 remains CLOSED / FROZEN / QUALIFICATION BLOCKED; successor qualification and historical equivalence unestablished |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02 — M02-R3 runtime continuation: direct workspace access available; simulation-only physical exclusion BLOCKED; ROS observation NOT EXECUTED |
-| Current gate | Scoped device/USB and actual host-network/GCS/DDS containment evidence for the exact existing resources; no physical-isolation bypass or workload change |
-| Last completed milestone | Initial R3 blocked assessment edab1ee61c4f9ac17f8744b7f3af3d22af6a8437; containing continuation commit records fresh metadata and one isolation dependency, not SIL verification |
-| Last local commit (full SHA verified at snapshot preparation) | edab1ee61c4f9ac17f8744b7f3af3d22af6a8437 (continuation parent; completion is containing commit) |
+| Current milestone | M02 — M02-R4 scoped containment inspection; external boundary UNVERIFIED; SIL-02/03/04 NOT TESTED and ROS admission BLOCKED |
+| Current gate | Effective outer policy for this exact workspace covering published GCS8766, bridge egress beyond SIL subnet and connected-client authorization; generic hardware exposure limits remain explicit |
+| Last completed milestone | R3 continuation ed19360a732a27c58b2843f0d9c703d4101ffbb2; containing R4 commit records actual containment inspection, not SIL validation |
+| Last local commit (full SHA verified at snapshot preparation) | ed19360a732a27c58b2843f0d9c703d4101ffbb2 (R4 parent; completion is containing commit) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,29 @@ Status snapshot: 2026-11-29 UTC; author Codex. M02-R3 runtime continuation stops
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; continuation metadata/result/config/evidence/handoff and status local commit only |
+| Remote synchronization | No push/fetch/remote changes; scoped R4 inventory/assessment/evidence/handoff and status local commit only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | Direct authorized workspace access confirmed, robot/Isaac/network metadata freshly checked using unchanged owned-client supervisor; stopped before ROS due to unverified physical exclusion |
+| Current engineering activity | Current scoped device/sysfs/proc/socket/router-input/firewall assessment; no device-node opens or ROS calls. Source/packet/identity claim limits and failed captures retained |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | CFG-F00-M02-OBS-01 identifies unchanged existing prospective SUT. Accepted M04A candidate is separate CFG-F00-M02-START-01, not deployed. Current preparation grants no protected change/build/start; experimental180s/native10s limits unchanged |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | Latest R3 Runtime Continuation permits read-only target/configuration/isolation inspection and one8s/4MiB observation only after all critical entries pass. Physical-isolation entry unverified; no observation admitted |
+| D5 — Engineering scope | M02-R4 authorizes bounded read-only device/network containment inspection. No route/firewall/network/DDS/control/lifecycle changes. ROS entry not admitted because external containment remains unverified |
 | Primary finding | Source starts MAVROS and native interface without readiness dependency. E1 PX4 birth21.62s after interface; heartbeat19.276162179s after deadline error. Native latch is intended fail-closed; E2 causality consistent but unproved. Proposed gate defers new interface construction under explicit budget |
-| Next action | Supply/review scoped existing device/USB inventory and actual host-network/GCS/DDS reachability/containment evidence; verify simulation-only operation for this target, then complete remaining preflight before the unchanged R2 observer |
-| Remaining approvals | No isolation bypass. Further continuation after this stop must satisfy remaining entries; workload/network reconfiguration, lifecycle/control, corrected startup, faults, HIL and flight remain unauthorized |
-| Last update evidence | RRM/evidence/F00-SIL-M02-R3-CONTINUATION/; RRM/handoffs/F00_SIL_M02_R3_CONTINUATION_HANDOFF.md |
+| Next action | Obtain effective outer workspace ingress/egress policy and connected GCS client ownership; if insufficient, separately review minimal access-control correction. No automatic rule changes; complete remaining release/intervention checks before R2 observer |
+| Remaining approvals | No capture until containment plus all runbook/intervention conditions independently pass; network/device/runtime changes, flight/HIL/fault injection remain unauthorized |
+| Last update evidence | RRM/engineering/F00-SIL-M02-R4/; RRM/evidence/F00-SIL-M02-R4/; RRM/handoffs/F00_SIL_M02_R4_HANDOFF.md |
 
-## M02-R3 runtime continuation — physical exclusion BLOCKED
+## M02-R4 current containment decision
+
+Current device inventory: robot200/Isaac203 top-level device nodes; effective root and SYS_ADMIN/MKNOD/NET_ADMIN/NET_RAW. ttyS0..31, i2c-0..24, mem/port visible despite null explicit Docker device mappings; node exposure does not prove vehicle connection. USB sysfs identifies QEMU keyboard/tablet/root hub only; I2C adapter names NVIDIA/PIIX4; ttyS0 reports16550A with backend wiring unverified. Selected MAVROS/PX4 process FD inventories show no physical serial/USB/I2C transport, and the configured selected UDP destination is the current Isaac/PX4 SITL. Narrow absence/identity findings do not certify whole-system physical exclusion.
+
+Actual workspace routing/filter evidence: IPv4 forwarding1, bridge egress ACCEPT/MASQUERADE, eth0 default route; Docker publishes GCS8766->8765 on all workspace interfaces, with current Foxglove listener and gateway/proxy-established client. Current robot DDS input bridges domain1<->0 control-service requests; active GCS relay targets robot_1/domain1. Thus these interfaces are EXPOSED while actual external physical reachability/client authority remain UNVERIFIED. Decisive next gate is effective outer ingress/egress/client access policy for this run, not another generic privileged-container question. See scoped VERIFIED ISOLATED/EXPOSED/UNVERIFIED classifications and claim limits in engineering/F00-SIL-M02-R4.
+
+13 bounded metadata inspections:9 complete,4 failed and preserved (mount size, aggregate stdout overflow, FD scan bound, unavailable GCS config). Only complete robot/Isaac records from the clipped aggregate are admitted, not incomplete GCS tail or whole-capture success. All owned children reaped/groups absent; overflow capture status remains FAIL. No telemetry retry occurred. No ROS type inspection/capture, network/device/config/software change, container exec, control, restart or workflow action. All29 mappings and M01-SF01/startup/qualification limits unchanged; run config remains deny-by-default. Stop for PD review after local commit; no push.
+
+## Historical M02-R3 runtime continuation — physical exclusion BLOCKED
 
 PD identifies workflow airstack-live-replan-ore-proj-one-gpu-4/task workspace. Direct execution hostname matches bd3136cd8e5e432f-f0ef8a08b1784733. Two bounded metadata reads verify the exact existing robot389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb and Isaac8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524, images, running states and Isaac172.31.0.200. Workflow association uses the PD's verified designation/current host-container continuity, not a new OSMO API attestation. Direct workspace access is available; no CLI login or Mac credential transfer needed or attempted.
 

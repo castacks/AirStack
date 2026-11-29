@@ -1,0 +1,1 @@
+{"source": "import os\nos.execvp('docker',['docker', 'network', 'inspect', '--format', '{\"Id\":{{json .Id}},\"Name\":{{json .Name}},\"Internal\":{{json .Internal}},\"Driver\":{{json .Driver}},\"Options\":{{json .Options}},\"Containers\":{{json .Containers}},\"IPAM\":{{json .IPAM}}}', 'd89b6ae5eb7acd4fe49b09d8cd34e0030b54cf284e118f2734d971d8f4f6c87f'])\n", "deadline_s": 10}

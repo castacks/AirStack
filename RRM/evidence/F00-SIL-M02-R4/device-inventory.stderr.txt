@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<string>", line 57, in <module>
+  File "<string>", line 14, in bounded_text
+ValueError: FILE_BOUND:/proc/37776/mountinfo

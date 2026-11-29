@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-11-29T00:17:02.876526+00:00",
+  "starting_commit": "ed19360a732a27c58b2843f0d9c703d4101ffbb2",
+  "checks": {
+    "baseline_branch_and_1871_protected_paths": "PASS",
+    "all_prior_RRM_evidence_tooling_source_inputs_roadmap_unchanged": "PASS",
+    "seven_untracked_files_preserved": "PASS",
+    "29_original_requirement_mappings_preserved": "PASS",
+    "13_metadata_attempts_9_complete_4_failed_retained_all_children_reaped": "PASS",
+    "only_two_complete_partial_records_and_403_device_nodes_admitted": "PASS",
+    "classification_evidence_selected_SITL_and_exposed_GCS_control_paths": "PASS",
+    "default_denial_no_observer_output_and_inspection_syntax": "PASS"
+  },
+  "scope": "Static integrity and retained-evidence checks; no extra runtime inspection or ROS execution",
+  "ROS_sessions": 0,
+  "telemetry_bytes": 0,
+  "requirement_PASS": 0,
+  "requirement_FAIL": 0
+}

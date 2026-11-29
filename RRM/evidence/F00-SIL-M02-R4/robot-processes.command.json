@@ -1,0 +1,9 @@
+{
+  "supervisor": "RRM/scripts/m02a_owned_client.py",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "started_utc": "2026-11-29T00:09:24.831486+00:00",
+  "finished_utc": "2026-11-29T00:09:24.945035+00:00",
+  "outer_exit_code": 0,
+  "outer_timeout_s": 16,
+  "source_sha256": "73e5940a4826f14adc8ddc93f8b20d7e79fa567f1aee992f8ccdfe125caec7a6"
+}
