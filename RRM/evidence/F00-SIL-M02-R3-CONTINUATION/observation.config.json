@@ -1,0 +1,26 @@
+{
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "released": false,
+  "simulation_only_confirmed": false,
+  "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R3-20261129",
+  "operator": "Program Director (PD)",
+  "stop_procedure": null,
+  "robot_container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+  "duration_s": 8,
+  "limit_bytes": 4194304,
+  "output": "/tmp/rrm-f00-m02r3-20261129-one-gpu-4",
+  "sensors": {
+    "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+    "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+  },
+  "tf_topics": [
+    "/tf",
+    "/tf_static"
+  ],
+  "source_configuration": "CFG-F00-M02-OBS-01; current container/image identity verified; loaded-native correspondence not refreshed",
+  "sensor_binding_status": "SOURCE_DERIVED; ROS type inspection not admitted while physical exclusion unverified",
+  "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "workspace_hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "release_status": "BLOCKED_PHYSICAL_EXCLUSION"
+}

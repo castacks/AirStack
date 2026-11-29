@@ -1,0 +1,172 @@
+{
+  "recorded_utc": "2026-11-29T00:06:06.523139+00:00",
+  "starting_commit": "edab1ee61c4f9ac17f8744b7f3af3d22af6a8437",
+  "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "workflow_binding": "PD-provided verified target; current hostname/robot/Isaac continuity independently checked; no OSMO service query",
+  "workspace_access": "AVAILABLE: direct execution on designated hostname with successful bounded Docker metadata reads",
+  "current_container_identities": [
+    {
+      "Id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+      "Name": "/airstack-robot-desktop-1",
+      "Image": "sha256:77e4cfc05630e9897b4146b50b8230bc0bd34efe9b363271e812e19dfedc5c33",
+      "ImageReference": "airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev",
+      "State": {
+        "Dead": false,
+        "Error": "",
+        "ExitCode": 0,
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "OOMKilled": false,
+        "Paused": false,
+        "Pid": 37776,
+        "Restarting": false,
+        "Running": true,
+        "StartedAt": "2026-11-28T17:00:02.63096352Z",
+        "Status": "running"
+      },
+      "Privileged": true,
+      "Devices": null,
+      "DeviceCgroupRules": null,
+      "NetworkMode": "airstack_airstack_network",
+      "Networks": {
+        "airstack_airstack_network": {
+          "Aliases": [
+            "airstack-robot-desktop-1",
+            "robot-desktop"
+          ],
+          "DNSNames": [
+            "airstack-robot-desktop-1",
+            "robot-desktop",
+            "389949c1a1c5"
+          ],
+          "DriverOpts": null,
+          "EndpointID": "bc2333b25072b49bb59a36bfb26a9e9860eaaad225737bfae92ab0ad50b73423",
+          "Gateway": "172.31.0.1",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "GwPriority": 0,
+          "IPAMConfig": null,
+          "IPAddress": "172.31.0.3",
+          "IPPrefixLen": 24,
+          "IPv6Gateway": "",
+          "Links": null,
+          "MacAddress": "3e:60:34:7a:d7:c2",
+          "NetworkID": "d89b6ae5eb7acd4fe49b09d8cd34e0030b54cf284e118f2734d971d8f4f6c87f"
+        }
+      }
+    },
+    {
+      "Id": "8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524",
+      "Name": "/isaac-sim-livestream",
+      "Image": "sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf",
+      "ImageReference": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d",
+      "State": {
+        "Dead": false,
+        "Error": "",
+        "ExitCode": 0,
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "OOMKilled": false,
+        "Paused": false,
+        "Pid": 37260,
+        "Restarting": false,
+        "Running": true,
+        "StartedAt": "2026-11-28T17:00:01.992135516Z",
+        "Status": "running"
+      },
+      "Privileged": true,
+      "Devices": null,
+      "DeviceCgroupRules": null,
+      "NetworkMode": "airstack_airstack_network",
+      "Networks": {
+        "airstack_airstack_network": {
+          "Aliases": [
+            "isaac-sim-livestream",
+            "isaac-sim-livestream"
+          ],
+          "DNSNames": [
+            "isaac-sim-livestream",
+            "8567ddc1faa9"
+          ],
+          "DriverOpts": null,
+          "EndpointID": "4d3aededb1cf5e52914885075aa97520567fa1e6cfb2698cfe7190dd07c016fb",
+          "Gateway": "172.31.0.1",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "GwPriority": 0,
+          "IPAMConfig": {
+            "IPv4Address": "172.31.0.200"
+          },
+          "IPAddress": "172.31.0.200",
+          "IPPrefixLen": 24,
+          "IPv6Gateway": "",
+          "Links": null,
+          "MacAddress": "ee:df:f0:bd:1d:64",
+          "NetworkID": "d89b6ae5eb7acd4fe49b09d8cd34e0030b54cf284e118f2734d971d8f4f6c87f"
+        }
+      }
+    }
+  ],
+  "current_network": {
+    "Id": "d89b6ae5eb7acd4fe49b09d8cd34e0030b54cf284e118f2734d971d8f4f6c87f",
+    "Name": "airstack_airstack_network",
+    "Driver": "bridge",
+    "Internal": false,
+    "EnableIPv6": false,
+    "Options": {},
+    "IPAM": {
+      "Config": [
+        {
+          "Gateway": "172.31.0.1",
+          "Subnet": "172.31.0.0/24"
+        }
+      ],
+      "Driver": "default",
+      "Options": null
+    },
+    "Containers": {
+      "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb": {
+        "EndpointID": "bc2333b25072b49bb59a36bfb26a9e9860eaaad225737bfae92ab0ad50b73423",
+        "IPv4Address": "172.31.0.3/24",
+        "IPv6Address": "",
+        "MacAddress": "3e:60:34:7a:d7:c2",
+        "Name": "airstack-robot-desktop-1"
+      },
+      "8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524": {
+        "EndpointID": "4d3aededb1cf5e52914885075aa97520567fa1e6cfb2698cfe7190dd07c016fb",
+        "IPv4Address": "172.31.0.200/24",
+        "IPv6Address": "",
+        "MacAddress": "ee:df:f0:bd:1d:64",
+        "Name": "isaac-sim-livestream"
+      },
+      "e47c2d184327135730ef94631b499d4fc415c9ddd26c21210859304b0b8c9b08": {
+        "EndpointID": "c929ef315c8ddc508a8ad1a9bec21b3bf11ebe76724a67cbfcd4b071d1bcad78",
+        "IPv4Address": "172.31.0.2/24",
+        "IPv6Address": "",
+        "MacAddress": "62:46:08:01:a3:b1",
+        "Name": "airstack-gcs-1"
+      }
+    }
+  },
+  "preflight": "BLOCKED",
+  "blocker": "Simulation-only physical actuation exclusion remains unverified for privileged device and shared non-internal network/GCS paths",
+  "ROS_topic_type_inspection": "NOT EXECUTED; physical-isolation entry not met",
+  "ROS_observation_sessions": 0,
+  "ROS_telemetry_bytes": 0,
+  "observation_duration_s": null,
+  "metadata_commands": 2,
+  "metadata_raw_stdout_stderr_bytes": 3449,
+  "SIL-02": "NOT TESTED",
+  "SIL-03": "NOT TESTED",
+  "selected_SIL-04": "NOT TESTED",
+  "in_scope_requirement_NOT_TESTED": 28,
+  "original_OUT_OF_SCOPE": 1,
+  "requirement_PASS": 0,
+  "requirement_FAIL": 0,
+  "new_F00_defect": "None established; unverified isolation is not proof of a physical connection",
+  "runtime_modifications": 0,
+  "container_execs": 0,
+  "OSMO_CLI_calls": 0,
+  "retries": 0,
+  "remaining_entries": "Current ROS bindings/state, intervention and remote capture readiness not assessed further after isolation stop",
+  "minimum_next_action": "Supply scoped existing device/USB and host-network/GCS/DDS reachability/containment evidence for these exact resources; complete read-only verification before any ROS continuation. No workload reconfiguration or flight authorized."
+}

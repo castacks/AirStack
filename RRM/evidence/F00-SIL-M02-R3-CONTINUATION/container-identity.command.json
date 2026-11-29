@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "inspect",
+    "--format",
+    "{\"Id\":{{json .Id}},\"Name\":{{json .Name}},\"Image\":{{json .Image}},\"ImageReference\":{{json .Config.Image}},\"State\":{{json .State}},\"Privileged\":{{json .HostConfig.Privileged}},\"Devices\":{{json .HostConfig.Devices}},\"DeviceCgroupRules\":{{json .HostConfig.DeviceCgroupRules}},\"NetworkMode\":{{json .HostConfig.NetworkMode}},\"Networks\":{{json .NetworkSettings.Networks}}}",
+    "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "isaac-sim-livestream"
+  ],
+  "supervisor": "RRM/scripts/m02a_owned_client.py",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "started_utc": "2026-11-29T00:04:56.950927+00:00",
+  "finished_utc": "2026-11-29T00:04:57.051757+00:00",
+  "outer_exit_code": 0,
+  "timeout_s": 16
+}

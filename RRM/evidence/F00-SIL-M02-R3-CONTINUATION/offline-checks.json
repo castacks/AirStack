@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-29T00:06:53.125381+00:00",
+  "starting_commit": "edab1ee61c4f9ac17f8744b7f3af3d22af6a8437",
+  "checks": {
+    "branch_and_starting_commit": "PASS",
+    "1871_protected_paths_content_modes_links": "PASS",
+    "all_prior_RRM_evidence_tools_inputs_default_config_roadmap_unchanged": "PASS",
+    "seven_untracked_files_original_hashes_excluded": "PASS",
+    "all29_original_requirement_mappings_preserved": "PASS",
+    "two_bounded_metadata_reads_hashes_exits_clean_owned_client_completion": "PASS",
+    "run_specific_observer_denied_before_ROS_no_runtime_output_created": "PASS",
+    "blocked_observation_no_fabricated_measurements": "PASS"
+  },
+  "scope": "Local static preservation and recorded metadata checks only; no further runtime queries/ROS imports",
+  "original_requirement_PASS": 0,
+  "original_requirement_FAIL": 0
+}

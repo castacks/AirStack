@@ -1,0 +1,21 @@
+{
+  "checked_utc": "2026-11-29T00:04:56.950673+00:00",
+  "hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "effective_uid": 0,
+  "starting_commit": "edab1ee61c4f9ac17f8744b7f3af3d22af6a8437",
+  "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "workflow_association_source": "PD-verified target supplied in runtime continuation; current host independently matches",
+  "auth_note": "Direct execution on designated workspace; no Mac credential access or OSMO login attempted",
+  "pd_supplied_target_details": {
+    "robot_name": "airstack-robot-desktop-1",
+    "robot_container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "isaac_name": "isaac-sim-livestream",
+    "ros_distribution": "Jazzy",
+    "ros_domain": 1,
+    "namespace": "/robot_1",
+    "mavros_endpoint": "udp://:14541@172.31.0.200:14581",
+    "PX4_SITL": "PD reports observed running; process not refreshed after isolation stop",
+    "devices": "PD reports no common serial/camera/CAN paths; /dev/bus/usb exists in both; no device files opened or inventory refreshed here"
+  }
+}

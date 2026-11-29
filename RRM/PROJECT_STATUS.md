@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-28 UTC; author Codex. M02-R3 completed as Outcome B — preflight BLOCKED at actual OSMO runtime identity. Expected/actual starting HEAD e460e19be7e4adaffbae11aad1bb3591c8c2fe0a. One newly authorized bounded metadata CLI lookup returned exit2, "Must login first"; no actual run/submitted configuration identified. Stopped before Docker or ROS inspection. Observation sessions0, telemetry0 bytes; no retry/login/control/workflow action. R3 result/29-row assessment/evidence/handoff prepared; protected/history, M01-SF01 and seven untracked files preserved.
+Status snapshot: 2026-11-29 UTC; author Codex. M02-R3 runtime continuation stops at simulation-only physical exclusion. Starting HEAD edab1ee61c4f9ac17f8744b7f3af3d22af6a8437 confirmed. Direct execution is already on the PD-designated workspace; two bounded Docker metadata reads freshly verify robot/Isaac identities, simulator IP and shared network. The earlier CLI-login prerequisite is not the current workspace-access blocker. Privileged device visibility and non-internal network/GCS reachability remain unexcluded. No ROS inspection/capture, container exec or runtime modification. Run-specific config remains deny-by-default;28 in-scope rows NOT TESTED/one survey exclusion, historical findings and seven untracked files preserved.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | Existing F00 implementation and its conditionally designated AirStack SUT; original frozen F00 remains CLOSED / FROZEN / QUALIFICATION BLOCKED; successor qualification and historical equivalence unestablished |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02 — Controlled F00 SIL Integration and Initial Verification: R3 Outcome B, actual-run identity preflight BLOCKED; observation NOT EXECUTED; all SIL runtime verdicts NOT TESTED |
-| Current gate | PD review of M02R3_PREFLIGHT_RESULT.md. Authenticated selected run/workspace/submitted-configuration association required before completing preflight B/C/D or any ROS observation |
-| Last completed milestone | R2 offline test integration e460e19be7e4adaffbae11aad1bb3591c8c2fe0a; current containing commit records R3 blocked preflight, not successful SIL verification |
-| Last local commit (full SHA verified at snapshot preparation) | e460e19be7e4adaffbae11aad1bb3591c8c2fe0a (R3 parent; R3 report completion is containing commit) |
+| Current milestone | M02 — M02-R3 runtime continuation: direct workspace access available; simulation-only physical exclusion BLOCKED; ROS observation NOT EXECUTED |
+| Current gate | Scoped device/USB and actual host-network/GCS/DDS containment evidence for the exact existing resources; no physical-isolation bypass or workload change |
+| Last completed milestone | Initial R3 blocked assessment edab1ee61c4f9ac17f8744b7f3af3d22af6a8437; containing continuation commit records fresh metadata and one isolation dependency, not SIL verification |
+| Last local commit (full SHA verified at snapshot preparation) | edab1ee61c4f9ac17f8744b7f3af3d22af6a8437 (continuation parent; completion is containing commit) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,29 @@ Status snapshot: 2026-11-28 UTC; author Codex. M02-R3 completed as Outcome B —
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; R3 preflight/observation/requirement assessment, evidence, handoff and status local commit only |
+| Remote synchronization | No push/fetch/remote changes; continuation metadata/result/config/evidence/handoff and status local commit only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | R3 single metadata identity attempt failed authentication prerequisite; exact evidence preserved. No Docker/ROS/physical inspection after that first critical failure |
+| Current engineering activity | Direct authorized workspace access confirmed, robot/Isaac/network metadata freshly checked using unchanged owned-client supervisor; stopped before ROS due to unverified physical exclusion |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | CFG-F00-M02-OBS-01 identifies unchanged existing prospective SUT. Accepted M04A candidate is separate CFG-F00-M02-START-01, not deployed. Current preparation grants no protected change/build/start; experimental180s/native10s limits unchanged |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | M02-R3 conditionally permits one8s/4MiB read-only observation after mandatory preflight. One authorized metadata lookup stopped at A; no ROS session admitted, no retry or runtime modification |
+| D5 — Engineering scope | Latest R3 Runtime Continuation permits read-only target/configuration/isolation inspection and one8s/4MiB observation only after all critical entries pass. Physical-isolation entry unverified; no observation admitted |
 | Primary finding | Source starts MAVROS and native interface without readiness dependency. E1 PX4 birth21.62s after interface; heartbeat19.276162179s after deadline error. Native latch is intended fail-closed; E2 causality consistent but unproved. Proposed gate defers new interface construction under explicit budget |
-| Next action | PD/operator supplies authenticated actual selected run/task/workspace/submitted-spec association or ordinary approved executor access; subsequent continuation completes B/C/D before the existing R2 single8s observer. No new infrastructure or workflow change |
-| Remaining approvals | PD continuation after blocked identity prerequisite. Flight, corrected fresh startup/deployment, lifecycle actions, fault injection, HIL and physical operation remain unauthorized |
-| Last update evidence | RRM/engineering/F00-SIL-M02-R3/; RRM/evidence/F00-SIL-M02-R3/; RRM/handoffs/F00_SIL_M02_R3_HANDOFF.md |
+| Next action | Supply/review scoped existing device/USB inventory and actual host-network/GCS/DDS reachability/containment evidence; verify simulation-only operation for this target, then complete remaining preflight before the unchanged R2 observer |
+| Remaining approvals | No isolation bypass. Further continuation after this stop must satisfy remaining entries; workload/network reconfiguration, lifecycle/control, corrected startup, faults, HIL and flight remain unauthorized |
+| Last update evidence | RRM/evidence/F00-SIL-M02-R3-CONTINUATION/; RRM/handoffs/F00_SIL_M02_R3_CONTINUATION_HANDOFF.md |
 
-## M02-R3 current result — preflight BLOCKED
+## M02-R3 runtime continuation — physical exclusion BLOCKED
+
+PD identifies workflow airstack-live-replan-ore-proj-one-gpu-4/task workspace. Direct execution hostname matches bd3136cd8e5e432f-f0ef8a08b1784733. Two bounded metadata reads verify the exact existing robot389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb and Isaac8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524, images, running states and Isaac172.31.0.200. Workflow association uses the PD's verified designation/current host-container continuity, not a new OSMO API attestation. Direct workspace access is available; no CLI login or Mac credential transfer needed or attempted.
+
+Both containers are privileged, explicit Devices/DeviceCgroupRules null, on bridge airstack_airstack_network with Internal=false and shared GCS peer. These facts do not prove a physical vehicle path, but they do not establish absence of one. Actual privileged USB/device visibility and upstream network/GCS/DDS control-path containment remain unverified: this is the single remaining execution blocker reported. Stopped before ROS discovery/type inspection/subscription/capture. Current guard/state/authority and remaining intervention/capture entries were not advanced after this stop. No container exec, lifecycle/control/software/config change or hardware interaction occurred.
+
+Separate run-specific config pins this target with released=false, simulation_only_confirmed=false, stop_procedure=null; default example untouched. Raw metadata3449 bytes, two child/supervisor exits0 and clean owned-client reaping, no timeouts/overflow/retries. Observation sessions0, telemetry0 bytes, duration NOT APPLICABLE. All29 original mappings and M01-SF01/startup-ordering/qualification limits unchanged. Next action is scoped existing device/network/GCS/DDS isolation evidence for the exact target, not another infrastructure or credential-recovery milestone. Stop for PD review; no push.
+
+## Historical M02-R3 initial preflight result — identity BLOCKED
 
 Outcome B under the R3 directive. Branch/parent/worktree confirmed. Local allowlisted workflow selectors absent and ~/.airstack/osmo-state absent. One metadata-only OSMO list, filtered to airstack-live-replan-ore-proj-one-gpu/pool airstack/count1, ran for1.024395190179348s and returned exit2 with72-byte stdout "Must login first"; stderr0. Deadline10s, stdout1MiB/stderr16KiB limits, no timeout/overflow/signals/retry; owned CLI child reaped and group absent. This identifies an executor authentication prerequisite, not absence of the run or lack of PD authority. Exact raw command/output/time/status/hashes retained in evidence/F00-SIL-M02-R3.
 
