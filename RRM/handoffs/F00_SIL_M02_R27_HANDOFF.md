@@ -1,0 +1,5 @@
+# M02-R27 handoff
+
+Offline implementation complete: isolated truth_recorder.py/QualifiedTruthCapture, getter-only PhysX evidence, explicit frame/clock/unit/run/source/config contracts, freshness/order/gap checks, bounded exclusive durable hash/sequence/trailer journal and independent fail-closed verifier.24offline tests PASS incl abrupt child exit/write failure/corruption/trailing-gap/high-rate cases. No operational activation, source/runtime/simulator modification or remote query.
+
+Review engineering/F00-SIL-M02-R27/OFFLINE_QUALIFICATION.md, ACTIVATION_PROCEDURE.md, PROPOSED_ONLY_INTEGRATION.patch, contract.template.json and ACCEPTANCE_DEPENDENCIES.csv. One separate operational approval requested for named controlled simulator startup/helper deployment/env plus one8s stationary validation and rollback. Runtime physical frame/clock registration, actual freshness/overhead and aggregate budgets remain live trial questions. No flight/fault authority requested. Original28incomplete/027excluded; M01-SF01 preserved. User ROADMAP_MANDATE.md edit observed during work remains untouched/uncommitted.

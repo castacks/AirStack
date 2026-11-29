@@ -1,0 +1,26 @@
+{
+  "run_id": "R27-PD-BOUND-RUN",
+  "capture_id": "R27-PD-BOUND-CAPTURE",
+  "epoch": "R27-PD-BOUND-RESET-EPOCH",
+  "body_path": "/World/base_link/body",
+  "position_frame": "stage_world_ENU_declared",
+  "orientation_frame": "body_to_stage_declared",
+  "linear_velocity_frame": "stage_world_declared",
+  "angular_velocity_frame": "RAW_UNREGISTERED",
+  "units": {
+    "position": "m",
+    "linear_velocity": "m/s",
+    "angular_velocity": "rad/s",
+    "time": "s",
+    "quaternion": "xyzw"
+  },
+  "source_kind": "physx_dynamic_control",
+  "source_sha256": "c828cae85cfbfce4a192236562bf3e2efda9b9afddea678a069ce4903dd4f7c2",
+  "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "sample_period_s": 0.1,
+  "max_gap_s": 0.5,
+  "max_age_s": 0.1,
+  "max_records": 128,
+  "max_bytes": 3145728,
+  "max_duration_s": 8
+}

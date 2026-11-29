@@ -1,3 +1,7 @@
+# M02-R27 current checkpoint
+
+2026-11-29: isolated strict PhysX truth recorder implemented;24offline qualification casesPASS. Integration patch/contract/activation/rollback prepared, NOT applied. One operational stationary instrumentation trial decision needed; no flight or runtime change. No original verdict change; all29 mappings preserved. See handoffs/F00_SIL_M02_R27_HANDOFF.md. Prior snapshots historical.
+
 # M02-R26 current checkpoint
 
 2026-11-29: bounded startup log acquisition confirms current native VERIFIED after connected heartbeat by0.031229972s producer-log interval; no construction-latency claim or historical-latch recovery. Prioritized29row evidence assessment, isolated truth budget patch (unapplied), rollback and controlled SIL05/06/fault review cards prepared.0PASS/0FAIL/28INCOMPLETE-BLOCKED/1exclusion. See handoffs/F00_SIL_M02_R26_HANDOFF.md. Prior snapshots historical.

@@ -1,0 +1,29 @@
+test_complete_and_pause (__main__.Adapter.test_complete_and_pause) ... ok
+test_disabled (__main__.Adapter.test_disabled) ... ok
+test_getters_only_and_estimator_separation (__main__.Adapter.test_getters_only_and_estimator_separation) ... ok
+test_high_rate_sampling_is_bounded (__main__.Adapter.test_high_rate_sampling_is_bounded) ... ok
+test_invalid_request_storage_and_startup (__main__.Adapter.test_invalid_request_storage_and_startup) ... ok
+test_missing_handle (__main__.Adapter.test_missing_handle) ... ok
+test_trailing_gap_not_success (__main__.Adapter.test_trailing_gap_not_success) ... ok
+test_wrong_request_no_retry (__main__.Adapter.test_wrong_request_no_retry) ... ok
+test_abrupt_child_exit (__main__.Integrity.test_abrupt_child_exit) ... ok
+test_changed_contract (__main__.Integrity.test_changed_contract) ... ok
+test_clock_order_and_gap (__main__.Integrity.test_clock_order_and_gap) ... ok
+test_corrupt_or_truncated (__main__.Integrity.test_corrupt_or_truncated) ... ok
+test_exclusive (__main__.Integrity.test_exclusive) ... ok
+test_invalid_sample_latches (__main__.Integrity.test_invalid_sample_latches) ... ok
+test_invalid_samples (__main__.Integrity.test_invalid_samples) ... ok
+test_missing_end (__main__.Integrity.test_missing_end) ... ok
+test_missing_vectors (__main__.Integrity.test_missing_vectors) ... ok
+test_record_byte_duration_limits (__main__.Integrity.test_record_byte_duration_limits) ... ok
+test_resigned_missing_sequence (__main__.Integrity.test_resigned_missing_sequence) ... ok
+test_roundtrip (__main__.Integrity.test_roundtrip) ... ok
+test_shutdown_not_complete (__main__.Integrity.test_shutdown_not_complete) ... ok
+test_stale_future (__main__.Integrity.test_stale_future) ... ok
+test_units_frames_provenance (__main__.Integrity.test_units_frames_provenance) ... ok
+test_write_failure (__main__.Integrity.test_write_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.582s
+
+OK

@@ -1,0 +1,13 @@
+{
+  "baseline": "dba824380141371bcf624e47f99a1b6a23d1b39d",
+  "checked_utc": "2026-11-29T18:38:28.405447+00:00",
+  "test_cases": 24,
+  "result": "PASS",
+  "module_sha256": "c828cae85cfbfce4a192236562bf3e2efda9b9afddea678a069ce4903dd4f7c2",
+  "tests_sha256": "7031600a52b1041d3bdaf3cad299c44902981c1b6fcc165354127b88c068c86b",
+  "integration_candidate": "COMPILES_NOT_APPLIED",
+  "rows_preserved": 29,
+  "runtime_operations": 0,
+  "protected_sources": "UNCHANGED",
+  "user_edit": "ROADMAP_MANDATE.md left untouched"
+}
