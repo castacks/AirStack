@@ -1,0 +1,17 @@
+{
+  "baseline": "72c4e98ea3166f937e63cba6513471223f8321b0",
+  "association": "Verified checkout content only; installed/loaded equivalence remains unverified",
+  "sha256": {
+    "RRM/scripts/f00_sil_observer.py": "f0ed5ff9e12bc8d9b87ab8fc182227e5c1ba70023c36bf82c9be72083f50161a",
+    "robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py": "02e53a230046eedd05dd7a9b4edb71b17896fea6eae79d736545fd840e15ffd2",
+    "robot/ros_ws/src/interface/robot_interface/src/odometry_conversion.cpp": "44c158b8efdc95b602ffa14ac607a0a92b2094392ec9436134125d7453db56ed",
+    "simulation/isaac-sim/launch_scripts/physical_truth.py": "9b136974e4266848855b4e4c03308681e7842ffc57f75bd40b6af7fc6da0dc5a",
+    "simulation/isaac-sim/launch_scripts/pegasus_app.py": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+    "simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/logic/vehicles/vehicle.py": "864c044ad60dd71ad33ab2e9a6109d218e2571166b64cc07d81387e5884a286b",
+    "simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/logic/state.py": "441efcccdd2875a69b47f401217489429a2499ecdbaf81739f4777cd6d1867f1",
+    "simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/logic/backends/ros2_backend.py": "b4eb0ebb9de9778d83906d14e862d40f4aa2d73911fef914827232e1703913ec",
+    "simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/logic/backends/px4_mavlink_backend.py": "b40c10210cb3c2b75a65812e46f67bd956e14d7d18b8ca608d0b8a8f633f296c",
+    "simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/ogn/python/nodes/OgnPegasusMultirotorNodeBase.py": "60bb24f9b2927a075a9d114a51ff9a96b16f8bed7de878c0d5d8cd8882da25a2",
+    "simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/ogn/python/nodes/OgnPegasusMultirotorPX4Node.py": "5d6dfda08a3bb638ed6b91efe6ad74059a49d1601bee287f02d711b4a551d2fc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-29T04:04:41.713790+00:00",
+  "baseline": "72c4e98ea3166f937e63cba6513471223f8321b0",
+  "scope": "Offline evidence/source analysis and isolated fixture processes only",
+  "tests": 72,
+  "failures": 0,
+  "checks": {
+    "protected_1871_paths_modes_links": "PASS",
+    "all_prior_tracked_content_except_authorized_status": "UNCHANGED",
+    "all_29_original_requirement_fields": "PRESERVED (CSV values verified; new files LF)",
+    "seven_untracked_files": "UNCHANGED_UNTRACKED",
+    "runtime_observer_supervisor_limits": "UNCHANGED",
+    "r13_telemetry_and_stop": "UNCHANGED_REPRODUCED",
+    "live_observations": 0
+  },
+  "remaining_blocker": "No contemporaneous registered independent rigid-body truth window; justified numerical stationarity contract unset"
+}

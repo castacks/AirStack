@@ -1,0 +1,162 @@
+{
+  "source": "RRM/evidence/F00-SIL-M02-R13/telemetry.jsonl",
+  "source_sha256": "63d4080c517ce69467a65c3e73a0b92c182fec1ae4fd1259dd6049e16c67910f",
+  "record": {
+    "sequence": 2,
+    "receipt_wall_ns": 1795923090014223692,
+    "receipt_monotonic_ns": 1496952591901883,
+    "kind": "message",
+    "data": {
+      "topic": "/robot_1/odometry_conversion/odometry",
+      "type": "nav_msgs/msg/Odometry",
+      "message": {
+        "header": {
+          "stamp": {
+            "sec": 31706,
+            "nanosec": 809291297
+          },
+          "frame_id": "map"
+        },
+        "child_frame_id": "base_link",
+        "pose": {
+          "pose": {
+            "position": {
+              "x": -0.0029962880071252584,
+              "y": 0.0033496066462248564,
+              "z": -0.05281829833984375
+            },
+            "orientation": {
+              "x": 0.00040769700235806936,
+              "y": 0.029180230955081855,
+              "z": -0.004221554787396607,
+              "w": -0.9995651538496422
+            }
+          },
+          "covariance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "twist": {
+          "twist": {
+            "linear": {
+              "x": 0.0028906998593310022,
+              "y": 0.0031236045437304924,
+              "z": 0.001501940083829611
+            },
+            "angular": {
+              "x": 0.00017618597485125065,
+              "y": -0.0014833142049610621,
+              "z": -0.004646511748433113
+            }
+          },
+          "covariance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "publisher_gid_hex": null,
+      "publisher_gid_status": "UNAVAILABLE",
+      "publisher_gid_reason": "missing_or_null",
+      "metadata_unavailable": [
+        "publisher_gid"
+      ],
+      "metadata_issues": {
+        "publisher_gid": "missing_or_null"
+      },
+      "middleware_source_ns": 1795923089984796278,
+      "middleware_received_ns": 1795923089984937251
+    }
+  },
+  "derived_speed_m_s": 0.004513189009753985,
+  "covariance_interpretation": "Both arrays zero-filled, not a qualified zero uncertainty bound",
+  "independent_displacement": null,
+  "interpretation": "UNRESOLVED: actual simulated motion vs estimator error not distinguished",
+  "end": {
+    "sequence": 3,
+    "receipt_wall_ns": 1795923090014483735,
+    "receipt_monotonic_ns": 1496952592161414,
+    "kind": "observation_end",
+    "data": {
+      "counts": {
+        "/robot_1/odometry_conversion/odometry": 1
+      },
+      "stop_reasons": [
+        "MOTION_UNRESOLVED"
+      ],
+      "elapsed_s": 0.21070130006410182,
+      "discovery_complete": false,
+      "truth": "NOT_OBSERVED",
+      "requirement_acceptance": "NOT_ESTABLISHED"
+    }
+  }
+}

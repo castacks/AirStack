@@ -1,0 +1,3 @@
+finding,status,interpretation,next_action
+M02R13-SF01,OPEN,Estimator velocity vs actual simulated motion unresolved; no F00 defect established,Identify existing independent exact-run rigid-body truth; separately authorize paired bounded characterization and justify stationarity contract
+M01-SF01,OPEN - historical unchanged,Landing/disarm finding preserved; not tested in R14,Future separately authorized landing verification needs independent fresh disarmed and ON_GROUND plus truth/contact evidence

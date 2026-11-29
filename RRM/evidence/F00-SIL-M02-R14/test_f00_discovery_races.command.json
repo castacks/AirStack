@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_discovery_races.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T04:02:17.917649+00:00",
+  "finished_utc": "2026-11-29T04:02:18.989997+00:00",
+  "exit_code": 0,
+  "baseline": "72c4e98ea3166f937e63cba6513471223f8321b0",
+  "scope": "Offline fixtures; own disposable diagnostic processes only. No ROS/Docker/OSMO/SUT query."
+}

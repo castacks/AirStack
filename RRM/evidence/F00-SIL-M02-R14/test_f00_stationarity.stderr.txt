@@ -1,0 +1,19 @@
+test_displacement_without_velocity (test_f00_stationarity.StationarityTests.test_displacement_without_velocity) ... ok
+test_existing_motion_policy_position_and_nonfinite (test_f00_stationarity.StationarityTests.test_existing_motion_policy_position_and_nonfinite) ... ok
+test_invalid_uncertainty_nonfinite_and_missing (test_f00_stationarity.StationarityTests.test_invalid_uncertainty_nonfinite_and_missing) ... ok
+test_missing_or_single_truth (test_f00_stationarity.StationarityTests.test_missing_or_single_truth) ... ok
+test_moving_truth_velocity (test_f00_stationarity.StationarityTests.test_moving_truth_velocity) ... ok
+test_no_default_or_unjustified_budget (test_f00_stationarity.StationarityTests.test_no_default_or_unjustified_budget) ... ok
+test_r13_exact_stop_and_covariance (test_f00_stationarity.StationarityTests.test_r13_exact_stop_and_covariance) ... ok
+test_short_duration (test_f00_stationarity.StationarityTests.test_short_duration) ... ok
+test_stale_and_reversed_truth (test_f00_stationarity.StationarityTests.test_stale_and_reversed_truth) ... ok
+test_stale_state_or_misaligned_odometry (test_f00_stationarity.StationarityTests.test_stale_state_or_misaligned_odometry) ... ok
+test_stationary_truth (test_f00_stationarity.StationarityTests.test_stationary_truth) ... ok
+test_uncertainty_overlap (test_f00_stationarity.StationarityTests.test_uncertainty_overlap) ... ok
+test_unknown_provenance_or_contradiction (test_f00_stationarity.StationarityTests.test_unknown_provenance_or_contradiction) ... ok
+test_unsafe_unknown_vehicle (test_f00_stationarity.StationarityTests.test_unsafe_unknown_vehicle) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
