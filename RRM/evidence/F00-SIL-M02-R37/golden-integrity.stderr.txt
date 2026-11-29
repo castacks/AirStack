@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/rrm-r37-offline-20261129/source/test_integrity.py", line 17, in <module>
+    assert r.returncode==expected,(mode,r.returncode,r.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('interrupted_write', 0, b'')

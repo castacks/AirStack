@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash && source /root/AirStack/robot/ros_ws/install/setup.bash && exec python3 -B -c 'import sys,json,subprocess,hashlib\nfrom pathlib import Path\nprefix=Path('\"'\"'/tmp/rrm-r37-release-final-verification/package'\"'\"');sys.path.insert(0,str(prefix/'\"'\"'tools'\"'\"'));from component import verify_package\nverify_package(prefix)\nfor name in ('\"'\"'librrm_matched.so'\"'\"','\"'\"'libmavros_interface.so'\"'\"'):\n p=prefix/'\"'\"'lib'\"'\"'/name;r=subprocess.run(['\"'\"'ldd'\"'\"','\"'\"'-r'\"'\"',str(p)],capture_output=True,text=True,check=True);print(name,r.stdout,r.stderr);assert '\"'\"'undefined symbol:'\"'\"' not in r.stdout+r.stderr and '\"'\"'not found'\"'\"' not in r.stdout+r.stderr\nout=Path('\"'\"'/tmp/rrm-r37-release-final-verification/analysis.json'\"'\"');base=Path('\"'\"'/tmp/rrm-r37-offline-20261129/tests/native_parameter_server-golden'\"'\"')\nsubprocess.run([sys.executable,'\"'\"'-B'\"'\"',str(prefix/'\"'\"'tools/journal.py'\"'\"'),str(base/'\"'\"'native.bin'\"'\"'),str(base/'\"'\"'server.bin'\"'\"'),'\"'\"'--output'\"'\"',str(out)],check=True)\na=json.loads(out.read_text());assert a['\"'\"'analysis'\"'\"']['\"'\"'matched_transactions'\"'\"']==37 and a['\"'\"'analysis'\"'\"']['\"'\"'complete_native_attempts'\"'\"']==37\nprint('\"'\"'PASS_FINAL_ARCHIVE_HASHES_SDK_SYMBOLS_AND_PACKAGED_VALIDATOR'\"'\"')\n'"
+  ],
+  "start_utc": "2026-11-29T22:36:13.412175+00:00",
+  "returncode": 0
+}

@@ -1,0 +1,122 @@
+{
+  "healthy": {
+    "matched": 37,
+    "complete": 37,
+    "latency_characterization": {
+      "post_take_to_promise_ms": {
+        "min": 0.009896,
+        "median": 0.018079,
+        "max": 0.136155
+      },
+      "response_to_client_take_ms": {
+        "min": 0.124678,
+        "median": 0.656221,
+        "max": 8.049547
+      },
+      "send_to_server_take_ms": {
+        "min": 0.194864,
+        "median": 0.337899,
+        "max": 8.948504
+      },
+      "server_callback_ms": {
+        "min": 0.003165,
+        "median": 0.00607,
+        "max": 0.012269
+      },
+      "server_send_call_ms": {
+        "min": 0.042153,
+        "median": 0.065149,
+        "max": 0.435187
+      },
+      "wait_observed_ms": {
+        "min": 0.310749,
+        "median": 2.369635,
+        "max": 9.346594
+      }
+    },
+    "wall_bracket_width_ns": {
+      "native": 100,
+      "server": 130
+    }
+  },
+  "native_parameter_server": {
+    "matched": 37,
+    "complete": 37,
+    "latency_characterization": {
+      "post_take_to_promise_ms": {
+        "min": 0.010867,
+        "median": 0.016925,
+        "max": 0.043646
+      },
+      "response_to_client_take_ms": {
+        "min": 0.134573,
+        "median": 0.182025,
+        "max": 1.02734
+      },
+      "send_to_server_take_ms": {
+        "min": 0.1856,
+        "median": 0.223878,
+        "max": 1.988893
+      },
+      "server_callback_ms": {
+        "min": 0.007481,
+        "median": 0.009334,
+        "max": 0.110838
+      },
+      "server_send_call_ms": {
+        "min": 0.03315,
+        "median": 0.066279,
+        "max": 0.369309
+      },
+      "wait_observed_ms": {
+        "min": 0.316597,
+        "median": 0.424311,
+        "max": 2.984703
+      }
+    },
+    "wall_bracket_width_ns": {
+      "native": 89,
+      "server": 90
+    }
+  },
+  "relocated-native-executable": {
+    "matched": 37,
+    "complete": 37,
+    "latency_characterization": {
+      "post_take_to_promise_ms": {
+        "min": 0.008552,
+        "median": 0.016676,
+        "max": 0.037427
+      },
+      "response_to_client_take_ms": {
+        "min": 0.070667,
+        "median": 0.163307,
+        "max": 2.501796
+      },
+      "send_to_server_take_ms": {
+        "min": 0.126431,
+        "median": 0.192139,
+        "max": 2.58373
+      },
+      "server_callback_ms": {
+        "min": 0.006741,
+        "median": 0.009324,
+        "max": 0.20533
+      },
+      "server_send_call_ms": {
+        "min": 0.021823,
+        "median": 0.062113,
+        "max": 0.222876
+      },
+      "wait_observed_ms": {
+        "min": 0.181795,
+        "median": 0.441707,
+        "max": 2.790501
+      }
+    },
+    "wall_bracket_width_ns": {
+      "native": 90,
+      "server": 100
+    }
+  }
+}

@@ -1,0 +1,18 @@
+CMake Error at /root/AirStack/robot/ros_ws/install/robot_interface/share/robot_interface/cmake/robot_interfaceExport.cmake:61 (set_target_properties):
+  The link interface of target "robot_interface::robot_interface" contains:
+
+    pluginlib::pluginlib
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+Call Stack (most recent call first):
+  /root/AirStack/robot/ros_ws/install/robot_interface/share/robot_interface/cmake/ament_cmake_export_targets-extras.cmake:9 (include)
+  /root/AirStack/robot/ros_ws/install/robot_interface/share/robot_interface/cmake/robot_interfaceConfig.cmake:41 (include)
+  CMakeLists.txt:14 (find_package)
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.

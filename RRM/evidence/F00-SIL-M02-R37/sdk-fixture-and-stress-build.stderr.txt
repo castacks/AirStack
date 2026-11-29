@@ -1,0 +1,42 @@
+/tmp/rrm-r37-offline-20261129/source/src/ros_fixture.cpp: In function ‘int main(int, char**)’:
+/tmp/rrm-r37-offline-20261129/source/src/ros_fixture.cpp:58:32: warning: ‘typename rclcpp::Service<ServiceT>::SharedPtr rclcpp::Node::create_service(const std::string&, CallbackT&&, const rmw_qos_profile_t&, rclcpp::CallbackGroup::SharedPtr) [with ServiceT = rcl_interfaces::srv::SetParameters; CallbackT = main(int, char**)::<lambda(rcl_interfaces::srv::SetParameters_Request_<std::allocator<void> >::SharedPtr, rcl_interfaces::srv::SetParameters_Response_<std::allocator<void> >::SharedPtr)>; typename rclcpp::Service<ServiceT>::SharedPtr = std::shared_ptr<rclcpp::Service<rcl_interfaces::srv::SetParameters> >; std::string = std::__cxx11::basic_string<char>; rmw_qos_profile_t = rmw_qos_profile_s; rclcpp::CallbackGroup::SharedPtr = std::shared_ptr<rclcpp::CallbackGroup>]’ is deprecated: use rclcpp::QoS instead of rmw_qos_profile_t [-Wdeprecated-declarations]
+   58 |   set=node->create_service<Set>("~/set_parameters",[&](Set::Request::SharedPtr req,Set::Response::SharedPtr res){
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   59 |    if(req->parameters.size()!=1 || req->parameters[0].name!="thrust_scaling" || req->parameters[0].value.type!=3 || req->parameters[0].value.double_value!=1.0)std::abort();
+      |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   60 |    ++sets;rcl_interfaces::msg::SetParametersResult result;result.successful=test!="set_failure";res->results={result};
+      |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   61 |   },rmw_qos_profile_services_default,groups[0]);
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /opt/ros/jazzy/include/rclcpp/rclcpp/node.hpp:1663,
+                 from /opt/ros/jazzy/include/rclcpp/rclcpp/executors/single_threaded_executor.hpp:28,
+                 from /opt/ros/jazzy/include/rclcpp/rclcpp/executors.hpp:22,
+                 from /opt/ros/jazzy/include/rclcpp/rclcpp/rclcpp.hpp:176,
+                 from /tmp/rrm-r37-offline-20261129/source/src/ros_fixture.cpp:2:
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:192:1: note: declared here
+  192 | Node::create_service(
+      | ^~~~
+/tmp/rrm-r37-offline-20261129/source/src/ros_fixture.cpp:64:33: warning: ‘typename rclcpp::Service<ServiceT>::SharedPtr rclcpp::Node::create_service(const std::string&, CallbackT&&, const rmw_qos_profile_t&, rclcpp::CallbackGroup::SharedPtr) [with ServiceT = rcl_interfaces::srv::GetParameters; CallbackT = main(int, char**)::<lambda(std::shared_ptr<rmw_request_id_s>, rcl_interfaces::srv::GetParameters_Request_<std::allocator<void> >::SharedPtr)>; typename rclcpp::Service<ServiceT>::SharedPtr = std::shared_ptr<rclcpp::Service<rcl_interfaces::srv::GetParameters> >; std::string = std::__cxx11::basic_string<char>; rmw_qos_profile_t = rmw_qos_profile_s; rclcpp::CallbackGroup::SharedPtr = std::shared_ptr<rclcpp::CallbackGroup>]’ is deprecated: use rclcpp::QoS instead of rmw_qos_profile_t [-Wdeprecated-declarations]
+   64 |    get=node->create_service<Get>("~/get_parameters",[&](const std::shared_ptr<rmw_request_id_t>,const Get::Request::SharedPtr){++gets;},rmw_qos_profile_services_default,groups[0]);
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:192:1: note: declared here
+  192 | Node::create_service(
+      | ^~~~
+/tmp/rrm-r37-offline-20261129/source/src/ros_fixture.cpp:66:33: warning: ‘typename rclcpp::Service<ServiceT>::SharedPtr rclcpp::Node::create_service(const std::string&, CallbackT&&, const rmw_qos_profile_t&, rclcpp::CallbackGroup::SharedPtr) [with ServiceT = rcl_interfaces::srv::GetParameters; CallbackT = main(int, char**)::<lambda(std::shared_ptr<rmw_request_id_s>, rcl_interfaces::srv::GetParameters_Request_<std::allocator<void> >::SharedPtr, rcl_interfaces::srv::GetParameters_Response_<std::allocator<void> >::SharedPtr)>; typename rclcpp::Service<ServiceT>::SharedPtr = std::shared_ptr<rclcpp::Service<rcl_interfaces::srv::GetParameters> >; std::string = std::__cxx11::basic_string<char>; rmw_qos_profile_t = rmw_qos_profile_s; rclcpp::CallbackGroup::SharedPtr = std::shared_ptr<rclcpp::CallbackGroup>]’ is deprecated: use rclcpp::QoS instead of rmw_qos_profile_t [-Wdeprecated-declarations]
+   66 |    get=node->create_service<Get>("~/get_parameters",[&](std::shared_ptr<rmw_request_id_t> header,Get::Request::SharedPtr req,Get::Response::SharedPtr res){
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   67 |     if(req->names!=std::vector<std::string>{"thrust_scaling"})std::abort();int number=++gets;
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   68 |     if(test=="reordered" && number==1)std::this_thread::sleep_for(std::chrono::milliseconds(120));
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |     if(test=="delayed")std::this_thread::sleep_for(std::chrono::milliseconds(330));
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |     rcl_interfaces::msg::ParameterValue v;v.type=test=="wrong_type"?2:3;v.integer_value=1;v.double_value=test=="wrong_value"?.5:1.0;res->values={v};
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   71 |     if(test=="duplicate")get->send_response(*header,*res);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |    },rmw_qos_profile_services_default,groups[0]);
+      |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:192:1: note: declared here
+  192 | Node::create_service(
+      | ^~~~

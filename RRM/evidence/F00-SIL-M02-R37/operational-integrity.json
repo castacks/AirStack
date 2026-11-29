@@ -1,0 +1,29 @@
+{
+  "result": "UNCHANGED",
+  "processes": [
+    {
+      "pid": 105537,
+      "start_ticks": "156283256",
+      "selected_environment": {
+        "ROS_DOMAIN_ID": "1"
+      },
+      "matched_library_mapped": false
+    },
+    {
+      "pid": 72464,
+      "start_ticks": "154999163",
+      "selected_environment": {
+        "ROS_DOMAIN_ID": "1"
+      },
+      "matched_library_mapped": false
+    }
+  ],
+  "original_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "ROS_domain1_calls": 0,
+  "operational_restarts": 0,
+  "operational_parameter_writes": 0,
+  "flight_commands": 0,
+  "truth_activations": 0,
+  "readiness": "NOT_RESAMPLED_OFFLINE_TASK",
+  "inspection": "Read-only proc/file identity check; no generic safety observation or runtime control"
+}

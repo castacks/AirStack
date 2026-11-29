@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_preserved_unstaged": true,
+  "original_mapping_rows": 29,
+  "all_prior_mapping_fields_preserved": true,
+  "verdicts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  },
+  "historical_evidence": {
+    "R35": {
+      "entries": 65,
+      "result": "PASS"
+    },
+    "R36": {
+      "entries": 6,
+      "result": "PASS"
+    }
+  },
+  "preexisting_tracked_changes": [
+    "RRM/PROJECT_STATUS.md",
+    "RRM/ROADMAP_MANDATE.md"
+  ],
+  "protected_F00_M01_SF01_source_and_historical_files_unchanged": true,
+  "archive_and_source_hashes": "PASS",
+  "operational_identities": [
+    {
+      "pid": 105537,
+      "start_ticks": "156283256",
+      "matched_library_mapped": false
+    },
+    {
+      "pid": 72464,
+      "start_ticks": "154999163",
+      "matched_library_mapped": false
+    }
+  ],
+  "no_operational_library_loaded": true,
+  "final_archive_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+  "final_source_manifest": "PASS"
+}

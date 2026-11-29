@@ -1,0 +1,1 @@
+[ 50%] Building CXX object CMakeFiles/mavros_interface.dir/src/mavros_interface.cpp.o

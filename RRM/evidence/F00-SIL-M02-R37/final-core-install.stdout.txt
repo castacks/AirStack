@@ -1,0 +1,4 @@
+-- Install configuration: "RelWithDebInfo"
+-- Up-to-date: /tmp/rrm-r37-offline-20261129/package/lib/librrm_matched.so
+-- Up-to-date: /tmp/rrm-r37-offline-20261129/package/include/matched.h
+-- Up-to-date: /tmp/rrm-r37-offline-20261129/package/include/readback_trace.hpp

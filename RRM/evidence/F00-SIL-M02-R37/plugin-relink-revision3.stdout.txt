@@ -1,0 +1,2 @@
+[ 50%] Linking CXX shared library libmavros_interface.so
+[100%] Built target mavros_interface

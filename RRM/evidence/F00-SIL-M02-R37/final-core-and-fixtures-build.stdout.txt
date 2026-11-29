@@ -1,0 +1,7 @@
+[ 20%] Built target rrm_race_fixture
+[ 40%] Built target rrm_matched
+[ 50%] Building CXX object CMakeFiles/rrm_differential.dir/generated/differential.cpp.o
+[ 70%] Built target rrm_ros_fixture
+[ 90%] Built target rrm_stress
+[100%] Linking CXX executable rrm_differential
+[100%] Built target rrm_differential

@@ -1,0 +1,3 @@
+[ 50%] Building CXX object CMakeFiles/rrm_ros_fixture.dir/src/ros_fixture.cpp.o
+[100%] Linking CXX executable rrm_ros_fixture
+[100%] Built target rrm_ros_fixture

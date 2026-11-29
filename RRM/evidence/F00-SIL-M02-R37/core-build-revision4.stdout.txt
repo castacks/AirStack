@@ -1,0 +1,11 @@
+[ 10%] Building CXX object CMakeFiles/rrm_race_fixture.dir/src/race_fixture.cpp.o
+[ 20%] Building CXX object CMakeFiles/rrm_matched.dir/src/matched.cpp.o
+[ 30%] Linking CXX shared library librrm_race_fixture.so
+[ 30%] Built target rrm_race_fixture
+[ 50%] Built target rrm_ros_fixture
+[ 60%] Linking CXX shared library librrm_matched.so
+[ 60%] Built target rrm_matched
+[ 70%] Building CXX object CMakeFiles/rrm_stress.dir/src/stress_fixture.cpp.o
+[ 80%] Building CXX object CMakeFiles/rrm_differential.dir/generated/differential.cpp.o
+[ 90%] Linking CXX executable rrm_stress
+[ 90%] Built target rrm_stress

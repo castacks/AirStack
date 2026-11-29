@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "airstack-robot-desktop-1",
+    "cmake",
+    "--build",
+    "/tmp/rrm-r37-offline-20261129/build",
+    "--target",
+    "rrm_race_fixture",
+    "--parallel",
+    "2"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-11-29T22:22:50.190295+00:00",
+  "finished_utc": "2026-11-29T22:22:50.779908+00:00",
+  "scope": "Offline isolated tmp build/tests only; no domain1/operational process changes",
+  "timeout_s": 20
+}

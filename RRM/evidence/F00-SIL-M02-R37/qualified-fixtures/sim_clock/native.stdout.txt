@@ -1,0 +1,1 @@
+{"mode":"native","case":"sim_clock","gets":0,"sets":0,"ready":15,"startup_failed":0}

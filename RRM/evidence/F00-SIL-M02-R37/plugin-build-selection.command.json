@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "airstack-robot-desktop-1",
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path('/tmp/rrm-r37-offline-20261129/plugin-src/CMakeLists.txt');p.write_text(p.read_text()+'\\ntarget_include_directories(mavros_interface BEFORE PRIVATE \"/tmp/rrm-r37-offline-20261129/source/generated/shadow\" \"/tmp/rrm-r37-offline-20261129/source/src\")\\ntarget_link_libraries(mavros_interface \"/tmp/rrm-r37-offline-20261129/package/lib/librrm_matched.so\")\\ntarget_link_options(mavros_interface PRIVATE \"-Wl,-Bsymbolic\")\\nset_target_properties(mavros_interface PROPERTIES INSTALL_RPATH \"$ORIGIN\")\\n')"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-11-29T21:48:46.915880+00:00",
+  "finished_utc": "2026-11-29T21:48:47.007852+00:00",
+  "scope": "Offline isolated tmp build/tests only; no domain1/operational process changes",
+  "timeout_s": 5
+}

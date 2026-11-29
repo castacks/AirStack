@@ -1,0 +1,102 @@
+{
+  "source_documentation_result": "PASS",
+  "raw_patch_or_stdout_exceptions": [
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R37/CLIENT_TEMPLATE.patch",
+      "line": 9,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R37/NATIVE_DIAGNOSTIC.patch",
+      "line": 9,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R37/NATIVE_DIAGNOSTIC.patch",
+      "line": 15,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R37/NATIVE_DIAGNOSTIC.patch",
+      "line": 80,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R37/NATIVE_DIAGNOSTIC.patch",
+      "line": 113,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R37/NATIVE_DIAGNOSTIC.patch",
+      "line": 153,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R37/NATIVE_DIAGNOSTIC.patch",
+      "line": 169,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/core-configure.stdout.txt",
+      "line": 8,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/core-configure.stdout.txt",
+      "line": 16,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/core-configure.stdout.txt",
+      "line": 17,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/final-archive-verification.stdout.txt",
+      "line": 38,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/final-archive-verification.stdout.txt",
+      "line": 109,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/plugin-configure.stdout.txt",
+      "line": 14,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/plugin-configure.stdout.txt",
+      "line": 23,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/plugin-configure.stdout.txt",
+      "line": 24,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/plugin-configure.stdout.txt",
+      "line": 30,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/plugin-configure.stdout.txt",
+      "line": 33,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/sealed-archive-verification.stdout.txt",
+      "line": 38,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/sealed-archive-verification.stdout.txt",
+      "line": 109,
+      "reason": "trailing whitespace."
+    }
+  ],
+  "exception_policy": "Preserve exact raw stdout bytes and unified-diff context-only blank spaces; no executable source exception",
+  "raw_check_returncode": 2
+}

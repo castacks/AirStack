@@ -1,3 +1,7 @@
+# M02-R37 current checkpoint
+
+2026-11-29: READY FOR CONTROLLED DEPLOYMENT (offline only). Actual matched interposer/native plugin built and exercised:57 assertions PASS,14 isolated paired ROS scenarios, relocated original-executable bootstrap37matched/complete. Exact binary/SDK/source hashes and activation/restoration package delivered. Original250msdeadline/control/latch unchanged. No operational deployment/restart/domain1ROS call; live timeout cause remains unresolved. One separately authorized matched session is next.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R37_HANDOFF.md. Prior snapshots historical.
+
 # M02-R36 current checkpoint
 
 2026-11-29: PREACTIVATION STOP under R36Task1. Pinned R35package/staging contains only design, offline attribution tests and compile-only ABI source; matched interposer/native extension not implemented or qualified. No deployment/startup/ROS resample/capture; no rollback required and no current readiness claim. Complete exact R35offline implementation/qualification before reassessing conditional deployment prerequisites. R36matched-capture success criterion not achieved.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R36_HANDOFF.md. Prior snapshots historical.

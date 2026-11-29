@@ -1,0 +1,3 @@
+[WARN] [1795990787.576765392] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795990787.576802848] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795990788.076382536] [robot_1.interface.robot_interface]: PX4 actuation startup: VERIFIED

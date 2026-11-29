@@ -1,0 +1,1 @@
+{"mode":"server","case":"wrong_type","gets":1,"sets":1,"ready":0,"startup_failed":0}

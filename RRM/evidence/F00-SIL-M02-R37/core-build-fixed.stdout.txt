@@ -1,0 +1,9 @@
+[ 16%] Building CXX object CMakeFiles/rrm_matched.dir/src/matched.cpp.o
+[ 33%] Building CXX object CMakeFiles/rrm_race_fixture.dir/src/race_fixture.cpp.o
+[ 50%] Linking CXX shared library librrm_race_fixture.so
+[ 50%] Built target rrm_race_fixture
+[ 66%] Building CXX object CMakeFiles/rrm_ros_fixture.dir/src/ros_fixture.cpp.o
+[ 83%] Linking CXX shared library librrm_matched.so
+[ 83%] Built target rrm_matched
+[100%] Linking CXX executable rrm_ros_fixture
+[100%] Built target rrm_ros_fixture

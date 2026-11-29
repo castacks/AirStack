@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "airstack-robot-desktop-1",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash && source /root/AirStack/robot/ros_ws/install/setup.bash && exec python3 -B /tmp/rrm-r37-offline-20261129/source/test_integrity.py --root /tmp/rrm-r37-offline-20261129 --tag=-verified --suite-suffix=-golden --fault-suffix=-golden-final"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-11-29T22:23:02.920286+00:00",
+  "finished_utc": "2026-11-29T22:23:04.614345+00:00",
+  "scope": "Offline isolated tmp build/tests only; no domain1/operational process changes",
+  "timeout_s": 20
+}

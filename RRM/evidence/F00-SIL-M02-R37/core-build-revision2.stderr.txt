@@ -1,0 +1,39 @@
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp: In function ‘{anonymous}::Entry* {anonymous}::add(Entry*, const void*, unsigned int, const rmw_gid_t*)’:
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:60:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |  if(header)__atomic_fetch_add(&header->failures,1,__ATOMIC_RELAXED);return nullptr;
+      |  ^~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:60:69: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |  if(header)__atomic_fetch_add(&header->failures,1,__ATOMIC_RELAXED);return nullptr;
+      |                                                                     ^~~~~~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp: In function ‘void {anonymous}::event(uint32_t, Entry*, const void*, int64_t, const rmw_request_id_t*, int64_t, int64_t, int64_t, int64_t, int64_t)’:
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:63:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   63 |  if(!entry)return;RrmEvent e{};e.kind=kind;e.service=entry->service;e.handle=reinterpret_cast<uintptr_t>(handle);e.wire_seq=seq;e.code=code;e.a=a;e.b=b;e.source_ns=src;e.received_ns=recv;
+      |  ^~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:63:19: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   63 |  if(!entry)return;RrmEvent e{};e.kind=kind;e.service=entry->service;e.handle=reinterpret_cast<uintptr_t>(handle);e.wire_seq=seq;e.code=code;e.a=a;e.b=b;e.source_ns=src;e.received_ns=recv;
+      |                   ^~~~~~~~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp: In function ‘void {anonymous}::drain_file()’:
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:90:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   90 |     if(!write_header(written,t,0))goto failure;return;
+      |     ^~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:90:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   90 |     if(!write_header(written,t,0))goto failure;return;
+      |                                                ^~~~~~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp: In function ‘void rrm_native_event(uint32_t, const void*, int64_t, uint64_t, int64_t, int64_t, int64_t, double)’:
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:129:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  129 |  if(!enabled)return;auto *entry=find(clients,client);RrmEvent e{};e.kind=kind;e.local_id=local;e.handle=reinterpret_cast<uintptr_t>(client);e.wire_seq=wire;e.code=code;e.a=a;e.b=b;e.scalar=std::isfinite(value)?value:0;
+      |  ^~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:129:21: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  129 |  if(!enabled)return;auto *entry=find(clients,client);RrmEvent e{};e.kind=kind;e.local_id=local;e.handle=reinterpret_cast<uintptr_t>(client);e.wire_seq=wire;e.code=code;e.a=a;e.b=b;e.scalar=std::isfinite(value)?value:0;
+      |                     ^~~~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp: In function ‘void rrm_guard_event(uint64_t, int64_t, int64_t, int64_t, int64_t, double, unsigned int, int64_t)’:
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:133:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  133 |  if(!enabled)return;RrmEvent e{};e.kind=RRM_GUARD;e.local_id=local;e.code=code;e.a=age;e.b=verified;e.source_ns=count;e.received_ns=type;e.scalar=std::isfinite(value)?value:0;e.flags=flags<<1;emit(e);
+      |  ^~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:133:21: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  133 |  if(!enabled)return;RrmEvent e{};e.kind=RRM_GUARD;e.local_id=local;e.code=code;e.a=age;e.b=verified;e.source_ns=count;e.received_ns=type;e.scalar=std::isfinite(value)?value:0;e.flags=flags<<1;emit(e);
+      |                     ^~~~~~~~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp: In function ‘void {anonymous}::initialize()’:
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:118:43: warning: ignoring return value of ‘ssize_t readlink(const char*, char*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  118 |  std::strncpy(header->run,run,63);readlink("/proc/self/ns/time",header->clock_ns,63);
+      |                                   ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

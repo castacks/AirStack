@@ -1,0 +1,14 @@
+test_foreign_domain_rejected (__main__.LaunchPlanTests.test_foreign_domain_rejected) ... ok
+test_instrumented_baseline_not_silently_reused (__main__.LaunchPlanTests.test_instrumented_baseline_not_silently_reused) ... ok
+test_original_argv_and_unrelated_environment_preserved (__main__.LaunchPlanTests.test_original_argv_and_unrelated_environment_preserved) ... ok
+test_output_is_bound_run_role (__main__.LaunchPlanTests.test_output_is_bound_run_role) ... ok
+test_path_traversal_rejected (__main__.LaunchPlanTests.test_path_traversal_rejected) ... ok
+test_preload_preserved_and_candidate_prepended (__main__.LaunchPlanTests.test_preload_preserved_and_candidate_prepended) ... ok
+test_restore_exact_environment (__main__.LaunchPlanTests.test_restore_exact_environment) ... ok
+test_server_not_redirected_to_native_plugin (__main__.LaunchPlanTests.test_server_not_redirected_to_native_plugin) ... ok
+test_wrong_role_binary_rejected (__main__.LaunchPlanTests.test_wrong_role_binary_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/rrm-r37-offline-20261129/source/run_isolated.py", line 27, in <module>
+    n=read(out/'native.bin',not a.full_window);s=read(out/'server.bin',not a.full_window);result=dict(native=n,server=s,analysis=correlate(n,s));(out/'analysis.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result['analysis'].items() if k!='transactions'}))
+                                                                                                                                 ^^^^^^^^^^^^^^
+  File "/tmp/rrm-r37-offline-20261129/source/journal.py", line 76, in correlate
+    if not matched:raise ValueError('GUID_MAPPING_UNVERIFIED')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: GUID_MAPPING_UNVERIFIED

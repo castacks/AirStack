@@ -1,0 +1,1 @@
+{"mode":"server","case":"sink_failure","gets":15,"sets":1,"ready":0,"startup_failed":0}

@@ -1,0 +1,5 @@
+-- Install configuration: "RelWithDebInfo"
+-- Installing: /tmp/rrm-r37-offline-20261129/package/lib/librrm_matched.so
+-- Set non-toolchain portion of runtime path of "/tmp/rrm-r37-offline-20261129/package/lib/librrm_matched.so" to "$ORIGIN"
+-- Installing: /tmp/rrm-r37-offline-20261129/package/include/matched.h
+-- Installing: /tmp/rrm-r37-offline-20261129/package/include/readback_trace.hpp

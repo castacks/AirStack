@@ -1,0 +1,345 @@
+{
+  "production_libraries": {
+    "librrm_matched.so": {
+      "sha256": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+      "bytes": 465056
+    },
+    "libmavros_interface.so": {
+      "sha256": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3",
+      "bytes": 6772200
+    }
+  },
+  "native_differential_checks": 14,
+  "integrity_correlation_checks": 34,
+  "launch_plan_checks": 9,
+  "total_asserted_checks": 57,
+  "paired_ROS_scenarios": 14,
+  "additional_relocated_native_bootstrap": {
+    "result": "PASS",
+    "matched": 37,
+    "complete": 37,
+    "evidence": "qualified-fixtures/relocated-native-executable"
+  },
+  "fixtures": [
+    {
+      "case": "healthy",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 10.240859695943072,
+      "rusage": {
+        "cpu_s": 1.020217,
+        "maxrss_kib": 58872
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 37,
+      "native_events": 596,
+      "server_events": 189,
+      "full_window": true,
+      "mechanisms": {
+        "NO_TIMEOUT": 37
+      }
+    },
+    {
+      "case": "native_parameter_server",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 10.21942670387216,
+      "rusage": {
+        "cpu_s": 1.0322589999999998,
+        "maxrss_kib": 58368
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 37,
+      "native_events": 596,
+      "server_events": 189,
+      "full_window": true,
+      "mechanisms": {
+        "NO_TIMEOUT": 37
+      }
+    },
+    {
+      "case": "delayed",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.241095253964886,
+      "rusage": {
+        "cpu_s": 0.781895,
+        "maxrss_kib": 58752
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 2,
+      "native_events": 49,
+      "server_events": 14,
+      "full_window": false,
+      "mechanisms": {
+        "NO_TIMEOUT": 1,
+        "SERVER_CALLBACK_INTERVAL_EXCEEDS_WAIT_BUDGET": 1
+      }
+    },
+    {
+      "case": "missing",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.244103136938065,
+      "rusage": {
+        "cpu_s": 0.757447,
+        "maxrss_kib": 59136
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 2,
+      "native_events": 45,
+      "server_events": 11,
+      "full_window": false,
+      "mechanisms": {
+        "NO_TIMEOUT": 1,
+        "UNLOCALIZED_FUTURE_TIMEOUT": 1
+      }
+    },
+    {
+      "case": "race",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.236469879979268,
+      "rusage": {
+        "cpu_s": 0.747705,
+        "maxrss_kib": 58368
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 2,
+      "native_events": 50,
+      "server_events": 14,
+      "full_window": false,
+      "mechanisms": {
+        "NO_TIMEOUT": 1,
+        "OBSERVED_PENDING_OWNERSHIP_FUTURE_COMPLETION_RACE": 1
+      }
+    },
+    {
+      "case": "wrong_type",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.25477549713105,
+      "rusage": {
+        "cpu_s": 0.7676419999999999,
+        "maxrss_kib": 59240
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 2,
+      "native_events": 49,
+      "server_events": 14,
+      "full_window": false,
+      "mechanisms": {
+        "NO_TIMEOUT": 2
+      }
+    },
+    {
+      "case": "wrong_value",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.226670960197225,
+      "rusage": {
+        "cpu_s": 0.757322,
+        "maxrss_kib": 58752
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 2,
+      "native_events": 49,
+      "server_events": 14,
+      "full_window": false,
+      "mechanisms": {
+        "NO_TIMEOUT": 2
+      }
+    },
+    {
+      "case": "set_failure",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.191318517085165,
+      "rusage": {
+        "cpu_s": 0.7579359999999999,
+        "maxrss_kib": 58908
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 1,
+      "native_events": 34,
+      "server_events": 9,
+      "full_window": false,
+      "mechanisms": {
+        "NO_TIMEOUT": 1
+      }
+    },
+    {
+      "case": "sink_failure",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.226499285083264,
+      "rusage": {
+        "cpu_s": 0.75449,
+        "maxrss_kib": 57984
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      }
+    },
+    {
+      "case": "legacy",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.235417988151312,
+      "rusage": {
+        "cpu_s": 0.611023,
+        "maxrss_kib": 30996
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 1,
+      "native_events": 6,
+      "server_events": 9,
+      "full_window": false,
+      "mechanisms": {
+        "INCOMPLETE_WINDOW": 1
+      }
+    },
+    {
+      "case": "reordered",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.270029311999679,
+      "rusage": {
+        "cpu_s": 0.610092,
+        "maxrss_kib": 31368
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 2,
+      "native_events": 10,
+      "server_events": 14,
+      "full_window": false,
+      "mechanisms": {
+        "INCOMPLETE_WINDOW": 2
+      }
+    },
+    {
+      "case": "duplicate",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.249891835032031,
+      "rusage": {
+        "cpu_s": 0.7512159999999999,
+        "maxrss_kib": 58368
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 16,
+      "native_events": 319,
+      "server_events": 114,
+      "full_window": false,
+      "mechanisms": {
+        "NO_TIMEOUT": 16
+      }
+    },
+    {
+      "case": "sim_clock",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.243838001973927,
+      "rusage": {
+        "cpu_s": 0.789744,
+        "maxrss_kib": 59024
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 16,
+      "native_events": 259,
+      "server_events": 84,
+      "full_window": false,
+      "mechanisms": {
+        "NO_TIMEOUT": 16
+      }
+    },
+    {
+      "case": "periodic_timeout",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "elapsed_s": 5.225653306115419,
+      "rusage": {
+        "cpu_s": 0.753287,
+        "maxrss_kib": 58752
+      },
+      "production_library_sha256": {
+        "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+        "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+      },
+      "matched": 15,
+      "native_events": 244,
+      "server_events": 79,
+      "full_window": false,
+      "mechanisms": {
+        "NO_TIMEOUT": 14,
+        "SERVER_CALLBACK_INTERVAL_EXCEEDS_WAIT_BUDGET": 1
+      }
+    }
+  ],
+  "scope": "Offline isolated domain197/loopback only; synthetic services or actual SDK ParameterService; no actual MAVROS/PX4/workflow process starts"
+}

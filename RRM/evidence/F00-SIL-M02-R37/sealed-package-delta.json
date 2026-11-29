@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "changed_from_prior_verified_archive": [
+    "MANIFEST.json",
+    "OFFLINE_QUALIFICATION.md",
+    "SHA256SUMS"
+  ],
+  "production_binaries_and_tools": "BYTE_IDENTICAL",
+  "normalization": "Only new CSV line endings in source inventory and doc EOF; no code or contract changes",
+  "archive_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5"
+}

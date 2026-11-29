@@ -1,0 +1,22 @@
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp: In function ‘void {anonymous}::drain_file()’:
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:95:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   95 |     if(!write_header(written,t,0))goto failure;return;
+      |     ^~
+/tmp/rrm-r37-offline-20261129/source/src/matched.cpp:95:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   95 |     if(!write_header(written,t,0))goto failure;return;
+      |                                                ^~~~~~
+/tmp/rrm-r37-offline-20261129/source/generated/differential.cpp: In member function ‘bool Original::readback()’:
+/tmp/rrm-r37-offline-20261129/source/generated/differential.cpp:74:12: error: ‘isfinite’ is not a member of ‘std’
+   74 |       std::isfinite(response->values[0].double_value) && response->values[0].double_value == 1.0;
+      |            ^~~~~~~~
+/tmp/rrm-r37-offline-20261129/source/generated/differential.cpp: In member function ‘bool Instrumented::readback()’:
+/tmp/rrm-r37-offline-20261129/source/generated/differential.cpp:162:12: error: ‘isfinite’ is not a member of ‘std’
+  162 |       std::isfinite(response->values[0].double_value) && response->values[0].double_value == 1.0;
+      |            ^~~~~~~~
+/tmp/rrm-r37-offline-20261129/source/generated/differential.cpp:168:19: error: ‘isfinite’ is not a member of ‘std’
+  168 |     else if(!std::isfinite(response->values[0].double_value))outcome=ReadbackTrace::NONFINITE;
+      |                   ^~~~~~~~
+gmake[2]: *** [CMakeFiles/rrm_differential.dir/build.make:76: CMakeFiles/rrm_differential.dir/generated/differential.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:223: CMakeFiles/rrm_differential.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+gmake: *** [Makefile:146: all] Error 2

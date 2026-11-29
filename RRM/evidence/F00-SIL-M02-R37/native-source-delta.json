@@ -1,0 +1,13 @@
+{
+  "changed": [
+    "CMakeLists.txt",
+    "include/mavros_interface/px4_actuation_guard.hpp"
+  ],
+  "added": [
+    "include/mavros_interface/readback_trace.hpp",
+    "include/mavros_interface/matched.h"
+  ],
+  "other_component_sources": "EXACT_MATCH_ORIGINAL_CONTAINER_SOURCE",
+  "CMake_delta": "Isolated shadow header/link/RPATH selection only",
+  "guard_delta": "Verified control-token projection plus passive metadata"
+}

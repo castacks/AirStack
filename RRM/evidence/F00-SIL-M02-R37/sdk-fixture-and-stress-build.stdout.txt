@@ -1,0 +1,8 @@
+[ 50%] Built target rrm_matched
+[ 75%] Building CXX object CMakeFiles/rrm_ros_fixture.dir/src/ros_fixture.cpp.o
+[100%] Linking CXX executable rrm_ros_fixture
+[100%] Built target rrm_ros_fixture
+[ 50%] Built target rrm_matched
+[ 75%] Building CXX object CMakeFiles/rrm_stress.dir/src/stress_fixture.cpp.o
+[100%] Linking CXX executable rrm_stress
+[100%] Built target rrm_stress

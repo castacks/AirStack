@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-11-29T22:25:45.706118+00:00",
+  "platform": "Linux x86_64 little endian / ROS2 Jazzy / rmw_fastrtps_cpp / Fast DDS2.14.7",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "sha256": {
+    "/opt/ros/jazzy/lib/librcl.so": "3168c5fef0baad2fea0324cfe22c767264bde70e56537876b3b66d49ace8d98c",
+    "/opt/ros/jazzy/lib/librclcpp.so": "91e19c3e9901eeb94ee6ab4788b2cc60b1e95456b99ad6e582373761e173c923",
+    "/opt/ros/jazzy/lib/librmw_fastrtps_cpp.so": "491c8616a249fe245fe52a2d028365fe010376a44c86c65f955ad329cc3f399a",
+    "/opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so": "9ef65eedb1a33c557188eec01e3725f3af2ad2e4976bdd51af9b7fed7ae856e9",
+    "/opt/ros/jazzy/lib/libfastrtps.so.2.14.7": "2b80489f57d87ce4832766371c5e9f4b0c6b035dc850b284b9f6afcad4962929",
+    "/opt/ros/jazzy/lib/libtracetools.so": "2085ce2c75c322bb6e5aee7bcbdddb6cfea6436f39b32c7197a12779c09541c5",
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+    "/opt/ros/jazzy/include/rmw_fastrtps_shared_cpp/rmw_fastrtps_shared_cpp/custom_client_info.hpp": "cd53b9b7c22dbdcb5196ddccb053896711eba39085d6551256a22a7c4782f72d",
+    "/opt/ros/jazzy/include/rclcpp/rclcpp/client.hpp": "1e0ceff9c36df3e3f950451a55a709951f0ccd58a742208a3e347dd459c667d2",
+    "/opt/ros/jazzy/include/rclcpp/rclcpp/any_service_callback.hpp": "aae11292c4d4f24a231175cd605ee3e4c341c6ee7ce3b6f43100c34c339b786d",
+    "/opt/ros/jazzy/include/rmw/rmw/types.h": "c1e7be9e420d3c32cf6b24db62c3fbd6b97d0518811f6f4677db09d835cf3830"
+  },
+  "ABI": "Private CustomClientInfo layout pinned; request-writer verified against public getter; response-reader canonical key validated with actual RMW traffic; no other RMW qualified",
+  "original_native_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+}

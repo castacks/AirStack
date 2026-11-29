@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/rrm-r37-offline-20261129/source/run_isolated.py", line 24, in <module>
+    (out/'run.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(record));assert all(c.returncode==0 for c in children)
+                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

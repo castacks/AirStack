@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash && source /root/AirStack/robot/ros_ws/install/setup.bash && exec python3 -B /tmp/rrm-r37-offline-20261129/source/test_integrity.py --root /tmp/rrm-r37-offline-20261129 --tag=-final-parser --suite-suffix=-golden --fault-suffix=-golden-final"
+  ],
+  "start_utc": "2026-11-29T22:35:22.264050+00:00",
+  "returncode": 0
+}

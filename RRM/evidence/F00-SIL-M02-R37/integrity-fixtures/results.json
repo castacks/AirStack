@@ -1,0 +1,177 @@
+{
+  "result": "PASS",
+  "tests": 34,
+  "cases": [
+    {
+      "case": "healthy",
+      "result": "PASS",
+      "count": 100,
+      "exit_code": 0
+    },
+    {
+      "case": "concurrent_small",
+      "result": "PASS",
+      "count": 400,
+      "exit_code": 0
+    },
+    {
+      "case": "overflow",
+      "result": "PASS",
+      "rejected": "INCOMPLETE_COMMIT_OR_UNSEALED",
+      "exit_code": 0
+    },
+    {
+      "case": "concurrent",
+      "result": "PASS",
+      "rejected": "INCOMPLETE_COMMIT_OR_UNSEALED",
+      "exit_code": 0
+    },
+    {
+      "case": "clock_regression",
+      "result": "PASS",
+      "rejected": "INCOMPLETE_COMMIT_OR_UNSEALED",
+      "exit_code": 0
+    },
+    {
+      "case": "abrupt_acquisition",
+      "result": "PASS",
+      "rejected": "LAYOUT_OR_TRUNCATION",
+      "exit_code": 23
+    },
+    {
+      "case": "abrupt_exit",
+      "result": "PASS",
+      "rejected": "INCOMPLETE_COMMIT_OR_UNSEALED",
+      "exit_code": 25
+    },
+    {
+      "case": "interrupted_write",
+      "result": "PASS",
+      "rejected": "INCOMPLETE_COMMIT_OR_UNSEALED",
+      "exit_code": 24
+    },
+    {
+      "case": "preexisting",
+      "result": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "truncated_header",
+      "result": "PASS",
+      "rejected": "INCOMPLETE_HEADER"
+    },
+    {
+      "case": "truncated_record",
+      "result": "PASS",
+      "rejected": "LAYOUT_OR_TRUNCATION"
+    },
+    {
+      "case": "corrupt_record",
+      "result": "PASS",
+      "rejected": "RECORD_CHECKSUM"
+    },
+    {
+      "case": "bad_last_event",
+      "result": "PASS",
+      "rejected": "LAST_EVENT"
+    },
+    {
+      "case": "missing_seal",
+      "result": "PASS",
+      "rejected": "INCOMPLETE_COMMIT_OR_UNSEALED"
+    },
+    {
+      "case": "live_rejects_early_offline_window",
+      "result": "PASS"
+    },
+    {
+      "case": "actual_full_lifecycle",
+      "result": "PASS",
+      "matched": 37
+    },
+    {
+      "case": "clock_mismatch",
+      "result": "PASS"
+    },
+    {
+      "case": "epoch_mismatch",
+      "result": "PASS"
+    },
+    {
+      "case": "same_sequence_wrong_client",
+      "result": "PASS"
+    },
+    {
+      "case": "duplicated_dispatch_key",
+      "result": "PASS"
+    },
+    {
+      "case": "missing_phase_remains_unknown",
+      "result": "PASS"
+    },
+    {
+      "case": "actual_delayed",
+      "result": "PASS",
+      "mechanism": "SERVER_CALLBACK_INTERVAL_EXCEEDS_WAIT_BUDGET"
+    },
+    {
+      "case": "actual_missing",
+      "result": "PASS",
+      "mechanism": "UNLOCALIZED_FUTURE_TIMEOUT"
+    },
+    {
+      "case": "actual_race",
+      "result": "PASS",
+      "mechanism": "OBSERVED_PENDING_OWNERSHIP_FUTURE_COMPLETION_RACE"
+    },
+    {
+      "case": "actual_wrong_type",
+      "result": "PASS",
+      "mechanism": "NO_TIMEOUT"
+    },
+    {
+      "case": "actual_wrong_value",
+      "result": "PASS",
+      "mechanism": "NO_TIMEOUT"
+    },
+    {
+      "case": "actual_set_failure",
+      "result": "PASS",
+      "mechanism": "NO_TIMEOUT"
+    },
+    {
+      "case": "sink_failure_preserves_actual_guard_ready",
+      "result": "PASS"
+    },
+    {
+      "case": "actual_legacy",
+      "result": "PASS",
+      "transactions": 1
+    },
+    {
+      "case": "actual_reordered",
+      "result": "PASS",
+      "transactions": 2
+    },
+    {
+      "case": "actual_duplicate",
+      "result": "PASS",
+      "transactions": 16
+    },
+    {
+      "case": "actual_native_parameter_server",
+      "result": "PASS",
+      "transactions": 37
+    },
+    {
+      "case": "actual_sim_clock",
+      "result": "PASS",
+      "transactions": 16
+    },
+    {
+      "case": "actual_periodic_timeout",
+      "result": "PASS",
+      "transactions": 15
+    }
+  ]
+}

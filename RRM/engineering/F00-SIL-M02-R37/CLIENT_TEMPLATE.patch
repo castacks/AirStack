@@ -1,0 +1,33 @@
+--- original/client.hpp
++++ isolated/client.hpp
+@@ -33,6 +33,7 @@
+ #include "rcl/error_handling.h"
+ #include "rcl/event_callback.h"
+ #include "rcl/service_introspection.h"
++#include "matched.h"
+ #include "rcl/wait.h"
+ 
+ #include "rclcpp/clock.hpp"
+@@ -576,9 +577,12 @@
+     std::shared_ptr<rmw_request_id_t> request_header,
+     std::shared_ptr<void> response) override
+   {
++    rrm_client_event(RRM_HANDLE_ENTER,this->get_client_handle().get(),request_header->sequence_number,0);
+     std::optional<CallbackInfoVariant>
+     optional_pending_request = this->get_and_erase_pending_request(request_header->sequence_number);
++    rrm_client_event(RRM_PENDING_FOUND,this->get_client_handle().get(),request_header->sequence_number,optional_pending_request?1:0);
+     if (!optional_pending_request) {
++      rrm_client_event(RRM_UNMATCHED_RESPONSE,this->get_client_handle().get(),request_header->sequence_number,0);
+       return;
+     }
+     auto & value = *optional_pending_request;
+@@ -586,7 +590,9 @@
+       std::move(response));
+     if (std::holds_alternative<Promise>(value)) {
+       auto & promise = std::get<Promise>(value);
++      rrm_client_event(RRM_PROMISE_BEFORE,this->get_client_handle().get(),request_header->sequence_number,0);
+       promise.set_value(std::move(typed_response));
++      rrm_client_event(RRM_PROMISE_AFTER,this->get_client_handle().get(),request_header->sequence_number,0);
+     } else if (std::holds_alternative<CallbackTypeValueVariant>(value)) {
+       auto & inner = std::get<CallbackTypeValueVariant>(value);
+       const auto & callback = std::get<CallbackType>(inner);

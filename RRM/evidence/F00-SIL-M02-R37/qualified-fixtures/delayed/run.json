@@ -1,0 +1,65 @@
+{
+  "case": "delayed",
+  "offline_only": true,
+  "commands": [
+    {
+      "role": "server",
+      "argv": [
+        "/tmp/rrm-r37-offline-20261129/build/rrm_ros_fixture",
+        "server"
+      ],
+      "pid": 26228,
+      "environment": {
+        "ROS_DOMAIN_ID": "197",
+        "ROS_LOCALHOST_ONLY": "1",
+        "FASTRTPS_DEFAULT_PROFILES_FILE": "/tmp/rrm-r37-offline-20261129/source/loopback.xml",
+        "RRM_MATCHED_FILE": "/tmp/rrm-r37-offline-20261129/tests/delayed-golden/server.bin",
+        "RRM_MATCHED_ROLE": "server",
+        "RRM_MATCHED_RUN": "r37-delayed-golden",
+        "RRM_MATCHED_START_NS": "1568348931282569",
+        "LD_PRELOAD": "/tmp/rrm-r37-offline-20261129/package/lib/librrm_matched.so",
+        "FIXTURE_CASE": "delayed",
+        "FIXTURE_DURATION": "5"
+      }
+    },
+    {
+      "role": "native",
+      "argv": [
+        "/tmp/rrm-r37-offline-20261129/build/rrm_ros_fixture",
+        "native",
+        "/tmp/rrm-r37-offline-20261129/package/lib/libmavros_interface.so",
+        "--ros-args",
+        "-r",
+        "__ns:=/robot_1/interface"
+      ],
+      "pid": 26247,
+      "environment": {
+        "ROS_DOMAIN_ID": "197",
+        "ROS_LOCALHOST_ONLY": "1",
+        "FASTRTPS_DEFAULT_PROFILES_FILE": "/tmp/rrm-r37-offline-20261129/source/loopback.xml",
+        "RRM_MATCHED_FILE": "/tmp/rrm-r37-offline-20261129/tests/delayed-golden/native.bin",
+        "RRM_MATCHED_ROLE": "native",
+        "RRM_MATCHED_RUN": "r37-delayed-golden",
+        "RRM_MATCHED_START_NS": "1568348931282569",
+        "LD_PRELOAD": "/tmp/rrm-r37-offline-20261129/package/lib/librrm_matched.so",
+        "FIXTURE_CASE": "delayed",
+        "FIXTURE_DURATION": "3"
+      }
+    }
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "elapsed_s": 5.241095253964886,
+  "child_rusage": {
+    "cpu_s": 0.781895,
+    "maxrss_kib": 58752
+  },
+  "binaries": {
+    "/tmp/rrm-r37-offline-20261129/package/lib/librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+    "/tmp/rrm-r37-offline-20261129/package/lib/libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3",
+    "/tmp/rrm-r37-offline-20261129/build/rrm_ros_fixture": "fd85db61841bbd0fe4ff145f6ea800fbc9fba17ed1831afae7392b177bb9da78",
+    "/tmp/rrm-r37-offline-20261129/build/librrm_race_fixture.so": "a7a17c9a4f9f707dc96219449dcab06b567b68986aab6a5ee854ccf886ed1ad4"
+  }
+}

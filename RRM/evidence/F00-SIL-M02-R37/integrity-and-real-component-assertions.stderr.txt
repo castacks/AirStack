@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/rrm-r37-offline-20261129/source/test_integrity.py", line 20, in <module>
+    j=read(f,True);assert j['count']==(100 if mode=='healthy' else 400);note(mode,count=j['count'],exit_code=r.returncode)
+      ^^^^^^^^^^^^
+  File "/tmp/rrm-r37-offline-20261129/source/journal.py", line 13, in read
+    if lock or not sealed:raise ValueError('INCOMPLETE_COMMIT_OR_UNSEALED')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: INCOMPLETE_COMMIT_OR_UNSEALED

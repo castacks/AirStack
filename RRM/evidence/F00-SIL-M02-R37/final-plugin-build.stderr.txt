@@ -1,0 +1,52 @@
+In file included from /tmp/rrm-r37-offline-20261129/plugin-src/src/mavros_interface.cpp:56:
+/tmp/rrm-r37-offline-20261129/plugin-src/include/mavros_interface/px4_actuation_guard.hpp: In constructor ‘mavros_interface::Px4ActuationGuard::Px4ActuationGuard(rclcpp::Node&)’:
+/tmp/rrm-r37-offline-20261129/plugin-src/include/mavros_interface/px4_actuation_guard.hpp:236:36: warning: ‘typename rclcpp::Client<ServiceT>::SharedPtr rclcpp::Node::create_client(const std::string&, const rmw_qos_profile_t&, rclcpp::CallbackGroup::SharedPtr) [with ServiceT = rcl_interfaces::srv::GetParameters; typename rclcpp::Client<ServiceT>::SharedPtr = std::shared_ptr<rclcpp::Client<rcl_interfaces::srv::GetParameters> >; std::string = std::__cxx11::basic_string<char>; rmw_qos_profile_t = rmw_qos_profile_s; rclcpp::CallbackGroup::SharedPtr = std::shared_ptr<rclcpp::CallbackGroup>]’ is deprecated: use rclcpp::QoS instead of rmw_qos_profile_t [-Wdeprecated-declarations]
+  236 |     get_ = node_.create_client<Get>("mavros/setpoint_raw/get_parameters",
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  237 |       rmw_qos_profile_services_default, clients_group_);
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /opt/ros/jazzy/include/rclcpp/rclcpp/node.hpp:1663,
+                 from /opt/ros/jazzy/include/rclcpp/rclcpp/executors/single_threaded_executor.hpp:28,
+                 from /opt/ros/jazzy/include/rclcpp/rclcpp/executors.hpp:22,
+                 from /opt/ros/jazzy/include/rclcpp/rclcpp/rclcpp.hpp:176,
+                 from /root/AirStack/robot/ros_ws/install/airstack_common/include/airstack_common/ros2_helper.hpp:4,
+                 from /tmp/rrm-r37-offline-20261129/plugin-src/src/mavros_interface.cpp:38:
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:159:1: note: declared here
+  159 | Node::create_client(
+      | ^~~~
+/tmp/rrm-r37-offline-20261129/plugin-src/include/mavros_interface/px4_actuation_guard.hpp:238:36: warning: ‘typename rclcpp::Client<ServiceT>::SharedPtr rclcpp::Node::create_client(const std::string&, const rmw_qos_profile_t&, rclcpp::CallbackGroup::SharedPtr) [with ServiceT = rcl_interfaces::srv::SetParameters; typename rclcpp::Client<ServiceT>::SharedPtr = std::shared_ptr<rclcpp::Client<rcl_interfaces::srv::SetParameters> >; std::string = std::__cxx11::basic_string<char>; rmw_qos_profile_t = rmw_qos_profile_s; rclcpp::CallbackGroup::SharedPtr = std::shared_ptr<rclcpp::CallbackGroup>]’ is deprecated: use rclcpp::QoS instead of rmw_qos_profile_t [-Wdeprecated-declarations]
+  238 |     set_ = node_.create_client<Set>("mavros/setpoint_raw/set_parameters",
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  239 |       rmw_qos_profile_services_default, clients_group_);
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:159:1: note: declared here
+  159 | Node::create_client(
+      | ^~~~
+/tmp/rrm-r37-offline-20261129/plugin-src/src/mavros_interface.cpp: In constructor ‘mavros_interface::MAVROSInterface::MAVROSInterface()’:
+/tmp/rrm-r37-offline-20261129/plugin-src/src/mavros_interface.cpp:396:78: warning: ‘typename rclcpp::Client<ServiceT>::SharedPtr rclcpp::Node::create_client(const std::string&, const rmw_qos_profile_t&, rclcpp::CallbackGroup::SharedPtr) [with ServiceT = mavros_msgs::srv::SetMode; typename rclcpp::Client<ServiceT>::SharedPtr = std::shared_ptr<rclcpp::Client<mavros_msgs::srv::SetMode> >; std::string = std::__cxx11::basic_string<char>; rmw_qos_profile_t = rmw_qos_profile_s; rclcpp::CallbackGroup::SharedPtr = std::shared_ptr<rclcpp::CallbackGroup>]’ is deprecated: use rclcpp::QoS instead of rmw_qos_profile_t [-Wdeprecated-declarations]
+  396 |             set_mode_client_ = this->create_client<mavros_msgs::srv::SetMode>(
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  397 |                 "mavros/set_mode", rmw_qos_profile_services_default, service_callback_group);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:159:1: note: declared here
+  159 | Node::create_client(
+      | ^~~~
+/tmp/rrm-r37-offline-20261129/plugin-src/src/mavros_interface.cpp:398:80: warning: ‘typename rclcpp::Client<ServiceT>::SharedPtr rclcpp::Node::create_client(const std::string&, const rmw_qos_profile_t&, rclcpp::CallbackGroup::SharedPtr) [with ServiceT = mavros_msgs::srv::CommandBool; typename rclcpp::Client<ServiceT>::SharedPtr = std::shared_ptr<rclcpp::Client<mavros_msgs::srv::CommandBool> >; std::string = std::__cxx11::basic_string<char>; rmw_qos_profile_t = rmw_qos_profile_s; rclcpp::CallbackGroup::SharedPtr = std::shared_ptr<rclcpp::CallbackGroup>]’ is deprecated: use rclcpp::QoS instead of rmw_qos_profile_t [-Wdeprecated-declarations]
+  398 |             arming_client_ = this->create_client<mavros_msgs::srv::CommandBool>(
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  399 |                 "mavros/cmd/arming", rmw_qos_profile_services_default, service_callback_group);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:159:1: note: declared here
+  159 | Node::create_client(
+      | ^~~~
+/tmp/rrm-r37-offline-20261129/plugin-src/src/mavros_interface.cpp:400:84: warning: ‘typename rclcpp::Client<ServiceT>::SharedPtr rclcpp::Node::create_client(const std::string&, const rmw_qos_profile_t&, rclcpp::CallbackGroup::SharedPtr) [with ServiceT = std_srvs::srv::Trigger; typename rclcpp::Client<ServiceT>::SharedPtr = std::shared_ptr<rclcpp::Client<std_srvs::srv::Trigger> >; std::string = std::__cxx11::basic_string<char>; rmw_qos_profile_t = rmw_qos_profile_s; rclcpp::CallbackGroup::SharedPtr = std::shared_ptr<rclcpp::CallbackGroup>]’ is deprecated: use rclcpp::QoS instead of rmw_qos_profile_t [-Wdeprecated-declarations]
+  400 |             ardupilot_takeoff_client_ = this->create_client<std_srvs::srv::Trigger>(
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  401 |                 "ardupilot_takeoff", rmw_qos_profile_services_default, service_callback_group);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:159:1: note: declared here
+  159 | Node::create_client(
+      | ^~~~
+/tmp/rrm-r37-offline-20261129/plugin-src/src/mavros_interface.cpp:443:19: warning: typedef ‘using ApproxSyncPolicy = struct message_filters::sync_policies::ApproximateTime<nav_msgs::msg::Odometry_<std::allocator<void> >, sensor_msgs::msg::NavSatFix_<std::allocator<void> > >’ locally defined but not used [-Wunused-local-typedefs]
+  443 |             using ApproxSyncPolicy = message_filters::sync_policies::ApproximateTime<
+      |                   ^~~~~~~~~~~~~~~~
