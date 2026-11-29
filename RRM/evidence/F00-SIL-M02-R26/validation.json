@@ -1,0 +1,11 @@
+{
+  "rows_preserved": 29,
+  "raw_chronology_recomputed": true,
+  "producer_interval_s": "0.031229972",
+  "cleanup": "BOTH_PASS",
+  "isolated_candidate_syntax": "PASS_NOT_APPLIED",
+  "prior_tracked_files_except_status": "UNCHANGED",
+  "new_safety_samples": 0,
+  "flight_fault_commands": 0,
+  "operational_changes": 0
+}

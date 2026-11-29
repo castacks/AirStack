@@ -1,0 +1,6 @@
+{
+  "native_verified_producer_s": "1795972445.146507886",
+  "mavros_connected_producer_s": "1795972445.115277914",
+  "producer_log_interval_s": "0.031229972",
+  "meaning": "Producer log ordering only, not guard construction-to-ready or packet latency"
+}

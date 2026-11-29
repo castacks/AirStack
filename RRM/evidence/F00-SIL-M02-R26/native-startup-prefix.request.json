@@ -1,0 +1,4 @@
+{
+  "source": "import os,json,hashlib,time\nfrom pathlib import Path\nrows=[]\nfor pid in [72465,72464]:\n p=Path('/proc')/str(pid);target=os.readlink(p/'fd/3')\n if not target.startswith('/root/.ros/log/'):raise ValueError('LOG_BINDING')\n path=p/'root'/target.lstrip('/')\n with path.open('rb') as f:b=f.read(16384)\n rows.append(dict(pid=pid,process_stat=(p/'stat').read_text(),log_path=target,file_bytes=path.stat().st_size,prefix_bytes=len(b),prefix_sha256=hashlib.sha256(b).hexdigest(),prefix=b.decode(errors='replace'),coverage='first16KiB only; full file not copied'))\nprint(json.dumps(dict(wall_ns=time.time_ns(),rows=rows)))\n",
+  "deadline_s": 10
+}
