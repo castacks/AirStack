@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "branch": "ore_proj",
+  "starting_baseline": "cd9b98b95e72872a442f17c2dcd0c29774fb7772",
+  "mapping_rows": 29,
+  "mapping_sha256": "16d95cb03561cd8692fef6c38bfcf45730d45507603b9986c23a852230d0feaa",
+  "M01_SF01": "NO_TRACKED_CHANGE",
+  "R35_evidence_manifest": "ALL_ENTRIES_MATCH",
+  "protected_tracked_history": "NO_DIFF",
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_staged": false,
+  "no_push": true
+}

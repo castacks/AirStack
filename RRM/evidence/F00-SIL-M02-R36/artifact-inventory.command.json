@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "python3",
+    "-B",
+    "-c",
+    "import json,hashlib\nfrom pathlib import Path\nroots=['/tmp/rrm-r35-offline-20261129','/tmp/rrm-matched-readback','/tmp/rrm-r33-offline-20261129/plugin-install/lib']\nrows=[]\nfor name in roots:\n p=Path(name);files=[]\n if p.exists():\n  for f in sorted(p.rglob('*')):\n   if not f.is_file():continue\n   if len(files)>=64:raise ValueError('INVENTORY_BOUND')\n   files.append(dict(path=str(f),bytes=f.stat().st_size))\n rows.append(dict(path=name,exists=p.exists(),files=files))\nprint(json.dumps(dict(scope='Read-only exact artifact roots; no ROS init/build/load/restart; no inference outside these roots',artifact_inventory=rows)))\n"
+  ],
+  "exit_code": 0,
+  "timeout_s": 5,
+  "scope": "Selected prior authenticated robot container; artifact-only inspection, not a current workflow/simulation safety preflight"
+}

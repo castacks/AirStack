@@ -1,0 +1,42 @@
+{
+  "reviewed_utc": "2026-11-29T21:26:49.721706+00:00",
+  "baseline": "cd9b98b95e72872a442f17c2dcd0c29774fb7772",
+  "branch": "ore_proj",
+  "tracked_R35_engineering_files": [
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R35/MINIMUM_INSTRUMENTATION.md",
+      "sha256": "e71d92cf5115f1ab0b3209a6b765728d30f94794ddf1fb96290fcd2fcb20681f"
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R35/REQUIREMENT_DISPOSITION.csv",
+      "sha256": "16d95cb03561cd8692fef6c38bfcf45730d45507603b9986c23a852230d0feaa"
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R35/TIMEOUT_TABLE.md",
+      "sha256": "b22c304efd7b66260657f9382103bd43a93efea3bdcaf43a342ade5f46229de9"
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R35/TIMING_DIAGNOSIS.md",
+      "sha256": "25d944cbd1b8ad06a69729a4a57be0e06da6ba63036049b653298ca7338b3572"
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R35/abi_contract.cpp",
+      "sha256": "d72c7e9c5fb53d7f7f844f6f415bc03988dec88798e8d36002dc28162dd9864d"
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R35/test_timing_analysis.py",
+      "sha256": "dd1b4f892cb286513b1fc52c78b0fe39b9d251cc71a7ba888dc7e82d2bcae249"
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R35/timing_analysis.py",
+      "sha256": "6a3007e39d7b3e3f8d7824e2683865b68d89cf203dadc7e46a92a91d6bca6528"
+    }
+  ],
+  "R35_verification_summary_sha256": "15e1706d13231617214a199103ae912663c8d5333cfde39306c628cf7dcef414",
+  "recorded_implementation_state": "NOT_IMPLEMENTED_NOT_LOADED",
+  "ABI_check": "g++ -fsyntax-only; no link/load/hook execution",
+  "attribution_tests": "15 Python causal-matching fixtures; not implementation behavior/overhead/ABI-injection qualification",
+  "baseline_contains_matched_runtime_implementation": false,
+  "inventory_scope": "Pinned R35 tracked package plus explicitly inspected robot staging roots; no global absence claim",
+  "new_instrumentation_substituted": false
+}

@@ -1,0 +1,31 @@
+{
+  "outcome": "PREACTIVATION_STOP",
+  "reason": "MATCHED_INSTRUMENTATION_NOT_IMPLEMENTED_OR_QUALIFIED",
+  "authority": "R36 Task1: Stop if any safety-critical prerequisite cannot be established",
+  "deployment_approval": "CONDITIONAL_NOT_EXERCISED; not denied for lack of permission",
+  "runtime_work": "STOPPED_AFTER_ARTIFACT_INVENTORY",
+  "matched_requests_captured": 0,
+  "timeout_mechanism": "NO_NEW_EVIDENCE",
+  "deployments": 0,
+  "startups_or_restarts": 0,
+  "parameter_writes": 0,
+  "guard_resets": 0,
+  "truth_activations": 0,
+  "flight_commands": 0,
+  "operational_configuration_changes": 0,
+  "rollback": "NOT_REQUIRED_NO_DEPLOYMENT",
+  "restoration_verdict": "NOT_APPLICABLE_NO_RESTORATION_PERFORMED",
+  "current_guard_readiness": "NOT_RESAMPLED",
+  "last_known_state": "Historical R35: original105537/start156283256 STARTUP_NOT_VERIFIED; not asserted current in R36",
+  "implementation_built_in_R36": false,
+  "unreviewed_instrumentation_substituted": false,
+  "next_action": "Implement and offline-qualify the exact R35 scoped matched package, establish source/binary identities and executable restoration, then reassess R36 conditional prerequisites before any startup",
+  "success_criterion": "NOT_ACHIEVED_NO_MATCHED_CAPTURE",
+  "mapping_rows": 29,
+  "verdicts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "incomplete": 28,
+    "exclusion": 1
+  }
+}

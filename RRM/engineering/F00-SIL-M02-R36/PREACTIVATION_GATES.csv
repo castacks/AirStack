@@ -1,0 +1,10 @@
+gate,prerequisite,result,evidence_or_limit
+R36-G01,Matched client/server source and build identity,FAIL_MISSING_IMPLEMENTATION,R35 MINIMUM_INSTRUMENTATION explicitly design; verification summary NOT_IMPLEMENTED_NOT_LOADED; no matched .so/native extension in baseline or inspected staging roots
+R36-G02,Observational bounded runtime hook behavior,UNVERIFIED,"No implemented hooks to prove unchanged call arguments/results, nonwaiting record path, bounded drain, overflow/clock/error behavior"
+R36-G03,Reliable actual request correlation,UNVERIFIED,"R35 tests cover hypothetical GUID/sequence matching; actual backend GUID aliases, handle/thread context and hook coverage not qualified"
+R36-G04,Clock domains and uncertainty,PLAN_AND_HISTORICAL_ANALYSIS_ONLY,R35 defines domains/uncertainty; no implementation timestamps to qualify
+R36-G05,Unchanged deadlines/values/executor/admission,UNVERIFIED_FOR_MATCHED_CANDIDATE,No candidate source/binary to compare; no operational files changed by R36
+R36-G06,Original binary/config preservation and executable rollback,NOT_REACHED,"No deployment; no new original-process snapshots/backups or restoration claims. R35 lists a proposal, not a qualified startup/rollback implementation"
+R36-G07,Fresh target simulation-only/safe-state verification,NOT_REACHED,Stopped at artifact prerequisite; selected prior robot container used for artifact inventory only; no fresh OSMO/runtime/ROS safety verdict
+R36-G08,No in-place latch bypass/reset,SATISFIED_BY_NO_ACTION,No startup/reset/parameter operation attempted; no new episode
+R36-G09,Preserve unrelated roadmap edit,PASS,Pretask bytes unchanged; excluded from staging

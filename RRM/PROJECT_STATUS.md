@@ -1,3 +1,7 @@
+# M02-R36 current checkpoint
+
+2026-11-29: PREACTIVATION STOP under R36Task1. Pinned R35package/staging contains only design, offline attribution tests and compile-only ABI source; matched interposer/native extension not implemented or qualified. No deployment/startup/ROS resample/capture; no rollback required and no current readiness claim. Complete exact R35offline implementation/qualification before reassessing conditional deployment prerequisites. R36matched-capture success criterion not achieved.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R36_HANDOFF.md. Prior snapshots historical.
+
 # M02-R35 current checkpoint
 
 2026-11-29: all34R34attempts/seven native timeouts reconstructed; actual deadline bounds64.808–654.767µswide. No transaction-keyed server/DDS/callback timing exists, so latency bucket remains UNKNOWN; source exposes pending-entry-removal-before-promise race possibility, not a proved defect. Current original guard105537remains STARTUP_NOT_VERIFIED and skips periodic readback; simulator/PX4/MAVROS unchanged.15offline attribution fixtures/actual34rowcrosscheck/compile-only hook ABI PASS. Narrow matched capture proposal needs later MAVROS/native restart approval; none performed.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R35_HANDOFF.md. Prior snapshots historical.
