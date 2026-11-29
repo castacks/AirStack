@@ -1,0 +1,399 @@
+[
+  {
+    "path": "/opt/ros/jazzy/include/rclcpp/rclcpp/client.hpp",
+    "sha256": "1e0ceff9c36df3e3f950451a55a709951f0ccd58a742208a3e347dd459c667d2",
+    "bytes": 30795,
+    "license_header": [
+      "// Copyright 2014 Open Source Robotics Foundation, Inc.",
+      "//",
+      "// Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "// you may not use this file except in compliance with the License.",
+      "// You may obtain a copy of the License at",
+      "//",
+      "//     http://www.apache.org/licenses/LICENSE-2.0",
+      "//",
+      "// Unless required by applicable law or agreed to in writing, software",
+      "// distributed under the License is distributed on an \"AS IS\" BASIS,",
+      "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+      "// See the License for the specific language governing permissions and",
+      "// limitations under the License.",
+      "",
+      "#ifndef RCLCPP__CLIENT_HPP_",
+      "#define RCLCPP__CLIENT_HPP_",
+      "",
+      "#include <atomic>"
+    ],
+    "sections": [
+      {
+        "first": 575,
+        "last": 610,
+        "text": "  handle_response(\n    std::shared_ptr<rmw_request_id_t> request_header,\n    std::shared_ptr<void> response) override\n  {\n    std::optional<CallbackInfoVariant>\n    optional_pending_request = this->get_and_erase_pending_request(request_header->sequence_number);\n    if (!optional_pending_request) {\n      return;\n    }\n    auto & value = *optional_pending_request;\n    auto typed_response = std::static_pointer_cast<typename ServiceT::Response>(\n      std::move(response));\n    if (std::holds_alternative<Promise>(value)) {\n      auto & promise = std::get<Promise>(value);\n      promise.set_value(std::move(typed_response));\n    } else if (std::holds_alternative<CallbackTypeValueVariant>(value)) {\n      auto & inner = std::get<CallbackTypeValueVariant>(value);\n      const auto & callback = std::get<CallbackType>(inner);\n      auto & promise = std::get<Promise>(inner);\n      auto & future = std::get<SharedFuture>(inner);\n      promise.set_value(std::move(typed_response));\n      callback(std::move(future));\n    } else if (std::holds_alternative<CallbackWithRequestTypeValueVariant>(value)) {\n      auto & inner = std::get<CallbackWithRequestTypeValueVariant>(value);\n      const auto & callback = std::get<CallbackWithRequestType>(inner);\n      auto & promise = std::get<PromiseWithRequest>(inner);\n      auto & future = std::get<SharedFutureWithRequest>(inner);\n      auto & request = std::get<SharedRequest>(inner);\n      promise.set_value(std::make_pair(std::move(request), std::move(typed_response)));\n      callback(std::move(future));\n    }\n  }\n\n  /// Send a request to the service server.\n  /**\n   * This method returns a `FutureAndRequestId` instance"
+      },
+      {
+        "first": 725,
+        "last": 745,
+        "text": "   * \\param[in] request_id request id returned by async_send_request().\n   * \\return true when a pending request was removed, false if not (e.g. a response was received).\n   */\n  bool\n  remove_pending_request(int64_t request_id)\n  {\n    std::lock_guard guard(pending_requests_mutex_);\n    return pending_requests_.erase(request_id) != 0u;\n  }\n\n  /// Cleanup a pending request.\n  /**\n   * Convenient overload, same as:\n   *\n   * `Client::remove_pending_request(this, future.request_id)`.\n   */\n  bool\n  remove_pending_request(const FutureAndRequestId & future)\n  {\n    return this->remove_pending_request(future.request_id);\n  }"
+      },
+      {
+        "first": 841,
+        "last": 875,
+        "text": "  int64_t\n  async_send_request_impl(const Request & request, CallbackInfoVariant value)\n  {\n    int64_t sequence_number;\n    std::lock_guard<std::mutex> lock(pending_requests_mutex_);\n    rcl_ret_t ret = rcl_send_request(get_client_handle().get(), &request, &sequence_number);\n    if (RCL_RET_OK != ret) {\n      rclcpp::exceptions::throw_from_rcl_error(ret, \"failed to send request\");\n    }\n    pending_requests_.try_emplace(\n      sequence_number,\n      std::make_pair(std::chrono::system_clock::now(), std::move(value)));\n    return sequence_number;\n  }\n\n  std::optional<CallbackInfoVariant>\n  get_and_erase_pending_request(int64_t request_number)\n  {\n    std::unique_lock<std::mutex> lock(pending_requests_mutex_);\n    auto it = this->pending_requests_.find(request_number);\n    if (it == this->pending_requests_.end()) {\n      RCUTILS_LOG_DEBUG_NAMED(\n        \"rclcpp\",\n        \"Received invalid sequence number. Ignoring...\");\n      return std::nullopt;\n    }\n    std::optional<CallbackInfoVariant> value = std::move(it->second.second);\n    this->pending_requests_.erase(request_number);\n    return value;\n  }\n\n  RCLCPP_DISABLE_COPY(Client)\n\n  std::unordered_map<\n    int64_t,"
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/include/rclcpp/rclcpp/service.hpp",
+    "sha256": "d1c1ecedd27015c8d64f91ba7b7573efc5b09087724db9e59d1400adc0b9e6e4",
+    "bytes": 18646,
+    "license_header": [
+      "// Copyright 2014 Open Source Robotics Foundation, Inc.",
+      "//",
+      "// Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "// you may not use this file except in compliance with the License.",
+      "// You may obtain a copy of the License at",
+      "//",
+      "//     http://www.apache.org/licenses/LICENSE-2.0",
+      "//",
+      "// Unless required by applicable law or agreed to in writing, software",
+      "// distributed under the License is distributed on an \"AS IS\" BASIS,",
+      "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+      "// See the License for the specific language governing permissions and",
+      "// limitations under the License.",
+      "",
+      "#ifndef RCLCPP__SERVICE_HPP_",
+      "#define RCLCPP__SERVICE_HPP_",
+      "",
+      "#include <atomic>"
+    ],
+    "sections": [
+      {
+        "first": 465,
+        "last": 503,
+        "text": "\n  std::shared_ptr<rmw_request_id_t>\n  create_request_header() override\n  {\n    return std::make_shared<rmw_request_id_t>();\n  }\n\n  void\n  handle_request(\n    std::shared_ptr<rmw_request_id_t> request_header,\n    std::shared_ptr<void> request) override\n  {\n    auto typed_request = std::static_pointer_cast<typename ServiceT::Request>(request);\n    auto response = any_callback_.dispatch(this->shared_from_this(), request_header, typed_request);\n    if (response) {\n      send_response(*request_header, *response);\n    }\n  }\n\n  void\n  send_response(rmw_request_id_t & req_id, typename ServiceT::Response & response)\n  {\n    rcl_ret_t ret = rcl_send_response(get_service_handle().get(), &req_id, &response);\n\n    if (ret == RCL_RET_TIMEOUT) {\n      RCLCPP_WARN(\n        node_logger_.get_child(\"rclcpp\"),\n        \"failed to send response to %s (timeout): %s\",\n        this->get_service_name(), rcl_get_error_string().str);\n      rcl_reset_error();\n      return;\n    }\n    if (ret != RCL_RET_OK) {\n      rclcpp::exceptions::throw_from_rcl_error(ret, \"failed to send response\");\n    }\n  }\n\n  /// Configure service introspection.\n  /**"
+      },
+      {
+        "first": 502,
+        "last": 528,
+        "text": "  /// Configure service introspection.\n  /**\n   * \\param[in] clock clock to use to generate introspection timestamps\n   * \\param[in] qos_service_event_pub QoS settings to use when creating the introspection publisher\n   * \\param[in] introspection_state the state to set introspection to\n   */\n  void\n  configure_introspection(\n    Clock::SharedPtr clock, const QoS & qos_service_event_pub,\n    rcl_service_introspection_state_t introspection_state)\n  {\n    rcl_publisher_options_t pub_opts = rcl_publisher_get_default_options();\n    pub_opts.qos = qos_service_event_pub.get_rmw_qos_profile();\n\n    rcl_ret_t ret = rcl_service_configure_service_introspection(\n      service_handle_.get(),\n      node_handle_.get(),\n      clock->get_clock_handle(),\n      srv_type_support_handle_,\n      pub_opts,\n      introspection_state);\n\n    if (RCL_RET_OK != ret) {\n      rclcpp::exceptions::throw_from_rcl_error(ret, \"failed to configure service introspection\");\n    }\n  }\n"
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/include/rclcpp/rclcpp/any_service_callback.hpp",
+    "sha256": "aae11292c4d4f24a231175cd605ee3e4c341c6ee7ce3b6f43100c34c339b786d",
+    "bytes": 8141,
+    "license_header": [
+      "// Copyright 2015 Open Source Robotics Foundation, Inc.",
+      "//",
+      "// Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "// you may not use this file except in compliance with the License.",
+      "// You may obtain a copy of the License at",
+      "//",
+      "//     http://www.apache.org/licenses/LICENSE-2.0",
+      "//",
+      "// Unless required by applicable law or agreed to in writing, software",
+      "// distributed under the License is distributed on an \"AS IS\" BASIS,",
+      "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+      "// See the License for the specific language governing permissions and",
+      "// limitations under the License.",
+      "",
+      "#ifndef RCLCPP__ANY_SERVICE_CALLBACK_HPP_",
+      "#define RCLCPP__ANY_SERVICE_CALLBACK_HPP_",
+      "",
+      "#include <variant>"
+    ],
+    "sections": [
+      {
+        "first": 150,
+        "last": 188,
+        "text": "  }\n\n  // template<typename Allocator = std::allocator<typename ServiceT::Response>>\n  std::shared_ptr<typename ServiceT::Response>\n  dispatch(\n    const std::shared_ptr<rclcpp::Service<ServiceT>> & service_handle,\n    const std::shared_ptr<rmw_request_id_t> & request_header,\n    std::shared_ptr<typename ServiceT::Request> request)\n  {\n    TRACETOOLS_TRACEPOINT(callback_start, static_cast<const void *>(this), false);\n    if (std::holds_alternative<std::monostate>(callback_)) {\n      // TODO(ivanpauno): Remove the set method, and force the users of this class\n      // to pass a callback at construnciton.\n      throw std::runtime_error{\"unexpected request without any callback set\"};\n    }\n    if (std::holds_alternative<SharedPtrDeferResponseCallback>(callback_)) {\n      const auto & cb = std::get<SharedPtrDeferResponseCallback>(callback_);\n      cb(request_header, std::move(request));\n      return nullptr;\n    }\n    if (std::holds_alternative<SharedPtrDeferResponseCallbackWithServiceHandle>(callback_)) {\n      const auto & cb = std::get<SharedPtrDeferResponseCallbackWithServiceHandle>(callback_);\n      cb(service_handle, request_header, std::move(request));\n      return nullptr;\n    }\n    // auto response = allocate_shared<typename ServiceT::Response, Allocator>();\n    auto response = std::make_shared<typename ServiceT::Response>();\n    if (std::holds_alternative<SharedPtrCallback>(callback_)) {\n      (void)request_header;\n      const auto & cb = std::get<SharedPtrCallback>(callback_);\n      cb(std::move(request), response);\n    } else if (std::holds_alternative<SharedPtrWithRequestHeaderCallback>(callback_)) {\n      const auto & cb = std::get<SharedPtrWithRequestHeaderCallback>(callback_);\n      cb(request_header, std::move(request), response);\n    }\n    TRACETOOLS_TRACEPOINT(callback_end, static_cast<const void *>(this));\n    return response;\n  }\n"
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/include/rclcpp/rclcpp/parameter_service.hpp",
+    "sha256": "5e617fb73bf83c1a406ce1cbbe395ab6263742797bd485ac42287c3195f455c7",
+    "bytes": 2875,
+    "license_header": [
+      "// Copyright 2015 Open Source Robotics Foundation, Inc.",
+      "//",
+      "// Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "// you may not use this file except in compliance with the License.",
+      "// You may obtain a copy of the License at",
+      "//",
+      "//     http://www.apache.org/licenses/LICENSE-2.0",
+      "//",
+      "// Unless required by applicable law or agreed to in writing, software",
+      "// distributed under the License is distributed on an \"AS IS\" BASIS,",
+      "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+      "// See the License for the specific language governing permissions and",
+      "// limitations under the License.",
+      "",
+      "#ifndef RCLCPP__PARAMETER_SERVICE_HPP_",
+      "#define RCLCPP__PARAMETER_SERVICE_HPP_",
+      "",
+      "#include <memory>"
+    ],
+    "sections": [
+      {
+        "first": 40,
+        "last": 78,
+        "text": "public:\n  RCLCPP_SMART_PTR_DEFINITIONS(ParameterService)\n\n  [[deprecated(\"use rclcpp::QoS instead of rmw_qos_profile_t\")]]\n  RCLCPP_PUBLIC\n  ParameterService(\n    const std::shared_ptr<node_interfaces::NodeBaseInterface> node_base,\n    const std::shared_ptr<node_interfaces::NodeServicesInterface> node_services,\n    rclcpp::node_interfaces::NodeParametersInterface * node_params,\n    const rmw_qos_profile_t & qos_profile)\n  : ParameterService(\n      node_base,\n      node_services,\n      node_params,\n      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(qos_profile)))\n  {}\n\n  RCLCPP_PUBLIC\n  ParameterService(\n    const std::shared_ptr<node_interfaces::NodeBaseInterface> node_base,\n    const std::shared_ptr<node_interfaces::NodeServicesInterface> node_services,\n    rclcpp::node_interfaces::NodeParametersInterface * node_params,\n    const rclcpp::QoS & qos_profile = rclcpp::ParametersQoS());\n\nprivate:\n  rclcpp::Service<rcl_interfaces::srv::GetParameters>::SharedPtr get_parameters_service_;\n  rclcpp::Service<rcl_interfaces::srv::GetParameterTypes>::SharedPtr\n    get_parameter_types_service_;\n  rclcpp::Service<rcl_interfaces::srv::SetParameters>::SharedPtr set_parameters_service_;\n  rclcpp::Service<rcl_interfaces::srv::SetParametersAtomically>::SharedPtr\n    set_parameters_atomically_service_;\n  rclcpp::Service<rcl_interfaces::srv::DescribeParameters>::SharedPtr\n    describe_parameters_service_;\n  rclcpp::Service<rcl_interfaces::srv::ListParameters>::SharedPtr list_parameters_service_;\n};\n\n}  // namespace rclcpp\n\n#endif  // RCLCPP__PARAMETER_SERVICE_HPP_"
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/include/mavros/uas_executor.hpp",
+    "sha256": "15b6e4a23f44a5baa5420462e3411cb33439ec06871b4552c097ba40c7beae7e",
+    "bytes": 2030,
+    "license_header": [
+      "/*",
+      " * Copyright 2022 Vladimir Ermakov.",
+      " *",
+      " * This file is part of the mavros package and subject to the license terms",
+      " * in the top-level LICENSE file of the mavros repository.",
+      " * https://github.com/mavlink/mavros/tree/master/LICENSE.md",
+      " */",
+      "/**",
+      " * @brief MAVROS UAS Node Executor",
+      " * @file uas_executor.hpp",
+      " * @author Vladimir Ermakov <vooon341@gmail.com>",
+      " *",
+      " * @addtogroup nodelib",
+      " * @{",
+      " */",
+      "",
+      "#pragma once",
+      ""
+    ],
+    "sections": [
+      {
+        "first": 30,
+        "last": 75,
+        "text": "namespace uas\n{\n\n/**\n * Executor for UAS Plugin nodes\n *\n * Thin wrapper around rclcpp::Executor that lets the user pick the\n * underlying executor type at runtime (MAVROS_EXECUTOR_TYPE env var).\n */\nclass UASExecutor\n{\npublic:\n  explicit UASExecutor(const rclcpp::ExecutorOptions & options = rclcpp::ExecutorOptions());\n  ~UASExecutor() = default;\n\n  void spin();\n  void cancel();\n  void add_node(const std::shared_ptr<rclcpp::Node> & node);\n  size_t get_number_of_threads() const;\n\nprivate:\n  RCLCPP_DISABLE_COPY(UASExecutor)\n\n  static size_t select_number_of_threads();\n\n  std::unique_ptr<rclcpp::Executor> impl_;\n  size_t number_of_threads_;\n};\n\n/**\n * Factory for executors honoring the MAVROS_EXECUTOR_TYPE env var:\n *  - \"events\" (or \"cbg\"): rclcpp::executors::EventsCBGExecutor (Lyrical+ only)\n *  - otherwise (default): rclcpp::executors::MultiThreadedExecutor\n *\n * \\param options common options for all executors\n * \\param number_of_threads number of threads to have in the thread pool\n * \\param yield_before_execute MultiThreadedExecutor option, ignored for\n *   the events executor\n * \\param timeout maximum time to wait\n */\nstd::unique_ptr<rclcpp::Executor> make_executor(\n  const rclcpp::ExecutorOptions & options,\n  size_t number_of_threads,\n  bool yield_before_execute = false,\n  std::chrono::nanoseconds timeout = std::chrono::nanoseconds(-1));\n"
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/include/mavros/plugin.hpp",
+    "sha256": "ff132390e17ff94b0d823c70d09708fe0109fd6a30720c2a525a13a93a523b1d",
+    "bytes": 8320,
+    "license_header": [
+      "/*",
+      " * Copyright 2013,2014,2015,2021 Vladimir Ermakov.",
+      " *",
+      " * This file is part of the mavros package and subject to the license terms",
+      " * in the top-level LICENSE file of the mavros repository.",
+      " * https://github.com/mavlink/mavros/tree/master/LICENSE.md",
+      " */",
+      "/**",
+      " * @brief MAVROS Plugin base",
+      " * @file plugin.h",
+      " * @author Vladimir Ermakov <vooon341@gmail.com>",
+      " *",
+      " * @addtogroup plugin",
+      " * @{",
+      " *  @brief MAVROS Plugin system",
+      " */",
+      "",
+      "#pragma once"
+    ],
+    "sections": [
+      {
+        "first": 76,
+        "last": 120,
+        "text": "  //! Subscriptions vector\n  using Subscriptions = std::vector<HandlerInfo>;\n\n  // NOTE(vooon): ctors are implemented in plugin.cpp because UAS is an\n  // incomplete type at the point plugin.hpp is included (from mavros_uas.hpp).\n  explicit Plugin(UASPtr uas_);\n\n  explicit Plugin(\n    UASPtr uas_, const std::string & subnode,\n    const rclcpp::NodeOptions & options = rclcpp::NodeOptions());\n\n  virtual ~Plugin() = default;\n\n  /**\n   * @brief Return vector of MAVLink message subscriptions (handlers)\n   */\n  virtual Subscriptions get_subscriptions() = 0;\n\n  virtual rclcpp::Node::SharedPtr get_node() const\n  {\n    return node;\n  }\n\n  virtual rclcpp::Logger get_logger() const\n  {\n    return node->get_logger();\n  }\n\n  virtual rclcpp::Clock::SharedPtr get_clock() const\n  {\n    return node->get_clock();\n  }\n\nprotected:\n  UASPtr uas;                       // uas back link\n  rclcpp::Node::SharedPtr node;     // most of plugins uses sub-node\n\n  using SetParametersResult = rcl_interfaces::msg::SetParametersResult;\n  using ParameterFunctorT = std::function<void (const rclcpp::Parameter & p)>;\n\n  std::unordered_map<std::string, ParameterFunctorT> node_watch_parameters;\n  rclcpp::Node::OnSetParametersCallbackHandle::SharedPtr node_set_parameters_handle_ptr;\n\n  /**\n   * Make subscription to raw message."
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/include/tracetools/tracetools/tp_call.h",
+    "sha256": "e106ce948cfaff3e45cf1b3dcb07976d1b10f9e7c7a4f04a96fab3f29824b6ba",
+    "bytes": 12394,
+    "license_header": [
+      "// Copyright 2019 Robert Bosch GmbH",
+      "// Copyright 2020 Christophe Bedard",
+      "//",
+      "// Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "// you may not use this file except in compliance with the License.",
+      "// You may obtain a copy of the License at",
+      "//",
+      "//     http://www.apache.org/licenses/LICENSE-2.0",
+      "//",
+      "// Unless required by applicable law or agreed to in writing, software",
+      "// distributed under the License is distributed on an \"AS IS\" BASIS,",
+      "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+      "// See the License for the specific language governing permissions and",
+      "// limitations under the License.",
+      "",
+      "// Provide fake header guard for cpplint",
+      "#undef TRACETOOLS__TP_CALL_H_",
+      "#ifndef TRACETOOLS__TP_CALL_H_"
+    ],
+    "sections": [
+      {
+        "first": 250,
+        "last": 305,
+        "text": "TRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  rcl_service_init,\n  TP_ARGS(\n    const void *, service_handle_arg,\n    const void *, node_handle_arg,\n    const void *, rmw_service_handle_arg,\n    const char *, service_name_arg\n  ),\n  TP_FIELDS(\n    ctf_integer_hex(const void *, service_handle, service_handle_arg)\n    ctf_integer_hex(const void *, node_handle, node_handle_arg)\n    ctf_integer_hex(const void *, rmw_service_handle, rmw_service_handle_arg)\n    ctf_string(service_name, service_name_arg)\n  )\n)\n\nTRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  rclcpp_service_callback_added,\n  TP_ARGS(\n    const void *, service_handle_arg,\n    const void *, callback_arg\n  ),\n  TP_FIELDS(\n    ctf_integer_hex(const void *, service_handle, service_handle_arg)\n    ctf_integer_hex(const void *, callback, callback_arg)\n  )\n)\n\nTRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  rcl_client_init,\n  TP_ARGS(\n    const void *, client_handle_arg,\n    const void *, node_handle_arg,\n    const void *, rmw_client_handle_arg,\n    const char *, service_name_arg\n  ),\n  TP_FIELDS(\n    ctf_integer_hex(const void *, client_handle, client_handle_arg)\n    ctf_integer_hex(const void *, node_handle, node_handle_arg)\n    ctf_integer_hex(const void *, rmw_client_handle, rmw_client_handle_arg)\n    ctf_string(service_name, service_name_arg)\n  )\n)\n\nTRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  rcl_timer_init,\n  TP_ARGS(\n    const void *, timer_handle_arg,\n    int64_t, period_arg\n  ),\n  TP_FIELDS(\n    ctf_integer_hex(const void *, timer_handle, timer_handle_arg)"
+      },
+      {
+        "first": 345,
+        "last": 372,
+        "text": "    ctf_string(symbol, symbol_arg)\n  )\n)\n\nTRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  callback_start,\n  TP_ARGS(\n    const void *, callback_arg,\n    const bool, is_intra_process_arg\n  ),\n  TP_FIELDS(\n    ctf_integer_hex(const void *, callback, callback_arg)\n    ctf_integer(int, is_intra_process, (is_intra_process_arg ? 1 : 0))\n  )\n)\n\nTRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  callback_end,\n  TP_ARGS(\n    const void *, callback_arg\n  ),\n  TP_FIELDS(\n    ctf_integer_hex(const void *, callback, callback_arg)\n  )\n)\n"
+      },
+      {
+        "first": 400,
+        "last": 433,
+        "text": "\nTRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  rclcpp_executor_get_next_ready,\n  TP_ARGS(),\n  TP_FIELDS()\n)\n\nTRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  rclcpp_executor_wait_for_work,\n  TP_ARGS(\n    const int64_t, timeout_arg\n  ),\n  TP_FIELDS(\n    ctf_integer(int64_t, timeout, timeout_arg)\n  )\n)\n\nTRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  rclcpp_executor_execute,\n  TP_ARGS(\n    const void *, handle_arg\n  ),\n  TP_FIELDS(\n    ctf_integer_hex(const void *, handle, handle_arg)\n  )\n)\n\nTRACEPOINT_EVENT(\n  TRACEPOINT_PROVIDER,\n  rclcpp_ipb_to_subscription,\n  TP_ARGS("
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/include/rmw/rmw/types.h",
+    "sha256": "c1e7be9e420d3c32cf6b24db62c3fbd6b97d0518811f6f4677db09d835cf3830",
+    "bytes": 29478,
+    "license_header": [
+      "// Copyright 2014-2017 Open Source Robotics Foundation, Inc.",
+      "//",
+      "// Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "// you may not use this file except in compliance with the License.",
+      "// You may obtain a copy of the License at",
+      "//",
+      "//     http://www.apache.org/licenses/LICENSE-2.0",
+      "//",
+      "// Unless required by applicable law or agreed to in writing, software",
+      "// distributed under the License is distributed on an \"AS IS\" BASIS,",
+      "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+      "// See the License for the specific language governing permissions and",
+      "// limitations under the License.",
+      "",
+      "#ifndef RMW__TYPES_H_",
+      "#define RMW__TYPES_H_",
+      "",
+      "#ifdef __cplusplus"
+    ],
+    "sections": [
+      {
+        "first": 344,
+        "last": 370,
+        "text": "\n  /// The guard condition to be waited on\n  rmw_guard_conditions_t * guard_conditions;\n\n  /// Type erased pointer to this wait set's data\n  void * data;\n} rmw_wait_set_t;\n\n/// An rmw service request identifier\ntypedef struct RMW_PUBLIC_TYPE rmw_request_id_s\n{\n  /// The guid of the writer associated with this request\n  uint8_t writer_guid[RMW_GID_STORAGE_SIZE];\n\n  /// Sequence number of this service\n  int64_t sequence_number;\n} rmw_request_id_t;\n\n/// Meta-data for a service-related take.\ntypedef struct RMW_PUBLIC_TYPE rmw_service_info_s\n{\n  rmw_time_point_value_t source_timestamp;\n  rmw_time_point_value_t received_timestamp;\n  rmw_request_id_t request_id;\n} rmw_service_info_t;\n\ntypedef enum RMW_PUBLIC_TYPE rmw_qos_reliability_policy_e"
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/include/rcl/rcl/client.h",
+    "sha256": "74845b119d1ed2384849bcf6ba63bf434bf7ea44fbc1feced94e0f2b165a2114",
+    "bytes": 20173,
+    "license_header": [
+      "// Copyright 2016 Open Source Robotics Foundation, Inc.",
+      "//",
+      "// Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "// you may not use this file except in compliance with the License.",
+      "// You may obtain a copy of the License at",
+      "//",
+      "//     http://www.apache.org/licenses/LICENSE-2.0",
+      "//",
+      "// Unless required by applicable law or agreed to in writing, software",
+      "// distributed under the License is distributed on an \"AS IS\" BASIS,",
+      "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+      "// See the License for the specific language governing permissions and",
+      "// limitations under the License.",
+      "",
+      "/// @file",
+      "",
+      "#ifndef RCL__CLIENT_H_",
+      "#define RCL__CLIENT_H_"
+    ],
+    "sections": [
+      {
+        "first": 255,
+        "last": 259,
+        "text": "RCL_WARN_UNUSED\nrcl_ret_t\nrcl_send_request(const rcl_client_t * client, const void * ros_request, int64_t * sequence_number);\n\n"
+      },
+      {
+        "first": 296,
+        "last": 304,
+        "text": "RCL_WARN_UNUSED\nrcl_ret_t\nrcl_take_response_with_info(\n  const rcl_client_t * client,\n  rmw_service_info_t * request_header,\n  void * ros_response);\n\n/// backwards compatibility function that takes a rmw_request_id_t only\nRCL_PUBLIC"
+      },
+      {
+        "first": 535,
+        "last": 542,
+        "text": "rcl_client_configure_service_introspection(\n  rcl_client_t * client,\n  rcl_node_t * node,\n  rcl_clock_t * clock,\n  const rosidl_service_type_support_t * type_support,\n  const rcl_publisher_options_t publisher_options,\n  rcl_service_introspection_state_t introspection_state);\n"
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/include/rcl/rcl/service.h",
+    "sha256": "dd75f77066af6dbf786bfbbf381a9d6c66ec416729d5a47db5a1c5d13f097af2",
+    "bytes": 21912,
+    "license_header": [
+      "// Copyright 2016 Open Source Robotics Foundation, Inc.",
+      "//",
+      "// Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "// you may not use this file except in compliance with the License.",
+      "// You may obtain a copy of the License at",
+      "//",
+      "//     http://www.apache.org/licenses/LICENSE-2.0",
+      "//",
+      "// Unless required by applicable law or agreed to in writing, software",
+      "// distributed under the License is distributed on an \"AS IS\" BASIS,",
+      "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+      "// See the License for the specific language governing permissions and",
+      "// limitations under the License.",
+      "",
+      "/// @file",
+      "",
+      "#ifndef RCL__SERVICE_H_",
+      "#define RCL__SERVICE_H_"
+    ],
+    "sections": [
+      {
+        "first": 259,
+        "last": 267,
+        "text": "RCL_WARN_UNUSED\nrcl_ret_t\nrcl_take_request_with_info(\n  const rcl_service_t * service,\n  rmw_service_info_t * request_header,\n  void * ros_request);\n\n/// Backwards compatibility function to take a pending ROS request using a rcl service.\n/**"
+      },
+      {
+        "first": 337,
+        "last": 344,
+        "text": "RCL_WARN_UNUSED\nrcl_ret_t\nrcl_send_response(\n  const rcl_service_t * service,\n  rmw_request_id_t * response_header,\n  void * ros_response);\n\n/// Get the topic name for the service."
+      },
+      {
+        "first": 567,
+        "last": 574,
+        "text": "rcl_service_configure_service_introspection(\n  rcl_service_t * service,\n  rcl_node_t * node,\n  rcl_clock_t * clock,\n  const rosidl_service_type_support_t * type_support,\n  const rcl_publisher_options_t publisher_options,\n  rcl_service_introspection_state_t introspection_state);\n"
+      }
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/share/service_msgs/msg/ServiceEventInfo.msg",
+    "sha256": "9c4c2d2213a2a829926aba4efdaf028a1e9a3d3c28745699b3ab7700efa06311",
+    "bytes": 692,
+    "license_header": [
+      "uint8 REQUEST_SENT = 0",
+      "uint8 REQUEST_RECEIVED = 1",
+      "uint8 RESPONSE_SENT = 2",
+      "uint8 RESPONSE_RECEIVED = 3",
+      "",
+      "# The type of event this message represents",
+      "uint8 event_type",
+      "",
+      "# Timestamp for when the event occurred (sent or received time)",
+      "builtin_interfaces/Time stamp",
+      "",
+      "# Unique identifier for the client that sent the service request",
+      "# Note, this is only unique for the current session.",
+      "# The size here has to match the size of rmw_dds_common/msg/Gid,",
+      "# but unfortunately we cannot use that message directly due to a",
+      "# circular dependency.",
+      "char[16] client_gid",
+      ""
+    ],
+    "sections": [
+      {
+        "first": 1,
+        "last": 26,
+        "text": "uint8 REQUEST_SENT = 0\nuint8 REQUEST_RECEIVED = 1\nuint8 RESPONSE_SENT = 2\nuint8 RESPONSE_RECEIVED = 3\n\n# The type of event this message represents\nuint8 event_type\n\n# Timestamp for when the event occurred (sent or received time)\nbuiltin_interfaces/Time stamp\n\n# Unique identifier for the client that sent the service request\n# Note, this is only unique for the current session.\n# The size here has to match the size of rmw_dds_common/msg/Gid,\n# but unfortunately we cannot use that message directly due to a\n# circular dependency.\nchar[16] client_gid\n\n# Sequence number for the request\n# Combined with the client ID, this creates a unique ID for the service transaction\nint64 sequence_number"
+      }
+    ]
+  }
+]

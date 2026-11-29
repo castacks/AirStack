@@ -1,0 +1,22 @@
+{
+  "trace_sha256": "b5a55d4d7bfffab4ddf92cf930026e737d648fdaf220c64e261ba188b3ad437e",
+  "attempts": 34,
+  "timeouts": [
+    11,
+    12,
+    13,
+    14,
+    22,
+    23,
+    24
+  ],
+  "server_matched_attempts": 0,
+  "server_evidence": "No transaction-keyed server events available; arrival/completion unknown",
+  "deadline_semantics": "Interval inferred from post-send marker and post-wait outcome; wait_for(250ms) starts between markers. Not exact function-entry/deadline timestamps.",
+  "interval_assumptions": "Original source ordering, monotonic wait_for duration >=250ms on timeout, shared steady clock; no tighter bound on actual send or future readiness",
+  "wall_minus_mono_observed_min_ns": 1794422449436122402,
+  "wall_minus_mono_observed_max_ns": 1794422449436124034,
+  "wall_minus_mono_observed_spread_ns": 1632,
+  "absolute_wall_uncertainty": "Uncalibrated sequential-read skew/clock adjustments; observed spread is not a certified error bar",
+  "status_alignment": "Order/count consistency only; identical payloads lack per-message request IDs"
+}

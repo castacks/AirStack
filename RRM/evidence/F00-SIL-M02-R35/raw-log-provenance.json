@@ -1,0 +1,20 @@
+[
+  {
+    "pid": 72464,
+    "source_path": "/root/.ros/log/mavros_node_19635_1795972441106.log",
+    "bytes": 27980,
+    "sha256": "f835043b389f40d01040072988567c9b50833f99a41f79569fe723e3a0784c02",
+    "wall_ns": 1795986109217596338,
+    "monotonic_ns": 1563659781473145,
+    "full_file": true
+  },
+  {
+    "pid": 105537,
+    "source_path": "/root/.ros/log/robot_interface_node_21821_1795985282066.log",
+    "bytes": 119,
+    "sha256": "a974c27d953d8922ad8bd361595324de11fa0ba9e2d43b50b3ebe07d645e578f",
+    "wall_ns": 1795986109217707927,
+    "monotonic_ns": 1563659781584003,
+    "full_file": true
+  }
+]

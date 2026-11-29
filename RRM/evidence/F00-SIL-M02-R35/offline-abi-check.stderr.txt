@@ -1,0 +1,12 @@
+/tmp/rrm-r35-offline-20261129/abi_contract.cpp:13:20: warning: ignoring attributes on template argument ‘rcl_ret_t (*)(const rcl_client_t*, const void*, int64_t*)’ {aka ‘int (*)(const rcl_client_s*, const void*, long int*)’} [-Wignored-attributes]
+   13 | static_assert(std::is_same_v<decltype(&rcl_send_request),Send>);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/rrm-r35-offline-20261129/abi_contract.cpp:14:20: warning: ignoring attributes on template argument ‘rcl_ret_t (*)(const rcl_client_t*, rmw_service_info_t*, void*)’ {aka ‘int (*)(const rcl_client_s*, rmw_service_info_s*, void*)’} [-Wignored-attributes]
+   14 | static_assert(std::is_same_v<decltype(&rcl_take_response_with_info),TakeClient>);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/rrm-r35-offline-20261129/abi_contract.cpp:15:20: warning: ignoring attributes on template argument ‘rcl_ret_t (*)(const rcl_service_t*, rmw_service_info_t*, void*)’ {aka ‘int (*)(const rcl_service_s*, rmw_service_info_s*, void*)’} [-Wignored-attributes]
+   15 | static_assert(std::is_same_v<decltype(&rcl_take_request_with_info),TakeServer>);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/rrm-r35-offline-20261129/abi_contract.cpp:16:20: warning: ignoring attributes on template argument ‘rcl_ret_t (*)(const rcl_service_t*, rmw_request_id_t*, void*)’ {aka ‘int (*)(const rcl_service_s*, rmw_request_id_s*, void*)’} [-Wignored-attributes]
+   16 | static_assert(std::is_same_v<decltype(&rcl_send_response),Respond>);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

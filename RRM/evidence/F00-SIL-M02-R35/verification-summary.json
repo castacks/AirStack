@@ -1,0 +1,42 @@
+{
+  "result": "PASS_SCOPED_DIAGNOSIS",
+  "starting_baseline": "7288783b970178bc2ca8856c4cc64a2f997f4c8b",
+  "offline_attribution_cases": 15,
+  "actual_attempts_reconstructed": 34,
+  "timeout_ids": [
+    11,
+    12,
+    13,
+    14,
+    22,
+    23,
+    24
+  ],
+  "crosscheck_R34_attempts": "ALL_MATCH",
+  "deadline_intervals": "ORDER_CONSISTENT_CONDITIONAL_BOUNDS",
+  "server_matched_transactions": 0,
+  "server_nonarrival_claim": false,
+  "clock_errorbar_fabricated": false,
+  "abi_compile": "PASS_WITH_ATTRIBUTE_WARNINGS",
+  "operational_interposer": "NOT_IMPLEMENTED_NOT_LOADED",
+  "functional_defect": "NOT_DEMONSTRATED",
+  "functional_correction": "NONE_JUSTIFIED",
+  "runtime_restarts": 0,
+  "parameter_writes": 0,
+  "guard_resets": 0,
+  "truth_activations": 0,
+  "flight_commands": 0,
+  "mapping_rows": 29,
+  "prior_mapping_fields": "EXACT_MATCH_R34",
+  "M01_SF01": "UNCHANGED",
+  "verdicts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "incomplete": 28,
+    "exclusion": 1
+  },
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_staged": false,
+  "runtime_dds_profile_sha256": "70561d8b76dad39595298057dff5febdf8fd4ea703f3565561ebcc78f2fc941c",
+  "runtime_profile_checkout_difference": "RECORDED_NOT_A_RECENT_CHANGE_CLAIM"
+}

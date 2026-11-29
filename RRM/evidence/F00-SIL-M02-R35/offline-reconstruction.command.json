@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "-w",
+    "/tmp/rrm-r35-offline-20261129",
+    "airstack-robot-desktop-1",
+    "python3",
+    "-B",
+    "timing_analysis.py",
+    "--trace",
+    "trace.jsonl",
+    "--output",
+    "results"
+  ],
+  "started_utc": "2026-11-29T21:07:28.858676+00:00",
+  "exit_code": 0,
+  "scope": "Offline only; no ROS initialization or operational mutation"
+}

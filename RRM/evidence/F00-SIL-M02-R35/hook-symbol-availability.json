@@ -1,0 +1,19 @@
+[
+  {
+    "path": "/opt/ros/jazzy/lib/libtracetools.so",
+    "selected_symbols": [
+      "000000000000fb00 T ros_trace_callback_end",
+      "000000000000f9b0 T ros_trace_callback_start",
+      "000000000000f1a0 T ros_trace_rclcpp_service_callback_added"
+    ]
+  },
+  {
+    "path": "/opt/ros/jazzy/lib/librcl.so",
+    "selected_symbols": [
+      "0000000000018620 T rcl_send_request",
+      "00000000000299e0 T rcl_send_response",
+      "00000000000294f0 T rcl_take_request_with_info",
+      "00000000000189a0 T rcl_take_response_with_info"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "kernel_clock_ticks_per_second": 100,
+  "simulator_pid": 93582,
+  "simulator_start_ticks": 155896269,
+  "simulator_age_at_first_R34_get_s": 3859.5597376180813,
+  "kernel_start_quantization_s": 0.01,
+  "simulator_restarted_during_R34": false,
+  "availability_marker_latency_ns": {
+    "min": 320884,
+    "max": 1853247
+  },
+  "native_wait_deadline_uncertainty_ns": {
+    "min": 64808,
+    "max": 654767
+  },
+  "scope": "Native/collector monotonic domain; simulator kernel ticks mapped assuming same kernel monotonic with retained zero namespace offsets. Tick quantization only, not a UTC precision claim"
+}

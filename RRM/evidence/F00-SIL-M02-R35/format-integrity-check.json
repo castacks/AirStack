@@ -1,0 +1,7 @@
+{
+  "authored_files": "PASS_GIT_DIFF_CHECK",
+  "raw_evidence_exception": "mavros-native.log line3 retains original GCS URL blank value and trailing space",
+  "raw_log_modified_to_appease_formatter": false,
+  "whole_check_output": "RRM/evidence/F00-SIL-M02-R35/mavros-native.log:3: trailing whitespace.\n+[INFO] [1795972441.125754937] [robot_1.interface.mavros_node]: GCS URL: \n",
+  "roadmap_staged": false
+}

@@ -1,0 +1,55 @@
+# Minimum discriminating capture — proposed only, not activated
+
+R35 demonstrates a missing transaction-keyed server/client boundary record, not a proven scheduling defect. No corrective operational patch is justified. The concrete next action is **offline implementation/qualification of a targeted RCL boundary capture, then PD review of one matched native/server capture**. Do not increase250ms, retain cached verification after failure, repair parameters, change executor type/thread count or restart to hunt for READY.
+
+## Exact observation points
+
+Use one isolated opt-in shared-library interposer and a small extension of the existing R33 native trace. This reuses its fixed/nonwaiting ring and bounded drain model; no daemon, debugger, new ROS service, alternate parameter server, node replacement or simulator instrumentation is proposed. An LD_PRELOAD interposer is a **design** here, not a built/qualified library. Compile-only abi_contract.cpp verifies the actual installed signatures; hook-symbol-availability.json verifies exported symbols. This does not prove dynamic interposition works or meets safety/timing bounds.
+
+Only exact resolved GetParameters and SetParameters endpoints below are eligible:
+
+- `/robot_1/interface/mavros/setpoint_raw/get_parameters`
+- `/robot_1/interface/mavros/setpoint_raw/set_parameters` (existing initializer only; never initiate a new diagnostic Set).
+
+| Location | Required passive event / field |
+|---|---|
+|`librcl.so:rcl_send_request`|Pre-call and post-call steady timestamps, existing return code, client handle, actual returned int64 sequence. Invoke the original exactly once with unchanged pointers/arguments/result.|
+|`librcl.so:rcl_take_request_with_info`|Successful server take bounds, request writer GUID+sequence, source/received timestamps **with validity/domain qualifiers**. TAKE_FAILED is not non-arrival.|
+|`libtracetools.so:ros_trace_rclcpp_service_callback_added`|Bind the exact service handle/name to its callback object at initialization. Preserve original tracing calls.|
+|`libtracetools.so:ros_trace_callback_start/end`|For that bound callback only, execution begin/end; bind to same-thread successful-take request context. If context cannot be proven, mark unmatched, never join by nearest time.|
+|`librcl.so:rcl_send_response`|Pre/post timestamp, original return code and unchanged response header GUID+sequence. Successful return is a send-call outcome, not proof of client receipt.|
+|`librcl.so:rcl_take_response_with_info`|Successful native take bounds, GUID+sequence, middleware timestamps if valid. Taking a response is distinct from fulfilling its future.|
+|Existing R33 candidate `Px4ActuationGuard::call()`|Add original future.request_id, monotonic wait-entry/return markers, original future_status, and the **actual result** of the existing remove_pending_request call. Evaluate original operations once; do not add another wait/Get/remove. Preserve request-local trace ID→actual wire sequence binding.|
+|Existing native `readback()/tick()/ready()`|Retain original type/value/freshness/decision trace. Add startup Set result count/success and original short-circuit branch outcome if the initializer fails; never re-evaluate safe_to_configure or other predicates for diagnostics.|
+
+Record run ID, process PID/start ticks, service/client handle generation, canonical client writer GUID, sequence, host steady clock domain and thread/context identity. R33 local request ID is **not** a DDS/rcl sequence and resets with process lifetime. GUID aliases returned by rmw_get_gid_for_client versus request-header writer_guid must be validated for the installed Fast DDS backend before canonicalizing; no byte-equality assumption or sequence-only match. Actual callback symbols must be reached in this installed build; compiling their prototypes/export inspection alone is insufficient. If either take wrapper is bypassed by a legacy rcl_take_request/rcl_take_response entry, qualify that path and suppress double-counted nested calls; do not silently claim complete hooks.
+
+The installed rmw_service_info_t has source_timestamp/received_timestamp fields. Zero, absent, unsupported, or uncalibrated domains remain unavailable. A middleware receipt timestamp cannot be called host monotonic simply because it is numeric. Request/response take happens after executor selection: without validated earlier RMW receipt timestamps, the pre-take bucket still combines DDS delivery and executor queueing. This is an explicit remaining resolution limit, not a reason to broaden to a generic profiler.
+
+## Files/settings and approval boundary
+
+Future isolated build outputs only (paths are proposed, do not exist as qualified artifacts):
+
+- `/tmp/rrm-matched-readback/<run>/lib/librrm_matched_rcl.so` — new observational interposer, preloaded only into the selected MAVROS and native processes.
+- `/tmp/rrm-matched-readback/<run>/guard-install` — R33 source plus only wire/wait/removal/startup diagnostic additions; native selection through its existing isolated AMENT_PREFIX_PATH/LD_LIBRARY_PATH procedure.
+- New unique diagnostic output under existing robot_ws `.rrm-diagnostics` bind; copy/hash into a new RRM evidence directory after cleanup.
+
+Environment delta: prepend only the new observational library to each selected process's original LD_PRELOAD (preserve any original value), native staged prefix only for the diagnostic process, and exact opt-in `RRM_MATCHED_READBACK=1`; existing original parameters, remaps, FCU URI, ROS domain1, namespace and all timing predicates unchanged. No docker-compose/image/workflow/Isaac/PX4 change. Do not overwrite installed librcl/librclcpp/MAVROS/native libraries.
+
+This proposed preload route needs **one controlled MAVROS process restart and one native diagnostic process start**, because there is no exposed live API for enabling the necessary per-request hooks in the running processes. Native105537 is already terminally uninitialized; waiting cannot obtain new native readbacks. MAVROS restart is broader than R34's native-only approval and is **not authorized by R35**. MAVROS startup can affect its connection/admission state and existing node initialization; record this explicitly, preserve original process argv/env/config/namespace, verify safe disarmed/grounded admission and use the existing lightweight preflight. No simulator/PX4/workflow restart is necessary for the proposal. The native's original safe Set/Get initializer remains an inherent startup effect; no manual Set is allowed.
+
+Prefer this boundary-only route over changing rclcpp globally or replacing its parameter-service implementation. Standard Jazzy service introspection also supports GUID/sequence metadata, but its publishers are currently absent and cannot be enabled through the exposed Get API. Enabling it is an operational change; synchronous event publication must not be assumed nonblocking. Existing ROS LTTng callback/initialization tracepoints lack per-request GUID/sequence events in this installed provider; enabling those alone would not satisfy matching. No LTTng session was started in R35.
+
+## Required offline qualification and bounded live envelope
+
+Before requesting operational activation, implement and qualify: original-call equivalence (success/error/timeout), nested/legacy wrapper handling, symbol binding, callback/request context under concurrency, GUID mapping, unsupported timestamps, epoch resets, interrupted drain, clock regression, overflow/loss and sink failure. Compare native decisions with the unchanged original across the R33 fixtures; no gate/threshold change. This work is a targeted diagnostic prerequisite, not a new broad infrastructure program. R35 provides15causal-matching fixtures and a compile-only ABI check, **not** this runtime interposer qualification.
+
+Proposed capture bounds for review: one8ssteady-clock window; each ring512fixed records, each encoded record≤512bytes; three rings (native R33, native RCL boundary, MAVROS boundary), raw collector≤2MiB with explicit per-ring captured/sent/dropped/error/final-summary counters. Record path has no blocking lock, allocation, serialization, ROS publication or file I/O; drain separately. Resolve symbols/warm buffers during safe startup, not in a timed getter. Full ring or sink failure stops diagnostic acceptance; never interfere with control return values. These are proposed instrumentation resource bounds, not F00 acceptance thresholds; qualify CPU/RSS and timing observer effect offline before release. No unmeasured hard-real-time or no-overhead claim.
+
+Live stop conditions: loss of simulation identity/integrity, arming or non-grounded state, monitor escalation/timeout/nonhealthy state, conflicting actuation, unknown publisher/source, clock/key mismatch, corruption, overflow or unverified hook coverage. No flight, fault stimulus, deliberate delay, parameter writes or automatic retry. Native READBACK_UNVERIFIED is an expected diagnostic result when otherwise safe; a failed startup is evidence to preserve and stop, not grounds for resetting/retrying. Capture complete witnessed transactions even when a window-boundary transaction remains unknown; never infer a missing server event from an empty trace.
+
+Rollback: stop only the approved diagnostic native/MAVROS instances after identity checks; remove only prospective prefix/preload/opt-in environment; relaunch original MAVROS and original native executable/argv/env from hashed backups under the specifically approved rollback scope. Preserve mapped/original binary hashes and record new epochs. Observe guard/status/monitor/MAVROS after restoration; never force READY. If startup again latches, preserve it and stop. An approved deployment must explicitly include these restoration restarts. No existing binary/parameter files require restoration because none are overwritten.
+
+**PD request for later execution:** after the above narrow offline qualification, approve one simulation-only matched boundary capture with the specified MAVROS/native diagnostic starts and original-process restoration, normal safe initializer included, and no other restart or operational change. Do not execute this request during R35. The expected discriminating result is a transaction-keyed localization to server callback/after-take work, native post-take future handling, or a still-combined pre-take delivery/scheduling bucket; unsupported finer transport causality remains unknown.
+
+Restart risk qualification: a MAVROS restart loses in-memory ROS parameter state and can interrupt FCU/interface availability and trigger monitor responses even when SITL itself is unchanged. Before any later activation, capture relevant **effective** values read-only as well as hashed startup files; do not treat files alone as proof of current parameter identity. Preserve any preexisting preload/launch supervision, avoid overlapping MAVROS/native instances, and stop on unexpected monitor escalation rather than relaxing its deadlines. The future approval must explicitly cover these startup/restoration transients; no such disruption occurred in R35.

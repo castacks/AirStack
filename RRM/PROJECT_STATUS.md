@@ -1,3 +1,7 @@
+# M02-R35 current checkpoint
+
+2026-11-29: all34R34attempts/seven native timeouts reconstructed; actual deadline bounds64.808–654.767µswide. No transaction-keyed server/DDS/callback timing exists, so latency bucket remains UNKNOWN; source exposes pending-entry-removal-before-promise race possibility, not a proved defect. Current original guard105537remains STARTUP_NOT_VERIFIED and skips periodic readback; simulator/PX4/MAVROS unchanged.15offline attribution fixtures/actual34rowcrosscheck/compile-only hook ABI PASS. Narrow matched capture proposal needs later MAVROS/native restart approval; none performed.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R35_HANDOFF.md. Prior snapshots historical.
+
 # M02-R34 current checkpoint
 
 2026-11-29: one approved native diagnostic deployment/capture completed:34complete attempts,27valid double1.0/7native250msfuture timeouts; verification cleared on timeout, producing intermittent READBACK_UNVERIFIED.208events/0loss; deeper server/DDS/callback delay unresolved. Original plugin restored in105537 with unchanged config, but new original startup is STARTUP_NOT_VERIFIED/readyfalse; no retry/reset/repair. Monitor/MAVROS observable and safe sampled state; simulator/PX4/MAVROS unchanged. Offline raw-evidence replay PASS.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R34_HANDOFF.md. Prior snapshots historical.

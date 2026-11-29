@@ -1,0 +1,20 @@
+test_absence_is_unknown (__main__.TimingEvidenceTests.test_absence_is_unknown) ... ok
+test_clock_mismatch (__main__.TimingEvidenceTests.test_clock_mismatch) ... ok
+test_delayed_request_bucket_not_transport_alone (__main__.TimingEvidenceTests.test_delayed_request_bucket_not_transport_alone) ... ok
+test_duplicate_phase_rejected (__main__.TimingEvidenceTests.test_duplicate_phase_rejected) ... ok
+test_fast_server_does_not_prove_client_success (__main__.TimingEvidenceTests.test_fast_server_does_not_prove_client_success) ... ok
+test_future_after_early_client_take (__main__.TimingEvidenceTests.test_future_after_early_client_take) ... ok
+test_impossible_order_rejected (__main__.TimingEvidenceTests.test_impossible_order_rejected) ... ok
+test_long_server_callback (__main__.TimingEvidenceTests.test_long_server_callback) ... ok
+test_previous_process_same_client_sequence (__main__.TimingEvidenceTests.test_previous_process_same_client_sequence) ... ok
+test_remote_take_can_precede_local_send_return (__main__.TimingEvidenceTests.test_remote_take_can_precede_local_send_return) ... ok
+test_reordered_export_not_response_reordering (__main__.TimingEvidenceTests.test_reordered_export_not_response_reordering) ... ok
+test_response_bucket_not_transport_alone (__main__.TimingEvidenceTests.test_response_bucket_not_transport_alone) ... ok
+test_send_only_is_not_server_nonarrival (__main__.TimingEvidenceTests.test_send_only_is_not_server_nonarrival) ... ok
+test_sequence_collision_other_client (__main__.TimingEvidenceTests.test_sequence_collision_other_client) ... ok
+test_server_completion_after_deadline (__main__.TimingEvidenceTests.test_server_completion_after_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.000s
+
+OK

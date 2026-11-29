@@ -1,0 +1,256 @@
+[INFO] [1795972441.125676410] [robot_1.interface.mavros_node]: Starting mavros_node container
+[INFO] [1795972441.125750081] [robot_1.interface.mavros_node]: FCU URL: udp://:14541@172.31.0.200:14581
+[INFO] [1795972441.125754937] [robot_1.interface.mavros_node]: GCS URL: 
+[INFO] [1795972441.125767388] [robot_1.interface.mavros_node]: UAS Prefix: /uas2
+[INFO] [1795972441.125770572] [robot_1.interface.mavros_node]: Starting mavros router node
+[INFO] [1795972441.143207482] [robot_1.interface.mavros_router]: Built-in SIMD instructions: SSE, SSE2
+[INFO] [1795972441.143247773] [robot_1.interface.mavros_router]: Built-in MAVLink package version: 2026.9.9
+[INFO] [1795972441.143258068] [robot_1.interface.mavros_router]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix
+[INFO] [1795972441.143262786] [robot_1.interface.mavros_router]: MAVROS Router started
+[INFO] [1795972441.143557410] [robot_1.interface.mavros_node]: Starting mavros uas node
+[INFO] [1795972441.192635072] [robot_1.interface.mavros_router]: Requested to add endpoint: type: 0, url: udp://:14541@172.31.0.200:14581
+[INFO] [1795972441.192694592] [robot_1.interface.mavros_router]: Endpoint link[1000] created
+[INFO] [1795972441.192892640] [robot_1.interface.mavros_router]: link[1000] opened successfully
+[INFO] [1795972441.192900542] [robot_1.interface.mavros_router]: Requested to add endpoint: type: 2, url: /uas2
+[INFO] [1795972441.192907322] [robot_1.interface.mavros_router]: Endpoint link[1001] created
+[INFO] [1795972441.196598142] [robot_1.interface.mavros_router]: link[1001] opened successfully
+[WARN] [1795972441.202245042] [robot_1.interface.mavros]: plugin_denylist pattern 'image_pub' does not match any declared plugin
+[INFO] [1795972441.204474426] [robot_1.interface.mavros]: UAS Executor started, threads: 4
+[INFO] [1795972441.230897685] [robot_1.interface.mavros]: Plugin actuator_control created
+[INFO] [1795972441.230945557] [robot_1.interface.mavros]: Plugin actuator_control initialized
+[INFO] [1795972441.269671129] [robot_1.interface.mavros]: Plugin adsb created
+[INFO] [1795972441.269715496] [robot_1.interface.mavros]: Plugin adsb initialized
+[INFO] [1795972441.293978606] [robot_1.interface.mavros]: Plugin altitude created
+[INFO] [1795972441.294029043] [robot_1.interface.mavros]: Plugin altitude initialized
+[INFO] [1795972441.321199660] [robot_1.interface.mavros]: Plugin cam_imu_sync created
+[INFO] [1795972441.321250856] [robot_1.interface.mavros]: Plugin cam_imu_sync initialized
+[INFO] [1795972441.379252193] [robot_1.interface.mavros]: Plugin camera created
+[INFO] [1795972441.379303040] [robot_1.interface.mavros]: Plugin camera initialized
+[INFO] [1795972441.409987009] [robot_1.interface.mavros]: Plugin cellular_status created
+[INFO] [1795972441.410030013] [robot_1.interface.mavros]: Plugin cellular_status initialized
+[INFO] [1795972441.443617923] [robot_1.interface.mavros]: Plugin command created
+[INFO] [1795972441.443681789] [robot_1.interface.mavros]: Plugin command initialized
+[INFO] [1795972441.470007482] [robot_1.interface.mavros]: Plugin companion_process_status created
+[INFO] [1795972441.470054513] [robot_1.interface.mavros]: Plugin companion_process_status initialized
+[INFO] [1795972441.505780308] [robot_1.interface.mavros]: Plugin debug_value created
+[INFO] [1795972441.505834520] [robot_1.interface.mavros]: Plugin debug_value initialized
+[INFO] [1795972441.505841341] [robot_1.interface.mavros]: Plugin distance_sensor ignored
+[INFO] [1795972441.550888951] [robot_1.interface.mavros]: Plugin esc_status created
+[INFO] [1795972441.550940019] [robot_1.interface.mavros]: Plugin esc_status initialized
+[INFO] [1795972441.592411403] [robot_1.interface.mavros]: Plugin esc_telemetry created
+[INFO] [1795972441.592471815] [robot_1.interface.mavros]: Plugin esc_telemetry initialized
+[INFO] [1795972441.653500059] [robot_1.interface.mavros]: Plugin fake_gps created
+[INFO] [1795972441.653550145] [robot_1.interface.mavros]: Plugin fake_gps initialized
+[INFO] [1795972441.697102349] [robot_1.interface.mavros]: Plugin ftp created
+[INFO] [1795972441.697254038] [robot_1.interface.mavros]: Plugin ftp initialized
+[INFO] [1795972441.722654074] [robot_1.interface.mavros]: Plugin geofence created
+[INFO] [1795972441.722722025] [robot_1.interface.mavros]: Plugin geofence initialized
+[INFO] [1795972441.767929237] [robot_1.interface.mavros]: Plugin gimbal_control created
+[INFO] [1795972441.767992504] [robot_1.interface.mavros]: Plugin gimbal_control initialized
+[INFO] [1795972441.814302429] [robot_1.interface.mavros]: Plugin global_position created
+[INFO] [1795972441.814368319] [robot_1.interface.mavros]: Plugin global_position initialized
+[INFO] [1795972441.839370594] [robot_1.interface.mavros]: Plugin gps_input created
+[INFO] [1795972441.839427119] [robot_1.interface.mavros]: Plugin gps_input initialized
+[INFO] [1795972442.047946268] [robot_1.interface.mavros]: Plugin gps_rtk created
+[INFO] [1795972442.047996253] [robot_1.interface.mavros]: Plugin gps_rtk initialized
+[INFO] [1795972442.077008539] [robot_1.interface.mavros]: Plugin gps_status created
+[INFO] [1795972442.077064043] [robot_1.interface.mavros]: Plugin gps_status initialized
+[INFO] [1795972442.110557380] [robot_1.interface.mavros]: Plugin guided_target created
+[INFO] [1795972442.110614717] [robot_1.interface.mavros]: Plugin guided_target initialized
+[INFO] [1795972442.178367738] [robot_1.interface.mavros]: Plugin hil created
+[INFO] [1795972442.178425945] [robot_1.interface.mavros]: Plugin hil initialized
+[INFO] [1795972442.219952854] [robot_1.interface.mavros]: Plugin home_position created
+[INFO] [1795972442.220003801] [robot_1.interface.mavros]: Plugin home_position initialized
+[INFO] [1795972442.262448064] [robot_1.interface.mavros]: Plugin imu created
+[INFO] [1795972442.262516939] [robot_1.interface.mavros]: Plugin imu initialized
+[INFO] [1795972442.298667654] [robot_1.interface.mavros]: Plugin landing_target created
+[INFO] [1795972442.298722698] [robot_1.interface.mavros]: Plugin landing_target initialized
+[INFO] [1795972442.332046570] [robot_1.interface.mavros]: Plugin local_position created
+[INFO] [1795972442.332106059] [robot_1.interface.mavros]: Plugin local_position initialized
+[INFO] [1795972442.367481937] [robot_1.interface.mavros]: Plugin log_transfer created
+[INFO] [1795972442.367542208] [robot_1.interface.mavros]: Plugin log_transfer initialized
+[INFO] [1795972442.407335421] [robot_1.interface.mavros]: Plugin mag_calibration_status created
+[INFO] [1795972442.407402513] [robot_1.interface.mavros]: Plugin mag_calibration_status initialized
+[INFO] [1795972442.442060907] [robot_1.interface.mavros]: Plugin manual_control created
+[INFO] [1795972442.442117373] [robot_1.interface.mavros]: Plugin manual_control initialized
+[INFO] [1795972442.492713665] [robot_1.interface.mavros]: Plugin mocap_pose_estimate created
+[INFO] [1795972442.492771833] [robot_1.interface.mavros]: Plugin mocap_pose_estimate initialized
+[INFO] [1795972442.542017029] [robot_1.interface.mavros]: Plugin mount_control created
+[INFO] [1795972442.542074024] [robot_1.interface.mavros]: Plugin mount_control initialized
+[INFO] [1795972442.589598973] [robot_1.interface.mavros]: Plugin nav_controller_output created
+[INFO] [1795972442.589658033] [robot_1.interface.mavros]: Plugin nav_controller_output initialized
+[INFO] [1795972442.634114802] [robot_1.interface.mavros]: Plugin obstacle_distance created
+[INFO] [1795972442.634175624] [robot_1.interface.mavros]: Plugin obstacle_distance initialized
+[INFO] [1795972442.670857633] [robot_1.interface.mavros]: Plugin obstacle_distance_3d created
+[INFO] [1795972442.670912015] [robot_1.interface.mavros]: Plugin obstacle_distance_3d initialized
+[INFO] [1795972442.715819555] [robot_1.interface.mavros]: Plugin odometry created
+[INFO] [1795972442.715874878] [robot_1.interface.mavros]: Plugin odometry initialized
+[INFO] [1795972442.781933903] [robot_1.interface.mavros]: Plugin onboard_computer_status created
+[INFO] [1795972442.781982616] [robot_1.interface.mavros]: Plugin onboard_computer_status initialized
+[INFO] [1795972442.845754840] [robot_1.interface.mavros]: Plugin open_drone_id created
+[INFO] [1795972442.845853680] [robot_1.interface.mavros]: Plugin open_drone_id initialized
+[INFO] [1795972442.885665821] [robot_1.interface.mavros]: Plugin optical_flow created
+[INFO] [1795972442.885720763] [robot_1.interface.mavros]: Plugin optical_flow initialized
+[INFO] [1795972442.929831291] [robot_1.interface.mavros]: Plugin param created
+[INFO] [1795972442.929896959] [robot_1.interface.mavros]: Plugin param initialized
+[INFO] [1795972442.982312840] [robot_1.interface.mavros]: Plugin play_tune created
+[INFO] [1795972442.982363185] [robot_1.interface.mavros]: Plugin play_tune initialized
+[INFO] [1795972443.040000352] [robot_1.interface.mavros]: Plugin px4flow created
+[INFO] [1795972443.040057869] [robot_1.interface.mavros]: Plugin px4flow initialized
+[INFO] [1795972443.111094734] [robot_1.interface.mavros]: Plugin rallypoint created
+[INFO] [1795972443.111169487] [robot_1.interface.mavros]: Plugin rallypoint initialized
+[INFO] [1795972443.111177229] [robot_1.interface.mavros]: Plugin rangefinder ignored
+[INFO] [1795972443.151533561] [robot_1.interface.mavros]: Plugin rc_io created
+[INFO] [1795972443.151603006] [robot_1.interface.mavros]: Plugin rc_io initialized
+[INFO] [1795972443.188181248] [robot_1.interface.mavros]: Plugin setpoint_accel created
+[INFO] [1795972443.188233457] [robot_1.interface.mavros]: Plugin setpoint_accel initialized
+[INFO] [1795972443.222216002] [robot_1.interface.mavros]: Plugin setpoint_attitude created
+[INFO] [1795972443.222265126] [robot_1.interface.mavros]: Plugin setpoint_attitude initialized
+[INFO] [1795972443.283295554] [robot_1.interface.mavros]: Plugin setpoint_position created
+[INFO] [1795972443.283349565] [robot_1.interface.mavros]: Plugin setpoint_position initialized
+[INFO] [1795972443.366268079] [robot_1.interface.mavros]: Plugin setpoint_raw created
+[INFO] [1795972443.366335130] [robot_1.interface.mavros]: Plugin setpoint_raw initialized
+[INFO] [1795972443.411744707] [robot_1.interface.mavros]: Plugin setpoint_trajectory created
+[INFO] [1795972443.411792229] [robot_1.interface.mavros]: Plugin setpoint_trajectory initialized
+[INFO] [1795972443.449657524] [robot_1.interface.mavros]: Plugin setpoint_velocity created
+[INFO] [1795972443.451519753] [robot_1.interface.mavros]: Plugin setpoint_velocity initialized
+[INFO] [1795972443.513622479] [robot_1.interface.mavros]: Plugin sim_state created
+[INFO] [1795972443.513681196] [robot_1.interface.mavros]: Plugin sim_state initialized
+[INFO] [1795972443.601838435] [robot_1.interface.mavros]: Plugin sys_status created
+[INFO] [1795972443.601913888] [robot_1.interface.mavros]: Plugin sys_status initialized
+[ERROR] [1795972443.654475177] [uas.enum]: TM: Unknown mode: SYSTEM_TIME
+[INFO] [1795972443.654571502] [robot_1.interface.mavros.time]: TM: Timesync mode: NONE
+[INFO] [1795972443.664226200] [robot_1.interface.mavros]: Plugin sys_time created
+[INFO] [1795972443.664288003] [robot_1.interface.mavros]: Plugin sys_time initialized
+[INFO] [1795972443.707480966] [robot_1.interface.mavros]: Plugin tdr_radio created
+[INFO] [1795972443.707534296] [robot_1.interface.mavros]: Plugin tdr_radio initialized
+[INFO] [1795972443.768276568] [robot_1.interface.mavros]: Plugin terrain created
+[INFO] [1795972443.768334887] [robot_1.interface.mavros]: Plugin terrain initialized
+[INFO] [1795972443.819347258] [robot_1.interface.mavros]: Plugin trajectory created
+[INFO] [1795972443.819400558] [robot_1.interface.mavros]: Plugin trajectory initialized
+[INFO] [1795972443.884865016] [robot_1.interface.mavros]: Plugin tunnel created
+[INFO] [1795972443.884919298] [robot_1.interface.mavros]: Plugin tunnel initialized
+[INFO] [1795972443.937597532] [robot_1.interface.mavros]: Plugin vfr_hud created
+[INFO] [1795972443.937652165] [robot_1.interface.mavros]: Plugin vfr_hud initialized
+[INFO] [1795972443.937659266] [robot_1.interface.mavros]: Plugin vibration ignored
+[INFO] [1795972443.977903369] [robot_1.interface.mavros]: Plugin vision_pose created
+[INFO] [1795972443.977958953] [robot_1.interface.mavros]: Plugin vision_pose initialized
+[INFO] [1795972444.039872452] [robot_1.interface.mavros]: Plugin vision_speed created
+[INFO] [1795972444.039932254] [robot_1.interface.mavros]: Plugin vision_speed initialized
+[INFO] [1795972444.140282949] [robot_1.interface.mavros]: Plugin waypoint created
+[INFO] [1795972444.140363120] [robot_1.interface.mavros]: Plugin waypoint initialized
+[INFO] [1795972444.140374768] [robot_1.interface.mavros]: Plugin wheel_odometry ignored
+[INFO] [1795972444.202209088] [robot_1.interface.mavros]: Plugin wind_estimation created
+[INFO] [1795972444.202265072] [robot_1.interface.mavros]: Plugin wind_estimation initialized
+[INFO] [1795972444.206525410] [robot_1.interface.mavros]: Built-in SIMD instructions: SSE, SSE2
+[INFO] [1795972444.206553914] [robot_1.interface.mavros]: Built-in MAVLink package version: 2026.9.9
+[INFO] [1795972444.206558741] [robot_1.interface.mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix
+[INFO] [1795972444.206563699] [robot_1.interface.mavros]: MAVROS UAS via /uas2 started. MY ID 2.191, TARGET ID 2.1
+[INFO] [1795972444.554546911] [robot_1.interface.mavros_router]: link[1001] detected remote address 2.191
+[INFO] [1795972444.555109240] [robot_1.interface.mavros_router]: link[1000] detected remote address 2.1
+[INFO] [1795972444.555341009] [robot_1.interface.mavros.imu]: IMU: High resolution IMU detected!
+[INFO] [1795972444.556000395] [robot_1.interface.mavros.imu]: IMU: Attitude quaternion IMU detected!
+[WARN] [1795972444.638774220] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 11047904 with args -0-0-0-0-0-128-0-0-0-176-123-127-128-176-123-127-128-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795972444.638876445] [robot_1.interface.mavros.sys]: FCU: EVENT 377561 with args -8-0-0-0-20-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795972444.638900701] [robot_1.interface.mavros.sys]: FCU: EVENT 453929 with args -255-255-255-255-7-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795972444.638915593] [robot_1.interface.mavros.sys]: FCU: EVENT 6801787 with args -255-255-255-255-12-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795972444.638939519] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 1914663 with args -0-10-13-2-56-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795972445.115277914] [robot_1.interface.mavros]: CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot
+[INFO] [1795972445.115411556] [robot_1.interface.mavros.mission]: WP: detected enable_partial_push: 0
+[INFO] [1795972445.116287627] [robot_1.interface.mavros.imu]: IMU: High resolution IMU detected!
+[INFO] [1795972445.119661248] [robot_1.interface.mavros.imu]: IMU: Attitude quaternion IMU detected!
+[WARN] [1795972447.138737349] [robot_1.interface.mavros.sys]: VER: broadcast request timeout, retries left 4
+[WARN] [1795972448.133196192] [robot_1.interface.mavros.sys]: VER: broadcast request timeout, retries left 3
+[INFO] [1795972449.154323233] [robot_1.interface.mavros.geofence]: GF: Using MISSION_ITEM_INT
+[INFO] [1795972449.154376565] [robot_1.interface.mavros.rallypoint]: RP: Using MISSION_ITEM_INT
+[INFO] [1795972449.154387931] [robot_1.interface.mavros.mission]: WP: Using MISSION_ITEM_INT
+[INFO] [1795972449.154398347] [robot_1.interface.mavros.sys]: VER: 2.1: Capabilities         0x000000000000e8ff
+[INFO] [1795972449.154408192] [robot_1.interface.mavros.sys]: VER: 2.1: Flight software:     011001ff (94cb201279000000)
+[INFO] [1795972449.154413430] [robot_1.interface.mavros.sys]: VER: 2.1: Middleware software: 011001ff (94cb201279000000)
+[INFO] [1795972449.154420070] [robot_1.interface.mavros.sys]: VER: 2.1: OS software:         060800ff (886acbbdb4f061e5)
+[INFO] [1795972449.154424877] [robot_1.interface.mavros.sys]: VER: 2.1: Board hardware:      00000001
+[INFO] [1795972449.154428483] [robot_1.interface.mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[INFO] [1795972449.154432438] [robot_1.interface.mavros.sys]: VER: 2.1: UID:                 4954414c44494e50
+[WARN] [1795972449.164906353] [robot_1.interface.mavros.sys]: VER: unicast request timeout, retries left 2
+[INFO] [1795972460.120243052] [robot_1.interface.mavros.mission]: WP: mission received
+[INFO] [1795972465.117155400] [robot_1.interface.mavros.rallypoint]: RP: mission received
+[INFO] [1795972470.117553710] [robot_1.interface.mavros.geofence]: GF: mission received
+[WARN] [1795981309.169403216] [robot_1.interface.mavros]: CON: Lost connection, HEARTBEAT timed out.
+[WARN] [1795981356.357963072] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
+[INFO] [1795981357.016979132] [robot_1.interface.mavros.imu]: IMU: High resolution IMU detected!
+[INFO] [1795981357.087336645] [robot_1.interface.mavros.sys]: FCU: EVENT 1203183 with args -234-7-11-29-19-42-37-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981358.143434478] [robot_1.interface.mavros.imu]: IMU: Attitude quaternion IMU detected!
+[INFO] [1795981358.170696114] [robot_1.interface.mavros]: CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot
+[INFO] [1795981358.171037579] [robot_1.interface.mavros.mission]: WP: detected enable_partial_push: 0
+[INFO] [1795981358.171297211] [robot_1.interface.mavros.imu]: IMU: High resolution IMU detected!
+[INFO] [1795981358.173138518] [robot_1.interface.mavros.imu]: IMU: Attitude quaternion IMU detected!
+[WARN] [1795981358.825103105] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 11047904 with args -0-0-0-2-1-128-0-0-0-128-123-1-128-128-123-1-128-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[ERROR] [1795981358.825189835] [robot_1.interface.mavros.sys]: FCU: EVENT 13835193 with args -124-0-126-0-17-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[ERROR] [1795981358.825258690] [robot_1.interface.mavros.sys]: FCU: EVENT 10011251 with args -56-0-0-0-24-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981358.825282686] [robot_1.interface.mavros.sys]: FCU: EVENT 377561 with args -8-0-0-0-20-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981358.825301515] [robot_1.interface.mavros.sys]: FCU: EVENT 453929 with args -255-255-255-255-7-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981358.825322356] [robot_1.interface.mavros.sys]: FCU: EVENT 6801787 with args -255-255-255-255-12-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981358.825342597] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 1914663 with args -0-2-13-2-56-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981360.194049442] [robot_1.interface.mavros.sys]: VER: broadcast request timeout, retries left 4
+[WARN] [1795981361.189334182] [robot_1.interface.mavros.sys]: VER: broadcast request timeout, retries left 3
+[WARN] [1795981361.515734544] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 11047904 with args -0-0-0-0-0-128-0-0-0-176-123-127-128-176-123-127-128-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981361.515836127] [robot_1.interface.mavros.sys]: FCU: EVENT 377561 with args -8-0-0-0-20-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981361.515862307] [robot_1.interface.mavros.sys]: FCU: EVENT 453929 with args -255-255-255-255-7-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981361.515886763] [robot_1.interface.mavros.sys]: FCU: EVENT 6801787 with args -255-255-255-255-12-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981361.515908306] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 1914663 with args -0-10-13-2-56-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981362.228796133] [robot_1.interface.mavros.sys]: VER: 2.1: Capabilities         0x000000000000e8ff
+[INFO] [1795981362.228855763] [robot_1.interface.mavros.sys]: VER: 2.1: Flight software:     011001ff (94cb201279000000)
+[INFO] [1795981362.228863534] [robot_1.interface.mavros.sys]: VER: 2.1: Middleware software: 011001ff (94cb201279000000)
+[INFO] [1795981362.228868051] [robot_1.interface.mavros.sys]: VER: 2.1: OS software:         060800ff (886acbbdb4f061e5)
+[INFO] [1795981362.228872608] [robot_1.interface.mavros.sys]: VER: 2.1: Board hardware:      00000001
+[INFO] [1795981362.228876085] [robot_1.interface.mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[INFO] [1795981362.228879699] [robot_1.interface.mavros.sys]: VER: 2.1: UID:                 4954414c44494e50
+[WARN] [1795981362.241444890] [robot_1.interface.mavros.sys]: VER: unicast request timeout, retries left 2
+[INFO] [1795981373.173966326] [robot_1.interface.mavros.mission]: WP: mission received
+[INFO] [1795981378.172121086] [robot_1.interface.mavros.rallypoint]: RP: mission received
+[INFO] [1795981383.173694291] [robot_1.interface.mavros.geofence]: GF: mission received
+[WARN] [1795981408.059729741] [robot_1.interface.mavros]: CON: Lost connection, HEARTBEAT timed out.
+[WARN] [1795981434.164233826] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
+[INFO] [1795981435.817410943] [robot_1.interface.mavros.imu]: IMU: High resolution IMU detected!
+[INFO] [1795981435.924713131] [robot_1.interface.mavros.sys]: FCU: EVENT 1203183 with args -234-7-11-29-19-43-55-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981437.064791130] [robot_1.interface.mavros.imu]: IMU: Attitude quaternion IMU detected!
+[INFO] [1795981437.113777389] [robot_1.interface.mavros]: CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot
+[INFO] [1795981437.113907114] [robot_1.interface.mavros.mission]: WP: detected enable_partial_push: 0
+[INFO] [1795981437.114143190] [robot_1.interface.mavros.imu]: IMU: High resolution IMU detected!
+[INFO] [1795981437.116314425] [robot_1.interface.mavros.imu]: IMU: Attitude quaternion IMU detected!
+[WARN] [1795981437.841799503] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 11047904 with args -0-0-0-2-1-128-0-0-0-128-123-1-128-128-123-1-128-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[ERROR] [1795981437.841872975] [robot_1.interface.mavros.sys]: FCU: EVENT 13835193 with args -124-0-126-0-17-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[ERROR] [1795981437.841967317] [robot_1.interface.mavros.sys]: FCU: EVENT 10011251 with args -56-0-0-0-24-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981437.842090623] [robot_1.interface.mavros.sys]: FCU: EVENT 377561 with args -8-0-0-0-20-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981437.842105535] [robot_1.interface.mavros.sys]: FCU: EVENT 453929 with args -255-255-255-255-7-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981437.842135430] [robot_1.interface.mavros.sys]: FCU: EVENT 6801787 with args -255-255-255-255-12-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981437.842156262] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 1914663 with args -0-2-13-2-56-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981439.146469759] [robot_1.interface.mavros.sys]: VER: broadcast request timeout, retries left 4
+[WARN] [1795981440.140401553] [robot_1.interface.mavros.sys]: VER: broadcast request timeout, retries left 3
+[WARN] [1795981440.695523616] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 11047904 with args -0-0-0-0-0-128-0-0-0-176-123-127-128-176-123-127-128-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981440.695595124] [robot_1.interface.mavros.sys]: FCU: EVENT 377561 with args -8-0-0-0-20-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981440.695699862] [robot_1.interface.mavros.sys]: FCU: EVENT 453929 with args -255-255-255-255-7-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981440.696032363] [robot_1.interface.mavros.sys]: FCU: EVENT 6801787 with args -255-255-255-255-12-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795981440.696187097] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 1914663 with args -0-10-13-2-56-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795981441.161561158] [robot_1.interface.mavros.sys]: VER: 2.1: Capabilities         0x000000000000e8ff
+[INFO] [1795981441.161617282] [robot_1.interface.mavros.sys]: VER: 2.1: Flight software:     011001ff (94cb201279000000)
+[INFO] [1795981441.161624132] [robot_1.interface.mavros.sys]: VER: 2.1: Middleware software: 011001ff (94cb201279000000)
+[INFO] [1795981441.161630822] [robot_1.interface.mavros.sys]: VER: 2.1: OS software:         060800ff (886acbbdb4f061e5)
+[INFO] [1795981441.161635400] [robot_1.interface.mavros.sys]: VER: 2.1: Board hardware:      00000001
+[INFO] [1795981441.161639466] [robot_1.interface.mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[INFO] [1795981441.161643392] [robot_1.interface.mavros.sys]: VER: 2.1: UID:                 4954414c44494e50
+[WARN] [1795981441.175913636] [robot_1.interface.mavros.sys]: VER: unicast request timeout, retries left 2
+[INFO] [1795981452.115754038] [robot_1.interface.mavros.mission]: WP: mission received
+[INFO] [1795981457.115384961] [robot_1.interface.mavros.rallypoint]: RP: mission received
+[INFO] [1795981462.115458663] [robot_1.interface.mavros.geofence]: GF: mission received
+[WARN] [1795985283.166613890] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 11047904 with args -0-0-0-16-0-128-0-0-0-176-59-127-128-176-59-127-128-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795985283.166701672] [robot_1.interface.mavros.sys]: FCU: EVENT 377561 with args -8-0-0-0-20-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[ERROR] [1795985283.166735453] [robot_1.interface.mavros.sys]: FCU: EVENT 3087815 with args -0-64-0-0-20-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795985283.166796235] [robot_1.interface.mavros.sys]: FCU: EVENT 453929 with args -255-255-255-255-7-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795985283.166815604] [robot_1.interface.mavros.sys]: FCU: EVENT 6801787 with args -255-255-255-255-12-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795985283.166844048] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 1914663 with args -0-10-13-2-56-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795985286.052013766] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 11047904 with args -0-0-0-0-0-128-0-0-0-176-123-127-128-176-123-127-128-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795985286.052196873] [robot_1.interface.mavros.sys]: FCU: EVENT 377561 with args -8-0-0-0-20-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795985286.052259066] [robot_1.interface.mavros.sys]: FCU: EVENT 453929 with args -255-255-255-255-7-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[INFO] [1795985286.052293529] [robot_1.interface.mavros.sys]: FCU: EVENT 6801787 with args -255-255-255-255-12-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-
+[WARN] [1795985286.052318496] [robot_1.interface.mavros.sys]: FCU: UNK(8): EVENT 1914663 with args -0-10-13-2-56-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-

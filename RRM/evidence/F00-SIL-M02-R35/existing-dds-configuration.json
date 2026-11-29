@@ -1,0 +1,51 @@
+{
+  "wall_ns": 1795986922187506418,
+  "processes": [
+    {
+      "pid": 72464,
+      "environment": {
+        "RMW_IMPLEMENTATION": null,
+        "FASTDDS_STATISTICS": null,
+        "FASTRTPS_DEFAULT_PROFILES_FILE": "/root/AirStack/robot/ros_ws/src/fastdds.xml",
+        "FASTDDS_DEFAULT_PROFILES_FILE": null,
+        "RMW_FASTRTPS_USE_QOS_FROM_XML": null,
+        "SKIP_DEFAULT_XML": null
+      },
+      "profile": {
+        "path": "/root/AirStack/robot/ros_ws/src/fastdds.xml",
+        "bytes": 1346,
+        "sha256": "70561d8b76dad39595298057dff5febdf8fd4ea703f3565561ebcc78f2fc941c"
+      },
+      "tracetools_mapped": true
+    },
+    {
+      "pid": 105537,
+      "environment": {
+        "RMW_IMPLEMENTATION": null,
+        "FASTDDS_STATISTICS": null,
+        "FASTRTPS_DEFAULT_PROFILES_FILE": "/root/AirStack/robot/ros_ws/src/fastdds.xml",
+        "FASTDDS_DEFAULT_PROFILES_FILE": null,
+        "RMW_FASTRTPS_USE_QOS_FROM_XML": null,
+        "SKIP_DEFAULT_XML": null
+      },
+      "profile": {
+        "path": "/root/AirStack/robot/ros_ws/src/fastdds.xml",
+        "bytes": 1346,
+        "sha256": "70561d8b76dad39595298057dff5febdf8fd4ea703f3565561ebcc78f2fc941c"
+      },
+      "tracetools_mapped": true
+    }
+  ],
+  "scope": "Read-only selected environment/file/mapping metadata; no statistics/profile/trace enabled; absence of opt-in env does not prove absence of every vendor facility",
+  "runtime_profile_source": "/proc/72464/root/root/AirStack/robot/ros_ws/src/fastdds.xml",
+  "runtime_profile_stat": {
+    "bytes": 1346,
+    "mtime_ns": 1795971219290834921
+  },
+  "checkout_counterpart": {
+    "path": "robot/ros_ws/src/fastdds.xml",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "assessment": "Runtime named profile declares default UDPv4/custom UdpTransport and useBuiltinTransports=false; checked-out counterpart is empty. This is a namespace/file difference, not a measured live transport delay or proof of a recent configuration change. R34 did not hash this profile."
+}

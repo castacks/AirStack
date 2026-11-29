@@ -1,0 +1,23 @@
+{
+  "guard_host_pid": 105537,
+  "guard_start_ticks": "156283256",
+  "library_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "status": "STARTUP_NOT_VERIFIED",
+  "ready": false,
+  "new_episode_relative_to_r34_diagnostic": true,
+  "same_episode_as_r34_restoration": true,
+  "source_derived_state": {
+    "config_valid": true,
+    "attempted": true,
+    "initialized": false,
+    "periodic_readback": false,
+    "admit_readback": false,
+    "startup_deadline_branch": false,
+    "exact_failed_initializer_term": "UNKNOWN"
+  },
+  "logs": "single NOT_READY(restart required) event at1795985283.823629752; no subtype or STARTUP_DEADLINE event",
+  "guard_source": "original_guard.hpp preserved in R33 and active pinned operational header",
+  "current_runtime_identities": "MATCH_R34_RESTORATION",
+  "physical_stationarity": "UNVERIFIED",
+  "recovery_attempted": false
+}
