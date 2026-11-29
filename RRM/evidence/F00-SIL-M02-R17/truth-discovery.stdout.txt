@@ -1,0 +1,1 @@
+{"diagnostic_environment": {"ROS_DOMAIN_ID": "1", "ROS_DISTRO": "jazzy", "ROBOT_NAME": "robot_1"}}

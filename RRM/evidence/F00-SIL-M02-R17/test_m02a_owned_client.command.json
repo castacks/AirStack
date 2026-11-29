@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_m02a_owned_client.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T05:08:37.149980+00:00",
+  "finished_utc": "2026-11-29T05:08:39.133190+00:00",
+  "exit_code": 0,
+  "baseline": "1ef7eb5821833378f43ec4be99d2783e3e3c9966",
+  "test_sha256": "bcd8866d7286e0f6a1e2ecf5e46f31a1a238d9827c29a313e2677b647c770e9a",
+  "scope": "Offline fake ROS/graph/stationarity/pairing and own disposable cleanup fixtures only"
+}

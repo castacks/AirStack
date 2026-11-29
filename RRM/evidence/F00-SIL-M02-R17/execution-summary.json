@@ -1,0 +1,23 @@
+{
+  "baseline": "1ef7eb5821833378f43ec4be99d2783e3e3c9966",
+  "authority": "R17 prospective standing read-only authority; historical release records unchanged",
+  "metadata_attempts": 3,
+  "ros_graph_attempts": 1,
+  "telemetry_captures": 0,
+  "retries": 0,
+  "actual_graph_topic_count": null,
+  "graph_topic_count_lower_bound": 257,
+  "stop": "TOPIC_BOUND",
+  "child_exit": 1,
+  "cleanup": "PASS",
+  "requirement_counts": {
+    "verified": 0,
+    "failed": 0,
+    "not_tested": 28,
+    "out_of_scope": 1,
+    "execution_blocked_overlay": 28
+  },
+  "stationarity": "UNRESOLVED",
+  "active_independent_truth": "UNVERIFIED",
+  "observations_after_integrity_stop": 0
+}

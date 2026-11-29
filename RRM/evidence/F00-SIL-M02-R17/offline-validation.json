@@ -1,0 +1,20 @@
+{
+  "checked_utc": "2026-11-29T05:10:40.542240+00:00",
+  "baseline": "1ef7eb5821833378f43ec4be99d2783e3e3c9966",
+  "tests": 90,
+  "failures": 0,
+  "checks": {
+    "protected_paths": 1871,
+    "prior_tracked_files_except_status": "UNCHANGED",
+    "all29_original_fields": "PRESERVED",
+    "seven_untracked": "UNCHANGED_UNTRACKED",
+    "source_supervisor_raw_hashes": "PASS",
+    "diagnostic_cleanup": "PASS",
+    "observer_and_limits": "UNCHANGED",
+    "telemetry_captures": 0,
+    "retries": 0
+  },
+  "runtime_gate": "BLOCKED_TOPIC_BOUND",
+  "new_original_requirement_pass": 0,
+  "new_original_requirement_fail": 0
+}

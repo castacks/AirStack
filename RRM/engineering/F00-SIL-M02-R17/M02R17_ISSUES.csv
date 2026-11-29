@@ -1,0 +1,5 @@
+finding,status,evidence,next_action
+M02R17-DIAG01,OPEN - runtime blocked,TOPIC_BOUND before graph output; cleanupPASS,Targeted bounded endpoints and offline JSONL parser qualification; no automatic live retry
+M02R15-DIAG01,RESOLVED for environment only,Correct domain1/Jazzy/robot_1 printed by R17 client,Historical R15 failed evidence unchanged; do not imply successful truth discovery
+M02R13-SF01,OPEN,No independent paired truth window,Register active truth/frame/time/uncertainty and current vehicle state
+M01-SF01,OPEN - historical unchanged,No landing test,Future independently verified disarmed and ON_GROUND plus truth/contact

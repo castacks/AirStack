@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_graph_discovery.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T05:08:36.587489+00:00",
+  "finished_utc": "2026-11-29T05:08:36.722869+00:00",
+  "exit_code": 0,
+  "baseline": "1ef7eb5821833378f43ec4be99d2783e3e3c9966",
+  "test_sha256": "4e5daa84e2b17e91e05fc52b994796200613d2ee702931614c34370cd49eaeab",
+  "scope": "Offline fake ROS/graph/stationarity/pairing and own disposable cleanup fixtures only"
+}
