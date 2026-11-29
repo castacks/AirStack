@@ -1,0 +1,16 @@
+{
+  "prepared_utc": "2026-11-29T03:16:13.687282+00:00",
+  "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R12-repeat-20261129T031613Z",
+  "source_parent": "0975a144cc514826afed0b4ea7feca8fc8583f09",
+  "observer_sha256": "f0ed5ff9e12bc8d9b87ab8fc182227e5c1ba70023c36bf82c9be72083f50161a",
+  "session_sha256": "35aa0c154e1dd31d685851fc2afed46ce67593360232615df1988771a213634b",
+  "child_source_sha256": "b56ded74d12ddf04633f92ab7f0797251a9129b80498d82b8dfd7b2841f95774",
+  "request_sha256": "9d55bdb2c10593d8d4e2d9b58d573ce36256b90aceae9c276ad7ffca54b6b197",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "writer_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "discovery": "One worker, one snapshot,2s cooperative budget,8/topic64total endpoints16node-query caps, no per-query retry, main-thread-only recorder writes",
+  "bounds": "8s telemetry/4MiB raw recorder; worker join<=0.2s per check; unchanged12s child supervisor16s transport. A hung native query is not preemptible by Python and becomes hard cleanup failure under supervisor.",
+  "default_denial": "PASS before ROS import/worker creation/output directory creation",
+  "live_observations_R12": 0,
+  "authorization": "NOT GRANTED; separate PD release/current target/intervention required"
+}

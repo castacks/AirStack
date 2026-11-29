@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-11-29T03:14:41.785110+00:00",
+  "path": "/proc/37776/root/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py",
+  "sha256": "8b7fe0ea64e0de12cc1d5d01ebf56c202fa6e153251eb71dfff93e35eb5b3c80",
+  "exception_alias": "rclpy.node.NodeNameNonExistentError = _rclpy.NodeNameNonExistentError",
+  "documented_method": "Node.get_service_names_and_types_by_node documents NodeNameNonExistentError if node not found",
+  "implementation_policy": "Import exact alias after release validation, catch only that type per service query; generic/same-named unrelated exceptions remain fatal",
+  "concurrency": "Graph worker uses read-only node graph methods under their existing handle contexts; main owns subscriptions/recorder; cooperative budget and bounded join plus original process supervisor hard boundary",
+  "scope": "Installed source read only; no ROS imports, graph query, live worker or observation executed against SUT in R12",
+  "concurrency_limit": "Thread isolation handles expected missing-node races; no WCET or guaranteed telemetry scheduling during native/GIL-held stalls. Independent unchanged process supervisor enforces hard bound."
+}

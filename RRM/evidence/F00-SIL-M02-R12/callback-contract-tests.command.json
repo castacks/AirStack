@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_callback_contract.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T03:14:45.754018+00:00",
+  "finished_utc": "2026-11-29T03:14:45.841424+00:00",
+  "exit_code": 0,
+  "source_parent": "0975a144cc514826afed0b4ea7feca8fc8583f09",
+  "source_sha256": {
+    "RRM/scripts/f00_sil_observer.py": "f0ed5ff9e12bc8d9b87ab8fc182227e5c1ba70023c36bf82c9be72083f50161a",
+    "RRM/scripts/f00_sil_session.py": "35aa0c154e1dd31d685851fc2afed46ce67593360232615df1988771a213634b",
+    "RRM/scripts/m02a_owned_client.py": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+    "RRM/tests/test_f00_callback_contract.py": "0701e63cee10453dc3d89ba6e6cf32b9c41d5270cecb6c35f4ed0da862f6566c"
+  },
+  "scope": "Offline fake ROS/graph/thread fixtures and own disposable Python supervisor processes only; no live SUT/observation"
+}

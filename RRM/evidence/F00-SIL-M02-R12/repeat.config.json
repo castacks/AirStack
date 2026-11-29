@@ -1,0 +1,27 @@
+{
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "released": false,
+  "simulation_only_confirmed": false,
+  "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R12-repeat-20261129T031613Z",
+  "operator": "Program Director (PD); current repeat availability must be confirmed separately",
+  "stop_procedure": null,
+  "robot_container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+  "duration_s": 8,
+  "limit_bytes": 4194304,
+  "output": "/tmp/rrm-f00-m02-r12-20261129T031613Z",
+  "sensors": {
+    "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+    "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+  },
+  "tf_topics": [
+    "/tf",
+    "/tf_static"
+  ],
+  "source_configuration": "CFG-F00-M02-OBS-01 existing SUT plus R12 corrected diagnostic package, exact observer/session hashes retained",
+  "sensor_binding_status": "Original R9/R11 channels retained; no current sensor/graph/vehicle observations in R12",
+  "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "workspace_hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "repeat_release_status": "NOT AUTHORIZED: R12 offline discovery architecture repair only; R11 release consumed",
+  "simulation_scope": "Prior selected SITL scope, not re-admitted by R12. Future release requires current target/intervention/safety checks; no universal physical-isolation claim."
+}

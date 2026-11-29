@@ -1,0 +1,141 @@
+test_blocked_native_call_never_blocks_poll_and_cleanup_failure_explicit (test_f00_discovery_races.DiscoveryRaceTests.test_blocked_native_call_never_blocks_poll_and_cleanup_failure_explicit) ... ok
+test_critical_worker_error_is_rethrown_to_recorder_thread (test_f00_discovery_races.DiscoveryRaceTests.test_critical_worker_error_is_rethrown_to_recorder_thread) ... ok
+test_discovery_budget_and_cancellation_are_explicit_no_retry (test_f00_discovery_races.DiscoveryRaceTests.test_discovery_budget_and_cancellation_are_explicit_no_retry) ... ok
+test_evaluator_retains_race_and_never_verifies_missing_services (test_f00_discovery_races.DiscoveryRaceTests.test_evaluator_retains_race_and_never_verifies_missing_services) ... ERROR
+test_race_does_not_hide_corrupt_payload_or_output_failure (test_f00_discovery_races.DiscoveryRaceTests.test_race_does_not_hide_corrupt_payload_or_output_failure) ... 
+  test_race_does_not_hide_corrupt_payload_or_output_failure (test_f00_discovery_races.DiscoveryRaceTests.test_race_does_not_hide_corrupt_payload_or_output_failure) (name='corrupt') ... ERROR
+  test_race_does_not_hide_corrupt_payload_or_output_failure (test_f00_discovery_races.DiscoveryRaceTests.test_race_does_not_hide_corrupt_payload_or_output_failure) (name='overflow') ... ERROR
+test_race_does_not_hide_type_conflict_or_endpoint_limit (test_f00_discovery_races.DiscoveryRaceTests.test_race_does_not_hide_type_conflict_or_endpoint_limit) ... ok
+test_safety_after_noncritical_graph_race_still_stops (test_f00_discovery_races.DiscoveryRaceTests.test_safety_after_noncritical_graph_race_still_stops) ... ERROR
+test_same_named_or_generic_exception_is_not_suppressed (test_f00_discovery_races.DiscoveryRaceTests.test_same_named_or_generic_exception_is_not_suppressed) ... ok
+test_telemetry_continues_full_eight_seconds_after_graph_race (test_f00_discovery_races.DiscoveryRaceTests.test_telemetry_continues_full_eight_seconds_after_graph_race) ... ERROR
+test_typed_disappearing_node_retains_original_identity_exception_query (test_f00_discovery_races.DiscoveryRaceTests.test_typed_disappearing_node_retains_original_identity_exception_query) ... ok
+test_worker_is_independent_single_shot_and_one_result (test_f00_discovery_races.DiscoveryRaceTests.test_worker_is_independent_single_shot_and_one_result) ... ok
+
+======================================================================
+ERROR: test_evaluator_retains_race_and_never_verifies_missing_services (test_f00_discovery_races.DiscoveryRaceTests.test_evaluator_retains_race_and_never_verifies_missing_services)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/tests/test_f00_discovery_races.py", line 143, in test_evaluator_retains_race_and_never_verifies_missing_services
+    with patch.object(fixtures.FakeNode,'get_service_names_and_types_by_node',self.missing_services):directory=fake.evidence()
+                                                                                                               ^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/tests/test_f00_sil_session.py", line 300, in evidence
+    rc, rows, node = self.run_observer(cfg, events)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/tests/test_f00_sil_session.py", line 73, in run_observer
+    rc = observer.observe(cfg)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 328, in observe
+    snapshot = discovery.poll()
+               ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 263, in poll
+    raise self.error  # critical discovery/integrity errors remain fatal
+    ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 249, in run
+    self.result = graph(node, topics, missing_node_error=missing_node_error,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 209, in graph
+    found = node.get_service_names_and_types_by_node(name, namespace)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: DiscoveryRaceTests.missing_services() missing 1 required positional argument: 'namespace'
+
+======================================================================
+ERROR: test_race_does_not_hide_corrupt_payload_or_output_failure (test_f00_discovery_races.DiscoveryRaceTests.test_race_does_not_hide_corrupt_payload_or_output_failure) (name='corrupt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/tests/test_f00_discovery_races.py", line 139, in test_race_does_not_hide_corrupt_payload_or_output_failure
+    with self.assertRaises(error):fake.run_observer(fixtures.config(fake.root/name),events,metadata={})
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/tests/test_f00_sil_session.py", line 73, in run_observer
+    rc = observer.observe(cfg)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 328, in observe
+    snapshot = discovery.poll()
+               ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 263, in poll
+    raise self.error  # critical discovery/integrity errors remain fatal
+    ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 249, in run
+    self.result = graph(node, topics, missing_node_error=missing_node_error,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 209, in graph
+    found = node.get_service_names_and_types_by_node(name, namespace)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: DiscoveryRaceTests.missing_services() missing 1 required positional argument: 'namespace'
+
+======================================================================
+ERROR: test_race_does_not_hide_corrupt_payload_or_output_failure (test_f00_discovery_races.DiscoveryRaceTests.test_race_does_not_hide_corrupt_payload_or_output_failure) (name='overflow')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/tests/test_f00_discovery_races.py", line 139, in test_race_does_not_hide_corrupt_payload_or_output_failure
+    with self.assertRaises(error):fake.run_observer(fixtures.config(fake.root/name),events,metadata={})
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/tests/test_f00_sil_session.py", line 73, in run_observer
+    rc = observer.observe(cfg)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 328, in observe
+    snapshot = discovery.poll()
+               ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 263, in poll
+    raise self.error  # critical discovery/integrity errors remain fatal
+    ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 249, in run
+    self.result = graph(node, topics, missing_node_error=missing_node_error,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 209, in graph
+    found = node.get_service_names_and_types_by_node(name, namespace)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: DiscoveryRaceTests.missing_services() missing 1 required positional argument: 'namespace'
+
+======================================================================
+ERROR: test_safety_after_noncritical_graph_race_still_stops (test_f00_discovery_races.DiscoveryRaceTests.test_safety_after_noncritical_graph_race_still_stops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/tests/test_f00_discovery_races.py", line 128, in test_safety_after_noncritical_graph_race_still_stops
+    code,rows,_=fake.run_observer(fixtures.config(fake.root/'armed-after-race'),events,metadata={})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/tests/test_f00_sil_session.py", line 73, in run_observer
+    rc = observer.observe(cfg)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 328, in observe
+    snapshot = discovery.poll()
+               ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 263, in poll
+    raise self.error  # critical discovery/integrity errors remain fatal
+    ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 249, in run
+    self.result = graph(node, topics, missing_node_error=missing_node_error,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 209, in graph
+    found = node.get_service_names_and_types_by_node(name, namespace)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: DiscoveryRaceTests.missing_services() missing 1 required positional argument: 'namespace'
+
+======================================================================
+ERROR: test_telemetry_continues_full_eight_seconds_after_graph_race (test_f00_discovery_races.DiscoveryRaceTests.test_telemetry_continues_full_eight_seconds_after_graph_race)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/tests/test_f00_discovery_races.py", line 113, in test_telemetry_continues_full_eight_seconds_after_graph_race
+    code,rows,node=fake.run_observer(fixtures.config(fake.root/'continued'),events,metadata={})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/tests/test_f00_sil_session.py", line 73, in run_observer
+    rc = observer.observe(cfg)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 328, in observe
+    snapshot = discovery.poll()
+               ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 263, in poll
+    raise self.error  # critical discovery/integrity errors remain fatal
+    ^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 249, in run
+    self.result = graph(node, topics, missing_node_error=missing_node_error,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/AirStack/RRM/scripts/f00_sil_observer.py", line 209, in graph
+    found = node.get_service_names_and_types_by_node(name, namespace)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: DiscoveryRaceTests.missing_services() missing 1 required positional argument: 'namespace'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.255s
+
+FAILED (errors=5)

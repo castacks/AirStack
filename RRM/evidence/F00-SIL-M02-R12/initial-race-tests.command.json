@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_discovery_races.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "result": "Test fixture bound-method signature mismatch caused5 TypeErrors; corrected fixture, initial failure output retained. No live ROS/source-policy failure or retry."
+}

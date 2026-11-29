@@ -1,0 +1,11 @@
+# M02-R12 handoff
+
+2026-11-29 UTC; ore_proj; parent0975a144cc514826afed0b4ea7feca8fc8583f09. Completion is containing local commit, no push.
+
+RRM discovery runs once in a separate bounded worker; telemetry thread alone spins/callback-validates/writes evidence. Exact installed NodeNameNonExistentError is per-query limitation preserving original name/namespace/aliases/API/type/text; no retry, missing service never verified. Worker budget2s cooperatively checked,8/topic64total endpoints16nodes; partial queries/deadlines explicit. Generic errors/type conflicts/bounds still fatal on main poll; callback/safety/output/default controls unchanged. Bounded worker cancellation/join before node cleanup; a hung native call cannot be preempted by Python and is explicit hard cleanup failure under unchanged12s owned-process supervisor/16s transport, not silently healthy. Recorder remains8s/4MiB, no worker writes.
+
+58 offline tests PASS (11race+12graph+27observer/session+7supervisor+1installed callback). Missing-node fixture preserves32 fake telemetry callbacks over simulated8s after graph limitation; safety/corrupt/output errors still stop. Exact installed node exception alias source hash inspected, no actual ROS import/init/query/capture or SUT operation. Initial fixture signature failure retained, fixed offline; no runtime retry.
+
+Fresh disabled package at evidence/F00-SIL-M02-R12/prepared-repeat, unique ID/hashes in repeat-package-identity.json. False release/simulation flags/null stop reference deny before ROS/worker/output creation. Separate PD release/current target/intervention required for one8s/4MiB observation, final re-prepared config/source/request hashes must bind actual child. No R11 authorization reuse; package ready for review only.
+
+R5/R7/R9/R11 evidence immutable, no upgraded F00 verdict: original29 mappings28 NOT TESTED/one survey exclusion. Prior26-message R9 and7-message R11 partial findings unchanged; M01-SF01/startup/native10s/experimental180s/REC-01/frozen/source/truth/physical/HIL/flight/independent limits intact. Protected/history and seven unrelated untracked files preserved. Assessment engineering/F00-SIL-M02-R12/M02R12_ARCHITECTURE_AND_READINESS.md; raw offline/contract/package evidence under evidence/F00-SIL-M02-R12. Stop for PD review, no push or flight.

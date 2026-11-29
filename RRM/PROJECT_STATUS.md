@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-29 UTC; author Codex. M02-R11 single separately released corrected-R10 observation attempted from parentf196fba9b0a7c06c174ad5bd3bb2970296ae86dc. Early NodeNameNonExistentError in by-node discovery, child1/cleanupPASS/reaped/proc/group absent, no retry.7 actual messages/6,213 bytes: static world->map, readyfalse/STARTUP_DEADLINE and four monitor reports. No retained MAVROS state/odom/tasks/clock/sensor/dynamicTF data or complete8s/graph. R10 source/actual child hashes verified; graph availability exception is tooling, not proof of missing F00 software. No original PASS/FAIL; protected/history/all29 and seven untracked files preserved.
+Status snapshot: 2026-11-29 UTC; author Codex. M02-R12 separates one-shot bounded discovery worker from telemetry recorder loop; parent0975a144cc514826afed0b4ea7feca8fc8583f09. Exact Jazzy NodeNameNonExistentError is explicit per-query unavailability preserving identity/type/query, not capture abort. Generic graph/type/integrity/safety/output failures remain hard; worker budget/cancellation/join and original supervisor bound retained.58 offline tests PASS, including full simulated8s telemetry after race and stuck-worker cleanup failure. Fresh disabled package ready for independent PD release; no live ROS query/observation or SUT changes. R5/R7/R9/R11/history/all29/protected and seven untracked files unchanged.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | Existing F00 implementation and its conditionally designated AirStack SUT; original frozen F00 remains CLOSED / FROZEN / QUALIFICATION BLOCKED; successor qualification and historical equivalence unestablished |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02 — R11 one live corrected observation interrupted by by-node availability error;7 partial messages, no full8s/requirement acceptance |
-| Current gate | Minimal typed unavailable-node/independent partial-graph evidence handling with offline regressions, then separate PD release; no retry under R11 |
-| Last completed milestone | R10 repairf196fba9b0a7c06c174ad5bd3bb2970296ae86dc; containing R11 commit preserves one early-ended live attempt, not completed SIL qualification |
-| Last local commit (full SHA verified at snapshot preparation) | f196fba9b0a7c06c174ad5bd3bb2970296ae86dc (R11 parent; completion is containing commit) |
+| Current milestone | M02 — R12 discovery race architecture repaired/offline-validated; fresh denied package READY FOR SEPARATE PD RELEASE REVIEW, no live repeat |
+| Current gate | Separate PD observation release and current target/intervention review; verify final approved config/request/child hashes before one8s/4MiB attempt |
+| Last completed milestone | R11 partial observation0975a144cc514826afed0b4ea7feca8fc8583f09; containing R12 commit repairs tooling/offline tests only, not further SIL qualification |
+| Last local commit (full SHA verified at snapshot preparation) | 0975a144cc514826afed0b4ea7feca8fc8583f09 (R12 parent; completion is containing commit) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,29 @@ Status snapshot: 2026-11-29 UTC; author Codex. M02-R11 single separately release
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; R11 raw/processed partial evidence/assessment/traceability/handoff/status local commit only |
+| Remote synchronization | No push/fetch/remote changes; RRM discovery/evaluator/test correction and R12 contract/results/package/readiness/handoff/status local commit only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | R10 source hashes/runtime child verified, valid-form by-node lookup raised NodeNameNonExistentError; exact node unavailable, no further query/patch/retry.7 current guard/monitor/staticTF messages assessed |
+| Current engineering activity | One discovery worker returns snapshots or critical errors; main alone records/spins. Exact missing-node race retained per query, finite discovery attempts/no retry;58 offline tests PASS including continued8s fake capture |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | CFG-F00-M02-OBS-01 identifies unchanged existing prospective SUT. Accepted M04A candidate is separate CFG-F00-M02-START-01, not deployed. Current preparation grants no protected change/build/start; experimental180s/native10s limits unchanged |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | R11 released one8s/4MiB read-only attempt with current PD intervention access. Attempt consumed; only bounded harvest/offline assessment followed, no further live session/control/lifecycle action |
+| D5 — Engineering scope | R12 repair/offline regressions/installed-source contract inspection/disabled package only. No live graph/subscription/telemetry probe, SUT modification or R11 release reuse |
 | Primary finding | Fresh guard readyfalse/STARTUP_DEADLINE corroborates existing unresolved startup-readiness finding; R9 cannot establish root cause or reset/deploy. New tooling M02R9-VT01 graph namespace error interrupted telemetry |
-| Next action | Review narrow typed graph-availability handling and commit raw endpoint/partial service-discovery evidence independently; regress disappearing/unregistered node, safety/type/output/default/cleanup behavior before separately released repeat |
-| Remaining approvals | Further RRM implementation/repeat needs separate direction/release; no retry, operational change/reset/parameter/control/restart/fault/HIL/flight authority |
-| Last update evidence | RRM/engineering/F00-SIL-M02-R11/; RRM/evidence/F00-SIL-M02-R11/; RRM/handoffs/F00_SIL_M02_R11_HANDOFF.md |
+| Next action | PD reviews R12 architecture/results and separately releases one8s/4MiB observation with current target/intervention checks; regenerate approved request/hashes and verify actual child identity |
+| Remaining approvals | Corrected telemetry observation NOT AUTHORIZED in R12; no automatic retry, operational source/control/parameter/restart/fault/HIL/flight authority |
+| Last update evidence | RRM/engineering/F00-SIL-M02-R12/; RRM/evidence/F00-SIL-M02-R12/; RRM/handoffs/F00_SIL_M02_R12_HANDOFF.md |
 
-## M02-R11 current partial live observation
+## M02-R12 current architecture and repeat readiness
+
+One-shot discovery runs separately from the subscription/recorder thread. Worker reads graph cache only, writes no recorder data; main polls result without waiting and alone records graph/messages. Exact installed rclpy.node.NodeNameNonExistentError is caught per service query, preserving supplied node/raw aliases/query/type/message and explicit NODE_NOT_AVAILABLE. No live retries; at most one worker/snapshot,8 endpoints/topic64total16query nodes,2s cooperative discovery budget. Generic errors/type conflicts still fatal on main poll; safety/corrupted payload/output/default-release behavior unchanged. Stuck native calls cannot be Python-preempted: bounded worker join fails explicitly and unchanged12s owned-child/16s transport supplies outer hard termination boundary, never silently clean.
+
+58 offline tests PASS (11race+12graph+27observer/session+7supervisor+1installed callback). Controlled fake telemetry continues32 callbacks to full8s after typed discovery error; missing services remain unverified. Generic same-named exceptions, type conflicts/bounds, later unsafe/corrupt/overflow cases stay hard; worker-only thread operations/nonblocking poll/cleanup failure tested. Exact installed exception alias source inspected without actual ROS import/init/graph. Initial fixture-bound-method signature test failure preserved then corrected offline. No SUT/runtime operation or telemetry repeat in R12.
+
+New unique denied config/source/request/identity package under evidence/F00-SIL-M02-R12; false release/simulation flags/null stop reference refuse before actual rclpy import/worker/output creation. Ready for independent PD review/release, not runtime admission. Final current target/intervention/safety and approved config/actual child hashes still required. R5/R7/R9/R11 evidence and all29 original criteria unchanged; no original PASS/FAIL or F00 defect from tooling tests. M01-SF01/startup/native10s/experimental180s/REC-01/frozen-source/truth/physical/HIL/flight/independent limits intact; seven unrelated untracked files preserved. Stop after local commit, no push.
+
+## Historical M02-R11 partial live observation
 
 One independent R11 release/current PD cancellation availability admitted one corrected8s/4MiB session after fresh exact selected host/robot/Isaac/SITL/FCU/domain checks. Exact observer/session/supervisor/writer hashes match tested R10; actual child_source_sha256 matches prepared source. New unique run/output. Known selected simulation path scope, no universal physical exclusion/new OSMO API claim. No SUT source/config/control/lifecycle modification.
 

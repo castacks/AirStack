@@ -6,6 +6,7 @@ ROS imports occur only after explicit target/release checks. No control clients.
 import math
 import os
 import re
+import threading
 import time
 
 PREFIX = '/robot_1/'
@@ -168,11 +169,17 @@ def graph_identity(name, namespace):
     return result
 
 
-def graph(node, topics):
+def graph(node, topics, missing_node_error=(), deadline=None, cancelled=None):
     result = {}; nodes = {('trajectory_control_node', '/robot_1/trajectory_controller'),
                           ('robot_interface', '/robot_1/interface')}; total = 0
-    unavailable = []
+    unavailable = []; attempted = []; scanned_topics = []; limitations = []
+    def expired():
+        return (cancelled is not None and cancelled()) or (deadline is not None and time.monotonic() >= deadline)
     for topic, expected in topics.items():
+        if expired():
+            limitations.append({'query': 'get_publishers_info_by_topic', 'topic': topic, 'reason': 'DISCOVERY_BUDGET_OR_CANCELLATION'})
+            break
+        scanned_topics.append(topic)
         endpoints = node.get_publishers_info_by_topic(topic)
         total += len(endpoints)
         if len(endpoints) > 8 or total > 64:
@@ -193,24 +200,81 @@ def graph(node, topics):
         raise ValueError('NODE_BOUND')
     services = {}
     for name, namespace in sorted(nodes):
-        # No blanket exception handling: valid-query failures and type conflicts
-        # remain capture errors. Unknown metadata was handled before this call.
-        for service, types in node.get_service_names_and_types_by_node(name, namespace):
+        if expired():
+            limitations.append(dict(query='get_service_names_and_types_by_node',
+                node_name=name, node_namespace=namespace, reason='DISCOVERY_BUDGET_OR_CANCELLATION'))
+            break
+        attempted.append(dict(node_name=name, node_namespace=namespace))
+        try:
+            found = node.get_service_names_and_types_by_node(name, namespace)
+        except missing_node_error as exc:
+            # Only the installed typed missing-node race is noncritical.
+            raw = [dict(topic=t, node_name=e['node_name'], node_namespace=e['node_namespace'])
+                   for t, entries in result.items() for e in entries
+                   if e['node_name'] == name and e['service_discovery']['query_namespace'] == namespace]
+            unavailable.append(dict(query='get_service_names_and_types_by_node',
+                node_name=name, node_namespace=namespace, original_endpoint_identities=raw,
+                reason='NODE_NOT_AVAILABLE', exception_type=type(exc).__module__+'.'+type(exc).__qualname__,
+                exception_message=str(exc)[:512], exception_message_truncated=len(str(exc)) > 512))
+            continue  # no retry of this query
+        for service, types in found:
             if service in SERVICES:
                 services[service] = types
                 if types != [SERVICES[service]]:
                     raise ValueError('SERVICE_TYPE_CONFLICT:'+service)
     return {'publishers': result, 'services': services,
-            'queried_nodes': [dict(node_name=n, node_namespace=ns) for n, ns in sorted(nodes)],
+            'queried_nodes': attempted, 'planned_nodes': [dict(node_name=n, node_namespace=ns) for n, ns in sorted(nodes)],
+            'scanned_topics': scanned_topics, 'discovery_limitations': limitations,
             'unavailable_service_discovery': unavailable,
-            'service_discovery_complete': not unavailable,
+            'service_discovery_complete': not unavailable and not limitations,
             'authority': 'UNVERIFIED; endpoint discovery/status silence is not exclusivity'}
+
+
+class DiscoveryWorker:
+    """One graph snapshot, no writer/callback access and no live retries.
+
+    Native graph calls are local-cache reads, but cannot be preempted by Python.
+    A stuck call is detected at bounded join and remains a hard cleanup failure;
+    the existing owned-process supervisor supplies the outer hard deadline.
+    """
+    def __init__(self, node, topics, missing_node_error, budget_s=2.0):
+        self.cancelled = threading.Event()
+        self.done = threading.Event()
+        self.result = None
+        self.error = None
+        self.taken = False
+        self.deadline = time.monotonic()+budget_s
+        def run():
+            try:
+                self.result = graph(node, topics, missing_node_error=missing_node_error,
+                                    deadline=self.deadline, cancelled=self.cancelled.is_set)
+            except Exception as exc:
+                self.error = exc
+            finally:
+                self.done.set()
+        self.thread = threading.Thread(target=run, name='rrm_one_shot_discovery', daemon=True)
+        self.thread.start()
+
+    def poll(self):
+        if not self.done.is_set() or self.taken:
+            return None
+        self.taken = True
+        if self.error is not None:
+            raise self.error  # critical discovery/integrity errors remain fatal
+        return self.result
+
+    def finish(self):
+        self.cancelled.set()
+        self.thread.join(timeout=.2)
+        if self.thread.is_alive():
+            raise RuntimeError('DISCOVERY_WORKER_NOT_TERMINATED')
 
 
 def observe(config):
     validate(config)
     # These imports are deliberately below the default-deny validation.
     import rclpy
+    from rclpy.node import NodeNameNonExistentError
     from rclpy.qos import (QoSProfile, ReliabilityPolicy, DurabilityPolicy,
                            qos_profile_sensor_data)
     from rosidl_runtime_py.utilities import get_message
@@ -222,7 +286,7 @@ def observe(config):
     output.mkdir(exist_ok=False)  # unique diagnostic output only; never overwrite
     writer = Records(output/'telemetry.jsonl', config['limit_bytes'])
     node = None; initialized = False; stop = []; counts = {}; initial = {}; edges = set()
-    start = time.monotonic(); subscriptions = []
+    start = time.monotonic(); subscriptions = []; discovery = None
     try:
         rclpy.init(args=[]); initialized = True
         node = rclpy.create_node('rrm_f00_sil_observer', enable_rosout=False,
@@ -258,8 +322,17 @@ def observe(config):
         discovered = False
         while time.monotonic()-start < config['duration_s'] and not stop:
             rclpy.spin_once(node, timeout_sec=.025)
-            if not stop and not discovered and time.monotonic()-start >= .5:
-                writer.put('graph', graph(node, topics)); discovered = True
+            if not stop and discovery is None and time.monotonic()-start >= .5:
+                discovery = DiscoveryWorker(node, topics, NodeNameNonExistentError)
+            if discovery is not None:
+                snapshot = discovery.poll()
+                if snapshot is not None:
+                    writer.put('graph', snapshot); discovered = True
+        if discovery is not None:
+            discovery.finish()
+            snapshot = discovery.poll()
+            if snapshot is not None:
+                writer.put('graph', snapshot); discovered = True
         writer.put('observation_end', dict(counts=counts, stop_reasons=stop,
             elapsed_s=time.monotonic()-start, discovery_complete=discovered,
             truth='NOT_OBSERVED', requirement_acceptance='NOT_ESTABLISHED'))
@@ -269,6 +342,8 @@ def observe(config):
         raise
     finally:
         try:
+            if discovery is not None and discovery.thread.is_alive():
+                discovery.finish()
             if node is not None:
                 node.destroy_node()
         finally:

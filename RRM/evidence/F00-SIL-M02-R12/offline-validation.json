@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-11-29T03:18:02.523042+00:00",
+  "baseline": "0975a144cc514826afed0b4ea7feca8fc8583f09",
+  "checks": {
+    "baseline_branch1871_protected_paths": "PASS",
+    "R5_R7_R9_R11_and_other_history_writer_supervisor_defaults_unchanged": "PASS",
+    "29_original_mappings_and7_untracked_preserved": "PASS",
+    "telemetry_callback_safety_metadata_payload_release_AST_unchanged_no_control_APIs": "PASS",
+    "58_offline_tests_exact_tested_source_hashes": "PASS",
+    "exact_installed_Jazzy_exception_alias_provenance": "PASS",
+    "fresh_corrected_denied_package_bounds_hashes_no_live_repeat": "PASS"
+  },
+  "offline_tests": 58,
+  "live_ROS_observations_R12": 0,
+  "SUT_changes": 0,
+  "original_requirement_PASS": 0,
+  "original_requirement_FAIL": 0,
+  "readiness": "READY FOR SEPARATE PD RELEASE REVIEW; no observation authorized/executed"
+}

@@ -47,8 +47,12 @@ class Integration(unittest.TestCase):
         ros = ModuleType('rclpy'); ros.init = lambda **kw: None
         ros.create_node = lambda *a, **kw: node
         ros.shutdown = lambda: None
+        node_api = ModuleType('rclpy.node')
+        node_api.NodeNameNonExistentError = type('NodeNameNonExistentError', (RuntimeError,), {})
         def spin(n, **kw):
             clock[0] += spin_step
+            # Yield the real GIL so the independent graph worker runs with fake time.
+            __import__('time').sleep(.001)
             if n.events:
                 topic, message = n.events.pop(0)
                 info = metadata if metadata is not None else SimpleNamespace(publisher_gid=[1], source_timestamp=10)
@@ -63,7 +67,7 @@ class Integration(unittest.TestCase):
         conv = ModuleType('rosidl_runtime_py.convert'); conv.message_to_ordereddict = lambda m: m
         spec = importlib.util.spec_from_file_location('capture', session.ROOT/'RRM/engineering/F00-STARTUP-M04B-1/capture.py')
         capture = importlib.util.module_from_spec(spec); spec.loader.exec_module(capture)
-        modules = {'rclpy': ros, 'rclpy.qos': qos, 'rosidl_runtime_py.utilities': util,
+        modules = {'rclpy': ros, 'rclpy.node': node_api, 'rclpy.qos': qos, 'rosidl_runtime_py.utilities': util,
                    'rosidl_runtime_py.convert': conv, 'capture': capture}
         with patch.dict(sys.modules, modules), patch.object(observer.time, 'monotonic', side_effect=lambda: clock[0]):
             rc = observer.observe(cfg)

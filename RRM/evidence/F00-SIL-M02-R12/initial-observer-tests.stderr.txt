@@ -1,0 +1,32 @@
+test_capture_failure_and_no_clobber (test_f00_sil_session.Integration.test_capture_failure_and_no_clobber) ... ok
+test_default_denial_before_ros_import (test_f00_sil_session.Integration.test_default_denial_before_ros_import) ... ok
+test_dictionary_and_object_callback_metadata (test_f00_sil_session.Integration.test_dictionary_and_object_callback_metadata) ... ok
+test_dictionary_metadata_cumulative_four_MiB_bound (test_f00_sil_session.Integration.test_dictionary_metadata_cumulative_four_MiB_bound) ... ok
+test_dictionary_metadata_preserves_stop_and_output_bound (test_f00_sil_session.Integration.test_dictionary_metadata_preserves_stop_and_output_bound) ... ok
+test_endpoint_type_and_count (test_f00_sil_session.Integration.test_endpoint_type_and_count) ... ok
+test_evaluate_clock_and_header_characterization (test_f00_sil_session.Integration.test_evaluate_clock_and_header_characterization) ... ok
+test_evaluate_missing_evidence (test_f00_sil_session.Integration.test_evaluate_missing_evidence) ... ok
+test_evaluate_no_requirement_passes_missing_signals (test_f00_sil_session.Integration.test_evaluate_no_requirement_passes_missing_signals) ... ok
+test_evaluate_tampered_supervisor_and_truncated_capture (test_f00_sil_session.Integration.test_evaluate_tampered_supervisor_and_truncated_capture) ... ok
+test_fixed_time_and_sensor_bounds (test_f00_sil_session.Integration.test_fixed_time_and_sensor_bounds) ... ok
+test_generated_default_request_refuses_before_ros (test_f00_sil_session.Integration.test_generated_default_request_refuses_before_ros) ... ok
+test_jazzy_contract_dictionary_without_gid_records_valid_message (test_f00_sil_session.Integration.test_jazzy_contract_dictionary_without_gid_records_valid_message) ... ok
+test_malformed_optional_timestamps_explicit_without_capture_failure (test_f00_sil_session.Integration.test_malformed_optional_timestamps_explicit_without_capture_failure) ... ok
+test_missing_gid_retains_output_bound (test_f00_sil_session.Integration.test_missing_gid_retains_output_bound) ... ok
+test_missing_gid_still_stops_on_unsafe_state_and_payload_errors (test_f00_sil_session.Integration.test_missing_gid_still_stops_on_unsafe_state_and_payload_errors) ... ok
+test_motion_nonfinite_and_displacement (test_f00_sil_session.Integration.test_motion_nonfinite_and_displacement) ... ok
+test_no_control_or_whole_graph_apis (test_f00_sil_session.Integration.test_no_control_or_whole_graph_apis) ... ok
+test_normal_capture_narrow_graph_and_end (test_f00_sil_session.Integration.test_normal_capture_narrow_graph_and_end) ... ok
+test_optional_timestamp_absence_explicit (test_f00_sil_session.Integration.test_optional_timestamp_absence_explicit) ... ok
+test_prepare_missing_workflow_no_substitution (test_f00_sil_session.Integration.test_prepare_missing_workflow_no_substitution) ... ok
+test_publisher_identity_missing_or_malformed_does_not_block_recording (test_f00_sil_session.Integration.test_publisher_identity_missing_or_malformed_does_not_block_recording) ... ok
+test_sensor_header_only_and_tf_bound (test_f00_sil_session.Integration.test_sensor_header_only_and_tf_bound) ... ok
+test_service_type_conflict (test_f00_sil_session.Integration.test_service_type_conflict) ... ok
+test_tf_and_sensor_registration_in_capture (test_f00_sil_session.Integration.test_tf_and_sensor_registration_in_capture) ... ok
+test_unsafe_state_stops_before_discovery (test_f00_sil_session.Integration.test_unsafe_state_stops_before_discovery) ... ok
+test_wrong_domain (test_f00_sil_session.Integration.test_wrong_domain) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.300s
+
+OK
