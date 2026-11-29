@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_r17_metadata.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T05:45:34.646663+00:00",
+  "finished_utc": "2026-11-29T05:45:34.731274+00:00",
+  "exit_code": 0,
+  "test_sha256": "e031fecf3655f39a5e6059f0ee84128b45ad4631b573336879f2d3f720f28d1a",
+  "baseline": "5a3f4c7f086d6c2afded948e4581fc36b7c48d5a",
+  "scope": "Offline fake ROS/graph/stationarity and own disposable supervisor processes only"
+}

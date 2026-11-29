@@ -1,0 +1,17 @@
+{
+  "purpose": "Initial2-channel MAVROS state acquisition; not full SIL capture or stationarity test",
+  "authorization": "R19 Task2 current state + R17 standing bounded read-only preflight",
+  "duration_s": 8,
+  "per_record_limit_bytes": 4096,
+  "record_limit": 16,
+  "output_limit_bytes": 49152,
+  "supervisor_deadline_s": 10,
+  "outer_timeout_s": 16,
+  "retry_limit": 0,
+  "full_sil_admitted": false,
+  "stationarity": "UNVERIFIED",
+  "observer_sha256": "f0ed5ff9e12bc8d9b87ab8fc182227e5c1ba70023c36bf82c9be72083f50161a",
+  "injected_predicates_sha256": "4423159eef89b723ba9181352df17e30e3682a28422dfc8f5fde3333a1d7c70f",
+  "child_sha256": "7aac463b588662b44bc5cf95c9f59def0d999baff7e6139c7db5f39cd7dd8bde",
+  "omission_interpretation": "Odometry/truth/tasks/sensors are outside this initial state probe, not marked safe; full observer and motion safety policy unchanged"
+}

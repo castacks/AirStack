@@ -1,0 +1,11 @@
+test_armed_stops_immediately (test_f00_r19_current_state.StateTests.test_armed_stops_immediately) ... ok
+test_malformed_and_oversized_fail (test_f00_r19_current_state.StateTests.test_malformed_and_oversized_fail) ... ok
+test_missing_state (test_f00_r19_current_state.StateTests.test_missing_state) ... ok
+test_non_ground_and_unknown (test_f00_r19_current_state.StateTests.test_non_ground_and_unknown) ... ok
+test_only_two_initial_state_subscriptions_no_control (test_f00_r19_current_state.StateTests.test_only_two_initial_state_subscriptions_no_control) ... ok
+test_safe_pair_no_admission (test_f00_r19_current_state.StateTests.test_safe_pair_no_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK

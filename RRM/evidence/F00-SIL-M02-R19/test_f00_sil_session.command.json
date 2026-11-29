@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_sil_session.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T05:45:34.827993+00:00",
+  "finished_utc": "2026-11-29T05:45:36.251204+00:00",
+  "exit_code": 0,
+  "test_sha256": "7f465267a375bb0baf25c7055317383ba5ab7dabd872bb416ef7d9c2149888c6",
+  "baseline": "5a3f4c7f086d6c2afded948e4581fc36b7c48d5a",
+  "scope": "Offline fake ROS/graph/stationarity and own disposable supervisor processes only"
+}

@@ -1,6 +1,8 @@
 # RRM project status
 
-Status snapshot:2026-11-29 UTC; author Codex. R18 targeted discovery implemented; one live attempt stopped at introduced24byte-only GID assumption (MALFORMED_GID), child1/cleanupPASS, no retry or telemetry. Historical R10 proves16byte GIDs valid; corrected16/24byte support offline, final child not executed.105 final tests PASS.0 new original verified/failed;28 NOT TESTED blocked overlay/1 exclusion. See RRM/engineering/F00-SIL-M02-R18/M02R18_VERIFICATION_PROGRESS.md.
+Status snapshot:2026-11-29 UTC; author Codex. R19 live corrected targeted discovery PASS:20topics/26endpoints/2service metadata matches. Minimal State/ExtendedState preflight captured4messages: connected=true/armed=false and3ON_GROUND reports. All cleanupPASS/no retry. Independent truth/stationarity unresolved; no full SIL capture.111 offline tests PASS. Original verdicts0verified/0failed/28blocked-not-tested/1exclusion. See RRM/engineering/F00-SIL-M02-R19/M02R19_VERIFICATION_PROGRESS.md.
+
+Historical R18 snapshot: Status snapshot:2026-11-29 UTC; author Codex. R18 targeted discovery implemented; one live attempt stopped at introduced24byte-only GID assumption (MALFORMED_GID), child1/cleanupPASS, no retry or telemetry. Historical R10 proves16byte GIDs valid; corrected16/24byte support offline, final child not executed.105 final tests PASS.0 new original verified/failed;28 NOT TESTED blocked overlay/1 exclusion. See RRM/engineering/F00-SIL-M02-R18/M02R18_VERIFICATION_PROGRESS.md.
 
 Historical R17 snapshot: Status snapshot: 2026-11-29 UTC; author Codex. R17 standing read-only authority recorded prospectively. Corrected client reaches domain1 but graph metadata exceeds256 topics and stops TOPIC_BOUND, child1/cleanupPASS/reaped/group absent. No retry/telemetry/current-state acceptance.0 original verified/failed,28 NOT TESTED blocked overlay,1 exclusion.90 offline tests PASS. See RRM/engineering/F00-SIL-M02-R17/M02R17_VERIFICATION_PROGRESS.md.
 
@@ -12,10 +14,10 @@ Historical R14 snapshot retained: Status snapshot: 2026-11-29 UTC; author Codex.
 |---|---|
 | Current baseline | Existing F00 implementation and its conditionally designated AirStack SUT; original frozen F00 remains CLOSED / FROZEN / QUALIFICATION BLOCKED; successor qualification and historical equivalence unestablished |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02 — R18 targeted discovery; live tooling GID stop, offline correction complete; no full SIL measurement |
-| Current gate | Next resumed corrected exact-endpoint query under standing R17 authority; no automatic retry of stopped run; stationarity/current state still unverified |
-| Last completed milestone | No new SIL acceptance milestone; containing R18 commit preserves one failed diagnostic and105 final passing offline tests |
-| Last local commit (full SHA verified at snapshot preparation) | 5b88a76e3009a28fe22e5224c1373cc41086c98b (R18 parent; completion is containing commit) |
+| Current milestone | M02 — R19 live endpoint discovery and actual current vehicle-state evidence acquired; full SIL remains blocked by independent truth/stationarity |
+| Current gate | Independent exact-run rigid-body truth/frame-clock-ground/uncertainty missing; no operational truth activation under read-only authority. Guard/monitor/task preflight remains permissible next routine work |
+| Last completed milestone | R19 selected live diagnostic milestone:20topics/2service owners plus4current-state messages; no original requirement acceptance |
+| Last local commit (full SHA verified at snapshot preparation) | 5a3f4c7f086d6c2afded948e4581fc36b7c48d5a (R19 parent; completion is containing commit) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -25,9 +27,9 @@ Historical R14 snapshot retained: Status snapshot: 2026-11-29 UTC; author Codex.
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; local R18 report/tests and failed diagnostic raw evidence only |
+| Remote synchronization | No push/fetch/remote changes; local R19 live evidence, matrix/report/handoff only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | Targeted metadata implementation and16/24byte GID correction; final child offline validated, not executed. Existing observer/safety policy unchanged |
+| Current engineering activity | Live endpoint availability and MAVROS disarmed/ON_GROUND reports established; standing read-only authority retained;111 offline tests passed; no full observer or policy change |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | CFG-F00-M02-OBS-01 identifies unchanged existing prospective SUT. Accepted M04A candidate is separate CFG-F00-M02-START-01, not deployed. Current preparation grants no protected change/build/start; experimental180s/native10s limits unchanged |

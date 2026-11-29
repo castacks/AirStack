@@ -1,0 +1,18 @@
+{
+  "authority": "M02-R19 and standing M02-R17",
+  "baseline": "5a3f4c7f086d6c2afded948e4581fc36b7c48d5a",
+  "primary_targeted_discovery_attempts": 1,
+  "noncritical_compatibility_repeat_max": 1,
+  "repeat_preconditions": [
+    "Explicit offline diagnosis/test",
+    "No safety/integrity/type-conflict/bounds/cleanup failure",
+    "Preserve distinct attempt evidence"
+  ],
+  "per_client_deadline_s": 10,
+  "outer_timeout_s": 16,
+  "stdout_limit": 65536,
+  "stderr_limit": 16384,
+  "telemetry_limit_s": 8,
+  "telemetry_limit_bytes": 4194304,
+  "critical_stop_retries": 0
+}

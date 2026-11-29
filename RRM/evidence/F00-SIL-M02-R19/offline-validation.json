@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-11-29T05:47:44.427709+00:00",
+  "baseline": "5a3f4c7f086d6c2afded948e4581fc36b7c48d5a",
+  "tests": 111,
+  "failures": 0,
+  "checks": {
+    "protected_paths": 1871,
+    "all_prior_tracked_files_except_status": "UNCHANGED",
+    "all29_original_fields": "PRESERVED",
+    "seven_untracked": "UNCHANGED_UNTRACKED",
+    "raw_supervisor_source_and_output_hashes": "PASS",
+    "all5_diagnostic_cleanup": "PASS",
+    "targeted_live": "20topics26endpoints2services",
+    "initial_state_live": "4messages; connected disarmed ON_GROUND",
+    "original_unsafe_and_metadata_functions": "VERBATIM_UNCHANGED",
+    "retries": 0,
+    "full_sil_observations": 0
+  },
+  "new_original_requirement_pass": 0,
+  "new_original_requirement_fail": 0,
+  "remaining_gate": "Independent truth/stationarity/frame-clock-ground/uncertainty unresolved; no full observation admission"
+}

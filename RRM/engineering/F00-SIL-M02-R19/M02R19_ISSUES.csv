@@ -1,0 +1,6 @@
+finding,status,evidence,next_action
+M02R18-DIAG01,RESOLVED LIVE - SELECTED SCOPE,Corrected exact client completed20topics/2service owners on first attempt; cleanupPASS,Use current metadata without whole-graph enumeration; not F00 acceptance
+M02R17-DIAG01,RESOLVED FOR TARGETED DISCOVERY,20exact topics without global graph query; endpoint/type metadata recorded,Preserve256topic and8per-topic64total bounds
+M02R19-MEAS01,OPEN - PROVENANCE LIMIT,Converted odometry has2publisher GIDs including bareDDS identity,Do not infer source exclusivity from graph metadata or choose one silently; pair independent truth with both estimator channels under proper scope
+M02R13-SF01,OPEN,No independent truth window; current MAVROS disarmed/ON_GROUND reports insufficient for stationarity,Identify already-active exact rigid-body source or obtain operational decision on existing recorder enablement
+M01-SF01,OPEN - HISTORICAL,Current state reports do not verify a landing transition or independent disarm evidence,Future separately authorized landing verification with independent disarmed and ON_GROUND plus ground/truth

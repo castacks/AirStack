@@ -1,0 +1,17 @@
+test_absolute_and_valid_services (test_f00_graph_discovery.GraphDiscoveryTests.test_absolute_and_valid_services) ... ok
+test_current_captured_endpoints_replay_without_bad_query (test_f00_graph_discovery.GraphDiscoveryTests.test_current_captured_endpoints_replay_without_bad_query) ... ok
+test_exact_bare_dds_pair_reproduces_legacy_failure_and_is_preserved (test_f00_graph_discovery.GraphDiscoveryTests.test_exact_bare_dds_pair_reproduces_legacy_failure_and_is_preserved) ... ok
+test_genuine_graph_error_for_valid_identity_propagates (test_f00_graph_discovery.GraphDiscoveryTests.test_genuine_graph_error_for_valid_identity_propagates) ... ok
+test_malformed_identities_and_unknown_markers_are_explicit (test_f00_graph_discovery.GraphDiscoveryTests.test_malformed_identities_and_unknown_markers_are_explicit) ... ok
+test_partial_discovery_survives_recorder_and_offline_evaluator (test_f00_graph_discovery.GraphDiscoveryTests.test_partial_discovery_survives_recorder_and_offline_evaluator) ... ok
+test_per_topic_total_endpoint_and_query_node_bounds (test_f00_graph_discovery.GraphDiscoveryTests.test_per_topic_total_endpoint_and_query_node_bounds) ... ok
+test_real_query_error_propagates (test_f00_graph_discovery.GraphDiscoveryTests.test_real_query_error_propagates) ... ok
+test_root_and_empty_follow_rcl_root_contract (test_f00_graph_discovery.GraphDiscoveryTests.test_root_and_empty_follow_rcl_root_contract) ... ok
+test_service_conflict_is_not_suppressed (test_f00_graph_discovery.GraphDiscoveryTests.test_service_conflict_is_not_suppressed) ... ok
+test_topic_conflict_is_not_suppressed_for_unsupported_identity (test_f00_graph_discovery.GraphDiscoveryTests.test_topic_conflict_is_not_suppressed_for_unsupported_identity) ... ok
+test_valid_relative_is_not_malformed_or_silently_rooted (test_f00_graph_discovery.GraphDiscoveryTests.test_valid_relative_is_not_malformed_or_silently_rooted) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.051s
+
+OK

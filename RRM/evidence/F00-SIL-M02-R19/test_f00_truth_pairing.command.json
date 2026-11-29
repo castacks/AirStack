@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_truth_pairing.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T05:45:34.731487+00:00",
+  "finished_utc": "2026-11-29T05:45:34.777369+00:00",
+  "exit_code": 0,
+  "test_sha256": "31ebdb1458a6a0f98dfadd2080764b49bc2763df78a684d794026e42f4709721",
+  "baseline": "5a3f4c7f086d6c2afded948e4581fc36b7c48d5a",
+  "scope": "Offline fake ROS/graph/stationarity and own disposable supervisor processes only"
+}

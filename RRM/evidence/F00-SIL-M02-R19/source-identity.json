@@ -1,0 +1,8 @@
+{
+  "authority": "M02-R19 live targeted discovery; historical R18 disabled record unchanged",
+  "baseline": "5a3f4c7f086d6c2afded948e4581fc36b7c48d5a",
+  "child_sha256": "5d06218ee62bfc83240cf04d7477c10b0ae70a85ef37d82563bc4ab5754584a6",
+  "module_sha256": "40948e764700958c82103718de0ceccddaf1f6ed15b1f6f7cf878915a0173865",
+  "gid_contract": "16/24byte supported; exactly corrected offline-tested R18 source",
+  "attempt": 1
+}
