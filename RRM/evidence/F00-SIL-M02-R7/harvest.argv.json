@@ -1,0 +1,6 @@
+[
+  "docker",
+  "cp",
+  "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb:/tmp/rrm-f00-m02-r7-20261129T010424Z/telemetry.jsonl",
+  "/root/AirStack/RRM/evidence/F00-SIL-M02-R7/telemetry.jsonl"
+]

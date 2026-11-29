@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-29T01:07:13.858546+00:00",
+  "baseline": "544023b517ed708d68725e95c4014b96c1d3e212",
+  "checks": {
+    "baseline_and1871_protected_paths": "PASS",
+    "all_history_corrected_source_tests_supervisor_defaults_unchanged": "PASS",
+    "seven_untracked_files_preserved": "PASS",
+    "29_original_fields_and_criteria_no_PASS_FAIL": "PASS",
+    "one_exact_corrected_source_attempt_clean_termination_partial_bytes": "PASS",
+    "unchanged_evaluator_blocked_no_fabricated_telemetry": "PASS"
+  },
+  "scope": "Static preservation/source/evidence checks only, no runtime retry",
+  "observation_attempts": 1,
+  "stored_messages": 0,
+  "requirement_PASS": 0,
+  "requirement_FAIL": 0
+}

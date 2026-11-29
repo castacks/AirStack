@@ -1,0 +1,37 @@
+# M02-R7 — corrected observer executed once; identity metadata unavailable
+
+2026-11-29 UTC; ore_proj; parent `544023b517ed708d68725e95c4014b96c1d3e212`. **One independently released observation attempted; child exit1, cleanup PASS, no retry.** Recorder retained1976 bytes, capture_start/observer_identity only,0 telemetry messages. No SIL or original requirement acceptance result is established. Raw evidence, exact commands/source, times/exits/hashes under `../../evidence/F00-SIL-M02-R7/`.
+
+## Scoped preflight and release
+
+PD current M02-R7 release explicitly authorizes one8s/4MiB read-only corrected observation and confirms available OSMO cancellation access. Workflow airstack-live-replan-ore-proj-one-gpu-4/task workspace remains PD-designated; direct hostname bd3136cd8e5e432f-f0ef8a08b1784733 matches. Two bounded read-only metadata operations freshly verify exact robot389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb/Isaac8567ddc1faa98d76b919b25b492b62eac8085f3563c2896b19a0b75289993524 running/unpaused/not restarting, images/network identity; selected MAVROS66505/native66506/Isaac38162/PX4 SITL67413 continue running. MAVROS launch input still udp://:14541@172.31.0.200:14581, domain1/robot_1/Jazzy, selected PX4 SITL executable/instance1. Selected process descriptors show no known physical-FC transport; no new device or broad network investigation. This supports selected simulation target scope, not universal privileged-device/network isolation or a new OSMO API attestation. Prior physical/external exposure limitations remain unchanged; Foxglove is PD-intended visualization, not inferred unauthorized from its presence.
+
+Exact observer/supervisor/writer hashes match R6 tested artifacts. Fresh R7 run/config/output, approved limit8s/4MiB and one attempt are recorded in observation.config.json and release-review.json. The source is injected as a diagnostic child via unchanged12s supervisor inside exact robot container; no operational installation/deployment. Prepared source contains corrected callback_metadata and its exact hash matches the supervisor's child_source_sha256. Supervisor/outer transport still use bounded owned-child cleanup and16s timeout. PD alone can cancel the exact workflow if required; no cancellation executed/tested or immediate-disarm guarantee inferred. Default example and all operational F00 sources untouched.
+
+## Actual attempt, termination and harvest
+
+The first callback reached the corrected metadata normalizer and raised **ValueError: PUBLISHER_GID_MISSING**. In that code this means expected publisher_gid was missing or None. Full info keys/representation, triggering topic and message contents were not retained. Do not assert more than the traceback establishes. The former dict attribute-access exception did not recur; the new explicit missing-identity branch ended capture before message writing.
+
+Observer child exit1; transport/supervisor exit0; supervisor elapsed0.535956691019237s. Cleanup PASS, child_reaped/proc_absent/owned_group_absent true, no timeout/overflow or diagnostic signals. No SUT process signalled. This duration is parent/child execution time, not a completed8s observation. Exact UTC transport window and recorder wall/steady receipts in command/summary records; recorder first-to-last span covers initialization only.
+
+After independently positive cleanup verification, one bounded copy of the exact diagnostic telemetry.jsonl preserved partial evidence:1976 bytes/2 initialization records/0 message records. No observation_end/graph record. No directory recursion, runtime cleanup/deletion, additional client or repeat. Partial-file harvest preserves the failure even though child exited nonzero. No further live inspection followed.
+
+The unchanged offline evaluator returns BLOCKED: nonzero child, incomplete capture, missing graph and all critical telemetry. Its combined CLIENT_EXIT_OR_CLEANUP_UNVERIFIED flag is caused by child1; supervisor evidence positively verifies cleanup and must not be misreported as an unverified termination.
+
+## SIL and requirement findings
+
+| Test | Observed evidence | Assessment / next needed evidence |
+|---|---|---|
+| SIL-02 interfaces | Current container/process/MAVROS input identity and one actual callback exception; no R7 topic/service graph or message saved | NOT TESTED in R7 for connectivity/functional behavior. R5 partial type discovery remains historical only; no MAVROS connected value measured |
+| SIL-03 clocks/sensors | No /clock, sensor header, odometry timestamp or TF transform stored | NOT TESTED. Prior1s missing /clock/raw-lidar publisher discovery remains unconfirmed, not a diagnosed F00 defect. Independent truth/calibration/time-domain association still missing |
+| SIL-04 safety | No armed/landed/guard/task/monitor/motion record saved | NOT TESTED. Cannot infer grounded/disarmed/readiness/fail-closed F00 state from selected SITL or diagnostic exit |
+| Recording/tool health | Explicit metadata validation rejected absent identity, clean diagnostic reaping and partial capture retained | Tooling evidence failure, not F00 guard failure or original requirement FAIL. REC-01/zero-loss and complete window requirements not closed |
+|29 original mappings | Original fields/criteria preserved in M02R7_REQUIREMENT_ASSESSMENT.csv with R7 support/limitations |28 NOT TESTED, survey MAP-027 OUT_OF_SCOPE,0 PASS/FAIL. No system qualification or new F00 defect |
+
+## M02R7-VT01 and exact next executable test
+
+R6 fixed dictionary/object access and intentionally made missing/unusable GID fatal; this runtime reached that tested fatal branch. The remaining integration problem is the observer's required per-callback publisher-identity contract versus the runtime's available metadata, not failure of native F00 software. R6 never claimed live schema completeness and its tests already cover missing identity. No new code patch is applied under R7, no old test/evidence rewritten and no automatic retry.
+
+Smallest next engineering work: establish metadata-field availability from the installed rclpy binding/schema or a separately authorized narrowly bounded metadata-keys-only diagnostic. Do not recover full message content or send control requests just to generate evidence. Then review a minimal RRM correction that either records explicitly unavailable callback GID (null/status, no invented value) while preserving available source/receive stamps, or uses a separately evidenced endpoint association with its provenance/ambiguity explicitly marked. Do not silently replace a callback identity with a discovered GID or declare unknown attribution verified. Add dictionary-without-GID/object/malformed/ambiguous-identity and safety/output/cleanup regressions. This contract change requires review before use; R7 does not authorize a schema probe, patch or further runtime attempt.
+
+The next complete SIL test remains exactly one separately released corrected8s/4MiB existing-SUT observation after that metadata contract correction and current target/intervention checks. No simulation restart or parameter/control stimulus is needed/proposed to address the tool failure. M01-SF01 and startup ordering stay OPEN, native10s/experimental180s and frozen/source-build/truth/REC-01/independent qualification limits unchanged. All protected/history and seven untracked files preserved. Stop after local results commit for PD review; no push or flight authority.

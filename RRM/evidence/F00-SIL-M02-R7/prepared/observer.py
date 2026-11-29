@@ -1,0 +1,222 @@
+import sys,types
+m=types.ModuleType("capture")
+sys.modules["capture"]=m
+exec('"""Bounded startup records. No ROS, process signalling, or vehicle APIs."""\nimport base64\nimport json\nimport os\nfrom pathlib import Path\nimport time\n\n\nclass Records:\n    def __init__(self, path, limit=64*1024*1024):\n        self.file=Path(path).open(\'xb\')\n        self.limit=limit\n        self.count=self.bytes=0\n        self.put(\'capture_start\',dict(limit_bytes=limit))\n\n    def put(self,kind,data):\n        row=dict(sequence=self.count,receipt_wall_ns=time.time_ns(),receipt_monotonic_ns=time.monotonic_ns(),kind=kind,data=data)\n        raw=(json.dumps(row,allow_nan=False,separators=(\',\',\':\'))+\'\\n\').encode()\n        if len(raw)>131072 or self.bytes+len(raw)>self.limit:\n            raise ValueError(\'CAPTURE_BYTE_LIMIT\')\n        self.file.write(raw);self.file.flush()\n        self.count+=1;self.bytes+=len(raw)\n\n    def close(self):\n        self.file.flush();os.fsync(self.file.fileno());self.file.close()\n\n\ndef marker(path,data):\n    with Path(path).open(\'x\') as file:\n        json.dump(data,file,allow_nan=False);file.flush();os.fsync(file.fileno())\n\n\ndef process_event(writer,kind,event):\n    action=event.action\n    detail=getattr(action,\'process_details\',{})\n    data=dict(pid=getattr(event,\'pid\',None),name=getattr(event,\'process_name\',None),\n              cmd=[str(x) for x in detail.get(\'cmd\',[])],returncode=getattr(event,\'returncode\',None))\n    if kind==\'process_io\':\n        data.update(stream=\'stdout\' if event.from_stdout else \'stderr\' if event.from_stderr else \'stdin\',raw_base64=base64.b64encode(event.text).decode())\n    writer.put(kind,data)\n',m.__dict__)
+CONFIG={'workflow_path': 'RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml', 'released': True, 'simulation_only_confirmed': True, 'run_id': 'airstack-live-replan-ore-proj-one-gpu-4:M02-R7-20261129T010424Z', 'operator': 'Program Director (PD), current availability confirmed by M02-R7 release', 'stop_procedure': 'PD confirms current availability and OSMO cancellation access for workflow airstack-live-replan-ore-proj-one-gpu-4. Codex stops only its owned diagnostic via unchanged12s supervisor. No workflow stop executed/tested; no disarm guarantee.', 'robot_container_id': '389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb', 'duration_s': 8, 'limit_bytes': 4194304, 'output': '/tmp/rrm-f00-m02-r7-20261129T010424Z', 'sensors': {'/robot_1/sensors/ouster/point_cloud_raw': 'sensor_msgs/msg/PointCloud2', '/robot_1/sensors/front_stereo/left/image_rect': 'sensor_msgs/msg/Image'}, 'tf_topics': ['/tf', '/tf_static'], 'source_configuration': 'CFG-F00-M02-OBS-01 existing unchanged SUT; corrected RRM observer from544023b517ed708d68725e95c4014b96c1d3e212', 'sensor_binding_status': 'Same approved exact sensor/TF selection as R5/R6; prior bounded endpoint discoveries retained. Missing clock/raw-lidar publisher remains an observation gap, not confirmed defect. No scope expansion.', 'workflow_id': 'airstack-live-replan-ore-proj-one-gpu-4', 'task': 'workspace', 'workspace_hostname': 'bd3136cd8e5e432f-f0ef8a08b1784733', 'repeat_release_status': 'PD RELEASE M02-R7: one corrected8s/4MiB read-only observation only; no retry', 'simulation_scope': 'Selected running MAVROS->Isaac/PX4 SITL target freshly checked, no known physical-FC device descriptor in selected processes; broad privileged/network isolation is not asserted.'}
+"""Exact-topic F00 observation child. Prepared by f00_sil_session; never launches SUT.
+
+Records is the unchanged M04B-1 byte-limited writer, injected by the preparer.
+ROS imports occur only after explicit target/release checks. No control clients.
+"""
+import math
+import os
+import time
+
+PREFIX = '/robot_1/'
+TOPICS = {
+    PREFIX+'interface/mavros/state': 'mavros_msgs/msg/State',
+    PREFIX+'interface/mavros/extended_state': 'mavros_msgs/msg/ExtendedState',
+    PREFIX+'interface/mavros/local_position/odom': 'nav_msgs/msg/Odometry',
+    PREFIX+'odometry_conversion/odometry': 'nav_msgs/msg/Odometry',
+    PREFIX+'interface/actuation_ready': 'std_msgs/msg/Bool',
+    PREFIX+'interface/actuation_status': 'std_msgs/msg/String',
+    '/clock': 'rosgraph_msgs/msg/Clock',
+}
+TOPICS.update({PREFIX+'tasks/'+a+'/_action/status': 'action_msgs/msg/GoalStatusArray'
+               for a in ('takeoff', 'land', 'fixed_trajectory', 'navigate', 'exploration')})
+TOPICS.update({PREFIX+'behavior/drone_safety_monitor/'+t: 'std_msgs/msg/'+k
+               for t, k in [('state_estimate_timed_out', 'Bool'), ('state_health_reason', 'String'),
+                             ('pause_escalation_required', 'Bool'), ('pause_intervention_status', 'String')]})
+SERVICES = {PREFIX+'interface/robot_command': 'airstack_msgs/srv/RobotCommand',
+            PREFIX+'trajectory_controller/set_trajectory_mode': 'airstack_msgs/srv/TrajectoryMode'}
+SENSOR_TYPES = {'sensor_msgs/msg/'+s for s in ('Image', 'PointCloud2', 'Imu', 'NavSatFix')}
+
+
+def validate(config):
+    if config.get('released') is not True or config.get('simulation_only_confirmed') is not True:
+        raise ValueError('PD_RELEASE_AND_SIMULATION_EXCLUSION_REQUIRED')
+    for key in ('run_id', 'operator', 'stop_procedure', 'robot_container_id'):
+        if not isinstance(config.get(key), str) or not config[key].strip():
+            raise ValueError('TARGET_BINDING_REQUIRED:'+key)
+    if os.environ.get('ROS_DOMAIN_ID') != '1' or os.environ.get('ROBOT_NAME') != 'robot_1':
+        raise ValueError('TARGET_DOMAIN_OR_NAMESPACE')
+    if config.get('duration_s') != 8 or config.get('limit_bytes') != 4194304:
+        raise ValueError('FIXED_OBSERVATION_BOUNDS')
+    if len(config.get('sensors', {})) > 4:
+        raise ValueError('SENSOR_BOUND')
+    for topic, kind in config.get('sensors', {}).items():
+        if not topic.startswith(PREFIX+'sensors/') or kind not in SENSOR_TYPES:
+            raise ValueError('SENSOR_BINDING')
+    if set(config.get('tf_topics', [])) - {'/tf', '/tf_static'}:
+        raise ValueError('TF_BINDING')
+
+
+def payload(message, kind, convert):
+    if kind in SENSOR_TYPES:
+        return {'header': convert(message.header), 'retention': 'HEADER_ONLY'}
+    if kind == 'tf2_msgs/msg/TFMessage':
+        if len(message.transforms) > 64:
+            raise ValueError('TF_CALLBACK_BOUND')
+    return convert(message)
+
+
+def callback_metadata(info):
+    """Normalize ROS metadata without inventing identity or optional timestamps.
+
+    Jazzy may supply a dict; other clients/fixtures supply an attribute object.
+    A missing/unusable GID fails evidence capture, never becomes a made-up ID.
+    Bounds validate the representation only, not authenticity of the publisher.
+    """
+    def field(name):
+        return info.get(name) if isinstance(info, dict) else getattr(info, name, None)
+
+    gid = field('publisher_gid')
+    if gid is None:
+        raise ValueError('PUBLISHER_GID_MISSING')
+    if not isinstance(gid, (bytes, bytearray, memoryview, list, tuple)):
+        raise ValueError('PUBLISHER_GID_MALFORMED')
+    if not 0 < len(gid) <= 64:
+        raise ValueError('PUBLISHER_GID_MALFORMED')
+    if isinstance(gid, (list, tuple)) and any(type(v) is not int or not 0 <= v <= 255 for v in gid):
+        raise ValueError('PUBLISHER_GID_MALFORMED')
+    try:
+        raw_gid = bytes(gid)
+    except (ValueError, TypeError):
+        raise ValueError('PUBLISHER_GID_MALFORMED') from None
+    if not 0 < len(raw_gid) <= 64 or not any(raw_gid):
+        raise ValueError('PUBLISHER_GID_MALFORMED')
+    result = {'publisher_gid_hex': raw_gid.hex(), 'metadata_unavailable': []}
+    for field_name, output_name in (('source_timestamp', 'middleware_source_ns'),
+                                    ('received_timestamp', 'middleware_received_ns')):
+        value = field(field_name)
+        if value is not None and (type(value) is not int or not -(2**63) <= value < 2**63):
+            raise ValueError('CALLBACK_TIMESTAMP_MALFORMED:'+field_name)
+        result[output_name] = value
+        if value is None:
+            result['metadata_unavailable'].append(field_name)
+    return result
+
+
+def unsafe(topic, data, initial):
+    if topic.endswith('/mavros/state') and (data['armed'] or not data['connected']):
+        return 'ARMED_OR_DISCONNECTED'
+    if topic.endswith('/extended_state') and data['landed_state'] != 1:
+        return 'NOT_ON_GROUND'
+    if topic.endswith('/state_estimate_timed_out') or topic.endswith('/pause_escalation_required'):
+        if data['data']:
+            return 'SAFETY_FAULT_INDICATOR'
+    if topic.endswith('/_action/status') and any(s['status'] in (1, 2, 3) for s in data['status_list']):
+        return 'ACTIVE_OR_PENDING_GOAL'
+    if topic.endswith('/odometry') or topic.endswith('/local_position/odom'):
+        xyz = data['pose']['pose']['position']
+        velocity = data['twist']['twist']['linear']
+        if not all(math.isfinite(v) for v in (*xyz.values(), *velocity.values())):
+            return 'NONFINITE_ODOMETRY'
+        initial.setdefault(topic, xyz)
+        if xyz != initial[topic] or any(v != 0 for v in velocity.values()):
+            return 'MOTION_UNRESOLVED'
+    return None
+
+
+def graph(node, topics):
+    result = {}; nodes = {('trajectory_control_node', '/robot_1/trajectory_controller'),
+                          ('robot_interface', '/robot_1/interface')}; total = 0
+    for topic, expected in topics.items():
+        endpoints = node.get_publishers_info_by_topic(topic)
+        total += len(endpoints)
+        if len(endpoints) > 8 or total > 64:
+            raise ValueError('ENDPOINT_BOUND')
+        result[topic] = []
+        for ep in endpoints:
+            if ep.topic_type != expected:
+                raise ValueError('TOPIC_TYPE_CONFLICT:'+topic)
+            nodes.add((ep.node_name, ep.node_namespace))
+            result[topic].append(dict(node_name=ep.node_name, node_namespace=ep.node_namespace,
+                type=ep.topic_type, gid=bytes(ep.endpoint_gid).hex()))
+    if len(nodes) > 16:
+        raise ValueError('NODE_BOUND')
+    services = {}
+    for name, namespace in sorted(nodes):
+        for service, types in node.get_service_names_and_types_by_node(name, namespace):
+            if service in SERVICES:
+                services[service] = types
+                if types != [SERVICES[service]]:
+                    raise ValueError('SERVICE_TYPE_CONFLICT:'+service)
+    return {'publishers': result, 'services': services,
+            'authority': 'UNVERIFIED; endpoint discovery/status silence is not exclusivity'}
+
+
+def observe(config):
+    validate(config)
+    # These imports are deliberately below the default-deny validation.
+    import rclpy
+    from rclpy.qos import (QoSProfile, ReliabilityPolicy, DurabilityPolicy,
+                           qos_profile_sensor_data)
+    from rosidl_runtime_py.utilities import get_message
+    from rosidl_runtime_py.convert import message_to_ordereddict
+    from capture import Records
+    from pathlib import Path
+
+    output = Path(config['output'])
+    output.mkdir(exist_ok=False)  # unique diagnostic output only; never overwrite
+    writer = Records(output/'telemetry.jsonl', config['limit_bytes'])
+    node = None; initialized = False; stop = []; counts = {}; initial = {}; edges = set()
+    start = time.monotonic(); subscriptions = []
+    try:
+        rclpy.init(args=[]); initialized = True
+        node = rclpy.create_node('rrm_f00_sil_observer', enable_rosout=False,
+                                  start_parameter_services=False, use_global_arguments=False)
+        topics = dict(TOPICS, **config.get('sensors', {}))
+        topics.update({t: 'tf2_msgs/msg/TFMessage' for t in config.get('tf_topics', [])})
+        writer.put('observer_identity', config)
+        def receive(topic, kind):
+            def callback(message, info):
+                try:
+                    data = payload(message, kind, message_to_ordereddict)
+                    if kind == 'tf2_msgs/msg/TFMessage':
+                        for transform in data['transforms']:
+                            edges.add((transform['header']['frame_id'], transform['child_frame_id']))
+                        if len(edges) > 32:
+                            raise ValueError('TF_EDGE_BOUND')
+                    writer.put('message', dict(topic=topic, type=kind, message=data,
+                        **callback_metadata(info)))
+                    counts[topic] = counts.get(topic, 0)+1
+                    reason = unsafe(topic, data, initial)
+                    if reason:
+                        stop.append(reason)
+                except Exception:
+                    stop.append('CALLBACK_OR_CAPTURE_FAILURE')
+                    raise
+            return callback
+        for topic, kind in topics.items():
+            qos = qos_profile_sensor_data
+            if kind == 'action_msgs/msg/GoalStatusArray' or topic == '/tf_static':
+                qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                                  durability=DurabilityPolicy.TRANSIENT_LOCAL)
+            subscriptions.append(node.create_subscription(get_message(kind), topic, receive(topic, kind), qos))
+        discovered = False
+        while time.monotonic()-start < config['duration_s'] and not stop:
+            rclpy.spin_once(node, timeout_sec=.025)
+            if not stop and not discovered and time.monotonic()-start >= .5:
+                writer.put('graph', graph(node, topics)); discovered = True
+        writer.put('observation_end', dict(counts=counts, stop_reasons=stop,
+            elapsed_s=time.monotonic()-start, discovery_complete=discovered,
+            truth='NOT_OBSERVED', requirement_acceptance='NOT_ESTABLISHED'))
+        return 10 if stop else 0
+    except Exception:
+        # Failure remains a nonzero child exit even when disk is full.
+        raise
+    finally:
+        try:
+            if node is not None:
+                node.destroy_node()
+        finally:
+            try:
+                if initialized:
+                    rclpy.shutdown()
+            finally:
+                writer.close()
+
+
+if __name__ == '__main__':
+    raise SystemExit(observe(globals().get('CONFIG', {})))

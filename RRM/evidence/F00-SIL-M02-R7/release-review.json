@@ -1,0 +1,28 @@
+{
+  "reviewed_utc": "2026-11-29T01:04:24.956402+00:00",
+  "starting_commit": "544023b517ed708d68725e95c4014b96c1d3e212",
+  "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "workflow_binding": "PD verified designation plus fresh matching host/container/process continuity; no OSMO API attestation",
+  "target_and_selected_SITL": "PASS",
+  "physical_scope": "Selected known SITL path; no known physical-FC in checked process descriptors; universal isolation not claimed",
+  "observer_sha256": "6891fdbf8d9ec7fc405f4001596d772c55942352ade2d5d4b3d0638a5de9aa2a",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "records_source_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "prepared_source_sha256": "7f137647eb2507209286176d987e98722dfb21629a881fc6cc256f80157ec2e3",
+  "request_sha256": "5df76e9de4f4b450ba5783cdcef3f7bf2401dfcd1710dc8c5654fe8ff3d276ce",
+  "corrected_observer_in_prepared_source": true,
+  "PD_release": "M02-R7 current user release; available with workflow cancellation access",
+  "limits": {
+    "observation_s": 8,
+    "telemetry_bytes": 4194304,
+    "supervisor_deadline_s": 12,
+    "transport_s": 16,
+    "session_s": 20
+  },
+  "intervention": "PD only, workflow cancellation; not executed/tested; diagnostic cleanup separately owned",
+  "entry_scope": "Admission includes initial current-state acquisition after non-state checks; unsafe callback will stop before later discovery",
+  "evidence": "Unique diagnostic output, byte-limited writer, bounded harvest after verified child cleanup; existing diagnostics/historical files untouched",
+  "verdict": "ADMITTED exactly one attempt; no control/parameters/retry/lifecycle actions"
+}
