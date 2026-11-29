@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-11-29T20:06:53.401048+00:00",
+  "rows_preserved": 29,
+  "admission": "FAIL_READY_FALSE",
+  "readback_type": 3,
+  "readback_value": 1.0,
+  "owned_diagnostic_cleanup": "ALL_PASS",
+  "operational_changes": 0,
+  "deployments": 0,
+  "restarts": 0,
+  "parameter_writes": 0,
+  "control_calls": 0,
+  "capture_requests": 0,
+  "recorder_retries": 0,
+  "roadmap_preserved": true
+}

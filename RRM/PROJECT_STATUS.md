@@ -1,3 +1,7 @@
+# M02-R32 current checkpoint
+
+2026-11-29: fresh admission failed before recorderdeployment/restart:readyfalse/READBACK_UNVERIFIED despite externaltyped1.0 and connected/disarmed/ON_GROUND/monitorhealthy.29callbacks/1.218s. No truth acquisition or R14stationarity verdict; NOTQUALIFIED for this objective. No operational changes/rollback needed; no retry.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R32_HANDOFF.md. Earlier snapshots historical.
+
 # M02-R31 current checkpoint
 
 2026-11-29: current READY/healthy/connected-disarmed-ON_GROUND; exactGetthrust_scalingdouble1.0 within250ms, same native/MAVROSprocesses. R30READBACK_UNVERIFIED was nonterminal readback-validity/freshness loss; exact internal failure subtype unlogged. No repair justified now. OldSITLzombiesnonexecuting/0FDs/parentalive; activeinstance distinct.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R31_HANDOFF.md. Earlier snapshots historical.

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "query",
+    "airstack-live-replan-ore-proj-one-gpu-5",
+    "--verbose",
+    "--format-type",
+    "json"
+  ],
+  "config_directory": "/osmo/login/config",
+  "started_utc": "2026-11-29T20:05:17.100812+00:00",
+  "finished_utc": "2026-11-29T20:05:18.768819+00:00",
+  "exit_code": 0,
+  "timeout_s": 20,
+  "stdout_bytes": 3040,
+  "stderr_bytes": 0,
+  "stdout_sha256": "5724058be606c7c13af0aa4f6af7690a0cc5da9c491ff2922eee4de38fa7529c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "R32 bounded current admission diagnosis, read-only GetParameters where present; no recorder/control activation"
+}

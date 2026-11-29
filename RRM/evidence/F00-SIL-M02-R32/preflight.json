@@ -1,0 +1,11 @@
+{
+  "result": "PASS_SELECTED_SIMULATION_CHAIN",
+  "guard_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "source_hashes": "MATCH_R20",
+  "robot_id": "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+  "native_pid": 72465,
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "recording_admission": "FAIL_READY_FALSE_READBACK_UNVERIFIED",
+  "typed_parameter": "PARAMETER_DOUBLE1.0",
+  "capture_allowed": false
+}

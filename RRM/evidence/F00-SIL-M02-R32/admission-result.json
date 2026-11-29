@@ -1,0 +1,16 @@
+{
+  "guard_status": "READBACK_UNVERIFIED",
+  "ready": false,
+  "snapshot_elapsed_s": 1.2178453591186553,
+  "callbacks": 29,
+  "exact_parameter_type": 3,
+  "exact_parameter_value": 1.0,
+  "get_response_s": 0.015864662,
+  "admission": "FAILED_BEFORE_DEPLOYMENT",
+  "deployment_changes": 0,
+  "simulator_restarts": 0,
+  "capture_requests": 0,
+  "truth_journals": 0,
+  "qualification": "NOT_QUALIFIED_FOR_STATIONARY_TRUTH",
+  "rollback": "NOT_REQUIRED_NO_CHANGES"
+}
