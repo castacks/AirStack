@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_sil_session.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T01:10:47.833992+00:00",
+  "finished_utc": "2026-11-29T01:10:48.224988+00:00",
+  "exit_code": 0,
+  "parent_commit": "b18791b9ad942093979269b34bcf7d0a35cf2bcc",
+  "source_sha256": {
+    "RRM/scripts/f00_sil_observer.py": "24914c6bc5f61e3ff3b4d0da22c85d9b23af6c892122c8b014c80e5752c4bd95",
+    "RRM/scripts/f00_sil_session.py": "2fe3ebc432bbb047edb19a64467dbde0bf30ceff44fcb442254764a3c184f2e8",
+    "RRM/scripts/m02a_owned_client.py": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+    "RRM/tests/test_f00_sil_session.py": "35b2ce338503f94c441e97c3ddcc15e2d96d2a1a12c371e511350c6d590ec09f"
+  },
+  "scope": "Fake messages/handles and own disposable Python processes only; no live ROS or observation retry"
+}

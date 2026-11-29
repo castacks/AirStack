@@ -1,0 +1,14 @@
+{
+  "prepared_utc": "2026-11-29T01:12:03.113039+00:00",
+  "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R8-repeat-20261129T011203Z",
+  "source_parent": "b18791b9ad942093979269b34bcf7d0a35cf2bcc",
+  "corrected_observer_sha256": "24914c6bc5f61e3ff3b4d0da22c85d9b23af6c892122c8b014c80e5752c4bd95",
+  "request_sha256": "d1587f3f03f94d41caafba0f6b78cf0693ea7c003e503970684c7a260bf21540",
+  "packaged_child_source_sha256": "53e737c4f2930989e5fb6d1a130a3ca974f24e0fdd7c1a3aa15ad96c44f04a2f",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "writer_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "default_denial": "PASS before rclpy import/output creation",
+  "authorization": "NOT GRANTED; separate PD release and current intervention/target check needed",
+  "runtime_executions_R8": 0,
+  "final_binding": "Approved final config changes source/request hashes; regenerate and match actual supervisor child_source_sha256 to final manifest. Do not reuse R7 release."
+}

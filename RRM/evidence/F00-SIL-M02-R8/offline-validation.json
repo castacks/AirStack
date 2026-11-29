@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-11-29T01:13:11.979174+00:00",
+  "starting_commit": "b18791b9ad942093979269b34bcf7d0a35cf2bcc",
+  "checks": {
+    "baseline_branch_and1871_protected_files": "PASS",
+    "all_R5_R7_other_history_supervisor_preparer_default_unchanged": "PASS",
+    "29_original_mappings_and7_untracked_files_preserved": "PASS",
+    "only_optional_metadata_helper_changed_payload_safety_release_cleanup_intact": "PASS",
+    "35_offline_tests_exact_source_hashes": "PASS",
+    "installed_executor_extract_exact_contract_provenance_explicit": "PASS",
+    "fresh_corrected_package_hashes_denied_no_live_repeat": "PASS"
+  },
+  "tests": 35,
+  "live_ROS_observations_R8": 0,
+  "requirement_PASS": 0,
+  "requirement_FAIL": 0,
+  "repeat_readiness": "READY FOR SEPARATE PD RELEASE REVIEW; not executed or authorized"
+}

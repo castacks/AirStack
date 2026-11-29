@@ -98,23 +98,75 @@ class Integration(unittest.TestCase):
         self.assertEqual(value['middleware_received_ns'], 0)
         self.assertEqual(value['metadata_unavailable'], ['source_timestamp'])
 
-    def test_publisher_identity_missing_or_malformed(self):
-        for name, info in [('missing_dict', {}), ('missing_object', SimpleNamespace()),
-                           ('none', {'publisher_gid': None})]:
-            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'PUBLISHER_GID_MISSING'):
-                self.run_observer(config(self.root/name),
+    def test_publisher_identity_missing_or_malformed_does_not_block_recording(self):
+        cases = [('missing_dict', {}, 'missing_or_null'),
+                 ('missing_object', SimpleNamespace(), 'missing_or_null'),
+                 ('none', {'publisher_gid': None}, 'missing_or_null')]
+        for n, gid in enumerate(('string', 24, True, [], b'', [0]*24, [-1], [256], [True], [1.5], [1]*65, object())):
+            reason = 'empty' if isinstance(gid, (list, bytes)) and len(gid) == 0 else 'all_zero' if n == 5 else 'malformed'
+            cases.append(('malformed_'+str(n), {'publisher_gid': gid}, reason))
+        for name, info, reason in cases:
+            with self.subTest(name=name):
+                rc, rows, _ = self.run_observer(config(self.root/name),
                     [('/robot_1/interface/mavros/state', {'connected': True, 'armed': False})], metadata=info)
-            rows = [json.loads(line) for line in (self.root/name/'telemetry.jsonl').read_text().splitlines()]
-            self.assertEqual([r['kind'] for r in rows], ['capture_start', 'observer_identity'])
-        for gid in ('string', 24, True, [], b'', [0]*24, [-1], [256], [True], [1.5], [1]*65, object()):
-            with self.subTest(gid=gid), self.assertRaisesRegex(ValueError, 'PUBLISHER_GID_MALFORMED'):
-                observer.callback_metadata({'publisher_gid': gid})
+                self.assertEqual(rc, 0)
+                data = next(r['data'] for r in rows if r['kind'] == 'message')
+                self.assertIsNone(data['publisher_gid_hex'])
+                self.assertEqual(data['publisher_gid_status'], 'UNAVAILABLE')
+                self.assertEqual(data['publisher_gid_reason'], reason)
+                self.assertIn('publisher_gid', data['metadata_unavailable'])
+                self.assertEqual(rows[-1]['kind'], 'observation_end')
 
-    def test_malformed_optional_timestamps_fail_explicitly(self):
+    def test_malformed_optional_timestamps_explicit_without_capture_failure(self):
         for field in ('source_timestamp', 'received_timestamp'):
             for value in ('123', True, 1.5, 2**63):
-                with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, 'CALLBACK_TIMESTAMP_MALFORMED'):
-                    observer.callback_metadata({'publisher_gid': [1], field: value})
+                with self.subTest(field=field, value=value):
+                    data = observer.callback_metadata({'publisher_gid': [1], field: value})
+                    output = 'middleware_source_ns' if field == 'source_timestamp' else 'middleware_received_ns'
+                    self.assertIsNone(data[output])
+                    self.assertEqual(data['metadata_issues'][field], 'malformed')
+        rc, rows, _ = self.run_observer(config(self.root/'bad-stamp'),
+            [('/robot_1/interface/actuation_status', {'data': 'fixture'})],
+            metadata={'source_timestamp': 'bad', 'received_timestamp': 456})
+        self.assertEqual(rc, 0)
+        data = next(r['data'] for r in rows if r['kind'] == 'message')
+        self.assertIsNone(data['middleware_source_ns'])
+        self.assertEqual(data['middleware_received_ns'], 456)
+
+    def test_jazzy_contract_dictionary_without_gid_records_valid_message(self):
+        metadata = {'source_timestamp': 123, 'received_timestamp': 456,
+                    'publication_sequence_number': None, 'reception_sequence_number': 7}
+        rc, rows, _ = self.run_observer(config(self.root/'jazzy-contract'),
+            [('/robot_1/interface/mavros/state', {'connected': True, 'armed': False})], metadata=metadata)
+        self.assertEqual(rc, 0)
+        data = next(r['data'] for r in rows if r['kind'] == 'message')
+        self.assertIsNone(data['publisher_gid_hex'])
+        self.assertEqual(data['publisher_gid_reason'], 'missing_or_null')
+        self.assertEqual(data['middleware_source_ns'], 123)
+        self.assertEqual(data['middleware_received_ns'], 456)
+        self.assertEqual(data['message'], {'connected': True, 'armed': False})
+
+    def test_missing_gid_still_stops_on_unsafe_state_and_payload_errors(self):
+        for name, topic, message in [('armed', '/robot_1/interface/mavros/state', {'connected': True, 'armed': True}),
+                ('airborne', '/robot_1/interface/mavros/extended_state', {'landed_state': 2}),
+                ('safety', '/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out', {'data': True}),
+                ('goal', '/robot_1/tasks/takeoff/_action/status', {'status_list': [{'status': 1}]})]:
+            with self.subTest(name=name):
+                rc, rows, node = self.run_observer(config(self.root/name), [(topic, message)], metadata={})
+                self.assertEqual(rc, 10)
+                self.assertEqual(node.queries, [])
+                self.assertTrue(rows[-1]['data']['stop_reasons'])
+        with self.assertRaises(KeyError):
+            self.run_observer(config(self.root/'malformed-state'),
+                [('/robot_1/interface/mavros/state', {'connected': True})], metadata={})
+        with self.assertRaises(ValueError):
+            self.run_observer(config(self.root/'bad-payload-number'),
+                [('/robot_1/interface/actuation_status', {'data': float('nan')})], metadata={})
+
+    def test_missing_gid_retains_output_bound(self):
+        with self.assertRaisesRegex(ValueError, 'CAPTURE_BYTE_LIMIT'):
+            self.run_observer(config(self.root/'missing-gid-overflow'),
+                [('/robot_1/interface/actuation_status', {'data': 'x'*140000})], metadata={})
 
     def test_dictionary_metadata_preserves_stop_and_output_bound(self):
         metadata = {'publisher_gid': [1], 'source_timestamp': 123, 'received_timestamp': 456}

@@ -1,0 +1,38 @@
+{
+  "checked_utc": "2026-11-29T01:09:19.266187+00:00",
+  "installed_files": {
+    "/proc/37776/root/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/subscription.py": {
+      "sha256": "b21a0f4ef3bd60583b569d912ab60a20377ba7b0f3213af43d29403382630ef9",
+      "bytes": 6074
+    },
+    "/proc/37776/root/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py": {
+      "sha256": "c0c62cf17fa30fd62330e04bcb6bf8d8e032c202bc87f5a2c09ffbfe696ed429",
+      "bytes": 41007
+    },
+    "/proc/37776/root/opt/ros/jazzy/share/rclpy/package.xml": {
+      "sha256": "464abae67e62e0ed7e7640c32f9bf9778707757bc65bae033e76c1651c13c2df",
+      "bytes": 2590,
+      "reported_version": "7.1.13"
+    }
+  },
+  "official_binding": {
+    "url": "https://raw.githubusercontent.com/ros2/rclpy/7.1.13/rclpy/src/rclpy/subscription.cpp",
+    "fetch_start_utc": "2026-11-29T01:09:19.193392+00:00",
+    "http_status": 200,
+    "bytes": 10915,
+    "sha256": "1721f066d8953fc640e2807b12bfc6152737cbb238eaaab04b29e87ea2bc93f9",
+    "contract": "take_message returns (converted_message, dict); executor passes this tuple to two-argument callback",
+    "dictionary_fields": [
+      "source_timestamp",
+      "received_timestamp",
+      "publication_sequence_number",
+      "reception_sequence_number"
+    ],
+    "publisher_gid_in_return_dictionary": false,
+    "association": "Version tag matches installed package version; not a compiled-source attestation"
+  },
+  "R5_observed": "dict AttributeError on publisher_gid",
+  "R7_observed": "PUBLISHER_GID_MISSING means expected field absent/None; exact object/keys/values not retained",
+  "inference": "R5/R7 failures consistent with versioned binding contract; exact R7 timestamp/sequence values cannot be reconstructed",
+  "live_ROS_calls": 0
+}

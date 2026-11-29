@@ -1,0 +1,10 @@
+{
+  "path": "/proc/37776/root/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py",
+  "sha256": "c0c62cf17fa30fd62330e04bcb6bf8d8e032c202bc87f5a2c09ffbfe696ed429",
+  "function": "Executor._take_subscription",
+  "first_line": 475,
+  "last_line": 498,
+  "extraction": "AST source segment, dedented to a top-level function; body unchanged",
+  "copyright_license_header": "# Copyright 2017 Open Source Robotics Foundation, Inc.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n",
+  "scope": "Read installed source without import/runtime interaction; execute only with fake handle"
+}

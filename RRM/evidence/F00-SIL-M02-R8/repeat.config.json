@@ -1,0 +1,27 @@
+{
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "released": false,
+  "simulation_only_confirmed": false,
+  "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R8-repeat-20261129T011203Z",
+  "operator": "Program Director (PD); new repeat availability confirmation required",
+  "stop_procedure": null,
+  "robot_container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+  "duration_s": 8,
+  "limit_bytes": 4194304,
+  "output": "/tmp/rrm-f00-m02-r8-20261129T011203Z",
+  "sensors": {
+    "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+    "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+  },
+  "tf_topics": [
+    "/tf",
+    "/tf_static"
+  ],
+  "source_configuration": "CFG-F00-M02-OBS-01 selected existing SUT; corrected RRM optional metadata source recorded by exact hash",
+  "sensor_binding_status": "Prior exact sensor/TF selection unchanged. Prior clock/lidar absence remains limited discovery, not a confirmed defect; do not restart to create data.",
+  "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "workspace_hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "repeat_release_status": "NOT AUTHORIZED: R8 offline repair/preparation only; R7 release consumed",
+  "simulation_scope": "Prior selected SITL target evidence retained, no current target/state/physical-isolation claim in R8; revalidate for future PD release"
+}

@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-29 UTC; author Codex. M02-R7 one separately released corrected runtime observation attempted from baseline544023b517ed708d68725e95c4014b96c1d3e212 after current target/SITL and executed-source hash verification. Child1 on explicit PUBLISHER_GID_MISSING, cleanupPASS/reaped/proc/group absent, no retry.1976-byte partial recorder has2 initialization records/0 telemetry messages. R6 dictionary-access correction executed, but its required identity-field contract blocks capture. SIL-02/03/04 remain NOT TESTED from R7; no F00 defect/requirement PASS/FAIL. Protected/history/all29 and seven unrelated untracked files preserved.
+Status snapshot: 2026-11-29 UTC; author Codex. M02-R8 optional publisher metadata repair complete offline; parent b18791b9ad942093979269b34bcf7d0a35cf2bcc. Installed Jazzy executor/source version7.1.13 and matching official binding contract explain timestamp/sequence dictionary without publisher GID; exact R7 object values not recoverable. Observer now records unavailable GID as null/status/reason, preserves available timestamps and all payload/safety/bound/default-deny controls.35 offline tests PASS including extracted installed executor/fake handle. New unique denied package ready for separate PD release; no live ROS/runtime repeat. R5/R7 failed evidence, all29 mappings, protected/history and seven untracked files unchanged.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | Existing F00 implementation and its conditionally designated AirStack SUT; original frozen F00 remains CLOSED / FROZEN / QUALIFICATION BLOCKED; successor qualification and historical equivalence unestablished |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02 — R7 independently released corrected observation attempted; missing publisher metadata blocks capture, no complete SIL validation |
-| Current gate | Resolve per-callback publisher-identity availability/attribution contract; review minimal RRM missing-identity handling before any separately authorized runtime probe/repeat |
-| Last completed milestone | R6 offline repair544023b517ed708d68725e95c4014b96c1d3e212; containing R7 commit records one failed corrected observation, not system acceptance |
-| Last local commit (full SHA verified at snapshot preparation) | 544023b517ed708d68725e95c4014b96c1d3e212 (R7 parent; completion is containing commit) |
+| Current milestone | M02 — R8 optional-metadata correction offline-verified against installed executor/versioned binding contract; separate observation package READY FOR PD REVIEW, no runtime repeat authorized |
+| Current gate | Independent PD release, current intervention/target checks and final approved request/hash binding before one8s/4MiB repeat; R7 release consumed |
+| Last completed milestone | R7 failed corrected observation b18791b9ad942093979269b34bcf7d0a35cf2bcc; containing R8 commit repairs optional identity handling offline, not F00 runtime validation |
+| Last local commit (full SHA verified at snapshot preparation) | b18791b9ad942093979269b34bcf7d0a35cf2bcc (R8 parent; completion is containing commit) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,29 @@ Status snapshot: 2026-11-29 UTC; author Codex. M02-R7 one separately released co
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; R7 raw/processed evidence, assessment/traceability/handoff/status local commit only |
+| Remote synchronization | No push/fetch/remote changes; RRM observer/tests plus R8 contract/evidence/readiness/handoff/status local commit only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | R6 corrected normalizer executed with exact source match, reached explicit PUBLISHER_GID_MISSING before first message write; no patch or retry in R7 |
+| Current engineering activity | Optional GID/timestamp availability made explicit without blocking valid telemetry; installed executor fake-handle regression and observer/supervisor/session tests pass; no live ROS/SUT execution |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | CFG-F00-M02-OBS-01 identifies unchanged existing prospective SUT. Accepted M04A candidate is separate CFG-F00-M02-START-01, not deployed. Current preparation grants no protected change/build/start; experimental180s/native10s limits unchanged |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | R7 independently authorized one8s/4MiB read-only observation and current PD intervention availability. Attempt consumed; no subsequent ROS session, control, lifecycle/software changes or runtime retry authorized |
+| D5 — Engineering scope | R8 allows callback API inspection, RRM metadata repair/offline regressions and new observation preparation only. No R7 authorization reuse, live capture/probe/retry, control or lifecycle action |
 | Primary finding | Source starts MAVROS and native interface without readiness dependency. E1 PX4 birth21.62s after interface; heartbeat19.276162179s after deadline error. Native latch is intended fail-closed; E2 causality consistent but unproved. Proposed gate defers new interface construction under explicit budget |
-| Next action | Establish installed callback metadata schema/identity availability offline or through a separately released narrow metadata-only probe; review explicit unavailable/ambiguity-marked identity handling with regressions, then separately release same bounded SIL test |
-| Remaining approvals | New runtime probe/repeat and any further RRM correction need separate direction; no automatic retry, control/parameter/SUT change/restart/HIL/fault/flight authority |
-| Last update evidence | RRM/engineering/F00-SIL-M02-R7/; RRM/evidence/F00-SIL-M02-R7/; RRM/handoffs/F00_SIL_M02_R7_HANDOFF.md |
+| Next action | PD separately releases one8s/4MiB observation and confirms current intervention/target scope; generate final approved config/source hashes from tested optional-metadata observer, retain unknown identity explicitly |
+| Remaining approvals | Repeat NOT AUTHORIZED; final current target/intervention/release review required. No operational source change, control/parameter/restart/fault/HIL/flight authority |
+| Last update evidence | RRM/engineering/F00-SIL-M02-R8/; RRM/evidence/F00-SIL-M02-R8/; RRM/handoffs/F00_SIL_M02_R8_HANDOFF.md |
 
-## M02-R7 current runtime result — required GID unavailable
+## M02-R8 current callback contract and readiness
+
+Installed rclpy subscription setter chooses a two-argument callback; installed executor passes take_message tuple directly. Package version7.1.13 matches official binding source returning message plus dict of source_timestamp, received_timestamp, publication_sequence_number and reception_sequence_number, with no publisher_gid field. Actual installed Python hashes/extracted function and official source version/URL/hash/derived fields retained. Version match is not an authenticated compiled-source attestation. R5 observed dict; R7 detected absent/None expected GID but did not preserve full metadata/type/values, so exact R7 object cannot be reconstructed. Root cause is RRM's unjustified mandatory identity contract, not native F00 failure.
+
+Observer callback_metadata alone now returns valid supplied identity/timestamps or explicit null/availability/reasons for absent/empty/all-zero/malformed optional values. No invented identity, endpoint substitution or timestamp; payload/safety/state/serialization failures remain unmodified.27 observer/session +1 extracted-installed-executor/fake-handle +7 own-process supervisor tests PASS (35). Missing GID no longer prevents valid messages reaching bounded recorder, including dictionary timestamps/sequence shape; unsafe/malformed payload/byte-limit cases retain failure behavior. No actual rclpy participant/DDS/ROS/capture or runtime retry in R8.
+
+R5/R7 evidence immutable (R5child1/cleanupPASS/1879bytes/0messages; R7child1/cleanupPASS/1976bytes/0messages). No F00 requirement PASS/FAIL; prior partial discovery and missing clock/raw-lidar observations remain limited. All29 mappings/M01-SF01/startup/native10s/experimental180s/REC-01/frozen-source/truth/independent limits preserved. New unique package/default-denied config under evidence/F00-SIL-M02-R8; exact corrected observer/request/child/supervisor/writer hashes retained and denial checked before ROS import/output creation. Separate PD release/current intervention/target check required; R7 release consumed. Stop after local commit for review; no push.
+
+## Historical M02-R7 runtime result — required GID unavailable
 
 Current PD release and intervention availability independently admitted one corrected8s/4MiB observation. Fresh bounded metadata checks confirm exact existing host/robot/Isaac/process/MAVROS->PX4 SITL target continuity. Selected known simulation path evidence, not universal physical/device/network isolation; no broad containment re-investigation or OSMO credential/API query. Exact observer/supervisor/writer hashes match tested R6; prepared and supervisor-executed source hashes match. No operational deployment/source change.
 
