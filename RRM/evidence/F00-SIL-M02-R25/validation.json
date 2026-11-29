@@ -1,0 +1,13 @@
+{
+  "rows_preserved": 29,
+  "individual_assessments": 29,
+  "pass_count": 0,
+  "fail_count": 0,
+  "incomplete_blocked": 28,
+  "excluded": 1,
+  "all4_cleanup": "PASS",
+  "sampler_delta": "Task liveliness AUTOMATIC only; original predicates and limits unchanged",
+  "r24_callbacks": 196,
+  "r25_callbacks": 242,
+  "old_tracked_files_except_status": "UNCHANGED"
+}

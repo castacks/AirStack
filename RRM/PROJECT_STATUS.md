@@ -1,3 +1,7 @@
+# M02-R25 current checkpoint
+
+2026-11-29: individual29criterion review complete;0PASS/0FAIL/28INCOMPLETE-BLOCKED/1exclusion. New242callback explicit-task-liveliness safety sample8.023s:READY,connected/disarmed/ON_GROUND,monitor healthy; task publishers present but0status messages. Shared evidence/authorization execution plan prepared. See handoffs/F00_SIL_M02_R25_HANDOFF.md. Prior snapshots historical.
+
 # M02-R24 current checkpoint
 
 2026-11-29: lightweight preflightPASS; new actual196callbacks/8channels/8.014s, ready=true/READY, MAVROS connected/disarmed/ON_GROUND, monitor healthy/no timeout/escalation. All5task status publishers present but0callbacks. New deployment episode; no historical-latch recovery or startup timing claim.0PASS/0FAIL/28blocked-not-tested/1exclusion. Reusable preflight adopted; see handoffs/F00_SIL_M02_R24_HANDOFF.md. Earlier snapshots historical.

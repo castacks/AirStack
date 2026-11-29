@@ -1,0 +1,342 @@
+[
+  {
+    "run": "R24",
+    "topic": "/robot_1/interface/mavros/extended_state",
+    "callbacks": 29,
+    "retained": 2,
+    "first_wall_ns": 1795976469933875765,
+    "last_wall_ns": 1795976476962915400,
+    "receipt_span_s": 7.029038724,
+    "first_last_equal": false,
+    "first_message": {
+      "header": {
+        "stamp": {
+          "sec": 3057,
+          "nanosec": 49931669
+        },
+        "frame_id": ""
+      },
+      "vtol_state": 0,
+      "landed_state": 1
+    },
+    "last_message": {
+      "header": {
+        "stamp": {
+          "sec": 3062,
+          "nanosec": 659931544
+        },
+        "frame_id": ""
+      },
+      "vtol_state": 0,
+      "landed_state": 1
+    },
+    "source_header_delta_ns": 5609999875
+  },
+  {
+    "run": "R24",
+    "topic": "/robot_1/interface/mavros/state",
+    "callbacks": 5,
+    "retained": 2,
+    "first_wall_ns": 1795976470906381471,
+    "last_wall_ns": 1795976475939060146,
+    "receipt_span_s": 5.032678054,
+    "first_last_equal": false,
+    "first_message": {
+      "header": {
+        "stamp": {
+          "sec": 3057,
+          "nanosec": 859931651
+        },
+        "frame_id": ""
+      },
+      "connected": true,
+      "armed": false,
+      "guided": true,
+      "manual_input": false,
+      "mode": "AUTO.LOITER",
+      "system_status": 3
+    },
+    "last_message": {
+      "header": {
+        "stamp": {
+          "sec": 3061,
+          "nanosec": 849931562
+        },
+        "frame_id": ""
+      },
+      "connected": true,
+      "armed": false,
+      "guided": true,
+      "manual_input": false,
+      "mode": "AUTO.LOITER",
+      "system_status": 3
+    },
+    "source_header_delta_ns": 3989999911
+  },
+  {
+    "run": "R24",
+    "topic": "/robot_1/interface/actuation_ready",
+    "callbacks": 31,
+    "retained": 2,
+    "first_wall_ns": 1795976471133585728,
+    "last_wall_ns": 1795976477133824724,
+    "receipt_span_s": 6.000239045,
+    "first_last_equal": true,
+    "first_message": {
+      "data": true
+    },
+    "last_message": {
+      "data": true
+    }
+  },
+  {
+    "run": "R24",
+    "topic": "/robot_1/interface/actuation_status",
+    "callbacks": 31,
+    "retained": 2,
+    "first_wall_ns": 1795976471133961075,
+    "last_wall_ns": 1795976477134076444,
+    "receipt_span_s": 6.000115329,
+    "first_last_equal": true,
+    "first_message": {
+      "data": "READY"
+    },
+    "last_message": {
+      "data": "READY"
+    }
+  },
+  {
+    "run": "R24",
+    "topic": "/robot_1/behavior/drone_safety_monitor/pause_escalation_required",
+    "callbacks": 25,
+    "retained": 2,
+    "first_wall_ns": 1795976471142689289,
+    "last_wall_ns": 1795976477143114877,
+    "receipt_span_s": 6.000425468,
+    "first_last_equal": true,
+    "first_message": {
+      "data": false
+    },
+    "last_message": {
+      "data": false
+    }
+  },
+  {
+    "run": "R24",
+    "topic": "/robot_1/behavior/drone_safety_monitor/pause_intervention_status",
+    "callbacks": 25,
+    "retained": 2,
+    "first_wall_ns": 1795976471142795890,
+    "last_wall_ns": 1795976477143231053,
+    "receipt_span_s": 6.000435162,
+    "first_last_equal": false,
+    "first_message": {
+      "data": "{\"schema_version\":1,\"monitor_instance_id\":\"d9bbf81eb7c5e8e4e7b98c4f2f13a7de\",\"sequence\":16120,\"generation\":1,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.499834,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+    },
+    "last_message": {
+      "data": "{\"schema_version\":1,\"monitor_instance_id\":\"d9bbf81eb7c5e8e4e7b98c4f2f13a7de\",\"sequence\":16144,\"generation\":1,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.499834,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+    }
+  },
+  {
+    "run": "R24",
+    "topic": "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out",
+    "callbacks": 25,
+    "retained": 2,
+    "first_wall_ns": 1795976471143046218,
+    "last_wall_ns": 1795976477142818680,
+    "receipt_span_s": 5.999773333,
+    "first_last_equal": true,
+    "first_message": {
+      "data": false
+    },
+    "last_message": {
+      "data": false
+    }
+  },
+  {
+    "run": "R24",
+    "topic": "/robot_1/behavior/drone_safety_monitor/state_health_reason",
+    "callbacks": 25,
+    "retained": 2,
+    "first_wall_ns": 1795976471143143855,
+    "last_wall_ns": 1795976477143017079,
+    "receipt_span_s": 5.999873213,
+    "first_last_equal": true,
+    "first_message": {
+      "data": "healthy"
+    },
+    "last_message": {
+      "data": "healthy"
+    }
+  },
+  {
+    "run": "R25",
+    "topic": "/robot_1/interface/actuation_ready",
+    "callbacks": 40,
+    "retained": 2,
+    "first_wall_ns": 1795976687542295359,
+    "last_wall_ns": 1795976695333772500,
+    "receipt_span_s": 7.791476921,
+    "first_last_equal": true,
+    "first_message": {
+      "data": true
+    },
+    "last_message": {
+      "data": true
+    }
+  },
+  {
+    "run": "R25",
+    "topic": "/robot_1/interface/actuation_status",
+    "callbacks": 40,
+    "retained": 2,
+    "first_wall_ns": 1795976687542470183,
+    "last_wall_ns": 1795976695333993033,
+    "receipt_span_s": 7.791522789,
+    "first_last_equal": true,
+    "first_message": {
+      "data": "READY"
+    },
+    "last_message": {
+      "data": "READY"
+    }
+  },
+  {
+    "run": "R25",
+    "topic": "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out",
+    "callbacks": 32,
+    "retained": 2,
+    "first_wall_ns": 1795976687642989115,
+    "last_wall_ns": 1795976695393500834,
+    "receipt_span_s": 7.750510457,
+    "first_last_equal": true,
+    "first_message": {
+      "data": false
+    },
+    "last_message": {
+      "data": false
+    }
+  },
+  {
+    "run": "R25",
+    "topic": "/robot_1/behavior/drone_safety_monitor/state_health_reason",
+    "callbacks": 32,
+    "retained": 2,
+    "first_wall_ns": 1795976687643213865,
+    "last_wall_ns": 1795976695393830040,
+    "receipt_span_s": 7.750616166,
+    "first_last_equal": true,
+    "first_message": {
+      "data": "healthy"
+    },
+    "last_message": {
+      "data": "healthy"
+    }
+  },
+  {
+    "run": "R25",
+    "topic": "/robot_1/behavior/drone_safety_monitor/pause_escalation_required",
+    "callbacks": 32,
+    "retained": 2,
+    "first_wall_ns": 1795976687643314626,
+    "last_wall_ns": 1795976695392908989,
+    "receipt_span_s": 7.749595164,
+    "first_last_equal": true,
+    "first_message": {
+      "data": false
+    },
+    "last_message": {
+      "data": false
+    }
+  },
+  {
+    "run": "R25",
+    "topic": "/robot_1/behavior/drone_safety_monitor/pause_intervention_status",
+    "callbacks": 32,
+    "retained": 2,
+    "first_wall_ns": 1795976687643410361,
+    "last_wall_ns": 1795976695393166759,
+    "receipt_span_s": 7.749756399,
+    "first_last_equal": false,
+    "first_message": {
+      "data": "{\"schema_version\":1,\"monitor_instance_id\":\"d9bbf81eb7c5e8e4e7b98c4f2f13a7de\",\"sequence\":16986,\"generation\":1,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.499834,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+    },
+    "last_message": {
+      "data": "{\"schema_version\":1,\"monitor_instance_id\":\"d9bbf81eb7c5e8e4e7b98c4f2f13a7de\",\"sequence\":17017,\"generation\":1,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.499834,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+    }
+  },
+  {
+    "run": "R25",
+    "topic": "/robot_1/interface/mavros/extended_state",
+    "callbacks": 28,
+    "retained": 2,
+    "first_wall_ns": 1795976688031664289,
+    "last_wall_ns": 1795976695400922025,
+    "receipt_span_s": 7.369256855,
+    "first_last_equal": false,
+    "first_message": {
+      "header": {
+        "stamp": {
+          "sec": 3229,
+          "nanosec": 459927815
+        },
+        "frame_id": ""
+      },
+      "vtol_state": 0,
+      "landed_state": 1
+    },
+    "last_message": {
+      "header": {
+        "stamp": {
+          "sec": 3234,
+          "nanosec": 859927695
+        },
+        "frame_id": ""
+      },
+      "vtol_state": 0,
+      "landed_state": 1
+    },
+    "source_header_delta_ns": 5399999880
+  },
+  {
+    "run": "R25",
+    "topic": "/robot_1/interface/mavros/state",
+    "callbacks": 6,
+    "retained": 2,
+    "first_wall_ns": 1795976688574308153,
+    "last_wall_ns": 1795976695400464705,
+    "receipt_span_s": 6.826156001,
+    "first_last_equal": false,
+    "first_message": {
+      "header": {
+        "stamp": {
+          "sec": 3229,
+          "nanosec": 879927806
+        },
+        "frame_id": ""
+      },
+      "connected": true,
+      "armed": false,
+      "guided": true,
+      "manual_input": false,
+      "mode": "AUTO.LOITER",
+      "system_status": 3
+    },
+    "last_message": {
+      "header": {
+        "stamp": {
+          "sec": 3234,
+          "nanosec": 859927695
+        },
+        "frame_id": ""
+      },
+      "connected": true,
+      "armed": false,
+      "guided": true,
+      "manual_input": false,
+      "mode": "AUTO.LOITER",
+      "system_status": 3
+    },
+    "source_header_delta_ns": 4979999889
+  }
+]
