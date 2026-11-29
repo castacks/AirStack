@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-29T00:27:38.329969+00:00",
+  "starting_commit": "ae8c23276c050ca9096e46c90d027f005dd28385",
+  "checks": {
+    "branch_baseline_1871_protected_paths": "PASS",
+    "all_historical_RRM_tools_inputs_default_config_roadmap_unchanged": "PASS",
+    "seven_untracked_files_original_hashes_preserved": "PASS",
+    "29_original_fields_criteria_and_unqualified_verdicts": "PASS",
+    "single_failed_observation_exact_source_partial_bytes_clean_termination": "PASS",
+    "offline_failure_reproduction_and_existing_evaluator": "PASS"
+  },
+  "scope": "Static integrity and evidence validation only; no runtime retry",
+  "capture_attempts": 1,
+  "stored_telemetry_messages": 0,
+  "requirement_PASS": 0,
+  "requirement_FAIL": 0
+}

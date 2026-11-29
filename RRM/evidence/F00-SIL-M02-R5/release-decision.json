@@ -1,0 +1,19 @@
+{
+  "decision": "ADMITTED single M02-R5 read-only capture before execution; attempt now consumed",
+  "authorization": "PD M02-R5 directive, one8s/4MiB session, no control/retry/lifecycle action",
+  "operator_confirmation": {
+    "question": "For this session, is PD available to cancel airstack-live-replan-ore-proj-one-gpu-4 if diagnostic cleanup/safety fails?",
+    "answer": "PD available with workflow cancellation access",
+    "source": "User asynchronous response in current turn"
+  },
+  "selected_simulation_evidence": [
+    "current-target.stdout.txt",
+    "selected-simulation-path.stdout.txt"
+  ],
+  "claim_scope": "Identified selected MAVROS->PX4 SITL chain/no known physical FC in checked descriptors; universal physical isolation is not asserted",
+  "physical_exposure_limit": "Prior privileged-device and outer-network limitations preserved; no new broad isolation investigation or claim",
+  "intentional_visualization": "Foxglove PD enabled under R5; not inferred unauthorized from presence",
+  "essential_client_controls": "Exact reviewed R2 bytes;12s supervisor,8s/4MiB child,16s transport; no control APIs; unique output; cleanup verified after attempt",
+  "preliminary_pending_records": "reviewed-tools.json and preflight-measurements.json were created before PD availability reply; this release record and final config supersede pending stage only",
+  "intervention_effects": "Not tested; no cancellation performed; no promise of immediate disarm/safe landing"
+}

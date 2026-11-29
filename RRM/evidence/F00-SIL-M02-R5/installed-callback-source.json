@@ -1,0 +1,16 @@
+{
+  "/proc/37776/root/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/subscription.py": {
+    "sha256": "b21a0f4ef3bd60583b569d912ab60a20377ba7b0f3213af43d29403382630ef9",
+    "first_line": 112,
+    "last_line": 128,
+    "text": "    @callback.setter\n    def callback(self, value):\n        self._callback = value\n        self._callback_type = Subscription.CallbackType.MessageOnly\n        try:\n            inspect.signature(value).bind(object())\n            return\n        except TypeError:\n            pass\n        try:\n            inspect.signature(value).bind(object(), object())\n            self._callback_type = Subscription.CallbackType.WithMessageInfo\n            return\n        except TypeError:\n            pass\n        raise RuntimeError(\n            'Subscription.__init__(): callback should be either be callable with one argument'",
+    "scope": "read-only installed source; no Python execution"
+  },
+  "/proc/37776/root/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py": {
+    "sha256": "c0c62cf17fa30fd62330e04bcb6bf8d8e032c202bc87f5a2c09ffbfe696ed429",
+    "first_line": 470,
+    "last_line": 490,
+    "text": "            # If this exception occurs when calling call_timer(), we will skip doing any real work.\n            pass\n\n        return None\n\n    def _take_subscription(self, sub):\n        try:\n            with sub.handle:\n                msg_info = sub.handle.take_message(sub.msg_type, sub.raw)\n                if msg_info is None:\n                    return None\n\n                if sub._callback_type is Subscription.CallbackType.MessageOnly:\n                    msg_tuple = (msg_info[0], )\n                else:\n                    msg_tuple = msg_info\n\n                async def _execute():\n                    await await_or_execute(sub.callback, *msg_tuple)\n\n                return _execute",
+    "scope": "read-only installed source; no Python execution"
+  }
+}

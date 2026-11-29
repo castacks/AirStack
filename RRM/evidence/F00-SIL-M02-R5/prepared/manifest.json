@@ -1,0 +1,42 @@
+{
+  "schema": "F00-M02-R2-PREPARED-1",
+  "source_commit": "ae8c23276c050ca9096e46c90d027f005dd28385",
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "workflow_sha256": "7239fbdb6011df2d14bf7e1b1f6af1aa39ed107f88c31bb29be34e87ab002025",
+  "workflow_run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R5-20261129",
+  "runtime_identity": {
+    "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+    "released": true,
+    "simulation_only_confirmed": true,
+    "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R5-20261129",
+    "operator": "Program Director (PD)",
+    "stop_procedure": "PD available with workflow cancellation access for airstack-live-replan-ore-proj-one-gpu-4, confirmed in current session; Codex ends only owned diagnostic via reviewed supervisor. No workflow cancellation executed/tested; no immediate disarm guarantee.",
+    "robot_container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "duration_s": 8,
+    "limit_bytes": 4194304,
+    "output": "/tmp/rrm-f00-m02r5-20261129-one-gpu-4",
+    "sensors": {
+      "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+      "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+    },
+    "tf_topics": [
+      "/tf",
+      "/tf_static"
+    ],
+    "source_configuration": "CFG-F00-M02-OBS-01; retained identity only, rebind before release",
+    "sensor_binding_status": "Camera expected type observed; raw lidar publisher absent in 1s discovery; /clock absent; no substitution",
+    "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+    "task": "workspace",
+    "release_status": "ADMITTED_M02_R5_SINGLE_READ_ONLY_CAPTURE_SELECTED_SITL_SCOPE",
+    "simulation_scope": "Confirmed selected F00 MAVROS target is the identified running PX4 SITL/Isaac peer, with no known physical-FC transport in selected processes. This does not certify universal privileged-device/network isolation.",
+    "operator_confirmation": "PD available with workflow cancellation access",
+    "release_review_utc": "2026-11-29T00:24:46.023441+00:00"
+  },
+  "workflow_association": "DECLARED; verify actual submitted record before execution",
+  "source_sha256": "ab6fa9d6c3d9d056a932afe12577e56718d4778ea08b9890603ae7d4397ba2c4",
+  "request_sha256": "21a20c6d6b1426e9b215a08e5725fd2c0fb98bdc13a40c48a139a3b2e5744746",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "records_source_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "matrix_sha256": "da1ab2396b3279cb45f625f2a6e8d0734dea93827f241b901f8c1bb01d43a180",
+  "execution_authorized_by_preparation": false
+}

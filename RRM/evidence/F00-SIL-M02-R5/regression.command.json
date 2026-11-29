@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/evidence/F00-SIL-M02-R5",
+    "-p",
+    "test_callback_metadata_regression.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T00:25:30.613441+00:00",
+  "finished_utc": "2026-11-29T00:25:30.706250+00:00",
+  "exit_code": 0,
+  "scope": "Offline fake ROS only; no actual rclpy imported or runtime retry"
+}

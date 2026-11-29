@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-29T00:24:11.668504+00:00",
+  "workflow": "airstack-live-replan-ore-proj-one-gpu-4",
+  "workflow_binding": "PD verified designation; matching workspace and current containers/processes checked directly; no OSMO API used",
+  "selected_SITL_transport": "VERIFIED configuration/process association; not packet-level peer authentication",
+  "known_physical_FC_in_selected_processes": "NONE_OBSERVED; narrow FD scope, not whole infrastructure isolation",
+  "Foxglove": "PD intentionally enabled visualization; exposure alone is not treated as a new blocker",
+  "type_conflicts": {},
+  "topics_without_observed_publishers_in_one_second": [
+    "/clock",
+    "/robot_1/sensors/ouster/point_cloud_raw"
+  ],
+  "discovery_limitation": "One bounded read of exact-topic cached endpoint metadata, not subscription or completeness proof",
+  "current_vehicle_state": "NOT OBSERVED yet; connected/armed/landed/readiness cannot be inferred from discovery",
+  "operator_availability": "PENDING_PD_REPLY",
+  "capture_sessions": 0
+}

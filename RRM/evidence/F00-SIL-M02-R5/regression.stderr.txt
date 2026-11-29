@@ -1,0 +1,6 @@
+test_dictionary_info_reproduces_failure_and_flushes_identity_only (test_callback_metadata_regression.CallbackMetadataRegression.test_dictionary_info_reproduces_failure_and_flushes_identity_only) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "files": {
+    "RRM/scripts/f00_sil_observer.py": {
+      "sha256": "24706961c8d8c391459b1b4b7fe1e4136b36cfcba2a0f9efe5d2484c0592abe1",
+      "matches_reviewed_R2_bytes": true
+    },
+    "RRM/scripts/f00_sil_session.py": {
+      "sha256": "2fe3ebc432bbb047edb19a64467dbde0bf30ceff44fcb442254764a3c184f2e8",
+      "matches_reviewed_R2_bytes": true
+    },
+    "RRM/scripts/m02a_owned_client.py": {
+      "sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+      "matches_reviewed_R2_bytes": true
+    },
+    "RRM/engineering/F00-STARTUP-M04B-1/capture.py": {
+      "sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+      "matches_reviewed_R2_bytes": true
+    },
+    "RRM/engineering/F00-SIL-M02-R2/M02R2_FIRST_TEST_RUNBOOK.md": {
+      "sha256": "7a5b35ed381df94ce16d043ba85458708acb565a5db1cca3e724199a0476ccac",
+      "matches_reviewed_R2_bytes": true
+    }
+  },
+  "control_or_broad_graph_API_calls": false,
+  "supervisor": "Unchanged qualified owned-child12s deadline/TERM/KILL/reap/output bounds",
+  "default_example_modified": false,
+  "operator_availability": "ANSWER_PENDING; no capture while pending"
+}
