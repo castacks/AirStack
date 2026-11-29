@@ -1,3 +1,7 @@
+# M02-R28 current checkpoint
+
+2026-11-29: NOT QUALIFIED at conditional preactivation review; exact R27 adapter does not independently validate runtime acquisition age/overhead or bounded producer-stall intervention. No activation/restart/config change/live stationary trial; rollback not required. Narrow revised timing/collector package and diagnostic acceptance scope needed. See handoffs/F00_SIL_M02_R28_HANDOFF.md. Earlier snapshots historical.
+
 # M02-R27 current checkpoint
 
 2026-11-29: isolated strict PhysX truth recorder implemented;24offline qualification casesPASS. Integration patch/contract/activation/rollback prepared, NOT applied. One operational stationary instrumentation trial decision needed; no flight or runtime change. No original verdict change; all29 mappings preserved. See handoffs/F00_SIL_M02_R27_HANDOFF.md. Prior snapshots historical.

@@ -1,0 +1,9 @@
+{
+  "rows_preserved": 29,
+  "user_roadmap_edit_preserved": true,
+  "preactivation_only": true,
+  "operational_activation": 0,
+  "recorder_source_matches_r27": true,
+  "verdict": "NOT_QUALIFIED",
+  "reason": "RUNTIME_FRESHNESS_OVERHEAD_AND_PRODUCER_STALL_PREREQUISITES_UNESTABLISHED"
+}

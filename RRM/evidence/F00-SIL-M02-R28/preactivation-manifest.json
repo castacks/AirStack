@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-11-29T18:48:45.251040+00:00",
+  "sha256": {
+    "simulation/isaac-sim/launch_scripts/pegasus_app.py": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+    "simulation/isaac-sim/launch_scripts/physical_truth.py": "9b136974e4266848855b4e4c03308681e7842ffc57f75bd40b6af7fc6da0dc5a",
+    "simulation/isaac-sim/docker/docker-compose.yaml": "67f46254fa10c4567a8532eb895f2ec7bedcd460957d416bb8398abddbf3b88e",
+    "RRM/engineering/F00-SIL-M02-R27/development/truth_recorder.py": "c828cae85cfbfce4a192236562bf3e2efda9b9afddea678a069ce4903dd4f7c2",
+    "RRM/ROADMAP_MANDATE.md": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac"
+  },
+  "operational_changes": 0,
+  "activation_attempts": 0,
+  "rollback": "NOT_REQUIRED"
+}

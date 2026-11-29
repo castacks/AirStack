@@ -1,0 +1,15 @@
+{
+  "test": "DETERMINISTIC_OFFLINE_COUNTEREXAMPLE",
+  "r27_source_sha256": "c828cae85cfbfce4a192236562bf3e2efda9b9afddea678a069ce4903dd4f7c2",
+  "configured_max_age_s": 0.1,
+  "getter_elapsed_s": 0.2,
+  "integrity_result": {
+    "samples": 32,
+    "integrity": "PASS",
+    "physical_registration": "NOT_ESTABLISHED",
+    "continuity": "Within declared sample-gap contract; not every physics step or zero transport loss"
+  },
+  "automatic_complete": true,
+  "finding": "Complete integrity-PASS journal despite each getter taking longer than configured age budget; sim_now and sim_time identical by construction. Does not establish an actual simulator fault.",
+  "interpretation_limit": "max_age_s is implemented in simulation time, not wall time. Getter delay does not itself violate that inequality. This fixture exposes absent independent acquisition/write timing and a non-discriminating sim-age comparison, not an observed stale simulator sample or measured resource overrun."
+}
