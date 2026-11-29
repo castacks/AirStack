@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_m02a_owned_client.py",
+    "-v"
+  ],
+  "cwd": "/root/AirStack",
+  "started_utc": "2026-11-29T00:31:02.098778+00:00",
+  "finished_utc": "2026-11-29T00:31:04.118193+00:00",
+  "exit_code": 0,
+  "source_parent": "90c8cd9566ecd7fb887ed6da670fc6a1dcb40134",
+  "source_sha256": {
+    "RRM/scripts/f00_sil_observer.py": "6891fdbf8d9ec7fc405f4001596d772c55942352ade2d5d4b3d0638a5de9aa2a",
+    "RRM/scripts/f00_sil_session.py": "2fe3ebc432bbb047edb19a64467dbde0bf30ceff44fcb442254764a3c184f2e8",
+    "RRM/scripts/m02a_owned_client.py": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+    "RRM/tests/test_m02a_owned_client.py": "bcd8866d7286e0f6a1e2ecf5e46f31a1a238d9827c29a313e2677b647c770e9a"
+  },
+  "scope": "Fake-ROS observer/session tests or own disposable non-ROS Python processes only; no SUT/ROS execution"
+}

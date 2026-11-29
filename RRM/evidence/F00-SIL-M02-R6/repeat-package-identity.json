@@ -1,0 +1,16 @@
+{
+  "prepared_utc": "2026-11-29T00:32:21.601528+00:00",
+  "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R6-repeat-20261129T003221Z",
+  "source_parent": "90c8cd9566ecd7fb887ed6da670fc6a1dcb40134",
+  "corrected_observer_sha256": "6891fdbf8d9ec7fc405f4001596d772c55942352ade2d5d4b3d0638a5de9aa2a",
+  "packaged_child_source_sha256": "4f56d314cbf018a270d1077c266eb2311db612b164a02f9759a66cf1319883b5",
+  "request_sha256": "422b393ea9689301660ed50c4d4f28a00aa7c79c03d0227a0a4633353f92cc1c",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "records_source_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "preparation_manifest_sha256": "3fed0086c0088253c62dd531316f93498d57f3270b9fdd18c44bac4071a01263",
+  "executed_on_SUT": false,
+  "repeat_authorization": "NOT GRANTED",
+  "default_denial_test": "PASS before ROS import/output directory creation",
+  "release_binding": "This package is intentionally denied. A separately approved final config changes request/source hashes; regenerate once, retain final manifest and match supervisor child_source_sha256 after the authorized attempt.",
+  "transport": "Reuse unchanged R2 supervisor/timeout16s docker exec; child12s, observation8s/4MiB; no transport invoked in R6"
+}

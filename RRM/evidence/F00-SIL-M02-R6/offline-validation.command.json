@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "RRM/evidence/F00-SIL-M02-R6/check_offline.py"
+  ],
+  "cwd": "/root/AirStack",
+  "finished_utc": "2026-11-29T00:34:48.015411+00:00",
+  "exit_code": 0
+}

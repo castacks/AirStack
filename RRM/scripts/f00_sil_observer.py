@@ -55,6 +55,43 @@ def payload(message, kind, convert):
     return convert(message)
 
 
+def callback_metadata(info):
+    """Normalize ROS metadata without inventing identity or optional timestamps.
+
+    Jazzy may supply a dict; other clients/fixtures supply an attribute object.
+    A missing/unusable GID fails evidence capture, never becomes a made-up ID.
+    Bounds validate the representation only, not authenticity of the publisher.
+    """
+    def field(name):
+        return info.get(name) if isinstance(info, dict) else getattr(info, name, None)
+
+    gid = field('publisher_gid')
+    if gid is None:
+        raise ValueError('PUBLISHER_GID_MISSING')
+    if not isinstance(gid, (bytes, bytearray, memoryview, list, tuple)):
+        raise ValueError('PUBLISHER_GID_MALFORMED')
+    if not 0 < len(gid) <= 64:
+        raise ValueError('PUBLISHER_GID_MALFORMED')
+    if isinstance(gid, (list, tuple)) and any(type(v) is not int or not 0 <= v <= 255 for v in gid):
+        raise ValueError('PUBLISHER_GID_MALFORMED')
+    try:
+        raw_gid = bytes(gid)
+    except (ValueError, TypeError):
+        raise ValueError('PUBLISHER_GID_MALFORMED') from None
+    if not 0 < len(raw_gid) <= 64 or not any(raw_gid):
+        raise ValueError('PUBLISHER_GID_MALFORMED')
+    result = {'publisher_gid_hex': raw_gid.hex(), 'metadata_unavailable': []}
+    for field_name, output_name in (('source_timestamp', 'middleware_source_ns'),
+                                    ('received_timestamp', 'middleware_received_ns')):
+        value = field(field_name)
+        if value is not None and (type(value) is not int or not -(2**63) <= value < 2**63):
+            raise ValueError('CALLBACK_TIMESTAMP_MALFORMED:'+field_name)
+        result[output_name] = value
+        if value is None:
+            result['metadata_unavailable'].append(field_name)
+    return result
+
+
 def unsafe(topic, data, initial):
     if topic.endswith('/mavros/state') and (data['armed'] or not data['connected']):
         return 'ARMED_OR_DISCONNECTED'
@@ -137,9 +174,7 @@ def observe(config):
                         if len(edges) > 32:
                             raise ValueError('TF_EDGE_BOUND')
                     writer.put('message', dict(topic=topic, type=kind, message=data,
-                        publisher_gid_hex=bytes(info.publisher_gid).hex(),
-                        middleware_source_ns=getattr(info, 'source_timestamp', None),
-                        middleware_received_ns=getattr(info, 'received_timestamp', None)))
+                        **callback_metadata(info)))
                     counts[topic] = counts.get(topic, 0)+1
                     reason = unsafe(topic, data, initial)
                     if reason:

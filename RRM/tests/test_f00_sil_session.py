@@ -42,16 +42,17 @@ class Integration(unittest.TestCase):
         self.env = patch.dict(os.environ, ROS_DOMAIN_ID='1', ROBOT_NAME='robot_1')
         self.env.start(); self.addCleanup(self.env.stop)
 
-    def run_observer(self, cfg, events=()):
+    def run_observer(self, cfg, events=(), metadata=None, spin_step=.25):
         node = FakeNode(events); clock = [0.]
         ros = ModuleType('rclpy'); ros.init = lambda **kw: None
         ros.create_node = lambda *a, **kw: node
         ros.shutdown = lambda: None
         def spin(n, **kw):
-            clock[0] += .25
+            clock[0] += spin_step
             if n.events:
                 topic, message = n.events.pop(0)
-                n.subscriptions[topic](message, SimpleNamespace(publisher_gid=[1], source_timestamp=10))
+                info = metadata if metadata is not None else SimpleNamespace(publisher_gid=[1], source_timestamp=10)
+                n.subscriptions[topic](message, info)
         ros.spin_once = spin
         qos = ModuleType('rclpy.qos')
         qos.QoSProfile = lambda **kw: kw
@@ -69,6 +70,76 @@ class Integration(unittest.TestCase):
         rows = [json.loads(line) for line in (Path(cfg['output'])/'telemetry.jsonl').read_text().splitlines()]
         self.assertTrue(node.destroyed)
         return rc, rows, node
+
+    def test_dictionary_and_object_callback_metadata(self):
+        gid = list(range(1, 25))
+        for name, info in [('dict', dict(publisher_gid=gid, source_timestamp=0, received_timestamp=20)),
+                           ('object', SimpleNamespace(publisher_gid=bytes(gid), source_timestamp=0, received_timestamp=20))]:
+            with self.subTest(representation=name):
+                rc, rows, _ = self.run_observer(config(self.root/name),
+                    [('/robot_1/interface/mavros/state', {'connected': True, 'armed': False})], metadata=info)
+                self.assertEqual(rc, 0)
+                message = next(row['data'] for row in rows if row['kind'] == 'message')
+                self.assertEqual(message['publisher_gid_hex'], bytes(gid).hex())
+                self.assertEqual(message['middleware_source_ns'], 0)
+                self.assertEqual(message['middleware_received_ns'], 20)
+                self.assertEqual(message['metadata_unavailable'], [])
+                self.assertEqual(rows[-1]['kind'], 'observation_end')
+
+    def test_optional_timestamp_absence_explicit(self):
+        for info in (dict(publisher_gid=[1]), SimpleNamespace(publisher_gid=bytearray([1])),
+                     dict(publisher_gid=memoryview(b'gid'), source_timestamp=None, received_timestamp=None)):
+            with self.subTest(info=info):
+                result = observer.callback_metadata(info)
+                self.assertIsNone(result['middleware_source_ns'])
+                self.assertIsNone(result['middleware_received_ns'])
+                self.assertEqual(result['metadata_unavailable'], ['source_timestamp', 'received_timestamp'])
+        value = observer.callback_metadata({'publisher_gid': [1], 'received_timestamp': 0})
+        self.assertEqual(value['middleware_received_ns'], 0)
+        self.assertEqual(value['metadata_unavailable'], ['source_timestamp'])
+
+    def test_publisher_identity_missing_or_malformed(self):
+        for name, info in [('missing_dict', {}), ('missing_object', SimpleNamespace()),
+                           ('none', {'publisher_gid': None})]:
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'PUBLISHER_GID_MISSING'):
+                self.run_observer(config(self.root/name),
+                    [('/robot_1/interface/mavros/state', {'connected': True, 'armed': False})], metadata=info)
+            rows = [json.loads(line) for line in (self.root/name/'telemetry.jsonl').read_text().splitlines()]
+            self.assertEqual([r['kind'] for r in rows], ['capture_start', 'observer_identity'])
+        for gid in ('string', 24, True, [], b'', [0]*24, [-1], [256], [True], [1.5], [1]*65, object()):
+            with self.subTest(gid=gid), self.assertRaisesRegex(ValueError, 'PUBLISHER_GID_MALFORMED'):
+                observer.callback_metadata({'publisher_gid': gid})
+
+    def test_malformed_optional_timestamps_fail_explicitly(self):
+        for field in ('source_timestamp', 'received_timestamp'):
+            for value in ('123', True, 1.5, 2**63):
+                with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, 'CALLBACK_TIMESTAMP_MALFORMED'):
+                    observer.callback_metadata({'publisher_gid': [1], field: value})
+
+    def test_dictionary_metadata_preserves_stop_and_output_bound(self):
+        metadata = {'publisher_gid': [1], 'source_timestamp': 123, 'received_timestamp': 456}
+        rc, rows, node = self.run_observer(config(self.root/'armed-dict'),
+            [('/robot_1/interface/mavros/state', {'connected': True, 'armed': True})], metadata=metadata)
+        self.assertEqual(rc, 10)
+        self.assertEqual(node.queries, [])
+        self.assertEqual(rows[-1]['data']['stop_reasons'], ['ARMED_OR_DISCONNECTED'])
+        message = next(r['data'] for r in rows if r['kind'] == 'message')
+        self.assertTrue(message['message']['armed'])
+        self.assertEqual(message['middleware_received_ns'], 456)
+        with self.assertRaisesRegex(ValueError, 'CAPTURE_BYTE_LIMIT'):
+            self.run_observer(config(self.root/'dict-overflow'),
+                [('/robot_1/interface/actuation_status', {'data': 'x'*140000})], metadata=metadata)
+
+    def test_dictionary_metadata_cumulative_four_MiB_bound(self):
+        cfg = config(self.root/'cumulative-bound')
+        events = [('/robot_1/interface/actuation_status', {'data': 'x'*70000}) for _ in range(64)]
+        with self.assertRaisesRegex(ValueError, 'CAPTURE_BYTE_LIMIT'):
+            self.run_observer(cfg, events, metadata={'publisher_gid': [1]}, spin_step=.125)
+        path = Path(cfg['output'])/'telemetry.jsonl'
+        self.assertLessEqual(path.stat().st_size, 4194304)
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        self.assertGreater(sum(r['kind'] == 'message' for r in rows), 50)
+        self.assertFalse(any(r['kind'] == 'observation_end' for r in rows))
 
     def test_default_denial_before_ros_import(self):
         with self.assertRaisesRegex(ValueError, 'PD_RELEASE'): observer.observe({})

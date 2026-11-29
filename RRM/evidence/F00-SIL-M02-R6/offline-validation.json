@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-11-29T00:34:48.003595+00:00",
+  "starting_commit": "90c8cd9566ecd7fb887ed6da670fc6a1dcb40134",
+  "checks": {
+    "branch_and_starting_commit": "PASS",
+    "all1871_protected_source_config_modes_links": "PASS",
+    "all_R5_and_other_history_writer_supervisor_preparer_default_config_unchanged": "PASS",
+    "all29_mappings_and7_untracked_files_preserved": "PASS",
+    "only_metadata_helper_expression_changed_safety_release_bounds_unchanged": "PASS",
+    "31_offline_tests_pass_and_exact_tested_source_hashes_match": "PASS",
+    "two_fresh_scoped_metadata_reads_clean_completion": "PASS",
+    "fresh_corrected_package_hashes_denied_no_runtime_repeat": "PASS",
+    "original_failure_assessment_preserved_exactly": "PASS"
+  },
+  "offline_tests": 31,
+  "live_ROS_or_telemetry_executions_R6": 0,
+  "runtime_metadata_reads": 2,
+  "runtime_SUT_changes": 0,
+  "repeat_authorization": "NOT GRANTED",
+  "original_requirement_PASS": 0,
+  "original_requirement_FAIL": 0
+}
