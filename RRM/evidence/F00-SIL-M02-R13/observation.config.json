@@ -1,0 +1,27 @@
+{
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "released": true,
+  "simulation_only_confirmed": true,
+  "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R13-20261129T033115Z",
+  "operator": "Program Director (PD), current availability confirmed by M02-R13 live release",
+  "stop_procedure": "PD currently available with OSMO cancellation access for airstack-live-replan-ore-proj-one-gpu-4. Codex terminates only owned diagnostic via reviewed supervisor. No workflow cancellation executed/tested, no immediate disarm/landing guarantee.",
+  "robot_container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+  "duration_s": 8,
+  "limit_bytes": 4194304,
+  "output": "/tmp/rrm-f00-m02-r13-20261129T033115Z",
+  "sensors": {
+    "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+    "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+  },
+  "tf_topics": [
+    "/tf",
+    "/tf_static"
+  ],
+  "source_configuration": "CFG-F00-M02-OBS-01 existing SUT; exact R12 corrected observer/session/supervisor/writer hashes verified",
+  "sensor_binding_status": "Existing approved exact channels retained; initial state acquired by observer; no topic/control scope expansion.",
+  "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "workspace_hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+  "repeat_release_status": "M02-R13 independent PD release: exactly one8s/4MiB corrected R12 observation, no retry",
+  "simulation_scope": "Fresh selected MAVROS->Isaac/PX4 SITL target verified, no known physical-FC descriptor in selected processes. Universal device/network isolation not asserted."
+}

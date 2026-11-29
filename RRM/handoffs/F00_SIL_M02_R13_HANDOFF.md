@@ -1,0 +1,11 @@
+# M02-R13 handoff
+
+2026-11-29 UTC; ore_proj; parentd6d6015584a746d40116b09fa1fa12c2510cd2f9. Completion is containing local commit, no push.
+
+Exactly one PD-released corrected-R12 attempt after fresh exact host/robot/Isaac/domain/PX4 SITL/FCU checks and tested observer/session/supervisor/writer hashes. Actual child hash matches prepared source; fresh run/config/output. Known selected simulation chain, no universal isolation claim. No operational software/control/parameter/lifecycle change or retry.
+
+**Intended safety stop:** first odometry message reports linear velocity(0.0028906998593310022,0.0031236045437304924,0.001501940083829611)m/s; unchanged strict gate records then stops MOTION_UNRESOLVED. Child10, recorder elapsed0.21070130006410182s, end record counts1; no exception. CleanupPASS/reaped/proc/group absent, no timeout/overflow/signals.3569-byte raw recorder/4 records/1 message harvested once. R12 graph worker trigger0.5s not reached, so graph correction not live-tested here. No eight-second coverage, no retry or additional runtime query.
+
+Observed nav_msgs Odometry frame map/childbase_link/header31706.809291297; pose, twist, middleware/receipt stamps retained. No MAVROS State/ExtendedState, armed/landed, tasks, clock, sensor/TF, guard or monitor data. Estimator-reported nonzero velocity is not proof of real simulator motion; no independent truth/ground-height registration or approved stationary tolerance. M02R13-SF01 tracks this admission finding, distinct from open M01-SF01 landing issue. No observer failure or F00 defect/requirement PASS/FAIL established; legacy evaluator combined exit/cleanup flag is child10, cleanup positively PASS.
+
+Next action: scoped retained-source/odom/truth/ground registration review and evidence-based PD stationarity criterion; separate minimal read-only paired truth/current-state authorization if needed. Do not invent a tolerance, weaken the gate or blindly repeat. Separate release required for next complete8s/4MiB attempt. Assessment/29-row traceability under engineering/F00-SIL-M02-R13, raw/processed evidence under evidence/F00-SIL-M02-R13. Protected/history/all29/seven unrelated files preserved, prior startup/native10s/experimental180s/REC-01/frozen-source/truth/physical/HIL/flight/independent limitations unchanged. Stop for PD review; no push.

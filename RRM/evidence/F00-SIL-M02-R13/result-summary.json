@@ -1,0 +1,92 @@
+{
+  "recorded_utc": "2026-11-29T03:33:10.085213+00:00",
+  "baseline": "d6d6015584a746d40116b09fa1fa12c2510cd2f9",
+  "workflow": "airstack-live-replan-ore-proj-one-gpu-4",
+  "task": "workspace",
+  "observation_attempts": 1,
+  "retry_count": 0,
+  "transport_start_utc": "2026-11-29T03:31:29.412535+00:00",
+  "transport_end_utc": "2026-11-29T03:31:30.256595+00:00",
+  "transport_exit_code": 0,
+  "observer_child_exit_code": 10,
+  "cleanup_status": "PASS",
+  "child_reaped": true,
+  "child_proc_absent": true,
+  "owned_group_absent": true,
+  "supervisor_elapsed_s": 0.5700919779483229,
+  "recorder_elapsed_s": 0.21070130006410182,
+  "full_eight_second_observation": false,
+  "stop_reasons": [
+    "MOTION_UNRESOLVED"
+  ],
+  "diagnostic_classification": "INTENDED SAFETY STOP, not observer exception",
+  "recorder_bytes": 3569,
+  "record_count": 4,
+  "telemetry_message_count": 1,
+  "odometry": {
+    "topic": "/robot_1/odometry_conversion/odometry",
+    "type": "nav_msgs/msg/Odometry",
+    "header": {
+      "stamp": {
+        "sec": 31706,
+        "nanosec": 809291297
+      },
+      "frame_id": "map"
+    },
+    "child_frame_id": "base_link",
+    "position_map_m": {
+      "x": -0.0029962880071252584,
+      "y": 0.0033496066462248564,
+      "z": -0.05281829833984375
+    },
+    "orientation": {
+      "x": 0.00040769700235806936,
+      "y": 0.029180230955081855,
+      "z": -0.004221554787396607,
+      "w": -0.9995651538496422
+    },
+    "linear_velocity_m_s": {
+      "x": 0.0028906998593310022,
+      "y": 0.0031236045437304924,
+      "z": 0.001501940083829611
+    },
+    "linear_speed_norm_m_s": 0.004513189009753985,
+    "angular_velocity_rad_s": {
+      "x": 0.00017618597485125065,
+      "y": -0.0014833142049610621,
+      "z": -0.004646511748433113
+    },
+    "publisher_gid": null,
+    "publisher_gid_availability": "UNAVAILABLE",
+    "source_ns": 1795923089984796278,
+    "received_ns": 1795923089984937251,
+    "receipt_wall_ns": 1795923090014223692,
+    "receipt_monotonic_ns": 1496952591901883
+  },
+  "discovery": "Not started: safety stop elapsed<0.5s discovery trigger. R12 graph-race path not live-tested by this attempt.",
+  "missing_measurements": [
+    "MAVROS State/ExtendedState",
+    "connected/armed/landed",
+    "tasks",
+    "/clock",
+    "camera/lidar headers",
+    "TF messages",
+    "guard/readiness",
+    "safety-monitor outputs",
+    "independent truth"
+  ],
+  "SIL-02": "One valid odometry stream observed; other interfaces/discovery NOT TESTED",
+  "SIL-03": "One header/frame sample only, no time progression/clock/TF/truth verification",
+  "SIL-04": "Observer conservative motion stop observed; F00 armed/landed/guard/interlock/authority unknown",
+  "requirement_PASS": 0,
+  "requirement_FAIL": 0,
+  "original_in_scope_NOT_TESTED": 28,
+  "original_OUT_OF_SCOPE": 1,
+  "F00_defect_established": false,
+  "motion_limit": "One estimator velocity sample does not distinguish actual physical simulation motion, estimator noise/drift, coordinate convention or timestamp issues. No approved motion tolerance invented.",
+  "next_action": "Scoped retained-source/odometry and simulator-truth registration review; obtain separate authorization for minimal paired truth/stationarity evidence and PD-approved grounded motion criterion. Preserve strict gate until then; no blind retry or source-threshold change.",
+  "timeout": false,
+  "output_overflow": false,
+  "SUT_signals": 0,
+  "evaluator_note": "Legacy combined child-exit/cleanup flag arises from intentional child10 safety stop; cleanup independently PASS"
+}

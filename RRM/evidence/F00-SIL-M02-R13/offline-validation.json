@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-29T03:34:53.871518+00:00",
+  "baseline": "d6d6015584a746d40116b09fa1fa12c2510cd2f9",
+  "checks": {
+    "baseline_branch_and1871_protected_paths": "PASS",
+    "R12_source_tests_supervisor_and_all_prior_evidence_unchanged": "PASS",
+    "all29_original_criteria_and7_untracked_preserved": "PASS",
+    "one_exact_R12_source_safety_stop_clean_termination_no_exception_retry": "PASS",
+    "one_real_odometry_finite_nonzero_velocity_and_intended_stop_end_record": "PASS",
+    "existing_evaluator_stopped_capture_no_fabricated_vehicle_state_or_PASS_FAIL": "PASS"
+  },
+  "scope": "Static source/preservation/evidence arithmetic only; no runtime retry",
+  "observation_attempts": 1,
+  "messages": 1,
+  "original_requirement_PASS": 0,
+  "original_requirement_FAIL": 0
+}

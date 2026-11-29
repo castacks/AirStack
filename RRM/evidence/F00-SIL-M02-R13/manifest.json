@@ -1,0 +1,41 @@
+{
+  "schema": "F00-M02-R2-PREPARED-1",
+  "source_commit": "d6d6015584a746d40116b09fa1fa12c2510cd2f9",
+  "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+  "workflow_sha256": "7239fbdb6011df2d14bf7e1b1f6af1aa39ed107f88c31bb29be34e87ab002025",
+  "workflow_run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R13-20261129T033115Z",
+  "runtime_identity": {
+    "workflow_path": "RRM/inputs/osmo/airstack-live-replan-ore-proj-one-gpu.yaml",
+    "released": true,
+    "simulation_only_confirmed": true,
+    "run_id": "airstack-live-replan-ore-proj-one-gpu-4:M02-R13-20261129T033115Z",
+    "operator": "Program Director (PD), current availability confirmed by M02-R13 live release",
+    "stop_procedure": "PD currently available with OSMO cancellation access for airstack-live-replan-ore-proj-one-gpu-4. Codex terminates only owned diagnostic via reviewed supervisor. No workflow cancellation executed/tested, no immediate disarm/landing guarantee.",
+    "robot_container_id": "389949c1a1c561e0bf2a3e54cb107563e353b35e27fc2814c9365d1626d335bb",
+    "duration_s": 8,
+    "limit_bytes": 4194304,
+    "output": "/tmp/rrm-f00-m02-r13-20261129T033115Z",
+    "sensors": {
+      "/robot_1/sensors/ouster/point_cloud_raw": "sensor_msgs/msg/PointCloud2",
+      "/robot_1/sensors/front_stereo/left/image_rect": "sensor_msgs/msg/Image"
+    },
+    "tf_topics": [
+      "/tf",
+      "/tf_static"
+    ],
+    "source_configuration": "CFG-F00-M02-OBS-01 existing SUT; exact R12 corrected observer/session/supervisor/writer hashes verified",
+    "sensor_binding_status": "Existing approved exact channels retained; initial state acquired by observer; no topic/control scope expansion.",
+    "workflow_id": "airstack-live-replan-ore-proj-one-gpu-4",
+    "task": "workspace",
+    "workspace_hostname": "bd3136cd8e5e432f-f0ef8a08b1784733",
+    "repeat_release_status": "M02-R13 independent PD release: exactly one8s/4MiB corrected R12 observation, no retry",
+    "simulation_scope": "Fresh selected MAVROS->Isaac/PX4 SITL target verified, no known physical-FC descriptor in selected processes. Universal device/network isolation not asserted."
+  },
+  "workflow_association": "DECLARED; verify actual submitted record before execution",
+  "source_sha256": "4ecdd6ac95456f00b54bb1bc022c56dc4232648d5d381c6fcda0e58a46ec7b2b",
+  "request_sha256": "c011e3a983595fffd6c16871cebbc8c8317576391f73bbf21cc5b027991d2904",
+  "supervisor_sha256": "7e1a01afdcf99d44593b9f177d103d86ee5e0fdc61a74ce592cdecf708bb0ffa",
+  "records_source_sha256": "6c8244be8c96657e65548b05bcd63a65649bc841a384a5036d573eaed90daccd",
+  "matrix_sha256": "da1ab2396b3279cb45f625f2a6e8d0734dea93827f241b901f8c1bb01d43a180",
+  "execution_authorized_by_preparation": false
+}

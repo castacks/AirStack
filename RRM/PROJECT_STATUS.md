@@ -1,15 +1,15 @@
 # RRM project status
 
-Status snapshot: 2026-11-29 UTC; author Codex. M02-R12 separates one-shot bounded discovery worker from telemetry recorder loop; parent0975a144cc514826afed0b4ea7feca8fc8583f09. Exact Jazzy NodeNameNonExistentError is explicit per-query unavailability preserving identity/type/query, not capture abort. Generic graph/type/integrity/safety/output failures remain hard; worker budget/cancellation/join and original supervisor bound retained.58 offline tests PASS, including full simulated8s telemetry after race and stuck-worker cleanup failure. Fresh disabled package ready for independent PD release; no live ROS query/observation or SUT changes. R5/R7/R9/R11/history/all29/protected and seven untracked files unchanged.
+Status snapshot: 2026-11-29 UTC; author Codex. M02-R13 single released corrected-R12 observation attempted from parentd6d6015584a746d40116b09fa1fa12c2510cd2f9. Intended MOTION_UNRESOLVED safety stop on first odometry-reported nonzero linear velocity; child10/cleanupPASS/reaped/proc/group absent. Recorder elapsed0.21070130006410182s;3569 bytes/4 records/1 message and explicit end. No exception/retry/additional runtime query after harvest; discovery trigger not reached. Actual simulator motion vs estimator noise/bias unresolved; no original PASS/FAIL or F00 defect inferred. All29/protected/history/seven unrelated files preserved.
 
 | Field | Current state / evidence |
 |---|---|
 | Current baseline | Existing F00 implementation and its conditionally designated AirStack SUT; original frozen F00 remains CLOSED / FROZEN / QUALIFICATION BLOCKED; successor qualification and historical equivalence unestablished |
 | Repository / branch | castacks/AirStack / ore_proj |
-| Current milestone | M02 — R12 discovery race architecture repaired/offline-validated; fresh denied package READY FOR SEPARATE PD RELEASE REVIEW, no live repeat |
-| Current gate | Separate PD observation release and current target/intervention review; verify final approved config/request/child hashes before one8s/4MiB attempt |
-| Last completed milestone | R11 partial observation0975a144cc514826afed0b4ea7feca8fc8583f09; containing R12 commit repairs tooling/offline tests only, not further SIL qualification |
-| Last local commit (full SHA verified at snapshot preparation) | 0975a144cc514826afed0b4ea7feca8fc8583f09 (R12 parent; completion is containing commit) |
+| Current milestone | M02 — R13 intended diagnostic motion stop; one odometry sample retained, no full8s/SIL acceptance |
+| Current gate | Resolve estimator motion/stationarity admission with registered source/truth evidence and PD-approved criterion; no tolerance invented or gate bypass |
+| Last completed milestone | R12 tooling repaird6d6015584a746d40116b09fa1fa12c2510cd2f9; containing R13 commit records one intended safety-stopped observation, not full SIL qualification |
+| Last local commit (full SHA verified at snapshot preparation) | d6d6015584a746d40116b09fa1fa12c2510cd2f9 (R13 parent; completion is containing commit) |
 | M00-E1 completion commit | 31e33893ef2fa0f724862a980f6b5db0d62509d2; RRM/handoffs/M00E1_HANDOFF.md |
 | M00-E1A completion commit | df8ebd18a6e16909cca461e18dfba882b53c8120; RRM/handoffs/M00E1A_HANDOFF.md |
 | M00-E1B completion commit | 4326dd079a2d80518983a5b793b9bab7f751a5db; RRM/handoffs/M00E1B_HANDOFF.md |
@@ -19,21 +19,31 @@ Status snapshot: 2026-11-29 UTC; author Codex. M02-R12 separates one-shot bounde
 | GOV-001A completion commit | a72b8f412f2567e870903e2f4fec8082bc437e21; actual D1/D3/D5 project dispositions preserved |
 | GOV-001B completion commit | 381db1c4dcdd1bb71d047176e681bd18c72e342d; sealed request/intake checkpoint |
 | GOV-002 completion commit | 6c63054b2d1ac0dee0c5840ed3d4c31083874177; historical handoff preserved |
-| Remote synchronization | No push/fetch/remote changes; RRM discovery/evaluator/test correction and R12 contract/results/package/readiness/handoff/status local commit only |
+| Remote synchronization | No push/fetch/remote changes; R13 raw/processed partial observation, requirement assessment, handoff/status local commit only |
 | Requirements coverage | 29 mapped D2 rows: 28 in-scope NOT_TESTED, 1 OUT_OF_SCOPE; verified 0, failed 0, qualification 0. Blocked 28 is an overlay on NOT_TESTED, not another denominator |
-| Current engineering activity | One discovery worker returns snapshots or critical errors; main alone records/spins. Exact missing-node race retained per query, finite discovery attempts/no retry;58 offline tests PASS including continued8s fake capture |
+| Current engineering activity | Selected R12 target/source verified; first odometry reports linear velocity norm0.004513189009753985m/s and strict observer gate ends intentionally; no graph-worker runtime path reached or source change |
 | Current project PD | ChatGPT — RRM engineering-program decision authority, explicitly designated by user directive RRM-C001-F00-GOV-001A, received 2026-11-27; no signature/external organizational authority invented |
 | D1 — Architecture selection | M02A D-M01-01 conditionally designates existing AirStack/robot/PX4/Isaac prospective SUT. Target/image identity matches M01; exact loaded binaries/effective configuration and historical R4/R5C equivalence remain unverified |
 | D2 — Material configuration change | CFG-F00-M02-OBS-01 identifies unchanged existing prospective SUT. Accepted M04A candidate is separate CFG-F00-M02-START-01, not deployed. Current preparation grants no protected change/build/start; experimental180s/native10s limits unchanged |
 | D3 — Evidence policy | APPROVED AS PROJECT EVIDENCE POLICY. Diagnostic observations do not automatically qualify F00, prove equivalence/root cause/repeatability, close G0 or authorize operational use |
 | D4 — Ownership | PD controls remote NVIDIA OSMO workflow cancellation, compute and images. Direct PD Docker terminal access not assumed. Cancellation latency/effects unverified; Docker pause/stop unapproved contingency only |
-| D5 — Engineering scope | R12 repair/offline regressions/installed-source contract inspection/disabled package only. No live graph/subscription/telemetry probe, SUT modification or R11 release reuse |
-| Primary finding | Fresh guard readyfalse/STARTUP_DEADLINE corroborates existing unresolved startup-readiness finding; R9 cannot establish root cause or reset/deploy. New tooling M02R9-VT01 graph namespace error interrupted telemetry |
-| Next action | PD reviews R12 architecture/results and separately releases one8s/4MiB observation with current target/intervention checks; regenerate approved request/hashes and verify actual child identity |
-| Remaining approvals | Corrected telemetry observation NOT AUTHORIZED in R12; no automatic retry, operational source/control/parameter/restart/fault/HIL/flight authority |
-| Last update evidence | RRM/engineering/F00-SIL-M02-R12/; RRM/evidence/F00-SIL-M02-R12/; RRM/handoffs/F00_SIL_M02_R12_HANDOFF.md |
+| D5 — Engineering scope | R13 released one8s/4MiB read-only attempt with current PD availability; attempt consumed by early safety stop. Only bounded evidence harvest/offline assessment followed; no retry/control/lifecycle action |
+| Primary finding | M02R13-SF01 unresolved estimator-reported velocity/stationarity admission. No independent truth confirms simulator motion; current guard/armed/landed unknown. Historical startup finding remains OPEN, not resampled |
+| Next action | Scoped odometry source/config/truth/ground-registration review and evidence-based PD stationarity criterion; separately authorize minimal paired truth/current-state data if needed. No blind retry or arbitrary threshold |
+| Remaining approvals | Further data collection or complete observation requires separate PD release and resolved admission; no gate weakening, operational source/control/parameter/restart/fault/HIL/flight authority |
+| Last update evidence | RRM/engineering/F00-SIL-M02-R13/; RRM/evidence/F00-SIL-M02-R13/; RRM/handoffs/F00_SIL_M02_R13_HANDOFF.md |
 
-## M02-R12 current architecture and repeat readiness
+## M02-R13 current observation — intended motion stop
+
+Fresh exact selected workspace/robot/Isaac/PX4-SITL/FCU/domain and corrected R12 observer/session/supervisor/writer hashes verified; current independent PD release/intervention availability and fresh config/output bound to actual child. Selected simulation-chain scope only, no universal isolation/new OSMO attestation. No SUT/control/lifecycle/software change.
+
+First actual odometry message reports linear velocity(0.0028906998593310022,0.0031236045437304924,0.001501940083829611)m/s, norm0.004513189009753985m/s. Frame map/childbase_link, header31706.809291297; raw pose/twist/metadata retained. Unchanged gate records then stops MOTION_UNRESOLVED. One estimator sample does not prove actual simulated motion, jitter/bias/displacement/ground contact or AGL; no approved tolerance invented. New M02R13-SF01 is this stationarity admission issue, distinct from open M01-SF01 landing finding.
+
+Recorder elapsed0.21070130006410182s,3569 bytes/4 records/1 message+end. Intended child10, supervisor/transport0, cleanupPASS/reaped/proc/group absent, no timeout/overflow/signals or exception. One bounded harvest, no retry/additional runtime query.0.5s discovery trigger not reached, worker not started; no live validation of graph-race fix from R13. No MAVROS State/ExtendedState/armed/landed/task/clock/sensor/TF/guard/monitor data; previous samples remain historical. Diagnostic stop ran, no full F00 safety/interlock/requirement PASS/FAIL established.
+
+Next action is scoped retained odometry/config/truth/ground-registration review and PD-approved stationary/motion criterion, with separate minimal paired truth/current-state authorization if needed. Do not weaken gate/retry/start truth capture/reset guard/restart without applicable decision. All29 original fields/criteria remain28 NOT TESTED/one survey exclusion; M01-SF01/startup/native10s/experimental180s/REC-01/source/frozen/truth/physical/HIL/flight/independent limits unchanged. Stop after local commit for PD review, no push.
+
+## Historical M02-R12 architecture and repeat readiness
 
 One-shot discovery runs separately from the subscription/recorder thread. Worker reads graph cache only, writes no recorder data; main polls result without waiting and alone records graph/messages. Exact installed rclpy.node.NodeNameNonExistentError is caught per service query, preserving supplied node/raw aliases/query/type/message and explicit NODE_NOT_AVAILABLE. No live retries; at most one worker/snapshot,8 endpoints/topic64total16query nodes,2s cooperative discovery budget. Generic errors/type conflicts still fatal on main poll; safety/corrupted payload/output/default-release behavior unchanged. Stuck native calls cannot be Python-preempted: bounded worker join fails explicitly and unchanged12s owned-child/16s transport supplies outer hard termination boundary, never silently clean.
 
