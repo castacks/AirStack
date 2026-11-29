@@ -1,3 +1,7 @@
+# M02-R24 current checkpoint
+
+2026-11-29: lightweight preflightPASS; new actual196callbacks/8channels/8.014s, ready=true/READY, MAVROS connected/disarmed/ON_GROUND, monitor healthy/no timeout/escalation. All5task status publishers present but0callbacks. New deployment episode; no historical-latch recovery or startup timing claim.0PASS/0FAIL/28blocked-not-tested/1exclusion. Reusable preflight adopted; see handoffs/F00_SIL_M02_R24_HANDOFF.md. Earlier snapshots historical.
+
 # M02-R23 current checkpoint
 
 2026-11-29: authenticated running replacement -5/workspace found and pod-associated. Basic source/Jazzy/domain/FCU/Isaac/guard fingerprints match; robot image changed and full compatibility remains unverified. No verification telemetry collected pending image/configuration delta assessment. 0 PASS / 0 FAIL / 28 blocked-not-tested / 1 exclusion. See handoffs/F00_SIL_M02_R23_HANDOFF.md. Earlier snapshots below are historical.

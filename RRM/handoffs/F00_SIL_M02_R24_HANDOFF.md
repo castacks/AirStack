@@ -1,0 +1,5 @@
+# M02-R24 actual measurement handoff
+
+Risk-based preflightPASS for selected -5/workspace, domain1/robot_1/Jazzy/internal MAVROS/Pegasus PX4 SITL; relevant source/guard hashes match, robot image delta qualified for passive claims only. One targeted discovery + one8s safety sample:196callbacks/8channels/8.014370619s; readytrue/READY31each; MAVROS connected/disarmed5/ON_GROUND29; monitor healthy/timeoutfalse/escalationfalse25each. No critical stop, all cleanupPASS. Raw timestamps/first/latest/counts/endpointGIDs retained; sampled, not lossless. No odometry collected or stationarity claimed.
+
+All5task status publishers present, correct GoalStatusArray type,0messages received; inactivity/authority unresolved. New deployment READY is not old-latch recovery or startup-time proof.0PASS/0FAIL/28blocked-not-tested/1exclusion; M01-SF01 unchanged. Reusable LIGHTWEIGHT_WORKFLOW_PREFLIGHT.md incorporated into successor acceptance procedure. Next read-only task-status QoS/publication check; truth enablement still separate PD decision. No operational changes/restart/flight/push.

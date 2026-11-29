@@ -1,0 +1,11 @@
+{
+  "result": "PASS_FOR_BOUNDED_READ_ONLY_DIAGNOSTICS",
+  "workflow": "airstack-live-replan-ore-proj-one-gpu-5",
+  "pod": "731047909eaa4a4c-9518aac32121470f",
+  "robot": "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+  "isaac": "0520ce17bc8e2f1a6734dcf189e5c2c98d45666b62780ba97f13a2a91ffda574",
+  "guard_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "simulation_scope": "Selected internal MAVROS UDP endpoint and Pegasus PX4 SITL instance1; not universal privileged-host physical isolation attestation",
+  "image_delta": "Robot image d3580be differs from77e4cfc; accepted scoped metadata/safety observation per R24 PD decision; not source-build or frozen baseline equivalence",
+  "stationarity": "UNVERIFIED; no odometry or motion-dependent measurement admitted"
+}

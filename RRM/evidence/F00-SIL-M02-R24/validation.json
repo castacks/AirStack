@@ -1,0 +1,12 @@
+{
+  "original_rows_preserved": 29,
+  "cleanup": "ALL_PASS",
+  "callbacks": 196,
+  "elapsed_s": 8.014370618853718,
+  "critical_stops": [],
+  "odometry_samples": 0,
+  "pass_count": 0,
+  "fail_count": 0,
+  "blocked_not_tested": 28,
+  "exclusion": 1
+}
