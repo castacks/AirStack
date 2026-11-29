@@ -1,0 +1,19 @@
+{
+  "result": "PASS_OFFLINE_ONLY",
+  "checks": 20,
+  "actual_candidate_rollback_integration_cases": 7,
+  "pure_coordinator_cases": 13,
+  "qualified_sources": {
+    "recovery.py": "bca5f78a2107bdd6cc3415d8106a1113ef3deabb27923e70c43846140d8f73c2",
+    "controlled_session_candidate.py": "70d77b7657919951fe493f435d871894a470e4648d725b8a244822807b3128f7",
+    "test_recovery.py": "9afd27f00d5124b4691c2f046aa0b58ccf94b8057ab2b6e03296e6870849bdc5"
+  },
+  "unchanged_stop_helper_sha256": "918a878f36edf02e9ce148e6b469efe2d6caac97a574abab45746ea41c0ab3c9",
+  "stop_budget_s": 3,
+  "stop_budget_change": false,
+  "guard250ms_or_safety_changes": false,
+  "ROS_or_OS_process_actions_in_tests": 0,
+  "operational_deployment": false,
+  "original_package_unchanged": true,
+  "development_failure": "Initial integration harness omitted View from its injected namespace; positive-path cases failed. Harness corrected; failed output retained separately. Final tests execute actual candidate rollback AST with no operational main."
+}

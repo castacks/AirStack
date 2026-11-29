@@ -1,0 +1,48 @@
+{
+  "result": "PROCESS_STOP_OVER_BUDGET_CONFIRMED_INTERNAL_PHASE_UNRESOLVED",
+  "baseline": "9bddabc0ad4e214845c973cfcddb69d62852e57f",
+  "confirmed": [
+    "Original MAVROS deferred signal worker logged at1795992476.188034382",
+    "Same PID/start/argv remained non-zombie after3shelper deadline",
+    "Stop completion means absent/Z, not service shutdown or parent reaping",
+    "R38premature restored-server marker and native-before-server ordering defect",
+    "No instrumentation activation caused R38stop; original components now retain R38restored identities"
+  ],
+  "unresolved": [
+    "Exact shutdown wait stage or thread responsible",
+    "Relative contribution of scheduler/resource contention",
+    "Kernel exit instant within post-deadline witness to parent-notice interval"
+  ],
+  "correction": {
+    "scope": "RRM recovery bookkeeping and ordered rollback only",
+    "offline_tests": 20,
+    "actual_candidate_AST_integration_tests": 7,
+    "stop_limit_s": 3,
+    "stop_limit_unchanged": true,
+    "original_F00_and_safety_unchanged": true,
+    "deployed": false
+  },
+  "runtime_actions": {
+    "authenticated_workflow_query": true,
+    "read_only_proc_package_logs": true,
+    "ROS_sampling": false,
+    "signals": 0,
+    "restarts": 0,
+    "deployments": 0,
+    "parameter_changes": 0,
+    "flight_commands": 0,
+    "truth_activations": 0,
+    "pushes": 0
+  },
+  "next_action": {
+    "recommended": "SeparatePDapproval for one original-native-only recovery after fresh safe MAVROS/monitor and readback preflight; leave MAVROS running",
+    "current_authorization": "Preparation only; R39does not authorize execution",
+    "matched_capture": "Still gated: exact R37server hooks need process initialization; prefer next already planned/authorized start, not repeatR38shutdown. No supported live attach established."
+  },
+  "verdicts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  }
+}

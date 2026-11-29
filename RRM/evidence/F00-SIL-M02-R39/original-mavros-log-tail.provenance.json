@@ -1,0 +1,9 @@
+{
+  "container_path": "/root/.ros/log/mavros_node_19635_1795972441106.log",
+  "file_bytes": 28051,
+  "offset": 0,
+  "bytes": 28051,
+  "sha256": "7567d50307dc018fdd4f0b8f1d9926023c6c8e25de16ea5ede3be4e254d390a2",
+  "wall_ns": 1795993761335496117,
+  "scope": "Existing retired MAVROS process ROS log, bounded131072byte tail; no signals"
+}

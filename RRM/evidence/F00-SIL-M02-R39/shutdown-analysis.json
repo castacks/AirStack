@@ -1,0 +1,49 @@
+{
+  "result": "CONFIRMED_POST_SIGNAL_NONEXIT_BEYOND_STOP_BUDGET; INTERNAL_STAGE_UNRESOLVED",
+  "original_host_pid": 72464,
+  "original_container_pid": 19635,
+  "original_start_ticks": "154999163",
+  "parent_host_pid": 72398,
+  "parent_container_pid": 19569,
+  "signal": "SIGINT per source; deferred handler genericSIGINT/SIGTERM notification witnessed",
+  "stop_attempt_entry_wall_ns": 1795992476089171621,
+  "deferred_signal_worker_wall_ns": 1795992476188034382,
+  "stop_helper_failure_wall_ns": 1795992479213359608,
+  "non_zombie_same_identity_witness_wall_ns": 1795992479214422803,
+  "parent_clean_exit_notice_wall_ns": 1795992482249168200,
+  "process_exit_wall_interval_ns": {
+    "lower_exclusive": 1795992479214422803,
+    "upper_inclusive": 1795992482249168200
+  },
+  "durations_s": {
+    "attempt_entry_to_deferred_handler": 0.098862761,
+    "deferred_handler_to_non_zombie_witness": 3.026388421,
+    "deferred_handler_to_parent_notice": 6.061133818,
+    "attempt_entry_to_parent_notice": 6.159996579,
+    "exit_interval_width": 3.034745397
+  },
+  "signal_send_wall_interval_ns": {
+    "lower_inclusive": 1795992476089171621,
+    "upper_inclusive": 1795992476188034382,
+    "qualification": "Causal bracket from sole recorded SIGINT sender and deferred notification; syscall timestamp absent"
+  },
+  "stop_deadline_wall_interval_ns": {
+    "lower_inclusive": 1795992479089171621,
+    "upper_inclusive": 1795992479213359608,
+    "qualification": "End assigned after kill returns; deferred handler can run before sender schedules again. Do not equate handler+3s to exact deadline."
+  },
+  "confidence": {
+    "signal_notification": "DIRECT_RETIRED_PROCESS_LOG",
+    "post_deadline_nonexit": "HELPER_FAILURE_AND_SAME_PID_START_ARGV_LIVING_WITNESS; state nonZ from executed source",
+    "internal_shutdown_stage": "UNOBSERVED",
+    "reaping_only_explanation": "EXCLUDED_AS_SOLE_CAUSE_OF_3sFAILURE; Zwould_complete",
+    "instrumentation_causality": "EXCLUDED; candidate starts0 and original binary/no preload",
+    "container_lifecycle": "NO_RESTART_RECREATION_EVIDENCE; same running containers and unchanged simulator/PX4",
+    "resource_contention": "UNRESOLVED; no contemporaneous thread/scheduler/cpu history"
+  },
+  "clock_qualification": "R38 controller/observer monotonic ordering preserved; retired rclcpp and launch records are wall-clock logs in same target. Numeric precision is not UTC accuracy; no per-event monotonic stamp for signal worker or actual exit.",
+  "source_logs": {
+    "signal_line": "[INFO] [1795992476.188034382] [rclcpp]: signal_handler(SIGINT/SIGTERM)",
+    "clean_notice": "1795992482.2491682 [INFO] [mavros_node-3]: process has finished cleanly [pid 19635]"
+  }
+}

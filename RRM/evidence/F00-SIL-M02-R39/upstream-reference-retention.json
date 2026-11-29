@@ -1,0 +1,50 @@
+{
+  "scope": "Read-only primary version-tag sources; retained locally outside checkout; URL/content hashes in upstream-source-provenance.json",
+  "files": [
+    {
+      "file": "io_context_runner.hpp",
+      "sha256": "f5282094b0ccda27db684d071852657bd98595c988fbb48e362558896208c830",
+      "bytes": 4093
+    },
+    {
+      "file": "mavros_node.cpp",
+      "sha256": "20bb34de4dc6c03d71dba061438e33d3d5cfb67c4c922183aef4c91d9dd2de30",
+      "bytes": 3612
+    },
+    {
+      "file": "mavros_router.cpp",
+      "sha256": "2b27b1fafca1e9507c07a52e1bc9096157a9b9130a6446a24c87a62073d277f8",
+      "bytes": 20768
+    },
+    {
+      "file": "mavros_router.hpp",
+      "sha256": "eadc2fe27d854e7147d838c41ae2f755f23f65b860c51746f54f9e807c52b929",
+      "bytes": 12244
+    },
+    {
+      "file": "mavros_uas.cpp",
+      "sha256": "f95ea33953ddfe373e6ba8e64ae8bf47898a4c67f00e6e1138eee6ffbc73d884",
+      "bytes": 14633
+    },
+    {
+      "file": "mavros_uas.hpp",
+      "sha256": "6a34a7a864591626948c275e202f686258be7a374b87808d94b3abeb274e9d67",
+      "bytes": 17983
+    },
+    {
+      "file": "rclcpp_signal_handler.cpp",
+      "sha256": "3b914a317f73a75bd9771e55c2735b371fc96d0e7d888392be3d82e1b868bea3",
+      "bytes": 12032
+    },
+    {
+      "file": "uas_executor.hpp",
+      "sha256": "15b6e4a23f44a5baa5420462e3411cb33439ec06871b4552c097ba40c7beae7e",
+      "bytes": 2030
+    },
+    {
+      "file": "udp.cpp",
+      "sha256": "a10c637f664cfd5d5b60a741e69b324a43e5c2e5e5d02c0e9bc35c384861ad65",
+      "bytes": 9845
+    }
+  ]
+}

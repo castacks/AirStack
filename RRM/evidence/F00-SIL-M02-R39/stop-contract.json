@@ -1,0 +1,11 @@
+{
+  "source": "RRM/engineering/F00-SIL-M02-R37/component.py",
+  "sha256": "918a878f36edf02e9ce148e6b469efe2d6caac97a574abab45746ea41c0ab3c9",
+  "deadline_s": 3,
+  "clock": "time.monotonic; deadline assigned immediately AFTER os.kill returns",
+  "completion": "Exact target /proc/PID absent or stateZ. Not service closure, thread completion individually, or parent wait/reaping.",
+  "poll_s": 0.025,
+  "signals": "One SIGINT; no escalation/retry",
+  "R38_failure": "No completion observed within3s; subsequent living() witness confirms same target non-zombie",
+  "source_unchanged": true
+}

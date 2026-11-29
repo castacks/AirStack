@@ -1,0 +1,16 @@
+{
+  "result": "PASS_EXECUTABLE_AND_DOCUMENTATION_SOURCES",
+  "raw_exceptions": [
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R39/installed-package-inventory.development-incomplete.stdout.txt",
+      "line": 5,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R39/original-mavros-log-tail.txt",
+      "line": 3,
+      "reason": "trailing whitespace."
+    }
+  ],
+  "policy": "Preserve retired process log and raw diagnostic stdout bytes; no executable/documentation source exception"
+}

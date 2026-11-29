@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "changed_existing_top_level_functions": [
+    "helper",
+    "stop_original"
+  ],
+  "unchanged_existing_functions": [
+    "rec",
+    "living",
+    "fail_if_critical",
+    "drain_observer",
+    "mapping",
+    "inspect_process",
+    "launch",
+    "stop_candidate",
+    "resources",
+    "interrupted"
+  ],
+  "main_change": "Capture failure latch and finally restoration coordinator only; no diagnostic/restart execution in R39",
+  "new_coordinator_imports": [
+    "dataclasses"
+  ],
+  "R37stop_helper": "UNCHANGED exact SHA in stop-contract.json",
+  "native_binary_and_F00_sources": "UNCHANGED",
+  "qualification": "Offline actual rollback AST exercised; retained main is not a live-qualified activation package"
+}

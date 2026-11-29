@@ -1,0 +1,9 @@
+ros-jazzy-libmavconn 2.16.0-1noble.20260927.163522
+ros-jazzy-mavros 2.16.0-1noble.20261105.153218
+ros-jazzy-rclcpp 28.1.23-1noble.20261105.084818
+ros-jazzy-rmw-fastrtps-cpp 8.4.5-1noble.20261105.065411
+ 
+/opt/ros/jazzy/src ['gmock_vendor', 'gtest_vendor']
+/opt/ros/jazzy/share/mavros ['launch', 'package.dsv', 'local_setup.dsv', 'cmake', 'local_setup.zsh', 'package.xml', 'local_setup.sh', 'environment', 'mavros_plugins.xml', 'local_setup.bash']
+/opt/ros/jazzy/include ['tf2_geometry_msgs', 'rmw_fastrtps_shared_cpp', 'teleop_twist_joy', 'diagnostic_msgs', 'qt_gui_cpp', 'service_msgs', 'urdf_parser_plugin', 'rosbag2_transport', 'rosbag2_cpp', 'tf2_msgs', 'turtlesim', 'tf2', 'intra_process_demo', 'image_transport', 'rosgraph_msgs', 'lifecycle_msgs', 'laser_geometry', 'action_msgs', 'type_description_interfaces', 'rcl', 'rosidl_typesupport_interface', 'rcl_yaml_param_parser', 'rclcpp_action', 'rosbag2_compression', 'pcl_msgs', 'rviz_rendering', 'pendulum_msgs', 'rcl_lifecycle', 'pcl_conversions', 'rosbag2_compression_zstd', 'rcl_interfaces', 'message_filters', 'std_msgs', 'image_geometry', 'rviz_default_plugins', 'trajectory_msgs', 'std_srvs', 'resource_retriever', 'tlsf', 'visualization_msgs', 'tf2_eigen', 'tf2_kdl', 'tracetools', 'urdfdom_headers', 'rosidl_typesupport_fastrtps_cpp', 'libstatistics_collector', 'class_loader', 'rcutils', 'map_msgs', 'tf2_sensor_msgs', 'rosidl_dynamic_typesupport', 'action_tutorials_interfaces', 'sensor_msgs', 'mcap_vendor', 'rosidl_typesupport_c']
+/opt/ros/jazzy/lib/mavros/mavros_node True /opt/ros/jazzy/lib/mavros/mavros_node

@@ -1,3 +1,7 @@
+# M02-R39 current checkpoint
+
+2026-11-29: retired MAVROS log confirms deferred signal handling before3snonexit. Internal teardown/thread cause unresolved; parent clean-exit notice is an upper bound, not exact6.16sshutdown. Reaping alone cannot explain helper failure (Zcompletes); no instrumentation was active. Actual RRMrollback candidate fixes pending-exit/restoration ordering;20offline testsPASS,3slimit/F00unchanged. No runtime signal/restart/deployment. Recommend separatePDapproval for one original-native-only recovery with MAVROS kept running; matched capture still needs a safe planned process-start opportunity.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R39_HANDOFF.md. Prior snapshots historical.
+
 # M02-R38 current checkpoint
 
 2026-11-29: STOPPED during original MAVROS shutdown, before matched activation.3sSIGINT allowance exceeded; monitor receipt_wall_timeout; original exited cleanly about6.160safter stop-attempt entry.0instrumented starts/0requests; historical250msmechanism unresolved. Original binary/config/env restored once per component; final connected/disarmed/ON_GROUND/healthy, native STARTUP_DEADLINE. Initial restoration marker was premature; ordering defect documented,9offline policy regressionsPASS. No retry/reset/repair/flight/truth/push. Shutdown/monitor-compatible method needs review before another separately authorized session.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R38_HANDOFF.md. Prior snapshots historical.

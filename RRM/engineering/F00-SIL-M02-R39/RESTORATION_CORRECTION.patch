@@ -1,0 +1,100 @@
+--- R38-executed/controlled_session.py
++++ R39-offline-candidate/controlled_session.py
+@@ -1,10 +1,14 @@
+-"""Single-use exact R37 package deployment under R38; no retry/recovery paths."""
++"""R39 OFFLINE CANDIDATE: corrected R38 rollback, not live-authorized.
++Do not run on the current target. R37 stop helper and native libraries unchanged.
++"""
+ from pathlib import Path
+ import sys,os,time,json,subprocess,threading,signal,hashlib,struct
+ BASE=Path('/tmp/rrm-r38-session-20261129');PREFIX=BASE/'package';RUN='M02-R38-20261129'
+ OUT=Path('/root/AirStack/robot/ros_ws/.rrm-diagnostics')/RUN
+ sys.path.insert(0,str(PREFIX/'tools'))
+ from component import identity,sha,verify_package,ALLOWED
++from recovery import Recovery,View
++recovery=Recovery()
+ record_path=BASE/'deployment-record.json';assert not record_path.exists(),'SINGLE_USE_NO_RETRY'
+ snapshots={role:json.loads((BASE/'private'/(role+'.json')).read_text()) for role in ('server','native')}
+ records=[];children={};touched=False;latest={};critical=[];observer_rows=[];lock=threading.Lock();observer=None;reader=None
+@@ -18,7 +22,9 @@
+  return p.exists() and p.joinpath('stat').read_text().split()[2]!='Z'
+ def helper(args):
+  p=subprocess.run([sys.executable,'-B',str(PREFIX/'tools/component.py'),*args],capture_output=True,text=True,timeout=5)
+- rec('helper',mode=args[0],returncode=p.returncode,stdout=p.stdout[:4096],stderr=p.stderr[:4096]);assert p.returncode==0,'HELPER_FAILED_NO_RETRY'
++ rec('helper',mode=args[0],returncode=p.returncode,stdout=p.stdout[:4096],stderr=p.stderr[:4096]);
++ if p.returncode!=0:recovery.fail_capture()
++ assert p.returncode==0,'HELPER_FAILED_NO_RETRY'
+ def fail_if_critical():
+  with lock:bad=list(critical)
+  if bad:raise RuntimeError('CRITICAL_PASSIVE_STATE:'+json.dumps(bad[0]))
+@@ -65,6 +71,7 @@
+   time.sleep(.01)
+  raise RuntimeError('MAPPING_NOT_VERIFIED_'+role+'_'+str(last_error))
+ def stop_original(role):
++ recovery.requested_stop(role)
+  snap=snapshots[role];rec('original_stop_begin',role=role,identity={k:snap[k] for k in ('pid','start_ticks','argv')})
+  helper(['stop','--authorized','--pid',str(snap['pid']),'--state',str(BASE/'private'/(role+'.json'))]);rec('original_stopped',role=role)
+ def stop_candidate(role):
+@@ -134,19 +141,49 @@
+  (BASE/'matched-analysis.json').write_text(json.dumps(dict(native=n,server=s,analysis=analysis),indent=2)+'\n')
+  rec('capture_complete',native_events=n['count'],server_events=s['count'],matched=analysis['matched_transactions'],complete=analysis['complete_native_attempts'],timeouts=sum(t['timeout'] for t in analysis['transactions']),rss_max_bytes=rssmax,process_cpu_total_s=cpu)
+ except BaseException as error:
++ recovery.fail_capture()
+  rec('critical_or_capture_stop_no_retry',error=repr(error))
+ finally:
+  if touched:
+   try:
+    for role in ('native','server'):stop_candidate(role)
+-   # Original instances that never stopped must not be overlapped or stopped again.
+-   for role in ('server','native'):
+-    snap=snapshots[role]
+-    if living(snap['pid']):
+-     assert identity(snap['pid'])=={k:snap[k] for k in ('pid','start_ticks','argv')}
+-     rec('original_still_running',role=role,identity=identity(snap['pid']))
+-    else:launch(role,True,time.monotonic_ns())
+-   rec('original_components_restored',rss_max_bytes=rssmax,process_cpu_total_s=cpu,prior_private_latch_restored=False)
++   # Pending shutdown is not restoration, even while original PID is alive.
++   def observe_original(role):
++    child=children.get((role,True));snap=snapshots[role]
++    pid=child.pid if child else snap['pid']
++    expected_ticks=snap['start_ticks'] if child is None else recovery.started_identity[role][1]
++    proc=Path('/proc')/str(pid)
++    if not proc.exists():return View(pid,expected_ticks,False,True,True)
++    stat=proc.joinpath('stat').read_text().split()
++    if stat[21]!=expected_ticks:return View(pid,stat[21],True,False,False,stat[2])
++    if stat[2]=='Z':return View(pid,stat[21],False,True,True,'Z')
++    actual=identity(pid)
++    if child is None and actual!={k:snap[k] for k in ('pid','start_ticks','argv')}:
++     return View(pid,actual['start_ticks'],True,False,False)
++    inspect_process(role,pid,True)
++    return View(pid,actual['start_ticks'],True,True,True)
++   def start_original(role):
++    global restore_boundary
++    child=launch(role,True,time.monotonic_ns());actual=identity(child.pid)
++    restore_boundary=time.monotonic_ns()
++    return View(child.pid,actual['start_ticks'],True,True,True)
++   def server_safe(view):
++    # Existing observer; require fresh State/ground/monitor AFTER the current
++    # restoration observation boundary, not old pre-stop or queued safe data.
++    with lock:copy=dict(latest)
++    needed={t for t in required if '/actuation_' not in t}
++    if any(t not in copy or copy[t]['receipt_monotonic_ns']<=restore_boundary for t in needed):return False
++    if any(copy[t].get('critical') for t in needed):return False
++    return True
++   restore_boundary=time.monotonic_ns();restore_end=time.monotonic()+8
++   while True:
++    result=recovery.step(observe_original,start_original,server_safe)
++    rec('restoration_step',state=result.state,role=result.role,complete=result.complete)
++    if result.complete:
++     rec('original_components_restored',rss_max_bytes=rssmax,process_cpu_total_s=cpu,prior_private_latch_restored=False);break
++    if recovery.halted:raise RuntimeError(result.state+'_'+result.role)
++    if time.monotonic()>=restore_end:raise RuntimeError('RESTORATION_OBSERVATION_INCOMPLETE_NO_RETRY')
++    time.sleep(.01)
+   except BaseException as error:rec('RESTORATION_INCOMPLETE_STOP',error=repr(error))
+  if observer:
+   if observer.poll() is None:os.killpg(observer.pid,signal.SIGINT)
+@@ -155,4 +192,3 @@
+    rec('OBSERVER_CLEANUP_FAILURE');os.killpg(observer.pid,signal.SIGTERM);observer.wait(timeout=1)
+   if reader:reader.join(timeout=1)
+  rec('session_finished',observer_returncode=observer.returncode if observer else None,critical_samples=len(critical),task_status_messages=sum(row.get('kind')=='sample' and '/tasks/' in row.get('topic','') for row in observer_rows))
+-

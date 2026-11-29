@@ -1,0 +1,11 @@
+# M02-R39 handoff
+
+**MAVROS processed the signal but did not exit within3s; its internal shutdown stage remains unresolved.** Newly retained original log: deferred signal worker22:47:56.188034. Same original PID/start/argv was still non-zombie22:47:59.214423. The helper checks absent/Z, so unreaped zombies cannot explain that failure. Parent clean-completion22:48:02.249168is an upper bound including notification/reaping delay, not an exact6.16steardown measurement. No instrumentation was active.
+
+RRMrollback defect corrected offline: pending SIGINT is never restored, server identity/fresh safety precede native launch, each original launches at most once, failed/critical capture cannot resume.20testsPASS, including7executing actual candidate rollback AST with fake process/time actions. Original3shelper,250msguard deadline, safety predicates and R37binaries unchanged. No operational correction deployed.
+
+Current read-only identities match R38restored originals: native27654/host133203/start157002977; MAVROS27734/host133553/start157009300. No preload/candidate. No generic ROS safety repeat; R38's final healthy/disarmed/ON_GROUND and native STARTUP_DEADLINE are explicitly historical observations, not fresh readiness admission.
+
+Recommended next single decision: authorize one original-native-only recovery after fresh lightweight safe MAVROS/readback preflight, leaving MAVROS running. See engineering/F00-SIL-M02-R39/NEXT_ACTION.md for exact original-only helper steps and no-retry conditions. This restores a startup opportunity, not matched capture or guaranteed READY. Exact R37matched server instrumentation still needs process initialization; use a separately approved planned startup opportunity rather than repeating the known disruptive same-target shutdown. No supported in-place attach established.
+
+See SHUTDOWN_ANALYSIS.md, ACTIVATION_REVIEW.md and evidence/F00-SIL-M02-R39/shutdown-analysis.json, original-mavros-log-tail.txt, correction-qualification.json. Candidate main is retained for offline review only and must not be run on the current target. All29mappings/M01-SF01/history preserved;0PASS/0FAIL/28incomplete/1exclusion. Roadmap edit unchanged/unstaged. R39issued no process signal, restart, reset, parameter change, deployment, flight, truth activation or push.

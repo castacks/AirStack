@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "baseline": "9bddabc0ad4e214845c973cfcddb69d62852e57f",
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_untouched_unstaged": true,
+  "all29prior_mapping_criteria_and_history_columns_preserved": true,
+  "verdicts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  },
+  "historical_manifests": {
+    "R34": {
+      "result": "PASS",
+      "entries": 91
+    },
+    "R35": {
+      "result": "PASS",
+      "entries": 65
+    },
+    "R36": {
+      "result": "PASS",
+      "entries": 6
+    },
+    "R37": {
+      "result": "PASS",
+      "entries": 577
+    },
+    "R38": {
+      "result": "PASS",
+      "entries": 83
+    }
+  },
+  "original_F00_and_M01_SF01_sources_unchanged": true,
+  "original_R37helper_and_archive_unchanged": true,
+  "qualified_offline_source_hashes": "MATCH",
+  "runtime_identities_unchanged": true,
+  "runtime_signals_restarts_deployments_parameter_changes": 0,
+  "preexisting_tracked_differences": [
+    "RRM/PROJECT_STATUS.md",
+    "RRM/ROADMAP_MANDATE.md"
+  ]
+}

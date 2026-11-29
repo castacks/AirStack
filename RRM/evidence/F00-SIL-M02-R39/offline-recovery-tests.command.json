@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "python3",
+    "-B",
+    "/tmp/rrm-r39-offline-20261129/test_recovery.py"
+  ],
+  "start_utc": "2026-11-29T23:16:14.767454+00:00",
+  "finish_utc": "2026-11-29T23:16:14.884296+00:00",
+  "returncode": 0,
+  "scope": "Fake processes/clock; actual candidate rollback AST; no OS process actions"
+}
