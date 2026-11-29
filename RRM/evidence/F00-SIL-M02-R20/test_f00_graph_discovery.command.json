@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_graph_discovery.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T06:00:19.280399+00:00",
+  "finished_utc": "2026-11-29T06:00:19.414680+00:00",
+  "exit_code": 0,
+  "test_sha256": "4e5daa84e2b17e91e05fc52b994796200613d2ee702931614c34370cd49eaeab",
+  "baseline": "333a4406d187593eaf2f4bcd6ab9e8f5e7f08157",
+  "scope": "Offline fakeROS/fakephysics and own disposable diagnostic processes only; no simulator/OSMO/ROS runtime queries"
+}

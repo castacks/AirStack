@@ -1,0 +1,290 @@
+{
+  "baseline": "333a4406d187593eaf2f4bcd6ab9e8f5e7f08157",
+  "authority": "M02-R20 and standing M02-R17 read-only scope",
+  "metadata": {
+    "topics_queried": 20,
+    "observed_topic_endpoints": 16,
+    "publisher_endpoints": 21,
+    "services_observed": 2,
+    "missing_snapshot_topics": [
+      "/robot_1/interface/mavros/state",
+      "/robot_1/interface/mavros/extended_state",
+      "/robot_1/tasks/navigate/_action/status",
+      "/robot_1/tasks/exploration/_action/status"
+    ]
+  },
+  "safety_sample": {
+    "elapsed_s": 8.005336547037587,
+    "received_messages": 240,
+    "channels_received": 8,
+    "counts": {
+      "/robot_1/interface/actuation_ready": 39,
+      "/robot_1/interface/actuation_status": 39,
+      "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 32,
+      "/robot_1/behavior/drone_safety_monitor/state_health_reason": 32,
+      "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 32,
+      "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 32,
+      "/robot_1/interface/mavros/extended_state": 28,
+      "/robot_1/interface/mavros/state": 6
+    },
+    "missing": [
+      "/robot_1/tasks/exploration/_action/status",
+      "/robot_1/tasks/fixed_trajectory/_action/status",
+      "/robot_1/tasks/land/_action/status",
+      "/robot_1/tasks/navigate/_action/status",
+      "/robot_1/tasks/takeoff/_action/status"
+    ],
+    "stop_reasons": [],
+    "retention": "First/latest per channel; every received message checked; not lossless",
+    "first": {
+      "/robot_1/interface/actuation_ready": {
+        "data": false
+      },
+      "/robot_1/interface/actuation_status": {
+        "data": "STARTUP_DEADLINE"
+      },
+      "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": {
+        "data": false
+      },
+      "/robot_1/behavior/drone_safety_monitor/state_health_reason": {
+        "data": "healthy"
+      },
+      "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": {
+        "data": false
+      },
+      "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": {
+        "data": "{\"schema_version\":1,\"monitor_instance_id\":\"c43b7d6e084277cbd5de1a5dbb7e09a4\",\"sequence\":186149,\"generation\":2,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.250698,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+      },
+      "/robot_1/interface/mavros/extended_state": {
+        "header": {
+          "stamp": {
+            "sec": 38063,
+            "nanosec": 719149209
+          },
+          "frame_id": ""
+        },
+        "vtol_state": 0,
+        "landed_state": 1
+      },
+      "/robot_1/interface/mavros/state": {
+        "header": {
+          "stamp": {
+            "sec": 38064,
+            "nanosec": 319149196
+          },
+          "frame_id": ""
+        },
+        "connected": true,
+        "armed": false,
+        "guided": true,
+        "manual_input": false,
+        "mode": "AUTO.LOITER",
+        "system_status": 3
+      }
+    },
+    "last": {
+      "/robot_1/interface/actuation_ready": {
+        "data": false
+      },
+      "/robot_1/interface/actuation_status": {
+        "data": "STARTUP_DEADLINE"
+      },
+      "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": {
+        "data": false
+      },
+      "/robot_1/behavior/drone_safety_monitor/state_health_reason": {
+        "data": "healthy"
+      },
+      "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": {
+        "data": false
+      },
+      "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": {
+        "data": "{\"schema_version\":1,\"monitor_instance_id\":\"c43b7d6e084277cbd5de1a5dbb7e09a4\",\"sequence\":186180,\"generation\":2,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.250698,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+      },
+      "/robot_1/interface/mavros/extended_state": {
+        "header": {
+          "stamp": {
+            "sec": 38069,
+            "nanosec": 89149089
+          },
+          "frame_id": ""
+        },
+        "vtol_state": 0,
+        "landed_state": 1
+      },
+      "/robot_1/interface/mavros/state": {
+        "header": {
+          "stamp": {
+            "sec": 38069,
+            "nanosec": 239149086
+          },
+          "frame_id": ""
+        },
+        "connected": true,
+        "armed": false,
+        "guided": true,
+        "manual_input": false,
+        "mode": "AUTO.LOITER",
+        "system_status": 3
+      }
+    }
+  },
+  "odometry_sample": {
+    "elapsed_s": 0.1269789938814938,
+    "counts": {
+      "/robot_1/odometry_conversion/odometry": 1
+    },
+    "stop_reasons": [
+      "MOTION_UNRESOLVED"
+    ],
+    "reported_speed_norm_m_s": 0.020002168953214335,
+    "interpretation": "Estimator nonzero velocity; actual simulator motion vs estimator error unresolved",
+    "frame": "map",
+    "child_frame": "base_link",
+    "raw_record": {
+      "topic": "/robot_1/odometry_conversion/odometry",
+      "type": "nav_msgs/msg/Odometry",
+      "message": {
+        "header": {
+          "stamp": {
+            "sec": 38082,
+            "nanosec": 349148793
+          },
+          "frame_id": "map"
+        },
+        "child_frame_id": "base_link",
+        "pose": {
+          "pose": {
+            "position": {
+              "x": -0.002146010985597968,
+              "y": 0.008859269320964813,
+              "z": -0.0329742431640625
+            },
+            "orientation": {
+              "x": 0.0006911780225313582,
+              "y": 0.029623195650020365,
+              "z": -0.004901257013331826,
+              "w": -0.9995489273129654
+            }
+          },
+          "covariance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "twist": {
+          "twist": {
+            "linear": {
+              "x": -0.010233993697657531,
+              "y": 0.015300150510994127,
+              "z": -0.00782671899138863
+            },
+            "angular": {
+              "x": -0.0002022554981522262,
+              "y": 0.002558998065069318,
+              "z": 0.0007602224359288808
+            }
+          },
+          "covariance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "receipt_wall_ns": 1795931858762087496,
+      "receipt_monotonic_ns": 1505721339766647,
+      "metadata": {
+        "publisher_gid_hex": null,
+        "publisher_gid_status": "UNAVAILABLE",
+        "publisher_gid_reason": "missing_or_null",
+        "metadata_unavailable": [
+          "publisher_gid"
+        ],
+        "metadata_issues": {
+          "publisher_gid": "missing_or_null"
+        },
+        "middleware_source_ns": 1795931858760830624,
+        "middleware_received_ns": 1795931858760965517
+      }
+    }
+  },
+  "all_diagnostic_cleanup": "PASS",
+  "retries": 0,
+  "live_operations_after_motion_stop": 0,
+  "full_sil_admitted": false,
+  "requirement_counts": {
+    "pass_count": 0,
+    "fail_count": 0,
+    "not_tested_blocked": 28,
+    "preserved_exclusion": 1
+  },
+  "truth_decision": "No usable independent rigid-body output established; existing opt-in source disabled by empty process env. Operational proposal only, not enabled."
+}

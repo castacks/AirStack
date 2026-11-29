@@ -1,0 +1,15 @@
+test_active_pending_canceling_task_stops (test_f00_r20_safety.SafetyTests.test_active_pending_canceling_task_stops) ... ok
+test_armed_disconnected_and_notground_stops (test_f00_r20_safety.SafetyTests.test_armed_disconnected_and_notground_stops) ... ok
+test_exact_r13_motion_stop_not_relaxed (test_f00_r20_safety.SafetyTests.test_exact_r13_motion_stop_not_relaxed) ... ok
+test_fault_escalation_stop (test_f00_r20_safety.SafetyTests.test_fault_escalation_stop) ... ok
+test_malformed_and_output_limits (test_f00_r20_safety.SafetyTests.test_malformed_and_output_limits) ... ok
+test_missing_not_marked_verified (test_f00_r20_safety.SafetyTests.test_missing_not_marked_verified) ... ok
+test_no_control_api (test_f00_r20_safety.SafetyTests.test_no_control_api) ... ok
+test_nonfinite_odometry_fails_integrity (test_f00_r20_safety.SafetyTests.test_nonfinite_odometry_fails_integrity) ... ok
+test_repeated_messages_first_latest_counts (test_f00_r20_safety.SafetyTests.test_repeated_messages_first_latest_counts) ... ok
+test_safe13channels_false_readiness_not_forced (test_f00_r20_safety.SafetyTests.test_safe13channels_false_readiness_not_forced) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK

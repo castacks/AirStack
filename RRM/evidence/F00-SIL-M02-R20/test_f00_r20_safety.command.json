@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_r20_safety.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T06:00:17.341857+00:00",
+  "finished_utc": "2026-11-29T06:00:17.415158+00:00",
+  "exit_code": 0,
+  "test_sha256": "3c7364d4d98710f1a148d2960ff0317ff160ca088f495061e59028927dedf8ec",
+  "baseline": "333a4406d187593eaf2f4bcd6ab9e8f5e7f08157",
+  "scope": "Offline fakeROS/fakephysics and own disposable diagnostic processes only; no simulator/OSMO/ROS runtime queries"
+}

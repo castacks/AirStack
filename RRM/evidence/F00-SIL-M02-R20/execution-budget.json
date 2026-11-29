@@ -1,0 +1,17 @@
+{
+  "authority": "M02-R20; prospective standing M02-R17",
+  "baseline": "333a4406d187593eaf2f4bcd6ab9e8f5e7f08157",
+  "metadata": "One fresh exact20-topic2-owner snapshot; no global enumeration",
+  "measurements": [
+    "One safety/monitor/task/MAVROS sample, max8s",
+    "If no critical safety/integrity stop, one separate odometry sample max8s with unchanged strict motion stop"
+  ],
+  "retries": 0,
+  "per_client_deadline_s": 10,
+  "outer_timeout_s": 16,
+  "stdout_limit": 65536,
+  "stderr_limit": 16384,
+  "per_measurement_output_limit": 49152,
+  "absolute_original_evidence_limit": 4194304,
+  "observation_admission": "No full SIL capture or stationarity claim; diagnostic safety and affected-motion stops preserved"
+}

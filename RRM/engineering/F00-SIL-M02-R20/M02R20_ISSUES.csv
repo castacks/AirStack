@@ -1,0 +1,6 @@
+finding,status,evidence,next_action
+STARTUP_DEADLINE,OPEN - REOBSERVED,Native readiness first/latestfalse and statusSTARTUP_DEADLINE,Retain source/timing M03 distinctions; no reset/restart or automatic requirementFAIL
+M02R20-TASK01,OPEN - OBSERVATION GAP,No5task-status payloads;3endpoint metadata present and2not observed,Exact source-bound task-owner metadata or bounded passive status investigation; no goals or exclusive-authority claim
+M02R13-SF01,OPEN - MOTION UNRESOLVED,New estimator speed0.020002168953214335m/s; strict stop; no independent truth,Independent registered rigid-body source and paired admission review
+M02R20-TRUTH01,PD OPERATIONAL DECISION REQUIRED,Truth directory empty; existing source initialization-gated with unqualified default budgets,Identify active output or approve isolated existing-recorder qualification and later controlled-startup change; not implemented
+M01-SF01,OPEN - HISTORICAL UNCHANGED,Current MAVROS grounded/disarmed reports not landing acceptance,Future independently verified disarm and ON_GROUND plus ground/contact truth

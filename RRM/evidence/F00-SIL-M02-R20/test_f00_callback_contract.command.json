@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "RRM/tests",
+    "-p",
+    "test_f00_callback_contract.py",
+    "-v"
+  ],
+  "started_utc": "2026-11-29T06:00:19.209156+00:00",
+  "finished_utc": "2026-11-29T06:00:19.280181+00:00",
+  "exit_code": 0,
+  "test_sha256": "0701e63cee10453dc3d89ba6e6cf32b9c41d5270cecb6c35f4ed0da862f6566c",
+  "baseline": "333a4406d187593eaf2f4bcd6ab9e8f5e7f08157",
+  "scope": "Offline fakeROS/fakephysics and own disposable diagnostic processes only; no simulator/OSMO/ROS runtime queries"
+}

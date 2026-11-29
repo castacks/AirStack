@@ -1,0 +1,20 @@
+{
+  "baseline": "333a4406d187593eaf2f4bcd6ab9e8f5e7f08157",
+  "observer_sha256": "f0ed5ff9e12bc8d9b87ab8fc182227e5c1ba70023c36bf82c9be72083f50161a",
+  "injected_predicates_sha256": "4423159eef89b723ba9181352df17e30e3682a28422dfc8f5fde3333a1d7c70f",
+  "source_sha256": {
+    "safety": "ed056230c1f0a28f06e5f1276ea5c10640435d710dc725f83569793e96390a6e",
+    "odometry": "7695cb66fd9c4c06e41553ec31b9e860c741a3502d38a4f001e00fc258972c11"
+  },
+  "scope": "13safety/task/MAVROS channels then, only if no critical stop, separate2odom channels. No full observation or stationarity admission.",
+  "maximum_s_per_scope": 8,
+  "raw_sample_retention": "First/latest per channel plus counts. Safety check every received payload. Not lossless.",
+  "limits": {
+    "callbacks": 4096,
+    "task_status_entries": 32,
+    "per_record_bytes": 4096,
+    "total_serialized_bytes": 49152,
+    "parent_deadline_s": 10,
+    "transport_s": 16
+  }
+}

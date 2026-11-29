@@ -1,0 +1,27 @@
+{
+  "checked_utc": "2026-11-29T06:02:45.392242+00:00",
+  "baseline": "333a4406d187593eaf2f4bcd6ab9e8f5e7f08157",
+  "tests": 125,
+  "failures": 0,
+  "checks": {
+    "protected_paths": 1871,
+    "all_prior_tracked_files_except_status": "UNCHANGED",
+    "all29_original_fields_and_historical_evidence": "PRESERVED",
+    "per_requirement_subclaim_and_missing_criterion": "COMPLETE",
+    "seven_untracked": "UNCHANGED_UNTRACKED",
+    "original_unsafe_and_callback_functions": "VERBATIM_UNCHANGED",
+    "raw_source_output_and_supervisor_hashes": "PASS",
+    "all5_cleanup": "PASS",
+    "safety_sample": "240callbacks8channels5task_status_gaps",
+    "odometry": "1message intendedMOTION_UNRESOLVED child10",
+    "live_retries": 0,
+    "live_operations_after_motion_stop": 0,
+    "truth_operational_changes": 0
+  },
+  "requirement_counts": {
+    "pass_count": 0,
+    "fail_count": 0,
+    "blocked_not_tested": 28,
+    "preserved_exclusion": 1
+  }
+}

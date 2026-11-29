@@ -1,0 +1,9 @@
+test_boundary_preserved_and_metadata_is_jsonl (test_f00_r17_metadata.MetadataStopTests.test_boundary_preserved_and_metadata_is_jsonl) ... ok
+test_genuine_endpoint_bound_still_fatal (test_f00_r17_metadata.MetadataStopTests.test_genuine_endpoint_bound_still_fatal) ... ok
+test_no_telemetry_or_control_surface (test_f00_r17_metadata.MetadataStopTests.test_no_telemetry_or_control_surface) ... ok
+test_observed_topic_bound_stops_without_retry (test_f00_r17_metadata.MetadataStopTests.test_observed_topic_bound_stops_without_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
