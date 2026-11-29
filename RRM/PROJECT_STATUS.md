@@ -1,3 +1,7 @@
+# M02-R40 current checkpoint
+
+2026-11-29: one original-native recovery successful; new28077/host140653/start157275800, original binary/config/env. MAVROS27734/host133553unchanged across92checks,0signals/restarts. Post-mapping8.013s/248callbacks:14waiting then25READYsamples over4.789s; original startup VERIFIED, safe received states/monitorhealthy. New episode, no historical-latch or continuous-readiness claim. ExternalGetdouble1.0before/after; no manual writes, reset, instrumentation, recorder or flight. Nextmatched opportunity is a separately approved planned process initialization, avoiding current MAVROSshutdown.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R40_HANDOFF.md. Prior snapshots historical.
+
 # M02-R39 current checkpoint
 
 2026-11-29: retired MAVROS log confirms deferred signal handling before3snonexit. Internal teardown/thread cause unresolved; parent clean-exit notice is an upper bound, not exact6.16sshutdown. Reaping alone cannot explain helper failure (Zcompletes); no instrumentation was active. Actual RRMrollback candidate fixes pending-exit/restoration ordering;20offline testsPASS,3slimit/F00unchanged. No runtime signal/restart/deployment. Recommend separatePDapproval for one original-native-only recovery with MAVROS kept running; matched capture still needs a safe planned process-start opportunity.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R39_HANDOFF.md. Prior snapshots historical.

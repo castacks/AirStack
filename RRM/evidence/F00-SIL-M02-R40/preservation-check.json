@@ -1,0 +1,51 @@
+{
+  "result": "PASS",
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_unchanged_unstaged": true,
+  "requirement_mappings": 29,
+  "all_prior_mapping_criteria_and_evidence_columns_preserved": true,
+  "original_F00_M01_SF01_source_unchanged": true,
+  "historical_evidence": {
+    "R34": {
+      "result": "PASS",
+      "entries": 91
+    },
+    "R35": {
+      "result": "PASS",
+      "entries": 65
+    },
+    "R36": {
+      "result": "PASS",
+      "entries": 6
+    },
+    "R37": {
+      "result": "PASS",
+      "entries": 577
+    },
+    "R38": {
+      "result": "PASS",
+      "entries": 83
+    },
+    "R39": {
+      "result": "PASS",
+      "entries": 31
+    }
+  },
+  "authorized_original_native_recovery_starts": 1,
+  "MAVROS_signals_restarts": 0,
+  "matched_or_truth_activation": 0,
+  "source_hashes_match_executed": true,
+  "guard_deadlines_predicates_unchanged": true,
+  "preexisting_tracked_differences": [
+    "RRM/PROJECT_STATUS.md",
+    "RRM/ROADMAP_MANDATE.md"
+  ],
+  "raw_callback_and_summary_counts": "MATCH",
+  "readiness_scope": "25READYsamples/4.788712swithin8.013471spost-mapping observation; no continuous/lossless/independent-stationarity claim",
+  "verdicts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  }
+}

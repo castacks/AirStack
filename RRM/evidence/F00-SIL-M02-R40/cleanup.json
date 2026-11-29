@@ -1,0 +1,9 @@
+{
+  "result": "OWNED_OBSERVER_EXITED_OUTPUT_RELOCATED",
+  "retained_runtime_output": "/tmp/rrm-r40-runtime-output-20261129",
+  "private_backups_retained": "/tmp/rrm-r40-original-recovery-20261129/private inside robot; not committed",
+  "original_native_log_inode_retained": true,
+  "no_process_restart_for_cleanup": true,
+  "matched_instrumentation_deployed": false,
+  "truth_recorder_activated": false
+}

@@ -1,0 +1,41 @@
+{
+  "result": "PASS_ORIGINAL_NATIVE_ONLY_RECOVERY",
+  "workflow": {
+    "workflow": "airstack-live-replan-ore-proj-one-gpu-5",
+    "workflow_uuid": "731047909eaa4a4c97f9d98b432c4248",
+    "task": "workspace",
+    "task_uuid": "9518aac32121470fafc278f26b5ac1fa",
+    "pod": "731047909eaa4a4c-9518aac32121470f",
+    "hostname": "731047909eaa4a4c-9518aac32121470f",
+    "status": "RUNNING"
+  },
+  "native_container_pid": 27654,
+  "native_start_ticks": "157002977",
+  "MAVROS_container_pid": 27734,
+  "MAVROS_start_ticks": "157009300",
+  "simulation_only": "Authenticated pod; internal UDP FCU172.31.0.200:14581/SITLinstance1; simulator93582/PX494240 unchanged; no serial endpoint selected",
+  "guard_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "native_executable_sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+  "helper_sha256": "918a878f36edf02e9ce148e6b469efe2d6caac97a574abab45746ea41c0ab3c9",
+  "R39_coordinator_sha256": "bca5f78a2107bdd6cc3415d8106a1113ef3deabb27923e70c43846140d8f73c2",
+  "readback": {
+    "type": 3,
+    "value": 1.0,
+    "observed_request_to_completion_ms": 101.196091,
+    "qualification": "External read-only Get; native receipt/validation not inferred"
+  },
+  "discovery": "Initial1sgraph probe did not discover service;3sbounded exact-node discovery then Get completed within unchanged250ms. No recovery attempt preceded this.",
+  "current_safe_snapshot": "preflight-state.stdout.txt connected/disarmed/ON_GROUND/healthy/no escalation; guardSTARTUP_DEADLINE",
+  "truth_recording": "Simulator truth environment empty; simulator hashes matchR20; no recorder activation",
+  "task_authority": "No inference from silence; concurrent observer rejects any received active/pending goal",
+  "baseline_source": "MATCH_R20",
+  "private_snapshot": "Fresh0600native snapshot and verified original backup under0700/tmp; not committed",
+  "original_mode_only": true,
+  "no_native_or_MAVROS_library_deployment": true,
+  "no_manual_parameter_writes": true,
+  "original_initializer": "Normal original safe Set/Get behavior unchanged; current thrust_scaling alreadydouble1.0; no external Set client",
+  "stop_contract_s": 3,
+  "post_observation_s": 8,
+  "observer_limit_s": 25,
+  "changes_to_MAVROS": "NONE_ALLOWED"
+}

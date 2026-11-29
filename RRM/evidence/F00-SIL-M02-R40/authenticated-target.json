@@ -1,0 +1,9 @@
+{
+  "workflow": "airstack-live-replan-ore-proj-one-gpu-5",
+  "workflow_uuid": "731047909eaa4a4c97f9d98b432c4248",
+  "task": "workspace",
+  "task_uuid": "9518aac32121470fafc278f26b5ac1fa",
+  "pod": "731047909eaa4a4c-9518aac32121470f",
+  "hostname": "731047909eaa4a4c-9518aac32121470f",
+  "status": "RUNNING"
+}

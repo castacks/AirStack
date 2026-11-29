@@ -1,0 +1,11 @@
+{
+  "result": "PASS_WITH_EXECUTED_OBSERVER_EOF_EXCEPTION",
+  "exceptions": [
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R40/prepared-state-watch.py",
+      "line": 131,
+      "reason": "new blank line at EOF."
+    }
+  ],
+  "reason": "Retain exact executed observer source bytes; no functional source whitespace exception"
+}

@@ -1,0 +1,37 @@
+{
+  "total_sample_callbacks": 327,
+  "post_mapping_sample_callbacks": 248,
+  "post_mapping_counts": {
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 32,
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 32,
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 32,
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason": 32,
+    "/robot_1/interface/mavros/extended_state": 35,
+    "/robot_1/interface/actuation_ready": 39,
+    "/robot_1/interface/actuation_status": 39,
+    "/robot_1/interface/mavros/state": 7
+  },
+  "status_counts": {
+    "WAITING_FOR_SAFE_STARTUP": 14,
+    "READY": 25
+  },
+  "ready_counts": {
+    "False": 14,
+    "True": 25
+  },
+  "post_mapping_observation_s": 8.013470962,
+  "first_READY_after_mapping_s": 3.207780993,
+  "first_READY_receipt_mono_ns": 1572761481771403,
+  "last_READY_receipt_mono_ns": 1572766270483716,
+  "observed_READY_sample_span_s": 4.788712313,
+  "READY_status_callbacks": 25,
+  "critical_records": 0,
+  "observer_finished": {
+    "kind": "observer_finished",
+    "count": 327,
+    "elapsed_s": 11.430281654931605,
+    "requested_stop": true
+  },
+  "mavros_identity_samples": 92,
+  "source_qualification": "Raw callbacks + first/latest semantics; no inference of unsampled continuous readiness or independent stationarity"
+}

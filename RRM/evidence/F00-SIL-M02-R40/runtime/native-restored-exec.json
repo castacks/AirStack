@@ -1,0 +1,40 @@
+{
+  "identity": {
+    "pid": 28077,
+    "start_ticks": "157275800",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/tmp/rrm-r40-original-recovery-20261129/helpers/tools/component.py",
+      "exec",
+      "--authorized",
+      "--restored",
+      "--state",
+      "/tmp/rrm-r40-original-recovery-20261129/private/native.json",
+      "--prefix",
+      "/tmp/rrm-r40-original-recovery-20261129/helpers",
+      "--run",
+      "M02-R40-20261129",
+      "--anchor",
+      "1572758005438105"
+    ]
+  },
+  "expected_argv": [
+    "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+    "--ros-args",
+    "-r",
+    "__ns:=/robot_1/interface",
+    "-p",
+    "use_sim_time:=True",
+    "--params-file",
+    "/tmp/launch_params_z6me9qep",
+    "-r",
+    "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+    "-r",
+    "reset_integrators:=/robot_1/control/reset_integrators"
+  ],
+  "wall_ns": 1795995207548392915,
+  "monotonic_ns": 1572758112270213,
+  "role": "native",
+  "restored": true
+}

@@ -1,0 +1,14 @@
+{
+  "result": "PASS_ORIGINAL_NATIVE_ONLY_SCOPE",
+  "driver_sha256": "32cb68b845eb48a3623be57e629a843da4ee152b26f084cbbc56713aed777ccc",
+  "coordinator": "Unchanged R39 Recovery class; server role never requested for stop/start; server starts0",
+  "helper": "Unchanged R37component.py, snapshot native and exec --restored only; stop target27654 native only",
+  "native_stop_attempts": 1,
+  "native_original_starts": 1,
+  "MAVROS_signals": 0,
+  "MAVROS_starts": 0,
+  "instrumented_library_files_deployed": 0,
+  "manual_parameter_write_clients": 0,
+  "observation": "327received callbacks, final count matches; every received safety message checked; no lossless producer claim",
+  "cleanup": "Owned stop-file requested, observerexit0/absent; original native log inode renamed out of checkout, no cleanup restart"
+}

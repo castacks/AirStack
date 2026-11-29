@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash && source /root/AirStack/robot/ros_ws/install/setup.bash && exec python3 -B /tmp/rrm-r40-original-recovery-20261129/native_recovery.py"
+  ],
+  "start_utc": "2026-11-29T23:33:23.677882+00:00",
+  "scope": "R40one original-native stop/start; noMAVROSmutator; original-only helper",
+  "timeout_s": 40,
+  "returncode": 0,
+  "finish_utc": "2026-11-29T23:33:36.082919+00:00"
+}

@@ -1,0 +1,102 @@
+{
+  "result": "ORIGINAL_NATIVE_RECOVERED_IN_BOUNDED_OBSERVATION",
+  "authorization": "R40one original-native recovery only",
+  "branch": "ore_proj",
+  "starting_baseline": "d51c09f28e538edebf8a63f193e78eb24234d269",
+  "native_stop_attempts": 1,
+  "native_stop_helper_returncode": 0,
+  "native_stop_attempt_elapsed_s": 0.244223957,
+  "stop_limit_s": 3,
+  "native_original_starts": 1,
+  "new_native": {
+    "host_pid": 140653,
+    "container_pid": 28077,
+    "start_ticks": "157275800",
+    "executable_sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+    "plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+    "original_environment_exact": true
+  },
+  "MAVROS": {
+    "host_pid": 133553,
+    "container_pid": 27734,
+    "start_ticks": "157009300",
+    "identity_samples": 92,
+    "signals": 0,
+    "restarts": 0,
+    "configuration_and_environment_unchanged": true
+  },
+  "observation": {
+    "total_sample_callbacks": 327,
+    "post_mapping_sample_callbacks": 248,
+    "post_mapping_counts": {
+      "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 32,
+      "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 32,
+      "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 32,
+      "/robot_1/behavior/drone_safety_monitor/state_health_reason": 32,
+      "/robot_1/interface/mavros/extended_state": 35,
+      "/robot_1/interface/actuation_ready": 39,
+      "/robot_1/interface/actuation_status": 39,
+      "/robot_1/interface/mavros/state": 7
+    },
+    "status_counts": {
+      "WAITING_FOR_SAFE_STARTUP": 14,
+      "READY": 25
+    },
+    "ready_counts": {
+      "False": 14,
+      "True": 25
+    },
+    "post_mapping_observation_s": 8.013470962,
+    "first_READY_after_mapping_s": 3.207780993,
+    "first_READY_receipt_mono_ns": 1572761481771403,
+    "last_READY_receipt_mono_ns": 1572766270483716,
+    "observed_READY_sample_span_s": 4.788712313,
+    "READY_status_callbacks": 25,
+    "critical_records": 0,
+    "observer_finished": {
+      "kind": "observer_finished",
+      "count": 327,
+      "elapsed_s": 11.430281654931605,
+      "requested_stop": true
+    },
+    "mavros_identity_samples": 92,
+    "source_qualification": "Raw callbacks + first/latest semantics; no inference of unsampled continuous readiness or independent stationarity"
+  },
+  "readback": {
+    "pre_external": {
+      "type": 3,
+      "value": 1.0,
+      "request_to_completion_ms": 101.196091
+    },
+    "post_external": {
+      "type": 3,
+      "value": 1.0,
+      "request_to_completion_ms": 109.988612
+    },
+    "native": "Own startup INFO VERIFIED and25READYstatus callbacks; exact per-attempt native timing not instrumented",
+    "initial_short_probe": "Service not discovered within1sgraph+250msavailability; bounded3sdiscovery then success. No unavailable-parameter or mismatch inference"
+  },
+  "scope": {
+    "new_startup_episode": true,
+    "historical_latch_recovered": false,
+    "original_guard_reset": false,
+    "original_source_or_predicates_changed": false,
+    "manual_parameter_writes": 0,
+    "original_safe_initializer": "Unchanged normal startup behavior; thrust_scaling observeddouble1.0before and after; no external Set",
+    "matched_instrumentation_deployments": 0,
+    "PhysX_activations": 0,
+    "flight_commands": 0,
+    "physical_actuation": 0,
+    "retries": 0,
+    "pushes": 0
+  },
+  "verification_readiness": "Passive diagnostics supported subject to fresh admission; independent truth/stationarity and matched server instrumentation remain unqualified/not activated",
+  "recommended_next_action": "Arrange exact R37matched instrumentation at next separately authorized/planned MAVROS initialization; do not stop this healthy MAVROS or attempt in-place attach under R40",
+  "verdicts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  },
+  "source_identity_limits": "Callback publisherGID unavailable; later readiness/status/MAVROSstate endpoint node labels unknown despite singleton typed GIDs. Native own startup log and mapped PID identity verified; no per-messagePIDattribution or task authority inference."
+}
