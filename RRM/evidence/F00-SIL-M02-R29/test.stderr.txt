@@ -1,0 +1,35 @@
+test_abort_latches_no_restart (__main__.Qualification.test_abort_latches_no_restart) ... ok
+test_abrupt_acquisition_and_commit_exit (__main__.Qualification.test_abrupt_acquisition_and_commit_exit) ... ok
+test_clock_domain_mismatch (__main__.Qualification.test_clock_domain_mismatch) ... ok
+test_corruption_and_missing_commit (__main__.Qualification.test_corruption_and_missing_commit) ... ok
+test_delayed_getter_no_false_healthy (__main__.Qualification.test_delayed_getter_no_false_healthy) ... ok
+test_delayed_serialization (__main__.Qualification.test_delayed_serialization) ... ok
+test_delayed_write (__main__.Qualification.test_delayed_write) ... ok
+test_duplicate_regression_sim (__main__.Qualification.test_duplicate_regression_sim) ... ok
+test_early_or_aborted_shutdown (__main__.Qualification.test_early_or_aborted_shutdown) ... ok
+test_external_getter_stall (__main__.Qualification.test_external_getter_stall) ... ok
+test_external_observer_latches_real_blocked_producer (__main__.Qualification.test_external_observer_latches_real_blocked_producer) ... ok
+test_external_write_stall (__main__.Qualification.test_external_write_stall) ... ok
+test_final_status_mismatch_and_rehashed_corruption (__main__.Qualification.test_final_status_mismatch_and_rehashed_corruption) ... ok
+test_getter_failure_attempt_retained (__main__.Qualification.test_getter_failure_attempt_retained) ... ok
+test_healthy_acquisition_commit_and_aggregate (__main__.Qualification.test_healthy_acquisition_commit_and_aggregate) ... ok
+test_invalid_timing_and_missing_production_limits (__main__.Qualification.test_invalid_timing_and_missing_production_limits) ... ok
+test_late_first_commit_not_hidden_by_later_progress (__main__.Qualification.test_late_first_commit_not_hidden_by_later_progress) ... ok
+test_missing_attestation_never_fresh (__main__.Qualification.test_missing_attestation_never_fresh) ... ok
+test_monotonic_regression (__main__.Qualification.test_monotonic_regression) ... ok
+test_no_first_sample_external (__main__.Qualification.test_no_first_sample_external) ... ok
+test_no_first_sample_producer (__main__.Qualification.test_no_first_sample_producer) ... ok
+test_nonfinite_body_and_missing_handle (__main__.Qualification.test_nonfinite_body_and_missing_handle) ... ok
+test_observer_enable_disable_on_failure (__main__.Qualification.test_observer_enable_disable_on_failure) ... ok
+test_observer_stall_rejects_later_fresh_progress (__main__.Qualification.test_observer_stall_rejects_later_fresh_progress) ... ok
+test_post_sample_stall_external_and_local (__main__.Qualification.test_post_sample_stall_external_and_local) ... ok
+test_real_healthy_producer_and_independent_observer (__main__.Qualification.test_real_healthy_producer_and_independent_observer) ... ok
+test_sim_clock_different_scale_no_cross_subtraction (__main__.Qualification.test_sim_clock_different_scale_no_cross_subtraction) ... ok
+test_suboperation_latency_and_total_are_measured (__main__.Qualification.test_suboperation_latency_and_total_are_measured) ... ok
+test_total_latency_including_receipt (__main__.Qualification.test_total_latency_including_receipt) ... ok
+test_watchdog_failure_latches_after_recovery (__main__.Qualification.test_watchdog_failure_latches_after_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 12.475s
+
+OK

@@ -1,0 +1,26 @@
+{
+  "scope": "DETERMINISTIC_OFFLINE_FAKE_PHYSX_CLOCKS",
+  "result": {
+    "journal": "STRUCTURALLY_VALID_ONLY",
+    "samples": 32,
+    "sum_seconds": {
+      "acquisition_s": 0.0,
+      "serialization_s": 0.0,
+      "write_s": 0.0,
+      "total_s": 0.0
+    },
+    "max_seconds": {
+      "acquisition_s": 0.0,
+      "serialization_s": 0.0,
+      "write_s": 0.0,
+      "total_s": 0.0
+    },
+    "sha256": "8d3d6474350f9c5a445232554f91ef253e0007cdb44f91f6bba98146549541ad",
+    "freshness": "BOUNDED_GETTER_TO_COMMIT_ONLY; native backend acquisition age unverified",
+    "last_commit": 107.75,
+    "last_sim_time": 8.75,
+    "integrity": "PASS",
+    "timing": "WITHIN_DECLARED_MONOTONIC_LIMITS",
+    "physical_registration": "NOT_ESTABLISHED"
+  }
+}

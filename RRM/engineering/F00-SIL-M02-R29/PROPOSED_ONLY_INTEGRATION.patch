@@ -1,0 +1,17 @@
+--- a/simulation/isaac-sim/launch_scripts/pegasus_app.py
++++ b/simulation/isaac-sim/launch_scripts/pegasus_app.py
+@@ -342,9 +342,12 @@
+         truth_directory = os.environ.get("ISAAC_SIM_TRUTH_DIR", "").strip()
+         if truth_directory:
+             try:
+-                from physical_truth import PhysicalTruthCapture, ClockObservation
++                from physical_truth import ClockObservation
++                from truth_recorder import QualifiedTruthCapture as PhysicalTruthCapture
+                 from loop_timing import LoopTiming
+-                self.physical_truth = PhysicalTruthCapture(truth_directory, warn=carb.log_warn)
++                self.physical_truth = PhysicalTruthCapture(
++                    truth_directory, warn=carb.log_warn,
++                    max_records=128, max_bytes=3 * 1024 * 1024, max_duration_s=8)
+                 self.clock_observation = ClockObservation(warn=carb.log_warn)
+                 self.loop_observation = LoopTiming()
+             except Exception as exc:

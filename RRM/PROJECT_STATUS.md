@@ -1,3 +1,7 @@
+# M02-R29 current checkpoint
+
+2026-11-29: isolated recorder timing/progress revision passes30new offline tests plus24unchanged R27tests. Acquisition/write/commit timing and independent fail-latched observer prevent structural journals masking stalls. No activation; revised stationary trial prepared with genuinely missing latency/CPU-RSS acceptance decisions explicitly pending PD.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R29_HANDOFF.md. Earlier snapshots historical.
+
 # M02-R28 current checkpoint
 
 2026-11-29: NOT QUALIFIED at conditional preactivation review; exact R27 adapter does not independently validate runtime acquisition age/overhead or bounded producer-stall intervention. No activation/restart/config change/live stationary trial; rollback not required. Narrow revised timing/collector package and diagnostic acceptance scope needed. See handoffs/F00_SIL_M02_R28_HANDOFF.md. Earlier snapshots historical.

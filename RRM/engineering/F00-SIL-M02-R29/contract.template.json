@@ -1,0 +1,38 @@
+{
+  "base": {
+    "run_id": "PD-BOUND-RUN",
+    "capture_id": "PD-BOUND-CAPTURE",
+    "epoch": "PD-BOUND-RESET-EPOCH",
+    "body_path": "/World/base_link/body",
+    "position_frame": "stage_declared",
+    "orientation_frame": "body_to_stage_declared",
+    "linear_velocity_frame": "world_declared",
+    "angular_velocity_frame": "RAW_UNREGISTERED",
+    "units": {
+      "position": "m",
+      "linear_velocity": "m/s",
+      "angular_velocity": "rad/s",
+      "time": "s",
+      "quaternion": "xyzw"
+    },
+    "source_kind": "physx_dynamic_control",
+    "source_sha256": "ee273edc6059390c1558b1b0ba40ec19e73db4b3e8500666fe3f421f4866338f",
+    "configuration_sha256": null,
+    "max_gap_s": 0.5,
+    "max_age_s": 0.1,
+    "max_records": 128,
+    "max_bytes": 3145728,
+    "max_duration_s": 8,
+    "sample_period_s": 0.1
+  },
+  "timing": {
+    "clock_id": "CLOCK_MONOTONIC:<trial-host-boot-id>",
+    "startup_s": 0.5,
+    "progress_s": 0.5,
+    "acquisition_s": null,
+    "serialization_s": null,
+    "write_s": null,
+    "total_s": null,
+    "decision": null
+  }
+}

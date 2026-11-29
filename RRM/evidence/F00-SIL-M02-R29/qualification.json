@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-29T19:32:31.538569+00:00",
+  "baseline": "b964e615df84e7935875d780b94790831fe46fd1",
+  "new_tests": 30,
+  "r27_unchanged_tests": 24,
+  "result": "PASS_OFFLINE",
+  "commands": [
+    "python3 -B RRM/engineering/F00-SIL-M02-R29/development/test_timing.py",
+    "python3 -B RRM/engineering/F00-SIL-M02-R27/development/test_truth_recorder.py"
+  ],
+  "source_sha256": {
+    "RRM/engineering/F00-SIL-M02-R29/development/truth_recorder.py": "ee273edc6059390c1558b1b0ba40ec19e73db4b3e8500666fe3f421f4866338f",
+    "RRM/engineering/F00-SIL-M02-R29/development/r27_integrity.py": "c828cae85cfbfce4a192236562bf3e2efda9b9afddea678a069ce4903dd4f7c2",
+    "RRM/engineering/F00-SIL-M02-R29/development/trial_entry.py": "eccf96c9e4970368af5bcbed728336d4d1281f5048e3956690c628215c697501",
+    "RRM/engineering/F00-SIL-M02-R29/development/test_timing.py": "09101517102b936a8dc963a67e8d8d57875d79a89f35b17210035262d020eafe"
+  },
+  "preserved_rows": 29,
+  "operational_activation": 0,
+  "remote_queries": 0,
+  "user_roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "integration": "COMPILES_NOT_APPLIED",
+  "pending_limits": [
+    "acquisition_s",
+    "serialization_s",
+    "write_s",
+    "total_s",
+    "CPU/RSS pass-fail or characterization disposition"
+  ]
+}

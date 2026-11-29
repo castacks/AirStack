@@ -1,0 +1,29 @@
+[
+  {
+    "fixture": "real_blocked_acquisition",
+    "verdict": {
+      "clock_id": "CLOCK_MONOTONIC:5168612b-bb1e-494a-98cb-8d6b3e8a368c",
+      "observed_monotonic": 1558189.74335897,
+      "reason": "STALLED_ACQUIRING",
+      "run_id": "r29fixture",
+      "verdict": "FAIL"
+    },
+    "elapsed": 0.09028104180470109
+  },
+  {
+    "fixture": "real_blocked_commit",
+    "verdict": {
+      "clock_id": "CLOCK_MONOTONIC:5168612b-bb1e-494a-98cb-8d6b3e8a368c",
+      "observed_monotonic": 1558189.840590273,
+      "reason": "STALLED_WRITING",
+      "run_id": "r29fixture",
+      "verdict": "FAIL"
+    },
+    "elapsed": 0.09457841911353171
+  },
+  {
+    "fixture": "healthy_real_process_timing",
+    "samples": 69,
+    "verdict": "PASS"
+  }
+]

@@ -1,0 +1,38 @@
+test_abort_latches_no_restart (__main__.Qualification.test_abort_latches_no_restart) ... ok
+test_abrupt_acquisition_and_commit_exit (__main__.Qualification.test_abrupt_acquisition_and_commit_exit) ... ok
+test_clock_domain_mismatch (__main__.Qualification.test_clock_domain_mismatch) ... /usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmp988o6xp3/r29fixture.jsonl'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_corruption_and_missing_commit (__main__.Qualification.test_corruption_and_missing_commit) ... ok
+test_delayed_getter_no_false_healthy (__main__.Qualification.test_delayed_getter_no_false_healthy) ... ok
+test_delayed_serialization (__main__.Qualification.test_delayed_serialization) ... ok
+test_delayed_write (__main__.Qualification.test_delayed_write) ... ok
+test_duplicate_regression_sim (__main__.Qualification.test_duplicate_regression_sim) ... ok
+test_early_or_aborted_shutdown (__main__.Qualification.test_early_or_aborted_shutdown) ... ok
+test_external_getter_stall (__main__.Qualification.test_external_getter_stall) ... /usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmp645h60qe/r29fixture.jsonl'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_external_write_stall (__main__.Qualification.test_external_write_stall) ... /usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpo5o_8l_y/r29fixture.jsonl'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_getter_failure_attempt_retained (__main__.Qualification.test_getter_failure_attempt_retained) ... ok
+test_healthy_acquisition_commit_and_aggregate (__main__.Qualification.test_healthy_acquisition_commit_and_aggregate) ... ok
+test_invalid_timing_and_missing_production_limits (__main__.Qualification.test_invalid_timing_and_missing_production_limits) ... ok
+test_missing_attestation_never_fresh (__main__.Qualification.test_missing_attestation_never_fresh) ... ok
+test_monotonic_regression (__main__.Qualification.test_monotonic_regression) ... ok
+test_no_first_sample_external (__main__.Qualification.test_no_first_sample_external) ... ok
+test_no_first_sample_producer (__main__.Qualification.test_no_first_sample_producer) ... ok
+test_post_sample_stall_external_and_local (__main__.Qualification.test_post_sample_stall_external_and_local) ... ok
+test_sim_clock_different_scale_no_cross_subtraction (__main__.Qualification.test_sim_clock_different_scale_no_cross_subtraction) ... /usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmpz0qw1f74/r29fixture.jsonl'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_total_latency_including_receipt (__main__.Qualification.test_total_latency_including_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.538s
+
+OK
