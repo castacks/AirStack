@@ -1,0 +1,5 @@
+[ 25%] Built target original_syntax
+[ 50%] Built target candidate_syntax
+[ 75%] Building CXX object CMakeFiles/differential_guard_test.dir/differential_guard_test.cpp.o
+[100%] Linking CXX executable differential_guard_test
+[100%] Built target differential_guard_test

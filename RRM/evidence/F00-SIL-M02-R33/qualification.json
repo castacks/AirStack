@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-11-29T20:36:36.973823+00:00",
+  "baseline": "41e0a6059da3d9adfb86ab041e0a8787fad49466",
+  "native_checks": 29,
+  "collector_checks": 8,
+  "total": 37,
+  "result": "PASS_OFFLINE_ONLY",
+  "control_projection": "EXACT_TOKEN_MATCH_AFTER_MARKED_DIAGNOSTIC_REMOVAL_AND_RESULT_TEMP_NORMALIZATION",
+  "prospective_plugin_sha256": "fd5cf2ddc7d844529701296558d2301a0ed6c4e3020f0deca22bc526d32ba537",
+  "prospective_plugin_path": "/tmp/rrm-r33-offline-20261129/plugin-install/lib/libmavros_interface.so",
+  "operational_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "native_pid": 72465,
+  "native_start_ticks": "154999163",
+  "operational_guard_replacements": 0,
+  "operational_restarts": 0,
+  "ROS_initializations_by_tests": 0,
+  "parameter_control_calls": 0,
+  "source_sha256": {
+    "RRM/engineering/F00-SIL-M02-R33/development/readback_trace.hpp": "9d799a3bf4f817119b80d9de97b5352f8e88ffebefd66f25ef0ded28766aee21",
+    "RRM/engineering/F00-SIL-M02-R33/development/CMakeLists.txt": "bee3bf8979efa514b009e4bf7328b06b029d7961758800b708336aa1d8cf6562",
+    "RRM/engineering/F00-SIL-M02-R33/development/differential_guard_test.cpp": "d314ff718c138d108b1fa9980bd7587f39a3776ba1b9329b241a7b5b9bb0c774",
+    "RRM/engineering/F00-SIL-M02-R33/development/test_collector.py": "7c094927f7615adac0e39638f2877489097ea9751d73bd5aa010f4f83b3ea6e9",
+    "RRM/engineering/F00-SIL-M02-R33/development/collect_trace.py": "c0297b16e2a1024d07745dba04cd4165450cc003a29c0b60d0c63af6cff61139",
+    "RRM/engineering/F00-SIL-M02-R33/development/generate_harness.py": "80aeb9e7376df70307dd362930a8f0dd12a9bce7422d27a2f233d89552bbc19f",
+    "RRM/engineering/F00-SIL-M02-R33/development/generate_candidate.py": "a852b1ea5625ea249c48c3156fbfb286b176d9f268dbce5d9490087859e57e22",
+    "RRM/engineering/F00-SIL-M02-R33/development/candidate_syntax.cpp": "fd1e90b5adff4be50dc3d02cec3969fed468c34eba97117ad6b6cdaf1f056154",
+    "RRM/engineering/F00-SIL-M02-R33/development/px4_actuation_guard.hpp": "991a84697cadc7c0ab805e7bbdd3c1c5d49411e9236953e73cb0bb8855112f07",
+    "RRM/engineering/F00-SIL-M02-R33/development/original_syntax.cpp": "c34ac9dbebf3dbd12b5a02d06cc6590cbac6e8694ec7cdda5f3e5a1d40af9bcd",
+    "RRM/engineering/F00-SIL-M02-R33/development/original_guard.hpp": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2"
+  },
+  "rows_preserved": 29,
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac"
+}

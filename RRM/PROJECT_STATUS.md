@@ -1,3 +1,7 @@
+# M02-R33 current checkpoint
+
+2026-11-29: native readback observability candidate and passive collector qualified offline (29native+8collector checksPASS); full prospective plugin built/staged only in/tmp, NOT loaded. Original predicates/timeouts/fail-closed control source token projection unchanged. Exact R30/R32failed subcheck remains unlogged; separately approved native diagnostic plugin/process restart needed for proposed live capture. No generic safety repeat or recorder activation.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R33_HANDOFF.md. Prior snapshots historical.
+
 # M02-R32 current checkpoint
 
 2026-11-29: fresh admission failed before recorderdeployment/restart:readyfalse/READBACK_UNVERIFIED despite externaltyped1.0 and connected/disarmed/ON_GROUND/monitorhealthy.29callbacks/1.218s. No truth acquisition or R14stationarity verdict; NOTQUALIFIED for this objective. No operational changes/rollback needed; no retry.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R32_HANDOFF.md. Earlier snapshots historical.

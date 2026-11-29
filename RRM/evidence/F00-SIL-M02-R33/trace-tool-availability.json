@@ -1,0 +1,15 @@
+{
+  "host_tools": {
+    "bpftrace": null,
+    "perf": null,
+    "gdb": null,
+    "lttng": null
+  },
+  "selected_container_paths": {
+    "/usr/bin/bpftrace": false,
+    "/usr/bin/perf": false,
+    "/usr/bin/gdb": false,
+    "/usr/bin/lttng": true
+  },
+  "scope": "Presence metadata only; no probe, debugger, trace session, or attachment started"
+}

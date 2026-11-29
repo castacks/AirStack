@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "airstack-robot-desktop-1",
+    "cmake",
+    "--build",
+    "/tmp/rrm-r33-offline-20261129/build",
+    "--parallel",
+    "2"
+  ],
+  "started_utc": "2026-11-29T20:19:19.188076+00:00",
+  "finished_utc": "2026-11-29T20:19:25.318951+00:00",
+  "exit_code": 0,
+  "timeout_s": 60,
+  "scope": "Offline compile/test in unique temporary directory; no ROS init, publishers, services, native guard replacement, install or SUT change",
+  "source_hashes": {
+    "RRM/engineering/F00-SIL-M02-R33/development/readback_trace.hpp": "b6d8910c76c6b3a8129dd984fee9fa8bc6354d1c50ada01ba5e2c42512e72695",
+    "RRM/engineering/F00-SIL-M02-R33/development/CMakeLists.txt": "bee3bf8979efa514b009e4bf7328b06b029d7961758800b708336aa1d8cf6562",
+    "RRM/engineering/F00-SIL-M02-R33/development/differential_guard_test.cpp": "11cb184357a088a9deddc372634946de908dbcb4ba86e2a987e9d9d485306efc",
+    "RRM/engineering/F00-SIL-M02-R33/development/candidate_syntax.cpp": "fd1e90b5adff4be50dc3d02cec3969fed468c34eba97117ad6b6cdaf1f056154",
+    "RRM/engineering/F00-SIL-M02-R33/development/px4_actuation_guard.hpp": "559f329d31da1fb8368f103bde130795c45e868af54d1f989c5a5707210f5e35",
+    "RRM/engineering/F00-SIL-M02-R33/development/original_syntax.cpp": "c34ac9dbebf3dbd12b5a02d06cc6590cbac6e8694ec7cdda5f3e5a1d40af9bcd",
+    "RRM/engineering/F00-SIL-M02-R33/development/original_guard.hpp": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2"
+  }
+}

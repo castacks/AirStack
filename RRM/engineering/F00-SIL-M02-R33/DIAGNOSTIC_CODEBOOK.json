@@ -1,0 +1,38 @@
+{
+  "schema": "rrm-guard-readback/v1",
+  "codes": {
+    "1": "BEGIN",
+    "2": "SERVICE_UNAVAILABLE",
+    "3": "SERVICE_AVAILABLE",
+    "4": "RESPONSE_TIMEOUT",
+    "5": "RESPONSE_READY",
+    "6": "TRANSPORT_EXCEPTION",
+    "7": "NULL_RESPONSE",
+    "8": "WRONG_COUNT",
+    "9": "WRONG_TYPE",
+    "10": "NONFINITE",
+    "11": "WRONG_VALUE",
+    "12": "VALID",
+    "13": "READY_ACCEPT",
+    "14": "NOT_INITIALIZED",
+    "15": "NEVER_VERIFIED",
+    "16": "STALE_VERIFICATION",
+    "17": "TICK_LOCK_BUSY",
+    "18": "ADMIT_NOT_INITIALIZED",
+    "19": "ADMIT_LOCK_BUSY",
+    "20": "ADMIT_ACCEPT",
+    "21": "ADMIT_REJECT",
+    "22": "ADMIT_EXCEPTION",
+    "23": "REQUEST_SENT"
+  },
+  "flags": {
+    "bit0": "initialized snapshot",
+    "bit1": "original ready() Boolean result"
+  },
+  "nulls": {
+    "verified_ns0": "no verified timestamp",
+    "age_ns-1": "unavailable",
+    "count/type-1": "not available"
+  },
+  "semantics": "RESPONSE_READY is native future observed ready, not DDS wire arrival; TRANSPORT_EXCEPTION is sanitized exception from native client call pipeline, not a proven network cause; nonfinite double sanitized0 with NONFINITE code"
+}

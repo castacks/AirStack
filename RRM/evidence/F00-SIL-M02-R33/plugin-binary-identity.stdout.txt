@@ -1,0 +1,1 @@
+fd5cf2ddc7d844529701296558d2301a0ed6c4e3020f0deca22bc526d32ba537  /tmp/rrm-r33-offline-20261129/plugin-install/lib/libmavros_interface.so

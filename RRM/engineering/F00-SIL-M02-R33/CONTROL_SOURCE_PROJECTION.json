@@ -1,0 +1,6 @@
+{
+  "result": "EXACT_TOKEN_MATCH_AFTER_MARKED_DIAGNOSTIC_REMOVAL_AND_RESULT_TEMP_NORMALIZATION",
+  "original_sha256": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2",
+  "candidate_sha256": "991a84697cadc7c0ab805e7bbdd3c1c5d49411e9236953e73cb0bb8855112f07",
+  "scope": "Unchanged original token sequence/predicates/timeouts/writes; not hard-real-time equivalence"
+}

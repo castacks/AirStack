@@ -1,0 +1,13 @@
+test_actual_cpp_serialization (__main__.Collector.test_actual_cpp_serialization) ... ok
+test_logging_failure (__main__.Collector.test_logging_failure) ... ok
+test_missing_event (__main__.Collector.test_missing_event) ... ok
+test_missing_summary (__main__.Collector.test_missing_summary) ... ok
+test_nonfinite_or_unknown_event (__main__.Collector.test_nonfinite_or_unknown_event) ... ok
+test_open_boundary_attempt_not_reported_complete (__main__.Collector.test_open_boundary_attempt_not_reported_complete) ... ok
+test_sequence_corruption (__main__.Collector.test_sequence_corruption) ... ok
+test_wrong_freshness_deadline (__main__.Collector.test_wrong_freshness_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

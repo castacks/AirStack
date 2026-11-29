@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "RRM/engineering/F00-SIL-M02-R33/development/test_collector.py"
+  ],
+  "started_utc": "2026-11-29T20:30:51.328643+00:00",
+  "finished_utc": "2026-11-29T20:30:51.373093+00:00",
+  "exit_code": 0,
+  "scope": "Offline validation of actual C++ serialized fixtures; no ROS initialization",
+  "source_sha256": {
+    "RRM/engineering/F00-SIL-M02-R33/development/test_collector.py": "7c094927f7615adac0e39638f2877489097ea9751d73bd5aa010f4f83b3ea6e9",
+    "RRM/engineering/F00-SIL-M02-R33/development/collect_trace.py": "c0297b16e2a1024d07745dba04cd4165450cc003a29c0b60d0c63af6cff61139",
+    "RRM/engineering/F00-SIL-M02-R33/development/generate_harness.py": "80aeb9e7376df70307dd362930a8f0dd12a9bce7422d27a2f233d89552bbc19f",
+    "RRM/engineering/F00-SIL-M02-R33/development/generate_candidate.py": "a852b1ea5625ea249c48c3156fbfb286b176d9f268dbce5d9490087859e57e22"
+  }
+}

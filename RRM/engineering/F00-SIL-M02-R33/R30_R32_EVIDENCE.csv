@@ -1,0 +1,4 @@
+milestone,ready_status,external_type_value,external_response_s,source,inference_limit
+R30,false/READBACK_UNVERIFIED,not contemporaneously captured,,RRM/evidence/F00-SIL-M02-R30/post-startup-admission.stdout.txt,No native per-attempt subtype; no recorder request
+R31,True/READY,PARAMETER_DOUBLE1.0,0.234871208,RRM/evidence/F00-SIL-M02-R31,External future differs from native future; snapshots are not continuous transitions
+R32,False/READBACK_UNVERIFIED,PARAMETER_DOUBLE1.0,0.015864662,RRM/evidence/F00-SIL-M02-R32,External future differs from native future; snapshots are not continuous transitions

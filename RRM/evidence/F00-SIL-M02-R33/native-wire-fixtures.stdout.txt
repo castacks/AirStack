@@ -1,0 +1,77 @@
+PASS differential valid read=1 ready=1 admit=1 removed=0
+PASS differential service_unavailable read=0 ready=0 admit=0 removed=0
+PASS differential missing_response_timeout read=0 ready=0 admit=0 removed=2
+PASS differential exact_timeout_boundary_ready read=1 ready=1 admit=1 removed=0
+PASS differential wrong_type read=0 ready=0 admit=0 removed=0
+PASS differential wrong_value read=0 ready=0 admit=0 removed=0
+PASS differential nonfinite read=0 ready=0 admit=0 removed=0
+PASS differential wrong_count read=0 ready=0 admit=0 removed=0
+PASS differential null_response read=0 ready=0 admit=0 removed=0
+PASS differential transport_exception read=0 ready=0 admit=0 removed=0
+PASS differential stale_verification read=1 ready=0 admit=1 removed=0
+PASS differential freshness_boundary read=1 ready=1 admit=1 removed=0
+PASS differential not_initialized read=1 ready=0 admit=0 removed=0
+PASS differential logging_sink_failure read=1 ready=1 admit=1 removed=0
+PASS service_interruption_recovery
+PASS late_reordered_removed_future
+PASS concurrent_query_serialization
+PASS bounded_concurrent_trace
+PASS diagnostic_logging_failure
+PASS bounded_capture_window
+PASS outcome valid code=12
+PASS outcome service_unavailable code=2
+PASS outcome native_timeout code=4
+PASS outcome wrong_type code=9
+PASS outcome wrong_value code=11
+PASS outcome wrong_count code=8
+PASS outcome transport_exception code=6
+PASS differential scheduler_late_ready_preserves_native_acceptance read=1 ready=1 admit=1 removed=0
+PASS verification_timestamp_deadline_and_stale_reason
+{"offline_fixture":true,"case":"valid","event":{"schema":"rrm-guard-readback/v1","seq":0,"request":1,"mono_ns":1000000000,"code":1,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"valid","event":{"schema":"rrm-guard-readback/v1","seq":1,"request":1,"mono_ns":1000000000,"code":3,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"valid","event":{"schema":"rrm-guard-readback/v1","seq":2,"request":1,"mono_ns":1000000000,"code":23,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"valid","event":{"schema":"rrm-guard-readback/v1","seq":3,"request":1,"mono_ns":1000000000,"code":5,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"valid","event":{"schema":"rrm-guard-readback/v1","seq":4,"request":1,"mono_ns":1000000000,"code":12,"age_ns":0,"count":1,"type":3,"double_value":1,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":1000000000,"freshness_deadline_ns":1500000000}}
+{"offline_fixture":true,"case":"valid","event":{"schema":"rrm-guard-readback/v1","seq":5,"request":1,"mono_ns":1000000000,"code":13,"age_ns":0,"count":-1,"type":-1,"double_value":0,"flags":3,"dropped":0,"publish_failed":0,"verified_ns":1000000000,"freshness_deadline_ns":1500000000}}
+{"offline_fixture":true,"case":"valid","event":{"schema":"rrm-guard-readback-summary/v1","captured":6,"dropped":0,"sent":6,"publish_failed":0,"last_started":1,"last_completed":1}}
+{"offline_fixture":true,"case":"stale_success","event":{"schema":"rrm-guard-readback/v1","seq":0,"request":1,"mono_ns":1000000000,"code":1,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"stale_success","event":{"schema":"rrm-guard-readback/v1","seq":1,"request":1,"mono_ns":1000000000,"code":3,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"stale_success","event":{"schema":"rrm-guard-readback/v1","seq":2,"request":1,"mono_ns":1000000000,"code":23,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"stale_success","event":{"schema":"rrm-guard-readback/v1","seq":3,"request":1,"mono_ns":1000000000,"code":5,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"stale_success","event":{"schema":"rrm-guard-readback/v1","seq":4,"request":1,"mono_ns":1000000000,"code":12,"age_ns":0,"count":1,"type":3,"double_value":1,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":1000000000,"freshness_deadline_ns":1500000000}}
+{"offline_fixture":true,"case":"stale_success","event":{"schema":"rrm-guard-readback/v1","seq":5,"request":1,"mono_ns":1500000001,"code":16,"age_ns":500000001,"count":-1,"type":-1,"double_value":0,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":1000000000,"freshness_deadline_ns":1500000000}}
+{"offline_fixture":true,"case":"stale_success","event":{"schema":"rrm-guard-readback-summary/v1","captured":6,"dropped":0,"sent":6,"publish_failed":0,"last_started":1,"last_completed":1}}
+{"offline_fixture":true,"case":"response_timeout","event":{"schema":"rrm-guard-readback/v1","seq":0,"request":1,"mono_ns":1000000000,"code":1,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"response_timeout","event":{"schema":"rrm-guard-readback/v1","seq":1,"request":1,"mono_ns":1000000000,"code":3,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"response_timeout","event":{"schema":"rrm-guard-readback/v1","seq":2,"request":1,"mono_ns":1000000000,"code":23,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"response_timeout","event":{"schema":"rrm-guard-readback/v1","seq":3,"request":1,"mono_ns":1250000000,"code":4,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"response_timeout","event":{"schema":"rrm-guard-readback/v1","seq":4,"request":1,"mono_ns":1250000000,"code":7,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"response_timeout","event":{"schema":"rrm-guard-readback/v1","seq":5,"request":1,"mono_ns":1250000000,"code":15,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"response_timeout","event":{"schema":"rrm-guard-readback-summary/v1","captured":6,"dropped":0,"sent":6,"publish_failed":0,"last_started":1,"last_completed":1}}
+{"offline_fixture":true,"case":"service_unavailable","event":{"schema":"rrm-guard-readback/v1","seq":0,"request":1,"mono_ns":1000000000,"code":1,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"service_unavailable","event":{"schema":"rrm-guard-readback/v1","seq":1,"request":1,"mono_ns":1000000000,"code":2,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"service_unavailable","event":{"schema":"rrm-guard-readback/v1","seq":2,"request":1,"mono_ns":1000000000,"code":7,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"service_unavailable","event":{"schema":"rrm-guard-readback/v1","seq":3,"request":1,"mono_ns":1000000000,"code":15,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"service_unavailable","event":{"schema":"rrm-guard-readback-summary/v1","captured":4,"dropped":0,"sent":4,"publish_failed":0,"last_started":1,"last_completed":1}}
+{"offline_fixture":true,"case":"wrong_type","event":{"schema":"rrm-guard-readback/v1","seq":0,"request":1,"mono_ns":1000000000,"code":1,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_type","event":{"schema":"rrm-guard-readback/v1","seq":1,"request":1,"mono_ns":1000000000,"code":3,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_type","event":{"schema":"rrm-guard-readback/v1","seq":2,"request":1,"mono_ns":1000000000,"code":23,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_type","event":{"schema":"rrm-guard-readback/v1","seq":3,"request":1,"mono_ns":1000000000,"code":5,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_type","event":{"schema":"rrm-guard-readback/v1","seq":4,"request":1,"mono_ns":1000000000,"code":9,"age_ns":-1,"count":1,"type":2,"double_value":1,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_type","event":{"schema":"rrm-guard-readback/v1","seq":5,"request":1,"mono_ns":1000000000,"code":15,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_type","event":{"schema":"rrm-guard-readback-summary/v1","captured":6,"dropped":0,"sent":6,"publish_failed":0,"last_started":1,"last_completed":1}}
+{"offline_fixture":true,"case":"wrong_value","event":{"schema":"rrm-guard-readback/v1","seq":0,"request":1,"mono_ns":1000000000,"code":1,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_value","event":{"schema":"rrm-guard-readback/v1","seq":1,"request":1,"mono_ns":1000000000,"code":3,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_value","event":{"schema":"rrm-guard-readback/v1","seq":2,"request":1,"mono_ns":1000000000,"code":23,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_value","event":{"schema":"rrm-guard-readback/v1","seq":3,"request":1,"mono_ns":1000000000,"code":5,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_value","event":{"schema":"rrm-guard-readback/v1","seq":4,"request":1,"mono_ns":1000000000,"code":11,"age_ns":-1,"count":1,"type":3,"double_value":0.5,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_value","event":{"schema":"rrm-guard-readback/v1","seq":5,"request":1,"mono_ns":1000000000,"code":15,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"wrong_value","event":{"schema":"rrm-guard-readback-summary/v1","captured":6,"dropped":0,"sent":6,"publish_failed":0,"last_started":1,"last_completed":1}}
+{"offline_fixture":true,"case":"transport_exception","event":{"schema":"rrm-guard-readback/v1","seq":0,"request":1,"mono_ns":1000000000,"code":1,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"transport_exception","event":{"schema":"rrm-guard-readback/v1","seq":1,"request":1,"mono_ns":1000000000,"code":3,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"transport_exception","event":{"schema":"rrm-guard-readback/v1","seq":2,"request":1,"mono_ns":1000000000,"code":23,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"transport_exception","event":{"schema":"rrm-guard-readback/v1","seq":3,"request":1,"mono_ns":1000000000,"code":5,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"transport_exception","event":{"schema":"rrm-guard-readback/v1","seq":4,"request":1,"mono_ns":1000000000,"code":6,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":0,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"transport_exception","event":{"schema":"rrm-guard-readback/v1","seq":5,"request":1,"mono_ns":1000000000,"code":15,"age_ns":-1,"count":-1,"type":-1,"double_value":0,"flags":1,"dropped":0,"publish_failed":0,"verified_ns":0,"freshness_deadline_ns":-1}}
+{"offline_fixture":true,"case":"transport_exception","event":{"schema":"rrm-guard-readback-summary/v1","captured":6,"dropped":0,"sent":6,"publish_failed":0,"last_started":1,"last_completed":0}}
+TOTAL 29 PASS

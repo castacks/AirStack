@@ -1,0 +1,29 @@
+PASS differential valid read=1 ready=1 admit=1 removed=0
+PASS differential service_unavailable read=0 ready=0 admit=0 removed=0
+PASS differential missing_response_timeout read=0 ready=0 admit=0 removed=2
+PASS differential exact_timeout_boundary_ready read=1 ready=1 admit=1 removed=0
+PASS differential wrong_type read=0 ready=0 admit=0 removed=0
+PASS differential wrong_value read=0 ready=0 admit=0 removed=0
+PASS differential nonfinite read=0 ready=0 admit=0 removed=0
+PASS differential wrong_count read=0 ready=0 admit=0 removed=0
+PASS differential null_response read=0 ready=0 admit=0 removed=0
+PASS differential transport_exception read=0 ready=0 admit=0 removed=0
+PASS differential stale_verification read=1 ready=0 admit=1 removed=0
+PASS differential freshness_boundary read=1 ready=1 admit=1 removed=0
+PASS differential not_initialized read=1 ready=0 admit=0 removed=0
+PASS differential logging_sink_failure read=1 ready=1 admit=1 removed=0
+PASS service_interruption_recovery
+PASS late_reordered_removed_future
+PASS concurrent_query_serialization
+PASS bounded_concurrent_trace
+PASS diagnostic_logging_failure
+PASS bounded_capture_window
+PASS outcome valid code=12
+PASS outcome service_unavailable code=2
+PASS outcome native_timeout code=4
+PASS outcome wrong_type code=9
+PASS outcome wrong_value code=11
+PASS outcome wrong_count code=8
+PASS outcome transport_exception code=6
+PASS differential scheduler_late_ready_preserves_native_acceptance read=1 ready=1 admit=1 removed=0
+TOTAL 28 PASS

@@ -1,0 +1,11 @@
+{
+  "wall_ns": 1795983681126983663,
+  "native_pid": 72465,
+  "process_stat": "72465 (robot_interface) S 72398 72398 48050 34818 72398 4194560 11499 0 0 0 64012 10343 0 0 20 0 16 0 154999163 902746112 23379 18446744073709551615 109195131772928 109195133666245 140723454528304 0 0 0 0 0 16386 0 0 0 17 10 0 0 0 0 0 109195134749096 109195134790072 109195493855232 140723454531937 140723454532263 140723454532263 140723454545819 0\n",
+  "guard_library_path": "/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so",
+  "guard_library_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "guard_log_path": "/root/.ros/log/robot_interface_node_19636_1795972441114.log",
+  "guard_log_bytes": 99,
+  "guard_log": "[INFO] [1795972445.146507886] [robot_1.interface.robot_interface]: PX4 actuation startup: VERIFIED\n",
+  "inspection": "Read-only proc/file metadata; no ROS query or safety resampling"
+}

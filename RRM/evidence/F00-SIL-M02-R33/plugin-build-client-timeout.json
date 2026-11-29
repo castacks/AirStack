@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-11-29T20:33:39.101932+00:00",
+  "argv": [
+    "docker",
+    "exec",
+    "airstack-robot-desktop-1",
+    "cmake",
+    "--build",
+    "/tmp/rrm-r33-offline-20261129/plugin-build",
+    "--parallel",
+    "1"
+  ],
+  "client_timeout_s": 60,
+  "result": "LOCAL_DOCKER_EXEC_CLIENT_TIMEOUT",
+  "remote_build_completion": "UNVERIFIED_AT_TIMEOUT; inspect owned temporary build only",
+  "scope": "Offline prospective plugin compile, no operational replacement"
+}
