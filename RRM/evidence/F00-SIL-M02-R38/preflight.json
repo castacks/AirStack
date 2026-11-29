@@ -1,0 +1,52 @@
+{
+  "result": "PASS_CONDITIONAL_DEPLOYMENT_PREREQUISITES",
+  "utc": "2026-11-29T22:47:33.005866+00:00",
+  "workflow": {
+    "result": "PASS",
+    "workflow": "airstack-live-replan-ore-proj-one-gpu-5",
+    "workflow_uuid": "731047909eaa4a4c97f9d98b432c4248",
+    "workspace": "workspace",
+    "task_uuid": "9518aac32121470fafc278f26b5ac1fa",
+    "pod": "731047909eaa4a4c-9518aac32121470f",
+    "observed_hostname": "731047909eaa4a4c-9518aac32121470f",
+    "status": "RUNNING"
+  },
+  "package_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+  "simulation_only": {
+    "fcu": "udp://:14541@172.31.0.200:14581",
+    "gcs_url": "",
+    "target_system": 2,
+    "peer": "Isaac/Pegasus container at172.31.0.200, active px4_sitl_default instance1 PID94240 child of simulator93582",
+    "serial_or_physical_FCU_fd_observed": false,
+    "container_privileged": true,
+    "qualification": "Selected simulation FCU path verified; privilege is not proof of hardware absence"
+  },
+  "source_hashes": "MATCH_R20",
+  "guard_control_tokens": "EXACT_ORIGINAL",
+  "native_250ms_deadline": "UNCHANGED",
+  "sdk": "ALL_PINNED_DEPENDENCIES_MATCH",
+  "backups_verified": true,
+  "private_snapshots": "Retained0600in0700/tmp/rrm-r38-session-20261129/private; not committed",
+  "supervision": "No respawn/on-exit shutdown for selected components; original launch retained",
+  "safe_state": {
+    "connected": true,
+    "armed": false,
+    "landed": "ON_GROUND",
+    "health": "healthy",
+    "guard": "STARTUP_NOT_VERIFIED"
+  },
+  "effective_thrust_scaling": {
+    "type": 3,
+    "value": 1.0
+  },
+  "truth_active": false,
+  "task_authority": "NOT_INFERRED_FROM_SILENCE; passive observer aborts any received active/pending goal; actual FCU disarmed/on-ground and no diagnostic task command",
+  "bounds": [
+    -1,
+    -1
+  ],
+  "rollback": "Exact original executable/argv/env/config preserved; no operational file overwrite; one startup per diagnostic/original role; no force READY/reset/repair",
+  "preflight_freshness": "Concurrent observer rechecks immediately before first stop; prior snapshot alone insufficient",
+  "performance_thresholds": "No invented CPU/RSS qualification threshold; fixed journal/locking/record/output bounds enforced; runtime CPU/RSS characterized",
+  "authorization": "R38 exact R37 package diagnostic MAVROS/native startup, bounded capture and original restoration only"
+}

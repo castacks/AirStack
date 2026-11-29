@@ -1,0 +1,130 @@
+{
+  "result": "ABORTED_DURING_BASELINE_SHUTDOWN_NO_INSTRUMENTATION_ACTIVATION",
+  "mission_success": false,
+  "package_offline_qualification": "UNCHANGED; live activation not reached",
+  "live_matched_qualification": "NOT_PERFORMED",
+  "original_package_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+  "instrumented_starts": 0,
+  "matched_journals": 0,
+  "matched_requests": 0,
+  "readback_timeout_classification": "NO_R38_REQUEST_TRACE; historical250msmechanism remains unresolved",
+  "stop_causes": {
+    "earliest_observed_safety": "state_estimate_timed_out=true / receipt_wall_timeout",
+    "safety_wall_ns": 1795992478150382198,
+    "safety_mono_ns": 1570028714259446,
+    "helper_failure": "STOP_FAILED_NO_KILL_NO_RETRY after3soriginalMAVROSSIGINT",
+    "helper_failure_wall_ns": 1795992479213855016,
+    "original_clean_exit_log": "1795992482.2491682 [INFO] [mavros_node-3]: process has finished cleanly [pid 19635]",
+    "shutdown_attempt_entry_to_clean_exit_wall_s": 6.159996507,
+    "qualification": "6.160s compares same-target wall log/entry; actual SIGINT send is inside helper, not independently timestamped; not readback timing"
+  },
+  "safety_watch": {
+    "sample_callbacks": 92,
+    "counts": {
+      "/robot_1/interface/actuation_ready": 8,
+      "/robot_1/interface/actuation_status": 8,
+      "/robot_1/interface/mavros/extended_state": 3,
+      "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 18,
+      "/robot_1/behavior/drone_safety_monitor/state_health_reason": 18,
+      "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 18,
+      "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 18,
+      "/robot_1/interface/mavros/state": 1
+    },
+    "first_receipt_mono_ns": 1570024931020162,
+    "last_receipt_mono_ns": 1570029958714248,
+    "critical_message_counts": {
+      "SAFETY_FAULT_INDICATOR": 6,
+      "MONITOR_NOT_HEALTHY": 6,
+      "MONITOR_INTERVENTION_ACTIVE": 1
+    },
+    "observer_shutdown": "Expected requested SIGINT caused rclpy ExternalShutdownException and exit1; raw record lacks clean final summary, child verified absent; not full/lossless capture",
+    "task_status_messages": 0,
+    "task_authority": "UNVERIFIED; silence not absence"
+  },
+  "restoration": {
+    "native_original_starts": 1,
+    "MAVROS_original_starts": 1,
+    "diagnostic_retry": false,
+    "extra_native_restart": false,
+    "kill_escalation": false,
+    "final_binary_env_config": "VERIFIED_ORIGINAL",
+    "final_processes": [
+      {
+        "host_pid": 133203,
+        "parent": 46451,
+        "comm": "robot_interface",
+        "start_ticks": "157002977",
+        "argv": [
+          "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_z6me9qep",
+          "-r",
+          "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+          "-r",
+          "reset_integrators:=/robot_1/control/reset_integrators"
+        ],
+        "namespace_pid": "NSpid:\t133203\t27654",
+        "mapped": {
+          "/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+        },
+        "diagnostic_flags_present": [],
+        "ROS_DOMAIN_ID": "1"
+      },
+      {
+        "host_pid": 133553,
+        "parent": 46451,
+        "comm": "mavros_node",
+        "start_ticks": "157009300",
+        "argv": [
+          "/opt/ros/jazzy/lib/mavros/mavros_node",
+          "--ros-args",
+          "-r",
+          "__ns:=/robot_1/interface",
+          "-p",
+          "use_sim_time:=True",
+          "--params-file",
+          "/tmp/launch_params_bevzwo0x",
+          "--params-file",
+          "/tmp/launch_params_vfau0mn1",
+          "--params-file",
+          "/tmp/launch_params_pnora6j3",
+          "--params-file",
+          "/tmp/launch_params_90twv1xp",
+          "--params-file",
+          "/tmp/launch_params_qnflib3_",
+          "--params-file",
+          "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml",
+          "--params-file",
+          "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml"
+        ],
+        "namespace_pid": "NSpid:\t133553\t27734",
+        "mapped": {},
+        "diagnostic_flags_present": [],
+        "ROS_DOMAIN_ID": "1"
+      }
+    ],
+    "final_connected": true,
+    "final_armed": false,
+    "final_landed": "ON_GROUND",
+    "final_monitor": "healthy/no timeout/escalation",
+    "final_guard_ready": false,
+    "final_guard_status": "STARTUP_DEADLINE",
+    "sample_callbacks": 17,
+    "sample_elapsed_s": 0.9280884929466993,
+    "private_state_restored": false,
+    "initial_completion_marker": "PREMATURE; original_still_running was pending SIGINT, then exited. Superseded by first original-server restoration and final verification."
+  },
+  "verdicts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  },
+  "guard250msdeadline": "UNCHANGED",
+  "next_dependency": "Correct slow-exit/restoration ordering; resolve monitored MAVROS shutdown interruption before another separately authorized capture. No deadline/watchdog relaxation is authorized."
+}

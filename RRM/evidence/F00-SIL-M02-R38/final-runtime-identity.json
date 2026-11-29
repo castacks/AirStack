@@ -1,0 +1,81 @@
+{
+  "result": "ORIGINAL_COMPONENT_BINARIES_AND_IDENTITIES_VERIFIED",
+  "wall_ns": 1795992570288855887,
+  "processes": [
+    {
+      "host_pid": 133203,
+      "parent": 46451,
+      "comm": "robot_interface",
+      "start_ticks": "157002977",
+      "argv": [
+        "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+        "--ros-args",
+        "-r",
+        "__ns:=/robot_1/interface",
+        "-p",
+        "use_sim_time:=True",
+        "--params-file",
+        "/tmp/launch_params_z6me9qep",
+        "-r",
+        "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+        "-r",
+        "reset_integrators:=/robot_1/control/reset_integrators"
+      ],
+      "namespace_pid": "NSpid:\t133203\t27654",
+      "mapped": {
+        "/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+      },
+      "diagnostic_flags_present": [],
+      "ROS_DOMAIN_ID": "1"
+    },
+    {
+      "host_pid": 133553,
+      "parent": 46451,
+      "comm": "mavros_node",
+      "start_ticks": "157009300",
+      "argv": [
+        "/opt/ros/jazzy/lib/mavros/mavros_node",
+        "--ros-args",
+        "-r",
+        "__ns:=/robot_1/interface",
+        "-p",
+        "use_sim_time:=True",
+        "--params-file",
+        "/tmp/launch_params_bevzwo0x",
+        "--params-file",
+        "/tmp/launch_params_vfau0mn1",
+        "--params-file",
+        "/tmp/launch_params_pnora6j3",
+        "--params-file",
+        "/tmp/launch_params_90twv1xp",
+        "--params-file",
+        "/tmp/launch_params_qnflib3_",
+        "--params-file",
+        "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml",
+        "--params-file",
+        "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml"
+      ],
+      "namespace_pid": "NSpid:\t133553\t27734",
+      "mapped": {},
+      "diagnostic_flags_present": [],
+      "ROS_DOMAIN_ID": "1"
+    }
+  ],
+  "simulator_PX4_unchanged": [
+    {
+      "pid": 93582,
+      "start_ticks": "155896269"
+    },
+    {
+      "pid": 94240,
+      "start_ticks": "155898464"
+    }
+  ],
+  "original_mavros_exited_after_stop_deadline": true,
+  "instrumented_starts": 0,
+  "matched_journals": 0,
+  "native_original_restore_starts": 1,
+  "MAVROS_original_restore_starts": 1,
+  "guard_private_state_not_restored": true,
+  "availability_safety_result": "See final-restored-state; process existence alone not sufficient"
+}

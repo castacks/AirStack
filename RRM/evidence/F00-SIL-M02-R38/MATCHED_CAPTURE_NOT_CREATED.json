@@ -1,0 +1,8 @@
+{
+  "reason": "Critical stop before capture anchor or instrumented startup",
+  "native_bin": null,
+  "server_bin": null,
+  "per_request_table": null,
+  "request_count": 0,
+  "no_event_absence_causality_inference": true
+}

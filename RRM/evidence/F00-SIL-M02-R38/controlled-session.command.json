@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash && source /root/AirStack/robot/ros_ws/install/setup.bash && exec python3 -B /tmp/rrm-r38-session-20261129/controlled_session.py"
+  ],
+  "started_utc": "2026-11-29T22:47:52.733093+00:00",
+  "authorization": "M02-R38 one controlled matched deployment and restoration, no retries",
+  "timeout_s": 55,
+  "returncode": 0,
+  "finished_utc": "2026-11-29T22:47:59.977667+00:00"
+}

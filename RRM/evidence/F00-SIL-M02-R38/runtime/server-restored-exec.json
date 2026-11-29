@@ -1,0 +1,48 @@
+{
+  "identity": {
+    "pid": 27734,
+    "start_ticks": "157009300",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/tmp/rrm-r38-session-20261129/package/tools/component.py",
+      "exec",
+      "--authorized",
+      "--restored",
+      "--state",
+      "/tmp/rrm-r38-session-20261129/private/server.json",
+      "--prefix",
+      "/tmp/rrm-r38-session-20261129/package",
+      "--run",
+      "M02-R38-20261129",
+      "--anchor",
+      "1570093009571768"
+    ]
+  },
+  "expected_argv": [
+    "/opt/ros/jazzy/lib/mavros/mavros_node",
+    "--ros-args",
+    "-r",
+    "__ns:=/robot_1/interface",
+    "-p",
+    "use_sim_time:=True",
+    "--params-file",
+    "/tmp/launch_params_bevzwo0x",
+    "--params-file",
+    "/tmp/launch_params_vfau0mn1",
+    "--params-file",
+    "/tmp/launch_params_pnora6j3",
+    "--params-file",
+    "/tmp/launch_params_90twv1xp",
+    "--params-file",
+    "/tmp/launch_params_qnflib3_",
+    "--params-file",
+    "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml",
+    "--params-file",
+    "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml"
+  ],
+  "wall_ns": 1795992542489993941,
+  "monotonic_ns": 1570093053870948,
+  "role": "server",
+  "restored": true
+}

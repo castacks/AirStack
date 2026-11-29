@@ -1,3 +1,7 @@
+# M02-R38 current checkpoint
+
+2026-11-29: STOPPED during original MAVROS shutdown, before matched activation.3sSIGINT allowance exceeded; monitor receipt_wall_timeout; original exited cleanly about6.160safter stop-attempt entry.0instrumented starts/0requests; historical250msmechanism unresolved. Original binary/config/env restored once per component; final connected/disarmed/ON_GROUND/healthy, native STARTUP_DEADLINE. Initial restoration marker was premature; ordering defect documented,9offline policy regressionsPASS. No retry/reset/repair/flight/truth/push. Shutdown/monitor-compatible method needs review before another separately authorized session.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R38_HANDOFF.md. Prior snapshots historical.
+
 # M02-R37 current checkpoint
 
 2026-11-29: READY FOR CONTROLLED DEPLOYMENT (offline only). Actual matched interposer/native plugin built and exercised:57 assertions PASS,14 isolated paired ROS scenarios, relocated original-executable bootstrap37matched/complete. Exact binary/SDK/source hashes and activation/restoration package delivered. Original250msdeadline/control/latch unchanged. No operational deployment/restart/domain1ROS call; live timeout cause remains unresolved. One separately authorized matched session is next.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R37_HANDOFF.md. Prior snapshots historical.

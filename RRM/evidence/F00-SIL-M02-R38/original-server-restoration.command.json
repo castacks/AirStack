@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "airstack-robot-desktop-1",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash && source /root/AirStack/robot/ros_ws/install/setup.bash && exec python3 -B -c 'from pathlib import Path\nimport subprocess,sys,time,json,os,hashlib\nbase=Path('\"'\"'/tmp/rrm-r38-session-20261129'\"'\"');out=Path('\"'\"'/root/AirStack/robot/ros_ws/.rrm-diagnostics/M02-R38-20261129'\"'\"');record=base/'\"'\"'original-server-restoration.json'\"'\"'\nassert not record.exists(),'\"'\"'SINGLE_ORIGINAL_RESTORE_ONLY'\"'\"'\nx=json.loads((base/'\"'\"'private/server.json'\"'\"').read_text());assert not Path('\"'\"'/proc'\"'\"',str(x['\"'\"'pid'\"'\"'])).exists()\nassert not (out/'\"'\"'server-restored-exec.json'\"'\"').exists()\nrow=dict(kind='\"'\"'FIRST_ORIGINAL_MAVROS_RESTORATION_NOT_DIAGNOSTIC_RETRY'\"'\"',start_wall_ns=time.time_ns(),start_monotonic_ns=time.monotonic_ns(),original_pid=x['\"'\"'pid'\"'\"'],argv=x['\"'\"'argv'\"'\"'])\nrecord.write_text(json.dumps(row,indent=2)+'\"'\"'\\n'\"'\"')\nargv=[sys.executable,'\"'\"'-B'\"'\"',str(base/'\"'\"'package/tools/component.py'\"'\"'),'\"'\"'exec'\"'\"','\"'\"'--authorized'\"'\"','\"'\"'--restored'\"'\"','\"'\"'--state'\"'\"',str(base/'\"'\"'private/server.json'\"'\"'),'\"'\"'--prefix'\"'\"',str(base/'\"'\"'package'\"'\"'),'\"'\"'--run'\"'\"','\"'\"'M02-R38-20261129'\"'\"','\"'\"'--anchor'\"'\"',str(time.monotonic_ns())]\nlog=(base/'\"'\"'server-original-restoration-bootstrap.log'\"'\"').open('\"'\"'xb'\"'\"');p=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT,start_new_session=True);log.close()\nend=time.monotonic()+2\nwhile time.monotonic()<end:\n if p.poll() is not None:raise RuntimeError('\"'\"'ORIGINAL_SERVER_RESTORE_EXIT_'\"'\"'+str(p.returncode))\n proc=Path('\"'\"'/proc'\"'\"')/str(p.pid);args=proc.joinpath('\"'\"'cmdline'\"'\"').read_bytes().decode().strip('\"'\"'\\0'\"'\"').split('\"'\"'\\0'\"'\"')\n if args==x['\"'\"'argv'\"'\"']:\n  env=dict(v.decode().split('\"'\"'='\"'\"',1) for v in proc.joinpath('\"'\"'environ'\"'\"').read_bytes().split(b'\"'\"'\\0'\"'\"') if b'\"'\"'='\"'\"' in v)\n  assert env==x['\"'\"'environment'\"'\"'];assert '\"'\"'librrm_matched.so'\"'\"' not in proc.joinpath('\"'\"'maps'\"'\"').read_text()\n  assert hashlib.sha256(Path(args[0]).read_bytes()).hexdigest()==x['\"'\"'executable_sha256'\"'\"']\n  row.update(result='\"'\"'ORIGINAL_SERVER_EXECUTED'\"'\"',container_pid=p.pid,start_ticks=proc.joinpath('\"'\"'stat'\"'\"').read_text().split()[21],original_environment_exact=True,executable_sha256=x['\"'\"'executable_sha256'\"'\"'],finish_wall_ns=time.time_ns(),finish_monotonic_ns=time.monotonic_ns());record.write_text(json.dumps(row,indent=2)+'\"'\"'\\n'\"'\"');print(json.dumps(row));break\n time.sleep(.01)\nelse:raise RuntimeError('\"'\"'ORIGINAL_RESTORE_EXEC_NOT_VERIFIED'\"'\"')\n'"
+  ],
+  "start_utc": "2026-11-29T22:49:01.778922+00:00",
+  "finish_utc": "2026-11-29T22:49:02.512941+00:00",
+  "returncode": 0
+}

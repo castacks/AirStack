@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "python3",
+    "-B",
+    "/tmp/rrm-r38-session-20261129/test_restoration_policy.py"
+  ],
+  "utc": "2026-11-29T22:51:32.613153+00:00",
+  "returncode": 0,
+  "scope": "Pure offline decision policy; no runtime change or deployment retry"
+}

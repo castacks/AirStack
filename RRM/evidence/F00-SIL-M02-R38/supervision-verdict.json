@@ -1,0 +1,24 @@
+{
+  "result": "PASS_SCOPED_LAUNCH_CHAIN",
+  "effective_respawn": false,
+  "top_parent_argv": [
+    "/usr/bin/python3",
+    "/opt/ros/jazzy/bin/ros2",
+    "launch",
+    "desktop_bringup",
+    "robot.launch.xml"
+  ],
+  "mavros_parent": 72398,
+  "stack_dir": "/root/AirStack/stacks/full_default",
+  "evidence": "Live installed top/autonomy/stack/interface/wrapper/upstream chain inspected inside target namespace; no override/on-exit shutdown; upstream respawn false",
+  "diagnostic_libraries": "R37 exact archive; no changes",
+  "source_projection": {
+    "guard": "EXACT_ORIGINAL_CONTROL_TOKENS",
+    "client": "EXACT_INSTALLED_CLIENT_CONTROL_TOKENS",
+    "guard_original_sha256": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2",
+    "candidate_sha256": "56fd1f93a0f51d9fa5298787aebb19239ebd29bffcd20aa9e4340bc6301268e8",
+    "client_original_sha256": "1e0ceff9c36df3e3f950451a55a709951f0ccd58a742208a3e347dd459c667d2",
+    "client_candidate_sha256": "1b8def0fc2f99d3786804a4f8f9eafbe77aca4ef16683a4e498e836a58fa0bd5",
+    "qualification": "Source tokens and fixtures; observer timing is characterized, not claimed zero"
+  }
+}

@@ -1,0 +1,74 @@
+1795972440.2611356 [INFO] [launch]: All log files can be found below /root/.ros/log/2026-11-29-17-14-00-259859-94640be7feed-19569
+1795972440.2613156 [INFO] [launch]: Default logging verbosity is set to INFO
+1795972441.0565698 [INFO] [launch.user]: [dds_router] Final interpolated config:
+allowlist:
+- name: rt/robot_1/sensors/ouster/point_cloud
+- name: rt/robot_1/vdb_mapping/vdb_map_visualization
+- name: rt/robot_1/sensors/front_stereo/left/image_rect
+- name: rt/robot_1/sensors/front_stereo/left/camera_info
+- name: rt/robot_1/sensors/front_stereo/right/image_rect
+- name: rt/robot_1/sensors/front_stereo/right/camera_info
+- name: rt/robot_1/sensors/front_stereo/right/depth_ground_truth
+- name: rt/robot_1/perception/stereo_image_proc/point_cloud
+- name: rt/robot_1/odometry_conversion/odometry
+- name: rt/robot_1/interface/mavros/global_position/global
+- name: rt/robot_1/trajectory_controller/trajectory_vis
+- name: rt/robot_1/global_plan
+- name: rq/robot_1/interface/robot_commandRequest
+- name: rr/robot_1/interface/robot_commandReply
+- name: rq/robot_1/trajectory_controller/set_trajectory_modeRequest
+- name: rr/robot_1/trajectory_controller/set_trajectory_modeReply
+- name: rq/robot_1/takeoff_landing_planner/set_takeoff_landing_commandRequest
+- name: rr/robot_1/takeoff_landing_planner/set_takeoff_landing_commandReply
+- name: rq/robot_1/behavior/global_plan_toggleRequest
+- name: rr/robot_1/behavior/global_plan_toggleReply
+- name: rt/robot_1/bag_record/bag_recording_status
+- name: rt/robot_1/bag_record/set_recording_status
+participants:
+- domain: 1
+  kind: local
+  name: robot
+- domain: 0
+  kind: local
+  name: gcs
+
+1795972441.0682325 [INFO] [launch.user]: [dds_router] Final interpolated config:
+allowlist:
+- name: rt/gossip/peers
+participants:
+- domain: 1
+  kind: local
+  name: robot
+- domain: 99
+  kind: local
+  name: gossip_bus
+
+1795972441.0809014 [INFO] [robot_state_publisher-1]: process started with pid [19633]
+1795972441.0810800 [INFO] [static_transform_publisher-2]: process started with pid [19634]
+1795972441.0811448 [INFO] [mavros_node-3]: process started with pid [19635]
+1795972441.0811908 [INFO] [robot_interface_node-4]: process started with pid [19636]
+1795972441.0812297 [INFO] [position_setpoint_pub.py-5]: process started with pid [19637]
+1795972441.0812654 [INFO] [odometry_conversion-6]: process started with pid [19638]
+1795972441.0812993 [INFO] [lidar_point_cloud_filter_node-7]: process started with pid [19639]
+1795972441.0813339 [INFO] [disparity_node-8]: process started with pid [19640]
+1795972441.0813694 [INFO] [point_cloud_node-9]: process started with pid [19641]
+1795972441.0814052 [INFO] [topic_keepalive_node.py-10]: process started with pid [19642]
+1795972441.0814400 [INFO] [takeoff_landing_task-11]: process started with pid [19643]
+1795972441.0814734 [INFO] [fixed_trajectory_task-12]: process started with pid [19644]
+1795972441.0815074 [INFO] [droan_gl_node-13]: process started with pid [19645]
+1795972441.0815399 [INFO] [trajectory_controller-14]: process started with pid [19646]
+1795972441.0815723 [INFO] [pid_controller-15]: process started with pid [19647]
+1795972441.0816059 [INFO] [component_container-16]: process started with pid [19648]
+1795972441.0816445 [INFO] [random_walk_planner-17]: process started with pid [19649]
+1795972441.0816755 [INFO] [drone_safety_monitor-18]: process started with pid [19650]
+1795972441.0817065 [INFO] [ddsrouter-19]: process started with pid [19651]
+1795972441.0817389 [INFO] [ddsrouter-20]: process started with pid [19652]
+1795972441.0817726 [INFO] [gossip_node-21]: process started with pid [19653]
+1795972441.1053445 [static_transform_publisher-2] [33m[WARN] [1795972441.104507038] []: Old-style arguments are deprecated; see --help for new-style arguments[0m
+1795972441.1329875 [static_transform_publisher-2] [0m[INFO] [1795972441.132827040] [robot_1.world_to_map_broadcaster]: Spinning until stopped - publishing transform
+1795972441.1334794 [static_transform_publisher-2] translation: ('0.000000', '0.000000', '0.000000')
+1795972441.1343422 [static_transform_publisher-2] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+1795972441.1345336 [static_transform_publisher-2] from 'world' to 'map'[0m
+1795972441.6399207 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/robot_1/vdb_mapping' in container '/robot_1/Container'
+1795985270.4224372 [INFO] [robot_interface_node-4]: process has finished cleanly [pid 19636]
+1795992482.2491682 [INFO] [mavros_node-3]: process has finished cleanly [pid 19635]

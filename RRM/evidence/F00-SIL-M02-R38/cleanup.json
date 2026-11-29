@@ -1,0 +1,11 @@
+{
+  "result": "DIAGNOSTIC_OUTPUT_RELOCATED_NO_PROCESS_CHANGE",
+  "wall_ns": 1795992633082532920,
+  "old_path": "/root/AirStack/robot/ros_ws/.rrm-diagnostics/M02-R38-20261129",
+  "retained_path": "/tmp/rrm-r38-runtime-output-20261129",
+  "reason": "Restored originals retain open log inodes; move session output out of checkout without restart/config edits",
+  "package_and_private_backups_retained": "/tmp/rrm-r38-session-20261129 inside robot; private0600snapshot directory not copied to evidence",
+  "instrumented_processes_started": 0,
+  "diagnostic_raw_journals": 0,
+  "original_log_fds_retained": true
+}

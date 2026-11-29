@@ -1,0 +1,17 @@
+{
+  "result": "PASS_SYNTAX_AND_SCOPE_REVIEW",
+  "utc": "2026-11-29T22:47:13.083932+00:00",
+  "package_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+  "orchestrator_sha256": "b1d1f23d276208d0d646c2c94ab49efb345f24684e2c6002c369474b0d7b5351",
+  "observer_sha256": "5901d9c6d31388d8d27f872d88d91ff679cbc253f30c7d7e04d0bd69b2024b08",
+  "scope": "Existing packaged snapshot/stop/exec helpers; passive R20 validators; no service clients/control changes; original restore in finally",
+  "observation_bounds": {
+    "common_journal_s": 8,
+    "drain_tail_s": 0.25,
+    "watch_s": 45,
+    "callback_bound": 4096,
+    "watch_output_bytes": 2097152,
+    "per_component_log_bytes": 2097152
+  },
+  "not_executed_yet": true
+}

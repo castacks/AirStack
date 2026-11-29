@@ -1,0 +1,16 @@
+event,utc,wall_ns,monotonic_ns,provenance,qualification
+original_stop_begin:native,2026-11-29T22:47:55.798160+00:00,1795992475798160454,1570026362036620,runtime/deployment-record.json,
+helper,2026-11-29T22:47:56.088446+00:00,1795992476088445746,1570026652322674,runtime/deployment-record.json,
+original_stopped:native,2026-11-29T22:47:56.088903+00:00,1795992476088902645,1570026652778882,runtime/deployment-record.json,
+original_stop_begin:server,2026-11-29T22:47:56.089172+00:00,1795992476089171621,1570026653047677,runtime/deployment-record.json,
+FIRST_MONITOR_TIMEOUT,2026-11-29T22:47:58.150382+00:00,1795992478150382198,1570028714259446,runtime/concurrent-safety.jsonl,"Subscriber receipt; publisher GUID unavailable, middleware timestamps retained without host-latency interpretation"
+FIRST_NONHEALTHY_REASON,2026-11-29T22:47:58.150543+00:00,1795992478150543091,1570028714419128,runtime/concurrent-safety.jsonl,"Subscriber receipt; publisher GUID unavailable, middleware timestamps retained without host-latency interpretation"
+helper,2026-11-29T22:47:59.213360+00:00,1795992479213359608,1570029777236556,runtime/deployment-record.json,
+critical_or_capture_stop_no_retry,2026-11-29T22:47:59.213855+00:00,1795992479213855016,1570029777731112,runtime/deployment-record.json,AssertionError('HELPER_FAILED_NO_RETRY')
+original_still_running:server,2026-11-29T22:47:59.214423+00:00,1795992479214422803,1570029778298939,runtime/deployment-record.json,
+component_mapped:native,2026-11-29T22:47:59.604557+00:00,1795992479604556493,1570030168433661,runtime/deployment-record.json,
+original_components_restored,2026-11-29T22:47:59.607622+00:00,1795992479607622439,1570030171499898,runtime/deployment-record.json,
+session_finished,2026-11-29T22:47:59.926081+00:00,1795992479926080756,1570030489957934,runtime/deployment-record.json,
+ORIGINAL_MAVROS_CLEAN_EXIT,2026-11-29T22:48:02.249168+00:00,1795992482249168128,,original-launch-log-tail.txt,Retained launch host-wall log; no event-level monotonic timestamp
+FIRST_ORIGINAL_SERVER_RESTORE,2026-11-29T22:49:02.445527+00:00,1795992542445527098,1570093009403915,runtime/original-server-restoration.json,First original restoration only; no instrumented process or repeated native start
+ORIGINAL_SERVER_EXEC_VERIFIED,2026-11-29T22:49:02.498142+00:00,1795992542498142397,1570093062019495,runtime/original-server-restoration.json,First original restoration only; no instrumented process or repeated native start

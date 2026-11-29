@@ -1,0 +1,18 @@
+[
+  {
+    "name": "/airstack-robot-desktop-1",
+    "devices": null,
+    "privileged": true,
+    "networks": {
+      "airstack_airstack_network": "172.31.0.3"
+    }
+  },
+  {
+    "name": "/isaac-sim-livestream",
+    "devices": null,
+    "privileged": true,
+    "networks": {
+      "airstack_airstack_network": "172.31.0.200"
+    }
+  }
+]

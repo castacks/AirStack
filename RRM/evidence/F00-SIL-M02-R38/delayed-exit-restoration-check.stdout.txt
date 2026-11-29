@@ -1,0 +1,1 @@
+{"verified_wall_ns": 1795992525816752781, "original_server_pid": 19635, "confirmed_exited": true, "original_restore_attempts": 0, "parameters_preserved": true, "executable_sha256": "f9169b41f3759561205ca3443f9defbe5ee55203cc2e2aa71968e4f3e5c52c94", "next": "First original MAVROS restoration start only; no diagnostic retry, no extra native restart"}

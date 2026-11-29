@@ -1,0 +1,35 @@
+{
+  "result": "PASS_PRESERVATION_AND_EVIDENCE_CROSSCHECK",
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_untouched_unstaged": true,
+  "original_mapping_rows": 29,
+  "all_prior_mapping_and_acceptance_fields_preserved": true,
+  "M01_SF01_and_original_F00_tracked_source_unchanged": true,
+  "historical_evidence": {
+    "R34": {
+      "result": "PASS",
+      "entries": 91
+    },
+    "R35": {
+      "result": "PASS",
+      "entries": 65
+    },
+    "R36": {
+      "result": "PASS",
+      "entries": 6
+    },
+    "R37": {
+      "result": "PASS",
+      "entries": 577
+    }
+  },
+  "preexisting_tracked_differences": [
+    "RRM/PROJECT_STATUS.md",
+    "RRM/ROADMAP_MANDATE.md"
+  ],
+  "package_unchanged": true,
+  "zero_instrumented_starts_and_requests_confirmed": true,
+  "restoration_binary_config_env": "Verified original; native private latch STARTUP_DEADLINE remains",
+  "readback_root_cause": "UNRESOLVED; no matched trace",
+  "no_push": true
+}

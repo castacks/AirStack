@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "query",
+    "airstack-live-replan-ore-proj-one-gpu-5",
+    "--verbose",
+    "--format-type",
+    "json"
+  ],
+  "config_directory": "/osmo/login/config",
+  "start_utc": "2026-11-29T22:42:42.264197+00:00",
+  "end_utc": "2026-11-29T22:42:43.899703+00:00",
+  "exit_code": 0
+}

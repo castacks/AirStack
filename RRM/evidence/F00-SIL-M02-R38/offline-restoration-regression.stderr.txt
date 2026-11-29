@@ -1,0 +1,14 @@
+test_critical_watchdog_stop_can_never_resume_capture (__main__.RestorationRegression.test_critical_watchdog_stop_can_never_resume_capture) ... ok
+test_failed_restore_is_not_retried (__main__.RestorationRegression.test_failed_restore_is_not_retried) ... ok
+test_later_exit_permits_only_first_original_server_start (__main__.RestorationRegression.test_later_exit_permits_only_first_original_server_start) ... ok
+test_native_waits_for_server_admission (__main__.RestorationRegression.test_native_waits_for_server_admission) ... ok
+test_observed_slow_exit_is_never_restored (__main__.RestorationRegression.test_observed_slow_exit_is_never_restored) ... ok
+test_observed_terminal_native_does_not_allow_second_start (__main__.RestorationRegression.test_observed_terminal_native_does_not_allow_second_start) ... ok
+test_server_verified_allows_first_native_restore (__main__.RestorationRegression.test_server_verified_allows_first_native_restore) ... ok
+test_stop_deadline_failure_never_starts_capture (__main__.RestorationRegression.test_stop_deadline_failure_never_starts_capture) ... ok
+test_unknown_identity_prevents_action (__main__.RestorationRegression.test_unknown_identity_prevents_action) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK

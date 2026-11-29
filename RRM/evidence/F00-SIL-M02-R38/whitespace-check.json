@@ -1,0 +1,21 @@
+{
+  "result": "PASS_WITH_EXECUTED_SOURCE_EOF_EXCEPTIONS",
+  "exceptions": [
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R38/controlled_session.py",
+      "line": 158,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "RRM/engineering/F00-SIL-M02-R38/safety_watch_body.py",
+      "line": 58,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R38/prepared-safety-watch.py",
+      "line": 134,
+      "reason": "new blank line at EOF."
+    }
+  ],
+  "policy": "Exact executed session/observer source retained; only terminal blank lines; no functional whitespace exception"
+}
