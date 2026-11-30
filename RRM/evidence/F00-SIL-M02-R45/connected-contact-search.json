@@ -1,0 +1,65 @@
+{
+  "recorded_utc": "2026-11-30 03:11:28 UTC",
+  "queries": [
+    {
+      "source": "Connected Google Contacts/directory",
+      "query": "OSMO",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "contacts": []
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "source": "Connected Google Contacts/directory",
+      "query": "AirLab",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "contacts": []
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "source": "Connected Gmail",
+      "query": "\"airstack_osmo_dataset\"",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "emails": [],
+            "unavailable_message_ids": [],
+            "next_page_token": null
+          },
+          "isError": false
+        }
+      }
+    }
+  ],
+  "scope": "Read-only bounded contact/directory and exact-bucket email search; no send/draft or other external communication. Empty results do not prove global absence."
+}

@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-11-30T03:11:28.255752+00:00",
+  "source_sha256": {
+    "RRM/engineering/F00-SIL-M02-R44/PUBLICATION_REQUEST.md": "569702aceb70215e7193ecace09d87b03598ea3684a38a6708b1ae98c63d29ba",
+    "RRM/engineering/F00-SIL-M02-R44/PUBLICATION_REQUEST.json": "10284665f4b12f014f6aa45423fdb6c52f96be983f57c9ad8ee87edd9b99c3f0",
+    "RRM/engineering/F00-SIL-M02-R44/PUBLICATION_ACK.UNRECEIVED.json": "35c6f0b6b65bef458a809bc504b7300869af89c74415599b3ab09ab37c9d9d38",
+    "RRM/engineering/F00-SIL-M02-R44/REQUIREMENT_DISPOSITION.csv": "c61699a34d38b86a6187ed1d3613bc0f8ae630177025c27c1217c9e4d10264f2",
+    "RRM/evidence/F00-SIL-M02-R44/publication-destination.json": "5231c9f95c31cb6b3f18917606316ef490e9f02f6468e24da1189051d04e3a5d",
+    "osmo/README.md": "5b6710ae65a6c616df23de03b19b44f4cbd20a5363c96f6bc1645f3178d1abf5",
+    "docs/tutorials/airstack_on_osmo.md": "10ec37234b3bd5139858697f5edbd4e90ff289ba9540e7d93472e6b8587499be",
+    ".github/orchestrator/README.md": "c19d558a7e380419d9518c2613eb94c3ce08bc5925fb457effbb4f1d2c04b3f0",
+    "RRM/governance/GOV-001B/GOV001B_MINIMUM_OWNER_STRUCTURE.md": "344f2542eb54627f44ed1b57fc81c48cbb2225dcfa050a0a8d4f044238db0855",
+    "RRM/verification/reports/M00-E1E/M00E1E_OWNER_AUTHORITY_MATRIX.csv": "11f035beff1a58b5ff230779bc8ee21b152aa5cbae5b421763907e36ee819c3c"
+  },
+  "all29_mappings_and_criteria": "Unmodified; existing R44 matrix retained, no new requirement evidence/verdict",
+  "requirement_counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  },
+  "runtime_access": "No runtime query, mutation or technical requalification in R45; R40 left untouched",
+  "external_communications": 0,
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac"
+}
