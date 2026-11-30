@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "list",
+    "--all-users",
+    "--name",
+    "airstack-live-replan",
+    "--status",
+    "RUNNING",
+    "PENDING",
+    "WAITING",
+    "--count",
+    "50",
+    "--order",
+    "desc",
+    "--format-type",
+    "json"
+  ],
+  "host_started_utc": "2026-11-30T00:06:36.347795+00:00",
+  "host_finished_utc": "2026-11-30T00:06:37.312275+00:00",
+  "exit_code": 0,
+  "scope": "Read-only inventory, approved AirStack family only; no lifecycle mutation"
+}

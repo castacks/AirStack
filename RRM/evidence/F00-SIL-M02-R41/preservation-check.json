@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_unchanged_unstaged": true,
+  "all29prior_requirement_and_evidence_columns_preserved": true,
+  "M01_SF01_original_F00_sources_unchanged": true,
+  "historical_evidence": {
+    "R34": {
+      "result": "PASS",
+      "entries": 91
+    },
+    "R35": {
+      "result": "PASS",
+      "entries": 65
+    },
+    "R36": {
+      "result": "PASS",
+      "entries": 6
+    },
+    "R37": {
+      "result": "PASS",
+      "entries": 577
+    },
+    "R38": {
+      "result": "PASS",
+      "entries": 83
+    },
+    "R39": {
+      "result": "PASS",
+      "entries": 31
+    },
+    "R40": {
+      "result": "PASS",
+      "entries": 69
+    }
+  },
+  "exact_R37package_unchanged": true,
+  "R40native_MAVROS_preserved": "SamePIDs/start ticks, original binary/config; metadata only",
+  "capture_not_started": true,
+  "operational_mutations": 0,
+  "preexisting_tracked_differences": [
+    "RRM/PROJECT_STATUS.md",
+    "RRM/ROADMAP_MANDATE.md"
+  ],
+  "scope": "Read-only query/list, process/file metadata and in-memory archive checksum verification; no deployment/tests/ROS resampling"
+}

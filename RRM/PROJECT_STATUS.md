@@ -1,3 +1,7 @@
+# M02-R41 current checkpoint
+
+2026-11-30: PREACTIVATION STOP. Only current -5/workspace active in authenticated family inventory; R40native/MAVROS already running and preserved. Exact R37archive/DSOs/SDK and original config hashes match. No approved pre-start insertion point or restoration route avoiding prohibited MAVROSstop established; R37window completion is not unload/restoration.0activation/startups/signals/requests; no timing episode or historical-cause conclusion. Need concrete approved target/lifecycle and admissible restoration disposition under existing conditional capture authority; no instrumentation redesign.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R41_HANDOFF.md. Prior snapshots historical.
+
 # M02-R40 current checkpoint
 
 2026-11-29: one original-native recovery successful; new28077/host140653/start157275800, original binary/config/env. MAVROS27734/host133553unchanged across92checks,0signals/restarts. Post-mapping8.013s/248callbacks:14waiting then25READYsamples over4.789s; original startup VERIFIED, safe received states/monitorhealthy. New episode, no historical-latch or continuous-readiness claim. ExternalGetdouble1.0before/after; no manual writes, reset, instrumentation, recorder or flight. Nextmatched opportunity is a separately approved planned process initialization, avoiding current MAVROSshutdown.0PASS/0FAIL/28incomplete/1exclusion. See handoffs/F00_SIL_M02_R40_HANDOFF.md. Prior snapshots historical.

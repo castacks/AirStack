@@ -1,0 +1,10 @@
+gate,condition,result,finding,evidence
+G01,Authenticated current target/selected SIL chain,PASS_METADATA,Workflow/workspace/pod match; intended Isaac/PX4SITL process identities and original configured FCU chain retained,authenticated-association.json; preserved-runtime-identity.json
+G02,Exact R37package/native library hashes,PASS,Archive and every internal checksum verified in memory; two required library hashes match,package-integrity.json
+G03,Current original native/MAVROS and relevant ABI,PASS_METADATA,R40samePIDs/start ticks and original binary/config fingerprints; pinned dependencies match,current-component-identities.json
+G04,Named approved before-start opportunity,NOT_SATISFIED,Only current running -5workflow appears in active family inventory; both affected components have already started,active-family-inventory.stdout.txt; workflow-inventory.csv
+G05,Activation without stopping/replacing current MAVROS,NOT_SATISFIED_FOR_AVAILABLE_TARGET,Exact R37preload/client plugin require process initialization; no supported in-place activation exists in reviewed package,RRM/engineering/F00-SIL-M02-R39/ACTIVATION_REVIEW.md
+G06,Restoration without demonstrated unsafe/live MAVROSstop,NOT_ESTABLISHED,Reviewed R37restoration stops diagnostic MAVROS; no released alternate lifecycle/removal route supplied,RRM/engineering/F00-SIL-M02-R37/ACTIVATION_PROCEDURE.md
+G07,Original backups for a prospective planned target,NOT_ADMITTED,Current original files preserved; no new prospective target or activation snapshot exists,startup-opportunity-review.json
+G08,Safety observation/evidence capability,AVAILABLE_NOT_STARTED,"Existing bounded samplers, R37journal/validator and R39ordered recovery exist; no new live safety/admission observation started after failed opportunity gate",R37/R39qualification and procedures; package-integrity.json
+G09,Full startup safety/clock/resource admission,NOT_PERFORMED,No startup target/window admitted; do not infer fresh readiness/armed/landed state from R40history,capture-status.json

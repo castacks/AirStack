@@ -1,0 +1,16 @@
+workflow,uuid,status,start_time,end_time,opportunity_assessment
+airstack-live-replan-ore-proj-one-gpu-5,731047909eaa4a4c97f9d98b432c4248,RUNNING,2026-11-29T16:53:16.843984,,Current R40components already running; no pre-start slot
+airstack-live-replan-ore-proj-one-gpu-4,bd3136cd8e5e432f8d1071233e148a34,FAILED_CANCELED,2026-11-28T16:47:10.384969,2026-11-29T12:37:01.420827,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-one-gpu-3,4585761b76004bc7ba89ada2bb13a289,FAILED_CANCELED,2026-11-27T18:26:46.547138,2026-11-28T10:24:37.685958,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-one-gpu-2,a7aa407f28df4e908563e21795a738f0,FAILED_CANCELED,2026-11-17T06:13:45.876347,2026-11-17T17:18:19.368341,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-one-gpu-1,8b4acb5a540046c6bae8abe102fbe045,FAILED_CANCELED,2026-11-15T09:26:11.277098,2026-11-15T18:18:00.029140,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-16,8ee8cff6fe314034a3a7130aeecdca18,FAILED,2026-11-15T09:20:42.173937,2026-11-15T09:21:02.255923,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-13,7c932bd634a84c34b4a9b4f783511fdf,FAILED_CANCELED,,2026-11-07T04:03:13.609870,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-12,80e78d3b02ce49de95982473e20997e2,FAILED_CANCELED,,2026-11-07T01:25:25.861299,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-10,b6d47432e24f4c8aa01d02ff87ad9055,FAILED_CANCELED,2026-10-14T19:57:41.234734,2026-10-15T19:54:46.342811,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-9,2d6e6f0f7e4a4767874da20a8c8b3574,FAILED_CANCELED,2026-10-14T00:27:17.873536,2026-10-14T19:56:58.611012,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-8,4e93754e6ef34ce19f80db928e5bb10c,FAILED_CANCELED,2026-10-13T02:07:01.061739,2026-10-13T02:50:21.345098,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-7,a7b1d8a739c4470f949cd0ce5db183bb,FAILED_CANCELED,,2026-10-12T23:22:11.912308,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-6,82de5718c6e4404d821d0f0c91065e9d,FAILED_CANCELED,2026-10-08T21:22:57.725667,2026-10-09T13:45:21.166686,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-5,3495f32c327d431f99feedc1e55807bb,FAILED,2026-10-08T20:46:25.337528,2026-10-08T20:47:06.710007,Terminal historical workflow; restart/recreation not authorized by R41
+airstack-live-replan-ore-proj-4,b7eb1f08ed1c4f05aa15baf01ddc5c96,FAILED_CANCELED,,2026-10-08T20:30:06.821753,Terminal historical workflow; restart/recreation not authorized by R41

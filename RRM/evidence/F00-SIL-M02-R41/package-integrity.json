@@ -1,0 +1,10 @@
+{
+  "result": "PASS_ARCHIVE_AND_ALL_CONTENT_HASHES",
+  "archive_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+  "libraries": {
+    "librrm_matched.so": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+    "libmavros_interface.so": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+  },
+  "installation_or_extraction": false,
+  "qualification": "Offline bytes only; no activation or new live qualification"
+}

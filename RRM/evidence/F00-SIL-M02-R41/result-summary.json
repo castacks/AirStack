@@ -1,0 +1,33 @@
+{
+  "result": "PREACTIVATION_STOP_NO_APPROVED_STARTUP_AND_RESTORATION_OPPORTUNITY",
+  "directive": "R41Task1andTask5mandatory stop before activation if prerequisites/restoration unmet",
+  "capture_success_criterion_achieved": false,
+  "authority": "Conditional single capture is acknowledged; no new generic capture approval requested. Missing is the concrete admissible lifecycle/target.",
+  "existing_target": "airstack-live-replan-ore-proj-one-gpu-5/workspace",
+  "new_prestart_candidate_found": false,
+  "instrumentation_staged": false,
+  "activations": 0,
+  "startups": 0,
+  "signals": 0,
+  "MAVROS_replacements": 0,
+  "workflow_create_restart_resume_cancel": 0,
+  "guard_reset": 0,
+  "manual_parameter_writes": 0,
+  "PhysX_activations": 0,
+  "flight_commands": 0,
+  "pushes": 0,
+  "request_count": 0,
+  "timeout_count": null,
+  "latency_distribution": null,
+  "historical_timeout_conclusion": "NOT_ASSESSED_BY_NEW_CAPTURE; no episode occurred, not a non-reproducing trial",
+  "restoration_performed": false,
+  "restoration_reason": "No operational modification; original R40processes/configs retained",
+  "current_health": "Not resampled after failed startup gate; R40READYsample evidence remains historical",
+  "next_action": "Bind existing conditional capture authority to one named approved before-start simulation lifecycle with reviewed original restoration/normal completion that satisfies the MAVROS prohibition; explicitly authorize any otherwise-unapproved provisioning/teardown actions before execution",
+  "original_requirement_verdicts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  }
+}

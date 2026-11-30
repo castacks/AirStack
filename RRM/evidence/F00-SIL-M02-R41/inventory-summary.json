@@ -1,0 +1,20 @@
+{
+  "project_inventory_entries": 15,
+  "project_status_counts": {
+    "RUNNING": 1,
+    "FAILED_CANCELED": 12,
+    "FAILED": 2
+  },
+  "active_family_all_users_entries": 1,
+  "active_family": [
+    {
+      "name": "airstack-live-replan-ore-proj-one-gpu-5",
+      "status": "RUNNING",
+      "uuid": "731047909eaa4a4c97f9d98b432c4248"
+    }
+  ],
+  "scope": "Authenticated name-filtered RRM/AirStack family inventories, point-in-time; no claim about unrelated names or later arrivals",
+  "new_prestart_candidate_found": false,
+  "query_page_limit": 50,
+  "page_complete_for_observed_results": true
+}

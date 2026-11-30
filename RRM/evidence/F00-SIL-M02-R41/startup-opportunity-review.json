@@ -1,0 +1,15 @@
+{
+  "current_authority": "R41conditional single planned-startup deployment/capture, subject to Task1and5conditions",
+  "R40_source": "RRM/engineering/F00-SIL-M02-R40/RECOVERY_RESULT.md: next planned startup required, not a supplied startup instance",
+  "R39_source": "RRM/engineering/F00-SIL-M02-R39/ACTIVATION_REVIEW.md: no supported R37in-place attach, current same-target stop path not cleared",
+  "R37_source": "RRM/engineering/F00-SIL-M02-R37/ACTIVATION_PROCEDURE.md: diagnostic startup/restoration use explicit native/MAVROS stops",
+  "historical_example": {
+    "path": "RRM/engineering/F00-STARTUP-M04B-1/PD_EXECUTION_RELEASE.example.json",
+    "sha256": "6c9abf77ae2742e5eca8af965afc2c3ce56154fb8d8e306ab9e84a0703fcfdd6",
+    "authorize_execution": false,
+    "meaning": "Example/unverified earlier proposal; not a released R41target/lifecycle. Not imposed as a new mandatory authorization format."
+  },
+  "missing": "Named approved pre-start execution target and admissible lifecycle/restoration route. Conditional capture authority does not itself supply them.",
+  "not_required_as_new_gate": "No independent stationarity proof demanded for these passive metadata inspections",
+  "no_new_workflow_or_lifecycle_action": true
+}
