@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED \u2014 STORAGE CREDENTIAL RESOLUTION",
+  "principal": "oabolade",
+  "auth_scope": "Recovered-5 workflow token context",
+  "control_plane_metadata": "GRANTED",
+  "user_role_introspection": "DENIED403",
+  "dataset_READ_check": "NoCredentialsError",
+  "dataset_WRITE_check": "NoCredentialsError",
+  "actual_GetObject_PutObject_permission": "UNVERIFIED; credential resolution failed before policy can be assessed",
+  "dataset_version_create_permission": "UNVERIFIED; write not attempted and policy introspection denied",
+  "target_consumer_access": "UNVERIFIED; target unassigned",
+  "publication_executed": false,
+  "access_controls_modified": false,
+  "next_action": "OSMO dataset/object-storage access administration securely configures matching bucket credential and actual endpoint; recheck, then seek one exact four-file publication/readback approval",
+  "general_owner_referral_requested": false,
+  "credential_incident": "An exploratory nested config print exposed authentication data in tool output. No secret values copied to repository evidence; no credential/access changes made."
+}

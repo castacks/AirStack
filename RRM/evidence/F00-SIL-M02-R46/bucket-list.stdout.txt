@@ -1,0 +1,173 @@
+{
+    "default": "osmo_default_dataset",
+    "buckets": {
+        "basti_osmo_results": {
+            "path": "s3://basti_osmo_results",
+            "description": "Basti RGW bucket for OSMO datasets",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "adversialai_osmo_dataset": {
+            "path": "s3://adversialai_osmo_dataset",
+            "description": "Autosync from OpenStack project adversialai.AirLab.Apps_group_project (777697ac7f494f9f9da2afe9ab6098b0)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "aerialmani_osmo_dataset": {
+            "path": "s3://aerialmani_osmo_dataset",
+            "description": "Autosync from OpenStack project aerialmani.AirLab.Apps_group_project (83de41d18a29460595015a34fd91f39f)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "airstack_osmo_dataset": {
+            "path": "s3://airstack_osmo_dataset",
+            "description": "Autosync from OpenStack project airstack.AirLab.Apps_group_project (3c5288f26c3141f8ab00a577b0c8bbf9)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "aist_osmo_dataset": {
+            "path": "s3://aist_osmo_dataset",
+            "description": "Autosync from OpenStack project aist.AirLab.Apps_group_project (6e8d33b9726f4de7b8057375450d2b70)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "asnr_osmo_dataset": {
+            "path": "s3://asnr_osmo_dataset",
+            "description": "Autosync from OpenStack project asnr.AirLab.Apps_group_project (ec2e7b5177b446d3960313257743a32f)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "denso_osmo_dataset": {
+            "path": "s3://denso_osmo_dataset",
+            "description": "Autosync from OpenStack project denso.AirLab.Apps_group_project (ab3bfc766d27486cb7a0d4b692e24b81)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "dsta_osmo_dataset": {
+            "path": "s3://dsta_osmo_dataset",
+            "description": "Autosync from OpenStack project dsta.AirLab.Apps_group_project (4b051e40d656489d9a2ee6a9cf429d46)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "dtc_osmo_dataset": {
+            "path": "s3://dtc_osmo_dataset",
+            "description": "Autosync from OpenStack project dtc.AirLab.Apps_group_project (817cd0cd8f544f2b96b091d7f50f651b)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "foresight_osmo_dataset": {
+            "path": "s3://foresight_osmo_dataset",
+            "description": "Autosync from OpenStack project foresight.AirLab.Apps_group_project (b3f4d3136d14432aa075b5ac4e452b70)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "goaero_osmo_dataset": {
+            "path": "s3://goaero_osmo_dataset",
+            "description": "Autosync from OpenStack project goaero.AirLab.Apps_group_project (a7d0ea238a4b44deb62247c0539bcc2d)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "humanoid_osmo_dataset": {
+            "path": "s3://humanoid_osmo_dataset",
+            "description": "Autosync from OpenStack project Humanoid.AirLab.Apps_group_project (af216cd74aab4b6f9a3d946bb20d0101)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "icwerx_osmo_dataset": {
+            "path": "s3://icwerx_osmo_dataset",
+            "description": "Autosync from OpenStack project icwerx.AirLab.Apps_group_project (69c18653ef32490cb6de707bb19ca953)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "multidronecoord_osmo_dataset": {
+            "path": "s3://multidronecoord_osmo_dataset",
+            "description": "Autosync from OpenStack project MultiDroneCoord.AirLab.Apps_group_project (277934ef6b754b7fa39958633a473f78)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "offroad_osmo_dataset": {
+            "path": "s3://offroad_osmo_dataset",
+            "description": "Autosync from OpenStack project offroad.AirLab.Apps_group_project (e4d361e347624ff287a96573a49dfc8d)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "sharedairspace_osmo_dataset": {
+            "path": "s3://sharedairspace_osmo_dataset",
+            "description": "Autosync from OpenStack project sharedairspace.AirLab.Apps_group_project (1a882905b16d470e9332b5954af8b689)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "shimizu_osmo_dataset": {
+            "path": "s3://shimizu_osmo_dataset",
+            "description": "Autosync from OpenStack project shimizu.AirLab.Apps_group_project (b476e930d9a34debac4838a36e144e8c)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "tartanstar_osmo_dataset": {
+            "path": "s3://tartanstar_osmo_dataset",
+            "description": "Autosync from OpenStack project tartanstar.AirLab.Apps_group_project (a1daa88e6a104eb2bddac60a7be8ecc5)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "vla_osmo_dataset": {
+            "path": "s3://vla_osmo_dataset",
+            "description": "Autosync from OpenStack project VLA.AirLab.Apps_group_project (75e2fb16634042488fc01c4c90e75203)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "wildfire_osmo_dataset": {
+            "path": "s3://wildfire_osmo_dataset",
+            "description": "Autosync from OpenStack project wildfire.AirLab.Apps_group_project (0b36778cb455472ab59472bd0321b8bb)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "osmo_default_dataset": {
+            "path": "s3://osmo_default_dataset",
+            "description": "Shared default dataset bucket in public_datasets",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "coasei_osmo_dataset": {
+            "path": "s3://coasei_osmo_dataset",
+            "description": "Autosync from OpenStack project coasei.AirLab.Apps_group_project (10ea003d6c9d4671a2c4d37e6c8585b5)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "svg_osmo_dataset": {
+            "path": "s3://svg_osmo_dataset",
+            "description": "Autosync from OpenStack project svg.AirLab.Apps_group_project (f8e8a88e11b64464bee225e547338955)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "onr_osmo_dataset": {
+            "path": "s3://onr_osmo_dataset",
+            "description": "Autosync from OpenStack project onr.AirLab.Apps_group_project (bbd9967d82e1443eb88e2708d89c78a7)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "sei-coa_osmo_dataset": {
+            "path": "s3://sei-coa_osmo_dataset",
+            "description": "Autosync from OpenStack project SEI-COA.AirLab.Apps_group_project (b89a783407a74a04b31ad1d68a8c5bac)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "navigation-models_osmo_dataset": {
+            "path": "s3://navigation-models_osmo_dataset",
+            "description": "Autosync from OpenStack project navigation-models.AirLab.Apps_group_project (799804fe0bcc47bd8424b39547125d02)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "event-sim_osmo_dataset": {
+            "path": "s3://event-sim_osmo_dataset",
+            "description": "Autosync from OpenStack project event_sim.AirLab.Apps_group_project (640772244d1b44c5835534883250af2d)",
+            "mode": "read-write",
+            "default_cred": false
+        },
+        "spherical-model_osmo_dataset": {
+            "path": "s3://spherical-model_osmo_dataset",
+            "description": "Autosync from OpenStack project spherical-model.AirLab.Apps_group_project (b026119adacd48879e57dcc7fba7dcbd)",
+            "mode": "read-write",
+            "default_cred": false
+        }
+    }
+}

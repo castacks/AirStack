@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-11-30T04:06:37.201581+00:00",
+  "unchanged_source_sha256": {
+    "RRM/engineering/F00-SIL-M02-R44/PUBLICATION_REQUEST.json": "10284665f4b12f014f6aa45423fdb6c52f96be983f57c9ad8ee87edd9b99c3f0",
+    "RRM/engineering/F00-SIL-M02-R44/REQUIREMENT_DISPOSITION.csv": "c61699a34d38b86a6187ed1d3613bc0f8ae630177025c27c1217c9e4d10264f2",
+    "RRM/engineering/F00-SIL-M02-R43/DELIVERY_MANIFEST.json": "f2d7c0430a4afec277dfc40ad4e90eed1c5ae1ebf814d7834712572c83387713",
+    "RRM/engineering/F00-SIL-M02-R43/LIFECYCLE_CONTRACT.md": "0aa87bacbd7ffaea9bd60a0924371d4dd757f653a27b6b74d20989beca5b26dc"
+  },
+  "all29_original_requirement_mappings": "Existing matrix unchanged, no new acceptance evidence or verdict",
+  "M01_SF01_history_R40": "No writes or operational actions; prior protected files unchanged",
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "raw_secrets_committed": false,
+  "incident": "Exploratory tool print exposed nested auth data; excluded from repository artifacts. No token or access modification."
+}

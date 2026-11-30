@@ -1,0 +1,3 @@
+Unknown error: Unable to locate credentials. Retrying 3 more times.
+Unknown error: Unable to locate credentials. Retrying 2 more times.
+Unknown error: Unable to locate credentials. Retrying 1 more times.

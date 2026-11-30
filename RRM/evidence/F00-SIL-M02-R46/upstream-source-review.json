@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-11-30T04:04:29.174795+00:00",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/NVIDIA/OSMO/release/6.2/src/cli/dataset.py",
+      "sha256": "7541e43e023228d16c981d02a09c817d5ea1db32f5a1f4268fa9f2577ad6d79f",
+      "bytes": 63737
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NVIDIA/OSMO/release/6.2/src/lib/data/dataset/manager.py",
+      "sha256": "5aadc294f7e9e77660867831aa724154fb9d4726532f538e6ff026259dfe82c4",
+      "bytes": 23875
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NVIDIA/OSMO/release/6.2/src/lib/data/storage/backends/backends.py",
+      "sha256": "e6dc5a9cde1e6cb4eb8b469e82b7ae16fbee3bd71967fe724e2e176f96c1042e",
+      "bytes": 32406
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NVIDIA/OSMO/release/6.2/src/lib/data/dataset/common.py",
+      "sha256": "32bd09acc753c3e91e64082edb6fc92fb53b754a05d68c90d1af0560c19e2c40",
+      "bytes": 14179
+    }
+  ],
+  "findings": [
+    "dataset check uses GET bucket/location then storage data_auth; no dataset/object create call",
+    "upload_start performs same WRITE data_auth before POST creating dataset version",
+    "Non-AWS S3 override uses bucket access validation; a passing --access-type WRITE check may not prove PutObject authorization",
+    "AWS path can simulate GetObject/PutObject policies; actual backend/provider limitations must remain explicit"
+  ],
+  "version_limit": "Public release6.2 source reviewed against installed CLI behavior6.2.10; package-specific modifications not fully proven identical"
+}

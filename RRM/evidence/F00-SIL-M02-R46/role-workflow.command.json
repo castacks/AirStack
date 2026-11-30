@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "config",
+    "show",
+    "ROLE",
+    "osmo-ctrl"
+  ],
+  "started_utc": "2026-11-30T04:03:28.593647+00:00",
+  "finished_utc": "2026-11-30T04:03:29.502018+00:00",
+  "exit_code": 2,
+  "scope": "Read-only role/bucket/permission check; source confirms check invokes GET location and non-mutating backend checks. Dataset name is a proposed publication destination, not an existing artifact claim."
+}

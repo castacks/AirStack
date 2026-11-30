@@ -1,0 +1,8 @@
+{
+  "recorded_utc": "2026-11-30T04:06:37.201581+00:00",
+  "baseline": "47a6e762522ac8a18ce1d1c00de6709f912f96ca",
+  "execution": "Existing Docker Python, seven pure evidence consistency assertions; no ROS/DSO/secret/network/runtime mutation",
+  "exit_code": 0,
+  "stdout": "{\"result\": \"PASS\", \"checks\": 7, \"scope\": \"Offline evidence/matrix consistency only; no object rights or runtime qualification inferred\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,2 @@
+Error message: NoCredentialsError: Unable to locate credentials
+Error code: 1

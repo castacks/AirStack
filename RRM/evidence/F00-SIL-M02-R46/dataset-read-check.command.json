@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "dataset",
+    "check",
+    "airstack_osmo_dataset/rrm-f00-r43-51ec72d14a3a",
+    "--access-type",
+    "READ"
+  ],
+  "started_utc": "2026-11-30T04:03:29.426941+00:00",
+  "finished_utc": "2026-11-30T04:03:31.348505+00:00",
+  "exit_code": 2,
+  "scope": "Read-only role/bucket/permission check; source confirms check invokes GET location and non-mutating backend checks. Dataset name is a proposed publication destination, not an existing artifact claim."
+}

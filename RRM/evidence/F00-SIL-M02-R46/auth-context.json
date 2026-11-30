@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-11-30T04:03:41.011535+00:00",
+  "service": "https://airlab-share-01.andrew.cmu.edu",
+  "mode": "token_login (workflow-scoped token/refresh context)",
+  "claims_unverified_until_service_acceptance": {
+    "iss": "osmo",
+    "aud": "osmo",
+    "unique_name": "oabolade",
+    "roles": [
+      "osmo-user",
+      "osmo-ctrl"
+    ],
+    "osmo_workflow_id": "airstack-live-replan-ore-proj-one-gpu-5",
+    "exp": 1796011687
+  },
+  "raw_credentials_stored": false
+}
