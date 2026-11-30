@@ -1,0 +1,30 @@
+{
+  "milestone": "M11",
+  "phase": "IV",
+  "iteration": "R4",
+  "task_ids": [
+    "INT-17"
+  ],
+  "starting_commit": "3b49dde724841fe3c91ad53423f7d76f9a28060a",
+  "result": "PASS",
+  "live_result": "INCONCLUSIVE",
+  "fixture_kind": "synthetic_test",
+  "warmup_epochs_reviewed": 9,
+  "measured_epochs_reviewed": 21,
+  "required_adjacent_difference_ns": 100000000,
+  "required_endpoint_difference_ns": 2000000000,
+  "cpu_tests": {
+    "r4": 64,
+    "frozen_receipt": 7,
+    "r3": 36,
+    "r2": 10,
+    "new_integration": 8
+  },
+  "frozen_m05_m08_package_and_plan_hashes": "PASS",
+  "analytic_adapter_replay": "PASS",
+  "target_only_binding_invariance": "PASS",
+  "source_sha256": {
+    "clock_geometry_r4.py": "42e54fae7e81a2d8a8ac10849a7a2b0ccae10577e890fb191dced3f097d66f86",
+    "test_sealed_clock_geometry.py": "bcd5d0176053ea3c84074db3040ce1a23987b3a2717a75f2b1119839259e1552"
+  }
+}
