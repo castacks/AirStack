@@ -1,0 +1,123 @@
+{
+  "host_wall_ns": 1795998435645684814,
+  "workspace_network_namespace": "net:[4026534518]",
+  "daemon": {
+    "ID": "f833df17-2661-4dae-bbea-38b6be1550d0",
+    "Name": "731047909eaa4a4c-9518aac32121470f",
+    "DockerRootDir": "/osmo/run/docker",
+    "Driver": "overlay2"
+  },
+  "containers": [
+    {
+      "name": "/airstack-robot-desktop-1",
+      "id": "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+      "image_id": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+      "repo_tags": [
+        "airlab-docker.andrew.cmu.edu/airstack/airstack:cache_robot-x86-64_dev",
+        "airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev"
+      ],
+      "repo_digests": [],
+      "architecture": "amd64",
+      "os": "linux",
+      "started_at": "2026-11-29T17:11:23.38005346Z",
+      "state": "running",
+      "privileged": true,
+      "network_mode": "airstack_airstack_network",
+      "devices": null,
+      "ports": {
+        "22/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "2224"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "2224"
+          }
+        ]
+      },
+      "networks": {
+        "airstack_airstack_network": {
+          "id": "76b4cac29c812c18a8f0ae211acc8865079a5f69b78dad8bf97287b532188987",
+          "ip": "172.31.0.3",
+          "gateway": "172.31.0.1"
+        }
+      },
+      "source_mounts": [
+        {
+          "type": "bind",
+          "source": "/root/AirStack/stacks",
+          "destination": "/root/AirStack/stacks",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "source": "/root/AirStack/robot/ros_ws",
+          "destination": "/root/AirStack/robot/ros_ws",
+          "rw": true
+        },
+        {
+          "type": "bind",
+          "source": "/root/AirStack/common/fastdds.xml",
+          "destination": "/root/AirStack/robot/ros_ws/src/fastdds.xml",
+          "rw": true
+        }
+      ]
+    },
+    {
+      "name": "/isaac-sim-livestream",
+      "id": "0520ce17bc8e2f1a6734dcf189e5c2c98d45666b62780ba97f13a2a91ffda574",
+      "image_id": "sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf",
+      "repo_tags": [],
+      "repo_digests": [
+        "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d"
+      ],
+      "architecture": "amd64",
+      "os": "linux",
+      "started_at": "2026-11-29T17:11:11.33723338Z",
+      "state": "running",
+      "privileged": true,
+      "network_mode": "airstack_airstack_network",
+      "devices": null,
+      "ports": {
+        "47998/udp": null,
+        "49099/udp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "49099"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "49099"
+          }
+        ],
+        "49100/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "49100"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "49100"
+          }
+        ]
+      },
+      "networks": {
+        "airstack_airstack_network": {
+          "id": "76b4cac29c812c18a8f0ae211acc8865079a5f69b78dad8bf97287b532188987",
+          "ip": "172.31.0.200",
+          "gateway": "172.31.0.1"
+        }
+      },
+      "source_mounts": [
+        {
+          "type": "bind",
+          "source": "/root/AirStack",
+          "destination": "/isaac-sim/AirStack",
+          "rw": true
+        }
+      ]
+    }
+  ],
+  "scope": "Read-only metadata of protected R40environment, not a new target or proof of fresh-target isolation"
+}

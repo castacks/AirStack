@@ -1,0 +1,10 @@
+{
+  "filename": "rrm-r42-review-package.tar.gz",
+  "sha256": "50c499813b91f052901ba454bf51bbf4b22d6ae6ee5326141426c452a546d78d",
+  "bytes": 1064990,
+  "checksummed_review_files": 62,
+  "verification": "All inner checksums verified in memory; no extraction, library load or activation",
+  "kind": "Blocked review/preparation bundle, not executable deployment release",
+  "execution_allowed": false,
+  "r37_archive_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5"
+}

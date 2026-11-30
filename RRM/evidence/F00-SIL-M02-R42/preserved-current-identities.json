@@ -1,0 +1,114 @@
+{
+  "host_wall_ns": 1795998998647359284,
+  "host_monotonic_ns": 1576549211237794,
+  "hostname": "731047909eaa4a4c-9518aac32121470f",
+  "workflow_uuid": "731047909eaa4a4c97f9d98b432c4248",
+  "association_source": "current-workflow-query.stdout.txt; same authenticated task/pod as R41",
+  "components": [
+    {
+      "role": "native",
+      "host_pid": 140653,
+      "start_ticks": "157275800",
+      "state": "S",
+      "argv": [
+        "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+        "--ros-args",
+        "-r",
+        "__ns:=/robot_1/interface",
+        "-p",
+        "use_sim_time:=True",
+        "--params-file",
+        "/tmp/launch_params_z6me9qep",
+        "-r",
+        "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+        "-r",
+        "reset_integrators:=/robot_1/control/reset_integrators"
+      ],
+      "start_identity_unchanged": true,
+      "executable_sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+      "executable_unchanged": true,
+      "configuration_unchanged": {
+        "/tmp/launch_params_z6me9qep": true
+      },
+      "matched_library_mapped": false,
+      "original_plugin_unchanged": true
+    },
+    {
+      "role": "MAVROS",
+      "host_pid": 133553,
+      "start_ticks": "157009300",
+      "state": "S",
+      "argv": [
+        "/opt/ros/jazzy/lib/mavros/mavros_node",
+        "--ros-args",
+        "-r",
+        "__ns:=/robot_1/interface",
+        "-p",
+        "use_sim_time:=True",
+        "--params-file",
+        "/tmp/launch_params_bevzwo0x",
+        "--params-file",
+        "/tmp/launch_params_vfau0mn1",
+        "--params-file",
+        "/tmp/launch_params_pnora6j3",
+        "--params-file",
+        "/tmp/launch_params_90twv1xp",
+        "--params-file",
+        "/tmp/launch_params_qnflib3_",
+        "--params-file",
+        "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml",
+        "--params-file",
+        "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml"
+      ],
+      "start_identity_unchanged": true,
+      "executable_sha256": "f9169b41f3759561205ca3443f9defbe5ee55203cc2e2aa71968e4f3e5c52c94",
+      "executable_unchanged": true,
+      "configuration_unchanged": {
+        "/tmp/launch_params_bevzwo0x": true,
+        "/tmp/launch_params_vfau0mn1": true,
+        "/tmp/launch_params_pnora6j3": true,
+        "/tmp/launch_params_90twv1xp": true,
+        "/tmp/launch_params_qnflib3_": true,
+        "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml": true,
+        "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml": true
+      },
+      "matched_library_mapped": false
+    },
+    {
+      "role": "IsaacPegasus",
+      "host_pid": 93582,
+      "start_ticks": "155896269",
+      "state": "R",
+      "argv": [
+        "/isaac-sim/kit/python/bin/python3",
+        "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py",
+        "--ext-folder",
+        "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts",
+        "--/app/livestream/enabled=true",
+        "--/app/livestream/fixedHostPort=49099",
+        "--/app/livestream/minHostPort=49099",
+        "--/app/livestream/maxHostPort=49099",
+        "--/renderer/activeGpu=0",
+        "--/renderer/multiGpu/enabled=false",
+        "--/physics/cudaDevice=0"
+      ]
+    },
+    {
+      "role": "PX4SITL",
+      "host_pid": 94240,
+      "start_ticks": "155898464",
+      "state": "S",
+      "argv": [
+        "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+        "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/",
+        "-s",
+        "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/rcS",
+        "-i",
+        "1",
+        "-d"
+      ]
+    }
+  ],
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "scope": "Read-only identities/hash metadata only; no readiness resampling, stationarity or continuous-health claim"
+}

@@ -1,0 +1,10 @@
+{
+  "path": "/usr/local/bin/entrypoint.sh",
+  "sha256": "d5898b779ffd16ab713bf8a3ab5fd46cd72ced66befd19558112497fe8a771ce",
+  "repo_entrypoint_sha256": "d5898b779ffd16ab713bf8a3ab5fd46cd72ced66befd19558112497fe8a771ce",
+  "same_as_repo": true,
+  "startup_hold_environment": "OSMO_AIRSTACK_UP=false",
+  "robot_guard_hold": "AUTOLAUNCH=false",
+  "terminal_command": "exec sleep infinity",
+  "scope": "Read-only source extraction; entrypoint never sourced/executed"
+}

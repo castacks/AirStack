@@ -1,0 +1,9 @@
+{
+  "registry_tag": "airlab-docker.andrew.cmu.edu/airstack/airstack:cache_robot-x86-64_dev",
+  "registry_manifest_digest": "sha256:1c1e33e77e5cabce3e84ad6442bb1f27e89c99cd033f130282572cd4ab8a2786",
+  "registry_configuration_digest": "sha256:36d4ab8c3308c27b01b1d69a42f3a5365f970a76376a442cc1c0b63e1a677b5d",
+  "current_R40_image_configuration_digest": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+  "same_image_content": false,
+  "versioned_tag_query": "Failed artifact-not-found in recorded registry lookup; do not infer a portableR40image from local RepoTags",
+  "effect": "Floating cache tag is a different image; no ABI mismatch is inferred, but existingR37qualification cannot be transferred solely by tag. Deliver content-addressedR40image/build artifacts or perform scoped dependency checks on an approved target."
+}

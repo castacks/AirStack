@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "python3",
+    "-B",
+    "/tmp/rrm-r42-offline-review/RRM/engineering/F00-SIL-M02-R42/test_offline.py"
+  ],
+  "started_utc": "2026-11-30T00:35:35.614844+00:00",
+  "duration_monotonic_s": 0.17562626907601953,
+  "exit_code": 0,
+  "test_tree": "/tmp/rrm-r42-offline-review",
+  "scope": "Copied hermetic bash/file fixtures into isolated Docker /tmp tree; no ROS, SDK load, whole entrypoint execution, lifecycle operations or signals"
+}

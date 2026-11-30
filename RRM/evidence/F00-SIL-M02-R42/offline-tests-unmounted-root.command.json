@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "python3",
+    "-B",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R42/test_offline.py"
+  ],
+  "started_utc": "2026-11-30T00:35:22.625977+00:00",
+  "duration_monotonic_s": 0.08526219404302537,
+  "exit_code": 2,
+  "scope": "Hermetic bash/file fixtures in existing Docker Python; no ROS, SDK load, entrypoint execution, workflow/container lifecycle calls or process signals"
+}

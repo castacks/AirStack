@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "docker",
+    "manifest",
+    "inspect",
+    "--verbose",
+    "airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev"
+  ],
+  "host_started_utc": "2026-11-30T00:27:32.338895+00:00",
+  "host_finished_utc": "2026-11-30T00:27:32.690276+00:00",
+  "returncode": 1,
+  "scope": "Read-only registry manifest lookup; no image pull/tag/export or container change"
+}

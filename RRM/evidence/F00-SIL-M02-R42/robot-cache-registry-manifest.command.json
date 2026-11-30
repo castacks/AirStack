@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "docker",
+    "manifest",
+    "inspect",
+    "--verbose",
+    "airlab-docker.andrew.cmu.edu/airstack/airstack:cache_robot-x86-64_dev"
+  ],
+  "host_started_utc": "2026-11-30T00:29:49.087377+00:00",
+  "host_finished_utc": "2026-11-30T00:29:49.382394+00:00",
+  "returncode": 0,
+  "scope": "Read-only metadata; no pull or lifecycle mutation"
+}

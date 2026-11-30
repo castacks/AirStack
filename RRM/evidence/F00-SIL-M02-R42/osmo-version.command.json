@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "version"
+  ],
+  "host_started_utc": "2026-11-30T00:29:49.382551+00:00",
+  "host_finished_utc": "2026-11-30T00:29:50.937905+00:00",
+  "returncode": 0,
+  "scope": "Read-only metadata; no pull or lifecycle mutation"
+}

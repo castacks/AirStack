@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "spec",
+    "airstack-live-replan-ore-proj-one-gpu-5"
+  ],
+  "config_directory": "/osmo/login/config",
+  "host_started_utc": "2026-11-30T00:24:25.594982+00:00",
+  "host_finished_utc": "2026-11-30T00:24:26.998749+00:00",
+  "exit_code": 0,
+  "scope": "Get actual submitted spec, read-only; credential references only"
+}

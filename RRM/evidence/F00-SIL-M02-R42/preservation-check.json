@@ -1,0 +1,11 @@
+{
+  "starting_baseline": "987d90078976dd5955d2195b3ad7cf91f40729ff",
+  "all_29_prior_requirement_columns_unchanged": true,
+  "tracked_RRM_changes_before_staging": [
+    "RRM/PROJECT_STATUS.md",
+    "RRM/ROADMAP_MANDATE.md"
+  ],
+  "all_other_tracked_RRM_including_M01_SF01_and_history_unchanged": true,
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_to_remain_unstaged": true
+}

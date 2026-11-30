@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "list",
+    "--user",
+    "oabolade",
+    "--status",
+    "RUNNING",
+    "PENDING",
+    "WAITING",
+    "--count",
+    "100",
+    "--order",
+    "desc",
+    "--format-type",
+    "json"
+  ],
+  "started_utc": "2026-11-30T00:36:05.104777+00:00",
+  "finished_utc": "2026-11-30T00:36:06.074429+00:00",
+  "exit_code": 0,
+  "scope": "Read-only bounded active inventory across visible pools; no lifecycle mutation"
+}

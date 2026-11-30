@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "list",
+    "--all-users",
+    "--status",
+    "RUNNING",
+    "PENDING",
+    "WAITING",
+    "--count",
+    "100",
+    "--order",
+    "desc",
+    "--format-type",
+    "json"
+  ],
+  "started_utc": "2026-11-30T00:35:54.799196+00:00",
+  "finished_utc": "2026-11-30T00:35:56.606920+00:00",
+  "exit_code": 0,
+  "scope": "Read-only all-visible-pools active list, bounded100; no lifecycle action"
+}

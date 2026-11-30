@@ -1,0 +1,25 @@
+{
+  "verdict": "BLOCKED \u2014 TARGET OR LIFECYCLE",
+  "preferred_base_definition": "airstack-live-replan-ore-proj-one-gpu",
+  "selected_execution_target": null,
+  "workflow_launches": 0,
+  "workflow_shutdowns": 0,
+  "mavros_signals": 0,
+  "operational_configuration_changes": 0,
+  "instrumentation_activations": 0,
+  "matched_capture_episodes": 0,
+  "matched_requests": 0,
+  "restoration_required": false,
+  "offline_tests_passed": 7,
+  "offline_runtime_qualification": false,
+  "requirement_rows": 29,
+  "prior_requirement_fields_preserved": true,
+  "requirement_counts": {
+    "INCOMPLETE/BLOCKED": 28,
+    "EXCLUDED": 1
+  },
+  "r40_process_originals_preserved": true,
+  "readiness_resampled": false,
+  "historical_timeout_cause": "UNRESOLVED; no matched episode collected",
+  "next_action": "PD/deployment owner release one separate held instance of real one-GPU base and supported isolated termination/restoration contract; supply actual identity and resolved robot SDK/image delivery before deployment"
+}

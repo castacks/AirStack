@@ -1,0 +1,27 @@
+{
+  "verdict": "BLOCKED \u2014 TARGET OR LIFECYCLE",
+  "execution_allowed": false,
+  "selected_execution_target": null,
+  "preferred_real_base_definition": "airstack-live-replan-ore-proj-one-gpu",
+  "task": "workspace",
+  "owner_of_recorded_instance": "oabolade",
+  "protected_workflow": "airstack-live-replan-ore-proj-one-gpu-5",
+  "protected_workflow_uuid": "731047909eaa4a4c97f9d98b432c4248",
+  "configuration_evidence": "actual-spec-public-projection.yaml",
+  "configuration_authority_url": "https://airlab-share-01.andrew.cmu.edu/api/workflow/airstack-live-replan-ore-proj-one-gpu-5/spec",
+  "outer_image": "airlab-docker.andrew.cmu.edu/airstack/airstack-osmo-workspace:ore-proj-epoch-numpy126-1@sha256:a301f275a69cf74d837f41c17aa7ee7b515ab564a464467880422b3598f56965",
+  "resources": {
+    "cpu": 10,
+    "gpu": 1,
+    "memory": "48Gi",
+    "storage": "500Gi",
+    "platform": "rtxpro5000"
+  },
+  "missing": [
+    "Separate allocated and explicitly released held F00 target",
+    "Resolved robot image and source/artifact delivery",
+    "Target-specific simulation isolation and initial component startup ordering",
+    "Supported bounded isolated termination, durable evidence export and original-selection restoration"
+  ],
+  "scope": "Evidence and review package only; not a launchable workflow configuration"
+}

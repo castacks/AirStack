@@ -1,0 +1,12 @@
+test_actual_r37_archive_and_every_member (__main__.ArchiveIntegrity.test_actual_r37_archive_and_every_member) ... ok
+test_modified_archive_rejected_before_use (__main__.ArchiveIntegrity.test_modified_archive_rejected_before_use) ... ok
+test_truncated_archive_rejected_before_use (__main__.ArchiveIntegrity.test_truncated_archive_rejected_before_use) ... ok
+test_autolaunch_false_is_not_a_container_start_hold (__main__.StartupHold.test_autolaunch_false_is_not_a_container_start_hold) ... ok
+test_default_launches_and_reconciles (__main__.StartupHold.test_default_launches_and_reconciles) ... ok
+test_explicit_hold_skips_compose_and_reconcile (__main__.StartupHold.test_explicit_hold_skips_compose_and_reconcile) ... ok
+test_hold_also_works_with_autolaunch_true (__main__.StartupHold.test_hold_also_works_with_autolaunch_true) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.052s
+
+OK

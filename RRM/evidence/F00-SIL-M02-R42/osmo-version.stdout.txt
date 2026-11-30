@@ -1,0 +1,2 @@
+OSMO client version:  6.2.10.fa46f7f09
+OSMO service version: 6.2.10.fa46f7f09

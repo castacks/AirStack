@@ -1,0 +1,98 @@
+{
+  "archive_path": "RRM/evidence/F00-SIL-M02-R37/rrm-matched-r37-linux-x86_64.tar.gz",
+  "archive_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+  "r37_manifest": {
+    "schema": "rrm-matched-deployment/v1",
+    "created_utc": "2026-11-29T22:38:15.515834+00:00",
+    "starting_baseline": "01e663eded18b0ecfe7788c3ac463c41fc27d6c6",
+    "branch": "ore_proj",
+    "platform": "Linux x86_64 little-endian / pinned Jazzy Fast DDS ABI",
+    "native_plugin": {
+      "path": "lib/libmavros_interface.so",
+      "sha256": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3"
+    },
+    "interposer": {
+      "path": "lib/librrm_matched.so",
+      "sha256": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41"
+    },
+    "source_sha256": {
+      "NATIVE_DIAGNOSTIC.patch": "365e924f28ceb0889ef35d424dd47e7d089c7f3008afee39f75b1a4a36f9647e",
+      "test_integrity.py": "553b87966fdd4ac9e6b03ab536b1e3925674777a834e3fcad96af70524adc538",
+      "REQUIREMENT_DISPOSITION.csv": "f4d67c5c1622e5408db796139f972d42328b4b639842c14ec99606913ebe8084",
+      "IMPLEMENTATION.md": "7274bc5f32d0e24a9838b4b4c32c1ff1a87673dab930f571aef365079d18f9e5",
+      "CMakeLists.txt": "89cb1da7862035c88c9b230e9ca6cc58c76100cdccba10ff2b763264161ef34e",
+      "CLIENT_TEMPLATE.patch": "e063aac51ea8e5da069edbff825fd66bf837170ba09b2716e273a7a0c7f46cff",
+      "test_component.py": "bc71d8142bf36e3628f39ed4becfd7b3a7826c7bf906e9836242939a42363753",
+      "generate_differential.py": "709da66fd18ed19065a55564856999064b24269b68df53102064b713b2b841d1",
+      "journal.py": "eabb256bc6fc9cca29883872d102a6f4096fd44f5f2c24ca56de8d4c42e9e039",
+      "ACTIVATION_PROCEDURE.md": "b2aaa4e80145eb5c873726fa321d0b553b9fa1a62b4528f5c2d2a575b1604017",
+      "generate_candidate.py": "16f4cc3e661048db7363c4c3073efe385b79c9cd2cc0f10619fb3efd36124393",
+      "loopback.xml": "a0daaf26f5c952379479ff1076cf2fcd9c366f6a543c7d279250c43868c45f62",
+      "build_offline.py": "f4419dfd3f1eca3ce0a22048d16769eff01132335b7f9c70e1cc7a6429f23800",
+      "component.py": "918a878f36edf02e9ce148e6b469efe2d6caac97a574abab45746ea41c0ab3c9",
+      "run_isolated.py": "818a4c4e7359f8984f53a231c069eb736936208dd4fa37b3a5b8d407bd1d65d1",
+      "OFFLINE_QUALIFICATION.md": "49bde4b70a9e82e041c0b9a5fb8dba638146282e4b0169fb12b1d6852ae1f453",
+      "src/readback_trace.hpp": "f8a00dbbd67793c0abf9d2cf77074198f85a476d9bbf95c7bf0a24ad15997d02",
+      "src/ros_fixture.cpp": "162e09232b31eaf00deaa9ea7f66fd3ef627301e9c6522fbfd0171dd41a08127",
+      "src/matched.cpp": "36046bf12b75026194714b2494d9b140aa75164d2cd5ac865a948f86b45f1fbc",
+      "src/race_fixture.cpp": "3356114dd7bd5bb5a65bf44fcee05ea89728e19ed0209122dbd76b5dc636fc37",
+      "src/stress_fixture.cpp": "d1f97a91a48472d5d4e075e0cf39cbf29f059e59c5488ba83393eb4272173ae3",
+      "src/matched.h": "b1269b549cee1d9eab7eaec12f73360c4981b197e4a0d5a97768a44fb9470aa5",
+      "generated/CONTROL_PROJECTION.json": "d09b7c78bee721678445bb5b6cb5cb45adcdfba69084dc43fbffac83980dd80d",
+      "generated/differential.cpp": "be0b1b3e18cf73b270560bbed75702ed69128e3c6c4125e8b270040df2e7f56a",
+      "generated/px4_actuation_guard.hpp": "56fd1f93a0f51d9fa5298787aebb19239ebd29bffcd20aa9e4340bc6301268e8",
+      "generated/shadow/rclcpp/client.hpp": "1b8def0fc2f99d3786804a4f8f9eafbe77aca4ef16683a4e498e836a58fa0bd5"
+    },
+    "qualification_scope": "OFFLINE_ONLY; fresh live preflight and controlled deployment approval still required",
+    "resource_contract": {
+      "window_s": 8,
+      "native_records": 1024,
+      "server_records": 512,
+      "event_bytes": 160,
+      "native_journal_bytes": 164096,
+      "server_journal_bytes": 82176,
+      "native_locked_bytes": 172288,
+      "server_locked_bytes": 86272,
+      "file_drain_threads_per_process": 1,
+      "analysis_output_bytes": 2097152
+    },
+    "excluded": [
+      "race/delay/sink/clock fixtures",
+      "test executables",
+      "private environment snapshots"
+    ],
+    "original_native_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+  },
+  "dependencies": {
+    "recorded_utc": "2026-11-29T22:25:45.706118+00:00",
+    "platform": "Linux x86_64 little endian / ROS2 Jazzy / rmw_fastrtps_cpp / Fast DDS2.14.7",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "sha256": {
+      "/opt/ros/jazzy/lib/librcl.so": "3168c5fef0baad2fea0324cfe22c767264bde70e56537876b3b66d49ace8d98c",
+      "/opt/ros/jazzy/lib/librclcpp.so": "91e19c3e9901eeb94ee6ab4788b2cc60b1e95456b99ad6e582373761e173c923",
+      "/opt/ros/jazzy/lib/librmw_fastrtps_cpp.so": "491c8616a249fe245fe52a2d028365fe010376a44c86c65f955ad329cc3f399a",
+      "/opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so": "9ef65eedb1a33c557188eec01e3725f3af2ad2e4976bdd51af9b7fed7ae856e9",
+      "/opt/ros/jazzy/lib/libfastrtps.so.2.14.7": "2b80489f57d87ce4832766371c5e9f4b0c6b035dc850b284b9f6afcad4962929",
+      "/opt/ros/jazzy/lib/libtracetools.so": "2085ce2c75c322bb6e5aee7bcbdddb6cfea6436f39b32c7197a12779c09541c5",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "/opt/ros/jazzy/include/rmw_fastrtps_shared_cpp/rmw_fastrtps_shared_cpp/custom_client_info.hpp": "cd53b9b7c22dbdcb5196ddccb053896711eba39085d6551256a22a7c4782f72d",
+      "/opt/ros/jazzy/include/rclcpp/rclcpp/client.hpp": "1e0ceff9c36df3e3f950451a55a709951f0ccd58a742208a3e347dd459c667d2",
+      "/opt/ros/jazzy/include/rclcpp/rclcpp/any_service_callback.hpp": "aae11292c4d4f24a231175cd605ee3e4c341c6ee7ce3b6f43100c34c339b786d",
+      "/opt/ros/jazzy/include/rmw/rmw/types.h": "c1e7be9e420d3c32cf6b24db62c3fbd6b97d0518811f6f4677db09d835cf3830"
+    },
+    "ABI": "Private CustomClientInfo layout pinned; request-writer verified against public getter; response-reader canonical key validated with actual RMW traffic; no other RMW qualified",
+    "original_native_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+  },
+  "control_projection": {
+    "guard": "EXACT_ORIGINAL_CONTROL_TOKENS",
+    "client": "EXACT_INSTALLED_CLIENT_CONTROL_TOKENS",
+    "guard_original_sha256": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2",
+    "candidate_sha256": "56fd1f93a0f51d9fa5298787aebb19239ebd29bffcd20aa9e4340bc6301268e8",
+    "client_original_sha256": "1e0ceff9c36df3e3f950451a55a709951f0ccd58a742208a3e347dd459c667d2",
+    "client_candidate_sha256": "1b8def0fc2f99d3786804a4f8f9eafbe77aca4ef16683a4e498e836a58fa0bd5",
+    "qualification": "Source tokens and fixtures; observer timing is characterized, not claimed zero"
+  },
+  "baseline_reference": "RRM/evidence/F00-SIL-M02-R41/current-component-identities.json",
+  "protected_R40_end_check": "RRM/evidence/F00-SIL-M02-R42/preserved-current-identities.json",
+  "delivery_status": "Included unchanged in review bundle; no operational staging or activation"
+}
