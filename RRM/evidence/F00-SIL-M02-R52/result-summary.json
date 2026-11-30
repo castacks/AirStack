@@ -1,0 +1,23 @@
+{
+  "outcome": "NO CORRECTION JUSTIFIED \u2014 SPECIFIC MEASUREMENT REQUIRED",
+  "native_defect_established": false,
+  "patch_created": false,
+  "R34_proved_future_timeouts": 7,
+  "R49_R50_same_timeout_cause_proved": false,
+  "single_missing_measurement": "One bounded R37matched native-client/MAVROS-server Get lifecycle including validation/freshness and pending/promise outcomes",
+  "repeat_native_only_capture_recommended": false,
+  "existing_tooling": "Exact R37archive unchanged and historically offline-qualified, no rebuild",
+  "passive_existing_records_sufficient": false,
+  "supported_in_place_attach_established": false,
+  "runtime_execution_authorized": false,
+  "required_PD_scope": "Actual approved simulation-only planned pre-start opportunity and complete safe capture/restoration/termination lifecycle, preserve current MAVROS; no R38stop replay or invented target",
+  "runtime_observations": 0,
+  "qualification_suites_repeated": 0,
+  "credentials_used": false,
+  "requirement_counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  }
+}

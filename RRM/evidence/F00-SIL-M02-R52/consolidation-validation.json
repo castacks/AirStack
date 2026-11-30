@@ -1,0 +1,37 @@
+{
+  "recorded_utc": "2026-11-30T05:54:05.897222+00:00",
+  "baseline": "2b101cd43b1ae8212b0733b48dafecf289eb503e",
+  "inputs": {
+    "attempts": 34,
+    "timeouts": [
+      11,
+      12,
+      13,
+      14,
+      22,
+      23,
+      24
+    ],
+    "successes": 27,
+    "R49": {
+      "samples": 14,
+      "status": {
+        "READY": 1,
+        "READBACK_UNVERIFIED": 6
+      }
+    },
+    "R50": {
+      "samples": 221,
+      "status": {
+        "READY": 16,
+        "READBACK_UNVERIFIED": 17
+      }
+    },
+    "archive_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5"
+  },
+  "R34_trace_hash_matches_R35": true,
+  "test_scope": "New consolidation consistency assertions only; no qualification suites repeated",
+  "exit_code": 0,
+  "stdout": "PASS: new consolidation counts/hash consistency only, not new runtime qualification\n",
+  "stderr": ""
+}
