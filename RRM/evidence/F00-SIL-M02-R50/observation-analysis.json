@@ -1,0 +1,277 @@
+{
+  "recorded_utc": "2026-11-30T05:43:08.357671+00:00",
+  "callbacks": 221,
+  "finish": {
+    "kind": "observer_finished",
+    "count": 221,
+    "elapsed_s": 8.004668546142057,
+    "requested_stop": false
+  },
+  "setup": {
+    "kind": "setup_complete",
+    "setup_started_ns": 1594850574538453,
+    "setup_finished_ns": 1594850712551446
+  },
+  "channels": {
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": {
+      "count": 32,
+      "first_after_collection_start_s": 0.244422387,
+      "last_after_collection_start_s": 7.994348678,
+      "max_received_gap_s": 0.256179866,
+      "distinct_simple_values": {
+        "False": 32
+      }
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason": {
+      "count": 32,
+      "first_after_collection_start_s": 0.244608488,
+      "last_after_collection_start_s": 7.994410802,
+      "max_received_gap_s": 0.256151323,
+      "distinct_simple_values": {
+        "healthy": 32
+      }
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": {
+      "count": 32,
+      "first_after_collection_start_s": 0.244677072,
+      "last_after_collection_start_s": 7.994069186,
+      "max_received_gap_s": 0.256045132,
+      "distinct_simple_values": {
+        "False": 32
+      }
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": {
+      "count": 32,
+      "first_after_collection_start_s": 0.244761459,
+      "last_after_collection_start_s": 7.994487788,
+      "max_received_gap_s": 0.256031161,
+      "distinct_simple_values": null
+    },
+    "/robot_1/interface/actuation_ready": {
+      "count": 33,
+      "first_after_collection_start_s": 1.202138355,
+      "last_after_collection_start_s": 7.958277856,
+      "max_received_gap_s": 0.444486181,
+      "distinct_simple_values": {
+        "True": 16,
+        "False": 17
+      }
+    },
+    "/robot_1/interface/actuation_status": {
+      "count": 33,
+      "first_after_collection_start_s": 1.202277374,
+      "last_after_collection_start_s": 7.95839958,
+      "max_received_gap_s": 0.444475415,
+      "distinct_simple_values": {
+        "READY": 16,
+        "READBACK_UNVERIFIED": 17
+      }
+    },
+    "/robot_1/interface/mavros/state": {
+      "count": 5,
+      "first_after_collection_start_s": 3.326757824,
+      "last_after_collection_start_s": 7.738082693,
+      "max_received_gap_s": 1.12389095,
+      "distinct_simple_values": {
+        "STRUCTURED_STATE": 5
+      }
+    },
+    "/robot_1/interface/mavros/extended_state": {
+      "count": 22,
+      "first_after_collection_start_s": 3.327425543,
+      "last_after_collection_start_s": 7.974345332,
+      "max_received_gap_s": 0.247128753,
+      "distinct_simple_values": {
+        "STRUCTURED_STATE": 22
+      }
+    }
+  },
+  "all8channels_received": true,
+  "critical_samples": 0,
+  "READY_latest_reported_state_tuples": [
+    {
+      "status_receipt_monotonic_ns": 1594854063611759,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.024286114,
+        "/robot_1/interface/mavros/extended_state": 0.023618395,
+        "/robot_1/interface/actuation_ready": 0.000150739,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.10600168,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.105878895,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.105830561,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.105770201
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594854076529960,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.037204315,
+        "/robot_1/interface/mavros/extended_state": 0.036536596,
+        "/robot_1/interface/actuation_ready": 0.000188906,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.118919881,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.118797096,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.118748762,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.118688402
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594854268259472,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.228933827,
+        "/robot_1/interface/mavros/extended_state": 0.027419022,
+        "/robot_1/interface/actuation_ready": 0.000214584,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.061631779,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.061507001,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.061454081,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.06138739
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594854467719524,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.428393879,
+        "/robot_1/interface/mavros/extended_state": 0.000111728,
+        "/robot_1/interface/actuation_ready": 4.0962e-05,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.010621664,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.010554052,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.011131574,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.010957822
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594854666458288,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.627132643,
+        "/robot_1/interface/mavros/extended_state": 0.198850492,
+        "/robot_1/interface/actuation_ready": 0.000141955,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.209360428,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.209292816,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.209870338,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.209696586
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594854871446004,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.832120359,
+        "/robot_1/interface/mavros/extended_state": 0.200152377,
+        "/robot_1/interface/actuation_ready": 0.000132469,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.164870206,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.164735423,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.164681741,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.164593368
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594857342065389,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.015305825,
+        "/robot_1/interface/mavros/extended_state": 0.01312244,
+        "/robot_1/interface/actuation_ready": 0.000135144,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.134987656,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.134932772,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.135419358,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.135262821
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594857907289384,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.58052982,
+        "/robot_1/interface/mavros/extended_state": 0.130593333,
+        "/robot_1/interface/actuation_ready": 0.000123938,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.194185821,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.194037988,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.193994262,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.193938367
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594857917878558,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.591118994,
+        "/robot_1/interface/mavros/extended_state": 0.141182507,
+        "/robot_1/interface/actuation_ready": 0.000100171,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.204774995,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.204627162,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.204583436,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.204527541
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594858080262551,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.753502987,
+        "/robot_1/interface/mavros/extended_state": 0.071640708,
+        "/robot_1/interface/actuation_ready": 0.000153812,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.112653751,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.112603374,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.113075987,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.112908315
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594858268476246,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.941716682,
+        "/robot_1/interface/mavros/extended_state": 0.047796653,
+        "/robot_1/interface/actuation_ready": 0.000130407,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.061306358,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.061233938,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.061594622,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.06116958
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594858467861055,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.017210541,
+        "/robot_1/interface/mavros/extended_state": 0.015490384,
+        "/robot_1/interface/actuation_ready": 0.000135275,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.008900326,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.008821558,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.011369635,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.008752653
+      }
+    },
+    {
+      "status_receipt_monotonic_ns": 1594858670967401,
+      "safe_latest_reported_values": true,
+      "per_channel_age_s": {
+        "/robot_1/interface/mavros/state": 0.220316887,
+        "/robot_1/interface/mavros/extended_state": 0.21859673,
+        "/robot_1/interface/actuation_ready": 0.000121724,
+        "/robot_1/interface/actuation_status": 0.0,
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 0.212006672,
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": 0.211927904,
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 0.214475981,
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 0.211858999
+      }
+    }
+  ],
+  "joint_admission_limit": "Tuples report latest values and explicit ages only; no invented joint freshness/dwell threshold or continuous/atomic guarantee. No command/recorder admission was attempted.",
+  "coverage_finding": "MAVROSfirst3.327s exceeded R49total3.007s; endpoints absent2s/present6s supports discovery/association latency in R50; does not retrospectively prove exact R49cause."
+}

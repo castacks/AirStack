@@ -1,0 +1,26 @@
+{
+  "status": "ADMISSION STILL UNRESOLVED",
+  "R49": "1READYthen6READBACK_UNVERIFIED; no mandatory MAVROS/monitor payloads",
+  "R50_callbacks": 221,
+  "R50_collection_elapsed_s": 8.004668546142057,
+  "R50_native_READY": 16,
+  "R50_native_READBACK_UNVERIFIED": 17,
+  "R50_last_status": "READY",
+  "R50_all8channels_received": true,
+  "R50_MAVROS_first_receipt_s": 3.327,
+  "R50_critical_samples": 0,
+  "R50_latest_reported_safe_READY_tuples": 13,
+  "native_failed_subcheck": "UNRESOLVED_NO_ORIGINAL_PER_ATTEMPT_TRACE",
+  "observer_defect": "No unsafe logic defect demonstrated; finite discovery/coverage limitation measured, R49failure was failclosed",
+  "native_correction_justified": false,
+  "next_action": "SeparatePDapproval for one existingnative-onlyR33/R34readbacktrace and orderedoriginalrestore keepingMAVROSrunning",
+  "operational_changes": 0,
+  "recorder_activations": 0,
+  "credential_use": false,
+  "requirement_counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE_BLOCKED": 28,
+    "EXCLUDED": 1
+  }
+}

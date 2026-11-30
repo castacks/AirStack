@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "HOME=/root",
+    "ROS_DOMAIN_ID=1",
+    "ROBOT_NAME=robot_1",
+    "RMW_IMPLEMENTATION=rmw_fastrtps_cpp",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; source /root/AirStack/robot/ros_ws/install/setup.bash; export FASTRTPS_DEFAULT_PROFILES_FILE=/root/AirStack/robot/ros_ws/src/fastdds.xml; python3 -B /tmp/rrm-r50-joint-diagnosis.py"
+  ],
+  "started_utc": "2026-11-30T05:41:39.361620+00:00",
+  "finished_utc": "2026-11-30T05:41:48.337421+00:00",
+  "duration_monotonic_s": 8.975791442906484,
+  "exit_code": 0,
+  "source_sha256": "9fa07782a5367ce01bf366b0fa60e7dcc5c23718b05ce8030a4b653827e717d3",
+  "scope": "One8scollection after subscription setup, snapshots0/2/6s, existing safety/QoSpredicates, no OSMOcredentials/services/SUTinstrumentation or writes"
+}

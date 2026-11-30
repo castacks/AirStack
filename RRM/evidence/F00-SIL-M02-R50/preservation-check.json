@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-11-30T05:45:26.965343+00:00",
+  "source_sha256": {
+    "RRM/engineering/F00-SIL-M02-R48/REQUIREMENT_DISPOSITION.csv": "15fa3a42bd86f290dcce6da9f6d5736b733ccd7be4b0e1891fdebfae5cd27400",
+    "RRM/engineering/F00-SIL-M02-R49/REQUIREMENT_CONTRIBUTION.csv": "1bcccc46e381f2b482867aee9a2359206a3703c9ca537e77e587182902fcf401",
+    "RRM/engineering/F00-SIL-M02-R40/RECOVERY_RESULT.md": "a8f46c378eaabcbaf39611a9d75472898948818d7dafd5f001a52191f4405656",
+    "robot/ros_ws/src/interface/mavros_interface/include/mavros_interface/px4_actuation_guard.hpp": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2"
+  },
+  "original_processes": [
+    {
+      "role": "native",
+      "host_pid": 140653,
+      "start_ticks": "157275800",
+      "unchanged": true
+    },
+    {
+      "role": "MAVROS",
+      "host_pid": 133553,
+      "start_ticks": "157009300",
+      "unchanged": true
+    },
+    {
+      "role": "Isaac",
+      "host_pid": 93582,
+      "start_ticks": "155896269",
+      "unchanged": true
+    },
+    {
+      "role": "PX4",
+      "host_pid": 94240,
+      "start_ticks": "155898464",
+      "unchanged": true
+    }
+  ],
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "all29_requirements_M01_SF01_history_preserved": true,
+  "observer_exit": 0,
+  "observations": 1,
+  "critical_stop_retries": 0,
+  "SUTchanges": 0,
+  "credentials_used": false
+}

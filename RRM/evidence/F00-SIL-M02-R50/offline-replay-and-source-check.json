@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-11-30T05:45:26.885572+00:00",
+  "exit_code": 0,
+  "stdout": "PASS: offline current/prior counts, receipt-order and coverage replay; no latency cause or F00verdict inferred\n",
+  "stderr": "",
+  "unchanged_AST_functions": [
+    "unsafe",
+    "callback_metadata",
+    "callback"
+  ],
+  "scope": "Offline proof original safety callback/validators unchanged; current/prior evidence replay only, no general observer correction or runtime qualification claimed"
+}

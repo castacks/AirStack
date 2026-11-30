@@ -1,0 +1,13 @@
+# M02-R50 handoff
+
+**ADMISSION STILL UNRESOLVED.** R49exactREADYand sixREADBACK_UNVERIFIEDreceipts reconstructed in engineering/F00-SIL-M02-R50/R49_EVENT_TIMING.csv; source/native request/verification-age events were never recorded. R49early endpoint snapshot precedes laternative receipt; missingMAVROS/monitor payloads are not evidence of physical unsafe state.
+
+Onebounded8.004669sobservation/221callbacks now receives all8safetychannels: monitor32eachhealthy/no escalation, MAVROSState5connected/disarmed and ExtendedState22ON_GROUND, native33status+33ready (16READY/true,17READBACK_UNVERIFIED/false, lastREADY). MAVROSfirstpayload3.327s; endpointsabsent2s/present6s. Discovery/association coverage can exceedR49entire3.007swindow. This supports a timing/coverage explanation, not exactR49causality or a provenQoS/outage defect. Taskstatusesremain silent withoutidlenessinference.
+
+13READYreceipts overlap latestsafe values withrawper-channelages (~0.017–0.942smaximum pertuple). No atomic/continuousfutureadmission or newdwell/freshnesscriterion invented. Nativeintermittency persists independently of observed healthy channels. Originalguard's250msservice/future and500msfreshness predicates unchanged; READBACK_UNVERIFIEDdoes not distinguish unavailable/timeout/value/stale/scheduling. Existingoriginal log lacks currentper-attemptfields, so no defect-specific native correction is justified. HistoricalR34timeouts not substituted for current proof.
+
+RRMobserver-only clarification records subscription/setup/endpoint0/2/6s and8scollectionaftersetup. Same validators/QoS/safetycallback, ASTchecked unchanged; offlinerawreplayPASS. No specificunsafeobserverlogicdefect claimed corrected: R49properly failedclosed on missing coverage. No generalframework, SUTinstrumentation, service/controlcalls, credentialuse, restart/reset/Set, recorder, flight or push. Oneobservation/no criticalstop/retry; cleanobserverexit0.
+
+**One smallest next action:** separatePDapproval for one existingR33/R34native-only readbacktrace capturing exactnativefailedsubcheck/age with concurrent safety, and R39/R40ordered original-native restoration while keepingMAVROSrunning. Review exactplugin/SDK/currentconfig and boundeddeployment/rollback first; no operational replacement is authorized/executed inR50, no newOSMO/matchedserverframework. If extra operationalchange required, stop for scope. This resolves currentcause before correction/truthadmission; currentlastREADYis not permission to start a laterrecorder.
+
+All29originalrequirements/mappings/M01-SF01/history/R40 and unrelated unstagedroadmap edit unchanged;0PASS/0FAIL/28incomplete/1exclusion. See DIAGNOSIS.md and rawobservation/source/logassessment. Localcommitonly.

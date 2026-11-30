@@ -1,0 +1,181 @@
+{
+  "observer_started": {
+    "kind": "observer_started",
+    "pid": 28603,
+    "wall_ns": 1796016502241687059,
+    "monotonic_ns": 1594052805564317,
+    "topics": {
+      "/robot_1/interface/mavros/state": "mavros_msgs/msg/State",
+      "/robot_1/interface/mavros/extended_state": "mavros_msgs/msg/ExtendedState",
+      "/robot_1/interface/actuation_ready": "std_msgs/msg/Bool",
+      "/robot_1/interface/actuation_status": "std_msgs/msg/String",
+      "/robot_1/tasks/takeoff/_action/status": "action_msgs/msg/GoalStatusArray",
+      "/robot_1/tasks/land/_action/status": "action_msgs/msg/GoalStatusArray",
+      "/robot_1/tasks/fixed_trajectory/_action/status": "action_msgs/msg/GoalStatusArray",
+      "/robot_1/tasks/navigate/_action/status": "action_msgs/msg/GoalStatusArray",
+      "/robot_1/tasks/exploration/_action/status": "action_msgs/msg/GoalStatusArray",
+      "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": "std_msgs/msg/Bool",
+      "/robot_1/behavior/drone_safety_monitor/state_health_reason": "std_msgs/msg/String",
+      "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": "std_msgs/msg/Bool",
+      "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": "std_msgs/msg/String"
+    },
+    "bound_s": 3,
+    "record_bound": 4096,
+    "output_bound": 2097152
+  },
+  "events": [
+    {
+      "topic": "/robot_1/interface/actuation_ready",
+      "value": true,
+      "receipt_wall_ns": 1796016503307054406,
+      "receipt_monotonic_ns": 1594053870931513,
+      "since_observer_started_s": 1.065367196
+    },
+    {
+      "topic": "/robot_1/interface/actuation_status",
+      "value": "READY",
+      "receipt_wall_ns": 1796016503307258455,
+      "receipt_monotonic_ns": 1594053871134531,
+      "since_observer_started_s": 1.065570214
+    },
+    {
+      "topic": "/robot_1/interface/actuation_ready",
+      "value": false,
+      "receipt_wall_ns": 1796016503743422122,
+      "receipt_monotonic_ns": 1594054307298939,
+      "since_observer_started_s": 1.501734622
+    },
+    {
+      "topic": "/robot_1/interface/actuation_status",
+      "value": "READBACK_UNVERIFIED",
+      "receipt_wall_ns": 1796016503743566889,
+      "receipt_monotonic_ns": 1594054307442876,
+      "since_observer_started_s": 1.501878559
+    },
+    {
+      "topic": "/robot_1/interface/actuation_ready",
+      "value": false,
+      "receipt_wall_ns": 1796016503994566130,
+      "receipt_monotonic_ns": 1594054558442898,
+      "since_observer_started_s": 1.752878581
+    },
+    {
+      "topic": "/robot_1/interface/actuation_status",
+      "value": "READBACK_UNVERIFIED",
+      "receipt_wall_ns": 1796016503994804441,
+      "receipt_monotonic_ns": 1594054558680487,
+      "since_observer_started_s": 1.75311617
+    },
+    {
+      "topic": "/robot_1/interface/actuation_ready",
+      "value": false,
+      "receipt_wall_ns": 1796016504245565522,
+      "receipt_monotonic_ns": 1594054809442239,
+      "since_observer_started_s": 2.003877922
+    },
+    {
+      "topic": "/robot_1/interface/actuation_status",
+      "value": "READBACK_UNVERIFIED",
+      "receipt_wall_ns": 1796016504245720605,
+      "receipt_monotonic_ns": 1594054809596611,
+      "since_observer_started_s": 2.004032294
+    },
+    {
+      "topic": "/robot_1/interface/actuation_ready",
+      "value": false,
+      "receipt_wall_ns": 1796016504496605383,
+      "receipt_monotonic_ns": 1594055060482631,
+      "since_observer_started_s": 2.254918314
+    },
+    {
+      "topic": "/robot_1/interface/actuation_status",
+      "value": "READBACK_UNVERIFIED",
+      "receipt_wall_ns": 1796016504496762921,
+      "receipt_monotonic_ns": 1594055060638917,
+      "since_observer_started_s": 2.2550746
+    },
+    {
+      "topic": "/robot_1/interface/actuation_ready",
+      "value": false,
+      "receipt_wall_ns": 1796016504747803123,
+      "receipt_monotonic_ns": 1594055311680050,
+      "since_observer_started_s": 2.506115733
+    },
+    {
+      "topic": "/robot_1/interface/actuation_status",
+      "value": "READBACK_UNVERIFIED",
+      "receipt_wall_ns": 1796016504748121124,
+      "receipt_monotonic_ns": 1594055311997170,
+      "since_observer_started_s": 2.506432853
+    },
+    {
+      "topic": "/robot_1/interface/actuation_ready",
+      "value": false,
+      "receipt_wall_ns": 1796016504998805117,
+      "receipt_monotonic_ns": 1594055562682145,
+      "since_observer_started_s": 2.757117828
+    },
+    {
+      "topic": "/robot_1/interface/actuation_status",
+      "value": "READBACK_UNVERIFIED",
+      "receipt_wall_ns": 1796016504998938088,
+      "receipt_monotonic_ns": 1594055562814084,
+      "since_observer_started_s": 2.757249767
+    }
+  ],
+  "endpoint_metadata": [
+    {
+      "kind": "endpoints",
+      "wall_ns": 1796016503107377080,
+      "monotonic_ns": 1594053671253998,
+      "publishers": {
+        "/robot_1/interface/mavros/state": [],
+        "/robot_1/interface/mavros/extended_state": [],
+        "/robot_1/interface/actuation_ready": [],
+        "/robot_1/interface/actuation_status": [],
+        "/robot_1/tasks/takeoff/_action/status": [],
+        "/robot_1/tasks/land/_action/status": [],
+        "/robot_1/tasks/fixed_trajectory/_action/status": [
+          {
+            "node": "fixed_trajectory_task",
+            "namespace": "/robot_1/trajectory_controller",
+            "type": "action_msgs/msg/GoalStatusArray",
+            "gid": [
+              1,
+              15,
+              75,
+              200,
+              188,
+              76,
+              158,
+              178,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              33,
+              3
+            ]
+          }
+        ],
+        "/robot_1/tasks/navigate/_action/status": [],
+        "/robot_1/tasks/exploration/_action/status": [],
+        "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": [],
+        "/robot_1/behavior/drone_safety_monitor/state_health_reason": [],
+        "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": [],
+        "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": []
+      }
+    }
+  ],
+  "finish": [
+    {
+      "kind": "observer_finished",
+      "count": 14,
+      "elapsed_s": 3.0067333180923015,
+      "requested_stop": false
+    }
+  ],
+  "limits": "Receipt wall/monotonic only; native request/verified_at timestamps not exposed, separate topics not atomic. observer_started emitted after setup, elapsed_s measured from earlier pre-subscription start."
+}

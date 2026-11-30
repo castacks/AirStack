@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-11-30T05:41:55.516658+00:00",
+  "source_path": "robot/ros_ws/src/interface/mavros_interface/include/mavros_interface/px4_actuation_guard.hpp",
+  "source_sha256": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2",
+  "logs": [],
+  "source_facts": {
+    "service_wait_ms": 250,
+    "future_wait_ms": 250,
+    "valid_type": "PARAMETER_DOUBLE",
+    "valid_value": 1.0,
+    "finite_and_single_value_required": true,
+    "valid_timestamp": "Clock::now on accepted response; invalid result clears timestamp",
+    "ready_freshness_ms": 500,
+    "periodic_timer_ms": 200,
+    "READY_condition": "initialized and valid verification timestamp age<=500ms",
+    "READBACK_UNVERIFIED": "initialized but !ready; does not distinguish null service/timeout/type/value/stale",
+    "call_deadline_and_predicates_changed": false
+  },
+  "runtime_diagnostic_limits": "Original binary has no R34/R37per-attempt trace; no new instrumentation loaded"
+}
