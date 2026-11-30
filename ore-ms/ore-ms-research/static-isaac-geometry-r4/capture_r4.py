@@ -134,7 +134,8 @@ def write_frame(folder, native, camera_matrix, survey, *, product, intrinsics, m
     complete_acquisition(folder, mode)
 
 
-def capture(app, *, sealed_lock=None, lock_sha=None):
+def capture(app, *, sealed_lock=None, lock_sha=None, writer_probe=False):
+    witnessed = sealed_lock is not None or writer_probe
     with phase(OUTPUT, "stage_camera_writers"):
         import omni.usd
         import omni.replicator.core as rep
@@ -147,7 +148,7 @@ def capture(app, *, sealed_lock=None, lock_sha=None):
             raise RuntimeError("cannot open isolated stage")
         app.update()
         world = World(physics_dt=.1, rendering_dt=.1, stage_units_in_meters=1.0)
-        if sealed_lock is not None:
+        if witnessed:
             import omni.physx
             from capture_sealed_r4 import capture_controls, capture_sealed
             from physics_witness_r4 import PostStepLog
@@ -163,7 +164,7 @@ def capture(app, *, sealed_lock=None, lock_sha=None):
         )
         product = str(render_product.path)
         rep.orchestrator.set_capture_on_play(False)
-        depth_writer, id_writer = attach_writers(rep, product, record_receipt_time=sealed_lock is not None)
+        depth_writer, id_writer = attach_writers(rep, product, record_receipt_time=witnessed)
         timestamp = _isaacsim_core_nodes.acquire_interface().get_sim_time_at_time
         mesh = UsdGeom.Mesh.Get(stage, TARGET)
         translation = mesh.GetPrim().GetAttribute("xformOp:translate")
@@ -217,7 +218,7 @@ def capture(app, *, sealed_lock=None, lock_sha=None):
     def position_target(metres):
         translation.Set(Gf.Vec3d(0, metres - SPEC["target_center_m"][1], 0))
 
-    if sealed_lock is not None:
+    if witnessed:
         capture_controls(OUTPUT, SPEC, position_target, step, timestamp, store_frame)
     else:
         for metres in (5, 15):
@@ -245,13 +246,14 @@ def capture(app, *, sealed_lock=None, lock_sha=None):
         def current_step():
             return world.current_time_step_index
 
-        physics_index = current_step if sealed_lock is not None else None
+        physics_index = current_step if witnessed else None
         probe = subscribe(OUTPUT, og, timeline, rclpy, node, Clock, physics_index=physics_index)
         clock_messages = probe.samples
         tf_node = node if sealed_lock is None else rclpy.create_node("ore_r4_isolated_tf")
-        broadcaster = TransformBroadcaster(tf_node)
-        buffer = Buffer()
-        listener = TransformListener(buffer, tf_node)
+        if not writer_probe:
+            broadcaster = TransformBroadcaster(tf_node)
+            buffer = Buffer()
+            listener = TransformListener(buffer, tf_node)
 
     def wait_for(predicate, what, spin_node):
         deadline = time.monotonic() + 3
@@ -297,7 +299,7 @@ def capture(app, *, sealed_lock=None, lock_sha=None):
                 "requested_stamp_ns": source_stamp, "published": transform(msg)}
 
     try:
-        if sealed_lock is not None:
+        if witnessed:
             from isaacsim.core.simulation_manager import SimulationManager
             from isaacsim.core.simulation_manager.impl import acquire_simulation_manager_interface
 
@@ -318,6 +320,14 @@ def capture(app, *, sealed_lock=None, lock_sha=None):
                 timeline.play()
                 timeline.commit()
 
+            if writer_probe:
+                from native_writer_r4 import capture_single_writer
+
+                with phase(OUTPUT, "native_writer"):
+                    return capture_single_writer(
+                        OUTPUT, probe=probe, snapshot=snapshot, resume=resume,
+                        step=lambda: world.step(render=False), native_event=witness.latest,
+                        render_pair=render_pair, resolve_time=timestamp, render_product=product)
             with phase(OUTPUT, "sealed_geometry"):
                 return capture_sealed(
                     OUTPUT, SPEC, sealed_lock, lock_sha, probe=probe, snapshot=snapshot,
@@ -372,9 +382,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sealed-lock", type=Path, help="independently pinned frozen capture lock")
     parser.add_argument("--lock-sha256")
+    parser.add_argument("--native-writer-probe", action="store_true")
     args = parser.parse_args()
     if (args.sealed_lock is None) != (args.lock_sha256 is None):
         parser.error("--sealed-lock and --lock-sha256 must be supplied together")
+    if args.native_writer_probe and args.sealed_lock is not None:
+        parser.error("writer probe and sealed capture are mutually exclusive")
     if args.sealed_lock is not None:
         from capture_sealed_r4 import receipt
 
@@ -390,7 +403,8 @@ def main():
         from isaacsim import SimulationApp
         app = SimulationApp({"headless": True, "renderer": "RaytracedLighting"})
     try:
-        capture(app, sealed_lock=args.sealed_lock, lock_sha=args.lock_sha256)
+        capture(app, sealed_lock=args.sealed_lock, lock_sha=args.lock_sha256,
+                writer_probe=args.native_writer_probe)
     finally:
         with phase(OUTPUT, "shutdown"):
             app.close()

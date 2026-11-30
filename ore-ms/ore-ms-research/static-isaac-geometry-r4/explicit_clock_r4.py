@@ -76,10 +76,12 @@ def publisher_gate(rendered, final):
 
 
 def capture_epochs(output, probe, snapshot, resume, step, render, *, monotonic=time.monotonic,
-                   cadence=False, native_event=None):
+                   cadence=False, native_event=None, single=False):
     accepted = []
     previous_final = None
-    brackets = range(1, TARGET_TICK + 1) if cadence else (1, 2)
+    if single and cadence:
+        raise ValueError("single-bracket and cadence modes are mutually exclusive")
+    brackets = range(1, TARGET_TICK + 1) if cadence else (1,) if single else (1, 2)
     for bracket in brackets:
         probe.steps = bracket
 
@@ -112,7 +114,7 @@ def capture_epochs(output, probe, snapshot, resume, step, render, *, monotonic=t
             stepped = record("after_step")
             if not save_gate("explicit_step", physics_gate(before, stepped, 1)):
                 return accepted
-            if cadence:
+            if cadence or single:
                 event = native_event()
                 witnessed = (event is not None and event["valid"] is True
                              and event["sequence"] == stepped["native_count"]

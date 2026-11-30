@@ -1,0 +1,69 @@
+{
+  "milestone": "M11",
+  "phase": "IV",
+  "iteration": "R4",
+  "task_ids": [
+    "INT-17"
+  ],
+  "starting_commit": "04ad8270627d46cd00f9b345a58f1406c3bf37f7",
+  "result": "INCONCLUSIVE",
+  "live_geometry_receipt": "INCONCLUSIVE",
+  "first_blocker": "OCI_EXEC_PERMISSION_DENIED",
+  "service": "isaac-sim-livestream",
+  "project": "ore-ms-m11-writer",
+  "image": {
+    "id": "sha256:b45a696338c10c984487b9b91a215b20c579afabc1f00a216dc43dacfb76bacd",
+    "os": "linux",
+    "architecture": "amd64",
+    "digests": [
+      "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697"
+    ]
+  },
+  "image_process": {
+    "user": "root",
+    "working_dir": "/isaac-sim"
+  },
+  "scene_sha256": "a6664a3bd426d28a6c958b046901e3b3fd9656909700ad3dfb9bb43e198fd6f7",
+  "stopped_container_isolation": "PASS",
+  "startup_attempts": 1,
+  "worker_started": false,
+  "verified_ros_epochs": 0,
+  "container_exit_inspect": {
+    "id": "d375692f1a06c860a52b31bc769dc385293fb2dd66f7dcbf4811afc960d2de1f",
+    "image": "sha256:b45a696338c10c984487b9b91a215b20c579afabc1f00a216dc43dacfb76bacd",
+    "restart_count": 0,
+    "state": {
+      "Dead": false,
+      "Error": "failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: \"/isaac-sim/python.sh\": stat /isaac-sim/python.sh: permission denied",
+      "ExitCode": 126,
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "OOMKilled": false,
+      "Paused": false,
+      "Pid": 0,
+      "Restarting": false,
+      "Running": false,
+      "StartedAt": "0001-01-01T00:00:00Z",
+      "Status": "created"
+    }
+  },
+  "isaac_directory": {
+    "name": "isaac-sim",
+    "uid": 1234,
+    "gid": 1234,
+    "mode": "0o750"
+  },
+  "evidence_root": "/root/ore-ms-artifacts/native-writer-compose-r4.tP7wCCvk",
+  "evidence_manifest_sha256": "4cba8720b485cf0642cef67654174d6c058767b5e385e95cdd9f7334a921fbd5",
+  "evidence_sha256": {
+    "startup.log": "e9077cceac61c17bd94d915fb315c3fbd354dd09f2a4354eb77db3b219f33bc0",
+    "container-created.json": "19cd8839e80252444d1d10912de932116ce54dd318c3dae604350dbf1da06e60",
+    "executable-stat.jsonl": "eace017527f5f2ef2abce104b5aa553b58e61d7f741c7fabe50b3b2aab74d12b",
+    "isaac-directory-owner.json": "a8a080280109bf723a182ef3236f36951bb03a461666ca574e6b98dc46047e19",
+    "run/container-exit.json": "1b81c1e468eaa911a8678321b89795d14f00547402544ff586c442071b1cfb8c"
+  },
+  "targeted_cpu_tests": {
+    "result": "PASS",
+    "count": 25
+  },
+  "frozen_m05_m08_integrity": "PASS"
+}
