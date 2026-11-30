@@ -1,0 +1,35 @@
+{
+  "milestone": "M11",
+  "phase": "IV",
+  "iteration": "R4",
+  "task_ids": ["INT-17"],
+  "starting_commit": "25f73e1fa150ca2c131486bceac216d5dacf0f91",
+  "result": "INCONCLUSIVE",
+  "cpu_tests": {
+    "recorder_r2": {"result": "PASS", "count": 10},
+    "annotator_r3": {"result": "PASS", "count": 36},
+    "receipt_r1": {"result": "PASS", "count": 7},
+    "geometry_r4": {"result": "PASS", "count": 51, "new_count": 11},
+    "nominal_perception": {"result": "INCONCLUSIVE", "missing_modules": ["numpy"]},
+    "m11_verification": {"result": "INCONCLUSIVE", "missing_modules": ["numpy", "scipy"]}
+  },
+  "analytic_geometry_to_m08": "PASS",
+  "frozen_m05_m08_package_hashes": "PASS",
+  "frozen_m05_m08_plan_hashes": "PASS",
+  "retained_m11_evidence": {
+    "result": "PASS",
+    "package_hashes": 38,
+    "input_hashes": 24,
+    "output_hashes": 10,
+    "unretained_outputs": ["fusion_decisions.csv"]
+  },
+  "prior_live_clock_record": {
+    "sha256": "68520a0e34867e29494db9a09f09a891d2aa1f5ad42ff717d2516df4f6dd62fa",
+    "stamps_ns": [400000005, 500000007],
+    "separation_ns": 100000002,
+    "raw_archive_recheck": "INCONCLUSIVE"
+  },
+  "required_endpoint_separation_ns": 2000000000,
+  "required_cadence_ns": 100000000,
+  "live_association": "INCONCLUSIVE"
+}
