@@ -1,0 +1,35 @@
+{
+  "milestone": "M11",
+  "phase": "IV",
+  "iteration": "R4",
+  "task_ids": ["INT-17"],
+  "starting_commit": "2b98657784833999aee8b0c54750536d6cb6b69c",
+  "scene_disposition": "EXISTING",
+  "root_usd": {
+    "path": "static-isaac-capture-r1/input/stage.usda",
+    "source_commit": "ce0f24007fba8003751ac89c28b3f42e438db786",
+    "sha256": "a6664a3bd426d28a6c958b046901e3b3fd9656909700ad3dfb9bb43e198fd6f7",
+    "authored_external_usd_dependencies": []
+  },
+  "fixture": {
+    "path": "static-isaac-receipt/fixture.json",
+    "sha256": "156257ded54d3cef83626eb3178ec9fb032843ffc0cb24f4a708e95a5e16506e"
+  },
+  "surveyed_controls_m": [5, 10, 15],
+  "optical_center_and_off_axis_range_m": {
+    "5": [5.0, 5.024937810560445],
+    "10": [10.0, 10.04987562112089],
+    "15": [15.0, 15.074813431681335]
+  },
+  "offline": {"result": "PASS", "frozen_receipt_tests": 7, "r4_camera_tests": 10},
+  "live_sealed_receipt": "INCONCLUSIVE",
+  "robot_desktop": {
+    "requested_tag": "v0.20.8_robot-x86-64_dev",
+    "registry_metadata_http_status": 404,
+    "registry_error_code": "NOT_FOUND",
+    "same_repository_gcs_control_http_status": 200,
+    "approved_linux_amd64_manifest": null,
+    "approved_config_id": null,
+    "qualification": "INCONCLUSIVE"
+  }
+}
