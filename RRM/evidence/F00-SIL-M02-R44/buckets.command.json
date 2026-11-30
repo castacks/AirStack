@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "bucket",
+    "list",
+    "--format-type",
+    "json"
+  ],
+  "started_utc": "2026-11-30T02:13:55.491019+00:00",
+  "finished_utc": "2026-11-30T02:13:58.624867+00:00",
+  "exit_code": 0,
+  "scope": "Read-only authenticated metadata, no upload/update/lifecycle or communication"
+}

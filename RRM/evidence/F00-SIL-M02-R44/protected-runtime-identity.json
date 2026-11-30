@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-11-30T02:14:57.918463+00:00",
+  "hostname": "731047909eaa4a4c-9518aac32121470f",
+  "components": [
+    {
+      "role": "native",
+      "host_pid": 140653,
+      "start_ticks": "157275800",
+      "state": "S",
+      "same_start": true,
+      "executable_same": true,
+      "configs_same": true,
+      "no_matched_mapping": true,
+      "original_plugin_same": true
+    },
+    {
+      "role": "MAVROS",
+      "host_pid": 133553,
+      "start_ticks": "157009300",
+      "state": "S",
+      "same_start": true,
+      "executable_same": true,
+      "configs_same": true,
+      "no_matched_mapping": true
+    },
+    {
+      "role": "IsaacPegasus",
+      "host_pid": 93582,
+      "start_ticks": "155896269",
+      "state": "R"
+    },
+    {
+      "role": "PX4SITL",
+      "host_pid": 94240,
+      "start_ticks": "155898464",
+      "state": "S"
+    }
+  ],
+  "scope": "Read-only original hash/process metadata, no current readiness, health, stationarity or continuous-state inference",
+  "final_identity_recheck_utc": "2026-11-30T02:19:40.927996+00:00"
+}

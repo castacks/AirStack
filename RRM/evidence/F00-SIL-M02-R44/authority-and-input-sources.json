@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-11-30T02:17:40.735794+00:00",
+  "baseline": "39d9b364269aeb1d63ae0363ccc2e37341c485ed",
+  "source_sha256": {
+    "osmo/README.md": "5b6710ae65a6c616df23de03b19b44f4cbd20a5363c96f6bc1645f3178d1abf5",
+    ".github/orchestrator/config.example.yaml": "4cc9c18106e556d5aae1a6f4eb10f934c02dd5d36bfa6f5e9eef36000619a62e",
+    "RRM/governance/GOV-001B/GOV001B_MINIMUM_OWNER_STRUCTURE.md": "344f2542eb54627f44ed1b57fc81c48cbb2225dcfa050a0a8d4f044238db0855",
+    "RRM/governance/GOV-001B/GOV001B_OWNER_RECORD_SEARCH.csv": "f4462440fc09a1752c078662236671d8c3c5912cc8255735b92591d07022f51c",
+    "RRM/verification/reports/M00-E1E/M00E1E_OWNER_AUTHORITY_MATRIX.csv": "11f035beff1a58b5ff230779bc8ee21b152aa5cbae5b421763907e36ee819c3c",
+    "RRM/verification/reports/M00-E1C/M00E1C_OWNER_EVIDENCE_REQUEST.md": "7840df2b989231a0dc92c317dd9e653e22b321c9d185249834ada10a47c00f87",
+    "RRM/engineering/F00-SIL-M02-R43/DELIVERY_MANIFEST.json": "f2d7c0430a4afec277dfc40ad4e90eed1c5ae1ebf814d7834712572c83387713",
+    "RRM/engineering/F00-SIL-M02-R43/LIFECYCLE_CONTRACT.md": "0aa87bacbd7ffaea9bd60a0924371d4dd757f653a27b6b74d20989beca5b26dc",
+    "RRM/engineering/F00-SIL-M02-R43/held-workflow.proposed.yaml": "b474b1b43487f7016ab0c6f4ce5f39ed75f7e6ef39ce482eadd31b9565db1ddf"
+  },
+  "authority_limit": "Documentation gives roles/project association, no named artifact-custodian appointment. No current workflow submitter, contributor or example service account promoted to custodian."
+}

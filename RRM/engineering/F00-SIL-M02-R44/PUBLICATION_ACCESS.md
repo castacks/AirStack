@@ -1,0 +1,15 @@
+# R44 read-only publication and authority evidence
+
+Starting baseline39d9b364269aeb1d63ae0363ccc2e37341c485ed,2026-11-30 UTC. No R43 artifact implementation changed or rebuilt.
+
+Authenticated `osmo bucket list` succeeds and establishes the real service-configured AirStack project bucket/path/project UUID. It also identifies a different global default bucket. The bucket's read-write mode is a platform capability setting, not verified user/object access or a custody appointment. See R44 `buckets.*` and `publication-destination.json`.
+
+`osmo dataset list --all-users --bucket airstack_osmo_dataset --count1000` returns **no datasets**. Separate bounded all-visible name queries for `rrm` and `f00`, and datasets uploaded by `oabolade`, also return none. Each actual result is below the requested count. This establishes no visible matching publication in these catalogs, not that no raw S3 object, hidden dataset, different external store or inaccessible artifact exists anywhere. No real immutable dataset reference was supplied, so exact dataset info/inspect/object checksum/read-access checks could not be run honestly. No fabricated name was probed and no raw storage credentials were read.
+
+The actual source image configuration ID is local d3580be0…, not a registry manifest reference; R43 already verified the local archive. R44 rehashes both large payloads and existing R37/R43packages successfully. These local checks do not establish remote publication. R43 outer/Isaac registry availability is retained historical evidence; it does not prove the new SDK/workspace dataset exists. No redundant registry/build/export cycle was performed.
+
+Current owner workflow inventory still contains only protected -5/workspace, UUID731047909eaa4a4c97f9d98b432c4248. No separately identified held target or target consumer principal is assigned. The current workspace's association and original process/config identities are preserved; R44 does not resample readiness/health/stationarity or extrapolate the R40 READY window.
+
+Ownership search: osmo/README.md identifies a lab admin/operator function; .github/orchestrator/config.example.yaml identifies separate CI service-account concepts; old governance/owner matrices explicitly have no named delegation; R43 uses role descriptions only. No scoped artifact-custodian appointment or valid routing channel was found. OpenStack project association gives a **specific group/role to route to**, not authority to invent a contact or send a request. No emails, comments, issues, uploads or publication requests were delivered.
+
+**Decision: BLOCKED — ARTIFACT OWNER ACTION.** PD routes PUBLICATION_REQUEST.md/JSON to the authorized custodian for the actual AirStack project bucket, confirms their scope and destination, and receives immutable version/manifest/consumer-access acknowledgment. Artifact delivery is not complete, so do not misclassify this solely as BLOCKED — TARGET AUTHORITY or READY FOR ISOLATED LIFECYCLE TEST. Target binding and live checks remain subsequent explicit gates. No operational deployment is authorized by this report.

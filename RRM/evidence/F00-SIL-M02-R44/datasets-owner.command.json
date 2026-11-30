@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "dataset",
+    "list",
+    "--user",
+    "oabolade",
+    "--count",
+    "100",
+    "--order",
+    "desc",
+    "--format-type",
+    "json"
+  ],
+  "started_utc": "2026-11-30T02:13:58.452607+00:00",
+  "finished_utc": "2026-11-30T02:13:59.316329+00:00",
+  "exit_code": 0,
+  "scope": "Read-only authenticated metadata, no upload/update/lifecycle or communication"
+}

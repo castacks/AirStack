@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-11-30T02:19:40.925179+00:00",
+  "baseline": "39d9b364269aeb1d63ae0363ccc2e37341c485ed",
+  "all29priorfields_preserved": true,
+  "all_other_tracked_RRM_including_M01_SF01_and_history_unchanged": true,
+  "R43_package_unchanged": true,
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_remains_unstaged": true,
+  "changed_tracked_paths": [
+    "RRM/PROJECT_STATUS.md",
+    "RRM/ROADMAP_MANDATE.md"
+  ]
+}

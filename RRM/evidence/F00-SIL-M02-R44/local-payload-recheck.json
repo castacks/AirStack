@@ -1,0 +1,37 @@
+{
+  "recorded_utc": "2026-11-30T02:14:57.851585+00:00",
+  "duration_monotonic_s": 3.3211156639736146,
+  "checks": [
+    {
+      "role": "exact SDK image archive",
+      "path": "/tmp/rrm-r43-delivery/robot-d3580be0.verified.docker.tar",
+      "sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1",
+      "bytes": 6064195584,
+      "config_digest": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+      "SDK_files_verified": 11,
+      "actual_sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1",
+      "match": true
+    },
+    {
+      "role": "frozen source and materialized ROS install",
+      "path": "/tmp/rrm-r43-delivery/f00-workspace-cdb2591cc.tar.gz",
+      "sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05",
+      "bytes": 718388501,
+      "source_baseline": "cdb2591cc836d9b6599ab5ea96b388c191a0fc9e",
+      "regular_file_hashes_verified": 8865,
+      "actual_sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05",
+      "match": true
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/rrm-matched-r37-linux-x86_64.tar.gz",
+      "sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+      "bytes": 1024611
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R43/rrm-r43-release-review.tar.gz",
+      "sha256": "c8b87fcc072a46088aa6c40929bb3d7bfca199b40b265e6761dcb45a9c7b4113",
+      "bytes": 12673029
+    }
+  ],
+  "scope": "Read-only complete local archive checksums, unchanged R43 artifacts; not remote publication or access proof"
+}

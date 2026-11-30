@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/osmo/usr/bin/osmo",
+    "workflow",
+    "list",
+    "--user",
+    "oabolade",
+    "--status",
+    "RUNNING",
+    "PENDING",
+    "WAITING",
+    "--count",
+    "50",
+    "--format-type",
+    "json"
+  ],
+  "started_utc": "2026-11-30T02:13:58.624358+00:00",
+  "finished_utc": "2026-11-30T02:13:59.574856+00:00",
+  "exit_code": 0,
+  "scope": "Read-only authenticated metadata, no upload/update/lifecycle or communication"
+}

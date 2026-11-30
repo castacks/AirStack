@@ -1,0 +1,32 @@
+{
+  "status": "BLOCKED \u2014 ARTIFACT OWNER ACTION",
+  "baseline": "39d9b364269aeb1d63ae0363ccc2e37341c485ed",
+  "configured_project_bucket": "airstack_osmo_dataset",
+  "configured_project_storage": "s3://airstack_osmo_dataset",
+  "project_uuid": "3c5288f26c3141f8ab00a577b0c8bbf9",
+  "named_custodian": null,
+  "publication_destination_confirmed_for_this_release": false,
+  "published_immutable_dataset_reference": null,
+  "publication_verified": false,
+  "target_access_verified": false,
+  "assigned_target_workflow_uuid": null,
+  "request_id": "RRM-C001-F00-M02-R44-PUB-01",
+  "request_state": "PREPARED_NOT_SENT",
+  "request_delivered": false,
+  "acknowledgment_received": false,
+  "target_definition": "airstack-live-replan-ore-proj-one-gpu",
+  "next_action": "PD identifies/delegates the actual AirStack project storage/OSMO dataset custodian and authorized delivery route; custodian publishes four existing checksummed artifacts into explicitly confirmed project bucket and returns immutable version/object checksums/consumer access acknowledgment",
+  "lifecycle_test": "R44-LC01 idle-only, prepared not executed; no matched or F00 runtime startup",
+  "operational_actions_performed": 0,
+  "workflow_launches": 0,
+  "hold_releases": 0,
+  "MAVROS_signals": 0,
+  "instrumentation_activations": 0,
+  "external_messages": 0,
+  "uploads": 0,
+  "all29prior_requirement_columns_preserved": true,
+  "requirement_counts": {
+    "INCOMPLETE/BLOCKED": 28,
+    "EXCLUDED": 1
+  }
+}

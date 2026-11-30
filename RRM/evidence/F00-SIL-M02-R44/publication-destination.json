@@ -1,0 +1,17 @@
+{
+  "service": "https://airlab-share-01.andrew.cmu.edu",
+  "configured_default_bucket": "osmo_default_dataset",
+  "project_bucket_name": "airstack_osmo_dataset",
+  "project_bucket": {
+    "path": "s3://airstack_osmo_dataset",
+    "description": "Autosync from OpenStack project airstack.AirLab.Apps_group_project (3c5288f26c3141f8ab00a577b0c8bbf9)",
+    "mode": "read-write",
+    "default_cred": false
+  },
+  "bucket_configuration_source": "authenticated osmo bucket list",
+  "project_description_maps_to": "airstack.AirLab.Apps_group_project (3c5288f26c3141f8ab00a577b0c8bbf9)",
+  "publication_destination_status": "Real service-configured project storage candidate; project-specific release/owner and exact dataset/version remain unconfirmed",
+  "named_artifact_custodian": null,
+  "current_workflow_owner": "oabolade, submitter only; not evidence of bucket custody/delegation",
+  "current_account_object_read_write_access": "NOT_ESTABLISHED by bucket mode or catalog listing; no existing artifact dataset reference supplied"
+}

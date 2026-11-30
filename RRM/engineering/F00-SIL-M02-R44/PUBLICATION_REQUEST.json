@@ -1,0 +1,78 @@
+{
+  "request_id": "RRM-C001-F00-M02-R44-PUB-01",
+  "state": "PREPARED_NOT_SENT",
+  "created_utc": "2026-11-30T02:17:11.458689+00:00",
+  "delivered": false,
+  "delivery_reference": null,
+  "to_role": "Authorized OSMO/object-storage artifact custodian for airstack.AirLab.Apps_group_project",
+  "named_owner": null,
+  "routing_action_owner": "Program Director: identify/delegate the named project artifact custodian and authorize delivery route",
+  "authority_basis": "Authenticated bucket metadata maps airstack_osmo_dataset to AirStack project3c5288f26c3141f8ab00a577b0c8bbf9. No named custody/delegation record found. Workflow submitter oabolade is not promoted to custodian.",
+  "service": "https://airlab-share-01.andrew.cmu.edu",
+  "configured_project_bucket": "airstack_osmo_dataset",
+  "configured_project_storage_uri": "s3://airstack_osmo_dataset",
+  "project_uuid": "3c5288f26c3141f8ab00a577b0c8bbf9",
+  "destination_owner_confirmation_required": true,
+  "default_bucket_must_not_be_implicitly_used": "osmo_default_dataset",
+  "published_dataset_reference": null,
+  "dataset_version": null,
+  "artifacts": [
+    {
+      "role": "exact SDK image archive",
+      "local_source": "/tmp/rrm-r43-delivery/robot-d3580be0.verified.docker.tar",
+      "filename": "robot-d3580be0.verified.docker.tar",
+      "bytes": 6064195584,
+      "sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1"
+    },
+    {
+      "role": "frozen source and materialized ROS install",
+      "local_source": "/tmp/rrm-r43-delivery/f00-workspace-cdb2591cc.tar.gz",
+      "filename": "f00-workspace-cdb2591cc.tar.gz",
+      "bytes": 718388501,
+      "sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05"
+    },
+    {
+      "role": "unchanged R37 instrumentation archive",
+      "local_source": "RRM/evidence/F00-SIL-M02-R37/rrm-matched-r37-linux-x86_64.tar.gz",
+      "filename": "rrm-matched-r37-linux-x86_64.tar.gz",
+      "bytes": 1024611,
+      "sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5"
+    },
+    {
+      "role": "R43 release/lifecycle review package",
+      "local_source": "RRM/evidence/F00-SIL-M02-R43/rrm-r43-release-review.tar.gz",
+      "filename": "rrm-r43-release-review.tar.gz",
+      "bytes": 12673029,
+      "sha256": "c8b87fcc072a46088aa6c40929bb3d7bfca199b40b265e6761dcb45a9c7b4113"
+    }
+  ],
+  "image_configuration_digest": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+  "image_registry_distribution_reference": null,
+  "image_reference_note": "Exact image is a Docker-save archive with a local configuration ID; no registry manifest digest is fabricated. Publish unchanged archive as dataset input.",
+  "target_definition": "airstack-live-replan-ore-proj-one-gpu",
+  "target_task": "workspace",
+  "target_pool": "airstack",
+  "target_owner_principal": null,
+  "target_workflow_uuid": null,
+  "target_config": "RRM/engineering/F00-SIL-M02-R43/held-workflow.proposed.yaml",
+  "startup_hold": {
+    "OSMO_AIRSTACK_UP": "false",
+    "AUTOLAUNCH": "false"
+  },
+  "access_requested": {
+    "publisher": "Named/delegated project artifact custodian; explicit publication permission",
+    "consumer": "Explicitly named future workflow submitting principal/runtime input-download identity; verify before use",
+    "scope": "Read/download exact immutable dataset version and referenced outer/Isaac image credentials; no physical/control or R40 lifecycle scope",
+    "evidence": "Dataset access check READ plus actual approved object/target download and byte verification with UTC/principal; bucket mode alone insufficient"
+  },
+  "acknowledgment_required": [
+    "Named publishing owner/team and authority reference",
+    "Confirmed project bucket and actual exact dataset immutable version/reference, not latest tag",
+    "Publication completion UTC/status and each artifact filename/bytes/SHA256",
+    "Consumer principal and successful read-access results with UTC, plus fresh target byte verification once assigned",
+    "Retention/custody owner and immutable-version/no-overwrite disposition",
+    "Actual held target identity/owner if allocated, otherwise explicitly unassigned",
+    "No workflow creation/hold release/activation by publication action"
+  ],
+  "operational_authorization": false
+}
