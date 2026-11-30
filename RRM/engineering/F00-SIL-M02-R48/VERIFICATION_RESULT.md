@@ -1,0 +1,29 @@
+# R48 current SIL evidence — measured, original acceptance incomplete
+
+2026-11-30 UTC · ore_proj · baseline6cae73ad150c8adb3ce2fe8fef7e5fbd6d33f0d0. Local interfaces only; no OSMOlogin/token/config read, credential use, artifact publication or infrastructure work.
+
+## Current readiness
+
+The workspace hostname matches the recorded R40pod association; current local Docker containers and hostPID/start identities are unchanged: native140653/157275800, MAVROS133553/157009300, Isaac93582/155896269, PX4SITL94240/155898464. Original native executable/plugin, MAVROSexecutable and original parameter/config hashes match accepted originals; no matched library mapping. This local preservation preflight does not claim a fresh authenticated OSMOcontrol-plane check.
+
+One bounded passive observer received **69callbacks in3.007948s**: MAVROSState2, ExtendedState9, ready5, status5, each of four monitor channels12. All received MAVROSstates were connected/disarmed, ExtendedStateON_GROUND. All5ready samples werefalse and all5status samples **READBACK_UNVERIFIED**, across approximately1.005sof received readiness samples. All received monitor health reasons werehealthy; timeout/escalation flagsfalse, interventioninactive, no deadline-exceeded flag. No critical safety callback occurred. AUTO.LOITERwas the reported mode. These are bounded received observations, not continuous readiness, absence of all control activity, physical stationarity or zero-loss evidence.
+
+Monitor intervention generation5/previous accepted pause is retained metadata, not a newly observed stop event. Its physical_stop remainsUNVERIFIED. Five action-status channels were silent: no inference that no task or authority exists. No flight/control call or actuation was commanded by this task. Physical absence of motion/actuation is not proved without truth; current connected/disarmed/ground reports are the available safety-state evidence.
+
+The unchanged native PID/start epoch establishes no new startup episode during R48; READBACK_UNVERIFIED is not evidence that a historical startup latch recovered or was reset. The original R31read-only two-query tool was reused unchanged. MAVROSsetpoint_raw/get_parameters was not available within250msof the bounded request's discovery budget; no value was obtained. Native robot_interface/get_parameters responded with startup timeout double10.0 and default-config string empty. External discovery failure does not identify the guard's exact failed native attempt or prove a mismatched parameter, globally absent service or causal mechanism. The10simplementation guard budget is not an original F00acceptance criterion.
+
+A separate4smetadata follow-up stopped with SELECTED_ENDPOINT_BOUND (>64selected endpoints), exit1. No filtered endpoint set was accepted and no retry followed. This is a diagnostic integrity stop, not evidence of service absence or a F00FAIL. Completed earlier observations retain their bounded provenance; runtime work ended at that stop.
+
+## Independent truth
+
+The2.012955sbounded graph metadata probe found267topics. Simulator clock and depth-ground-truth image publishers are present; neither exposes the required rigid-body6DoFpose/orientation/linear/angular velocity series. Pose/odometry candidates were MAVROS/estimator/control-derived or unowned/without publishers; none was validated as independent body truth. Two odometry_conversion publishers include one bareDDSidentity; its provenance is unresolved, and no estimator series was acquired or promoted to truth. Two-second discovery is a bounded view, not global absence proof.
+
+Actual simulator startup environment has **ISAAC_SIM_TRUTH_DIR empty** and ISAAC_SIM_STATE_LOG empty. Mounted pegasus_app source constructs its existing physical-truth capture only for nonempty startup opt-in. The selected script declares prim `/World/base_link`; physical_truth getter targets `/World/base_link/body`. This identifies the candidate, **not a currently verified live handle**. OGNsource selects the PX4backend; optional ROS2Backend source can publish statepose/twist but its mere presence does not establish that it is attached. No such independent statepublisher was identified.
+
+Required truth fields remain unmeasured: live body identity/world pose/quaternion/velocities, current frame registration/metres/radians/angular-rate frame, native simulator sample time, freshness/gaps/continuity, uncertainty and recording overhead. No independently validated current truth series exists from these interfaces. Static USDauthored transforms may be stale under PhysXfabric; camera-follow values, depth/clock and estimator telemetry cannot substitute. No injected Python, new stage/graph edits, getter invocation in the simulator or recorder activation occurred. Task3passive acquisition therefore stopped at unavailable supported interface; truthsamplecount0, freshness/frame/integrity/overhead qualification **NOT PERFORMED**, not PASS.
+
+## Requirement-level result
+
+All29original mapping/acceptance/provenance/history columns are preserved in REQUIREMENT_DISPOSITION.csv; **0PASS/0FAIL/28INCOMPLETE-BLOCKED/1exclusion**. Current reported ground/disarm supplies partial state context for MAP006/011without the required landing episode. Monitor samples support only context for MAP022, whose exact frozenC3/C4/C-Cwindows remain unavailable. Current original hashes support MAP023partial identity, not full frozen-kit equivalence. Observer exit0/callback counts do not establish MAP018independent recorder survival or MAP021full-window zero-loss.
+
+No requirement verdict follows merely from READY, endpoint presence, healthy monitoring or fail-closed READBACK_UNVERIFIED. No full original acceptance test or controlled stimulus was performed. Physical-only rows and the preserved exclusion remain unchanged. See REQUIREMENT_OPPORTUNITIES.csv for exact criteria, shared test groups and missing authority/evidence.

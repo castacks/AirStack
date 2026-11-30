@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-11-30T05:11:35.147889+00:00",
+  "simulator_host_pid": 93582,
+  "startup_environment_whitelist": {
+    "ISAAC_SIM_STAGE_SCALE": "",
+    "ISAAC_SIM_SCENE": "",
+    "ISAAC_SIM_TRUTH_DIR": "",
+    "ISAAC_SIM_STATE_LOG": ""
+  },
+  "actual_mounted_source_sha256": {
+    "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/pegasus_app.py": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+    "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/physical_truth.py": "9b136974e4266848855b4e4c03308681e7842ffc57f75bd40b6af7fc6da0dc5a",
+    "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py": "6170c2737bf5ea3008a4c709aefa3b5e4ce4107fb3a7af1fef021de2e3bd43d5"
+  },
+  "scope": "Read-only selected process metadata/source hashes; sourcebytes are not proof that arbitrary code is loaded or exposes a live API"
+}

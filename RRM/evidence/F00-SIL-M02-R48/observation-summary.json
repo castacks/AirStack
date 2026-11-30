@@ -1,0 +1,172 @@
+{
+  "observed_UTC_start": "2026-11-30T05:11:14.818139+00:00",
+  "callbacks": 69,
+  "observer_elapsed_s": 3.007948223967105,
+  "critical_samples": 0,
+  "channels": {
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": {
+      "count": 12,
+      "first_monotonic_ns": 1593026206938224,
+      "last_monotonic_ns": 1593028957117009,
+      "sample_span_s": 2.750178785,
+      "max_received_gap_s": 0.250350547,
+      "first_message": {
+        "data": false
+      },
+      "last_message": {
+        "data": false
+      },
+      "critical_count": 0
+    },
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason": {
+      "count": 12,
+      "first_monotonic_ns": 1593026207126939,
+      "last_monotonic_ns": 1593028957177600,
+      "sample_span_s": 2.750050661,
+      "max_received_gap_s": 0.250244036,
+      "first_message": {
+        "data": "healthy"
+      },
+      "last_message": {
+        "data": "healthy"
+      },
+      "critical_count": 0
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": {
+      "count": 12,
+      "first_monotonic_ns": 1593026207185607,
+      "last_monotonic_ns": 1593028956680499,
+      "sample_span_s": 2.749494892,
+      "max_received_gap_s": 0.250429906,
+      "first_message": {
+        "data": false
+      },
+      "last_message": {
+        "data": false
+      },
+      "critical_count": 0
+    },
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": {
+      "count": 12,
+      "first_monotonic_ns": 1593026207260040,
+      "last_monotonic_ns": 1593028956843705,
+      "sample_span_s": 2.749583665,
+      "max_received_gap_s": 0.25033869,
+      "first_message": {
+        "data": "{\"schema_version\":1,\"monitor_instance_id\":\"d9bbf81eb7c5e8e4e7b98c4f2f13a7de\",\"sequence\":172138,\"generation\":5,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.248081,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+      },
+      "last_message": {
+        "data": "{\"schema_version\":1,\"monitor_instance_id\":\"d9bbf81eb7c5e8e4e7b98c4f2f13a7de\",\"sequence\":172149,\"generation\":5,\"active\":false,\"escalation_required\":false,\"deadline_exceeded\":false,\"elapsed_wall_s\":0.248081,\"acceptance_budget_wall_s\":3,\"pause_submission_attempts\":1,\"pause_response_timeouts\":0,\"pause_rejections\":0,\"last_pause_result\":\"accepted\",\"operator_outcome_unresolved\":false,\"pause_acknowledged\":true,\"physical_stop\":\"UNVERIFIED\",\"authority_scope\":\"monitor_local_requests_only\"}"
+      },
+      "critical_count": 0
+    },
+    "/robot_1/interface/mavros/extended_state": {
+      "count": 9,
+      "first_monotonic_ns": 1593027092218447,
+      "last_monotonic_ns": 1593028858728991,
+      "sample_span_s": 1.766510544,
+      "max_received_gap_s": 0.24660165,
+      "first_message": {
+        "header": {
+          "stamp": {
+            "sec": 28085,
+            "nanosec": 749372234
+          },
+          "frame_id": ""
+        },
+        "vtol_state": 0,
+        "landed_state": 1
+      },
+      "last_message": {
+        "header": {
+          "stamp": {
+            "sec": 28087,
+            "nanosec": 339372199
+          },
+          "frame_id": ""
+        },
+        "vtol_state": 0,
+        "landed_state": 1
+      },
+      "critical_count": 0
+    },
+    "/robot_1/interface/mavros/state": {
+      "count": 2,
+      "first_monotonic_ns": 1593027744615618,
+      "last_monotonic_ns": 1593028858227726,
+      "sample_span_s": 1.113612108,
+      "max_received_gap_s": 1.113612108,
+      "first_message": {
+        "header": {
+          "stamp": {
+            "sec": 28086,
+            "nanosec": 349372221
+          },
+          "frame_id": ""
+        },
+        "connected": true,
+        "armed": false,
+        "guided": true,
+        "manual_input": false,
+        "mode": "AUTO.LOITER",
+        "system_status": 3
+      },
+      "last_message": {
+        "header": {
+          "stamp": {
+            "sec": 28087,
+            "nanosec": 339372199
+          },
+          "frame_id": ""
+        },
+        "connected": true,
+        "armed": false,
+        "guided": true,
+        "manual_input": false,
+        "mode": "AUTO.LOITER",
+        "system_status": 3
+      },
+      "critical_count": 0
+    },
+    "/robot_1/interface/actuation_ready": {
+      "count": 5,
+      "first_monotonic_ns": 1593027860047720,
+      "last_monotonic_ns": 1593028865032922,
+      "sample_span_s": 1.004985202,
+      "max_received_gap_s": 0.251402743,
+      "first_message": {
+        "data": false
+      },
+      "last_message": {
+        "data": false
+      },
+      "critical_count": 0
+    },
+    "/robot_1/interface/actuation_status": {
+      "count": 5,
+      "first_monotonic_ns": 1593027860178077,
+      "last_monotonic_ns": 1593028865133975,
+      "sample_span_s": 1.004955898,
+      "max_received_gap_s": 0.251566682,
+      "first_message": {
+        "data": "READBACK_UNVERIFIED"
+      },
+      "last_message": {
+        "data": "READBACK_UNVERIFIED"
+      },
+      "critical_count": 0
+    }
+  },
+  "silent_topics": [
+    "/robot_1/tasks/exploration/_action/status",
+    "/robot_1/tasks/fixed_trajectory/_action/status",
+    "/robot_1/tasks/land/_action/status",
+    "/robot_1/tasks/navigate/_action/status",
+    "/robot_1/tasks/takeoff/_action/status"
+  ],
+  "truth_acquisition_performed": false,
+  "stationarity": "UNVERIFIED",
+  "readiness": "All5receivedreadyfalse/statusREADBACK_UNVERIFIED; bounded sample span only",
+  "publication_or_auth_credentials_used": false,
+  "loss_accounting": "Received counts/gaps only; no source-level zero-loss or whole-window continuous-state proof"
+}

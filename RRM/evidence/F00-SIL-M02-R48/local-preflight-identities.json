@@ -1,0 +1,108 @@
+{
+  "recorded_utc": "2026-11-30T05:11:14.718270+00:00",
+  "hostname": "731047909eaa4a4c-9518aac32121470f",
+  "association": "Matches protected R40/R47known workspace pod and local daemon, no new authenticated OSMOquery",
+  "components": [
+    {
+      "role": "native",
+      "host_pid": 140653,
+      "start_ticks": "157275800",
+      "state": "S",
+      "argv": [
+        "/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node",
+        "--ros-args",
+        "-r",
+        "__ns:=/robot_1/interface",
+        "-p",
+        "use_sim_time:=True",
+        "--params-file",
+        "/tmp/launch_params_z6me9qep",
+        "-r",
+        "ardupilot_takeoff:=/robot_1/takeoff_landing_planner/ardupilot_takeoff",
+        "-r",
+        "reset_integrators:=/robot_1/control/reset_integrators"
+      ],
+      "executable_sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+      "config_hashes": {
+        "/tmp/launch_params_z6me9qep": "8b6c16fbc6c8b8fca6bc1459144a9c02acc46dc75710c0f405943ed0119d3082"
+      },
+      "no_matched_mapping": true,
+      "plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b"
+    },
+    {
+      "role": "MAVROS",
+      "host_pid": 133553,
+      "start_ticks": "157009300",
+      "state": "R",
+      "argv": [
+        "/opt/ros/jazzy/lib/mavros/mavros_node",
+        "--ros-args",
+        "-r",
+        "__ns:=/robot_1/interface",
+        "-p",
+        "use_sim_time:=True",
+        "--params-file",
+        "/tmp/launch_params_bevzwo0x",
+        "--params-file",
+        "/tmp/launch_params_vfau0mn1",
+        "--params-file",
+        "/tmp/launch_params_pnora6j3",
+        "--params-file",
+        "/tmp/launch_params_90twv1xp",
+        "--params-file",
+        "/tmp/launch_params_qnflib3_",
+        "--params-file",
+        "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml",
+        "--params-file",
+        "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml"
+      ],
+      "executable_sha256": "f9169b41f3759561205ca3443f9defbe5ee55203cc2e2aa71968e4f3e5c52c94",
+      "config_hashes": {
+        "/tmp/launch_params_bevzwo0x": "efa07c3952c975fbbeb88384a84057844decbd86b6232007324eaeebfe855623",
+        "/tmp/launch_params_vfau0mn1": "4286263fb454e3b1073f5514e01ba2321d20f8f8b5c2b3082394aa95e8ea04ab",
+        "/tmp/launch_params_pnora6j3": "03fe7afbc0fb5b06d3e5879067962606e1dfd511e19a324eb12082bea59f7cac",
+        "/tmp/launch_params_90twv1xp": "9520d086ef5d7afb37d99a2eaa14d833fa42a8a2eab58040fade39e181337034",
+        "/tmp/launch_params_qnflib3_": "b5da93bdc5ee2497a75740c393da192d0b8e7b35507b4d7bf43753bdfe3f14cb",
+        "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml": "eae30a111079e5e287eade4b7b909858b9f4e121676a58f7952f2dd09f221690",
+        "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml": "74ea843ca1949dc7244e91e8beb3cf4116f87d9587d90c518ea21f8536b2f60c"
+      },
+      "no_matched_mapping": true
+    },
+    {
+      "role": "IsaacPegasus",
+      "host_pid": 93582,
+      "start_ticks": "155896269",
+      "state": "R",
+      "argv": [
+        "/isaac-sim/kit/python/bin/python3",
+        "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py",
+        "--ext-folder",
+        "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts",
+        "--/app/livestream/enabled=true",
+        "--/app/livestream/fixedHostPort=49099",
+        "--/app/livestream/minHostPort=49099",
+        "--/app/livestream/maxHostPort=49099",
+        "--/renderer/activeGpu=0",
+        "--/renderer/multiGpu/enabled=false",
+        "--/physics/cudaDevice=0"
+      ]
+    },
+    {
+      "role": "PX4SITL",
+      "host_pid": 94240,
+      "start_ticks": "155898464",
+      "state": "S",
+      "argv": [
+        "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+        "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/",
+        "-s",
+        "/isaac-sim/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/rcS",
+        "-i",
+        "1",
+        "-d"
+      ]
+    }
+  ],
+  "simulation_only_basis": "Isaac/Pegasus selected script and PX4px4_sitl_default binary/instance1, original MAVROSconfiguration; no physical interface/control operation",
+  "observation_scope": "No estimator odometry subscriptions, no service clients or control commands; stationarity remains unverified"
+}

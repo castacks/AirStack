@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "HOME=/root",
+    "ROS_DOMAIN_ID=1",
+    "ROBOT_NAME=robot_1",
+    "RMW_IMPLEMENTATION=rmw_fastrtps_cpp",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; source /root/AirStack/robot/ros_ws/install/setup.bash; export FASTRTPS_DEFAULT_PROFILES_FILE=/root/AirStack/robot/ros_ws/src/fastdds.xml; python3 -B /tmp/rrm-r48-truth-metadata.py"
+  ],
+  "started_utc": "2026-11-30T05:11:53.651060+00:00",
+  "finished_utc": "2026-11-30T05:11:56.449749+00:00",
+  "duration_monotonic_s": 2.7987116910517216,
+  "exit_code": 0,
+  "scope": "ROSgraph metadata only,2s discovery,512topic/8publisher/32KiB bounds; no pose/odometry subscriptions or service calls"
+}

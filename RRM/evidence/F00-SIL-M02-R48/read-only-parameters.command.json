@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "HOME=/root",
+    "ROS_DOMAIN_ID=1",
+    "ROBOT_NAME=robot_1",
+    "RMW_IMPLEMENTATION=rmw_fastrtps_cpp",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; source /root/AirStack/robot/ros_ws/install/setup.bash; export FASTRTPS_DEFAULT_PROFILES_FILE=/root/AirStack/robot/ros_ws/src/fastdds.xml; python3 -B /tmp/rrm-r48-read-only-parameters.py"
+  ],
+  "started_utc": "2026-11-30T05:12:48.879919+00:00",
+  "finished_utc": "2026-11-30T05:12:50.949960+00:00",
+  "duration_monotonic_s": 2.0699764031451195,
+  "exit_code": 0,
+  "existing_tool_source": "RRM/evidence/F00-SIL-M02-R31/readback_child.py",
+  "source_sha256": "ff600fb5a621b0a0bc95d47194f392d3929627454201b1a708d6b818630add8f",
+  "scope": "Existing exact R31two read-only GetParameters calls,250ms budget each, no Set/control clients, no retry or credentials"
+}

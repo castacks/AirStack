@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "HOME=/root",
+    "ROS_DOMAIN_ID=1",
+    "ROBOT_NAME=robot_1",
+    "RMW_IMPLEMENTATION=rmw_fastrtps_cpp",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; source /root/AirStack/robot/ros_ws/install/setup.bash; export FASTRTPS_DEFAULT_PROFILES_FILE=/root/AirStack/robot/ros_ws/src/fastdds.xml; python3 -B -c 'import rclpy,time,json\nrclpy.init(args=[]);n=rclpy.create_node('\"'\"'rrm_r48_readback_endpoints'\"'\"',enable_rosout=False,start_parameter_services=False,use_global_arguments=False)\ntry:\n t=time.monotonic()\n while time.monotonic()-t<4:rclpy.spin_once(n,timeout_sec=.05)\n rows=n.get_service_names_and_types()\n if len(rows)>2048:raise RuntimeError('\"'\"'SERVICE_METADATA_BOUND'\"'\"')\n selected={name:types for name,types in rows if name.startswith('\"'\"'/robot_1/interface/mavros'\"'\"') and ('\"'\"'get_parameters'\"'\"' in name or '\"'\"'setpoint_raw'\"'\"' in name)}\n if len(selected)>64:raise RuntimeError('\"'\"'SELECTED_ENDPOINT_BOUND'\"'\"')\n print(json.dumps({'\"'\"'elapsed_s'\"'\"':time.monotonic()-t,'\"'\"'service_count'\"'\"':len(rows),'\"'\"'selected'\"'\"':selected,'\"'\"'scope'\"'\"':'\"'\"'Metadata only; no new service requests'\"'\"'}))\nfinally:n.destroy_node();rclpy.try_shutdown()\n'"
+  ],
+  "started_utc": "2026-11-30T05:13:46.613242+00:00",
+  "finished_utc": "2026-11-30T05:13:51.436084+00:00",
+  "exit_code": 1,
+  "scope": "Follow-up bounded4smetadata distinguishes absent target readback endpoint from too-short1sdiscovery, no retry ofGet or writes"
+}

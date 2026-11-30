@@ -1,0 +1,6 @@
+{
+  "recorded_utc": "2026-11-30T05:15:52.473634+00:00",
+  "exit_code": 0,
+  "stdout": "{\"result\": \"PASS_RECEIVED_EVIDENCE_REPLAY\", \"samples\": 69, \"channels\": 8, \"scope\": \"Raw parse/count/per-channel timestamp/safe-reported-state/failclosed consistency only, no continuous-state or requirementPASS\"}\n",
+  "stderr": ""
+}

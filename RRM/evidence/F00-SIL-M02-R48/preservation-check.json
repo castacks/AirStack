@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-11-30T05:15:52.488595+00:00",
+  "baseline": "6cae73ad150c8adb3ce2fe8fef7e5fbd6d33f0d0",
+  "all29prior_columns_preserved": true,
+  "unchanged_records_sha256": {
+    "RRM/engineering/F00-SIL-M02-R44/REQUIREMENT_DISPOSITION.csv": "c61699a34d38b86a6187ed1d3613bc0f8ae630177025c27c1217c9e4d10264f2",
+    "RRM/engineering/F00-SIL-M02-R40/RECOVERY_RESULT.md": "a8f46c378eaabcbaf39611a9d75472898948818d7dafd5f001a52191f4405656",
+    "RRM/engineering/F00-SIL-M02-R29/ACTIVATION_PROCEDURE.md": "a999e6725b0536f6265aee99f1d581534ba2c1857395db3f2eb7a13e6e63368e"
+  },
+  "original_processes": [
+    {
+      "role": "native",
+      "host_pid": 140653,
+      "start_ticks": "157275800",
+      "same_epoch": true
+    },
+    {
+      "role": "MAVROS",
+      "host_pid": 133553,
+      "start_ticks": "157009300",
+      "same_epoch": true
+    },
+    {
+      "role": "Isaac",
+      "host_pid": 93582,
+      "start_ticks": "155896269",
+      "same_epoch": true
+    },
+    {
+      "role": "PX4SITL",
+      "host_pid": 94240,
+      "start_ticks": "155898464",
+      "same_epoch": true
+    }
+  ],
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "OSMO_or_previous_auth_credentials_accessed": false,
+  "operational_changes": 0
+}

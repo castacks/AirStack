@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-11-30T05:13:16.606803+00:00",
+  "source_sha256": {
+    "simulation/isaac-sim/launch_scripts/pegasus_app.py": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+    "simulation/isaac-sim/launch_scripts/physical_truth.py": "9b136974e4266848855b4e4c03308681e7842ffc57f75bd40b6af7fc6da0dc5a",
+    "simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py": "6170c2737bf5ea3008a4c709aefa3b5e4ce4107fb3a7af1fef021de2e3bd43d5",
+    "simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/ogn/python/nodes/OgnPegasusMultirotorNodeBase.py": "60bb24f9b2927a075a9d114a51ff9a96b16f8bed7de878c0d5d8cd8882da25a2",
+    "simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/logic/backends/ros2_backend.py": "b4eb0ebb9de9778d83906d14e862d40f4aa2d73911fef914827232e1703913ec"
+  },
+  "findings": [
+    "Actual simulator startup ISAAC_SIM_TRUTH_DIR empty; integration constructs capture only on nonempty startup opt-in",
+    "Selected source vehicle prim /World/base_link with body getter path/body, actual live handle unverified",
+    "OGNcompute multirotor backends=[PX4backend]; merely having optional ROS2Backend source is not evidence it is running",
+    "Clock/depth publishers from simulator do not expose required6DoFrigidbody kinematics",
+    "USDauthored transforms/follow-camera fallback can be stale while PhysXfabric is active; cannot substitute for livebody pose/velocity",
+    "Two discovered odometry_conversion publishers include bareDDSendpoint; independence/current provenance unresolved, no odometrysample taken"
+  ],
+  "limits": "Source/graph inspection only, no injectedPython/dynamicControl call into simulator, no stage load/save, recorder enable/request, service writes or simulator restart"
+}

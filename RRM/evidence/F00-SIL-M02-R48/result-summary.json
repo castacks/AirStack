@@ -1,0 +1,22 @@
+{
+  "status": "PASSIVE_SIL_EVIDENCE_OBTAINED; INDEPENDENT_TRUTH_AND_ADMISSION_BLOCKED",
+  "callbacks": 69,
+  "observation_elapsed_s": 3.007948223967105,
+  "guard": "READBACK_UNVERIFIED;5readyfalse/status samples",
+  "reported_MAVROS": "Connected/disarmed/ON_GROUND in received samples",
+  "reported_monitor": "healthy, no sampled timeout/escalation/interventionactive",
+  "truth_samples": 0,
+  "truth_qualification": "NOT_PERFORMED; no supported exposed independent body interface identified",
+  "metadata_followup": "STOPPED_SELECTED_ENDPOINT_BOUND; no retry, no absence inference",
+  "native_readback_external_diagnostic": "MAVROSservice not available in250ms; native configGetresponded; no native-attempt cause established",
+  "credentials_used": false,
+  "simulator_or_process_restarts": 0,
+  "parameter_writes": 0,
+  "recorder_activations": 0,
+  "flight_or_control_commands": 0,
+  "requirement_counts": {
+    "INCOMPLETE/BLOCKED": 28,
+    "EXCLUDED": 1
+  },
+  "next_test": "Existingone-shotR29stationaryPhysXtrial only after separately authorized integration and fresh actual nativeREADY/safety admission; currently gated"
+}

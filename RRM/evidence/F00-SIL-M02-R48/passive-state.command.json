@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "HOME=/root",
+    "ROS_DOMAIN_ID=1",
+    "ROBOT_NAME=robot_1",
+    "RMW_IMPLEMENTATION=rmw_fastrtps_cpp",
+    "bash",
+    "--noprofile",
+    "--norc",
+    "-c",
+    "source /opt/ros/jazzy/setup.bash; source /root/AirStack/robot/ros_ws/install/setup.bash; export FASTRTPS_DEFAULT_PROFILES_FILE=/root/AirStack/robot/ros_ws/src/fastdds.xml; python3 -B /tmp/rrm-r48-passive-state.py"
+  ],
+  "started_utc": "2026-11-30T05:11:14.818139+00:00",
+  "finished_utc": "2026-11-30T05:11:18.618238+00:00",
+  "duration_monotonic_s": 3.800092692952603,
+  "exit_code": 0,
+  "observer_source_sha256": "4ed6236170e45db907c16246517cf61042f978a66dbe361ba84739c4266f2368",
+  "scope": "Local isolated environment read-only ROSsubscriptions,3s bound, no compromised credentials/env injection, no operational writes/services"
+}
