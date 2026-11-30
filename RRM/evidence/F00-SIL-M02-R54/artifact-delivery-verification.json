@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-11-30T06:40:16.789469+00:00",
+  "duration_monotonic_s": 3.4437485900707543,
+  "payloads": [
+    {
+      "role": "exact SDK image archive",
+      "path": "/tmp/rrm-r43-delivery/robot-d3580be0.verified.docker.tar",
+      "sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1",
+      "bytes": 6064195584,
+      "result": "VERIFIED_LOCAL_UNCHANGED"
+    },
+    {
+      "role": "frozen source and materialized ROS install",
+      "path": "/tmp/rrm-r43-delivery/f00-workspace-cdb2591cc.tar.gz",
+      "sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05",
+      "bytes": 718388501,
+      "result": "VERIFIED_LOCAL_UNCHANGED"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R37/rrm-matched-r37-linux-x86_64.tar.gz",
+      "sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+      "bytes": 1024611,
+      "result": "VERIFIED_LOCAL"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R43/rrm-r43-release-review.tar.gz",
+      "sha256": "c8b87fcc072a46088aa6c40929bb3d7bfca199b40b265e6761dcb45a9c7b4113",
+      "bytes": 12673029,
+      "result": "VERIFIED_LOCAL"
+    },
+    {
+      "path": "RRM/evidence/F00-SIL-M02-R43/original-native-restoration.tar.gz",
+      "sha256": "4b04784566b1d4b76fa2eee126af82b7418a8de37b3360fee915e713c07d18cb",
+      "bytes": 11817786,
+      "result": "VERIFIED_LOCAL"
+    }
+  ],
+  "delivery": "Supported held-workspace SSH/SFTP staging; no dataset input in actual base",
+  "remote_delivery": "NOT_PERFORMED",
+  "scope": "Whole local archives hashed without rebuilding/extracting image or workspace; inherited image-layer/SDK proof retained"
+}

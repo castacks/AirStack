@@ -1,0 +1,40 @@
+{
+  "target": "rrm-f00-r54-matched-once/workspace",
+  "allocated_workflow_uuid": null,
+  "delivery": "SSH/SFTP over OSMO port-forward to held ephemeral workspace",
+  "dataset_input_required": false,
+  "artifacts": [
+    {
+      "filename": "robot-d3580be0.verified.docker.tar",
+      "local_source": "/tmp/rrm-r43-delivery/robot-d3580be0.verified.docker.tar",
+      "sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1",
+      "bytes": 6064195584,
+      "receive_path": "/root/.rrm-r54/incoming/robot-d3580be0.verified.docker.tar"
+    },
+    {
+      "filename": "f00-workspace-cdb2591cc.tar.gz",
+      "local_source": "/tmp/rrm-r43-delivery/f00-workspace-cdb2591cc.tar.gz",
+      "sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05",
+      "bytes": 718388501,
+      "receive_path": "/root/.rrm-r54/incoming/f00-workspace-cdb2591cc.tar.gz"
+    },
+    {
+      "filename": "rrm-matched-r37-linux-x86_64.tar.gz",
+      "local_source": "RRM/evidence/F00-SIL-M02-R37/rrm-matched-r37-linux-x86_64.tar.gz",
+      "sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+      "bytes": 1024611,
+      "receive_path": "/root/.rrm-r54/incoming/rrm-matched-r37-linux-x86_64.tar.gz"
+    },
+    {
+      "filename": "rrm-r43-release-review.tar.gz",
+      "local_source": "RRM/evidence/F00-SIL-M02-R43/rrm-r43-release-review.tar.gz",
+      "sha256": "c8b87fcc072a46088aa6c40929bb3d7bfca199b40b265e6761dcb45a9c7b4113",
+      "bytes": 12673029,
+      "receive_path": "/root/.rrm-r54/incoming/rrm-r43-release-review.tar.gz"
+    }
+  ],
+  "expected_sdk_config_digest": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+  "R54_execution_package": "See evidence/F00-SIL-M02-R54/STARTUP_PACKAGE.json for separate exact package checksum",
+  "remote_delivery": "NOT_PERFORMED",
+  "approval": "NOT_GRANTED_BY_R54"
+}

@@ -1,0 +1,23 @@
+{
+  "baseline": "8caa0d4dd67c8456e4b3e439360d82a3568ca92e",
+  "sha256": {
+    "osmo/workspace/entrypoint.sh": "d5898b779ffd16ab713bf8a3ab5fd46cd72ced66befd19558112497fe8a771ce",
+    "osmo/workspace/sshd_config": "9d127d3035dc477d82d8ecfb1b6d7d515414b65990cdd048c167f3b4b9e22040",
+    "osmo/README.md": "5b6710ae65a6c616df23de03b19b44f4cbd20a5363c96f6bc1645f3178d1abf5",
+    "docs/tutorials/airstack_on_osmo.md": "10ec37234b3bd5139858697f5edbd4e90ff289ba9540e7d93472e6b8587499be",
+    "RRM/evidence/F00-SIL-M02-R42/actual-spec-public-projection.yaml": "3b8b28c691244fd959dd6a804d7649128a6be962a6be887a82ba5f37330748c9",
+    "RRM/evidence/F00-SIL-M02-R42/baked-entrypoint-identity.json": "e845e6a7f0e5ac5f3afccfc14c470605ef3dce9e383f572fa07a87e6ee30f8d0",
+    "RRM/engineering/F00-SIL-M02-R43/DELIVERY_MANIFEST.json": "f2d7c0430a4afec277dfc40ad4e90eed1c5ae1ebf814d7834712572c83387713",
+    "RRM/evidence/F00-SIL-M02-R43/retained-image-verification.json": "83f1278df4bcccf878779fd648901529817526fad938c3aee03d74ca8960b408",
+    "RRM/evidence/F00-SIL-M02-R43/SDK-whiteout-check.json": "e6ccaa5e4d0822015c43f180571cb2333c6dd2ee02a3e4a06b972f970a893a45",
+    "RRM/evidence/F00-SIL-M02-R43/frozen-workspace.json": "8b9ddc3b78813b22a826ad0c77a61223fd46b44655a341d520796eb1d4a01e1b",
+    "RRM/engineering/F00-SIL-M02-R43/initial_prefix.py": "fb4cb78b698a763c6d4bf4f155e23dbcb157f9ae0092b5a0de81d09362168595",
+    "RRM/engineering/F00-SIL-M02-R43/offline_stage.py": "b6f4407631db5c21879f7782d890cf79586210a4fbb8be786b3dc4b5b43133a4",
+    "RRM/engineering/F00-SIL-M02-R37/ACTIVATION_PROCEDURE.md": "b2aaa4e80145eb5c873726fa321d0b553b9fa1a62b4528f5c2d2a575b1604017",
+    "RRM/engineering/F00-SIL-M02-R37/OFFLINE_QUALIFICATION.md": "49bde4b70a9e82e041c0b9a5fb8dba638146282e4b0169fb12b1d6852ae1f453",
+    "RRM/engineering/F00-SIL-M02-R48/REQUIREMENT_DISPOSITION.csv": "15fa3a42bd86f290dcce6da9f6d5736b733ccd7be4b0e1891fdebfae5cd27400",
+    "RRM/engineering/F00-SIL-M02-R40/RECOVERY_RESULT.md": "a8f46c378eaabcbaf39611a9d75472898948818d7dafd5f001a52191f4405656",
+    "robot/ros_ws/src/interface/mavros_interface/include/mavros_interface/px4_actuation_guard.hpp": "e522a5f6ac10e293e6985b1aaca52d59fad7d80f91a5d5eed0aca0876f785ea2"
+  },
+  "scope": "Pinned local project evidence, not fresh remote access or runtime qualification"
+}

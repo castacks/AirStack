@@ -1,0 +1,27 @@
+test_existing_adapter_refuses_hold_and_jazzy_filter_is_exact (__main__.StartupAndDelivery.test_existing_adapter_refuses_hold_and_jazzy_filter_is_exact) ... ok
+test_existing_stage_prefix_and_original_environment_reused (__main__.StartupAndDelivery.test_existing_stage_prefix_and_original_environment_reused) ... ok
+test_frozen_livestream_ignores_autolaunch_but_overlay_never_starts_it (__main__.StartupAndDelivery.test_frozen_livestream_ignores_autolaunch_but_overlay_never_starts_it) ... ok
+test_new_config_is_exact_held_base_without_dataset_inputs (__main__.StartupAndDelivery.test_new_config_is_exact_held_base_without_dataset_inputs) ... ok
+test_cgroup_paths_full_ids_and_roles_are_bounded (__main__.Teardown.test_cgroup_paths_full_ids_and_roles_are_bounded) ... ok
+test_changed_workspace_namespace_no_backend (__main__.Teardown.test_changed_workspace_namespace_no_backend) ... ok
+test_cli_refuses_authority_and_exclusive_record_reuse (__main__.Teardown.test_cli_refuses_authority_and_exclusive_record_reuse) ... usage: tool [-h] --binding BINDING --output OUTPUT [--authorized]
+tool: error: FUTURE_TARGET_SPECIFIC_PD_AUTHORIZATION_REQUIRED
+ok
+test_delayed_rpc_cannot_pass_after_deadline (__main__.Teardown.test_delayed_rpc_cannot_pass_after_deadline) ... ok
+test_inspection_consumes_same_budget (__main__.Teardown.test_inspection_consumes_same_budget) ... ok
+test_no_graceful_stop_or_retry_on_rpc_timeout (__main__.Teardown.test_no_graceful_stop_or_retry_on_rpc_timeout) ... ok
+test_pid_reuse_or_changed_cgroup_before_dispatch_no_kill (__main__.Teardown.test_pid_reuse_or_changed_cgroup_before_dispatch_no_kill) ... ok
+test_protected_target_identities_reject_before_backend (__main__.Teardown.test_protected_target_identities_reject_before_backend) ... ok
+test_real_backend_uses_explicit_socket_and_exact_kill_only (__main__.Teardown.test_real_backend_uses_explicit_socket_and_exact_kill_only) ... ok
+test_real_filesystem_checks_child_cgroups_and_comm_with_spaces (__main__.Teardown.test_real_filesystem_checks_child_cgroups_and_comm_with_spaces) ... ok
+test_remaining_descendants_cannot_pass_docker_stopped_receipt (__main__.Teardown.test_remaining_descendants_cannot_pass_docker_stopped_receipt) ... ok
+test_success_uses_one_kill_and_never_claims_runtime_restoration (__main__.Teardown.test_success_uses_one_kill_and_never_claims_runtime_restoration) ... ok
+test_unreadable_cgroup_does_not_become_absence (__main__.Teardown.test_unreadable_cgroup_does_not_become_absence) ... ok
+test_unreleased_and_unbound_targets_rejected (__main__.Teardown.test_unreleased_and_unbound_targets_rejected) ... ok
+test_wrong_container_owner_or_init_identity_no_kill (__main__.Teardown.test_wrong_container_owner_or_init_identity_no_kill) ... ok
+test_wrong_daemon_no_kill (__main__.Teardown.test_wrong_daemon_no_kill) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.120s
+
+OK

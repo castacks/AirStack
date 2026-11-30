@@ -1,0 +1,9 @@
+{
+  "workspace_sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05",
+  "member": "source/simulation/isaac-sim/docker/docker-compose.yaml",
+  "member_sha256": "67f46254fa10c4567a8532eb895f2ec7bedcd460957d416bb8398abddbf3b88e",
+  "command_sha256": "8949a0e453f3e6ab94aa44374d2f7262959af2bf6df4cfe867be293af8bf560d",
+  "finding": "Frozen livestream command sends Pegasus start unconditionally; AUTOLAUNCH=false alone is insufficient",
+  "correction": "New isolated target command held idle; explicitly run original simulator command only after release",
+  "original_source_modified": false
+}

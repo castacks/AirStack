@@ -1,0 +1,9 @@
+{
+  "file": "RRM/evidence/F00-SIL-M02-R54/rrm-r54-startup-package.tar.gz",
+  "sha256": "4a0169c4fe4967bae66dd517a1c15982a7bcbcb10a5f6557b1cd4b69ba46b34a",
+  "bytes": 25275,
+  "checksummed_files": 14,
+  "target": "rrm-f00-r54-matched-once/workspace",
+  "contains": "R54 configuration/procedure/teardown/tests plus unchanged R43 staging and prefix adapters; existing immutable large payloads referenced, not repackaged",
+  "deployed": false
+}

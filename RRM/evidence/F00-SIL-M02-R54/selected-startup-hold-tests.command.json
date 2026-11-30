@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "--workdir",
+    "/tmp/rrm-r54-offline-review/RRM/engineering/F00-SIL-M02-R42",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "test_offline.StartupHold.test_explicit_hold_skips_compose_and_reconcile",
+    "test_offline.StartupHold.test_autolaunch_false_is_not_a_container_start_hold"
+  ],
+  "started_utc": "2026-11-30T06:40:13.794897+00:00",
+  "duration_monotonic_s": 0.14944353490136564,
+  "exit_code": 0,
+  "baseline": "8caa0d4dd67c8456e4b3e439360d82a3568ca92e",
+  "scope": "Offline fixture only; no real Docker backend calls or ROS graph/DSO/SSH execution"
+}

@@ -1,0 +1,18 @@
+{
+  "baseline": "8caa0d4dd67c8456e4b3e439360d82a3568ca92e",
+  "all_tracked_original_sources_29_mappings_M01_SF01_history_R40_unchanged": true,
+  "only_modified_existing_paths": [
+    "RRM/PROJECT_STATUS.md",
+    "RRM/ROADMAP_MANDATE.md"
+  ],
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_staged": false,
+  "original_operational_component_changes": 0,
+  "offline_test_scope": "Only owned temporary SDK copies and fixture subprocesses; cleaned after evidence preservation",
+  "workflow_launches": 0,
+  "startup_hold_releases": 0,
+  "SUT_signals": 0,
+  "credentials_accessed": false,
+  "pushes": 0,
+  "package_all_checksums_and_current_contents_verified": true
+}

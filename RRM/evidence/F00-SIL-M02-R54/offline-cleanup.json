@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-11-30T06:46:59.352977+00:00",
+  "removed_owned_temporary_paths": [
+    "/tmp/rrm-r54-offline-review",
+    "/tmp/rrm-r54-offline-review-final",
+    "/tmp/rrm-r54-offline-inputs.tar",
+    "/tmp/rrm-r54-offline-final-inputs.tar"
+  ],
+  "exit_code": 0,
+  "result": "OWNED_OFFLINE_INPUTS_REMOVED",
+  "scope": "Only new R54 offline copies; no historical artifacts, payloads, processes or operational configuration removed"
+}

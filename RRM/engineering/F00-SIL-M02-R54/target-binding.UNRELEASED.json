@@ -1,0 +1,21 @@
+{
+  "pd_release": false,
+  "isolated_preflight": false,
+  "target": "rrm-f00-r54-matched-once",
+  "workflow_uuid": null,
+  "task_uuid": null,
+  "daemon_id": null,
+  "robot_id": null,
+  "robot_hostname": null,
+  "namespaces": {"pid": null, "net": null, "ipc": null, "mnt": null},
+  "containers": [
+    {"role": "robot", "id": null, "init_pid": null, "init_start_ticks": null, "cgroup": null},
+    {"role": "isaac", "id": null, "init_pid": null, "init_start_ticks": null, "cgroup": null}
+  ],
+  "original_executable_sha256": {
+    "server": "f9169b41f3759561205ca3443f9defbe5ee55203cc2e2aa71968e4f3e5c52c94",
+    "native": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab"
+  },
+  "original_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "scope": "UNRELEASED. Operator must bind real independent target/namespace/cgroup identities and approval evidence. No field is proof of actual isolation or authority. Never populate from R40."
+}

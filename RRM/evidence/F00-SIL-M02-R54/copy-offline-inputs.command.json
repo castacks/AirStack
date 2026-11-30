@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "docker",
+    "cp",
+    "/tmp/rrm-r54-offline-inputs.tar",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de:/tmp/rrm-r54-offline-inputs.tar"
+  ],
+  "started_utc": "2026-11-30T06:40:13.341935+00:00",
+  "duration_monotonic_s": 0.04502147203311324,
+  "exit_code": 0,
+  "baseline": "8caa0d4dd67c8456e4b3e439360d82a3568ca92e",
+  "scope": "Offline fixture only; no real Docker backend calls or ROS graph/DSO/SSH execution"
+}

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "PYTHONPATH=/opt/ros/jazzy/lib/python3.12/site-packages",
+    "python3",
+    "-B",
+    "/tmp/rrm-r54-offline-review/RRM/engineering/F00-SIL-M02-R54/test_execution_path.py"
+  ],
+  "started_utc": "2026-11-30T06:40:13.495896+00:00",
+  "duration_monotonic_s": 0.296688592992723,
+  "exit_code": 0,
+  "baseline": "8caa0d4dd67c8456e4b3e439360d82a3568ca92e",
+  "scope": "Offline fixture only; no real Docker backend calls or ROS graph/DSO/SSH execution"
+}

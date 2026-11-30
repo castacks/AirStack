@@ -1,0 +1,58 @@
+{
+  "result": "PASS_ACTUAL_COMPOSE_PARSER_NO_DAEMON",
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "/tmp/rrm-r54-compose-491d9e3e/base.yaml",
+    "-f",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R54/isolated.override.yaml",
+    "config",
+    "--format",
+    "json"
+  ],
+  "recorded_utc": "2026-11-30T06:43:04.032963+00:00",
+  "duration_monotonic_s": 0.0776993241161108,
+  "selected_services": {
+    "isaac-sim-livestream": {
+      "restart": "no",
+      "command": [
+        "bash",
+        "-c",
+        "exec sleep infinity"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "AUTOLAUNCH": "false"
+      },
+      "image": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d",
+      "labels": {
+        "rrm.target": "rrm-f00-r54-matched-once",
+        "rrm.workflow_uuid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "networks": {
+        "default": null
+      }
+    },
+    "robot-desktop": {
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "AUTOLAUNCH": "false",
+        "KEEP_ORIGINAL": "yes"
+      },
+      "image": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+      "labels": {
+        "rrm.target": "rrm-f00-r54-matched-once",
+        "rrm.workflow_uuid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "networks": {
+        "default": null
+      },
+      "pull_policy": "never"
+    }
+  },
+  "scope": "Inert minimal merge fixture; no full secret-bearing config or Docker lifecycle",
+  "assertions": 5
+}

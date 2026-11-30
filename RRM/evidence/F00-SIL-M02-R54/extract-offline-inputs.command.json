@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "94640be7feed29a3ada874b675317b58ff8b621fe8bd37f937502773a00080de",
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,tarfile; p=pathlib.Path('/tmp/rrm-r54-offline-review'); p.mkdir(mode=0o700); t=tarfile.open('/tmp/rrm-r54-offline-inputs.tar'); t.extractall(p,filter='data')"
+  ],
+  "started_utc": "2026-11-30T06:40:13.389807+00:00",
+  "duration_monotonic_s": 0.10382923693396151,
+  "exit_code": 0,
+  "baseline": "8caa0d4dd67c8456e4b3e439360d82a3568ca92e",
+  "scope": "Offline fixture only; no real Docker backend calls or ROS graph/DSO/SSH execution"
+}

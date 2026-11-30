@@ -1,0 +1,22 @@
+# Target-only delivery/ownership delta; use ONLY with frozen R43 base on new daemon.
+# No operational command in R54. Never apply to recovered R40.
+services:
+  robot-desktop:
+    image: sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f
+    pull_policy: never
+    labels:
+      rrm.target: rrm-f00-r54-matched-once
+      rrm.workflow_uuid: ${RRM_NEW_WORKFLOW_UUID:?Bind actual newly assigned workflow UUID}
+    environment:
+      AUTOLAUNCH: "false"
+    restart: "no"
+  isaac-sim-livestream:
+    image: airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d
+    # Frozen livestream base ignores AUTOLAUNCH. Remain idle until explicit release.
+    command: ["bash", "-c", "exec sleep infinity"]
+    labels:
+      rrm.target: rrm-f00-r54-matched-once
+      rrm.workflow_uuid: ${RRM_NEW_WORKFLOW_UUID:?Bind actual newly assigned workflow UUID}
+    environment:
+      AUTOLAUNCH: "false"
+    restart: "no"

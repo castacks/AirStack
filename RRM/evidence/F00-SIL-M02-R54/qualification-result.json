@@ -1,0 +1,23 @@
+{
+  "verdict": "READY FOR PD STARTUP AUTHORIZATION",
+  "baseline": "8caa0d4dd67c8456e4b3e439360d82a3568ca92e",
+  "target_definition": "rrm-f00-r54-matched-once",
+  "task": "workspace",
+  "allocated_workflow_uuid": null,
+  "focused_tests_pass": 20,
+  "selected_existing_hold_tests_pass": 2,
+  "compose_assertions_pass": 5,
+  "whole_existing_artifacts_match_R44_manifest": true,
+  "source_and_config_under_test_unchanged_since_final_run": true,
+  "simulator_hold_defect": "Frozen livestream starts unconditionally; new target-only idle override qualified",
+  "runtime_deployment": false,
+  "matched_capture": false,
+  "original_SUT_configuration_or_process_changes": 0,
+  "live_checks": "See ADMISSION_GATES.csv; target not launched; backend/isolated physical-path/hold/ABI/export checks mandatory",
+  "requirements": {
+    "PASS": 0,
+    "FAIL": 0,
+    "incomplete": 28,
+    "exclusion": 1
+  }
+}
