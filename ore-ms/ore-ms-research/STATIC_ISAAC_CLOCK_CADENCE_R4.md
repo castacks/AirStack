@@ -5,11 +5,15 @@ milestone: M11
 phase: IV
 iteration: R4
 task_ids: [INT-17]
-starting_commit: 147333ba0059330139b8e538298472a269bf93ca
+starting_commit: 23da5f9f64c462156f2964030deaab4116fcb61c
 result: INCONCLUSIVE
 ```
 
-30 November 2026 UTC. Preflight stopped because the pinned Isaac image was absent from the workspace Docker cache. Local inspection of the exact digest returned `No such image` and the image list was empty. There were zero diagnostic launches and zero measured epochs. No scientific gate was evaluated on a new live sequence. [Machine-readable results](static-isaac-geometry-r4/clock-cadence-qualification.json)
+30 November 2026 UTC. The resume check reached the same workspace hostname, `22d9bef5897a454c-55de3a8a733b4df1`, and Docker's default context. Inspection of the pinned digest again returned `No such image`. The host GPU was visible, `/tmp` was writable, and the timeout utility was present. The submitted workflow's task environment could not be verified from this session. The image prerequisite stopped this attempt before worker changes, CPU execution, or a live launch. Mount, ROS discovery and shutdown configuration for the submitted task remain unverified. [Current readiness result](static-isaac-geometry-r4/clock-cadence-qualification.json)
+
+## Prior preflight
+
+30 November 2026 UTC. Preflight stopped because the pinned Isaac image was absent from the workspace Docker cache. Local inspection of the exact digest returned `No such image` and the image list was empty. There were zero diagnostic launches and zero measured epochs. No scientific gate was evaluated on a new live sequence. The prior machine-readable record is retained in Git at the resume starting commit.
 
 ## Preflight and independent review
 

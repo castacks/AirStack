@@ -2,46 +2,32 @@
   "milestone": "M11",
   "phase": "IV",
   "iteration": "R4",
-  "task_ids": ["INT-17"],
-  "starting_commit": "147333ba0059330139b8e538298472a269bf93ca",
+  "task_ids": [
+    "INT-17"
+  ],
+  "starting_commit": "23da5f9f64c462156f2964030deaab4116fcb61c",
   "result": "INCONCLUSIVE",
-  "preflight": {
+  "readiness": {
     "first_blocker": "PINNED_IMAGE_NOT_CACHED",
+    "workspace_hostname": "22d9bef5897a454c-55de3a8a733b4df1",
+    "docker_context": "default",
     "image": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697",
     "expected_config_id": "sha256:b45a696338c10c984487b9b91a215b20c579afabc1f00a216dc43dacfb76bacd",
-    "docker_context": "default",
-    "cached_image_count": 0,
-    "container_count_before": 0,
-    "container_count_after": 0,
+    "image_inspect_error": "No such image",
     "host_gpu_query": "PASS",
-    "scratch_write_read": "PASS",
+    "local_scratch_writable": true,
+    "host_timeout_present": true,
+    "container_count": 0,
+    "submitted_workflow_environment_verified": false,
     "stopped_container_isolation": "INCONCLUSIVE",
     "ros_isolation": "INCONCLUSIVE",
-    "host_shutdown_inspection": "INCONCLUSIVE",
-    "worker_sha256": "d81c41d4ee94c6a7ae2503f3c3f831a43eb9c1f7b8e01d926fd4986a577492c6",
-    "stage_sha256": "a6664a3bd426d28a6c958b046901e3b3fd9656909700ad3dfb9bb43e198fd6f7"
-  },
-  "cpu_tests": {
-    "result": "PASS",
-    "geometry_r4": 51,
-    "frozen_receipt": 7,
-    "annotator_r3": 36,
-    "recorder_r2": 10
-  },
-  "frozen_m05_m08_package_and_plan_hashes": "PASS",
-  "historical_review": {
-    "summary_sha256": "68520a0e34867e29494db9a09f09a891d2aa1f5ad42ff717d2516df4f6dd62fa",
-    "recomputed_stamps_ns": [400000005, 500000007],
-    "difference_ns": 100000002,
-    "missing_local_archives": [
-      "/root/ore-ms-artifacts/static-isaac-clock-epochs-live-r4.YB2kBYRM",
-      "/root/ore-ms-artifacts/static-isaac-clock-live-r4.MNZQantf",
-      "/root/ore-ms-artifacts/static-isaac-explicit-clock-r4.Al3TbO9c",
-      "/root/ore-ms-artifacts/static-isaac-physics-live-r4.yvYhONYk"
-    ]
+    "shutdown_controls": "INCONCLUSIVE"
   },
   "diagnostic_launches": 0,
-  "measurement_tick_bounds": [10, 30],
+  "measurement_tick_bounds": [
+    10,
+    30
+  ],
   "required_epoch_count": 21,
   "required_adjacent_difference_ns": 100000000,
   "required_endpoint_difference_ns": 2000000000,
