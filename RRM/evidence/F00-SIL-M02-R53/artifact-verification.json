@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-11-30T06:21:02.845105+00:00",
+  "baseline": "477cd4a28324797951d1afdb9082b54f012a44d9",
+  "result": "PASS_OFFLINE_ARTIFACT_IDENTITY",
+  "archive_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+  "checked_internal_files": 16,
+  "libraries": {
+    "native_plugin": {
+      "path": "lib/libmavros_interface.so",
+      "sha256": "0af97206fb0e03c4226835739dc44d9c17b1ad5ce186bc227dd9d141b23022d3",
+      "elf": "ELF64 little-endian x86_64 ET_DYN"
+    },
+    "interposer": {
+      "path": "lib/librrm_matched.so",
+      "sha256": "76eb3c783ed94ceb5eb1fc026b18ba19da290f2331ef9488bca68bda06670a41",
+      "elf": "ELF64 little-endian x86_64 ET_DYN"
+    }
+  },
+  "platform": "Linux x86_64 little endian / ROS2 Jazzy / rmw_fastrtps_cpp / Fast DDS2.14.7",
+  "pinned_abi_inputs": 11,
+  "dependency_manifest_sha256": "74819e811bbad205bacde15f278ac2fe959337620d15b396e105472b0521d3db",
+  "helper_and_validator_match_packaged_bytes": true,
+  "source_manifest_entries_verified": 26,
+  "extraction_installation_dynamic_loading": false,
+  "scope": "Bytes and ELF metadata only. Historical R37 qualification retained; current target ABI/loaded mappings/safety state NOT sampled. No claim of live compatibility or event coverage."
+}

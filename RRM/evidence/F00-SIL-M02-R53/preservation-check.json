@@ -1,0 +1,13 @@
+{
+  "baseline": "477cd4a28324797951d1afdb9082b54f012a44d9",
+  "all_tracked_history_original_sources_29_mappings_M01_SF01_R40_unchanged": true,
+  "changed_existing_paths": [
+    "RRM/PROJECT_STATUS.md",
+    "RRM/ROADMAP_MANDATE.md"
+  ],
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "roadmap_staged": false,
+  "runtime_interaction": "NONE",
+  "historical_source_hashes_rechecked": 35,
+  "gate_csv_rows": 9
+}

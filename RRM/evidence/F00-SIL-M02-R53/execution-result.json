@@ -1,0 +1,21 @@
+{
+  "outcome": "BLOCKED \u2014 UNSUPPORTED LIVE ACTIVATION",
+  "gate": "REJECTED_BEFORE_ACTIVATION",
+  "activation": false,
+  "capture": "NOT_PERFORMED",
+  "new_matched_transactions": null,
+  "timeout_distribution": null,
+  "restoration": "NOT_REQUIRED_NO_OPERATIONAL_CHANGE",
+  "runtime_inspection": "NOT_PERFORMED_AFTER_STATIC_LIFECYCLE_GATE_FAILED",
+  "current_guard_mavros_monitor_state": "NOT_NEWLY_OBSERVED",
+  "process_continuity": "No process interaction by R53; continuity and health not resampled",
+  "credentials_accessed": false,
+  "runtime_signals_or_configuration_changes": 0,
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "requirement_counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "incomplete": 28,
+    "exclusion": 1
+  }
+}

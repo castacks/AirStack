@@ -1,0 +1,10 @@
+gate,condition,result,evidence,scope
+G01,Exact R37 instrumentation bytes,PASS_OFFLINE,../../evidence/F00-SIL-M02-R53/artifact-verification.json,Archive and 16 internal file hashes plus 26 source hashes verified; no loading
+G02,Supported activation compatible with already-running MAVROS,FAIL,../F00-SIL-M02-R37/component.py; ../F00-SIL-M02-R37/src/matched.cpp; ../F00-SIL-M02-R39/ACTIVATION_REVIEW.md,Future exec preload and entity initialization required; no supported live attach
+G03,Specific authorized pre-start opportunity,NOT_ESTABLISHED,../F00-SIL-M02-R52/DECISION.md; ../F00-SIL-M02-R43/target-release.UNRELEASED.json; R53 directive,No actual assigned pre-start target or applicable complete lifecycle supplied; no fresh inventory absence claim
+G04,Original restoration while preserving running MAVROS,FAIL_FOR_REVIEWED_SEQUENCE,../F00-SIL-M02-R37/ACTIVATION_PROCEDURE.md; ../F00-SIL-M02-R39/ACTIVATION_REVIEW.md,Original-mode restoration requires diagnostic process exit and startup; R38 stop path prohibited
+G05,Current ABI loaded hashes and original backup applicability,NOT_REACHED,../../evidence/F00-SIL-M02-R53/artifact-verification.json,Artifact architecture and pinned manifest checked; current deployment not sampled
+G06,Effective safety monitor and simulation-only physical-path exclusion,NOT_REACHED,EXECUTION_GATE.md,No new safety observation after decisive lifecycle rejection; no safety failure inferred
+G07,Bounded diagnostic event integrity,PASS_RETAINED_OFFLINE_NOT_LIVE,../F00-SIL-M02-R37/OFFLINE_QUALIFICATION.md; ../../evidence/F00-SIL-M02-R53/artifact-verification.json,Qualified sources and packaged validator unchanged; no new trace or hook coverage
+G08,No additional lifecycle approval needed,NOT_SATISFIED,EXECUTION_GATE.md,Conditional capture cannot authorize missing workflow or component startup/restoration lifecycle
+FINAL,All prerequisites independently satisfied,REJECTED_BEFORE_ACTIVATION,EXECUTION_GATE.md,BLOCKED — UNSUPPORTED LIVE ACTIVATION
