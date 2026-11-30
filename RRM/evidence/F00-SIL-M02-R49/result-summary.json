@@ -1,0 +1,49 @@
+{
+  "status": "PREACTIVATION_STOP \u2014 NATIVE_READINESS_LOSS_AND_INCOMPLETE_SAFETY_EVIDENCE",
+  "recorded_utc": "2026-11-30T05:29:09.893496+00:00",
+  "elapsed_s": 3.0067333180923015,
+  "callbacks": 14,
+  "channels": {
+    "/robot_1/interface/actuation_ready": {
+      "count": 7,
+      "first_monotonic_ns": 1594053870931513,
+      "last_monotonic_ns": 1594055562682145,
+      "values": {
+        "True": 1,
+        "False": 6
+      }
+    },
+    "/robot_1/interface/actuation_status": {
+      "count": 7,
+      "first_monotonic_ns": 1594053871134531,
+      "last_monotonic_ns": 1594055562814084,
+      "values": {
+        "READY": 1,
+        "READBACK_UNVERIFIED": 6
+      }
+    }
+  },
+  "missing_topics": [
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required",
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status",
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out",
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason",
+    "/robot_1/interface/mavros/extended_state",
+    "/robot_1/interface/mavros/state",
+    "/robot_1/tasks/exploration/_action/status",
+    "/robot_1/tasks/fixed_trajectory/_action/status",
+    "/robot_1/tasks/land/_action/status",
+    "/robot_1/tasks/navigate/_action/status",
+    "/robot_1/tasks/takeoff/_action/status"
+  ],
+  "admission_passed": false,
+  "recorder_prerequisites_stage": "NOT_ENTERED: fresh joint safety admission failed",
+  "activations": 0,
+  "truth_samples": 0,
+  "truth_qualification": "NOT_PERFORMED",
+  "restoration": "NOT_REQUIRED_NO_ACTIVATION_OR_OPERATIONAL_CONFIGURATION_CHANGE",
+  "retries": 0,
+  "credentials_used": false,
+  "flight_control_parameter_calls": 0,
+  "next_action": "Narrow read-only native guard readback evidence/endpoint diagnosis on same environment; no recorder trial until freshjointREADY/MAVROS/monitor predicates actually observed. Existing integration may require separate startup authority."
+}

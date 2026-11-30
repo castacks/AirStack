@@ -1,0 +1,86 @@
+[
+  {
+    "topic": "/robot_1/interface/actuation_ready",
+    "receipt_wall_ns": 1796016503307054406,
+    "receipt_monotonic_ns": 1594053870931513,
+    "data": true
+  },
+  {
+    "topic": "/robot_1/interface/actuation_status",
+    "receipt_wall_ns": 1796016503307258455,
+    "receipt_monotonic_ns": 1594053871134531,
+    "data": "READY"
+  },
+  {
+    "topic": "/robot_1/interface/actuation_ready",
+    "receipt_wall_ns": 1796016503743422122,
+    "receipt_monotonic_ns": 1594054307298939,
+    "data": false
+  },
+  {
+    "topic": "/robot_1/interface/actuation_status",
+    "receipt_wall_ns": 1796016503743566889,
+    "receipt_monotonic_ns": 1594054307442876,
+    "data": "READBACK_UNVERIFIED"
+  },
+  {
+    "topic": "/robot_1/interface/actuation_ready",
+    "receipt_wall_ns": 1796016503994566130,
+    "receipt_monotonic_ns": 1594054558442898,
+    "data": false
+  },
+  {
+    "topic": "/robot_1/interface/actuation_status",
+    "receipt_wall_ns": 1796016503994804441,
+    "receipt_monotonic_ns": 1594054558680487,
+    "data": "READBACK_UNVERIFIED"
+  },
+  {
+    "topic": "/robot_1/interface/actuation_ready",
+    "receipt_wall_ns": 1796016504245565522,
+    "receipt_monotonic_ns": 1594054809442239,
+    "data": false
+  },
+  {
+    "topic": "/robot_1/interface/actuation_status",
+    "receipt_wall_ns": 1796016504245720605,
+    "receipt_monotonic_ns": 1594054809596611,
+    "data": "READBACK_UNVERIFIED"
+  },
+  {
+    "topic": "/robot_1/interface/actuation_ready",
+    "receipt_wall_ns": 1796016504496605383,
+    "receipt_monotonic_ns": 1594055060482631,
+    "data": false
+  },
+  {
+    "topic": "/robot_1/interface/actuation_status",
+    "receipt_wall_ns": 1796016504496762921,
+    "receipt_monotonic_ns": 1594055060638917,
+    "data": "READBACK_UNVERIFIED"
+  },
+  {
+    "topic": "/robot_1/interface/actuation_ready",
+    "receipt_wall_ns": 1796016504747803123,
+    "receipt_monotonic_ns": 1594055311680050,
+    "data": false
+  },
+  {
+    "topic": "/robot_1/interface/actuation_status",
+    "receipt_wall_ns": 1796016504748121124,
+    "receipt_monotonic_ns": 1594055311997170,
+    "data": "READBACK_UNVERIFIED"
+  },
+  {
+    "topic": "/robot_1/interface/actuation_ready",
+    "receipt_wall_ns": 1796016504998805117,
+    "receipt_monotonic_ns": 1594055562682145,
+    "data": false
+  },
+  {
+    "topic": "/robot_1/interface/actuation_status",
+    "receipt_wall_ns": 1796016504998938088,
+    "receipt_monotonic_ns": 1594055562814084,
+    "data": "READBACK_UNVERIFIED"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-11-30T05:29:40.644957+00:00",
+  "original_epochs": [
+    {
+      "role": "native",
+      "host_pid": 140653,
+      "start_ticks": "157275800",
+      "unchanged": true
+    },
+    {
+      "role": "MAVROS",
+      "host_pid": 133553,
+      "start_ticks": "157009300",
+      "unchanged": true
+    },
+    {
+      "role": "Isaac",
+      "host_pid": 93582,
+      "start_ticks": "155896269",
+      "unchanged": true
+    },
+    {
+      "role": "PX4SITL",
+      "host_pid": 94240,
+      "start_ticks": "155898464",
+      "unchanged": true
+    }
+  ],
+  "source_sha256": {
+    "RRM/engineering/F00-SIL-M02-R48/REQUIREMENT_DISPOSITION.csv": "15fa3a42bd86f290dcce6da9f6d5736b733ccd7be4b0e1891fdebfae5cd27400",
+    "RRM/engineering/F00-SIL-M02-R40/RECOVERY_RESULT.md": "a8f46c378eaabcbaf39611a9d75472898948818d7dafd5f001a52191f4405656",
+    "RRM/engineering/F00-SIL-M02-R29/ACTIVATION_PROCEDURE.md": "a999e6725b0536f6265aee99f1d581534ba2c1857395db3f2eb7a13e6e63368e",
+    "RRM/engineering/F00-SIL-M02-R48/passive_state_observer.py": "4ed6236170e45db907c16246517cf61042f978a66dbe361ba84739c4266f2368"
+  },
+  "all29_mappings_M01_SF01_and_history": "Unchanged; requirement contribution refers to original criteria",
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "observer_cleanup": "Existing bounded observer exited0 and destroys node/shuts down its ROScontext in finally",
+  "operational_changes": 0,
+  "recorder_restoration_required": false,
+  "no_authentication_credentials_used": true
+}
