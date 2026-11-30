@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-11-30T04:27:48.013901+00:00",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/NVIDIA/OSMO/release/6.2/src/service/core/auth/auth_service.py",
+      "sha256": "3baba938744fa41e6d3b521035acf558a878f6b05ce616b88f3f1f85912ebdf8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NVIDIA/OSMO/release/6.2/src/cli/access_token.py",
+      "sha256": "709ca47ee5b8e366ed846eb2ad00583f72b164f1a9845bdd79c9b55e998554cc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NVIDIA/OSMO/release/6.2/src/utils/auth.py",
+      "sha256": "69ae48d274fd05bf0278fe982f2231cd42ac48618c3fec0a4eb94e506d32cf21"
+    }
+  ],
+  "local_help": "osmo token delete NAME [--user USER] deletes named access token; logout removes local login, not confirmed task-secret revocation",
+  "source_finding": "Workflow refresh validates task-bound secret hash for workflow/group/task/retry and refuses finished tasks; no approved task-session rotation API established in inspected interface",
+  "limitations": "Public release6.2 source and installed CLI help only; no authenticated token listing, deletion, refresh/replay, privileged API or database access attempted",
+  "conclusion": "Do not guess a personal token name, mutate database or terminate recovered workflow to revoke task credential; security administration must supply supported coordinated revocation/reissue or determination"
+}

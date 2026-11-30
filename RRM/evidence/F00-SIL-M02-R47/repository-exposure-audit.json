@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-11-30T04:27:48.015769+00:00",
+  "files_scanned": 31,
+  "scope": "R46 engineering/evidence regular files; generic JWT/refresh-assignment patterns only. No raw credential file or transcript copied.",
+  "secret_pattern_hits": 0,
+  "limitation": "Pattern scan is bounded and not proof against every possible encoding or provider/client retention; confirmed transcript exposure remains"
+}

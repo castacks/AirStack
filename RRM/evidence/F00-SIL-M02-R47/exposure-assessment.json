@@ -1,0 +1,41 @@
+{
+  "status": "TREAT_AS_COMPROMISED_NOT_CONTAINED",
+  "credential_classes": [
+    "Signed OSMO bearer JWT",
+    "Workflow-task refresh secret"
+  ],
+  "non_secret_metadata_also_printed": [
+    "authentication mode",
+    "refresh service route/context"
+  ],
+  "affected_context": {
+    "service": "https://airlab-share-01.andrew.cmu.edu",
+    "principal": "oabolade",
+    "workflow_name": "airstack-live-replan-ore-proj-one-gpu-5",
+    "workflow_uuid": "731047909eaa4a4c97f9d98b432c4248",
+    "group": "airstack-live-replan",
+    "task": "workspace",
+    "retry_id": 0
+  },
+  "scope_limit": "Issued for task context; effective cross-service authorization not fully known. R46safe records show osmo-user/osmo-ctrl roles. Do not infer that token can only affect that workflow.",
+  "validity": "Exact exposed JWT validity at print time not independently established. Short-lived token expiry or later automatic renewal does not contain exposed refresh secret. No replay used to test validity.",
+  "confirmed_exposure_location": "R46 functions.exec / exec_command tool response from exploratory print of nested token_login mapping in login.yaml",
+  "other_possible_retention": [
+    "Conversation/provider tool transcript retention",
+    "Client/IDE/Codex session logging if enabled; not confirmed by directory metadata"
+  ],
+  "local_retention_metadata": [
+    {
+      "directory": "/root/.codex/sessions",
+      "exists": true,
+      "inspection": "Directory existence only; content not read/copied. No assertion it contains or excludes the exposed output."
+    }
+  ],
+  "repository_scope": "Bounded committed R46artifacts contain redacted incident descriptions/allowlisted auth metadata; no JWT/refresh-value evidence copy found by local pattern-only check",
+  "registry_or_dataset_secrets_exposed": "No evidence registry/data storage secrets were in that nested token_login print; do not expand incident to unrelated credentials without evidence",
+  "historical_evidence_deleted_or_rewritten": false,
+  "rotation_or_revocation_confirmed": false,
+  "authenticated_operations_during_R47": 0,
+  "security_action": "OSMO security/control-plane access administration must invalidate exposed task refresh credential and handle bearer token/session, coordinate safe replacement injection without workflow restart/interruption, and provide redacted confirmation/authority or authorized security determination",
+  "secret_values_recorded": false
+}

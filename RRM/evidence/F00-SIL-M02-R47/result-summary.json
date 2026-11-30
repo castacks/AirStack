@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED \u2014 SECURITY ACTION REQUIRED",
+  "containment_complete": false,
+  "rotation_revocation_confirmed": false,
+  "affected_classes": [
+    "Bearer JWT",
+    "Task refresh secret"
+  ],
+  "authenticated_operations_R47": 0,
+  "access_verification_after_containment": "NOT_PERFORMED_GATE_NOT_MET",
+  "artifact_identities_verified_locally": 4,
+  "publication_executed": false,
+  "security_action": "Trusted OSMO security/control-plane administration revokes/rotates exact recovered-5/workspace/retry0 refresh context, handles bearer/session lifetime and securely injects replacement without disrupting R40, or supplies authorized security determination",
+  "secrets_in_R47_evidence": false,
+  "credential_values_or_cloud_ACL_changes": 0,
+  "local_auth_file_permission_hardening": true
+}

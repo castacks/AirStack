@@ -1,0 +1,37 @@
+{
+  "recorded_utc": "2026-11-30T04:29:25.228333+00:00",
+  "action": "Restrict local authentication file permissions only; preserve ownership and values",
+  "paths": [
+    {
+      "path": "/osmo/login/config/login.yaml",
+      "uid_before": 1001,
+      "uid_after": 1001,
+      "mode_before": "0o777",
+      "mode_after": "0o600",
+      "requested_mode": "0o600",
+      "effective": true
+    },
+    {
+      "path": "/osmo/login/config/config.yaml",
+      "uid_before": 1001,
+      "uid_after": 1001,
+      "mode_before": "0o777",
+      "mode_after": "0o600",
+      "requested_mode": "0o600",
+      "effective": true
+    },
+    {
+      "path": "/osmo/login/config",
+      "uid_before": 1001,
+      "uid_after": 1001,
+      "mode_before": "0o777",
+      "mode_after": "0o700",
+      "requested_mode": "0o700",
+      "effective": true
+    }
+  ],
+  "server_revocation_or_rotation": false,
+  "containment_complete": false,
+  "credential_values_read_or_copied": false,
+  "limits": "Local permissions do not revoke transcript-exposed refresh secret or restrict provider-retained output; trusted security action remains required"
+}

@@ -1,0 +1,24 @@
+# Secure recovery and access gate — not executed
+
+**Precondition:** trusted OSMOsecurity administration supplies the redacted containment/rotation or authorized determination described in CONTAINMENT_DECISION.md. Until then, do not use the exposed login/refresh context, copy it to another workflow, trigger refresh, or run authenticated permission checks. Local logout or deleting evidence is not containment. No credential values, server credentials or cloud access bindings were modified in R47. Local permission hardening only (directory0700/files0600, same ownerUID1001) was completed as a containment precaution; server revocation remains unconfirmed.
+
+After containment only:
+
+1. Receive replacement control-plane authentication through the approved secret store/injection mechanism, privately and with restricted access. Prefer trusted workload injection or normal OSMOauth flow using private files; no secrets in command arguments, source, Git, shell history, debug output or evidence. Paths/metadata may be logged, values must not. Verify only an allowlisted projection of service/principal/context and an authenticated non-mutating metadata response. Do not print whole credential objects or JWTstrings. Preserve R40processes and coordinate replacement for management clients so they are not unexpectedly orphaned.
+2. Resolve the **separate dataset-storage credential** issue established in R46: empty local OSMOdata profiles and NoCredentialsError on bothREAD/WRITE checks. OSMOdataset/object-storage access administration must provide the actual backend endpoint/region and bucket-scoped credential through its approved storage/injection path. Intended bucket remains `s3://airstack_osmo_dataset`; actual S3-compatible endpoint is not invented from that URI. Local publishing-profile resolution and future consumer DATAcredentials are separate facts; registry credentials do not substitute for storage credentials.
+3. Keep secret files in approved private/tmpfs storage with owner-only permissions and no source mounts, logs or evidence copies. The installed CLI supports DATAcredential provisioning with `--payload-file`; any later use must pass secret-file paths rather than secret values and requires appropriate configuration scope. No credential-set/access-control action was executed here. Request only the exact dataset/object operations required for the existing package; do not add cloud/admin roles or broaden permissions to make a check pass.
+4. With new valid authentication, perform bounded metadata/location and existing-object READ/list checks against the actual endpoint/bucket. Use a supplied real immutable reference if one exists; do not invent a published object or create a dataset to obtain a reference. Record UTC, operation, actual principal, endpoint identity, status and safe error classification without signed URLs/headers/secrets.
+5. Repeat supported READ/WRITEpermission-inspection commands only after their non-mutating behavior is established. R46source review shows AWS IAM simulation where available, but non-AWS S3override can fall back to HeadBucket. A passing bucket check is not PutObject/create-version proof; report these rights unverified unless effective-policy evidence establishes them. No test upload, dataset-create POST or access-binding change is authorized by R47. User/ROLE403in R46denied introspection, not necessarily publication.
+6. Only after containment and authenticated read access are verified, assess whether the existing exact R46publication sequence is ready for a narrow PDpublication/readback decision. Future target identity/own consumer access and bothfalse startup holds remain separate admission prerequisites. No workflow creation/start/restart, hold release, SDKor recorder/instrumentation activation, parameter/reset/flight/actuation or push is part of recovery.
+
+## R47 access result classifications
+
+| Check | R47 classification | Basis |
+|---|---|---|
+| Dataset metadata visibility | UNVERIFIED after containment | No recovered session; R46metadata success is historical only. |
+| Existing object listing/read | UNVERIFIED | Containment gate prevents new checks; R46failed credential resolution, not object-policy denial. |
+| Correct endpoint/bucket | Historical bucket identity VERIFIED; recovered connection UNVERIFIED | R46authenticated location200reported s3://airstack_osmo_dataset; actual data endpoint/region still required. |
+| Permission inspection | UNVERIFIED now; historical user/ROLEinspection DENIED | R46returned403for introspection. No new compromised-session request performed. |
+| Object-write/dataset-create rights without mutation | UNVERIFIED | Missing recovered auth/data credentials and effective-policy evidence; no write probe permitted. |
+
+No R47check is called recovered, granted or denied on the basis of a stale session. No new F00requirement verdict: existing0PASS/0FAIL/28incomplete/1exclusion and all29mappings remain intact.

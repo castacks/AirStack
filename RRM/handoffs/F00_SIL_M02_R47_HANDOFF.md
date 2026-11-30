@@ -1,0 +1,13 @@
+# M02-R47 handoff
+
+**BLOCKED — SECURITY ACTION REQUIRED.** The R46nested auth print exposed signed bearerJWT and task refresh secret, not just metadata. Exact old JWTvalidity not independently established; JWTexpiry alone cannot clear refresh-secret exposure. Treat affected context as compromised until trusted revocation/rotation or authorized security determination.
+
+Affected: service airlab-share-01.andrew.cmu.edu, principal oabolade, workflow airstack-live-replan-ore-proj-one-gpu-5 /UUID731047909eaa4a4c97f9d98b432c4248, groupairstack-live-replan, taskworkspace, retry0. Confirmed exposure is R46tool response; provider/client retention must be handled without deleting history. Bounded R46repository pattern audit found no JWT/refresh-value copies; this is not a global absence guarantee. No secret values copied into R47evidence.
+
+Local auth files/directories were0777; restricted files0600/directory0700, preservingUID1001and values. This limits further local exposure but does not revoke transcript-exposed credentials. No authenticated OSMOAPI, refresh/replay, token delete, logout/login or dataset checks performed. Named personal-token deletion is not an established mechanism for the task refresh secret; do not guess, edit database, terminate R40 or rotate global signing keys.
+
+**Exact security action:** trusted OSMOsecurity/control-plane authentication administration invalidates the exposed task refresh context, handles bearer/session expiry/revocation, and securely coordinates replacement injection without disruptingR40. Return action/reference/UTC, old-refresh invalidation and bearer disposition, replacement/impact confirmation without values; restrict retained transcript handling. If no safe rollover exists, obtain explicit security/PDdisposition rather than changing workflow state. No general AirStack ownership referral.
+
+After confirmation only, configure approved bucket-scoped DATAprofile/endpoint through secure secret storage/injection, then perform bounded non-mutating metadata/read/permission checks. R46NoCredentialsError remains historical; R47current access results UNVERIFIED because containment gate is unmet. No upload/create/ACLchange permitted. See engineering/F00-SIL-M02-R47/CONTAINMENT_DECISION.md and SECURE_RECOVERY_AND_ACCESS.md.
+
+Four existing publication artifact hashes match; five offline consistency assertionsPASS. No rebuild/repack/qualification repeat/publication/push. All29mappings/M01-SF01/history and unrelated roadmap edit unchanged; R40native/MAVROSoriginalPID/start identities retained. No fresh readiness/health/stationarity claim. Publication is not ready for approval until containment and valid access are established.
