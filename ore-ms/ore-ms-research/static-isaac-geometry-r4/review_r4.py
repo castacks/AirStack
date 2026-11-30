@@ -83,6 +83,18 @@ def validate_controls(capture, fixture, controls=(5, 15)):
     return results
 
 
+def observation(fixture, tick, stamp, pose, intrinsics, samples, tf):
+    direction = [row[2] for row in pose["optical_to_stage"]]
+    norm = math.hypot(*direction)
+    return {"tick": tick, "pose_stamp_ns": stamp, "depth_stamp_ns": stamp,
+            "depth_frame": fixture["camera_frame"], "pose": pose,
+            "tf": {"stamp_ns": tf["stamp_ns"], "parent": tf["parent"], "child": tf["child"],
+                   "pose": {key: tf[key] for key in ("origin_m", "optical_to_stage")}},
+            "camera_info": {"stamp_ns": stamp, "frame": fixture["camera_frame"], "intrinsics": intrinsics},
+            "ray_origin_m": pose["origin_m"], "ray_direction": [v / norm for v in direction],
+            "pixels": samples}
+
+
 def build_receipt(root, fixture, frozen_fixture, write_json):
     capture = root / "run" / "capture"
     controls = validate_controls(capture, fixture)
@@ -100,15 +112,8 @@ def build_receipt(root, fixture, frozen_fixture, write_json):
         expect(raw_ns[-len(clock["samples_ns"]):] == clock["samples_ns"], "clock normalization differs from ROS samples")
         tf = load(folder / "tf.json")
         expect(tf["stamp_ns"] == stamp, "TF did not resolve at the exact observation stamp")
-        direction = [row[2] for row in pose["optical_to_stage"]]
-        norms = math.hypot(*direction)
-        obs = {"tick": fixture["issue_tick" if index == 0 else "target_tick"], "pose_stamp_ns": stamp,
-               "depth_stamp_ns": stamp, "depth_frame": fixture["camera_frame"], "pose": pose,
-               "tf": {"stamp_ns": tf["stamp_ns"], "parent": tf["parent"], "child": tf["child"],
-                      "pose": {key: tf[key] for key in ("origin_m", "optical_to_stage")}},
-               "camera_info": {"stamp_ns": stamp, "frame": fixture["camera_frame"], "intrinsics": k},
-               "ray_origin_m": pose["origin_m"], "ray_direction": [v / norms for v in direction],
-               "pixels": samples}
+        obs = observation(fixture, fixture["issue_tick" if index == 0 else "target_tick"],
+                          stamp, pose, k, samples, tf)
         write_json(root / f"{name}.json", obs)
     target_frame, target_survey, _, _, _ = decode(capture / "target", fixture)
     vertices = target_survey["vertices_m"]

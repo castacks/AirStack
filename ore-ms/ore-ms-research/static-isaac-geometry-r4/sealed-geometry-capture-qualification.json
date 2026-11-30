@@ -1,0 +1,50 @@
+{
+  "milestone": "M11",
+  "phase": "IV",
+  "iteration": "R4",
+  "task_ids": [
+    "INT-17"
+  ],
+  "starting_commit": "0489d4543ff45f1e15544004b7d5c368f093ca3e",
+  "result": "PASS",
+  "scope": "offline_producer",
+  "live_result": "INCONCLUSIVE",
+  "fixture_kind": "synthetic_test",
+  "live_launches": 0,
+  "warmup_brackets": 9,
+  "measurement_tick_bounds": [
+    10,
+    30
+  ],
+  "required_adjacent_difference_ns": 100000000,
+  "required_endpoint_difference_ns": 2000000000,
+  "control_depths_m": [
+    5,
+    10,
+    15
+  ],
+  "synthetic_timing_rejection": {
+    "bracket": 11,
+    "gate": "cadence",
+    "difference_ns": 100000002
+  },
+  "target_only_binding_invariance": "PASS",
+  "cpu_tests": {
+    "r4": 71,
+    "frozen_receipt": 7,
+    "r3": 36,
+    "r2": 10,
+    "new_producer": 7
+  },
+  "frozen_m05_m08_package_and_plan_hashes": "PASS",
+  "analytic_adapter_replay": "PASS",
+  "source_sha256": {
+    "static-isaac-annotator-r3/capture_one_r3.py": "2bbd52da187f55548a74ae53bfda42b689259556788b9f51c90a1dd5415b262a",
+    "static-isaac-annotator-r3/test_readiness.py": "c2c82c33227519c83d94c2609b8ea4ab4a2ed88776543543bbc6a3072af5319d",
+    "static-isaac-geometry-r4/capture_r4.py": "22b21a0d1c369a515cdb2e94839c85f51d1f4ecc62ea82738d9d45f47900b667",
+    "static-isaac-geometry-r4/capture_sealed_r4.py": "6d11fb79f3fd96ca6921760fd429bee3ce94f5d45ad93f13a2f2b11d19a55e2a",
+    "static-isaac-geometry-r4/clock_geometry_r4.py": "1224953d7e6b327a91ecc5a07eb3d60bfaa6ac2530069b8d14730b72f12b9966",
+    "static-isaac-geometry-r4/review_r4.py": "0fa950049f4a49713abfcd7285cd1ed6d62d7c073d2ae113f5c1cffa58caf7ec",
+    "static-isaac-geometry-r4/test_capture_sealed.py": "df1c90d54e84ae37266064d63c82b83a8f274bccd6300042da6b289f0487bf81"
+  }
+}

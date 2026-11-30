@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from pathlib import Path
+import time
 
 from readiness import DEPTH, INSTANCE, acquire, writer_packet
 from recorder import CAMERA, HEIGHT, TARGET, WIDTH, phase, write_artifact, write_json
@@ -11,11 +12,12 @@ STAGE = Path("/capture-input/stage.usda")
 OUTPUT = Path("/capture-output")
 
 
-def attach_writers(rep, render_product):
+def attach_writers(rep, render_product, *, record_receipt_time=False):
     class FrameWriter(rep.Writer):
         def __init__(self):
             self.data_structure = "legacy"  # Flat keys for exactly one render product.
             self.packet = {}
+            self.received_at_ns = None
             params = {"colorize": False} if self.sensor == INSTANCE else {}
             self.add_annotator(rep.AnnotatorRegistry.get_annotator(self.sensor, init_params=params),
                                name=self.sensor)
@@ -24,6 +26,8 @@ def attach_writers(rep, render_product):
 
         def write(self, data):
             self.packet = deepcopy(data)
+            if record_receipt_time:
+                self.received_at_ns = time.monotonic_ns()
 
     class OreDepthWriter(FrameWriter):
         sensor = DEPTH

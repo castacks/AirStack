@@ -169,6 +169,13 @@ def review_endpoint(folder, fixture, bracket, stamp, observation, *, sealed=Fals
     if sealed:
         receipt.require(receipt.number(survey["pose_native_time_s"]) == native,
                         "survey pose was not sampled at the witnessed native time")
+        arrivals = association.get("writer_receipts_monotonic_ns")
+        if arrivals is not None:
+            receipt.require(len(arrivals) == 2
+                            and all(bracket["after_step"]["monotonic_ns"] < receipt.integer(at)
+                                    for at in arrivals)
+                            and max(arrivals) == render["writer_receipt_monotonic_ns"],
+                            "writer receipt timestamps do not match the witnessed render bracket")
     tf = receipt.read_json(folder / "tf.json")
     receipt.require(receipt.integer(tf["requested_stamp_ns"]) == receipt.integer(tf["stamp_ns"]) == stamp,
                     "missing exact-time TF request or response")

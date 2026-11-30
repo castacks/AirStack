@@ -1,4 +1,5 @@
 """Bounded stationary geometry capture with R3 native writer and shutdown evidence."""
+import argparse
 import json
 import math
 from pathlib import Path
@@ -116,7 +117,24 @@ def initialize_camera(output, fixture, root_path, get_stage, camera_at, create_p
     return stage, effective, product, intrinsics
 
 
-def capture(app):
+def write_frame(folder, native, camera_matrix, survey, *, product, intrinsics, mode):
+    write_artifact(folder / "depth.f32le", native.depth)
+    write_artifact(folder / "instances.u32le", native.instances)
+    write_json(folder / "frame.json", {
+        "schema": 2, "source": mode, "width": WIDTH, "height": HEIGHT,
+        "rendering_time_s": native.association["rendering_time_s"],
+        "frame_association": native.association, "render_product": product,
+        "camera_prim": CAMERA, "target_prim": TARGET,
+        "stage_meters_per_unit": survey["meters_per_unit"], "stage_up_axis": survey["up_axis"],
+        "intrinsics_native": intrinsics, "camera_local_to_world_usd": [list(row) for row in camera_matrix],
+        "depth_annotator": DEPTH, "instance_annotator": INSTANCE,
+        "depth_native_dtype": "float32", "instance_native_dtype": "uint32", "id_to_labels": native.labels,
+    })
+    write_json(folder / "survey.json", survey)
+    complete_acquisition(folder, mode)
+
+
+def capture(app, *, sealed_lock=None, lock_sha=None):
     with phase(OUTPUT, "stage_camera_writers"):
         import omni.usd
         import omni.replicator.core as rep
@@ -129,6 +147,11 @@ def capture(app):
             raise RuntimeError("cannot open isolated stage")
         app.update()
         world = World(physics_dt=.1, rendering_dt=.1, stage_units_in_meters=1.0)
+        if sealed_lock is not None:
+            import omni.physx
+            from capture_sealed_r4 import capture_controls, capture_sealed
+            from physics_witness_r4 import PostStepLog
+            witness = PostStepLog(OUTPUT, omni.physx.get_physx_interface())
 
         def create_product(path, resolution):
             world.reset()
@@ -140,20 +163,44 @@ def capture(app):
         )
         product = str(render_product.path)
         rep.orchestrator.set_capture_on_play(False)
-        depth_writer, id_writer = attach_writers(rep, product)
+        depth_writer, id_writer = attach_writers(rep, product, record_receipt_time=sealed_lock is not None)
         timestamp = _isaacsim_core_nodes.acquire_interface().get_sim_time_at_time
         mesh = UsdGeom.Mesh.Get(stage, TARGET)
         translation = mesh.GetPrim().GetAttribute("xformOp:translate")
         if mesh.TransformMightBeTimeVarying() or mesh.GetPointsAttr().ValueMightBeTimeVarying():
             raise RuntimeError("nonstationary fixture transform")
 
-    def step():
+    def render_pair(**settings):
         depth_writer.packet = {}
         id_writer.packet = {}
-        rep.orchestrator.step(rt_subframes=1, pause_timeline=True, delta_time=.1, wait_for_render=True)
-        return writer_packet(depth_writer.packet, DEPTH), writer_packet(id_writer.packet, INSTANCE)
+        depth_writer.received_at_ns = id_writer.received_at_ns = None
+        rep.orchestrator.step(**settings)
+        return (writer_packet(depth_writer.packet, DEPTH), writer_packet(id_writer.packet, INSTANCE),
+                (depth_writer.received_at_ns, id_writer.received_at_ns))
+
+    def step():
+        return render_pair(rt_subframes=1, pause_timeline=True, delta_time=.1, wait_for_render=True)[:2]
 
     previous_ref = None
+
+    def store_frame(folder, native, clock=None):
+        simulation_s = native.association["rendering_time_s"]
+        at = simulation_s if clock is None else clock() / NS
+        sample_time = at * stage.GetTimeCodesPerSecond()
+        camera_matrix = camera_prim.ComputeLocalToWorldTransform(sample_time)
+        target_matrix = mesh.ComputeLocalToWorldTransform(sample_time)
+        survey = {
+            "meters_per_unit": UsdGeom.GetStageMetersPerUnit(stage), "up_axis": str(UsdGeom.GetStageUpAxis(stage)),
+            "usd_time_code": sample_time, "simulation_clock_ns": None if clock is None else clock(),
+            "vertices_m": [list(target_matrix.Transform(Gf.Vec3d(*p)))
+                           for p in mesh.GetPointsAttr().Get(sample_time)],
+            "renderable_prims": [str(p.GetPath()) for p in stage.Traverse() if p.IsA(UsdGeom.Gprim)],
+            "used_layers": [layer.identifier for layer in stage.GetUsedLayers()],
+        }
+        if sealed_lock is not None:
+            survey["pose_native_time_s"] = at
+        write_frame(folder, native, camera_matrix, survey, product=product, intrinsics=camera_native, mode="isaac")
+        return camera_matrix
 
     def save(name, collect, clock=None):
         nonlocal previous_ref
@@ -165,40 +212,20 @@ def capture(app):
             if previous_ref is not None and reference[0] * previous_ref[1] <= previous_ref[0] * reference[1]:
                 raise RuntimeError("stale or reordered native render reference")
             previous_ref = reference
-            simulation_s = native.association["rendering_time_s"]
-            at = simulation_s if clock is None else clock() / NS
-            sample_time = at * stage.GetTimeCodesPerSecond()
-            camera_matrix = camera_prim.ComputeLocalToWorldTransform(sample_time)
-            target_matrix = mesh.ComputeLocalToWorldTransform(sample_time)
-            write_artifact(folder / "depth.f32le", native.depth)
-            write_artifact(folder / "instances.u32le", native.instances)
-            write_json(folder / "frame.json", {
-                "schema": 2, "source": "isaac", "width": WIDTH, "height": HEIGHT,
-                "rendering_time_s": simulation_s, "frame_association": native.association,
-                "render_product": product, "camera_prim": CAMERA, "target_prim": TARGET,
-                "stage_meters_per_unit": UsdGeom.GetStageMetersPerUnit(stage),
-                "stage_up_axis": str(UsdGeom.GetStageUpAxis(stage)), "intrinsics_native": camera_native,
-                "camera_local_to_world_usd": [list(row) for row in camera_matrix],
-                "depth_annotator": DEPTH, "instance_annotator": INSTANCE,
-                "depth_native_dtype": "float32", "instance_native_dtype": "uint32",
-                "id_to_labels": native.labels,
-            })
-            write_json(folder / "survey.json", {
-                "usd_time_code": sample_time, "simulation_clock_ns": None if clock is None else clock(),
-                "vertices_m": [list(target_matrix.Transform(Gf.Vec3d(*p)))
-                               for p in mesh.GetPointsAttr().Get(sample_time)],
-                "renderable_prims": [str(p.GetPath()) for p in stage.Traverse() if p.IsA(UsdGeom.Gprim)],
-                "used_layers": [layer.identifier for layer in stage.GetUsedLayers()],
-            })
-            complete_acquisition(folder, "isaac")
-            return camera_matrix, simulation_s
+            return store_frame(folder, native, clock), native.association["rendering_time_s"]
 
-    for metres in (5, 15):
-        translation.Set(Gf.Vec3d(0, metres - 10, 0))
-        save(f"control-{metres}", step)
-        with phase(OUTPUT, f"control-{metres}-analytic"):
-            validate_controls(OUTPUT, SPEC, (metres,))
-    translation.Set(Gf.Vec3d(0, 0, 0))
+    def position_target(metres):
+        translation.Set(Gf.Vec3d(0, metres - SPEC["target_center_m"][1], 0))
+
+    if sealed_lock is not None:
+        capture_controls(OUTPUT, SPEC, position_target, step, timestamp, store_frame)
+    else:
+        for metres in (5, 15):
+            position_target(metres)
+            save(f"control-{metres}", step)
+            with phase(OUTPUT, f"control-{metres}-analytic"):
+                validate_controls(OUTPUT, SPEC, (metres,))
+        position_target(SPEC["target_center_m"][1])
 
     with phase(OUTPUT, "ros_clock_setup"):
         from isaacsim.core.utils.extensions import enable_extension
@@ -214,23 +241,29 @@ def capture(app):
         create_graph(og)
         rclpy.init()
         node = rclpy.create_node("ore_r4_isolated_receipt")
-        probe = subscribe(OUTPUT, og, omni.timeline.get_timeline_interface(), rclpy, node, Clock)
-        clock_messages = probe.samples
-        broadcaster = TransformBroadcaster(node)
-        buffer = Buffer()
-        listener = TransformListener(buffer, node)
+        timeline = omni.timeline.get_timeline_interface()
+        def current_step():
+            return world.current_time_step_index
 
-    def wait_for(predicate, what):
+        physics_index = current_step if sealed_lock is not None else None
+        probe = subscribe(OUTPUT, og, timeline, rclpy, node, Clock, physics_index=physics_index)
+        clock_messages = probe.samples
+        tf_node = node if sealed_lock is None else rclpy.create_node("ore_r4_isolated_tf")
+        broadcaster = TransformBroadcaster(tf_node)
+        buffer = Buffer()
+        listener = TransformListener(buffer, tf_node)
+
+    def wait_for(predicate, what, spin_node):
         deadline = time.monotonic() + 3
         while not predicate() and time.monotonic() < deadline:
-            rclpy.spin_once(node, timeout_sec=.02)
+            rclpy.spin_once(spin_node, timeout_sec=.02)
         if not predicate():
             raise RuntimeError(f"timed out waiting for {what}")
 
     def clock_step():
         return probe.step(step)
 
-    def tf(folder, measured, source_stamp):
+    def query_tf(measured, source_stamp):
         axis = [list(measured.TransformDir(Gf.Vec3d(*xyz))) for xyz in
                 ((1, 0, 0), (0, -1, 0), (0, 0, -1))]
         origin = list(measured.Transform(Gf.Vec3d(0, 0, 0)))
@@ -246,16 +279,51 @@ def capture(app):
         rot.w = quat.GetReal()
         broadcaster.sendTransform(msg)
         args = (msg.header.frame_id, msg.child_frame_id, stamp)
-        wait_for(lambda: buffer.can_transform(*args), "exact-time camera TF")
+        wait_for(lambda: buffer.can_transform(*args), "exact-time camera TF", tf_node)
         got = buffer.lookup_transform(*args)
-        tr, rot = got.transform.translation, got.transform.rotation
-        transpose = Gf.Matrix3d(Gf.Quatd(rot.w, Gf.Vec3d(rot.x, rot.y, rot.z))).GetTranspose()
-        write_json(folder / "tf.json", {"parent": got.header.frame_id, "child": got.child_frame_id,
-                   "stamp_ns": got.header.stamp.sec * NS + got.header.stamp.nanosec,
-                   "origin_m": [tr.x, tr.y, tr.z], "optical_to_stage": [list(row) for row in transpose],
-                   "quaternion_xyzw": [rot.x, rot.y, rot.z, rot.w]})
+
+        def transform(value):
+            tr, rot = value.transform.translation, value.transform.rotation
+            matrix = Gf.Matrix3d(Gf.Quatd(rot.w, Gf.Vec3d(rot.x, rot.y, rot.z))).GetTranspose()
+            return {"parent": value.header.frame_id, "child": value.child_frame_id,
+                    "stamp_ns": value.header.stamp.sec * NS + value.header.stamp.nanosec,
+                    "pose": {"origin_m": [tr.x, tr.y, tr.z],
+                             "optical_to_stage": [list(row) for row in matrix]}}
+
+        result = transform(got)
+        rot = got.transform.rotation
+        return {"parent": result["parent"], "child": result["child"], "stamp_ns": result["stamp_ns"],
+                **result["pose"], "quaternion_xyzw": [rot.x, rot.y, rot.z, rot.w],
+                "requested_stamp_ns": source_stamp, "published": transform(msg)}
 
     try:
+        if sealed_lock is not None:
+            from isaacsim.core.simulation_manager import SimulationManager
+            from isaacsim.core.simulation_manager.impl import acquire_simulation_manager_interface
+
+            native_manager = acquire_simulation_manager_interface()
+
+            def snapshot():
+                clock = probe.snapshot()
+                events, invalid = witness.counters()
+                return {"clock": clock, "monotonic_ns": time.monotonic_ns(),
+                        "native_count": events, "invalid_count": invalid,
+                        "world_count": clock.get("physics_step_index"),
+                        "manager_count": SimulationManager.get_num_physics_steps(),
+                        "native_time_s": SimulationManager.get_simulation_time(),
+                        "native_monotonic_s": native_manager.get_simulation_time_monotonic(),
+                        "playing": timeline.is_playing(), "auto_update": timeline.is_auto_updating()}
+
+            def resume():
+                timeline.play()
+                timeline.commit()
+
+            with phase(OUTPUT, "sealed_geometry"):
+                return capture_sealed(
+                    OUTPUT, SPEC, sealed_lock, lock_sha, probe=probe, snapshot=snapshot,
+                    resume=resume, step=lambda: world.step(render=False), native_event=witness.latest,
+                    render_pair=render_pair, resolve_time=timestamp, store_frame=store_frame,
+                    query_tf=query_tf, render_product=product)
         with phase(OUTPUT, "clock_epoch"):
             clock_step()
             epoch = clock_messages[-1]
@@ -278,7 +346,9 @@ def capture(app):
                     # the independently checked integer clock cadence.
                     if native_s != struct.unpack("<f", struct.pack("<f", clock_messages[-1] / NS))[0]:
                         raise RuntimeError("native writer reference does not resolve to the witnessed clock stamp")
-                    tf(OUTPUT / name, measured, clock_messages[-1])
+                    transform = query_tf(measured, clock_messages[-1])
+                    del transform["requested_stamp_ns"], transform["published"]
+                    write_json(OUTPUT / name / "tf.json", transform)
                 current = clock_messages[-1]
                 if current != expected_ns:
                     append_record(OUTPUT / "clock-checks.jsonl",
@@ -290,18 +360,41 @@ def capture(app):
             write_json(OUTPUT / "clock.json", {"source": "IsaacReadSimulationTime:/clock", "epoch_ns": epoch,
                        "period_ns": SPEC["tick_period_ns"], "samples_ns": samples})
     finally:
+        if tf_node is not node:
+            tf_node.destroy_node()
         node.destroy_node()
         rclpy.shutdown()
 
     checkpoint(OUTPUT, "sequence", "captured", sha256=raw_hashes(OUTPUT))
 
 
-if __name__ == "__main__":
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sealed-lock", type=Path, help="independently pinned frozen capture lock")
+    parser.add_argument("--lock-sha256")
+    args = parser.parse_args()
+    if (args.sealed_lock is None) != (args.lock_sha256 is None):
+        parser.error("--sealed-lock and --lock-sha256 must be supplied together")
+    if args.sealed_lock is not None:
+        from capture_sealed_r4 import receipt
+
+        kind, _ = receipt.read_lock(args.sealed_lock, args.lock_sha256, SPEC)
+        receipt.require(kind == "isaac_capture", "sealed capture requires an Isaac lock")
+        lock = receipt.read_json(args.sealed_lock)
+        receipt.require(receipt.digest((INPUT / "fixture.json").read_bytes()) == lock["fixture_sha256"],
+                        "capture lock did not pin the active fixture")
+        for role, path in (("stage", INPUT / "stage.usda"), ("exporter", Path(__file__))):
+            receipt.require((args.sealed_lock.parent / lock["files"][role]["path"]).resolve() == path.resolve(),
+                            f"capture lock did not pin the active {role}")
     with phase(OUTPUT, "isaac_startup"):
         from isaacsim import SimulationApp
         app = SimulationApp({"headless": True, "renderer": "RaytracedLighting"})
     try:
-        capture(app)
+        capture(app, sealed_lock=args.sealed_lock, lock_sha=args.lock_sha256)
     finally:
         with phase(OUTPUT, "shutdown"):
             app.close()
+
+
+if __name__ == "__main__":
+    main()

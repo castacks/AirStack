@@ -11,6 +11,7 @@ import tempfile
 import time
 from types import SimpleNamespace as Namespace
 import unittest
+from unittest.mock import patch
 
 from capture_one_r3 import attach_writers
 from readiness import DEPTH, INSTANCE, MAX_ATTEMPTS, UNVERIFIED, acquire, writer_packet
@@ -102,6 +103,13 @@ class AcquisitionTests(unittest.TestCase):
         self.assertEqual(frame.association["instance_reference"], [9, 60])
         self.assertEqual(frame.association["rendering_time_s"], .15)
         self.assertEqual(self.calls, 1)
+        self.assertIsNone(depth.received_at_ns)
+        self.assertIsNone(ids.received_at_ns)
+        depth, ids = attach_writers(rep, "/Render/R3", record_receipt_time=True)
+        with patch("capture_one_r3.time.monotonic_ns", side_effect=(101, 102)):
+            depth.write(payload(DEPTH))
+            ids.write(payload(INSTANCE))
+        self.assertEqual((depth.received_at_ns, ids.received_at_ns), (101, 102))
 
     def test_delayed_instances(self):
         result = self.run_acquire([packets(7, None), packets(8, None), packets()])
