@@ -1,0 +1,298 @@
+{
+  "image_provisioning": "PENDING",
+  "iteration": "R4",
+  "local_scene_file_present": false,
+  "milestone": "M11",
+  "networks": {
+    "airstack_network": {
+      "driver": "bridge",
+      "driver_opts": {
+        "com.docker.network.bridge.gateway_mode_ipv4": "isolated"
+      },
+      "enable_ipv6": false,
+      "internal": true,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.31.0.0/24"
+          }
+        ],
+        "driver": "default"
+      },
+      "name": "ore-ms-m11-sim_airstack_network"
+    }
+  },
+  "phase": "IV",
+  "profiles": [
+    "desktop",
+    "isaac-sim-livestream"
+  ],
+  "project": "ore-ms-m11-sim",
+  "result": "PASS",
+  "runtime_isolation": "UNVERIFIED",
+  "scope": "static_compose",
+  "services": {
+    "gcs": {
+      "build": null,
+      "cap_add": [],
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "sleep",
+        "infinity"
+      ],
+      "depends_on": {},
+      "devices": [],
+      "entrypoint": [],
+      "environment": {},
+      "gpu_requests": [],
+      "image": {
+        "approved_config_id": null,
+        "immutable": false,
+        "local_config_id": null,
+        "local_platform": null,
+        "reference": "airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_gcs"
+      },
+      "ipc": "private",
+      "mounts": [],
+      "network_mode": "none",
+      "networks": {},
+      "pid": null,
+      "platform": "linux/amd64",
+      "ports": [],
+      "privileged": false,
+      "profiles": [
+        "desktop",
+        "desktop_split"
+      ],
+      "pull_policy": "never",
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    },
+    "isaac-sim-livestream": {
+      "build": null,
+      "cap_add": [],
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "bash",
+        "-c",
+        " tmux new -d -s isaac; tmux send-keys -t isaac 'PYTHONPATH=\"$$ISAAC_SIM_PYTHONPATH\" /isaac-sim/python.sh /isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py --ext-folder ~/.local/share/ov/data/documents/Kit/shared/exts --/app/livestream/enabled=true' ENTER; sleep infinity"
+      ],
+      "depends_on": {},
+      "devices": [],
+      "entrypoint": [],
+      "environment": {
+        "AUTOLAUNCH": "true",
+        "DISPLAY": "",
+        "FLEET_CONFIG_FILE": "",
+        "ISAAC_SIM_LIVESTREAM": "true",
+        "ISAAC_SIM_SCENE": "/ore-ms-assets/scene.usd",
+        "ISAAC_SIM_STAGE_SCALE": "1",
+        "ISAAC_SIM_USE_STANDALONE": "true",
+        "NUM_ROBOTS": "1",
+        "PLAY_SIM_ON_START": "false",
+        "ROS_AUTOMATIC_DISCOVERY_RANGE": "SUBNET",
+        "ROS_DOMAIN_ID": "1",
+        "ROS_LOCALHOST_ONLY": "0",
+        "ROS_STATIC_PEERS": ""
+      },
+      "gpu_requests": [
+        {
+          "capabilities": [
+            "gpu"
+          ],
+          "count": 1,
+          "driver": "nvidia"
+        }
+      ],
+      "image": {
+        "approved_config_id": "sha256:b45a696338c10c984487b9b91a215b20c579afabc1f00a216dc43dacfb76bacd",
+        "immutable": true,
+        "local_config_id": null,
+        "local_platform": null,
+        "reference": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697"
+      },
+      "ipc": "private",
+      "mounts": [
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/simulation/isaac-sim/launch_scripts",
+          "target": "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts",
+          "type": "bind"
+        },
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator",
+          "target": "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts/pegasus.simulator",
+          "type": "bind"
+        },
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/simulation/isaac-sim/docker/user.config.json",
+          "target": "/isaac-sim/.local/share/ov/data/Kit/Isaac-Sim Full/5.1/user.config.json",
+          "type": "bind"
+        },
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/simulation/isaac-sim/docker/.bashrc",
+          "target": "/isaac-sim/.bashrc",
+          "type": "bind"
+        },
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/common/.tmux.conf",
+          "target": "/isaac-sim/.tmux.conf",
+          "type": "bind"
+        },
+        {
+          "bind": {
+            "create_host_path": false
+          },
+          "read_only": true,
+          "source": "/root/ore-ms-sim-assets",
+          "target": "/ore-ms-assets",
+          "type": "bind"
+        }
+      ],
+      "network_mode": null,
+      "networks": {
+        "airstack_network": {
+          "ipv4_address": "172.31.0.200"
+        }
+      },
+      "pid": null,
+      "platform": "linux/amd64",
+      "ports": [],
+      "privileged": false,
+      "profiles": [
+        "isaac-sim-livestream"
+      ],
+      "pull_policy": "never",
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    },
+    "robot-desktop": {
+      "build": null,
+      "cap_add": [],
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "bash",
+        "-ec",
+        "Xvfb :99 -screen 0 1280x720x24 -nolisten tcp +extension GLX -noreset &\nfor i in {1..50}; do\n  if [ -S /tmp/.X11-unix/X99 ]; then\n    exec bash --rcfile /root/.bashrc -ic 'autolaunch desktop_bringup robot.launch.xml'\n  fi\n  sleep 0.1\ndone\nexit 1\n"
+      ],
+      "depends_on": {},
+      "devices": [],
+      "entrypoint": [],
+      "environment": {
+        "AIRSTACK_STACK_DIR": "/root/AirStack/stacks/full_default",
+        "AIRSTACK_STACK_ENTRY": "stack",
+        "AUTOLAUNCH": "true",
+        "DISPLAY": ":99",
+        "FCU_URL": "udp://172.31.0.201:14541@172.31.0.200:14581",
+        "FLEET_CONFIG_FILE": "",
+        "RECORD_BAGS": "false",
+        "ROBOT_NAME": "robot_1",
+        "ROS_AUTOMATIC_DISCOVERY_RANGE": "SUBNET",
+        "ROS_DOMAIN_ID": "1",
+        "ROS_LOCALHOST_ONLY": "0",
+        "ROS_STATIC_PEERS": "",
+        "SIM_IP": "172.31.0.200",
+        "TGT_SYSTEM": "2"
+      },
+      "gpu_requests": [
+        {
+          "capabilities": [
+            "gpu"
+          ],
+          "count": 1,
+          "driver": "nvidia"
+        }
+      ],
+      "image": {
+        "approved_config_id": null,
+        "immutable": false,
+        "local_config_id": null,
+        "local_platform": null,
+        "reference": "airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev"
+      },
+      "ipc": "private",
+      "mounts": [
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/robot/docker/.bashrc",
+          "target": "/root/.bashrc",
+          "type": "bind"
+        },
+        {
+          "bind": {},
+          "source": "/root/AirStack/robot/ros_ws",
+          "target": "/root/AirStack/robot/ros_ws",
+          "type": "bind"
+        },
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/common/ros_packages",
+          "target": "/root/AirStack/robot/ros_ws/src/common",
+          "type": "bind"
+        },
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/common/fastdds.xml",
+          "target": "/root/AirStack/robot/ros_ws/src/fastdds.xml",
+          "type": "bind"
+        },
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/stacks",
+          "target": "/root/AirStack/stacks",
+          "type": "bind"
+        },
+        {
+          "bind": {},
+          "read_only": true,
+          "source": "/root/AirStack/config",
+          "target": "/root/AirStack/config",
+          "type": "bind"
+        }
+      ],
+      "network_mode": null,
+      "networks": {
+        "airstack_network": {
+          "ipv4_address": "172.31.0.201"
+        }
+      },
+      "pid": null,
+      "platform": "linux/amd64",
+      "ports": [],
+      "privileged": false,
+      "profiles": [
+        "desktop"
+      ],
+      "pull_policy": "never",
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    }
+  },
+  "starting_commit": "395a6d8b6850d787c10b29af727b129bd9f80d96",
+  "startup_recommendation": "NO-GO",
+  "task_ids": [
+    "INT-17"
+  ]
+}
