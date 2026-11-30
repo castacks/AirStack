@@ -1,0 +1,33 @@
+{
+  "milestone": "M11",
+  "phase": "IV",
+  "iteration": "R4",
+  "task_ids": [
+    "INT-17"
+  ],
+  "starting_commit": "c78b2677f70290e91dd5315d7146f5154dd7b4f8",
+  "result": "INCONCLUSIVE",
+  "preflight": {
+    "first_blocker": "PINNED_IMAGE_NOT_CACHED",
+    "image": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697",
+    "expected_config_id": "sha256:b45a696338c10c984487b9b91a215b20c579afabc1f00a216dc43dacfb76bacd",
+    "image_inspect_exit_code": 1,
+    "image_inspect_error": "Error response from daemon: No such image: airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697"
+  },
+  "diagnostic_launches": 0,
+  "measurement_tick_bounds": [
+    10,
+    30
+  ],
+  "required_epoch_count": 21,
+  "required_adjacent_difference_ns": 100000000,
+  "required_endpoint_difference_ns": 2000000000,
+  "observed_epochs_ns": [],
+  "first_scientific_failure": null,
+  "acquisition_sha256": {},
+  "input_sha256": {
+    "explicit_clock_r4.py": "e71b9cfe085bfe74672975b9e3062661cfdfd4e6b0c407ec34bdb30fdba93f28",
+    "physics_witness_r4.py": "d3decd097b1477bc19521badffef52efe4389aad4259d618aa1f16bb6d1e4f5e",
+    "clock-cadence-qualification.json": "5f649f0d3f49b2bf94d38045a8c1dd11899e0c4de7bcb4033020e6321513b5ce"
+  }
+}
