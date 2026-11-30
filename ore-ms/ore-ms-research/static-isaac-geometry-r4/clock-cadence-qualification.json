@@ -5,25 +5,14 @@
   "task_ids": [
     "INT-17"
   ],
-  "starting_commit": "23da5f9f64c462156f2964030deaab4116fcb61c",
-  "result": "INCONCLUSIVE",
-  "readiness": {
-    "first_blocker": "PINNED_IMAGE_NOT_CACHED",
-    "workspace_hostname": "22d9bef5897a454c-55de3a8a733b4df1",
-    "docker_context": "default",
-    "image": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697",
-    "expected_config_id": "sha256:b45a696338c10c984487b9b91a215b20c579afabc1f00a216dc43dacfb76bacd",
-    "image_inspect_error": "No such image",
-    "host_gpu_query": "PASS",
-    "local_scratch_writable": true,
-    "host_timeout_present": true,
-    "container_count": 0,
-    "submitted_workflow_environment_verified": false,
-    "stopped_container_isolation": "INCONCLUSIVE",
-    "ros_isolation": "INCONCLUSIVE",
-    "shutdown_controls": "INCONCLUSIVE"
-  },
-  "diagnostic_launches": 0,
+  "starting_commit": "55ab8c9785c8d18905a8ab7648aebab55f2fe718",
+  "result": "PASS",
+  "live_result": "INCONCLUSIVE",
+  "live_diagnostic_launches": 0,
+  "warmup_tick_bounds": [
+    1,
+    9
+  ],
   "measurement_tick_bounds": [
     10,
     30
@@ -31,6 +20,32 @@
   "required_epoch_count": 21,
   "required_adjacent_difference_ns": 100000000,
   "required_endpoint_difference_ns": 2000000000,
-  "observed_epochs_ns": [],
-  "first_scientific_failure": null
+  "synthetic_valid": {
+    "result": "PASS",
+    "measurement_epochs": 21,
+    "raw_callbacks": 89
+  },
+  "synthetic_historical_gap": {
+    "result": "FAIL",
+    "first_failed_gate": "cadence",
+    "tick": 11,
+    "stamps_ns": [
+      400000005,
+      500000007
+    ],
+    "measured_difference_ns": 100000002
+  },
+  "cpu_tests": {
+    "result": "PASS",
+    "r4": 56,
+    "frozen_receipt": 7,
+    "r3": 36,
+    "r2": 10
+  },
+  "frozen_m05_m08_package_and_plan_hashes": "PASS",
+  "source_sha256": {
+    "explicit_clock_r4.py": "e71b9cfe085bfe74672975b9e3062661cfdfd4e6b0c407ec34bdb30fdba93f28",
+    "physics_witness_r4.py": "d3decd097b1477bc19521badffef52efe4389aad4259d618aa1f16bb6d1e4f5e",
+    "test_clock_cadence.py": "ed72175c6b085350215ba48b25cc9a124cc77ed2312493d820700c61aee48ab1"
+  }
 }

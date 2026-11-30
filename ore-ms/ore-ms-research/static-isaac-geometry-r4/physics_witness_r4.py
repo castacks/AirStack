@@ -18,6 +18,7 @@ class PostStepLog:
         self.lock = Lock()
         self.count = 0
         self.invalid_count = 0
+        self.last_event = None
         self.subscription = physx.subscribe_physics_on_step_events(
             self.record, pre_step=False, order=0)
         if self.subscription is None:
@@ -30,9 +31,10 @@ class PostStepLog:
             if not valid:
                 self.invalid_count += 1
             try:
-                append_record(self.output / "physics-post-steps.jsonl",
-                              {"sequence": self.count, "dt_s": dt if valid else repr(dt),
-                               "valid": valid, "monotonic_ns": time.monotonic_ns()})
+                event = {"sequence": self.count, "dt_s": dt if valid else repr(dt),
+                         "valid": valid, "monotonic_ns": time.monotonic_ns()}
+                append_record(self.output / "physics-post-steps.jsonl", event)
+                self.last_event = event
             except Exception:
                 self.invalid_count += 1
                 raise
@@ -40,6 +42,10 @@ class PostStepLog:
     def counters(self):
         with self.lock:
             return self.count, self.invalid_count
+
+    def latest(self):
+        with self.lock:
+            return None if self.last_event is None else self.last_event.copy()
 
 
 def count_delta(before, after, key):
