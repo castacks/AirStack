@@ -1,0 +1,37 @@
+{
+  "execution_allowed": false,
+  "publication_status": "EXTERNAL ACTION REQUIRED: immutable OSMO input URI/version and target read-access binding not assigned",
+  "target_definition": "airstack-live-replan-ore-proj-one-gpu",
+  "task": "workspace",
+  "allocated_workflow_uuid": null,
+  "local_payloads": [
+    {
+      "role": "exact SDK image archive",
+      "path": "/tmp/rrm-r43-delivery/robot-d3580be0.verified.docker.tar",
+      "sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1",
+      "bytes": 6064195584,
+      "config_digest": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+      "SDK_files_verified": 11
+    },
+    {
+      "role": "frozen source and materialized ROS install",
+      "path": "/tmp/rrm-r43-delivery/f00-workspace-cdb2591cc.tar.gz",
+      "sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05",
+      "bytes": 718388501,
+      "source_baseline": "cdb2591cc836d9b6599ab5ea96b388c191a0fc9e",
+      "regular_file_hashes_verified": 8865
+    }
+  ],
+  "R37_archive": {
+    "path": "RRM/evidence/F00-SIL-M02-R37/rrm-matched-r37-linux-x86_64.tar.gz",
+    "sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5"
+  },
+  "OSMO_input_URI": null,
+  "owner_action": "OSMO artifact/deployment owner publishes immutable payloads without launching a workflow; PD separately binds held target and lifecycle scope",
+  "notes": [
+    "Large local payloads intentionally outside Git, no upload performed",
+    "Restore source/ beneath new private /root/AirStack then materialized/robot/ros_ws/install over its install tree; never unpack into current R40",
+    "Source baseline archive excludes unrelated unstaged roadmap edit; R43 working additions supplied by review package",
+    "Full runtime qualification, physical-path exclusion and3s teardown remain live-only"
+  ]
+}

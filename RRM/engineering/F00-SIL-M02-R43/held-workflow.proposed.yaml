@@ -1,0 +1,42 @@
+# OFFLINE PROPOSAL ONLY; not released or submitted. SSH key and delivery input unresolved.
+version: 2
+workflow:
+  groups:
+  - name: airstack-live-replan
+    tasks:
+    - args:
+      - /usr/local/bin/entrypoint.sh
+      command:
+      - bash
+      credentials:
+        airlab-docker-login:
+          AIRLAB_REGISTRY_PASS: password
+          AIRLAB_REGISTRY_USER: username
+        airlab-nucleus:
+          OMNI_PASS: omni_pass
+          OMNI_SERVER: omni_server
+          OMNI_USER: omni_user
+      environment:
+        AIRSTACK_BRANCH: ore_proj
+        AIRSTACK_REPO_URL: https://github.com/castacks/AirStack.git
+        AUTOLAUNCH: 'false'
+        OSMO_AIRSTACK_UP: 'false'
+        ISAAC_SIM_LIVESTREAM: 'true'
+        NUM_ROBOTS: '1'
+        SSH_PUB_KEY: null  # CLI-masked; operator binding not included
+      image: airlab-docker.andrew.cmu.edu/airstack/airstack-osmo-workspace:ore-proj-epoch-numpy126-1@sha256:a301f275a69cf74d837f41c17aa7ee7b515ab564a464467880422b3598f56965
+      lead: true
+      name: workspace
+      privileged: true
+      resource: workspace-gpu
+  name: airstack-live-replan-ore-proj-one-gpu
+  resources:
+    workspace-gpu:
+      cpu: 10
+      gpu: 1
+      memory: 48Gi
+      platform: rtxpro5000
+      storage: 500Gi
+  timeout:
+    exec_timeout: 1d
+    queue_timeout: null

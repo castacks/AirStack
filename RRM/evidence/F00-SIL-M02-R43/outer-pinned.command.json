@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "docker",
+    "buildx",
+    "imagetools",
+    "inspect",
+    "--format",
+    "{{json .Image}}",
+    "airlab-docker.andrew.cmu.edu/airstack/airstack-osmo-workspace@sha256:a301f275a69cf74d837f41c17aa7ee7b515ab564a464467880422b3598f56965"
+  ],
+  "started_utc": "2026-11-30T00:52:52.004792+00:00",
+  "finished_utc": "2026-11-30T00:52:52.407343+00:00",
+  "exit_code": 0,
+  "scope": "Read-only registry image-config query; no pull, upload, secret output or lifecycle operation"
+}

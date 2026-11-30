@@ -1,0 +1,29 @@
+{
+  "archive_path": "/tmp/rrm-r43-delivery/f00-workspace-cdb2591cc.tar.gz",
+  "archive_sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05",
+  "archive_bytes": 718388501,
+  "entries": 8871,
+  "source_baseline": "cdb2591cc836d9b6599ab5ea96b388c191a0fc9e",
+  "submodules": [
+    {
+      "path": "common/ros_packages/gui/rviz/rviz_polygon_selection_tool",
+      "revision": "018c74644f1c1b96dde48b4bf118c3bcf0d70877"
+    },
+    {
+      "path": "robot/ros_ws/src/global/world_models/vdb_mapping",
+      "revision": "07cfb7b8e433cb31b339baae7380c0f990f65814"
+    },
+    {
+      "path": "robot/ros_ws/src/global/world_models/vdb_mapping_ros2",
+      "revision": "2d6d171c186cfbef8dbe8d17416e4f9618511db6"
+    },
+    {
+      "path": "simulation/isaac-sim/extensions/PegasusSimulator",
+      "revision": "19c970b3e625d20866f23aa6d97e7920c58f4732"
+    }
+  ],
+  "duration_monotonic_s": 21.340820784913376,
+  "scope": "Offline committed source plus materialized install, read-only originals; not uploaded, extracted into live target or run",
+  "complete_full_runtime_qualification": false,
+  "regular_file_hashes_reverified": 8865
+}

@@ -1,0 +1,6 @@
+{
+  "reference": "airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev",
+  "exit_code": 1,
+  "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "error": "ERROR: airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev: not found"
+}

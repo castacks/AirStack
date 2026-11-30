@@ -1,0 +1,42 @@
+{
+  "/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so": {
+    "sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+    "bytes": 41140792,
+    "source_process_role": "native"
+  },
+  "/root/AirStack/robot/ros_ws/install/airstack_msgs/lib/libairstack_msgs__rosidl_typesupport_fastrtps_cpp.so": {
+    "sha256": "85882b96dc9db4ce216a41c2b2fbfbb0232f2078023e959df9717794bd6e705e",
+    "bytes": 631440,
+    "source_process_role": "native"
+  },
+  "/root/AirStack/robot/ros_ws/install/mav_msgs/lib/libmav_msgs__rosidl_typesupport_introspection_cpp.so": {
+    "sha256": "2049688c09c250f39699fd52f7936468836e04f556d1216d21359ce40ffdc135",
+    "bytes": 86704,
+    "source_process_role": "native"
+  },
+  "/root/AirStack/robot/ros_ws/install/mav_msgs/lib/libmav_msgs__rosidl_typesupport_fastrtps_cpp.so": {
+    "sha256": "05695a6813d38cbc8c23988ffd5e2c28f84337aa128e742234c5ee50ce7d5c7f",
+    "bytes": 122112,
+    "source_process_role": "native"
+  },
+  "/root/AirStack/robot/ros_ws/install/airstack_msgs/lib/libairstack_msgs__rosidl_generator_c.so": {
+    "sha256": "8899ba2212dcb41231916ffded6d1bf8513a5fce21fdfc094cf60013a08039b8",
+    "bytes": 299384,
+    "source_process_role": "native"
+  },
+  "/root/AirStack/robot/ros_ws/install/mav_msgs/lib/libmav_msgs__rosidl_generator_c.so": {
+    "sha256": "f550bfa7489347b1a5d569da93cf29776f492afa107ad337d6121b08d1ac07d4",
+    "bytes": 108104,
+    "source_process_role": "native"
+  },
+  "/root/AirStack/robot/ros_ws/install/airstack_msgs/lib/libairstack_msgs__rosidl_typesupport_cpp.so": {
+    "sha256": "21e3437b24cf1ae9af17e08eea1485ce39e56c69d424096f5306b163424db359",
+    "bytes": 297672,
+    "source_process_role": "native"
+  },
+  "/root/AirStack/robot/ros_ws/install/mav_msgs/lib/libmav_msgs__rosidl_typesupport_cpp.so": {
+    "sha256": "86bb71c31b750f158a4cb2e0a23089b6b04516866ab958facfa9996f9d263cae",
+    "bytes": 39144,
+    "source_process_role": "native"
+  }
+}

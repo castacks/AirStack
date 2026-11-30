@@ -1,0 +1,5 @@
+# OFFLINE PROPOSAL ONLY. Requires verified docker image load into NEW isolated daemon.
+services:
+  robot-desktop:
+    image: sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f
+    pull_policy: never

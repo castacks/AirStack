@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "docker",
+    "compose",
+    "-f",
+    "RRM/engineering/F00-SIL-M02-R43/robot-image.proposed.override.yaml",
+    "config",
+    "--format",
+    "json"
+  ],
+  "started_utc": "2026-11-30T01:03:21.076604+00:00",
+  "finished_utc": "2026-11-30T01:03:21.149724+00:00",
+  "exit_code": 0,
+  "scope": "Offline Compose config parser only, no Docker lifecycle or image load"
+}

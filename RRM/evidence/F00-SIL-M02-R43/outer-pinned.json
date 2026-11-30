@@ -1,0 +1,30 @@
+{
+  "reference": "airlab-docker.andrew.cmu.edu/airstack/airstack-osmo-workspace@sha256:a301f275a69cf74d837f41c17aa7ee7b515ab564a464467880422b3598f56965",
+  "exit_code": 0,
+  "raw_stdout_sha256": "a95a56c5c53d6ba672c6201b85725d1fb161afb7e8d61d375b08869c9f421ee4",
+  "architecture": "amd64",
+  "os": "linux",
+  "rootfs": {
+    "type": "layers",
+    "diff_ids": [
+      "sha256:d81fb2a7c6ee3be05fdefaa7fd223be219c1ab172083ec1b994c3ecda33ac0a8",
+      "sha256:f65994dfcbf9047e729a094382d727f8d8bd05b019160fa3acd7f81043c2f28d",
+      "sha256:d7e7f5d65dea27e4fbc0fc7eaaffd490835ab4e2fc4b1af838d2dcf69f430c00",
+      "sha256:2876ae26501c930266b1491c928ca1132918c9ac38a92421ca61e6cde0352d75",
+      "sha256:41f3cdce29c44e5cfb592807bf901bac924bdac6cade0d8ac9adcd49ffb9a303",
+      "sha256:208240c536784faafb1f4448ba55ee9e1718aaa77105c121a1b3ea70ebaf3ce9",
+      "sha256:167692b26b5285d2541213561042464942dd6bcabab03d336c5f3a1161afc98e",
+      "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+    ]
+  },
+  "ros_environment": [],
+  "config_fields_present": [
+    "architecture",
+    "config",
+    "created",
+    "history",
+    "os",
+    "rootfs"
+  ]
+}

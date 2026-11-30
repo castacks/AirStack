@@ -1,0 +1,47 @@
+from pathlib import Path
+import tarfile,subprocess,io,gzip,json,hashlib,os,time,datetime
+root=Path('/root/AirStack');out=Path('/tmp/rrm-r43-delivery/f00-workspace-cdb2591cc.tar.gz');ev=root/'RRM/evidence/F00-SIL-M02-R43';start=time.monotonic();manifest={};submods=[];dest=out.with_suffix('.partial');count=0
+base=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+def bound():
+ if time.monotonic()-start>90 or dest.stat().st_size>1024**3:raise RuntimeError('Offline workspace90s/1GiB bound')
+with dest.open('wb') as raw:
+ with gzip.GzipFile(fileobj=raw,mode='wb',mtime=0,compresslevel=1) as zipped:
+  with tarfile.open(fileobj=zipped,mode='w') as archive:
+   def add(name,data,mode=0o644,kind=tarfile.REGTYPE,link=''):
+    global count
+    i=tarfile.TarInfo(name);i.mtime=0;i.mode=mode;i.type=kind;i.linkname=link
+    if kind==tarfile.REGTYPE:i.size=len(data);archive.addfile(i,io.BytesIO(data));manifest[name]={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'mode':mode}
+    else:archive.addfile(i);manifest[name]={'symlink':link,'mode':mode}
+    count+=1
+    if count%100==0:bound()
+   def source(repo,prefix,revision):
+    # Use committed bytes only; excludes unrelated roadmap edit and untracked secrets.
+    data=subprocess.check_output(['git','archive','--format=tar',revision],cwd=repo,timeout=20)
+    with tarfile.open(fileobj=io.BytesIO(data),mode='r:') as tf:
+     for m in tf:
+      if m.isfile():add('source/'+prefix+m.name,tf.extractfile(m).read(),m.mode)
+      elif m.issym():add('source/'+prefix+m.name,b'',m.mode,m.type,m.linkname)
+   source(root,'',base)
+   for line in subprocess.check_output(['git','submodule','status','--recursive'],cwd=root,text=True).splitlines():
+    fields=line.strip().split();revision,path=fields[:2];assert len(revision)==40 and Path(root/path).is_dir();submods.append({'path':path,'revision':revision});source(root/path,path+'/',revision)
+   # Install tree intentionally dereferenced into private deliverable paths; no build symlink dependency.
+   for directory,dirs,names in os.walk(root/'robot/ros_ws/install',followlinks=True):
+    for name in names:
+     f=Path(directory)/name
+     if f.is_file():add('materialized/'+str(f.relative_to(root)),f.read_bytes(),f.stat().st_mode&0o777)
+   metadata={'recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_baseline':base,'submodules':submods,'source':'Exact committed git archive and pinned submodule archives; unstaged roadmap not included','install':'Read-only current install tree materialized to regular files; no runtime files modified','credential_scope':'No untracked omni_pass.env, private full environment, SSH key or .git credential/config included','files':manifest.copy()}
+   add('WORKSPACE_MANIFEST.json',(json.dumps(metadata,indent=2)+'\n').encode())
+bound();dest.rename(out)
+h=hashlib.sha256()
+with out.open('rb') as f:
+ for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+result={'archive_path':str(out),'archive_sha256':h.hexdigest(),'archive_bytes':out.stat().st_size,'entries':count,'source_baseline':base,'submodules':submods,'duration_monotonic_s':time.monotonic()-start,'scope':'Offline committed source plus materialized install, read-only originals; not uploaded, extracted into live target or run','complete_full_runtime_qualification':False}
+(ev/'frozen-workspace.json').write_text(json.dumps(result,indent=2)+'\n')
+with tarfile.open(out,'r:gz') as tf:
+ mf=json.loads(tf.extractfile('WORKSPACE_MANIFEST.json').read());checked=0
+ for name,meta in mf['files'].items():
+  member=tf.getmember(name)
+  if 'sha256' in meta:
+   assert hashlib.sha256(tf.extractfile(member).read()).hexdigest()==meta['sha256'];checked+=1
+  else:assert member.issym() and member.linkname==meta['symlink']
+result['regular_file_hashes_reverified']=checked;(ev/'frozen-workspace.json').write_text(json.dumps(result,indent=2)+'\n');(out.with_suffix(out.suffix+'.sha256')).write_text(h.hexdigest()+'  '+out.name+'\n');print(json.dumps(result))

@@ -1,0 +1,25 @@
+{
+  "scope": "Read-only actual desktop launch argv, no environment or graph sampling",
+  "processes": [
+    {
+      "host_pid": 70815,
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/ros/jazzy/bin/ros2",
+        "launch",
+        "desktop_bringup",
+        "gcs.launch.xml"
+      ]
+    },
+    {
+      "host_pid": 72398,
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/ros/jazzy/bin/ros2",
+        "launch",
+        "desktop_bringup",
+        "robot.launch.xml"
+      ]
+    }
+  ]
+}

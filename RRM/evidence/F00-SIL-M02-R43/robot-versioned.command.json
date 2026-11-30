@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "docker",
+    "buildx",
+    "imagetools",
+    "inspect",
+    "--format",
+    "{{json .Image}}",
+    "airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev"
+  ],
+  "started_utc": "2026-11-30T00:52:52.006490+00:00",
+  "finished_utc": "2026-11-30T00:52:52.268066+00:00",
+  "exit_code": 1,
+  "scope": "Read-only registry image-config query; no pull, upload, secret output or lifecycle operation"
+}

@@ -1,0 +1,21 @@
+{
+  "pd_release": false,
+  "isolated_preflight": false,
+  "workflow_definition_name": "airstack-live-replan-ore-proj-one-gpu",
+  "task": "workspace",
+  "workflow_uuid": null,
+  "daemon_id": null,
+  "robot_id": null,
+  "robot_hostname": null,
+  "owner": "TO_BE_BOUND_BY_PD_DEPLOYMENT_OWNER",
+  "original_executable_sha256": {
+    "server": "f9169b41f3759561205ca3443f9defbe5ee55203cc2e2aa71968e4f3e5c52c94",
+    "native": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab"
+  },
+  "original_plugin_sha256": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+  "image_delivery_uri": null,
+  "image_archive_sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1",
+  "workspace_delivery_uri": null,
+  "scope": "Non-authorizing offline template. False/null fields must not be replaced by guesses. Actual operator release and measured live isolation are required; this file is not proof.",
+  "workspace_archive_sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05"
+}

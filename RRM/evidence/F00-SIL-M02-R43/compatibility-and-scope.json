@@ -1,0 +1,24 @@
+{
+  "current_protected_runtime_SDK_hash_checks": {
+    "/opt/ros/jazzy/lib/librcl.so": true,
+    "/opt/ros/jazzy/lib/librclcpp.so": true,
+    "/opt/ros/jazzy/lib/librmw_fastrtps_cpp.so": true,
+    "/opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so": true,
+    "/opt/ros/jazzy/lib/libfastrtps.so.2.14.7": true,
+    "/opt/ros/jazzy/lib/libtracetools.so": true,
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": true,
+    "/opt/ros/jazzy/include/rmw_fastrtps_shared_cpp/rmw_fastrtps_shared_cpp/custom_client_info.hpp": true,
+    "/opt/ros/jazzy/include/rclcpp/rclcpp/client.hpp": true,
+    "/opt/ros/jazzy/include/rclcpp/rclcpp/any_service_callback.hpp": true,
+    "/opt/ros/jazzy/include/rmw/rmw/types.h": true
+  },
+  "current_sdk_matches": true,
+  "immutable_robot_image_SDK_content_independently_verified": true,
+  "reason": "Retained export atomic output independently verified offline:54blob digests,26ordered layers/config and11SDK file hashes match; selected SDK whiteout audit passes. No image load or live target qualification.",
+  "installed_launch_source_sha256": {
+    "/opt/ros/jazzy/lib/python3.12/site-packages/launch/descriptions/executable.py": "b1850f46244e131c4201ebdc58ea01ff926a82bf63fdf6b3f7f961a3b655334b",
+    "/opt/ros/jazzy/lib/python3.12/site-packages/ros2launch/command/launch.py": "2d3aacab0eb1495334fb1fda631ef0bef92084251ded88a6f7a307498d966755"
+  },
+  "R37_archive_sha256": "151ca3e8665d7cba0597d95a6fe3dd698cafc45a9f1c269c6b1992cae599b0b5",
+  "R43_native_or_MAVROS_binary_changes": 0
+}

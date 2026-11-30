@@ -1,0 +1,12 @@
+{
+  "file": "RRM/evidence/F00-SIL-M02-R43/rrm-r43-release-review.tar.gz",
+  "sha256": "c8b87fcc072a46088aa6c40929bb3d7bfca199b40b265e6761dcb45a9c7b4113",
+  "bytes": 12673029,
+  "checksummed_files": 75,
+  "inner_checksums_verified": true,
+  "verdict": "BLOCKED \u2014 EXTERNAL ACTION REQUIRED",
+  "execution_allowed": false,
+  "large_local_payloads": "Not embedded; exact SDK image and frozen workspace pinned by included DELIVERY_MANIFEST.json, not yet remotely published",
+  "R37_artifacts": "Exact unchanged archive included",
+  "original_baseline_subset": "22-file actual restoration archive included; not full image/workspace or runtime restoration"
+}

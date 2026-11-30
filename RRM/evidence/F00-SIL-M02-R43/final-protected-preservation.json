@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-11-30T01:08:07.976261+00:00",
+  "components": [
+    {
+      "role": "native",
+      "host_pid": 140653,
+      "start_ticks": "157275800",
+      "checks": {
+        "start_identity": true,
+        "executable": true,
+        "all_configurations": true,
+        "no_matched_mapping": true,
+        "original_plugin": true
+      }
+    },
+    {
+      "role": "MAVROS",
+      "host_pid": 133553,
+      "start_ticks": "157009300",
+      "checks": {
+        "start_identity": true,
+        "executable": true,
+        "all_configurations": true,
+        "no_matched_mapping": true
+      }
+    }
+  ],
+  "roadmap_sha256": "bb08dbe25fb2fa9c597b8b844c836d79714389ff29df4d6aab0ca684955be2ac",
+  "no_readiness_or_stationarity_claim": true,
+  "final_identity_recheck_utc": "2026-11-30T02:02:58.214175+00:00"
+}

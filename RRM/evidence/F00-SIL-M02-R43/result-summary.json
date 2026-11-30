@@ -1,0 +1,26 @@
+{
+  "verdict": "BLOCKED \u2014 EXTERNAL ACTION REQUIRED",
+  "proposed_definition_name": "airstack-live-replan-ore-proj-one-gpu",
+  "task": "workspace",
+  "proposed_configuration": "RRM/engineering/F00-SIL-M02-R43/held-workflow.proposed.yaml",
+  "assigned_target_uuid": null,
+  "execution_allowed": false,
+  "image_delivery": "Exact image and frozen source/materialized-install payloads prepared and verified locally; remote immutable input publication/access remains external",
+  "external_action_owner": "OSMO artifact/deployment owner with AirStack workspace/build custodian, then PD",
+  "offline_tests_passed": 33,
+  "live_lifecycle_verified": false,
+  "workflow_creations": 0,
+  "hold_releases": 0,
+  "MAVROS_signals": 0,
+  "instrumentation_activations": 0,
+  "matched_episodes": 0,
+  "requirement_counts": {
+    "INCOMPLETE/BLOCKED": 28,
+    "EXCLUDED": 1
+  },
+  "preserved_requirement_rows": 29,
+  "current_R40_readiness": "NOT_RESAMPLED",
+  "roadmap_preserved": true,
+  "local_verified_image_sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1",
+  "local_frozen_workspace_sha256": "61b69432debca28c732888daa37f9f9dbd74b68ceba241d725fcf69a3f8d4e05"
+}

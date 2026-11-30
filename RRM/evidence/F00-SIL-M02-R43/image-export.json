@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "image",
+    "save",
+    "--output",
+    "/tmp/rrm-r43-delivery/robot-d3580be0.docker.tar",
+    "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f"
+  ],
+  "started_utc": "2026-11-30T00:58:48.399565+00:00",
+  "outcome": "FAILED",
+  "error": "Offline image export exceeded120s/8GiB bounds; CLI stopped, no runtime process signaled",
+  "partial_bytes": 0
+}

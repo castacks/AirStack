@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-11-30T01:08:07.897758+00:00",
+  "completed_archive_exists": false,
+  "export_client_pid_exists": false,
+  "export_driver_pid_exists": false,
+  "docker_info_exit_code": 0,
+  "daemon_id": "f833df17-2661-4dae-bbea-38b6be1550d0",
+  "scope": "Export CLI/driver exited; expected completed output absent, but a nonempty atomic temporary archive was retained. No data removed. Daemon responds to read-only info; no F00 signals/restarts. Offline archive completeness requires validation.",
+  "retained_client_temporary_files": [
+    {
+      "name": ".tmp-robot-d3580be0.docker.tar196620392",
+      "bytes": 6064195584
+    }
+  ],
+  "empty_temporary_files_removed": []
+}

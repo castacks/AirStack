@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-11-30T00:54:00.113474+00:00",
+  "host_monotonic_ns": 1577590677384741,
+  "hostname": "731047909eaa4a4c-9518aac32121470f",
+  "components": [
+    {
+      "role": "native",
+      "host_pid": 140653,
+      "start_ticks": "157275800",
+      "state": "S",
+      "identity_unchanged": true,
+      "executable_sha256": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+      "executable_unchanged": true,
+      "configs_unchanged": {
+        "/tmp/launch_params_z6me9qep": true
+      },
+      "matched_mapped": false
+    },
+    {
+      "role": "MAVROS",
+      "host_pid": 133553,
+      "start_ticks": "157009300",
+      "state": "S",
+      "identity_unchanged": true,
+      "executable_sha256": "f9169b41f3759561205ca3443f9defbe5ee55203cc2e2aa71968e4f3e5c52c94",
+      "executable_unchanged": true,
+      "configs_unchanged": {
+        "/tmp/launch_params_bevzwo0x": true,
+        "/tmp/launch_params_vfau0mn1": true,
+        "/tmp/launch_params_pnora6j3": true,
+        "/tmp/launch_params_90twv1xp": true,
+        "/tmp/launch_params_qnflib3_": true,
+        "/opt/ros/jazzy/share/mavros/launch/px4_pluginlists.yaml": true,
+        "/root/AirStack/robot/ros_ws/install/interface_bringup/share/interface_bringup/config/px4_config.yaml": true
+      },
+      "matched_mapped": false
+    },
+    {
+      "role": "IsaacPegasus",
+      "host_pid": 93582,
+      "start_ticks": "155896269",
+      "state": "R"
+    },
+    {
+      "role": "PX4SITL",
+      "host_pid": 94240,
+      "start_ticks": "155898464",
+      "state": "S"
+    }
+  ],
+  "scope": "Read-only identities and original hashes, no safety/readiness sampling or current stationary/continuous state claim"
+}

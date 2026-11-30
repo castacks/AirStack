@@ -1,0 +1,86 @@
+{
+  "recorded_utc": "2026-11-30T01:09:33.091573+00:00",
+  "source_atomic_temporary_path": "/tmp/rrm-r43-delivery/.tmp-robot-d3580be0.docker.tar196620392",
+  "image_config_digest": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+  "architecture": "amd64",
+  "os": "linux",
+  "archive_bytes": 6064195584,
+  "archive_sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1",
+  "all_blob_hashes_verified": true,
+  "blob_count": 54,
+  "layer_count": 26,
+  "layer_order_matches_config": true,
+  "zero_tar_tail": true,
+  "sdk_image_checks": {
+    "/opt/ros/jazzy/lib/librcl.so": {
+      "image_path": "opt/ros/jazzy/lib/librcl.so",
+      "expected_sha256": "3168c5fef0baad2fea0324cfe22c767264bde70e56537876b3b66d49ace8d98c",
+      "image_sha256": "3168c5fef0baad2fea0324cfe22c767264bde70e56537876b3b66d49ace8d98c",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/librclcpp.so": {
+      "image_path": "opt/ros/jazzy/lib/librclcpp.so",
+      "expected_sha256": "91e19c3e9901eeb94ee6ab4788b2cc60b1e95456b99ad6e582373761e173c923",
+      "image_sha256": "91e19c3e9901eeb94ee6ab4788b2cc60b1e95456b99ad6e582373761e173c923",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/librmw_fastrtps_cpp.so": {
+      "image_path": "opt/ros/jazzy/lib/librmw_fastrtps_cpp.so",
+      "expected_sha256": "491c8616a249fe245fe52a2d028365fe010376a44c86c65f955ad329cc3f399a",
+      "image_sha256": "491c8616a249fe245fe52a2d028365fe010376a44c86c65f955ad329cc3f399a",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so": {
+      "image_path": "opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so",
+      "expected_sha256": "9ef65eedb1a33c557188eec01e3725f3af2ad2e4976bdd51af9b7fed7ae856e9",
+      "image_sha256": "9ef65eedb1a33c557188eec01e3725f3af2ad2e4976bdd51af9b7fed7ae856e9",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/libfastrtps.so.2.14.7": {
+      "image_path": "opt/ros/jazzy/lib/libfastrtps.so.2.14.7",
+      "expected_sha256": "2b80489f57d87ce4832766371c5e9f4b0c6b035dc850b284b9f6afcad4962929",
+      "image_sha256": "2b80489f57d87ce4832766371c5e9f4b0c6b035dc850b284b9f6afcad4962929",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/libtracetools.so": {
+      "image_path": "opt/ros/jazzy/lib/libtracetools.so",
+      "expected_sha256": "2085ce2c75c322bb6e5aee7bcbdddb6cfea6436f39b32c7197a12779c09541c5",
+      "image_sha256": "2085ce2c75c322bb6e5aee7bcbdddb6cfea6436f39b32c7197a12779c09541c5",
+      "match": true
+    },
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": {
+      "image_path": "usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+      "expected_sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "image_sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "match": true
+    },
+    "/opt/ros/jazzy/include/rmw_fastrtps_shared_cpp/rmw_fastrtps_shared_cpp/custom_client_info.hpp": {
+      "image_path": "opt/ros/jazzy/include/rmw_fastrtps_shared_cpp/rmw_fastrtps_shared_cpp/custom_client_info.hpp",
+      "expected_sha256": "cd53b9b7c22dbdcb5196ddccb053896711eba39085d6551256a22a7c4782f72d",
+      "image_sha256": "cd53b9b7c22dbdcb5196ddccb053896711eba39085d6551256a22a7c4782f72d",
+      "match": true
+    },
+    "/opt/ros/jazzy/include/rclcpp/rclcpp/client.hpp": {
+      "image_path": "opt/ros/jazzy/include/rclcpp/rclcpp/client.hpp",
+      "expected_sha256": "1e0ceff9c36df3e3f950451a55a709951f0ccd58a742208a3e347dd459c667d2",
+      "image_sha256": "1e0ceff9c36df3e3f950451a55a709951f0ccd58a742208a3e347dd459c667d2",
+      "match": true
+    },
+    "/opt/ros/jazzy/include/rclcpp/rclcpp/any_service_callback.hpp": {
+      "image_path": "opt/ros/jazzy/include/rclcpp/rclcpp/any_service_callback.hpp",
+      "expected_sha256": "aae11292c4d4f24a231175cd605ee3e4c341c6ee7ce3b6f43100c34c339b786d",
+      "image_sha256": "aae11292c4d4f24a231175cd605ee3e4c341c6ee7ce3b6f43100c34c339b786d",
+      "match": true
+    },
+    "/opt/ros/jazzy/include/rmw/rmw/types.h": {
+      "image_path": "opt/ros/jazzy/include/rmw/rmw/types.h",
+      "expected_sha256": "c1e7be9e420d3c32cf6b24db62c3fbd6b97d0518811f6f4677db09d835cf3830",
+      "image_sha256": "c1e7be9e420d3c32cf6b24db62c3fbd6b97d0518811f6f4677db09d835cf3830",
+      "match": true
+    }
+  },
+  "all_pinned_SDK_files_match": true,
+  "duration_monotonic_s": 10.907715308014303,
+  "scope": "Offline verification of retained atomic temporary output. No export retry, image load, new container or library execution.",
+  "verified_archive_path": "/tmp/rrm-r43-delivery/robot-d3580be0.verified.docker.tar"
+}

@@ -1,0 +1,35 @@
+test_actual_jazzy_prefix_selection_without_process_execution (__main__.ArtifactAndPrefix.test_actual_jazzy_prefix_selection_without_process_execution) ... ok
+test_actual_original_bytes_survive_overlay_and_restore_after_fixture_damage (__main__.ArtifactAndPrefix.test_actual_original_bytes_survive_overlay_and_restore_after_fixture_damage) ... ok
+test_actual_stage_verifies_all_sixteen_members (__main__.ArtifactAndPrefix.test_actual_stage_verifies_all_sixteen_members) ... ok
+test_corrupt_artifact_leaves_no_prefix (__main__.ArtifactAndPrefix.test_corrupt_artifact_leaves_no_prefix) ... ok
+test_expired_or_future_anchor_rejects_before_start (__main__.ArtifactAndPrefix.test_expired_or_future_anchor_rejects_before_start) ... ok
+test_first_start_plan_and_exact_original_environment_restoration (__main__.ArtifactAndPrefix.test_first_start_plan_and_exact_original_environment_restoration) ... ok
+test_interrupted_stage_cleans_only_new_prefix (__main__.ArtifactAndPrefix.test_interrupted_stage_cleans_only_new_prefix) ... ok
+test_original_native_restoration_bytes (__main__.ArtifactAndPrefix.test_original_native_restoration_bytes) ... ok
+test_other_executable_cannot_be_instrumented (__main__.ArtifactAndPrefix.test_other_executable_cannot_be_instrumented) ... ok
+test_preexisting_stage_is_preserved (__main__.ArtifactAndPrefix.test_preexisting_stage_is_preserved) ... ok
+test_proposed_configuration_retains_hold_and_exact_base (__main__.ArtifactAndPrefix.test_proposed_configuration_retains_hold_and_exact_base) ... ok
+test_acknowledgment_is_not_process_absence (__main__.Lifecycle.test_acknowledgment_is_not_process_absence) ... ok
+test_clock_domain_mismatch_rejected (__main__.Lifecycle.test_clock_domain_mismatch_rejected) ... ok
+test_complete_synthetic_contract (__main__.Lifecycle.test_complete_synthetic_contract) ... ok
+test_container_swap_rejected (__main__.Lifecycle.test_container_swap_rejected) ... ok
+test_critical_failure_is_identified_and_not_retried (__main__.Lifecycle.test_critical_failure_is_identified_and_not_retried) ... ok
+test_exact_three_second_boundary (__main__.Lifecycle.test_exact_three_second_boundary) ... ok
+test_graceful_path_cannot_be_substituted (__main__.Lifecycle.test_graceful_path_cannot_be_substituted) ... ok
+test_hold_must_be_explicit (__main__.Lifecycle.test_hold_must_be_explicit) ... ok
+test_identity_change_rejected (__main__.Lifecycle.test_identity_change_rejected) ... ok
+test_instrumented_mapping_is_not_restored (__main__.Lifecycle.test_instrumented_mapping_is_not_restored) ... ok
+test_no_stage_verification_no_release (__main__.Lifecycle.test_no_stage_verification_no_release) ... ok
+test_partial_trace_never_restored (__main__.Lifecycle.test_partial_trace_never_restored) ... ok
+test_protected_r40_container_rejected (__main__.Lifecycle.test_protected_r40_container_rejected) ... ok
+test_restoration_corruption_rejected (__main__.Lifecycle.test_restoration_corruption_rejected) ... ok
+test_stop_beyond_three_seconds_rejected (__main__.Lifecycle.test_stop_beyond_three_seconds_rejected) ... ok
+test_missing_release_rejected (__main__.TargetBinding.test_missing_release_rejected) ... ok
+test_protected_r40_rejected (__main__.TargetBinding.test_protected_r40_rejected) ... ok
+test_unreleased_main_refuses_before_staging_or_exec (__main__.TargetBinding.test_unreleased_main_refuses_before_staging_or_exec) ... ok
+test_wrong_robot_rejected (__main__.TargetBinding.test_wrong_robot_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.002s
+
+OK

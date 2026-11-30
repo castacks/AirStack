@@ -1,0 +1,20 @@
+{
+  "name": "f00-sil-m02-r43",
+  "networks": {
+    "default": {
+      "name": "f00-sil-m02-r43_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "robot-desktop": {
+      "command": null,
+      "entrypoint": null,
+      "image": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+      "networks": {
+        "default": null
+      },
+      "pull_policy": "never"
+    }
+  }
+}

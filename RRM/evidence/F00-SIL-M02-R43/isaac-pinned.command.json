@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "docker",
+    "buildx",
+    "imagetools",
+    "inspect",
+    "--format",
+    "{{json .Image}}",
+    "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d"
+  ],
+  "started_utc": "2026-11-30T00:52:52.005354+00:00",
+  "finished_utc": "2026-11-30T00:52:52.376016+00:00",
+  "exit_code": 0,
+  "scope": "Read-only registry image-config query; no pull, upload, secret output or lifecycle operation"
+}

@@ -1,0 +1,49 @@
+{
+  "reference": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:1c1e33e77e5cabce3e84ad6442bb1f27e89c99cd033f130282572cd4ab8a2786",
+  "exit_code": 0,
+  "raw_stdout_sha256": "3f1f78358f84355997fe88472003b29740fb6dcffe4f582e38fbc4be5d979714",
+  "architecture": "amd64",
+  "os": "linux",
+  "rootfs": {
+    "type": "layers",
+    "diff_ids": [
+      "sha256:073ec47a8c22dcaa4d6e5758799ccefe2f9bde943685830b1bf6fd2395f5eabc",
+      "sha256:18241330a2d180465d0b9868e4978456293d37da715de2f313ba08862da2aab1",
+      "sha256:b5c4de646bbad7dd50f917376023047d99ff9a1e806943dd86799e933b6a6294",
+      "sha256:dab2da33fe40a74d9faf939b829b701aa6cfc6b4502ff68fcf716fd2973697ac",
+      "sha256:b7ec8fd7c485bbedbe64cbc5a7a810ceabb9156e95c83ba60596ddb9b4955d48",
+      "sha256:86e0765fa5dfd34a9a56dc139d9bb46e7fe486db398cf4742fc3a6fc9aef543e",
+      "sha256:5cb294e33b33a84c2f958e76f881018645e1dffe892d64fbaaf9fc920e03d704",
+      "sha256:17247797686ef306f6c779fd8cbcbf8d96a3ba933c0c1f3bc3d1fe30693ba0cb",
+      "sha256:85e7505023c45145804fdddbbeaa0ef5a06cf64d104fa23da9f30f60ed9db370",
+      "sha256:2f5833b77408718e941ff22638d5b82dfa7a8bf402c18076449e14265f638d2d",
+      "sha256:95ef6610eecf4af3a46784ab7a72db71906bd25954a3e32a9ed7836faef019e8",
+      "sha256:393be541b457aef9f5ee606e3b13db10dede2e77698b8537a4b855f1e7657b14",
+      "sha256:d9aa11f3d48c2260a5a59b4d31ae3f856d5db7b886b60ff4f82e097ba75ebc7f",
+      "sha256:fa3ff69bd865c82f3c7c8c06542e7d3d712cb96961817850008c4c433daae21b",
+      "sha256:4ac790e12661e4c781010b5f4e9944d047f04cd12fb9a326773490d4709c9543",
+      "sha256:1d6664dcbad3b5808a0aa069ebf47edaf317907deef21e754c6ae30ca104df96",
+      "sha256:5c680372ff7e9f3e87e56fb16ef7c2a4cf6249b14f6f8dd1cdb9960e91f7c464",
+      "sha256:2f2d04a3a780aaee84f68ba5caa089a098213424af3434731a90e1b2f7a625a5",
+      "sha256:20da0f25578ad6dce5b80dbe41d0f913958a284363d8188fe9a6eaa521942883",
+      "sha256:a7ee028212137f14ed47ab337cabe81837329538def23eb89448509812b16b5b",
+      "sha256:af835886b379abb97910aaa53ca386ec4fd424dcb9453b5773400ac4cb0ddbd9",
+      "sha256:0d86e144f37605decb78ba1dd6188a28e389649117ac53b9f4421727f65a83c9",
+      "sha256:546714cd640a2338a08166f656bc1f7440935190630de898f4f5e8954784b285",
+      "sha256:a54737b49eaa63e3faa722bd7dea38231e875c9fdf88d497eddea42392622a72",
+      "sha256:4850328b5f742d83df6043b502703a47b312cad049e65abd68369cbc18bb6190"
+    ]
+  },
+  "ros_environment": [
+    "ROS_DISTRO=jazzy",
+    "ROS_VERSION=2"
+  ],
+  "config_fields_present": [
+    "architecture",
+    "config",
+    "created",
+    "history",
+    "os",
+    "rootfs"
+  ]
+}

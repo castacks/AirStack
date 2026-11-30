@@ -1,0 +1,48 @@
+from pathlib import Path,PurePosixPath
+import tarfile,json,hashlib,time,datetime,posixpath
+p=Path('/root/AirStack/RRM/evidence/F00-SIL-M02-R43');root=Path('/root/AirStack');source=next(Path('/tmp/rrm-r43-delivery').glob('.tmp-robot-d3580be0.docker.tar*'));start=time.monotonic();checks=[]
+def sha_stream(f):
+ h=hashlib.sha256()
+ for data in iter(lambda:f.read(1024*1024),b''):
+  h.update(data)
+  if time.monotonic()-start>90:raise RuntimeError('Offline verification90s bound exceeded')
+ return h.hexdigest()
+config_id='d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f'
+with source.open('rb') as f:f.seek(-1024,2);assert f.read()==bytes(1024),'INCOMPLETE_TAR_TAIL'
+with tarfile.open(source,'r:') as tf:
+ members=tf.getmembers();assert len({x.name for x in members})==len(members)
+ manifest=json.loads(tf.extractfile('manifest.json').read());assert len(manifest)==1
+ m=manifest[0];cfgbytes=tf.extractfile(m['Config']).read();assert hashlib.sha256(cfgbytes).hexdigest()==config_id
+ cfg=json.loads(cfgbytes);expected=cfg['rootfs']['diff_ids'];assert len(expected)==len(m['Layers'])==26
+ for member in members:
+  if member.name.startswith('blobs/sha256/') and member.isfile():
+   digest=sha_stream(tf.extractfile(member));assert digest==member.name.split('/')[-1],member.name;checks.append({'blob':member.name,'bytes':member.size,'sha256':digest})
+ assert ['sha256:'+x.split('/')[-1] for x in m['Layers']]==expected
+ deps=json.loads((root/'RRM/evidence/F00-SIL-M02-R37/DEPENDENCIES.json').read_text())['sha256'];resolved=json.loads((p/'SDK-resolved-paths.json').read_text());wanted={x.lstrip('/') for x in deps}|{x.lstrip('/') for x in resolved.values()};found={};whiteouts=[]
+ # Reconstruct only selected files from ordered layers, without extracting them.
+ for layer in m['Layers']:
+  with tarfile.open(fileobj=tf.extractfile(layer),mode='r:') as lt:
+   for entry in lt:
+    name=entry.name.lstrip('./')
+    if '/.wh.' in name or name.startswith('.wh.'):
+     directory,base=posixpath.split(name)
+     if base=='.wh..wh..opq':
+      for old in list(found):
+       if old.startswith(directory+'/'):found.pop(old)
+     else:found.pop(posixpath.join(directory,base.removeprefix('.wh.')),None)
+    if name not in wanted:continue
+    if entry.isfile():found[name]={'kind':'file','sha256':sha_stream(lt.extractfile(entry))}
+    elif entry.issym():found[name]={'kind':'symlink','target':entry.linkname}
+    elif entry.islnk():found[name]={'kind':'hardlink','target':entry.linkname}
+ sdk={}
+ for logical,expected_sha in deps.items():
+  name=logical.lstrip('/');seen=set()
+  while found.get(name,{}).get('kind') in ('symlink','hardlink'):
+   if name in seen:raise RuntimeError('LINK_CYCLE')
+   seen.add(name);item=found[name];target=item['target'];name=(posixpath.normpath(posixpath.join(posixpath.dirname(name),target)) if item['kind']=='symlink' and not target.startswith('/') else target.lstrip('/'))
+  actual=found.get(name,{}).get('sha256');sdk[logical]={'image_path':name,'expected_sha256':expected_sha,'image_sha256':actual,'match':actual==expected_sha}
+ with source.open('rb') as f:whole=sha_stream(f)
+ result={'recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_atomic_temporary_path':str(source),'image_config_digest':'sha256:'+config_id,'architecture':cfg.get('architecture'),'os':cfg.get('os'),'archive_bytes':source.stat().st_size,'archive_sha256':whole,'all_blob_hashes_verified':True,'blob_count':len(checks),'layer_count':len(expected),'layer_order_matches_config':True,'zero_tar_tail':True,'sdk_image_checks':sdk,'all_pinned_SDK_files_match':all(x['match'] for x in sdk.values()),'duration_monotonic_s':time.monotonic()-start,'scope':'Offline verification of retained atomic temporary output. No export retry, image load, new container or library execution.'}
+ (p/'retained-image-verification.json').write_text(json.dumps(result,indent=2)+'\n');(p/'retained-image-blobs.json').write_text(json.dumps(checks,indent=2)+'\n')
+ assert result['all_pinned_SDK_files_match'],'SDK image differs; retain qualified identity but block native compatibility'
+ dest=source.with_name('robot-d3580be0.verified.docker.tar');source.rename(dest);(dest.with_suffix(dest.suffix+'.sha256')).write_text(whole+'  '+dest.name+'\n');result['verified_archive_path']=str(dest);(p/'retained-image-verification.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='sdk_image_checks'}),flush=True)

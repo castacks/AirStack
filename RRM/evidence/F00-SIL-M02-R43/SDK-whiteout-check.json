@@ -1,0 +1,66 @@
+{
+  "all_layer_metadata_checked": true,
+  "whiteout_count": 2609,
+  "opaque_opt_ros_whiteout_present": true,
+  "algorithm": "Apply all whiteouts to previous layer union, then add same-layer files; preserve leading dot in whiteout names",
+  "SDK_checks": {
+    "/opt/ros/jazzy/lib/librcl.so": {
+      "expected": "3168c5fef0baad2fea0324cfe22c767264bde70e56537876b3b66d49ace8d98c",
+      "actual": "3168c5fef0baad2fea0324cfe22c767264bde70e56537876b3b66d49ace8d98c",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/librclcpp.so": {
+      "expected": "91e19c3e9901eeb94ee6ab4788b2cc60b1e95456b99ad6e582373761e173c923",
+      "actual": "91e19c3e9901eeb94ee6ab4788b2cc60b1e95456b99ad6e582373761e173c923",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/librmw_fastrtps_cpp.so": {
+      "expected": "491c8616a249fe245fe52a2d028365fe010376a44c86c65f955ad329cc3f399a",
+      "actual": "491c8616a249fe245fe52a2d028365fe010376a44c86c65f955ad329cc3f399a",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so": {
+      "expected": "9ef65eedb1a33c557188eec01e3725f3af2ad2e4976bdd51af9b7fed7ae856e9",
+      "actual": "9ef65eedb1a33c557188eec01e3725f3af2ad2e4976bdd51af9b7fed7ae856e9",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/libfastrtps.so.2.14.7": {
+      "expected": "2b80489f57d87ce4832766371c5e9f4b0c6b035dc850b284b9f6afcad4962929",
+      "actual": "2b80489f57d87ce4832766371c5e9f4b0c6b035dc850b284b9f6afcad4962929",
+      "match": true
+    },
+    "/opt/ros/jazzy/lib/libtracetools.so": {
+      "expected": "2085ce2c75c322bb6e5aee7bcbdddb6cfea6436f39b32c7197a12779c09541c5",
+      "actual": "2085ce2c75c322bb6e5aee7bcbdddb6cfea6436f39b32c7197a12779c09541c5",
+      "match": true
+    },
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": {
+      "expected": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "actual": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "match": true
+    },
+    "/opt/ros/jazzy/include/rmw_fastrtps_shared_cpp/rmw_fastrtps_shared_cpp/custom_client_info.hpp": {
+      "expected": "cd53b9b7c22dbdcb5196ddccb053896711eba39085d6551256a22a7c4782f72d",
+      "actual": "cd53b9b7c22dbdcb5196ddccb053896711eba39085d6551256a22a7c4782f72d",
+      "match": true
+    },
+    "/opt/ros/jazzy/include/rclcpp/rclcpp/client.hpp": {
+      "expected": "1e0ceff9c36df3e3f950451a55a709951f0ccd58a742208a3e347dd459c667d2",
+      "actual": "1e0ceff9c36df3e3f950451a55a709951f0ccd58a742208a3e347dd459c667d2",
+      "match": true
+    },
+    "/opt/ros/jazzy/include/rclcpp/rclcpp/any_service_callback.hpp": {
+      "expected": "aae11292c4d4f24a231175cd605ee3e4c341c6ee7ce3b6f43100c34c339b786d",
+      "actual": "aae11292c4d4f24a231175cd605ee3e4c341c6ee7ce3b6f43100c34c339b786d",
+      "match": true
+    },
+    "/opt/ros/jazzy/include/rmw/rmw/types.h": {
+      "expected": "c1e7be9e420d3c32cf6b24db62c3fbd6b97d0518811f6f4677db09d835cf3830",
+      "actual": "c1e7be9e420d3c32cf6b24db62c3fbd6b97d0518811f6f4677db09d835cf3830",
+      "match": true
+    }
+  },
+  "all_match": true,
+  "duration_monotonic_s": 2.602209039963782,
+  "scope": "Offline corrected ordered-layer reconstruction; no image load or retry of export"
+}

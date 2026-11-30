@@ -1,0 +1,34 @@
+from pathlib import Path
+import tarfile,json,hashlib,posixpath,sys,time
+sys.path.insert(0,'/root/AirStack/RRM/engineering/F00-SIL-M02-R43')
+from image_layers import apply_layer
+p=Path('/root/AirStack/RRM/evidence/F00-SIL-M02-R43');root=Path('/root/AirStack');v=json.loads((p/'retained-image-verification.json').read_text());archive=Path(v['verified_archive_path']);deps=json.loads((root/'RRM/evidence/F00-SIL-M02-R37/DEPENDENCIES.json').read_text())['sha256'];resolved=json.loads((p/'SDK-resolved-paths.json').read_text());wanted={x.lstrip('/') for x in deps}|{x.lstrip('/') for x in resolved.values()};found={};all_whiteouts=[];start=time.monotonic()
+def sha(stream):
+ h=hashlib.sha256()
+ for block in iter(lambda:stream.read(1024*1024),b''):h.update(block)
+ return h.hexdigest()
+with tarfile.open(archive,'r:') as tf:
+ m=json.loads(tf.extractfile('manifest.json').read())[0]
+ for layer in m['Layers']:
+  whites=[];updates={}
+  with tarfile.open(fileobj=tf.extractfile(layer),mode='r:') as lt:
+   for entry in lt:
+    name=entry.name
+    while name.startswith('./'):name=name[2:]
+    name=name.lstrip('/');base=posixpath.basename(name)
+    if base.startswith('.wh.'):whites.append(name);continue
+    if name not in wanted:continue
+    if entry.isfile():updates[name]={'kind':'file','sha256':sha(lt.extractfile(entry))}
+    elif entry.issym():updates[name]={'kind':'symlink','target':entry.linkname}
+    elif entry.islnk():updates[name]={'kind':'hardlink','target':entry.linkname}
+  found=apply_layer(found,whites,updates);all_whiteouts.extend(whites)
+  if time.monotonic()-start>90:raise RuntimeError('90s metadata verification bound')
+checks={}
+for logical,expected in deps.items():
+ name=logical.lstrip('/');seen=set()
+ while found.get(name,{}).get('kind') in ('symlink','hardlink'):
+  assert name not in seen;seen.add(name);item=found[name];target=item['target'];name=posixpath.normpath(posixpath.join(posixpath.dirname(name),target)) if item['kind']=='symlink' and not target.startswith('/') else target.lstrip('/')
+ actual=found.get(name,{}).get('sha256');checks[logical]={'expected':expected,'actual':actual,'match':actual==expected}
+result={'all_layer_metadata_checked':True,'whiteout_count':len(all_whiteouts),'opaque_opt_ros_whiteout_present':'opt/ros/.wh..wh..opq' in all_whiteouts,'algorithm':'Apply all whiteouts to previous layer union, then add same-layer files; preserve leading dot in whiteout names','SDK_checks':checks,'all_match':all(x['match'] for x in checks.values()),'duration_monotonic_s':time.monotonic()-start,'scope':'Offline corrected ordered-layer reconstruction; no image load or retry of export'}
+(p/'SDK-whiteout-check.json').write_text(json.dumps(result,indent=2)+'\n');assert result['all_match'],checks
+print(json.dumps({k:value for k,value in result.items() if k!='SDK_checks'}))

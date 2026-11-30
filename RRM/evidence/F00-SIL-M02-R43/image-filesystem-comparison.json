@@ -1,0 +1,43 @@
+{
+  "local_image_id": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+  "local_image_size_bytes": 5943598521,
+  "local_layers": 26,
+  "registry_layers": 25,
+  "common_prefix_layers": 5,
+  "same_filesystem_layers": false,
+  "local_repo_digests": [],
+  "registry_ros_environment": [
+    "ROS_DISTRO=jazzy",
+    "ROS_VERSION=2"
+  ],
+  "registry_reference": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:1c1e33e77e5cabce3e84ad6442bb1f27e89c99cd033f130282572cd4ab8a2786",
+  "local_layer_diff_ids": [
+    "sha256:073ec47a8c22dcaa4d6e5758799ccefe2f9bde943685830b1bf6fd2395f5eabc",
+    "sha256:18241330a2d180465d0b9868e4978456293d37da715de2f313ba08862da2aab1",
+    "sha256:b5c4de646bbad7dd50f917376023047d99ff9a1e806943dd86799e933b6a6294",
+    "sha256:dab2da33fe40a74d9faf939b829b701aa6cfc6b4502ff68fcf716fd2973697ac",
+    "sha256:b7ec8fd7c485bbedbe64cbc5a7a810ceabb9156e95c83ba60596ddb9b4955d48",
+    "sha256:20db99e52d0f55d37d7ecab984c3e983a96f9c332913dc6858fa72679c5b5c3b",
+    "sha256:d67c1b0963f465ebcb254632bdca72accf4fa0613e6f4ecea028d9da8a2f9128",
+    "sha256:02e678fd8456649319c066379022e8eb94a5358e18c8fac32e38c9603efa2b86",
+    "sha256:e8a99db332432d0bfdf837cf4a537d3dd4ee081009c1ee1f17c73d2c223022c3",
+    "sha256:ff3407cfa19babcb913c70b81ae0e896a94cc72020b132c6b9fe1da915f58e6b",
+    "sha256:e3ea827606c8d2f36c76ebb9972a2b076c8b48b94d01a996397228b39b4da9f1",
+    "sha256:ddd7fe0909556e097789c625a1be41d02750eaebf551063fe35d3097df18ba7c",
+    "sha256:e0e81c76fb9a8bf3b4ed8e4947eac7c982eed59cf440d128aa7ddad79cad61ac",
+    "sha256:9d29ce9e4f68e7f1417ad80bcb9006803a8d4d7d41788ba0ee250ae1d1df3e49",
+    "sha256:d2b067de6373f6d7d117470e18f4aeb343c2a367246f94e5457d886ac19e040d",
+    "sha256:9a3983306617b1325615f60b00e52b17a1c6c7fcd1bfecdea41ccfd4b1b6cd35",
+    "sha256:4d6bd835c9891be6799c96ce426d8e244dd17428ae01cc40f87b988544e870e9",
+    "sha256:97a1382cc9a1dafc3bb318c362bba28ff5597a0641e82c184a446553177a8518",
+    "sha256:e1e3fd61ffa3d0fb7bd28c8670dbb0106d968a9181b2f9e9d1282ad61e081574",
+    "sha256:21d3725c28864acd062ad3a92eb36cef65fb89fc60efa514ed40c3e38a691033",
+    "sha256:c5f2685d603c8e592512a1b832e8b254fcbe05f9896d2640f90039ccb4cbd92d",
+    "sha256:82508ade97f291197d80eb06785171b54d65d9ef188e922b7f2823c4951fcaa9",
+    "sha256:2b5cd5cc35c13c8b0cffe3501918628893d393cd1947dc48f303a9699f2d18f5",
+    "sha256:490dd4e11b8a995f12ed2426a5dca33097c0ccf180203f953acbdcdddadb80e7",
+    "sha256:b06090ef0115b16c3c0a5faa7bf020fb39f1b225c58e0a43d3bbdbbfbaa8a137",
+    "sha256:1a3e3bb92406e82efc960e2acb71332fdf94b6ffcf176febe5564d9b1a6e922d"
+  ],
+  "scope": "Read-only image metadata. ROS_DISTRO label is not ABI proof; no image pull/export/create/load."
+}

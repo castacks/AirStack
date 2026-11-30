@@ -1,0 +1,17 @@
+{
+  "image_configuration_digest": "sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f",
+  "local_verified_archive": "/tmp/rrm-r43-delivery/robot-d3580be0.verified.docker.tar",
+  "archive_bytes": 6064195584,
+  "archive_sha256": "51ec72d14a3af6326ca42edd71ac7cd0bcd22ab0a383c1f43fdc772a6eacb0f1",
+  "all_54_blob_hashes_verified": true,
+  "all_26_ordered_layers_verified": true,
+  "all_11_pinned_SDK_files_match_image_bytes": true,
+  "OSMO_immutable_input_URI": null,
+  "uploaded": false,
+  "future_target_load_or_access_verified": false,
+  "full_frozen_workspace_payload_supplied": true,
+  "original_export_command_outcome": "120s timeout, export CLI stopped; final output pathname absent. Atomic temporary output subsequently verified complete and renamed offline without retry.",
+  "original_zero_partial_bytes_scope": "Original driver measured only the final pathname, not the retained atomic temporary archive. Do not interpret zero as no bytes produced.",
+  "remaining_external_action": "OSMO artifact/deployment owner publishes both verified local payloads and binds access; PD releases held target and target-only lifecycle",
+  "frozen_workspace_delivery_scope": "Prepared locally with8865verified file hashes; no remote publication or live target use"
+}
