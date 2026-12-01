@@ -56,7 +56,7 @@ The program retains 25 mathematics, 30 physics, 30 machine learning and 20 syste
 
 **Current execution authorization. Additional scientific execution requires separate Project Director authorization.**
 
-The M11-R1 directive, received 2026-11-26, records M01–M10 as accepted with conditions. M11-R1 now has a scoped conditional acceptance. The separately authorized R4 pilot is closed under Option A. M12, M13, Option B, Option C, and additional live execution remain unauthorized.
+The M11-R1 directive, received 2026-11-26, records M01–M10 as accepted with conditions. M11-R1 now has a scoped conditional acceptance. The separately authorized R4 pilot is closed under Option A. The 2026-12-01 M12 directive authorizes offline readiness and experimental design review. M12 implementation and physical execution, M13, Option B, Option C, and additional live execution require separate authorization. [M12 readiness review](M12_BENCH_READINESS_R1.md)
 
 Codex shall not begin implementation of a subsequent milestone without explicit authorization from the Project Director.
 
@@ -109,7 +109,7 @@ The governing research principles are:
 | M09 | Authorized | Accepted with conditions | [M09 requirements](m09/REQUIREMENTS_TRACEABILITY.csv) | [Learning comparison evidence](m09/ACCEPTANCE_REPORT.md) | [V01–V10 passed](m09/VERIFICATION_REPORT.md) | [Classified acceptance conditions](ACCEPTANCE_CONDITIONS_REGISTER.md) | Conditional acceptance recorded by M11-R1 prerequisite |
 | M10 | Authorized (R1 only) | Accepted with conditions | [Controlled synthetic fusion protocol](m10/experiment/PROTOCOL.md) | [Held-out adaptive comparison](m10/experiment/RESULTS.md) | [M10-R1 verification](m10/experiment/VERIFICATION_REPORT.md) | [Acceptance recommended with conditions](m10/experiment/ACCEPTANCE_REPORT.md) | Conditional acceptance recorded by M11-R1 prerequisite |
 | M11 | R1 and separately scoped R4 executed. Further live work requires separate authorization. | R1 accepted with conditions within its scoped numerical and source assessment. R4 Option A closed the investigation. | [M11 plan](m11/VERIFICATION_PLAN.md) | [Frozen submission](m11/ACCEPTANCE_REPORT.md) · [Accepted scope and conditions](18_RESEARCH_ROADMAP.md#m11-r1-director-conditional-acceptance) | [V01–V13 results](m11/VERIFICATION_REPORT.md) · [Independent review](m11-review/README.md) | V09 and V11 inconclusive in independent review. Full simulator qualification remains open. R4 cadence FAIL and geometry NOT EXECUTED. INT-17 OPEN / HOLD with downstream dependencies retained. | Director conditionally accepted M11-R1 on 2026-12-01. R4 Option A remains approved. |
-| M12 | Pending | Not Started | Physical sensor verification | Calibrated sensor recordings and transfer report | Planned: Controlled exposures and residual uncertainty | Sensor and physical reference availability | Pending authorization |
+| M12 | Offline readiness and design review only | Physical execution pending | [Physical sensor verification](14_WORK_BREAKDOWN_STRUCTURE.csv) | Calibrated sensor recordings and transfer report | [Proposed controlled exposures and scoring](M12_STATIONARY_FORECAST_PROTOCOL.md) | [Bench, metrology and task-specific predecessor gaps](M12_BENCH_READINESS_R1.md) | Pending |
 | M13 | Pending | Not Started | Predictive world-model integration | World-model interface and qualification packet | Planned: End-to-end trace and deployment checks | Interface and qualified evidence readiness | Pending authorization |
 
 ### 8. Mandatory pre-task alignment check
