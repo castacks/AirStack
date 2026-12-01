@@ -1,0 +1,14 @@
+{
+  "project": "ORE-MS-EXP-PER-001",
+  "local_task": "M11-WP07-T05",
+  "predecessor": "M11-WP07-T04",
+  "base": "3652391cb",
+  "scene_seed": 111791,
+  "bootstrap_seed": 111792,
+  "bootstrap_draws": 2000,
+  "high_loss": {"offset": "large", "pose": "rolled", "blur": "tight"},
+  "sample_offsets_px": [-1.5, -0.5, 0.5, 1.5],
+  "interpolation": "bilinear",
+  "edge_and_mask": "all nonzero interpolation contributors must be in bounds and valid",
+  "primary_contrast": "C2 minus C1 correct target issuance in the high-loss regime"
+}
