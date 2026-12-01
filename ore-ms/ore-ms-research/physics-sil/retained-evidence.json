@@ -1,0 +1,35 @@
+{
+  "missing": "independently witnessed linear native clear/fog source-on/off frames at 5 m and 10 m",
+  "native_geometry": {
+    "center_depth_m": 10.0,
+    "center_instance_id": 1,
+    "observed_modalities": [
+      "distance_to_image_plane",
+      "instance_id"
+    ],
+    "ros_stamp_ns": 500000007,
+    "witnessed_native_time_s": 0.5000000074505806,
+    "writer_reference": [
+      10662,
+      30
+    ]
+  },
+  "nominal_rgb_counts": {
+    "left_rgb": 668,
+    "right_rgb": 677
+  },
+  "pinned_inputs": {
+    "cadence-failure-recheck.json": "b835554d7411e829296eeb215a434cbac2777408984dc34a301f35b98e77ccc4",
+    "stationary-2026-11-26.json": "a6c15b1ef4c274487e61f2a6c4eb049ac8d6de4ee37a514bc4f3f04c662f0d93",
+    "writer-depth.raw": "7283288d576560c36281d8693c94e370530ac0f57b90883ffb4e58931a93aeab",
+    "writer-instances.raw": "265170a092d8365a277fe5ba8195f70e6d477928710728dcb9feb8272c641f9a",
+    "writer-review.json": "dc0f48a15ecb18f8eed28b56408206fb8e533f79491c378ce8f195a8f8e008d3"
+  },
+  "qualified_physics_bundles": 0,
+  "retained_r4_cadence": {
+    "delta_ns": 100000001,
+    "required_ns": 100000000,
+    "verdict": "FAIL"
+  },
+  "verdict": "NOT YET TESTABLE"
+}

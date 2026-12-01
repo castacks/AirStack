@@ -1,0 +1,20 @@
+{
+  "assignment": "M11-SIL-T01",
+  "experiment": "ORE-MS-EXP-PER-001",
+  "comparison": "native-grey-absorption-path-length-v1",
+  "reference_m": 5.0,
+  "holdout_m": 10.0,
+  "survey_tolerance_m": 0.001,
+  "blocks_per_length": 4,
+  "states": ["clear_off", "clear_on", "fog_off", "fog_on"],
+  "shape_hwc": [25, 33, 4],
+  "pixel_rc": [12, 16],
+  "channel": 1,
+  "format": "rgba16f-le-HWC",
+  "signal_unit": "linear-renderer-unit",
+  "minimum_clear_contrast": 0.05,
+  "reference_transmission_interval": [0.60, 0.85],
+  "max_repeat_span_T": 0.01,
+  "max_systematic_bound_T": 0.005,
+  "tolerance_T": 0.02
+}
