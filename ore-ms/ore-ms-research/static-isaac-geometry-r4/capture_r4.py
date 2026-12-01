@@ -320,6 +320,10 @@ def capture(app, *, sealed_lock=None, lock_sha=None, writer_probe=False):
                 timeline.play()
                 timeline.commit()
 
+            from explicit_clock_r4 import prime_clock
+            prime_clock(probe, snapshot, resume, lambda: render_pair(
+                rt_subframes=1, pause_timeline=True, delta_time=0.0, wait_for_render=True))
+
             if writer_probe:
                 from native_writer_r4 import capture_single_writer
 

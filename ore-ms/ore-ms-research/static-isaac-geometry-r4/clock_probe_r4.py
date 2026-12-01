@@ -290,6 +290,7 @@ def subscribe(output, og, timeline, rclpy, node, clock_type, *, physics_index=No
                        lambda timeout: rclpy.spin_once(node, timeout_sec=timeout),
                        physics_index=physics_index)
     subscription = node.create_subscription(clock_type, TOPIC, probe.callback, qos)
+    probe.matched_publishers = subscription.get_publisher_count
     errors = {}
     domain = observed(lambda: node.context.get_domain_id(), errors, "rclpy_domain")
     write_json(output / "clock-configuration.json",

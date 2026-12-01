@@ -75,6 +75,65 @@ def publisher_gate(rendered, final):
     return "PASS"
 
 
+def prime_clock(probe, snapshot, resume, render, *, monotonic=time.monotonic):
+    """Initialize the lazy clock publisher before a witnessed acquisition."""
+    output = probe.output
+    startup = output / "clock-startup"
+    startup.mkdir()
+    probe.output = startup
+
+    def record(boundary):
+        value = snapshot()
+        append_record(startup / "sequence.jsonl", {"boundary": boundary, **value})
+        return value
+
+    def render_inert():
+        before = record("before_resume")
+        if not before["playing"]:
+            resume()
+        ready = record("before_render")
+        render()
+        finished = record("after_render")
+        if (not ready["playing"] or physics_gate(before, ready, 0) != "PASS"
+                or physics_gate(ready, finished, 0) != "PASS"
+                or graph_gate(ready, finished, ready["native_monotonic_s"]) != "PASS"):
+            raise RuntimeError("clock startup render did not execute at fixed native physics")
+        return finished
+
+    try:
+        activated = render_inert()
+        deadline = monotonic() + WAIT_S
+        while probe.matched_publishers() == 0 and (remaining := deadline - monotonic()) > 0:
+            probe.spin(min(.02, remaining))
+        matched = record("after_discovery")
+        matches = probe.matched_publishers()
+        append_record(startup / "sequence.jsonl", {"boundary": "subscription_match", "count": matches})
+        if matches != 1 or publisher_gate(activated, matched) != "PASS":
+            raise RuntimeError("clock startup did not establish one matched compatible publisher")
+        if physics_gate(activated, matched, 0) != "PASS":
+            raise RuntimeError("clock startup discovery advanced physics")
+
+        first = len(probe.received)
+        rendered = render_inert()
+        expected = int(rendered["native_monotonic_s"] * NS)
+        deadline = monotonic() + WAIT_S
+        while (remaining := deadline - monotonic()) > 0:
+            probe.spin(min(.02, remaining))
+        final = record("after_delivery")
+        status = callback_gate(probe.received[first:], probe.invalid, expected, None)
+        append_record(startup / "sequence.jsonl", {"boundary": "delivery_gate",
+                      "status": status, "expected_ns": expected, "stamps_ns": probe.received[first:]})
+        if (status != "PASS" or physics_gate(rendered, final, 0) != "PASS"
+                or publisher_gate(rendered, final) != "PASS"):
+            raise RuntimeError(f"clock startup qualification failed: {status}")
+    finally:
+        probe.output = output
+
+    # Bootstrap packets are retained separately and are never measured epochs.
+    probe.received.clear()
+    probe.callbacks = 0
+
+
 def capture_epochs(output, probe, snapshot, resume, step, render, *, monotonic=time.monotonic,
                    cadence=False, native_event=None, single=False):
     accepted = []
@@ -114,7 +173,7 @@ def capture_epochs(output, probe, snapshot, resume, step, render, *, monotonic=t
             stepped = record("after_step")
             if not save_gate("explicit_step", physics_gate(before, stepped, 1)):
                 return accepted
-            if cadence or single:
+            if cadence or single or native_event is not None:
                 event = native_event()
                 witnessed = (event is not None and event["valid"] is True
                              and event["sequence"] == stepped["native_count"]
@@ -302,11 +361,15 @@ def main(output, stage_file, *, cadence=False):
                     timeline.play()
                     timeline.commit()
 
+                def zero_delta_render():
+                    rep.orchestrator.step(rt_subframes=1, pause_timeline=True,
+                                          delta_time=0.0, wait_for_render=True)
+
+                prime_clock(probe, snapshot, resume, zero_delta_render)
                 try:
                     accepted = capture_epochs(
                         output, probe, snapshot, resume, lambda: world.step(render=False),
-                        lambda: rep.orchestrator.step(rt_subframes=1, pause_timeline=True,
-                                                      delta_time=0.0, wait_for_render=True),
+                        zero_delta_render,
                         cadence=cadence, native_event=witness.latest)
                 finally:
                     if cadence:
