@@ -2,6 +2,7 @@
 services:
   isaac-sim-livestream:
     container_name: ore-ms-m11-writer
+    user: "1234:1234"
     network_mode: none
     networks: !reset null
     env_file: !reset []
@@ -17,6 +18,8 @@ services:
       ACCEPT_EULA: "Y"
       PRIVACY_CONSENT: "N"
       OMNI_KIT_ALLOW_ROOT: "1"
+      HOME: /isaac-sim
+      TMPDIR: /tmp
       PYTHONDONTWRITEBYTECODE: "1"
       ROS_DISTRO: jazzy
       ROS_DOMAIN_ID: "91"
@@ -26,7 +29,7 @@ services:
       NVIDIA_VISIBLE_DEVICES: ${ORE_MS_WRITER_GPU:?Set the assigned NVIDIA GPU UUID}
       LD_LIBRARY_PATH: /isaac-sim/exts/isaacsim.ros2.bridge/jazzy/lib
       PYTHONPATH: /isaac-sim/exts/isaacsim.ros2.bridge/jazzy/rclpy:/capture-input/static-isaac-annotator-r3:/capture-input/static-isaac-recorder-r2
-    command: [/isaac-sim/python.sh, /capture-input/static-isaac-geometry-r4/capture_r4.py, --native-writer-probe]
+    command: [/bin/bash, /capture-input/run-writer.sh]
     volumes: !override
       - type: bind
         source: ${ORE_MS_WRITER_INPUT:?Set the isolated diagnostic input directory}

@@ -1,0 +1,70 @@
+{
+  "milestone": "M11",
+  "phase": "IV",
+  "iteration": "R4",
+  "task_ids": [
+    "INT-17"
+  ],
+  "starting_commit": "76fae1dad61f8a2059848ab30d3e2cbfaa1d8eb0",
+  "result": "INCONCLUSIVE",
+  "live_geometry_receipt": "INCONCLUSIVE",
+  "first_blocker": "BOOTSTRAP_EXIT_BEFORE_ISAAC",
+  "failed_bootstrap_predicate": null,
+  "startup_attempts": 1,
+  "isaac_started": false,
+  "native_events": 0,
+  "observed_identity": {
+    "uid": 1234,
+    "gid": 1234,
+    "groups": [
+      1234
+    ],
+    "effective_capabilities": "0000000000000000",
+    "no_new_privileges": true
+  },
+  "stopped_container_isolation": "PASS",
+  "in_container_gpu": "UNVERIFIED",
+  "image": {
+    "id": "sha256:b45a696338c10c984487b9b91a215b20c579afabc1f00a216dc43dacfb76bacd",
+    "os": "linux",
+    "arch": "amd64",
+    "digests": [
+      "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697"
+    ]
+  },
+  "scene_sha256": "a6664a3bd426d28a6c958b046901e3b3fd9656909700ad3dfb9bb43e198fd6f7",
+  "container_exit": {
+    "id": "defc586e7d9db6dc13936f1042b118004d3741a06e9a2caa640a3d0f226ace4a",
+    "image": "sha256:b45a696338c10c984487b9b91a215b20c579afabc1f00a216dc43dacfb76bacd",
+    "restart_count": 0,
+    "state": {
+      "Dead": false,
+      "Error": "",
+      "ExitCode": 1,
+      "FinishedAt": "2026-12-01T01:23:26.018784671Z",
+      "OOMKilled": false,
+      "Paused": false,
+      "Pid": 0,
+      "Restarting": false,
+      "Running": false,
+      "StartedAt": "2026-12-01T01:23:25.641598069Z",
+      "Status": "exited"
+    }
+  },
+  "targeted_cpu_tests": {
+    "result": "PASS",
+    "count": 35
+  },
+  "frozen_m05_m08_integrity": "PASS",
+  "operational_inventory_equal": true,
+  "evidence_root": "/root/ore-ms-artifacts/native-writer-owner-r4.vW0OmAWX",
+  "evidence_manifest_sha256": "d2bedea4458fbf6f6589cadc06badd2ef8a4773257fe648290bbcdfe7f579e02",
+  "evidence_sha256": {
+    "run/child.log": "93d4b06fb7f53371b668280e0ac2ce3bc8a0c4fbd6f000be4f68e92e5826428e",
+    "run/container-exit.json": "c6410695c2d85adca95c043504d43467efe7f6e7bf4f7a22276f84a4922fbbe4",
+    "container-created.json": "7805dbc01d38eee2eee437576eea223c28a0cd33a14c769e9cba075d626a66cf",
+    "image-traversal.jsonl": "c7c242df015ec8593821d70dc8c1bfd163089c8eda24abcf12b1ee6f6d5524f3",
+    "bind-permissions.txt": "ab5027a0beef7ddb9ca15db6c5a3a8204b34082b2c40b715d246c0504e85f78e",
+    "input/run-writer.sh": "8343ba6488332e9d86354b3a6f90c928f56bd93363222b6560bd00780eb6411b"
+  }
+}
