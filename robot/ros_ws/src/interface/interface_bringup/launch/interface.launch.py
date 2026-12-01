@@ -14,6 +14,8 @@ Dynamically computes FCU URL and TGT_SYSTEM from environment variables:
 """
 
 import os
+from pathlib import Path
+import xml.etree.ElementTree as ET
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, OpaqueFunction
@@ -54,6 +56,9 @@ def launch_setup(context, *args, **kwargs):
 
     # --- MAVROS (skipped in simple sim) -------------------------------------
     if sim_type != 'simple':
+        mavros_share = Path(FindPackageShare('mavros').perform(context))
+        version = ET.parse(mavros_share / 'package.xml').getroot().findtext('version')
+        mavros_release = tuple(int(part) for part in version.split('.')[:2])
         mavros_group = GroupAction([
             PushRosNamespace('interface'),
             IncludeLaunchDescription(
@@ -64,8 +69,8 @@ def launch_setup(context, *args, **kwargs):
                 launch_arguments={
                     'fcu_url': fcu_url,
                     'tgt_system': tgt_system,
-                    # Preserve the MAVROS namespace expected by AirStack consumers.
-                    'namespace': 'mavros',
+                    # Since MAVROS 2.15, plugins add their own mavros prefix.
+                    'namespace': '' if mavros_release >= (2, 15) else 'mavros',
                 }.items(),
             ),
         ])
