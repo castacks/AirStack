@@ -1,0 +1,23 @@
+{
+  "name": "WP07-registered-LWIR-contrast",
+  "source_revision": "335964e67",
+  "scene_seed": 111271,
+  "bootstrap_seed": 111272,
+  "scenes": 48,
+  "bootstrap_draws": 2000,
+  "geometry_px": [25, 33],
+  "target_sizes_px": [4, 6],
+  "background_code": 740,
+  "jitter_codes_inclusive": [-8, 8],
+  "rgb_contrast_codes_inclusive": [450, 750],
+  "lwir_contrast_codes_inclusive": [1050, 1550],
+  "lwir_transmission_divisors": [1, 2, 4, 8],
+  "controls": ["target", "decoy"],
+  "decoy_horizontal_shift_px": 6,
+  "arms": ["B01", "B02", "B03", "B04", "A01"],
+  "primary_paired_conditions": [2, 4, 8],
+  "primary_comparison": ["A01", "B03"],
+  "localization_radius_px": 1,
+  "high_confidence_diagnostic": 0.9,
+  "primary_question": "In the registered attenuation strata, does adaptive fusion retain supported localization and reduce false support on target-absent decoys relative to equal fusion?"
+}
