@@ -66,6 +66,8 @@ The intake covered the M12 protocol, the prior inventory at `02b290ea0`, the M11
 
 ## Predictor adapter gap
 
+The [PHY-28 offline verification](offline-phy28/README.md) exercises the frozen M08 arms, timing and custody boundaries, and M12 scoring semantics with synthetic fixtures. A physical binding still requires rig-specific evidence and a recorded disposition for partial-modality and prior-fallback output before applying the native joint gate.
+
 | Boundary | Frozen behavior observed | Required physical qualification and proposed implementation |
 | --- | --- | --- |
 | Input and preprocessing | `m08/contract.py` requires the exact CSV order `case,realization,split,R_code,G_code,B_code,lwir_code`. It reads integer detector codes through M07's configured forward model. No raw image decoder, native frame metadata or timestamp field is present. | Use a separately versioned acquisition-to-issue adapter. Retain full-precision native data, lock target ROIs and response mappings, validate linearity, gain, black level, rails and uncertainty, and record the eligibility of each code. Re-encoding a raw LWIR stream or applying per-frame display enhancement cannot calibrate a likelihood. Keep physical response/quantization choices outside the frozen M07/M08 configuration. |
