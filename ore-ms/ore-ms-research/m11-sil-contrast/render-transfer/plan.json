@@ -1,0 +1,23 @@
+{
+  "base": "e17cacd85",
+  "scene_count": 64,
+  "scene_seed": 111691,
+  "bootstrap_seed": 111692,
+  "bootstrap_draws": 2000,
+  "image_height_width": [25, 33],
+  "samples_per_pixel_axis": 8,
+  "offsets_px": {"small": 0.12, "large": 0.42},
+  "roll_degrees": {"upright": 0, "rolled": 32},
+  "chroma_optics": {"tight": {"sigma_px": 0.28, "mix": 0.04}, "broad": {"sigma_px": 0.95, "mix": 0.24}},
+  "luma_sigma_px": 0.24,
+  "footprints_px": [4, 6],
+  "lwir_divisors": [1, 2, 4, 8],
+  "assignment": ["marker_free", "copied", "weak", "wrong_pattern"],
+  "rgb_code_contrast": [320, 800],
+  "lwir_code_contrast": [1000, 1550],
+  "target_marker_amplitude": [36, 78],
+  "weak_marker_amplitude": [5, 8],
+  "noise_code_bound": 8,
+  "background_code": 740,
+  "decoy_shift_px": 6
+}
