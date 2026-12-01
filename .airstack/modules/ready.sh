@@ -32,7 +32,6 @@
 # name is robot_<domain>, so behavior is identical to the old domain-derived
 # paths — but fleets with custom robot names now gate on the right graph.
 READY_SENTINEL_TEMPLATES=(
-    "/%s/interface/mavros/mavros"
     "/%s/robot_state_publisher"
     "/%s/trajectory_controller/trajectory_control_node"
 )
@@ -89,9 +88,11 @@ function _gate_clock_ok {
 function _gate_nodes_ok {
     local domain="$1" name="$2" container="$3" nodes tmpl missing=0
     nodes=$(_ready_ros2_exec "$container" "$domain" "ros2 node list" 10)
+    # MAVROS 2.14 nests the node one level deeper than 2.15.
+    grep -Fqx -e "/$name/interface/mavros/mavros" -e "/$name/interface/mavros" <<< "$nodes" || return 1
     for tmpl in "${READY_SENTINEL_TEMPLATES[@]}"; do
         local want; want=$(printf "$tmpl" "$name")
-        if ! grep -qx "$want" <<< "$nodes"; then missing=1; fi
+        if ! grep -Fqx "$want" <<< "$nodes"; then missing=1; fi
     done
     (( missing == 0 ))
 }
