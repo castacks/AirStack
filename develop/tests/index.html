@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../docs/assets/StackedWhite.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1121,6 +1121,8 @@
       
         
       
+        
+      
     
     
     
@@ -1246,6 +1248,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/simulation/project-airsim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim
   
 
     
@@ -3713,6 +3743,8 @@
       
         
       
+        
+      
     
     
     
@@ -3813,6 +3845,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulation/project-airsim/ros_ws/src/pas_ros_bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim bridge
   
 
     
@@ -5898,13 +5958,13 @@
 <tr>
 <td><a href="system/test_build_docker.py"><code>system/test_build_docker.py</code></a></td>
 <td><code>build_docker</code></td>
-<td>Docker image builds (robot-desktop, gcs, isaac-sim, ms-airsim); records image sizes</td>
+<td>Docker image builds (robot-desktop, gcs, isaac-sim, ms-airsim, project-airsim); records image sizes</td>
 <td>Docker daemon</td>
 </tr>
 <tr>
 <td><a href="system/test_build_packages.py"><code>system/test_build_packages.py</code></a></td>
 <td><code>build_packages</code></td>
-<td><code>colcon build</code> inside each container (robot, GCS, ms-airsim ROS workspace)</td>
+<td><code>colcon build</code> inside each container (robot, GCS, ms-airsim and project-airsim ROS workspaces)</td>
 <td>Docker daemon</td>
 </tr>
 <tr>
@@ -5922,7 +5982,7 @@
 <tr>
 <td><a href="system/test_sensors.py"><code>system/test_sensors.py</code></a></td>
 <td><code>sensors</code></td>
-<td>After liveliness in collection order: sim + robot stereo/depth Hz (<strong>Isaac:</strong> batched <code>ros2 topic hz</code> to avoid bridge overload; <strong>ms-airsim:</strong> single batch), filtered LiDAR via <code>echo --once</code> + cloud sanity (isaacsim), sim RTF, <code>test_sensor_streams_stable</code></td>
+<td>After liveliness in collection order: sim + robot stereo/depth Hz (<strong>Isaac:</strong> batched <code>ros2 topic hz</code> to avoid bridge overload; <strong>ms-airsim, project-airsim:</strong> single batch), filtered LiDAR via <code>echo --once</code> + cloud sanity (LiDAR sims: isaacsim, projectairsim), sim RTF, <code>test_sensor_streams_stable</code></td>
 <td>Docker daemon, GPU, sim license</td>
 </tr>
 <tr>
@@ -6119,10 +6179,10 @@ and are driven by <a href="system/test_sensors.py"><code>system/test_sensors.py<
 <tr>
 <td>Robot → same topic names (bridge)</td>
 <td>Publish rate</td>
-<td>Same <strong>two-at-a-time</strong> chunking on the robot container for Isaac. ms-airsim: one batch of four topics.</td>
+<td>Same <strong>two-at-a-time</strong> chunking on the robot container for Isaac. ms-airsim / project-airsim: one batch of four topics.</td>
 </tr>
 <tr>
-<td>Robot → filtered <code>.../ouster/point_cloud</code></td>
+<td>Robot → filtered <code>.../ouster/point_cloud</code> (isaacsim, projectairsim)</td>
 <td>Stream alive</td>
 <td><code>ros2 topic echo --once</code> per robot (not Hz — large <code>PointCloud2</code>).</td>
 </tr>
@@ -6244,7 +6304,7 @@ want to attach a debugger. Requires a local Python environment.</p>
 <tr>
 <td><code>--sim</code></td>
 <td><code>isaacsim</code></td>
-<td>Comma-separated sim targets (<code>msairsim</code> opt-in)</td>
+<td>Comma-separated sim targets (<code>msairsim</code>, <code>projectairsim</code> opt-in)</td>
 </tr>
 <tr>
 <td><code>--num-robots</code></td>
@@ -7097,10 +7157,10 @@ opened, updated, or reopened against <code>main</code> or <code>develop</code>.<
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/StackedWhite.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1131,6 +1131,8 @@
       
         
       
+        
+      
     
     
     
@@ -1259,6 +1261,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="project-airsim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim
   
 
     
@@ -3715,6 +3745,8 @@
       
         
       
+        
+      
     
     
     
@@ -3812,6 +3844,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation/project-airsim/ros_ws/src/pas_ros_bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim bridge
   
 
     
@@ -5858,7 +5918,7 @@
 
 <h1 id="simulation">Simulation<a class="headerlink" href="#simulation" title="Permanent link">&para;</a></h1>
 <p>AirStack provides simulation environments for developing and testing autonomous systems before deploying to hardware. Simulation enables rapid iteration, safe testing of edge cases, and multi-robot scenarios.</p>
-<p>Three simulators are supported because no single one covers every development need: <strong>Isaac Sim</strong> (primary) for high-fidelity rendering, physics, and full sensor suites; <strong>Microsoft AirSim (legacy)</strong> for native PX4-in-the-loop testing with pre-built Unreal Engine scenes and no Omniverse dependency; and <strong>Simple Sim</strong> for fast, lightweight iteration on planning and perception code without PX4 or a heavyweight GPU workload. Pick the lightest simulator that exercises what you're working on.</p>
+<p>Four simulators are supported because no single one covers every development need: <strong>Isaac Sim</strong> (primary) for high-fidelity rendering, physics, and full sensor suites; <strong>Project AirSim</strong> for PX4-in-the-loop testing in packaged Unreal Engine 5 environments with stereo, depth, and LiDAR and no Omniverse dependency; <strong>Microsoft AirSim (legacy)</strong> for PX4-in-the-loop testing with pre-built Unreal Engine 4 scenes (stereo and depth only); and <strong>Simple Sim</strong> for fast, lightweight iteration on planning and perception code without PX4 or a heavyweight GPU workload. Pick the lightest simulator that exercises what you're working on.</p>
 <h2 id="directory-structure">Directory Structure<a class="headerlink" href="#directory-structure" title="Permanent link">&para;</a></h2>
 <p>The simulation components are organized under <code>simulation/</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>simulation/
@@ -5876,17 +5936,25 @@
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   │   └── Dockerfile             # Image definition
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── config/                    # Microsoft AirSim (legacy) settings.json
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   └── ros_ws/                    # Depth bridge ROS package
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>└── simple-sim/
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    ├── docker/                    # Simple simulator container
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    │   └── docker-compose.yaml    # Launch configuration
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    ├── models/                    # Lightweight simulation models
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    └── ros_ws/                    # Simple sim ROS workspace
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>├── project-airsim/
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│   ├── docker/                    # Project AirSim containerization
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│   │   ├── docker-compose.yaml    # Launch configuration
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   │   └── Dockerfile             # Image definition
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   ├── config/                    # Scene/robot config generator
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   ├── assets/envs/               # Packaged UE5 environments (fetched on first use)
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│   └── ros_ws/                    # C++ ROS 2 bridge (pas_ros_bridge)
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>└── simple-sim/
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    ├── docker/                    # Simple simulator container
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    │   └── docker-compose.yaml    # Launch configuration
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    ├── models/                    # Lightweight simulation models
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    └── ros_ws/                    # Simple sim ROS workspace
 </span></code></pre></div>
 <h2 id="launch-structure">Launch Structure<a class="headerlink" href="#launch-structure" title="Permanent link">&para;</a></h2>
 <p>Simulation components are launched via Docker Compose. Each simulator has its own configuration:</p>
 <ul>
 <li><strong>Isaac Sim:</strong> <code>simulation/isaac-sim/docker/docker-compose.yaml</code></li>
 <li><strong>Microsoft AirSim (legacy):</strong> <code>simulation/ms-airsim/docker/docker-compose.yaml</code></li>
+<li><strong>Project AirSim:</strong> <code>simulation/project-airsim/docker/docker-compose.yaml</code></li>
 <li><strong>Simple Sim:</strong> <code>simulation/simple-sim/docker/docker-compose.yaml</code></li>
 </ul>
 <p><strong>Key launch points:</strong></p>
@@ -5931,6 +5999,17 @@
 </ul>
 <p><strong>Launch:</strong> <code>airstack up --sim airsim</code></p>
 <p><strong>Location:</strong> <code>simulation/ms-airsim/</code></p>
+<h3 id="project-airsim-unreal-engine-5">Project AirSim (Unreal Engine 5)<a class="headerlink" href="#project-airsim-unreal-engine-5" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/iamaisim/ProjectAirSim">Project AirSim</a> is the maintained successor to Microsoft AirSim (IAMAI Simulations; UE5; MIT). AirStack runs a packaged UE5 environment, PX4 SITL in lockstep, and a C++ ROS 2 bridge in one container, publishing the same sensor topics as the other simulators plus a 3D LiDAR.</p>
+<p><strong>Use cases:</strong></p>
+<ul>
+<li>PX4-in-the-loop testing in UE5 environments</li>
+<li>LiDAR + stereo autonomy, including the default MIGHTY stack (<code>full_default</code>)</li>
+<li>Headless camera rendering for CI</li>
+</ul>
+<p><strong>Launch:</strong> <code>airstack up --sim projectairsim</code></p>
+<p><strong>Location:</strong> <code>simulation/project-airsim/</code></p>
+<p><strong>Getting Started:</strong> <a href="project-airsim/">Project AirSim</a></p>
 <h3 id="simple-sim-lightweight">Simple Sim (Lightweight)<a class="headerlink" href="#simple-sim-lightweight" title="Permanent link">&para;</a></h3>
 <p>A lightweight kinematic simulator (single ROS 2 node, no PX4/MAVROS — it mocks the MAVROS interface directly) for fast iteration when full Isaac Sim fidelity isn't needed. Single robot only. See <a href="simple_sim/">Simple Sim</a>.</p>
 <p><strong>Use cases:</strong></p>
@@ -6180,10 +6259,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

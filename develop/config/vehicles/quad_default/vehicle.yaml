@@ -24,6 +24,17 @@ airframe:
   base_urdf: robot_descriptions/iris/urdf/iris_with_sensors.pegasus.robot.urdf
   # ms-airsim runs a reduced stereo-only URDF today; `airstack up --sim airsim`
   # keeps exporting it (env wins over the fleet resolver's URDF_FILE).
+  # Project AirSim likewise: `--sim projectairsim` exports
+  # iris_stereo_lidar.project-airsim.urdf (stereo + body-aligned ouster frame).
+
+# Project AirSim representation of this airframe (read by
+# simulation/project-airsim/config/generate_scene.py). `physics` is the
+# vehicle-level default; a fleet's sim.physics / robots.<name>.physics and
+# PROJECT_AIRSIM_PHYSICS (airstack up --physics) override it, in that order
+# of increasing precedence. jsbsim uses the Auterion quadrotor_x model that
+# ships inside the packaged environments.
+project_airsim:
+  physics: fast-physics
 
 # One entry per sensor: the real driver and the sim representation declared
 # together (one source of truth for both worlds). `id` is the sensors/* topic

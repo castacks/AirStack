@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/StackedWhite.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1121,6 +1121,8 @@
       
         
       
+        
+      
     
     
     
@@ -1246,6 +1248,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../simulation/project-airsim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim
   
 
     
@@ -3850,6 +3880,8 @@
       
         
       
+        
+      
     
     
     
@@ -3950,6 +3982,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../simulation/project-airsim/ros_ws/src/pas_ros_bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim bridge
   
 
     
@@ -6067,13 +6127,13 @@
 <td><code>AUTOLAUNCH</code></td>
 <td>If <code>false</code>, containers spawn idle with no launch command (tmux session still created)</td>
 <td><code>"true"</code></td>
-<td>Container <code>command:</code> of every robot service, <code>isaac-sim</code>, <code>ms-airsim</code>, and <code>gcs</code> (each gates its tmux autolaunch on it)</td>
+<td>Container <code>command:</code> of every robot service, <code>isaac-sim</code>, <code>ms-airsim</code>, <code>project-airsim</code>, and <code>gcs</code> (each gates its tmux autolaunch on it)</td>
 </tr>
 <tr>
 <td><code>NUM_ROBOTS</code></td>
 <td>Number of robot containers to launch (compose replicas)</td>
 <td><code>"1"</code></td>
-<td><code>deploy.replicas</code> of <code>robot-desktop</code>/<code>robot-offboard</code>; forwarded into <code>isaac-sim</code>, <code>ms-airsim</code>, and <code>gcs</code> containers (drone spawn count / peer list). Overridden by <code>airstack up --robots N</code>; derived from the fleet file with <code>--fleet</code></td>
+<td><code>deploy.replicas</code> of <code>robot-desktop</code>/<code>robot-offboard</code>; forwarded into <code>isaac-sim</code>, <code>ms-airsim</code>, <code>project-airsim</code>, and <code>gcs</code> containers (drone spawn count / peer list). Overridden by <code>airstack up --robots N</code>; derived from the fleet file with <code>--fleet</code></td>
 </tr>
 <tr>
 <td><code>RECORD_BAGS</code></td>
@@ -6238,6 +6298,18 @@
 <td><code>ms-airsim</code> <code>environment:</code></td>
 </tr>
 <tr>
+<td><code>PROJECT_AIRSIM_HEADLESS</code></td>
+<td><code>--headless</code></td>
+<td>Run the UE5 environment off-screen (cameras and LiDAR still render)</td>
+<td><code>project-airsim</code> <code>environment:</code></td>
+</tr>
+<tr>
+<td><code>PROJECT_AIRSIM_PHYSICS</code></td>
+<td><code>--physics fast-physics\|jsbsim</code></td>
+<td>Vehicle dynamics model for every robot; overrides the fleet and vehicle defaults</td>
+<td><code>project-airsim</code> <code>environment:</code> → <code>config/generate_scene.py</code></td>
+</tr>
+<tr>
 <td><code>QT_QPA_PLATFORM</code></td>
 <td><code>--headless</code> (sets <code>offscreen</code>)</td>
 <td>Keeps Qt tools (RViz etc.) from requiring a display</td>
@@ -6245,13 +6317,13 @@
 </tr>
 <tr>
 <td><code>COMPOSE_PROFILES</code></td>
-<td><code>--sim isaac\|airsim\|simple</code> (swaps the simulator profile; <code>simple</code> also drops <code>desktop</code>), <code>--fleet</code> (heterogeneous: swaps <code>desktop</code> for <code>fleet</code>)</td>
+<td><code>--sim isaac\|airsim\|projectairsim\|simple</code> (swaps the simulator profile; <code>simple</code> also drops <code>desktop</code>), <code>--fleet</code> (heterogeneous: swaps <code>desktop</code> for <code>fleet</code>)</td>
 <td>Overrides the <code>.env</code> value above</td>
 <td>Docker Compose profile selection</td>
 </tr>
 <tr>
 <td><code>URDF_FILE</code></td>
-<td><code>--sim isaac\|airsim</code></td>
+<td><code>--sim isaac\|airsim\|projectairsim</code></td>
 <td>Swaps to the simulator-matched sensor URDF</td>
 <td>As in Robot Identity &amp; Description</td>
 </tr>
@@ -6262,10 +6334,10 @@
 <td>As in Isaac Sim</td>
 </tr>
 <tr>
-<td><code>ISAAC_SIM_SCENE</code>, <code>ISAAC_SIM_STAGE_SCALE</code>, <code>MS_AIRSIM_SCENE</code></td>
+<td><code>ISAAC_SIM_SCENE</code>, <code>ISAAC_SIM_STAGE_SCALE</code>, <code>MS_AIRSIM_SCENE</code>, <code>PROJECT_AIRSIM_ENV</code></td>
 <td><code>--scene &lt;shortname&gt;</code> via <code>simulation/resolve_scene.py</code> (<code>simulation/scenes.yaml</code> catalog)</td>
 <td>Scene selection for the active simulator — see <a href="../../../simulation/scenes/">Scenes</a></td>
-<td><code>isaac-sim</code> / <code>ms-airsim</code> <code>environment:</code> → the launch scripts / <code>entrypoint.sh</code></td>
+<td><code>isaac-sim</code> / <code>ms-airsim</code> / <code>project-airsim</code> <code>environment:</code> → the launch scripts / <code>entrypoint.sh</code></td>
 </tr>
 </tbody>
 </table>
@@ -6289,6 +6361,21 @@
 <td><code>MS_AIRSIM_SCENE</code>, <code>MS_AIRSIM_ENV_DIR</code>, <code>MS_AIRSIM_BINARY_PATH</code>, <code>MS_AIRSIM_HEADLESS</code>, <code>MS_AIRSIM_PX4_START_DELAY</code></td>
 <td>UE4 scene fetching/selection, binary override, off-screen rendering, PX4 start delay</td>
 <td><a href="../../../simulation/ms-airsim/docker/">MS AirSim Docker</a></td>
+</tr>
+<tr>
+<td><code>PROJECT_AIRSIM_ENV</code>, <code>PROJECT_AIRSIM_ENV_DIR</code>, <code>PROJECT_AIRSIM_BINARY_PATH</code>, <code>PROJECT_AIRSIM_RELEASE</code></td>
+<td>UE5 environment selection, host download directory, launcher override, Project AirSim release to fetch from (default <code>v1.1.0</code>)</td>
+<td><a href="../../../simulation/project-airsim/">Project AirSim</a></td>
+</tr>
+<tr>
+<td><code>PROJECT_AIRSIM_HEADLESS</code>, <code>PROJECT_AIRSIM_PHYSICS</code>, <code>PROJECT_AIRSIM_LUMEN</code>, <code>PROJECT_AIRSIM_PX4_START_DELAY</code></td>
+<td>Off-screen rendering, dynamics model (<code>fast-physics</code>/<code>jsbsim</code>), Lumen global illumination, PX4 start delay</td>
+<td><a href="../../../simulation/project-airsim/">Project AirSim</a></td>
+</tr>
+<tr>
+<td><code>PROJECT_AIRSIM_CAM_*</code>, <code>PROJECT_AIRSIM_LIDAR_*</code>, <code>PROJECT_AIRSIM_CHASE_CAM</code>, <code>PROJECT_AIRSIM_SPAWN_ORIGIN</code></td>
+<td>Stereo camera and LiDAR parameters, third-person chase camera, spawn origin</td>
+<td><a href="../../../simulation/project-airsim/">Project AirSim</a></td>
 </tr>
 <tr>
 <td><code>BAG_STORAGE_PATH</code></td>
@@ -6451,10 +6538,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

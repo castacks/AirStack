@@ -91,7 +91,11 @@ RUN python3 -m pip install --no-cache-dir --break-system-packages --ignore-insta
   "setuptools==79.0.1" \
   wheel
 
-# Install any additional ROS2 packages
+# Install any additional ROS2 packages.
+# MAVROS >= 2.16 is enforced below. 2.15.x drops px4_config.yaml plugin
+# parameters (mavros#2294). 2.15.0-2.16.x also nest plugin topics under the UAS
+# node name (mavros#2310, fixed in 2.17); interface.launch.py compensates for that
+# per installed version (mavros_launch_namespace).
 RUN apt update -y && apt install -y --no-install-recommends \
   ros-dev-tools \
   ros-${ROS_DISTRO}-mavros \
@@ -106,7 +110,9 @@ RUN apt update -y && apt install -y --no-install-recommends \
   ros-${ROS_DISTRO}-xacro \
   ros-${ROS_DISTRO}-ament-package \
   python3-colcon-common-extensions \
-  && rm -rf /var/lib/apt/lists/*
+  && rm -rf /var/lib/apt/lists/* \
+  && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' ros-${ROS_DISTRO}-mavros)" ge 2.16 \
+  || { echo "MAVROS >= 2.16 required: 2.15.x silently drops px4_config.yaml plugin parameters (mavros#2294)" >&2; exit 1; }
 
 RUN /opt/ros/${ROS_DISTRO}/lib/mavros/install_geographiclib_datasets.sh
 
@@ -270,7 +276,9 @@ RUN apt update -y && apt install -y --no-install-recommends \
   ros-${ROS_DISTRO}-xacro \
   ros-${ROS_DISTRO}-ament-package \
   python3-colcon-common-extensions \
-  && rm -rf /var/lib/apt/lists/*
+  && rm -rf /var/lib/apt/lists/* \
+  && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' ros-${ROS_DISTRO}-mavros)" ge 2.16 \
+  || { echo "MAVROS >= 2.16 required: 2.15.x silently drops px4_config.yaml plugin parameters (mavros#2294)" >&2; exit 1; }
 
 # Install emoji font support and refresh font cache
 RUN apt-get update && apt-get install -y --no-install-recommends \

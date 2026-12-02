@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/StackedWhite.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1121,6 +1121,8 @@
       
         
       
+        
+      
     
     
     
@@ -1246,6 +1248,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulation/project-airsim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim
   
 
     
@@ -3702,6 +3732,8 @@
       
         
       
+        
+      
     
     
     
@@ -3799,6 +3831,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation/project-airsim/ros_ws/src/pas_ros_bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim bridge
   
 
     
@@ -5876,7 +5936,60 @@ its own notes. -->
 
 <h2 id="0210-unreleased">0.21.0 (Unreleased)<a class="headerlink" href="#0210-unreleased" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>New modules: RAVEN semantic planner and the geometric exploration
+<li><strong>Project AirSim simulator backend (<code>airstack up --sim projectairsim</code>).</strong>
+  <a href="https://github.com/iamaisim/ProjectAirSim">Project AirSim</a>, the
+  IAMAI-maintained UE5 successor to Microsoft AirSim, joins Isaac Sim,
+  Microsoft AirSim (legacy) and Simple Sim
+  (<a href="../simulation/project-airsim/">guide</a>). One <code>project-airsim</code>
+  container runs a packaged UE5 environment (Blocks by default, others via
+  <code>--scene</code>, fetched and SHA-256-verified on first launch), PX4 SITL v1.16.1
+  in lockstep, and the C++ <code>pas_ros_bridge</code>. The bridge is a single process
+  serving every robot on its own DDS domain, because Project AirSim's topic
+  socket admits one client; it publishes the same stereo/depth/ground-truth
+  topics as the other simulators plus a 10 Hz LiDAR sweep
+  (<code>sensors/ouster/point_cloud_raw</code>). Unlike Microsoft AirSim (legacy), the
+  default MIGHTY stack therefore runs on it, and cameras render headless. New
+  flag <code>--physics fast-physics|jsbsim</code>, per robot via fleet
+  <code>robots.&lt;name&gt;.physics</code> / <code>sim.physics</code> (JSBSim is experimental: PX4's EKF
+  does not yet complete tilt alignment). Validated with liveliness, sensors,
+  takeoff/hover/land (0.5–2 m/s), fixed trajectories, MIGHTY waypoint flight,
+  and two robots. <code>PROJECT_AIRSIM_LUMEN</code> toggles Lumen GI and reflections
+  per camera in environments packaged with the plugin from Project AirSim
+  <code>main</code>; the guide covers packaging a custom environment (including UE 5.8).
+  Integration findings now encoded as defaults:</li>
+<li>The packaged Blocks world origin is inside a block, so spawns are
+    anchored at a surveyed point.</li>
+<li>Project AirSim's dipole magnetometer only agrees with PX4's World
+    Magnetic Model near its reference location, which is now the default
+    home.</li>
+<li>Its own PX4 control link is parked on an unused port so it cannot take
+    MAVROS's.</li>
+<li>The C++ client is compiled from a pinned, SHA-verified sparse clone; no
+    Project AirSim source enters the repository.</li>
+<li>
+<p><strong>Fix: PX4 SITL image builds.</strong> PX4's <code>Tools/setup/ubuntu.sh</code> pulls the
+  newest pandas, which needs numpy ≥ 2 and cannot replace the Debian numpy
+  1.26 that ROS Jazzy is built against. The ms-airsim and project-airsim
+  images pin <code>numpy&lt;2</code> for that step.</p>
+</li>
+<li>
+<p><strong>Fix: MAVROS 2.15–2.16 moved every MAVROS topic to
+  <code>interface/mavros/mavros/...</code>.</strong> Plugin sub-nodes took the UAS node's
+  fully qualified name (mavros#2310, fixed upstream in 2.17.0), so
+  robot_interface, the stacks and <code>airstack ready</code> subscribed to topics no
+  publisher served. Robots in every simulator could not reach PX4; the
+  committed wiring baselines recorded those topics as "no publishers".
+  <code>interface.launch.py</code> now picks the MAVROS launch namespace by installed
+  version, so the topics are <code>interface/mavros/&lt;topic&gt;</code> on every release. On
+  2.15–2.16 the UAS node itself is <code>interface/mavros</code>, and the readiness and
+  liveliness sentinels accept either name. The robot image now requires MAVROS
+  ≥ 2.16, because 2.15.x silently drops <code>px4_config.yaml</code> plugin parameters
+  (mavros#2294). This replaces 0.20.9's pin: the robot and GCS images install
+  MAVROS from the regular Jazzy apt repository again, without the ROS
+  snapshot of 2026-06-18. Every stack's <code>wiring.md</code> is regenerated.</p>
+</li>
+<li>
+<p><strong>New modules: RAVEN semantic planner and the geometric exploration
   planner.</strong> Two global planners now ship as external modules and pinned
   reference stacks: <a href="https://github.com/castacks/asm_raven">asm_raven</a>
   (RAVEN, ICRA 2026 — RayFronts open-set semantic ray-frontier map + behavior
@@ -5888,7 +6001,8 @@ its own notes. -->
   with its bounded viewpoint sampling; stack <code>full_exploration</code>). Both stacks
   are one <code>&lt;include&gt;</code> swap against <code>full_default</code>: the MIGHTY bridge follows
   the published <code>global_plan</code> directly, and its LiDAR-based world model keeps
-  working in unlit scenes where stereo disparity does not.</li>
+  working in unlit scenes where stereo disparity does not.</p>
+</li>
 <li><strong><code>global_plan_navigate_bridge</code>.</strong> New trunk package that turns a
   <code>global_plan</code> topic into <code>NavigateTask</code> goals (cancel-then-resend on each new
   plan), so global planners that only publish a path can drive a
@@ -6094,10 +6208,10 @@ its own notes. -->
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

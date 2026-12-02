@@ -27,8 +27,12 @@ from conftest import (
 )
 
 
+# A '|' separates acceptable alternatives: MAVROS's UAS node is
+# .../interface/mavros/mavros on MAVROS <= 2.14 and >= 2.17 and
+# .../interface/mavros on 2.15.x-2.16.x (interface.launch.py's
+# mavros_launch_namespace keeps the topics at .../interface/mavros/<topic>).
 SENTINEL_NODE_TEMPLATES = [
-    "/robot_{N}/interface/mavros/mavros",
+    "/robot_{N}/interface/mavros/mavros|/robot_{N}/interface/mavros",
     "/robot_{N}/robot_state_publisher",
     "/robot_{N}/trajectory_controller/trajectory_control_node",
 ]
@@ -103,6 +107,26 @@ def _check_sim_startup_process(env):
     ok, message = _check_tmux_panes(env)
     if not ok:
         return ok, message
+    if env["sim"] == "projectairsim":
+        # Still starting = healthy: a first launch builds the bridge and
+        # downloads the environment (GBs) before Unreal exists. Otherwise the
+        # GPU must be visible and the Unreal process (any build configuration
+        # runs from <Project>/Binaries/Linux/) alive; port readiness is left to
+        # the /clock wait.
+        result = docker_exec(
+            env["sim_container"],
+            "pgrep -f 'fetch_env.sh|colcon build' >/dev/null && exit 0; "
+            "nvidia-smi -L >/dev/null && "
+            "pgrep -f '/Binaries/Linux/' >/dev/null",
+            timeout=10,
+        )
+        if result.returncode != 0:
+            return False, (
+                "Project AirSim infrastructure prerequisite failed: no environment "
+                "download or bridge build in progress, and the GPU is unavailable "
+                "or the UE5 process exited"
+            )
+        return True, "Project AirSim starting up or UE5 process healthy"
     if env["sim"] != "msairsim":
         return True, message
     result = docker_exec(
@@ -146,8 +170,11 @@ def _check_sentinel_nodes(env):
         if result.returncode != 0:
             return False, f"ros2 node list failed for robot_{n}"
         nodes = set(result.stdout.splitlines())
-        expected = {t.format(N=n) for t in SENTINEL_NODE_TEMPLATES}
-        missing = expected - nodes
+        missing = {
+            t.format(N=n)
+            for t in SENTINEL_NODE_TEMPLATES
+            if not set(t.format(N=n).split("|")) & nodes
+        }
         if missing:
             logger.warning("robot_%d missing nodes: %s", n, sorted(missing))
             all_missing[f"robot_{n}"] = sorted(missing)

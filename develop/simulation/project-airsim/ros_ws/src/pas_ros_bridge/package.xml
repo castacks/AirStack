@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>pas_ros_bridge</name>
+  <version>0.1.0</version>
+  <description>
+    Project AirSim to ROS 2 bridge for AirStack (C++). One process serves every
+    robot of the loaded scene — Project AirSim's topic socket admits a single
+    client — and publishes each robot's stereo images, depth, camera_info,
+    LiDAR, ground-truth odometry and /clock on that robot's ROS_DOMAIN_ID, in
+    the same topic layout as the Isaac Sim and legacy AirSim bridges. Also
+    provides pas_scene_loader, which loads the generated scene and exits.
+  </description>
+  <maintainer email="airlab@andrew.cmu.edu">AirLab CMU</maintainer>
+  <license>BSD-3-Clause-Clear</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>rosgraph_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+  <!-- Project AirSim C++ client: not a rosdep key — compiled from a pinned
+       sparse clone into /opt/projectairsim by the project-airsim image
+       (find_package(ProjectAirSimCppClient), hint PROJECT_AIRSIM_CLIENT_ROOT). -->
+
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

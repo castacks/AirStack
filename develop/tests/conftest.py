@@ -24,8 +24,8 @@ from harness.run_meta import write_run_meta
 def pytest_addoption(parser):
     parser.addoption("--sim", default="isaacsim",
                      help="Comma-separated sim targets: isaacsim, msairsim, "
-                          "simplesim. Default isaacsim; pass --sim msairsim "
-                          "to opt in. simplesim only drives the simple_sim "
+                          "projectairsim, simplesim. Default isaacsim; pass "
+                          "--sim msairsim or --sim projectairsim to opt in. simplesim only drives the simple_sim "
                           "smoke test (-m simple_sim).")
     parser.addoption("--num-robots", default="1,3",
                      help="Comma-separated robot counts, e.g. 1,3")
@@ -269,6 +269,7 @@ def airstack_env(request):
         # robot-desktop, so the desktop profile must stay off (see SIM_CONFIG).
         "COMPOSE_PROFILES": cfg.get("compose_profiles", f"desktop,{cfg['profile']}"),
         "MS_AIRSIM_HEADLESS": "true" if headless else "false",
+        "PROJECT_AIRSIM_HEADLESS": "true" if headless else "false",
         "ISAAC_SIM_HEADLESS": "true" if headless else "false",
     }
     if headless:

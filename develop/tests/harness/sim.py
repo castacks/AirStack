@@ -24,11 +24,29 @@ SIM_CONFIG = {
             "MS_AIRSIM_BINARY_PATH": "",
         },
     },
+    # Project AirSim (UE5): one container runs the packaged env, PX4 SITL and
+    # the C++ pas_ros_bridge, which publishes the same stereo/depth topics as
+    # ms-airsim PLUS the raw Ouster-style LiDAR (has_lidar → the filtered
+    # LiDAR liveliness/sanity probes run, as on Isaac).
+    "projectairsim": {
+        "profile": "project-airsim",
+        "sim_container": "project-airsim",
+        "sim_setup_bash": "/root/ros_ws/install/setup.bash",
+        "robot_setup_bash": "/root/AirStack/robot/ros_ws/install/setup.bash",
+        "has_lidar": True,
+        "extra_env": {
+            "URDF_FILE": "robot_descriptions/iris/urdf/iris_stereo_lidar.project-airsim.urdf",
+            # Clear user-set paths in .env so the entrypoint auto-fetches Blocks.
+            "PROJECT_AIRSIM_ENV_DIR": "",
+            "PROJECT_AIRSIM_BINARY_PATH": "",
+        },
+    },
     "isaacsim": {
         "profile": "isaac-sim",
         "sim_container": "isaac-sim",
         "sim_setup_bash": "/opt/ros/jazzy/setup.bash",
         "robot_setup_bash": "/root/AirStack/robot/ros_ws/install/setup.bash",
+        "has_lidar": True,
         "extra_env": {
             "ISAAC_SIM_USE_STANDALONE": "true",
             "ISAAC_SIM_SCRIPT_NAME": "example_multi_px4_pegasus_launch_script.py",

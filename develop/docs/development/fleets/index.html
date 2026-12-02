@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/StackedWhite.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1288,6 +1288,8 @@
       
         
       
+        
+      
     
     
     
@@ -1416,6 +1418,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../simulation/project-airsim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim
   
 
     
@@ -3872,6 +3902,8 @@
       
         
       
+        
+      
     
     
     
@@ -3969,6 +4001,34 @@
     
   
     Microsoft AirSim (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../simulation/project-airsim/ros_ws/src/pas_ros_bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project AirSim bridge
   
 
     
@@ -6071,7 +6131,8 @@ replica-based default — a contract test pins the parity):</p>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">domain_policy</span><span class="p">:</span><span class="w"> </span><span class="nv">auto</span><span class="p p-Indicator">,</span><span class="nt"> gossip_domain</span><span class="p">:</span><span class="w"> </span><span class="nv">99</span><span class="p p-Indicator">,</span><span class="nt"> gcs_domain</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 <p>Per-robot keys: <code>vehicle</code>, <code>stack</code>, <code>unit</code>, <code>spawn</code> (sim-only, <code>[x, y, z]</code> m),
-<code>hosts</code> (split placement), <code>overrides</code> (leaf values only — accepted by the
+<code>hosts</code> (split placement), <code>physics</code> (Project AirSim only, see
+<a href="#simulation">Simulation</a>), <code>overrides</code> (leaf values only — accepted by the
 schema, launch-time application is future work). <code>defaults:</code> keeps
 homogeneous fleets terse. A robot needing different <em>topology</em> points at a
 different stack folder — that division keeps fleet files skimmable.</p>
@@ -6083,7 +6144,8 @@ then as <code>&lt;alias&gt;/&lt;stack&gt;</code> against external stack repos de
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>airstack<span class="w"> </span>fleet<span class="w"> </span>list<span class="w">                              </span><span class="c1"># what exists, robots, shape</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>airstack<span class="w"> </span>up<span class="w"> </span>--fleet<span class="w"> </span>sim_one_default<span class="w"> </span>--sim<span class="w"> </span>isaac<span class="w">  </span><span class="c1"># homogeneous: replicas</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>airstack<span class="w"> </span>up<span class="w"> </span>--fleet<span class="w"> </span>sim_three_mixed<span class="w"> </span>--sim<span class="w"> </span>isaac<span class="w">  </span><span class="c1"># heterogeneous: generated services</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>airstack<span class="w"> </span>ready
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>airstack<span class="w"> </span>up<span class="w"> </span>--fleet<span class="w"> </span>sim_one_default<span class="w"> </span>--sim<span class="w"> </span>projectairsim<span class="w">  </span><span class="c1"># same fleet on Project AirSim</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>airstack<span class="w"> </span>ready
 </span></code></pre></div>
 <p><code>--fleet &lt;name&gt;</code> (or an explicit <code>FLEET_CONFIG_FILE</code> env var, which the test
 harness uses):</p>
@@ -6180,6 +6242,20 @@ each half runs</em>:</p>
 <li><strong>ms-airsim</strong> — <code>generate_settings.py</code> already consumes <code>NUM_ROBOTS</code>, which
   the fleet derives; nothing more is needed (spawn spacing stays the
   simulator's <code>AIRSIM_SPAWN_SPACING</code> grid for now).</li>
+<li><strong>Project AirSim</strong> — <code>simulation/project-airsim/config/generate_scene.py</code>
+  reads the fleet file: one vehicle per robot, at its <code>spawn</code> (relative to
+  the environment's spawn origin). Each robot's dynamics model
+  (<code>fast-physics</code>, or the experimental <code>jsbsim</code>) resolves, first hit wins:
+  <code>PROJECT_AIRSIM_PHYSICS</code> (<code>airstack up --physics</code>) › <code>robots.&lt;name&gt;.physics</code>
+  › <code>sim.physics</code> › the vehicle's <code>project_airsim.physics</code> › <code>fast-physics</code>.
+  Other simulators ignore both keys.</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">robots</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">robot_1</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">spawn</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.07</span><span class="p p-Indicator">]}</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">robot_2</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">spawn</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.07</span><span class="p p-Indicator">],</span><span class="nt"> physics</span><span class="p">:</span><span class="w"> </span><span class="nv">jsbsim</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># per robot</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nt">sim</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">scene</span><span class="p">:</span><span class="w"> </span><span class="nv">default</span><span class="p p-Indicator">,</span><span class="nt"> physics</span><span class="p">:</span><span class="w"> </span><span class="nv">fast-physics</span><span class="p p-Indicator">}</span><span class="w">         </span><span class="c1"># fleet-wide default</span>
+</span></code></pre></div>
+<ul>
 <li><strong>Test harness</strong> — <code>airstack test ... --fleet &lt;name&gt;</code> passes
   <code>FLEET_CONFIG_FILE</code> + the derived <code>NUM_ROBOTS</code> through <code>airstack_env</code>
   (Isaac runs pin <code>fleet_spawn.py</code>). Without <code>--fleet</code>, <code>--num-robots</code>
@@ -6248,12 +6324,12 @@ launch-time fleet default from <code>airstack.yaml</code> (select fleets explici
 </tbody>
 </table>
 <h2 id="cli-reference">CLI reference<a class="headerlink" href="#cli-reference" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>airstack<span class="w"> </span>fleet<span class="w"> </span>list<span class="w">                </span><span class="c1"># fleets: robots, vehicles, stacks, shape</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>airstack<span class="w"> </span>fleet<span class="w"> </span>generate<span class="w"> </span>&lt;fleet&gt;<span class="w">    </span><span class="c1"># per-robot compose for heterogeneous fleets</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>airstack<span class="w"> </span>up<span class="w"> </span>--fleet<span class="w"> </span>&lt;name&gt;<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w">   </span><span class="c1"># validate + export + (re)generate + up</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>airstack<span class="w"> </span>sync<span class="w">                      </span><span class="c1"># airstack.yaml → modules, external stacks,</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">                                   </span><span class="c1"># fleet validation, effective_sources.yaml</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>python3<span class="w"> </span>tools/fleet/resolve_fleet.py<span class="w"> </span>config/fleets/&lt;f&gt;.yaml<span class="w"> </span>--table<span class="w">   </span><span class="c1"># inspect</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>airstack<span class="w"> </span>fleet<span class="w"> </span>list<span class="w">                </span><span class="c1"># fleets: robots, vehicles, stacks, shape</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>airstack<span class="w"> </span>fleet<span class="w"> </span>generate<span class="w"> </span>&lt;fleet&gt;<span class="w">    </span><span class="c1"># per-robot compose for heterogeneous fleets</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>airstack<span class="w"> </span>up<span class="w"> </span>--fleet<span class="w"> </span>&lt;name&gt;<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w">   </span><span class="c1"># validate + export + (re)generate + up</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>airstack<span class="w"> </span>sync<span class="w">                      </span><span class="c1"># airstack.yaml → modules, external stacks,</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">                                   </span><span class="c1"># fleet validation, effective_sources.yaml</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>python3<span class="w"> </span>tools/fleet/resolve_fleet.py<span class="w"> </span>config/fleets/&lt;f&gt;.yaml<span class="w"> </span>--table<span class="w">   </span><span class="c1"># inspect</span>
 </span></code></pre></div>
 <p>Contract tests: <code>tests/meta/test_fleet_contract.py</code> (resolver parity with the
 <code>robot_name_map</code> resolver, generation determinism, split placement, the
@@ -6381,10 +6457,10 @@ bridge hard-gate, precedence, named schema errors).</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

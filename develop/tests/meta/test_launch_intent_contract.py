@@ -340,3 +340,58 @@ def test_override_l4t_px4_realrobot_env_still_derives_expected_config():
     # pins the full stack explicitly and must not draw the removal error
     assert cfg["AIRSTACK_STACK_DIR"] == "/root/AirStack/stacks/full_default"
     assert "AUTONOMY_ROLE was removed" not in out
+
+
+# ── Project AirSim (--sim projectairsim, --physics) ───────────────────────────
+
+@pytest.mark.parametrize("alias", ["projectairsim", "pas", "project-airsim"])
+def test_sim_projectairsim_derives_profile_and_urdf(alias):
+    _, out, cfg = run_up_dry("--sim", alias)
+    profiles = cfg["COMPOSE_PROFILES"].split(",")
+    assert "project-airsim" in profiles and "desktop" in profiles
+    assert "ms-airsim" not in profiles and "isaac-sim" not in profiles
+    assert cfg["URDF_FILE"].endswith("iris_stereo_lidar.project-airsim.urdf")
+    # Its keys appear only when it is the selected simulator.
+    assert "PROJECT_AIRSIM_HEADLESS" in cfg
+    assert "project-airsim: env=blocks physics=fast-physics" in out
+
+
+def test_projectairsim_keys_absent_for_other_sims():
+    """The other simulators' effective config stays byte-identical."""
+    for sim in ("airsim", "isaac"):
+        _, _, cfg = run_up_dry("--sim", sim)
+        assert not any(k.startswith("PROJECT_AIRSIM_") for k in cfg), sim
+
+
+def test_physics_flag_exports_and_requires_projectairsim():
+    _, _, cfg = run_up_dry("--sim", "projectairsim", "--physics", "jsbsim")
+    assert cfg["PROJECT_AIRSIM_PHYSICS"] == "jsbsim"
+    code, out, _ = run_up_dry("--sim", "isaac", "--physics", "jsbsim", check=False)
+    assert code != 0 and "--physics selects Project AirSim" in out
+    code, out, _ = run_up_dry("--sim", "projectairsim", "--physics", "bullet", check=False)
+    assert code != 0 and "Unknown --physics 'bullet'" in out
+
+
+def test_headless_covers_projectairsim():
+    _, _, cfg = run_up_dry("--sim", "projectairsim", "--headless")
+    assert cfg["PROJECT_AIRSIM_HEADLESS"] == "true"
+
+
+def test_projectairsim_scene_maps_to_env_key():
+    _, _, cfg = run_up_dry("--sim", "projectairsim", "--scene", "neighborhood",
+                           env={"AIRSTACK_ASSUME_YES": "1"})
+    assert cfg["PROJECT_AIRSIM_ENV"] == "neighborhood"
+    code, out, _ = run_up_dry("--sim", "projectairsim", "--scene", "hospital", check=False)
+    assert code != 0 and "not available for Project AirSim" in out
+
+
+def test_projectairsim_env_file_override():
+    _, _, cfg = run_up_dry("--env-file", "overrides/project-airsim.env")
+    assert "project-airsim" in cfg["COMPOSE_PROFILES"].split(",")
+    assert cfg["URDF_FILE"].endswith("iris_stereo_lidar.project-airsim.urdf")
+
+
+def test_two_sim_profiles_rejected_including_projectairsim():
+    code, out, _ = run_up_dry(env={"COMPOSE_PROFILES": "desktop,ms-airsim,project-airsim"},
+                              check=False)
+    assert code != 0 and "Only one simulator profile" in out

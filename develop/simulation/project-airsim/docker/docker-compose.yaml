@@ -1,0 +1,107 @@
+
+services:
+  project-airsim:
+    profiles:
+      - project-airsim
+    image: &project_airsim_image ${PROJECT_DOCKER_REGISTRY}/${PROJECT_NAME}:v${VERSION}_project-airsim
+    build:
+      context: ./
+      dockerfile: Dockerfile
+      tags:
+        - *project_airsim_image
+        - &project_airsim_cache ${PROJECT_DOCKER_REGISTRY}/${PROJECT_NAME}:${CACHE_TAG:-cache}_project-airsim
+      cache_from:
+        - *project_airsim_image
+        - *project_airsim_cache
+    container_name: project-airsim
+    entrypoint: ""
+    command: /root/entrypoint.sh
+    stdin_open: true
+    tty: true
+    ipc: host
+    privileged: true
+    networks:
+      airstack_network:
+        # INVARIANT: every sim service (isaac-sim, ms-airsim, project-airsim,
+        # simple-sim) binds this same fixed address — robot containers reach
+        # the sim (PX4 SITL for MAVROS) at SIM_IP (default 172.31.0.200), so
+        # only one sim can run at a time.
+        ipv4_address: 172.31.0.200
+    environment:
+      - DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - XDG_RUNTIME_DIR=/tmp
+      - NUM_ROBOTS=${NUM_ROBOTS:-1}
+      - AUTOLAUNCH=${AUTOLAUNCH:-true}
+      # Fleet input (airstack up --fleet): generate_scene.py resolves robots,
+      # spawns and per-robot physics from the mounted checkout at /root/AirStack.
+      - FLEET_CONFIG_FILE=${FLEET_CONFIG_FILE:-}
+      # Environment selection (`airstack up --scene <shortname>` →
+      # simulation/scenes.yaml): a fetch_env.sh key; auto-fetched into the
+      # mounted envs dir on first launch. Empty = blocks. Ignored when
+      # PROJECT_AIRSIM_BINARY_PATH is set.
+      - PROJECT_AIRSIM_ENV=${PROJECT_AIRSIM_ENV:-}
+      - PROJECT_AIRSIM_BINARY_PATH=${PROJECT_AIRSIM_BINARY_PATH:-}
+      - PROJECT_AIRSIM_RELEASE=${PROJECT_AIRSIM_RELEASE:-v1.1.0}
+      - PROJECT_AIRSIM_HEADLESS=${PROJECT_AIRSIM_HEADLESS:-false}
+      # vulkan | null (null = -nullrhi: no rendering/cameras/LiDAR, GPU-free)
+      - PROJECT_AIRSIM_RENDER=${PROJECT_AIRSIM_RENDER:-vulkan}
+      # fast-physics (default) | jsbsim — overrides fleet/vehicle choices
+      - PROJECT_AIRSIM_PHYSICS=${PROJECT_AIRSIM_PHYSICS:-}
+      - PROJECT_AIRSIM_PX4_START_DELAY=${PROJECT_AIRSIM_PX4_START_DELAY:-3}
+      # Sensor knobs (config/generate_scene.py defaults when unset)
+      - PROJECT_AIRSIM_CAM_WIDTH=${PROJECT_AIRSIM_CAM_WIDTH:-}
+      - PROJECT_AIRSIM_CAM_HEIGHT=${PROJECT_AIRSIM_CAM_HEIGHT:-}
+      - PROJECT_AIRSIM_CAM_FOV=${PROJECT_AIRSIM_CAM_FOV:-}
+      - PROJECT_AIRSIM_CAM_RATE=${PROJECT_AIRSIM_CAM_RATE:-}
+      - PROJECT_AIRSIM_CAM_PITCH=${PROJECT_AIRSIM_CAM_PITCH:-}
+      - PROJECT_AIRSIM_LIDAR=${PROJECT_AIRSIM_LIDAR:-}
+      - PROJECT_AIRSIM_LIDAR_CHANNELS=${PROJECT_AIRSIM_LIDAR_CHANNELS:-}
+      - PROJECT_AIRSIM_LIDAR_COLUMNS=${PROJECT_AIRSIM_LIDAR_COLUMNS:-}
+      - PROJECT_AIRSIM_LIDAR_RATE=${PROJECT_AIRSIM_LIDAR_RATE:-}
+      - PROJECT_AIRSIM_LIDAR_RANGE=${PROJECT_AIRSIM_LIDAR_RANGE:-}
+      - PROJECT_AIRSIM_SPAWN_SPACING=${PROJECT_AIRSIM_SPAWN_SPACING:-}
+      - PROJECT_AIRSIM_SPAWN_ORIGIN=${PROJECT_AIRSIM_SPAWN_ORIGIN:-}
+      # true | false | unset (= the environment's project default)
+      - PROJECT_AIRSIM_LUMEN=${PROJECT_AIRSIM_LUMEN:-}
+      # Third-person chase camera → /robot_N/sensors/chase/image (demos)
+      - PROJECT_AIRSIM_CHASE_CAM=${PROJECT_AIRSIM_CHASE_CAM:-}
+      - PROJECT_AIRSIM_START_LANDED=${PROJECT_AIRSIM_START_LANDED:-}
+      # Remaining generate_scene.py / entrypoint knobs (empty = their defaults)
+      - PROJECT_AIRSIM_CAM_X=${PROJECT_AIRSIM_CAM_X:-}
+      - PROJECT_AIRSIM_CAM_Y=${PROJECT_AIRSIM_CAM_Y:-}
+      - PROJECT_AIRSIM_CAM_Z=${PROJECT_AIRSIM_CAM_Z:-}
+      - PROJECT_AIRSIM_CHASE_WIDTH=${PROJECT_AIRSIM_CHASE_WIDTH:-}
+      - PROJECT_AIRSIM_CHASE_HEIGHT=${PROJECT_AIRSIM_CHASE_HEIGHT:-}
+      - PROJECT_AIRSIM_CHASE_FOV=${PROJECT_AIRSIM_CHASE_FOV:-}
+      - PROJECT_AIRSIM_CHASE_RATE=${PROJECT_AIRSIM_CHASE_RATE:-}
+      - PROJECT_AIRSIM_HOME_LAT=${PROJECT_AIRSIM_HOME_LAT:-}
+      - PROJECT_AIRSIM_HOME_LON=${PROJECT_AIRSIM_HOME_LON:-}
+      - PROJECT_AIRSIM_HOME_ALT=${PROJECT_AIRSIM_HOME_ALT:-}
+      - PROJECT_AIRSIM_JSBSIM_MODEL=${PROJECT_AIRSIM_JSBSIM_MODEL:-}
+      - PROJECT_AIRSIM_LIDAR_TYPE=${PROJECT_AIRSIM_LIDAR_TYPE:-}
+      - PROJECT_AIRSIM_LIDAR_POINTS_PER_SECOND=${PROJECT_AIRSIM_LIDAR_POINTS_PER_SECOND:-}
+      - PROJECT_AIRSIM_LIDAR_VFOV_UPPER=${PROJECT_AIRSIM_LIDAR_VFOV_UPPER:-}
+      - PROJECT_AIRSIM_LIDAR_VFOV_LOWER=${PROJECT_AIRSIM_LIDAR_VFOV_LOWER:-}
+      - PROJECT_AIRSIM_LIDAR_Z=${PROJECT_AIRSIM_LIDAR_Z:-}
+      - PROJECT_AIRSIM_LIDAR_FRAME=${PROJECT_AIRSIM_LIDAR_FRAME:-}
+      - PROJECT_AIRSIM_STEP_NS=${PROJECT_AIRSIM_STEP_NS:-}
+      - PROJECT_AIRSIM_STARTUP_TIMEOUT=${PROJECT_AIRSIM_STARTUP_TIMEOUT:-}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ../config:/root/project-airsim/config:ro
+      - ../ros_ws:/root/ros_ws:rw
+      - ${PROJECT_AIRSIM_ENV_DIR:-../assets/envs}:/project-airsim-env:rw
+      # AirStack checkout (read-only): fleet + vehicle files and the fleet
+      # resolver for generate_scene.py.
+      - ../../..:/root/AirStack:ro
+      - /usr/share/vulkan/icd.d/nvidia_icd.json:/usr/share/vulkan/icd.d/nvidia_icd.json:ro
+      - ../../../common/.tmux.conf:/root/.tmux.conf:rw

@@ -104,7 +104,7 @@ class TestSensors:
 
     @pytest.mark.dependency(name="sensors_robot_lidar", depends=["sensors_robot_stereo"])
     def test_robot_filtered_lidar_stream(self, airstack_env):
-        """Filtered LiDAR ``echo --once`` per robot (isaacsim only; skipped elsewhere)."""
+        """Filtered LiDAR ``echo --once`` per robot (LiDAR sims: isaacsim, projectairsim)."""
         ok, msg, _ = check_robot_filtered_lidar(airstack_env)
         assert ok, msg
 
@@ -127,7 +127,7 @@ class TestSensors:
         depends=["sensors_robot_lidar", "sensors_nodes"],
     )
     def test_lidar_filtered_cloud_sanity(self, airstack_env):
-        """Point cloud geometry vs ``near_range_m`` (isaacsim only)."""
+        """Point cloud geometry vs ``near_range_m`` (LiDAR sims: isaacsim, projectairsim)."""
         ok, msg, _ = check_lidar_filtered_cloud_sanity(airstack_env)
         assert ok, msg
 
