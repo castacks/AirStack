@@ -8,6 +8,7 @@ protocols can contain proposed follow-ups that later findings have already close
 
 | Topic | Entry point |
 |---|---|
+| M11 prospective receipt acquisition | [T10 observed forecast transfer and missing exposure producer](../../ore-ms-research/physics-sil/causal-receipt-acquisition/README.md) |
 | M11 dual-modality receipt replay | [T09 analytic replay and missing receipt provenance](../../ore-ms-research/physics-sil/receipt-replay/README.md) |
 | M11 predictive perception interface | [T08 causal forecast contract and interface gap](../../ore-ms-research/physics-sil/predictive-interface/README.md) |
 | M11 forecast-to-fusion propagation | [T07 missing M08 consumer and frozen PF1 decision replay](../../ore-ms-research/physics-sil/fusion-propagation/README.md) |

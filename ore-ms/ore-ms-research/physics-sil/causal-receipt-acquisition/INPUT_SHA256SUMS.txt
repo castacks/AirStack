@@ -1,0 +1,4 @@
+d7be8c1165156eb929969a7d4ab1894218b7376b82094c9ab8248a8b3e2f6fb0  physics-sil/receipt-replay/SOURCE_SHA256SUMS.txt
+cefbb8a8c5ac74c6015f7c226fef90e0ceaed65a81ee5bb389b48f8c302768ac  physics-sil/receipt-replay/replay.py
+894f5e3f2dc8e88757e1adb491854c30d7ae57bd044111ecd003b95088aa482a  physics-sil/receipt-replay/producer.py
+44a076f3b2722568a43fee82ff4333fe33372c6d1a7dd4a709ff544ce9f2a448  physics-sil/receipt-replay/audit.py

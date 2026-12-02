@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M11-SIL-T10 observed host forecast transport event",
+  "type": "object",
+  "required": ["schema", "event", "host_clock", "host_epoch_sha256", "pid", "observed_ns", "size_bytes", "payload_sha256"],
+  "properties": {
+    "schema": {"const": "m11-sil-t10-host-event.v1"},
+    "event": {"enum": ["forecast_pipe_write", "forecast_pipe_eof"]},
+    "host_clock": {"const": "CLOCK_MONOTONIC"},
+    "host_epoch_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pid": {"type": "integer", "minimum": 1},
+    "observed_ns": {"type": "integer", "minimum": 0},
+    "write_started_ns": {"type": "integer", "minimum": 0},
+    "size_bytes": {"type": "integer", "minimum": 1},
+    "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false,
+  "if": {"properties": {"event": {"const": "forecast_pipe_write"}}},
+  "then": {"required": ["write_started_ns"]},
+  "else": {"not": {"required": ["write_started_ns"]}}
+}
