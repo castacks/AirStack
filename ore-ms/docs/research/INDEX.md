@@ -8,6 +8,7 @@ protocols can contain proposed follow-ups that later findings have already close
 
 | Topic | Entry point |
 |---|---|
+| M11 forecast-to-fusion propagation | [T07 missing M08 consumer and frozen PF1 decision replay](../../ore-ms-research/physics-sil/fusion-propagation/README.md) |
 | M11 environmental forecast mismatch | [T06 six-second frozen M08 calibration under slower dynamics](../../ore-ms-research/physics-sil/forecast-mismatch/README.md) |
 | M11 stochastic environmental dynamics | [T05 advected Gaussian burden verification](../../ore-ms-research/physics-sil/stochastic/README.md) |
 | M11 physics-to-SIL | [Native RGB path-length comparison and evidence audit](../../ore-ms-research/physics-sil/README.md) · [T02 native RGB acquisition qualification](../../ore-ms-research/physics-sil/acquisition/README.md) · [T03 isolated Isaac engineering preflight](../../ore-ms-research/physics-sil/acquisition/T03_ENGINEERING_QUALIFICATION.md) · [T04 native radiometry provenance decision](../../ore-ms-research/physics-sil/acquisition/provenance/README.md) |
