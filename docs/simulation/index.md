@@ -2,7 +2,7 @@
 
 AirStack provides simulation environments for developing and testing autonomous systems before deploying to hardware. Simulation enables rapid iteration, safe testing of edge cases, and multi-robot scenarios.
 
-Three simulators are supported because no single one covers every development need: **Isaac Sim** (primary) for high-fidelity rendering, physics, and full sensor suites; **Microsoft AirSim (legacy)** for native PX4-in-the-loop testing with pre-built Unreal Engine scenes and no Omniverse dependency; and **Simple Sim** for fast, lightweight iteration on planning and perception code without PX4 or a heavyweight GPU workload. Pick the lightest simulator that exercises what you're working on.
+Four simulators are supported because no single one covers every development need: **Isaac Sim** (primary) for high-fidelity rendering, physics, and full sensor suites; **Project AirSim** for PX4-in-the-loop testing in packaged Unreal Engine 5 environments with stereo, depth, and LiDAR and no Omniverse dependency; **Microsoft AirSim (legacy)** for PX4-in-the-loop testing with pre-built Unreal Engine 4 scenes (stereo and depth only); and **Simple Sim** for fast, lightweight iteration on planning and perception code without PX4 or a heavyweight GPU workload. Pick the lightest simulator that exercises what you're working on.
 
 ## Directory Structure
 
@@ -24,6 +24,13 @@ simulation/
 │   │   └── Dockerfile             # Image definition
 │   ├── config/                    # Microsoft AirSim (legacy) settings.json
 │   └── ros_ws/                    # Depth bridge ROS package
+├── project-airsim/
+│   ├── docker/                    # Project AirSim containerization
+│   │   ├── docker-compose.yaml    # Launch configuration
+│   │   └── Dockerfile             # Image definition
+│   ├── config/                    # Scene/robot config generator
+│   ├── assets/envs/               # Packaged UE5 environments (fetched on first use)
+│   └── ros_ws/                    # C++ ROS 2 bridge (pas_ros_bridge)
 └── simple-sim/
     ├── docker/                    # Simple simulator container
     │   └── docker-compose.yaml    # Launch configuration
@@ -37,6 +44,7 @@ Simulation components are launched via Docker Compose. Each simulator has its ow
 
 - **Isaac Sim:** `simulation/isaac-sim/docker/docker-compose.yaml`
 - **Microsoft AirSim (legacy):** `simulation/ms-airsim/docker/docker-compose.yaml`
+- **Project AirSim:** `simulation/project-airsim/docker/docker-compose.yaml`
 - **Simple Sim:** `simulation/simple-sim/docker/docker-compose.yaml`
 
 **Key launch points:**
@@ -89,6 +97,22 @@ An open-source drone simulator built on Unreal Engine with native PX4 SITL integ
 **Launch:** `airstack up --sim airsim`
 
 **Location:** `simulation/ms-airsim/`
+
+### Project AirSim (Unreal Engine 5)
+
+[Project AirSim](https://github.com/iamaisim/ProjectAirSim) is the maintained successor to Microsoft AirSim (IAMAI Simulations; UE5; MIT). AirStack runs a packaged UE5 environment, PX4 SITL in lockstep, and a C++ ROS 2 bridge in one container, publishing the same sensor topics as the other simulators plus a 3D LiDAR.
+
+**Use cases:**
+
+- PX4-in-the-loop testing in UE5 environments
+- LiDAR + stereo autonomy, including the default MIGHTY stack (`full_default`)
+- Headless camera rendering for CI
+
+**Launch:** `airstack up --sim projectairsim`
+
+**Location:** `simulation/project-airsim/`
+
+**Getting Started:** [Project AirSim](project-airsim/index.md)
 
 ### Simple Sim (Lightweight)
 

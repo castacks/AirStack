@@ -107,6 +107,26 @@ def _check_sim_startup_process(env):
     ok, message = _check_tmux_panes(env)
     if not ok:
         return ok, message
+    if env["sim"] == "projectairsim":
+        # Still starting = healthy: a first launch builds the bridge and
+        # downloads the environment (GBs) before Unreal exists. Otherwise the
+        # GPU must be visible and the Unreal process (any build configuration
+        # runs from <Project>/Binaries/Linux/) alive; port readiness is left to
+        # the /clock wait.
+        result = docker_exec(
+            env["sim_container"],
+            "pgrep -f 'fetch_env.sh|colcon build' >/dev/null && exit 0; "
+            "nvidia-smi -L >/dev/null && "
+            "pgrep -f '/Binaries/Linux/' >/dev/null",
+            timeout=10,
+        )
+        if result.returncode != 0:
+            return False, (
+                "Project AirSim infrastructure prerequisite failed: no environment "
+                "download or bridge build in progress, and the GPU is unavailable "
+                "or the UE5 process exited"
+            )
+        return True, "Project AirSim starting up or UE5 process healthy"
     if env["sim"] != "msairsim":
         return True, message
     result = docker_exec(

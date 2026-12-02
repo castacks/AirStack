@@ -6,7 +6,7 @@ simulator on stdout; on an unknown or unavailable scene it prints the
 availability table on stderr and exits 1.
 
 Usage:
-  resolve_scene.py --sim isaac|msairsim --scene NAME   # emit export lines
+  resolve_scene.py --sim isaac|msairsim|projectairsim --scene NAME   # emit export lines
   resolve_scene.py --table                             # print the table
 """
 
@@ -21,8 +21,14 @@ CATALOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenes.yaml"
 SIM_ALIASES = {
     "isaac": "isaac", "isaacsim": "isaac", "isaac-sim": "isaac",
     "airsim": "msairsim", "msairsim": "msairsim", "ms-airsim": "msairsim",
+    "projectairsim": "projectairsim", "pas": "projectairsim",
+    "project-airsim": "projectairsim",
 }
-SIM_LABELS = {"isaac": "Isaac", "msairsim": "MS AirSim"}
+SIMS = ("isaac", "msairsim", "projectairsim")
+SIM_LABELS = {"isaac": "Isaac", "msairsim": "MS AirSim", "projectairsim": "Project AirSim"}
+# The env var each simulator's container reads its scene from (isaac adds
+# ISAAC_SIM_STAGE_SCALE, see main()).
+SIM_EXPORTS = {"msairsim": "MS_AIRSIM_SCENE", "projectairsim": "PROJECT_AIRSIM_ENV"}
 
 
 def load_catalog(path=CATALOG):
@@ -57,13 +63,11 @@ def short_ref(sim, spec):
 
 
 def print_table(scenes, out=sys.stderr):
-    rows = [("SCENE", SIM_LABELS["isaac"].upper(), SIM_LABELS["msairsim"].upper())]
+    rows = [("SCENE",) + tuple(SIM_LABELS[s].upper() for s in SIMS)]
     for name in sorted(scenes):
         entry = scenes[name] or {}
-        rows.append((name,
-                     short_ref("isaac", entry.get("isaac")),
-                     short_ref("msairsim", entry.get("msairsim"))))
-    widths = [max(len(r[i]) for r in rows) for i in range(3)]
+        rows.append((name,) + tuple(short_ref(s, entry.get(s)) for s in SIMS))
+    widths = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
     for i, r in enumerate(rows):
         print("  ".join(c.ljust(w) for c, w in zip(r, widths)).rstrip(), file=out)
         if i == 0:
@@ -101,7 +105,7 @@ def main():
             print(f"ERROR: unknown scene '{args.scene}'. Available scenes:",
                   file=sys.stderr)
         else:
-            others = [SIM_LABELS[s] for s in ("isaac", "msairsim")
+            others = [SIM_LABELS[s] for s in SIMS
                       if s != sim and entry.get(s) is not None]
             print(f"ERROR: scene '{args.scene}' is not available for "
                   f"{SIM_LABELS[sim]} (only: {', '.join(others) or 'none'}). "
@@ -114,7 +118,7 @@ def main():
         print(f"ISAAC_SIM_SCENE={ref}")
         print(f"ISAAC_SIM_STAGE_SCALE={scale}")
     else:
-        print(f"MS_AIRSIM_SCENE={spec}")
+        print(f"{SIM_EXPORTS[sim]}={spec}")
     return 0
 
 

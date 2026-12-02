@@ -13,7 +13,7 @@ metadata:
 
 Use this skill any time you need to:
 
-- Start, stop, or inspect AirStack services (robot, isaac-sim, ms-airsim, gcs, docs)
+- Start, stop, or inspect AirStack services (robot, isaac-sim, ms-airsim, project-airsim, gcs, docs)
 - Launch a specific **stack** (`--stack`) or **fleet** (`--fleet`)
 - Manage **modules** (`airstack module add|list|sync|remove|create|lock|doctor`)
 - Build or source the ROS 2 workspace inside a container
@@ -68,11 +68,12 @@ plus optional compose service names and passthrough flags (`--build`, `--recreat
 
 | Flag | What it does |
 |------|--------------|
-| `--sim isaac\|airsim` | Selects the simulator: swaps the compose profile (`isaac-sim` / `ms-airsim`) and the matching `URDF_FILE` |
+| `--sim isaac\|airsim\|projectairsim\|simple` | Selects the simulator: swaps the compose profile (`isaac-sim` / `ms-airsim` / `project-airsim` / `simple`) and the matching `URDF_FILE`. `airsim` = Microsoft AirSim (legacy, UE4); `projectairsim` (aliases `pas`, `project-airsim`) = Project AirSim (UE5, stereo + depth + LiDAR) |
 | `--robots N` | Exports `NUM_ROBOTS=N`; on Isaac also keeps `ISAAC_SIM_SCRIPT_NAME` consistent (auto-selects the multi-drone script for N>1) |
 | `--stack NAME[:ENTRY]` | Launches `stacks/NAME/launch/ENTRY.launch.xml` (default entry: `stack`). Stacks are the **only** launch dispatch; no `--stack` = `full_default`. `NAME:onboard` / `NAME:offboard` select split-stack entries |
 | `--fleet NAME` | Launches `config/fleets/NAME.yaml`: validates it, exports `FLEET_CONFIG_FILE`, derives `NUM_ROBOTS`, selects the Isaac fleet spawner (`fleet_spawn.py`), and for heterogeneous fleets includes the generated per-robot services. Mutually exclusive with `--robots` |
-| `--headless` | Sets `ISAAC_SIM_HEADLESS=true`, `MS_AIRSIM_HEADLESS=true`, `QT_QPA_PLATFORM=offscreen` |
+| `--headless` | Sets `ISAAC_SIM_HEADLESS=true`, `MS_AIRSIM_HEADLESS=true`, `PROJECT_AIRSIM_HEADLESS=true`, `QT_QPA_PLATFORM=offscreen` |
+| `--physics fast-physics\|jsbsim` | Project AirSim only: exports `PROJECT_AIRSIM_PHYSICS` (vehicle dynamics for every robot; default `fast-physics`, `jsbsim` experimental) |
 | `--play` / `--no-play` | Whether the sim auto-presses Play on start (`PLAY_SIM_ON_START`) |
 | `--no-autolaunch` | Containers start **idle** (no tmuxinator launch sequence) — the development mode |
 | `--wait` | Block until the stack is flight-ready (runs `airstack ready` after up) |
@@ -82,6 +83,7 @@ plus optional compose service names and passthrough flags (`--build`, `--recreat
 airstack up                                    # default profile from .env
 airstack up --sim isaac --robots 2             # Isaac, two robots, consistent sim script
 airstack up --sim airsim --headless --play --wait
+airstack up --sim projectairsim --scene neighborhood   # Project AirSim (UE5), LiDAR + stereo
 airstack up --stack lite_default --sim isaac   # launch a specific stack
 airstack up --stack lite_offload_global:offboard   # split-stack ground half
 airstack up --fleet sim_three_mixed --sim isaac    # fleet launch (RFC #380)
@@ -141,9 +143,10 @@ rebuild on next up) — it does **not** touch containers, volumes, or networks.
 ### Container naming convention
 
 Compose generates names of the form `<project>-<service>-<index>`. With the default
-`PROJECT_NAME="airstack"`: `airstack-robot-desktop-1`, `airstack-isaac-sim-1`,
-`airstack-ms-airsim-1`, `airstack-gcs-1`, `airstack-docs-1`. With `--robots 2` you
-also get `airstack-robot-desktop-2`. Always confirm with `airstack status` or
+`PROJECT_NAME="airstack"`: `airstack-robot-desktop-1`, `airstack-gcs-1`,
+`airstack-docs-1`. With `--robots 2` you also get `airstack-robot-desktop-2`.
+Simulator services set a fixed `container_name` instead: `isaac-sim`,
+`ms-airsim`, `project-airsim`. Always confirm with `airstack status` or
 `docker ps --format '{{.Names}}'` rather than guessing.
 
 ## Modules, Stacks, Fleets, Doctor (RFC #379/#380)
@@ -200,7 +203,7 @@ and which ground hosts run split-stack offboard halves. Guide:
 airstack fleet list              # table: robots, vehicles, stacks, shape (homogeneous/heterogeneous/+split)
 airstack fleet generate <fleet>  # write .airstack/generated/docker-compose.fleet.yaml (heterogeneous only;
                                  # homogeneous fleets need no generation — deploy.replicas handles them)
-airstack up --fleet <name> [--sim isaac|airsim]
+airstack up --fleet <name> [--sim isaac|airsim|projectairsim]
 ```
 
 ### Sync from `airstack.yaml`
@@ -374,7 +377,7 @@ For full details on **pytest system tests** (fixtures, all 11 marks, `--stack` /
 `--fleet` options, metrics, `/pytest` CI), see the
 [`run-system-tests`](../run-system-tests/SKILL.md) skill and
 [`tests/README.md`](../../../tests/README.md). For **authoring and running
-scenarios inside Isaac Sim or AirSim** (missions, RViz checks, scene tweaks), see
+scenarios inside Isaac Sim, Project AirSim, or AirSim** (missions, RViz checks, scene tweaks), see
 the [`test-in-simulation`](../test-in-simulation/SKILL.md) skill.
 
 ### Lint and format
@@ -471,7 +474,7 @@ airstack commands            # list every registered command
 airstack install                                 # Install Docker + nvidia-container-toolkit (one time)
 airstack setup                                   # Shell function, submodules, config, module sync (one time)
 airstack up                                      # Start default profile from .env (stack: full_default)
-airstack up --sim isaac|airsim                   # Pick the simulator (profile + URDF + Isaac script derived)
+airstack up --sim isaac|airsim|projectairsim|simple  # Pick the simulator (profile + URDF + Isaac script derived)
 airstack up --sim isaac --robots 2               # Multi-robot (keeps NUM_ROBOTS and the sim script consistent)
 airstack up --stack lite_default --sim isaac     # Launch a specific stack
 airstack up --stack lite_offload_global:offboard # Split-stack entry point

@@ -269,9 +269,9 @@ def robot_lidar_echo_probes(env):
 
 
 def check_robot_filtered_lidar(env, *, duration=10, window=5):
-    """Filtered LiDAR is publishing (Isaac only): ``echo --once`` per robot container."""
-    if env.get("sim") != "isaacsim":
-        return True, "robot lidar skipped (not isaacsim)", {}
+    """Filtered LiDAR is publishing (sims with ``has_lidar``): ``echo --once`` per robot."""
+    if not env["cfg"].get("has_lidar"):
+        return True, f"robot lidar skipped ({env.get('sim')} has no lidar)", {}
     cfg = env["cfg"]
     robots = get_robot_containers(env["robot_pattern"])
     if not robots:
@@ -285,8 +285,9 @@ def check_robot_filtered_lidar(env, *, duration=10, window=5):
     probes = robot_lidar_echo_probes(env)
     per_topic_timeout = max(40, int(duration * 4))
     logger.info(
-        "Filtered LiDAR: echo-once for %d topic(s) (isaacsim, timeout=%ss per topic)",
+        "Filtered LiDAR: echo-once for %d topic(s) (%s, timeout=%ss per topic)",
         len(probes),
+        env.get("sim"),
         per_topic_timeout,
     )
     rates = parallel_echo_once_robot_topics(
@@ -303,9 +304,9 @@ def check_robot_filtered_lidar(env, *, duration=10, window=5):
 
 
 def check_lidar_filtered_cloud_sanity(env):
-    """One-shot filtered/raw cloud checks inside each robot container (isaacsim)."""
-    if env.get("sim") != "isaacsim":
-        return True, "lidar cloud sanity skipped (not isaacsim)", {}
+    """One-shot filtered/raw cloud checks inside each robot container (``has_lidar`` sims)."""
+    if not env["cfg"].get("has_lidar"):
+        return True, f"lidar cloud sanity skipped ({env.get('sim')} has no lidar)", {}
     cfg = env["cfg"]
     robots = get_robot_containers(env["robot_pattern"])
     if len(robots) < env["num_robots"]:

@@ -26,4 +26,7 @@ class TestDockerBuilds:
     def test_build_ms_airsim(self):
         self._build_and_record("ms-airsim", env={"COMPOSE_PROFILES": "ms-airsim"})
 
+    def test_build_project_airsim(self):
+        self._build_and_record("project-airsim", env={"COMPOSE_PROFILES": "project-airsim"})
+
     # TODO: Test other profiles that build their own docker containers

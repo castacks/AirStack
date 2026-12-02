@@ -86,6 +86,9 @@ gcs/saves/*
 # Downloaded UE4 scene binaries (fetched via assets/scenes/fetch_scene.sh)
 simulation/ms-airsim/assets/scenes/*
 !simulation/ms-airsim/assets/scenes/fetch_scene.sh
+# Project AirSim packaged UE5 environments (fetched on first launch, 0.9-3.3 GB each)
+simulation/project-airsim/assets/envs/*
+!simulation/project-airsim/assets/envs/fetch_env.sh
 
 # Test results
 tests/results/

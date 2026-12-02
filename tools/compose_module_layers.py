@@ -18,7 +18,7 @@ their dependencies in three tiers declared in ``module.yaml``:
 
 The chain is deterministic: modules sorted by name within each tier, tiers in
 order 1 → 2 → 3-as-build, grouped per target host (``robot`` | ``gcs`` |
-``isaac-sim`` | ``ms-airsim``).
+``isaac-sim`` | ``ms-airsim`` | ``project-airsim``).
 
 **Zero-module identity rule (hard requirement):** when no module contributes a
 docker-relevant declaration, every host's plan is exactly
@@ -81,7 +81,7 @@ GENERATED_COMPOSE_REL = Path(".airstack/generated/docker-compose.modules.yaml")
 # gcs/docker/gcs-base-docker-compose.yaml, simulation/*/docker/docker-compose.yaml).
 # The robot suffix carries DOCKER_IMAGE_BUILD_MODE, the others do not — that is
 # the existing trunk scheme, mirrored here on purpose.
-HOSTS = ("robot", "gcs", "isaac-sim", "ms-airsim")
+HOSTS = ("robot", "gcs", "isaac-sim", "ms-airsim", "project-airsim")
 
 # Compose services that get an `image:` override under --build, per host.
 # robot-l4t is deliberately absent: its image chains from robot-l4t-stack-base
@@ -92,6 +92,7 @@ HOST_SERVICES = {
     "gcs": ("gcs",),
     "isaac-sim": ("isaac-sim",),
     "ms-airsim": ("ms-airsim",),
+    "project-airsim": ("project-airsim",),
 }
 
 COMPOSED_HEADER = """\

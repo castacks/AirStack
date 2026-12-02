@@ -129,3 +129,33 @@ class TestColconBuilds:
             assert build.returncode == 0, f"colcon build failed:\n{read_log_tail()}"
         finally:
             airstack_cmd("down")
+
+    def test_colcon_build_project_airsim(self):
+        """Build + gtest the C++ pas_ros_bridge against the image's pinned
+        Project AirSim client (/opt/projectairsim)."""
+        _warn_if_prebuilt("simulation/project-airsim/ros_ws")
+        try:
+            result = airstack_cmd(
+                "up", "project-airsim",
+                env_overrides={"AUTOLAUNCH": "false", "DISPLAY": "",
+                               "COMPOSE_PROFILES": "project-airsim",
+                               "URDF_FILE": "robot_descriptions/iris/urdf/"
+                                            "iris_stereo_lidar.project-airsim.urdf"},
+                timeout=120,
+            )
+            assert result.returncode == 0, f"airstack up failed:\n{read_log_tail()}"
+
+            container = wait_for_container("project-airsim", timeout=60)
+            assert container, "project-airsim container not found"
+
+            build = docker_exec(
+                container,
+                "source /opt/ros/jazzy/setup.bash && cd /root/ros_ws && "
+                "colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release && "
+                "colcon test --packages-select pas_ros_bridge && "
+                "colcon test-result --verbose",
+                timeout=900,
+            )
+            assert build.returncode == 0, f"colcon build/test failed:\n{build.stdout[-3000:]}"
+        finally:
+            airstack_cmd("down")

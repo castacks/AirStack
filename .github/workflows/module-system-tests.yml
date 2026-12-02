@@ -51,7 +51,7 @@ on:
         type: string
         default: "build_packages or liveliness"
       sim:
-        description: "Sim targets, comma-separated: isaacsim,msairsim."
+        description: "Sim targets, comma-separated: isaacsim,msairsim,projectairsim."
         type: string
         default: "isaacsim"
       num_robots:
@@ -116,7 +116,7 @@ on:
         type: string
         default: "build_packages or liveliness"
       sim:
-        description: "Sim targets, comma-separated: isaacsim,msairsim."
+        description: "Sim targets, comma-separated: isaacsim,msairsim,projectairsim."
         type: string
         default: "isaacsim"
       num_robots:
@@ -403,7 +403,7 @@ jobs:
 
       # The ephemeral runner starts with no local images. `airstack_env` in
       # tests/conftest.py fails fast if compose images are missing, so prep
-      # them here. Profile-gated services (ms-airsim, isaac-sim) are skipped
+      # them here. Profile-gated services (ms-airsim, project-airsim, isaac-sim) are skipped
       # by compose unless their profile is active, so we mirror the fixture's
       # profile selection from the sim input. Pull versioned tags, then retag
       # floating cache_* tags onto the VERSION name (unreleased trunk refs
@@ -419,6 +419,7 @@ jobs:
         run: |
           profiles=desktop
           [[ ",$SIM_INPUT," == *,msairsim,* ]] && profiles="$profiles,ms-airsim"
+          [[ ",$SIM_INPUT," == *,projectairsim,* ]] && profiles="$profiles,project-airsim"
           [[ ",$SIM_INPUT," == *,isaacsim,* ]] && profiles="$profiles,isaac-sim"
           export COMPOSE_PROFILES="$profiles"
           echo "Pulling images for COMPOSE_PROFILES=$COMPOSE_PROFILES (no_image_build=$NO_IMAGE_BUILD)"

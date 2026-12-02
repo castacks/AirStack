@@ -138,7 +138,7 @@ def test_identity_rule_dep_free_module(planner, overlay, tmp_path, capsys):
     assert planner.main(["--project-root", str(root)]) == 0
 
     plan = read_plan(root)
-    assert set(plan) == {"robot", "gcs", "isaac-sim", "ms-airsim"}
+    assert set(plan) == {"robot", "gcs", "isaac-sim", "ms-airsim", "project-airsim"}
     for host, entry in plan.items():
         assert entry["steps"] == [], f"{host} has steps for a dep-free module"
         assert entry["final_tag"] == entry["base_image"]
@@ -222,7 +222,7 @@ def test_heavy_module_tier1_then_tier2(planner, tmp_path):
     assert robot["final_tag"] == f"{ROBOT_BASE}-m{lock['plan_hash'][:8]}"
 
     # hosts the module does not target stay identity
-    for host in ("gcs", "isaac-sim", "ms-airsim"):
+    for host in ("gcs", "isaac-sim", "ms-airsim", "project-airsim"):
         assert plan[host]["steps"] == []
         assert plan[host]["final_tag"] == plan[host]["base_image"]
 

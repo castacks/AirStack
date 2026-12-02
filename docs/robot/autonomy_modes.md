@@ -49,6 +49,7 @@ The hardware-profile defaults are redefinable per deployment (env /
 |---|---|
 | `isaac-sim` | NVIDIA Isaac Sim (Pegasus) |
 | `ms-airsim` | Microsoft AirSim (legacy) (UE4) |
+| `project-airsim` | Project AirSim (UE5) |
 | `simple` | Simple Sim |
 
 Only one simulator profile can be active at a time. `airstack up` will error if multiple are set.
@@ -62,7 +63,7 @@ Combine with a simulator profile.
 
 ```
 Dev desktop
-├── simulator (isaac-sim / ms-airsim / simple)
+├── simulator (isaac-sim / ms-airsim / project-airsim / simple)
 ├── robot-desktop × N   [stack: full_default]
 └── gcs
 ```
@@ -73,6 +74,9 @@ airstack up --sim isaac
 
 # Microsoft AirSim (legacy):
 airstack up --sim airsim
+
+# Project AirSim:
+airstack up --sim projectairsim
 
 # Multiple simulated robots:
 airstack up --sim isaac --robots 3
@@ -92,7 +96,7 @@ Use this to debug the split configuration and domain bridge without needing phys
 
 ```
 Dev desktop
-├── simulator (isaac-sim / ms-airsim / simple)
+├── simulator (isaac-sim / ms-airsim / project-airsim / simple)
 ├── robot-desktop-onboard × N   [stack: lite_default, ROS_DOMAIN_ID = 1..N]
 ├── robot-offboard × N          [stack: lite_offload_global:offboard, ROS_DOMAIN_ID = 0]
 └── gcs                         [domain 0]

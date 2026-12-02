@@ -153,7 +153,7 @@ function _ready_run_gates {
             results[sim_clock]=ok
         else
             results[sim_clock]=failed
-            log_error "Sim never published /clock. Inspect the sim: airstack connect isaac-sim (or ms-airsim), or airstack logs <sim>"
+            log_error "Sim never published /clock. Inspect the sim: airstack connect isaac-sim (or ms-airsim / project-airsim), or airstack logs <sim>"
             log_error "If PLAY_SIM_ON_START=false, press Play in the Isaac Sim window."
             READY_OVERALL=1
         fi

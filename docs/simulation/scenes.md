@@ -2,7 +2,8 @@
 
 Every simulator names its environments differently — Isaac Sim loads Pegasus
 catalog entries or USD stages from an Omniverse Nucleus server, while
-Microsoft AirSim (legacy) runs pre-built Unreal Engine binaries. So that
+Microsoft AirSim (legacy) and Project AirSim run pre-built Unreal Engine
+binaries. So that
 developers don't have to know each simulator's addressing scheme, AirStack
 keeps one simulator-agnostic **scene catalog** and a single launch flag:
 `airstack up --scene <shortname>` maps the shortname to whatever the selected
@@ -19,6 +20,9 @@ airstack up --sim isaac --scene warehouse
 
 # Microsoft AirSim (legacy): the Blocks UE4 scene
 airstack up --sim airsim --scene blocks
+
+# Project AirSim: the packaged UE5 neighborhood environment
+airstack up --sim projectairsim --scene neighborhood
 ```
 
 Passing an unknown scene — or one the selected simulator doesn't have —
@@ -26,10 +30,10 @@ prints a table of every available scene per simulator:
 
 ```bash
 airstack up --sim isaac --scene blocks
-# ERROR: scene 'blocks' is not available for Isaac (only: MS AirSim). Available scenes:
-# SCENE                      ISAAC                                  MS AIRSIM
-# abandoned-factory          nucleus:AbandonedFactory.stage.usd     -
-# blocks                     -                                      blocks
+# ERROR: scene 'blocks' is not available for Isaac (only: MS AirSim, Project AirSim). Available scenes:
+# SCENE                      ISAAC                                  MS AIRSIM           PROJECT AIRSIM
+# abandoned-factory          nucleus:AbandonedFactory.stage.usd     -                   -
+# blocks                     -                                      blocks              blocks
 # ...
 ```
 
@@ -43,7 +47,7 @@ python3 simulation/resolve_scene.py --table
 
 The catalog lives in [`simulation/scenes.yaml`](https://github.com/castacks/AirStack/blob/main/simulation/scenes.yaml).
 Each shortname declares the scene reference per simulator, so the same name can
-exist for both simulators without ambiguity — resolution always follows the
+exist for several simulators without ambiguity — resolution always follows the
 simulator selected by `--sim` (or the active compose profile):
 
 ```yaml
@@ -56,6 +60,7 @@ scenes:
     isaac: Warehouse         # bare string = Pegasus catalog key (or a USD URL)
   blocks:
     msairsim: blocks         # fetch_scene.sh key (pre-built UE4 binary)
+    projectairsim: blocks    # fetch_env.sh key (packaged UE5 environment)
 ```
 
 `airstack up --scene` resolves the shortname host-side
@@ -67,8 +72,10 @@ flowchart LR
     A["airstack up --sim isaac --scene construction-site"] --> B["resolve_scene.py<br/>reads simulation/scenes.yaml"]
     B -->|Isaac| C["ISAAC_SIM_SCENE<br/>ISAAC_SIM_STAGE_SCALE"]
     B -->|MS AirSim| D["MS_AIRSIM_SCENE"]
+    B -->|Project AirSim| G["PROJECT_AIRSIM_ENV"]
     C --> E["Pegasus launch script<br/>loads catalog key or USD URL"]
     D --> F["ms-airsim entrypoint<br/>fetches + runs the UE4 binary"]
+    G --> H["project-airsim entrypoint<br/>fetches + runs the UE5 environment"]
 ```
 
 The exported variables are ordinary launch config — they appear in the
@@ -85,6 +92,7 @@ ISAAC_SIM_SCENE="omniverse://my-server/My/Stage.usd" airstack up --sim isaac
 | `ISAAC_SIM_SCENE` | Isaac | A Pegasus `SIMULATION_ENVIRONMENTS` key (e.g. `Warehouse`) or a USD reference (`omniverse://`/`https://` URL or `*.usd` path). Empty = the launch script's default (`Default Environment`). |
 | `ISAAC_SIM_STAGE_SCALE` | Isaac | Scale applied to the loaded `/World/stage` prim. `0.01` converts centimeter-authored stages to meters; default `1.0`. |
 | `MS_AIRSIM_SCENE` | MS AirSim | A `fetch_scene.sh` catalog key (e.g. `blocks`, `airsimnh`). Empty = `blocks`. Ignored when `MS_AIRSIM_BINARY_PATH` is set. |
+| `PROJECT_AIRSIM_ENV` | Project AirSim | A `fetch_env.sh` catalog key (`blocks`, `neighborhood`, `landscapemountains`, `cityenviron`). Empty = `blocks`. Ignored when `PROJECT_AIRSIM_BINARY_PATH` is set. |
 
 Fleets can pin a scene in their fleet file (`sim.scene`); a `--scene` flag on
 the command line overrides it, with a log line noting the override.
@@ -171,6 +179,33 @@ You can also pre-fetch manually:
 An explicit `MS_AIRSIM_BINARY_PATH` (pointing at any extracted UE4 binary)
 always wins over `--scene`.
 
+### Project AirSim — packaged UE5 environments
+
+These map to `fetch_env.sh` keys; the packaged Linux environments come from the
+[Project AirSim release](https://github.com/iamaisim/ProjectAirSim/releases)
+named by `PROJECT_AIRSIM_RELEASE` (default `v1.1.0`):
+
+| Shortname | UE5 environment |
+|-----------|-----------------|
+| `blocks` (also `default`) | Blocks |
+| `neighborhood` | Neighborhood |
+| `landscape-mountains` | LandscapeMountains |
+| `city-environ` | CityEnviron |
+
+Environments (0.9–3.3 GB each) download on first use into
+`simulation/project-airsim/assets/envs/`, with the same flow as MS AirSim
+scenes: an interactive `airstack up` asks before downloading, and a
+non-interactive run lets the container auto-fetch inside the `pas` tmux window.
+Every downloaded part is verified against the SHA-256 digest GitHub publishes
+for the release asset. To pre-fetch manually:
+
+```bash
+./simulation/project-airsim/assets/envs/fetch_env.sh neighborhood
+```
+
+An explicit `PROJECT_AIRSIM_BINARY_PATH` (pointing at any packaged
+environment's launcher) always wins over `--scene`.
+
 ## Using a Stage Directly in a Launch Script
 
 The example Pegasus launch scripts resolve their scene from the environment,
@@ -207,7 +242,10 @@ PegasusApp(
 
 For MS AirSim, the catalog can only reference scenes `fetch_scene.sh` knows
 how to download (the v1.8.1 release binaries); add the key to both files.
+Project AirSim works the same way with `fetch_env.sh` (the packaged
+environments of the Project AirSim release).
 
 **Learn more:** [Pegasus scene setup](isaac_sim/pegasus_scene_setup.md) ·
 [Spawning drones](isaac_sim/spawning_drones.md) ·
-[Microsoft AirSim setup](ms-airsim/index.md)
+[Microsoft AirSim setup](ms-airsim/index.md) ·
+[Project AirSim setup](project-airsim/index.md)

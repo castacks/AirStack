@@ -41,7 +41,7 @@ Exit code 0 when valid, 1 otherwise. Contract tests:
 | `license` | non-empty string | checked at registration |
 | `type` | `isaac_extension` \| `ros_package` \| `data` \| `platform` | `platform` is future (RFC #380 §6) |
 | `airstack_compat` | semver range | vs trunk `.env` `VERSION`, e.g. `">=0.19.0 <0.21.0"`, `">=0.19.0-alpha.18 <0.20.0"`. Branch names (`main`) and partial versions (`0.19`) are invalid. |
-| `targets` | non-empty array of `robot` \| `gcs` \| `isaac-sim` \| `ms-airsim` | host containers touched |
+| `targets` | non-empty array of `robot` \| `gcs` \| `isaac-sim` \| `ms-airsim` \| `project-airsim` | host containers touched |
 
 ### Optional (with defaults)
 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project AirSim sensor frames (selected by the projectairsim sim intent).
+
+  Mirrors the sensor suite simulation/project-airsim/config/generate_scene.py
+  mounts on each drone - the legacy front stereo pair (camera_left/right
+  optical frames, 0.12 m baseline) plus a 3D LiDAR. The LiDAR frame has NO
+  rotation relative to base_link (unlike the Pegasus URDF's 90-degree-yawed
+  ouster frame) because the bridge publishes the Project AirSim cloud in its
+  own body-aligned sensor frame after the FRD to FLU flip.
+
+  Keep in sync with generate_scene.py (PROJECT_AIRSIM_CAM_X/Y/Z and
+  PROJECT_AIRSIM_LIDAR_Z defaults); tests/meta/test_project_airsim_scene_contract.py
+  pins the two together.
+
+  NOTE - launch_ros YAML-parses robot_description, so this comment must not
+  contain a colon followed by a space (YAML reads it as a mapping and the
+  launch aborts).
+-->
+<robot name="iris_stereo_lidar.project-airsim.robot">
+  <joint name="joint_front_stereo_left" type="fixed">
+    <origin xyz="0.4 0.06 0.0" rpy="-1.5707963 0. -1.5707963"/>
+    <parent link="base_link"/>
+    <child link="camera_left"/>
+  </joint>
+  <joint name="joint_front_stereo_right" type="fixed">
+    <origin xyz="0.4 -0.06 0.0" rpy="-1.5707963 0. -1.5707963"/>
+    <parent link="base_link"/>
+    <child link="camera_right"/>
+  </joint>
+  <joint name="joint_ouster" type="fixed">
+    <origin xyz="0.0 0.0 0.075" rpy="0. 0. 0."/>
+    <parent link="base_link"/>
+    <child link="ouster"/>
+  </joint>
+  <link name="base_link"/>
+  <link name="camera_left"/>
+  <link name="camera_right"/>
+  <link name="ouster"/>
+</robot>

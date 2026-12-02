@@ -195,7 +195,7 @@ standalone repo by hand today.
   `robot-offboard`, `simple-robot`, …) re-parse the base file and do not see
   override-file additions. Override the set with
   `AIRSTACK_MODULE_ROBOT_SERVICES=svc1,svc2` if you need others.
-- **`gcs` / `ms-airsim` targets** get no placement yet.
+- **`gcs` / `ms-airsim` / `project-airsim` targets** get no placement yet.
 - **`airstack_compat`** ranges are validated syntactically but not yet checked
   against the checkout's `.env` `VERSION` at sync time.
 - **vcs2l** is installed with `pip3 install --user`; make sure `~/.local/bin`
@@ -220,7 +220,7 @@ plans. Permutations are never published.
 
 The chain is deterministic — modules sorted by name within each tier, tiers in
 order 1 → 2 → 3-as-build, grouped per target host (`robot` / `gcs` /
-`isaac-sim` / `ms-airsim`):
+`isaac-sim` / `ms-airsim` / `project-airsim`):
 
 ```text
 <registry>/airstack:v0.19.0_robot-x86-64_dev          ← trunk base, pulled, never rebuilt

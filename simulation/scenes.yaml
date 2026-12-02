@@ -13,16 +13,20 @@
 #                                 # 0.01 converts cm-authored stages to meters
 #     msairsim: <key>             # fetch_scene.sh catalog key (pre-built UE4
 #                                 # binary downloaded on first use)
+#     projectairsim: <key>        # fetch_env.sh catalog key (packaged UE5
+#                                 # environment downloaded on first use)
 #
 # `airstack up --sim isaac --scene <name>` exports ISAAC_SIM_SCENE (+
 # ISAAC_SIM_STAGE_SCALE); `--sim airsim --scene <name>` exports
-# MS_AIRSIM_SCENE. Launch scripts / entrypoints do the final resolution.
+# MS_AIRSIM_SCENE; `--sim projectairsim --scene <name>` exports
+# PROJECT_AIRSIM_ENV. Launch scripts / entrypoints do the final resolution.
 
 scenes:
   # ── Pegasus SIMULATION_ENVIRONMENTS catalog (NVIDIA Isaac assets) ─────────
   default:
     isaac: Default Environment
     msairsim: blocks
+    projectairsim: blocks
   black-gridroom:
     isaac: Black Gridroom
   curved-gridroom:
@@ -85,15 +89,24 @@ scenes:
   # Only the UE4 binaries that actually ship in the AirSim v1.8.1 release.
   blocks:
     msairsim: blocks
+    projectairsim: blocks
   neighborhood:
     msairsim: airsimnh
+    projectairsim: neighborhood
   abandoned-park:
     msairsim: abandonedpark
   landscape-mountains:
     msairsim: landscapemountains
+    projectairsim: landscapemountains
   zhangjiajie:
     msairsim: zhangjiajie
   africa-savannah:
     msairsim: africasavannah
   msbuild2018:
     msairsim: msbuild2018
+
+  # ── Project AirSim packaged UE5 environments (fetch_env.sh) ───────────────
+  # The v1.1.0 release's Linux environments; blocks / neighborhood /
+  # landscape-mountains above are shared with the MS AirSim entries.
+  city-environ:
+    projectairsim: cityenviron
