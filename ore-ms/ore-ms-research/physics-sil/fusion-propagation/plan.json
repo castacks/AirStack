@@ -1,0 +1,15 @@
+{
+  "assignment": "M11-SIL-T07",
+  "predecessors": ["0b7b8e6e6", "049e8dbc1"],
+  "scenario_roster": ["reference", "blind_future", "shift_tau", "distractor", "absent"],
+  "holdout_realizations": [256, 512],
+  "decision_ms": 2000,
+  "score_stratum_edges": [0.35, 0.65],
+  "numerical_tolerance": 1e-12,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 17072026,
+  "nominal_alpha": 0.05,
+  "oracle_arms": ["B01", "B02", "B03", "B04", "A01"],
+  "forbidden_columns": ["burden_samples", "forecast_horizon_ms", "dynamics_regime"],
+  "zero_context_admissions": 6912
+}
