@@ -31,8 +31,13 @@
 # (matches tests/system/test_liveliness.py). For default robot_N fleets the
 # name is robot_<domain>, so behavior is identical to the old domain-derived
 # paths — but fleets with custom robot names now gate on the right graph.
+# A '|' separates acceptable alternatives. MAVROS's UAS node is
+# .../interface/mavros/mavros on MAVROS <= 2.14 and >= 2.17, and
+# .../interface/mavros on 2.15.x-2.16.x, where interface.launch.py uses an
+# empty launch namespace to keep the topics at .../interface/mavros/<topic>
+# (mavros#2310).
 READY_SENTINEL_TEMPLATES=(
-    "/%s/interface/mavros/mavros"
+    "/%s/interface/mavros/mavros|/%s/interface/mavros"
     "/%s/robot_state_publisher"
     "/%s/trajectory_controller/trajectory_control_node"
 )
@@ -90,8 +95,11 @@ function _gate_nodes_ok {
     local domain="$1" name="$2" container="$3" nodes tmpl missing=0
     nodes=$(_ready_ros2_exec "$container" "$domain" "ros2 node list" 10)
     for tmpl in "${READY_SENTINEL_TEMPLATES[@]}"; do
-        local want; want=$(printf "$tmpl" "$name")
-        if ! grep -qx "$want" <<< "$nodes"; then missing=1; fi
+        local want alt found=0
+        want=$(printf "${tmpl//%s/$name}")
+        IFS='|' read -ra _alts <<< "$want"
+        for alt in "${_alts[@]}"; do grep -qx "$alt" <<< "$nodes" && found=1; done
+        (( found )) || missing=1
     done
     (( missing == 0 ))
 }
