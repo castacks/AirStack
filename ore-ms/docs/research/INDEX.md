@@ -8,6 +8,7 @@ protocols can contain proposed follow-ups that later findings have already close
 
 | Topic | Entry point |
 |---|---|
+| M11 predictive perception interface | [T08 causal forecast contract and interface gap](../../ore-ms-research/physics-sil/predictive-interface/README.md) |
 | M11 forecast-to-fusion propagation | [T07 missing M08 consumer and frozen PF1 decision replay](../../ore-ms-research/physics-sil/fusion-propagation/README.md) |
 | M11 environmental forecast mismatch | [T06 six-second frozen M08 calibration under slower dynamics](../../ore-ms-research/physics-sil/forecast-mismatch/README.md) |
 | M11 stochastic environmental dynamics | [T05 advected Gaussian burden verification](../../ore-ms-research/physics-sil/stochastic/README.md) |
