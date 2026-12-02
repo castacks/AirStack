@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-02",
   "scope": "Living working references. Citation presence is not evidence of reading or reproduction. Unresolved historical links remain in citation-index.json; promote to reviewed entries only after checking metadata and relevance.",
   "papers": [
     {
@@ -3353,6 +3353,20 @@
         }
       ],
       "updated": "2026-11-26"
+    },
+    {
+      "id": "sarkka2019sde",
+      "title": "Applied Stochastic Differential Equations",
+      "venue_or_version": "Cambridge University Press, 2019",
+      "url": "https://doi.org/10.1017/9781108186735",
+      "reading_history": [
+        {
+          "date": "2026-12-02",
+          "source_note": "ore-ms-research/physics-sil/stochastic/README.md",
+          "inspection": "Targeted author-text review of the linear-SDE Ornstein–Uhlenbeck solution, Gaussian moments, discretization and stationary covariance. The transported spatial kernel is the frozen local M05–M06 construction. No author code or physical experiment was reproduced."
+        }
+      ],
+      "updated": "2026-12-02"
     }
   ]
 }

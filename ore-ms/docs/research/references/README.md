@@ -1,3 +1,5 @@
+[M11-SIL-T05 stochastic verification](../../../ore-ms-research/physics-sil/stochastic/README.md) uses Särkkä and Solin's scalar Ornstein–Uhlenbeck transition and covariance examples to check the frozen process mathematics. The periodic spatial spectrum and transported probe coordinates come from M05–M06. [Author text, Chapter 6](https://users.aalto.fi/~asolin/sde-book/sde-book.pdf#page=102)
+
 [Natural recovery baseline gate](../natural-recovery-baseline-gate-2026-11-23.md) checks KAIST and CMHT release access, inertial provenance and pose references.
 
 [ORE-MS M12 stationary forecast protocol](../../../ore-ms-research/M12_STATIONARY_FORECAST_PROTOCOL.md) draws calibration checks from NISTIR 8098. The targeted review covered radiometric response, drift, nonuniformity, and emissivity. No apparatus reproduction was performed. [NISTIR 8098](https://doi.org/10.6028/NIST.IR.8098)
