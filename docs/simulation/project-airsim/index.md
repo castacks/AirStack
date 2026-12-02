@@ -164,6 +164,8 @@ Override it with `PROJECT_AIRSIM_SPAWN_ORIGIN=x,y,z` (NED). To survey an environ
 2. Pick a point above ground whose surroundings are clear.
 3. Refine the height by landing a drone there: its landed height is the ground top.
 
+Indoors, check the spawn with a camera frame before flying. In a packaged supermarket, the voxel survey missed a shelf deck over the world origin (takeoff stalled at 0.6 m) and wall freezers at a "clear" point. A frame from the chase camera (`PROJECT_AIRSIM_CHASE_CAM=true`) shows either at once.
+
 Ground truth (`/robot_i/odom_ground_truth`) is reported relative to each robot's own spawn, matching MAVROS's local origin.
 
 **Home geo point.** The default home (`PROJECT_AIRSIM_HOME_LAT/LON/ALT`) is Project AirSim's reference location (47.641468, −122.140165, 122 m). Project AirSim's magnetometer uses a dipole approximation whose inclination roughly matches the World Magnetic Model only near that location. PX4's EKF2 checks against the World Magnetic Model, so at a distant home it refuses to arm with *heading estimate not stable*.
@@ -193,11 +195,36 @@ All sensor streams use RELIABLE, keep-last-2 QoS, which matches both reliable an
 
 ## Lumen and recording
 
-Camera images use the lighting the packaged environment was built with. Blocks has no dynamic global illumination, so its shadowed faces render near-black. Neighborhood's lighting fills its shadows. The packaged environments are Shipping builds, which ignore console-variable overrides (command line, `-ini:` and user config files alike), so the lighting model cannot be changed from outside the package.
+Camera images use the lighting the packaged environment was built with. Blocks has no dynamic global illumination, so its shadowed faces render near-black. Neighborhood's lighting fills its shadows. The released environments are Shipping builds, which ignore console-variable overrides (command line, `-ini:` and user config files alike), so their lighting model cannot be changed from outside the package.
 
-`PROJECT_AIRSIM_LUMEN=true` or `false` forces Lumen GI and reflections on or off per RGB capture, through Project AirSim's `lumen-gi-enabled` / `lumen-reflections-enabled` capture settings. Only environments packaged with a Project AirSim release that has these settings honour them; the `v1.1.0` environments predate them. Unset keeps the environment's own method. Each Lumen capture costs GPU time and memory.
+`PROJECT_AIRSIM_LUMEN=true` or `false` forces Lumen GI and reflections on or off per RGB capture, through Project AirSim's `lumen-gi-enabled` / `lumen-reflections-enabled` capture settings. Unset keeps the environment's own method. The settings arrived after `v1.1.0` (Project AirSim PR #181), so the released environments ignore them. To use Lumen, package your own environment with the plugin built from Project AirSim `main` (see [Custom environments](#custom-environments)).
+
+![Lumen off (left) and on (right) in a packaged supermarket scene: onboard RGB (top) and chase camera (bottom)](../../assets/media/project_airsim_lumen_ab.jpg)
+
+In that supermarket scene, Lumen lifts the onboard camera's darkest-30 % pixels from a mean of 2 to 16 (0–255). It costs about 6 % of the onboard camera rate (16.0 → 15.1 Hz), 11 % of the 720p chase camera rate, and 0.4–0.9 GB of VRAM on an RTX 5090.
 
 `PROJECT_AIRSIM_CHASE_CAM=true` adds a third-person camera (1280×720 at 30 Hz, gimbal-levelled, 6 m behind and 2 m above the drone), published on `/robot_i/sensors/chase/image` for demos and recordings.
+
+## Custom environments
+
+Any Unreal project can become a Project AirSim environment by adding the plugin and packaging it (upstream guide: [Using the plugin in a custom environment](https://github.com/iamaisim/ProjectAirSim/blob/main/docs/use_plugin.md)). This is also the route to Lumen, until a release ships the Lumen capture settings.
+
+1. **Build the plugin** from Project AirSim `main` with the Unreal Engine version your project uses (`build.sh` in the Project AirSim repository). The built `unreal/Blocks/Plugins/{ProjectAirSim,Drone,Rover}` folders are the plugin.
+2. **Add it to your project:** copy those three folders into `<Project>/Plugins/` and enable them in the `.uproject`. In `Config/DefaultEngine.ini` set `GlobalDefaultGameMode=/Script/ProjectAirSim.ProjectAirSimGameMode` and `GameDefaultMap` to your map. A Blueprint-only project needs an (empty) C++ `Source` module to compile the plugin.
+3. **Cook the plugin content:** in `Config/DefaultGame.ini`, under `[/Script/UnrealEd.ProjectPackagingSettings]`, add `+DirectoriesToAlwaysCook=(Path="/ProjectAirSim")` (and `/Drone`, `/Rover`), plus `+MapsToCook=` for your map.
+4. **Package a Development build for Linux:**
+   ```bash
+   $UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh BuildCookRun -project=<Project>.uproject \
+     -nop4 -build -cook -compressed -pak -stage -archive -archivedirectory=<out> \
+     -map=/Game/<Path>/<Map> -clientconfig=Development -utf8output
+   ```
+   Use Development rather than Shipping, because Shipping ignores every console-variable override.
+5. **Run it:** put the package under `simulation/project-airsim/assets/envs/<Name>/`, then launch with `PROJECT_AIRSIM_BINARY_PATH=/project-airsim-env/<Name>/<Project>.sh` and a spawn origin for the map (`PROJECT_AIRSIM_SPAWN_ORIGIN=x,y,z`, see [Spawn origins](#spawn-origins)).
+
+!!! note "Unreal Engine 5.8"
+    Plugin sources up to Project AirSim `1281f03` don't compile against UE 5.8, because `FJsonObject` keys are now `UE::FSharedString`. In `PASSceneConnector.cpp`, copy each key into an `FString` (`const FString Key(*Pair.Key);`) before concatenating it.
+
+The client the `project-airsim` image compiles is pinned to `v1.1.0`. Its wire protocol is unchanged on `main`, so it drives environments built from `main`.
 
 ## Compute cost
 

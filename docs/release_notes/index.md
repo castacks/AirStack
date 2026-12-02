@@ -36,7 +36,10 @@ its own notes. -->
   `robots.<name>.physics` / `sim.physics` (JSBSim is experimental: PX4's EKF
   does not yet complete tilt alignment). Validated with liveliness, sensors,
   takeoff/hover/land (0.5–2 m/s), fixed trajectories, MIGHTY waypoint flight,
-  and two robots. Integration findings now encoded as defaults:
+  and two robots. `PROJECT_AIRSIM_LUMEN` toggles Lumen GI and reflections
+  per camera in environments packaged with the plugin from Project AirSim
+  `main`; the guide covers packaging a custom environment (including UE 5.8).
+  Integration findings now encoded as defaults:
   - The packaged Blocks world origin is inside a block, so spawns are
     anchored at a surveyed point.
   - Project AirSim's dipole magnetometer only agrees with PX4's World
