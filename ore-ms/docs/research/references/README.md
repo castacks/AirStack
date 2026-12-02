@@ -1,3 +1,5 @@
+[M11-SIL-T06 forecast mismatch](../../../ore-ms-research/physics-sil/forecast-mismatch/README.md) applies Gneiting and Raftery's CRPS identity to M08's empirical forecast distribution and checks it by explicit pairwise summation. [CRPS definition and energy representation](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf#page=9)
+
 [M11-SIL-T05 stochastic verification](../../../ore-ms-research/physics-sil/stochastic/README.md) uses Särkkä and Solin's scalar Ornstein–Uhlenbeck transition and covariance examples to check the frozen process mathematics. The periodic spatial spectrum and transported probe coordinates come from M05–M06. [Author text, Chapter 6](https://users.aalto.fi/~asolin/sde-book/sde-book.pdf#page=102)
 
 [Natural recovery baseline gate](../natural-recovery-baseline-gate-2026-11-23.md) checks KAIST and CMHT release access, inertial provenance and pose references.

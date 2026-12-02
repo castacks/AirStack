@@ -3367,6 +3367,20 @@
         }
       ],
       "updated": "2026-12-02"
+    },
+    {
+      "id": "gneiting2007proper",
+      "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "venue_or_version": "Journal of the American Statistical Association 102(477), 2007",
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "reading_history": [
+        {
+          "date": "2026-12-02",
+          "source_note": "ore-ms-research/physics-sil/forecast-mismatch/README.md",
+          "inspection": "Targeted review of the CRPS definition and distance representation. T06 separately computes the score for M08's equal-weight empirical marginal. No author implementation or experiment was reproduced."
+        }
+      ],
+      "updated": "2026-12-02"
     }
   ]
 }
