@@ -107,6 +107,15 @@ its own notes. -->
   rolled `develop`'s VERSION forward. It now skips only when `main` is
   already an ancestor of `develop`.
 
+## 0.20.10 — 2026-11-17
+
+- **The test requirements pin pytest below 9.2.** pytest 9.2.0 stops at
+  collection with an `INTERNALERROR` in `tests/harness/collection.py`
+  (`pytest_collection_modifyitems`) before any test runs, so the Python unit
+  and harness contracts check failed on every pull request.
+  `tests/requirements.txt` now installs `pytest<9.2`. Remove the pin once
+  `collection.py` works with pytest 9.2 and later.
+
 ## 0.20.9 — 2026-11-16
 
 - **MAVROS is pinned to 2.14.0 in the robot and GCS images.** MAVROS 2.15.0
