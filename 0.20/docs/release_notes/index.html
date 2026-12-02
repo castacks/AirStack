@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/StackedWhite.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -5782,6 +5782,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#02011-2026-12-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.20.11 — 2026-12-02
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#02010-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.20.10 — 2026-11-17
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0209-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.20.9 — 2026-11-16
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0208-2026-09-04" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6034,6 +6067,35 @@ registered in mkdocs.yml) trims the rendered page to the section matching
 the repo-root .env VERSION, so each mike-deployed docs version carries only
 its own notes. -->
 
+<h2 id="02011-2026-12-02">0.20.11 — 2026-12-02<a class="headerlink" href="#02011-2026-12-02" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The docs deploys and the module-index sync run on Python 3.12.</strong> GitHub's
+  <code>ubuntu-latest</code> runner is now Ubuntu 26.04, which has no Python 3.10.6
+  build, so the main, develop and release docs deploys and
+  <code>sync-modules-index</code> stopped at <code>setup-python</code>. The develop docs had not
+  been published since 2026-10-19. The four workflows now use
+  <code>actions/setup-python@v5</code> with Python 3.12, as the unit tests do.</li>
+</ul>
+<h2 id="02010-2026-11-17">0.20.10 — 2026-11-17<a class="headerlink" href="#02010-2026-11-17" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The test requirements pin pytest below 9.2.</strong> pytest 9.2.0 stops at
+  collection with an <code>INTERNALERROR</code> in <code>tests/harness/collection.py</code>
+  (<code>pytest_collection_modifyitems</code>) before any test runs, so the Python unit
+  and harness contracts check failed on every pull request.
+  <code>tests/requirements.txt</code> now installs <code>pytest&lt;9.2</code>. Remove the pin once
+  <code>collection.py</code> works with pytest 9.2 and later.</li>
+</ul>
+<h2 id="0209-2026-11-16">0.20.9 — 2026-11-16<a class="headerlink" href="#0209-2026-11-16" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>MAVROS is pinned to 2.14.0 in the robot and GCS images.</strong> MAVROS 2.15.0
+  creates its plugin nodes without the global remaps, so their topics and
+  services moved from <code>.../mavros/&lt;name&gt;</code> to <code>.../mavros/mavros/&lt;name&gt;</code>.
+  The public Jazzy apt repository has carried it since 2026-09-11, so images
+  built since then lost the topics the stack uses (<code>mavros/state</code>,
+  <code>mavros/setpoint_raw/*</code>, <code>mavros/local_position/odom</code>, ...). The images now
+  install <code>mavros</code>, <code>mavros-msgs</code>, <code>libmavconn</code> and <code>mavlink</code> from the ROS
+  snapshot of 2026-06-18. Remove the pin once the remaps are fixed.</li>
+</ul>
 <h2 id="0208-2026-09-04">0.20.8 — 2026-09-04<a class="headerlink" href="#0208-2026-09-04" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Docs builds no longer copy AirSim scene binaries.</strong> The <code>same-dir</code>
@@ -6864,10 +6926,10 @@ out-of-trunk modules:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../../docs/assets/StackedWhite.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -6041,7 +6041,7 @@
 <h2 id="launch">Launch<a class="headerlink" href="#launch" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>lidar_point_cloud_filter<span class="w"> </span>lidar_point_cloud_filter.launch.xml
 </span></code></pre></div>
-<p>Included from the stack entry files (stacks/<em>/launch) under the robot and <code>sensors</code> namespaces. Defaults use </em><em><code>sensors/ouster/point_cloud_raw</code> → <code>sensors/ouster/point_cloud</code></em>* to match Pegasus / Isaac and <code>vdb_params</code>. For RTX-only topic names, override <code>input_topic</code> and <code>output_topic</code> (for example under <code>sensors/lidar/...</code>).</p>
+<p>Included from the stack entry files (stacks/*/launch) under the robot and <code>sensors</code> namespaces. Defaults use <strong><code>sensors/ouster/point_cloud_raw</code> → <code>sensors/ouster/point_cloud</code></strong> to match Pegasus / Isaac and <code>vdb_params</code>. For RTX-only topic names, override <code>input_topic</code> and <code>output_topic</code> (for example under <code>sensors/lidar/...</code>).</p>
 <h2 id="system-tests-sensors-mark">System tests (<code>sensors</code> mark)<a class="headerlink" href="#system-tests-sensors-mark" title="Permanent link">&para;</a></h2>
 <p>Sensor checks (sim + robot topic rates, LiDAR validation) live in repo-root <strong><code>tests/system/test_sensors.py</code></strong> (<code>pytest -m sensors</code>), which runs <strong>after</strong> <strong><code>tests/system/test_liveliness.py</code></strong> in the default collection order. <strong>Numpy-only</strong> LiDAR filter rules live in <strong><code>lidar_point_cloud_filter/validation_core.py</code></strong> (this package's module directory), covered by <strong><code>test/test_validation_core.py</code></strong> (<code>pytest -m unit</code> via proxy in <code>tests/robot/</code>) and imported by <strong><code>scripts/validate_lidar_filter_clouds.py</code></strong> at runtime. For <strong>Isaac Sim</strong> (<code>--sim isaacsim</code>), that suite:</p>
 <ul>
@@ -6173,10 +6173,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.indexes", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.footer", "navigation.top", "navigation.sections", "search.highlight", "search.suggest", "search.share", "toc.integrate", "toc.follow", "content.code.copy", "content.code.annotate", "content.tooltips", "content.action.edit"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
