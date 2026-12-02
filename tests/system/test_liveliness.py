@@ -27,8 +27,12 @@ from conftest import (
 )
 
 
+# A '|' separates acceptable alternatives: MAVROS's UAS node is
+# .../interface/mavros/mavros on MAVROS <= 2.14 and >= 2.17 and
+# .../interface/mavros on 2.15.x-2.16.x (interface.launch.py's
+# mavros_launch_namespace keeps the topics at .../interface/mavros/<topic>).
 SENTINEL_NODE_TEMPLATES = [
-    "/robot_{N}/interface/mavros/mavros",
+    "/robot_{N}/interface/mavros/mavros|/robot_{N}/interface/mavros",
     "/robot_{N}/robot_state_publisher",
     "/robot_{N}/trajectory_controller/trajectory_control_node",
 ]
@@ -146,8 +150,11 @@ def _check_sentinel_nodes(env):
         if result.returncode != 0:
             return False, f"ros2 node list failed for robot_{n}"
         nodes = set(result.stdout.splitlines())
-        expected = {t.format(N=n) for t in SENTINEL_NODE_TEMPLATES}
-        missing = expected - nodes
+        missing = {
+            t.format(N=n)
+            for t in SENTINEL_NODE_TEMPLATES
+            if not set(t.format(N=n).split("|")) & nodes
+        }
         if missing:
             logger.warning("robot_%d missing nodes: %s", n, sorted(missing))
             all_missing[f"robot_{n}"] = sorted(missing)

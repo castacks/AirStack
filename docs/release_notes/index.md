@@ -19,6 +19,21 @@ its own notes. -->
 
 ## 0.21.0 (Unreleased)
 
+- **Fix: MAVROS 2.15–2.16 moved every MAVROS topic to
+  `interface/mavros/mavros/...`.** Plugin sub-nodes took the UAS node's
+  fully qualified name (mavros#2310, fixed upstream in 2.17.0), so
+  robot_interface, the stacks and `airstack ready` subscribed to topics no
+  publisher served. Robots in every simulator could not reach PX4; the
+  committed wiring baselines recorded those topics as "no publishers".
+  `interface.launch.py` now picks the MAVROS launch namespace by installed
+  version, so the topics are `interface/mavros/<topic>` on every release. On
+  2.15–2.16 the UAS node itself is `interface/mavros`, and the readiness and
+  liveliness sentinels accept either name. The robot image now requires MAVROS
+  ≥ 2.16, because 2.15.x silently drops `px4_config.yaml` plugin parameters
+  (mavros#2294). This replaces 0.20.9's pin: the robot and GCS images install
+  MAVROS from the regular Jazzy apt repository again, without the ROS
+  snapshot of 2026-06-18. Every stack's `wiring.md` is regenerated.
+
 - **New modules: RAVEN semantic planner and the geometric exploration
   planner.** Two global planners now ship as external modules and pinned
   reference stacks: [asm_raven](https://github.com/castacks/asm_raven)

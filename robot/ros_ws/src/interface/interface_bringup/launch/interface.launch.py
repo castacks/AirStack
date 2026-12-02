@@ -14,12 +14,35 @@ Dynamically computes FCU URL and TGT_SYSTEM from environment variables:
 """
 
 import os
+import xml.etree.ElementTree as ET
 
+from ament_index_python.packages import PackageNotFoundError, get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, OpaqueFunction
 from launch.launch_description_sources import AnyLaunchDescriptionSource
 from launch_ros.actions import Node, PushRosNamespace
 from launch_ros.substitutions import FindPackageShare
+
+
+def mavros_launch_namespace():
+    """Launch namespace that puts MAVROS topics at <robot>/interface/mavros/<topic>.
+
+    MAVROS 2.15.0 - 2.16.x create plugin sub-nodes under the UAS node's fully
+    qualified name instead of the launch namespace (mavros#2310, fixed in
+    2.17.0 by mavros#2332). With the usual namespace:=mavros every topic,
+    service and plugin node then lands under .../interface/mavros/mavros/...,
+    where robot_interface, the stacks and `airstack ready` never look. On
+    those releases an empty launch namespace yields the expected layout (the
+    UAS node itself is .../interface/mavros); every other release keeps
+    namespace:=mavros.
+    """
+    try:
+        package_xml = os.path.join(get_package_share_directory('mavros'), 'package.xml')
+        version = ET.parse(package_xml).getroot().findtext('version') or ''
+        major, minor = (int(v) for v in version.split('.')[:2])
+    except (PackageNotFoundError, OSError, ET.ParseError, ValueError):
+        return 'mavros'
+    return '' if (major, minor) in ((2, 15), (2, 16)) else 'mavros'
 
 
 def launch_setup(context, *args, **kwargs):
@@ -64,6 +87,7 @@ def launch_setup(context, *args, **kwargs):
                 launch_arguments={
                     'fcu_url': fcu_url,
                     'tgt_system': tgt_system,
+                    'namespace': mavros_launch_namespace(),
                 }.items(),
             ),
         ])
