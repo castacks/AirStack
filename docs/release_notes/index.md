@@ -157,6 +157,15 @@ its own notes. -->
   rolled `develop`'s VERSION forward. It now skips only when `main` is
   already an ancestor of `develop`.
 
+## 0.20.11 — 2026-12-02
+
+- **The docs deploys and the module-index sync run on Python 3.12.** GitHub's
+  `ubuntu-latest` runner is now Ubuntu 26.04, which has no Python 3.10.6
+  build, so the main, develop and release docs deploys and
+  `sync-modules-index` stopped at `setup-python`. The develop docs had not
+  been published since 2026-10-19. The four workflows now use
+  `actions/setup-python@v5` with Python 3.12, as the unit tests do.
+
 ## 0.20.10 — 2026-11-17
 
 - **The test requirements pin pytest below 9.2.** pytest 9.2.0 stops at
