@@ -1,0 +1,37 @@
+{
+  "assignment": "M11-SIL-T05",
+  "predecessor": "fb506dea0",
+  "process": "M06 stochastic optical burden, before the logistic map",
+  "m05_config_sha256": "366b7bc85379db05b53b168092f27eb46158f94241781ef3e7a411e5a9ae966a",
+  "m06_config_sha256": "ca0bc506cd40b2f6826b21ee56d3e303ef7424c726787c631132d5c346cab27e",
+  "times_s": [0, 2, 6, 12],
+  "origin_m": 3.125,
+  "points": [
+    ["start", 0, 3.125], ["space_8", 0, 11.125], ["space_16", 0, 19.125],
+    ["space_32", 0, 35.125], ["comove_2", 2, 5.125], ["comove_6", 6, 9.125],
+    ["fixed_6", 6, 3.125], ["comove_12", 12, 15.125]
+  ],
+  "cases_per_arm": 65536,
+  "subject_seed_start": 450510000,
+  "reference_seed": 802607412473,
+  "no_advection_seed": 802607412474,
+  "slow_seed": 802607412475,
+  "reference_generator": "NumPy PCG64DXSM",
+  "conditional_horizon_s": 6,
+  "conditional_interval_coverage": 0.9,
+  "cdf_thresholds": [-1, 0, 1],
+  "family_alpha": 0.05,
+  "moment_margin": 0.04,
+  "probability_margin": 0.02,
+  "exact_tolerance": 1e-12,
+  "transition_steps_s": [1e-8, 0.1, 2, 60],
+  "wp04_stationary_sd": 1.1,
+  "integration_cases": 64,
+  "half_width_factor_control": 0.5,
+  "controls": {
+    "no_advection": "fixed_6",
+    "slow_frozen_tau": "comove_6",
+    "permuted_case_labels": "comove_6",
+    "understated_forecast_width": "coverage"
+  }
+}
