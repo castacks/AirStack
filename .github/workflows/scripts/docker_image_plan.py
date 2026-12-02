@@ -53,6 +53,13 @@ SERVICE_FINGERPRINT_ROOTS: dict[str, list[str]] = {
         "simulation/ms-airsim/docker/docker-compose.yaml",
         "simulation/ms-airsim/docker/entrypoint.sh",
     ],
+    # The Project AirSim client pin (PROJECT_AIRSIM_REF/SHA build-arg
+    # defaults) lives in the Dockerfile, so a version bump changes the hash.
+    "project-airsim": [
+        "simulation/project-airsim/docker/Dockerfile",
+        "simulation/project-airsim/docker/docker-compose.yaml",
+        "simulation/project-airsim/docker/entrypoint.sh",
+    ],
 }
 
 # Extra roots when DOCKER_IMAGE_BUILD_MODE=prebuilt (workspace baked into image).
@@ -428,7 +435,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--profiles",
         default="",
-        help="Compose profiles (default: COMPOSE_PROFILES or desktop,isaac-sim,ms-airsim)",
+        help="Compose profiles (default: COMPOSE_PROFILES or desktop,isaac-sim,ms-airsim,project-airsim)",
     )
     parser.add_argument(
         "--force-rebuild",
@@ -479,7 +486,7 @@ def main(argv: list[str] | None = None) -> int:
         args.profiles
         or os.environ.get("COMPOSE_PROFILES")
         or env.get("COMPOSE_PROFILES")
-        or "desktop,isaac-sim,ms-airsim"
+        or "desktop,isaac-sim,ms-airsim,project-airsim"
     )
 
     plan = build_plan(

@@ -164,9 +164,11 @@ function print_command_help {
             echo "Usage: airstack up [service_name] [options]"
             echo ""
             echo "Launch-intent options (consumed by airstack; they derive + export env vars):"
-            echo "  --sim isaac|airsim|simple"
+            echo "  --sim isaac|airsim|projectairsim|simple"
             echo "                      Select the simulator: swaps the compose profile and"
-            echo "                      the matching URDF_FILE. 'simple' launches the"
+            echo "                      the matching URDF_FILE. 'airsim' is Microsoft AirSim"
+            echo "                      (legacy, UE4); 'projectairsim' (alias 'pas') is Project"
+            echo "                      AirSim (UE5, stereo + depth + GPU LiDAR). 'simple' launches the"
             echo "                      lightweight kinematic simple-sim (no PX4/MAVROS):"
             echo "                      the simple-robot service replaces robot-desktop"
             echo "                      (SIM_TYPE=simple), the 'desktop' profile is dropped"
@@ -191,8 +193,16 @@ function print_command_help {
             echo "                      exports it (Isaac: ISAAC_SIM_SCENE [+ ISAAC_SIM_STAGE_SCALE] —"
             echo "                      a Pegasus catalog key or Nucleus USD URL; MS AirSim:"
             echo "                      MS_AIRSIM_SCENE — a pre-built UE4 scene, auto-fetched if"
-            echo "                      missing). Unknown scene = error + table of available scenes."
-            echo "  --headless          Run the sim without a GUI (ISAAC_SIM_HEADLESS/MS_AIRSIM_HEADLESS)."
+            echo "                      missing; Project AirSim: PROJECT_AIRSIM_ENV — a packaged UE5"
+            echo "                      environment, auto-fetched if missing). Unknown scene = error"
+            echo "                      + table of available scenes."
+            echo "  --physics fast-physics|jsbsim"
+            echo "                      Project AirSim only: vehicle dynamics model for every robot"
+            echo "                      (PROJECT_AIRSIM_PHYSICS; default fast-physics). Per-robot"
+            echo "                      choice: fleet robots.<name>.physics. See"
+            echo "                      docs/simulation/project-airsim/index.md."
+            echo "  --headless          Run the sim without a GUI (ISAAC_SIM_HEADLESS/MS_AIRSIM_HEADLESS/"
+            echo "                      PROJECT_AIRSIM_HEADLESS)."
             echo "  --play / --no-play  Start the sim playing, or paused (PLAY_SIM_ON_START)."
             echo "  --no-autolaunch     Start containers idle (AUTOLAUNCH=false; launch manually)."
             echo "  --wait              After starting, block until flight-ready (airstack ready)."
@@ -223,7 +233,7 @@ function print_command_help {
             echo "                   (deploy.replicas handles them) — the command says so"
             echo "                   and writes nothing."
             echo ""
-            echo "Run a fleet:  airstack up --fleet <name> [--sim isaac|airsim]"
+            echo "Run a fleet:  airstack up --fleet <name> [--sim isaac|airsim|projectairsim]"
             ;;
         osmo)
             echo "Usage: airstack osmo <subcommand> [options]"
@@ -395,7 +405,7 @@ function print_command_help {
             echo ""
             echo "AirStack-specific options (defaults from tests/conftest.py):"
             echo "  --sim=TARGETS              Comma-separated sim targets: isaacsim, msairsim,"
-            echo "                             simplesim (default: isaacsim)"
+            echo "                             projectairsim, simplesim (default: isaacsim)"
             echo "  --num-robots=COUNTS        Comma-separated robot counts (default: 1,3)"
             echo "  --stack=NAME               Stack folder under stacks/ to launch (default:"
             echo "                             the full_default dispatch)"
@@ -1139,6 +1149,7 @@ function parse_launch_intent {
     AIRSTACK_INTENT_STACK=""
     AIRSTACK_INTENT_FLEET=""
     AIRSTACK_INTENT_SCENE=""
+    AIRSTACK_INTENT_PHYSICS=""
     AIRSTACK_FLEET_COMPOSE_FILE=""
     AIRSTACK_DRY_RUN=""
     AIRSTACK_CONFIG_ONLY=""
@@ -1162,6 +1173,8 @@ function parse_launch_intent {
             --fleet=*)      AIRSTACK_INTENT_FLEET="${a#--fleet=}";;
             --scene)        i=$((i+1)); AIRSTACK_INTENT_SCENE="${args[$i]:-}";;
             --scene=*)      AIRSTACK_INTENT_SCENE="${a#--scene=}";;
+            --physics)      i=$((i+1)); AIRSTACK_INTENT_PHYSICS="${args[$i]:-}";;
+            --physics=*)    AIRSTACK_INTENT_PHYSICS="${a#--physics=}";;
             --wait)         AIRSTACK_UP_WAIT="1";;
             # NOTE: shadows compose's own `up --dry-run`; ours validates the
             # derived launch config and exits without starting services.
@@ -1177,8 +1190,12 @@ function parse_launch_intent {
         return 1
     fi
     case "$AIRSTACK_INTENT_SIM" in
-        ""|isaac|isaacsim|airsim|msairsim|ms-airsim|simple|simplesim|simple-sim) ;;
-        *) log_error "Unknown --sim '$AIRSTACK_INTENT_SIM' (expected: isaac | airsim | simple)"; return 1;;
+        ""|isaac|isaacsim|airsim|msairsim|ms-airsim|projectairsim|pas|project-airsim|simple|simplesim|simple-sim) ;;
+        *) log_error "Unknown --sim '$AIRSTACK_INTENT_SIM' (expected: isaac | airsim | projectairsim | simple)"; return 1;;
+    esac
+    case "$AIRSTACK_INTENT_PHYSICS" in
+        ""|fast-physics|jsbsim) ;;
+        *) log_error "Unknown --physics '$AIRSTACK_INTENT_PHYSICS' (expected: fast-physics | jsbsim)"; return 1;;
     esac
     if [[ -n "$AIRSTACK_INTENT_FLEET" && -n "$AIRSTACK_INTENT_ROBOTS" ]]; then
         log_error "--fleet and --robots are mutually exclusive: the fleet file defines the robot count (RFC #380 §2)."
@@ -1358,6 +1375,9 @@ function apply_launch_intent {
             airsim|msairsim|ms-airsim)
                 sim_profile="ms-airsim"
                 urdf="robot_descriptions/iris/urdf/iris_stereo.ms-airsim.urdf";;
+            projectairsim|pas|project-airsim)
+                sim_profile="project-airsim"
+                urdf="robot_descriptions/iris/urdf/iris_stereo_lidar.project-airsim.urdf";;
             simple|simplesim|simple-sim)
                 # simple-sim (lightweight kinematic sim, no PX4/MAVROS): the
                 # simple-robot service (SIM_TYPE=simple) IS the robot container,
@@ -1374,7 +1394,7 @@ function apply_launch_intent {
         IFS=',' read -ra _parr <<< "$profiles"
         for p in "${_parr[@]}"; do
             case "$p" in
-                isaac-sim|ms-airsim|simple|"") ;;
+                isaac-sim|ms-airsim|project-airsim|simple|"") ;;
                 desktop) [[ "$sim_profile" == "simple" ]] || kept+=("$p");;
                 *) kept+=("$p");;
             esac
@@ -1404,6 +1424,7 @@ function apply_launch_intent {
     if [[ "$AIRSTACK_INTENT_HEADLESS" == "true" ]]; then
         export ISAAC_SIM_HEADLESS="true"
         export MS_AIRSIM_HEADLESS="true"
+        export PROJECT_AIRSIM_HEADLESS="true"
         export QT_QPA_PLATFORM="offscreen"
     fi
 
@@ -1412,6 +1433,13 @@ function apply_launch_intent {
     # with it means N robot containers and 1 drone in sim (silent today).
     local profiles_final
     profiles_final=$(resolve_launch_var COMPOSE_PROFILES "$@")
+    if [[ -n "$AIRSTACK_INTENT_PHYSICS" ]]; then
+        if [[ ",$profiles_final," != *",project-airsim,"* ]]; then
+            log_error "--physics selects Project AirSim's vehicle dynamics; it needs the project-airsim profile (resolved profiles: ${profiles_final:-<none>}). Use 'airstack up --sim projectairsim --physics $AIRSTACK_INTENT_PHYSICS'."
+            return 1
+        fi
+        export PROJECT_AIRSIM_PHYSICS="$AIRSTACK_INTENT_PHYSICS"
+    fi
     if [[ -n "$AIRSTACK_INTENT_ROBOTS" && ",$profiles_final," == *",isaac-sim,"* ]]; then
         local script want=""
         script=$(resolve_launch_var ISAAC_SIM_SCRIPT_NAME "$@")
@@ -1438,8 +1466,9 @@ function apply_launch_intent {
         local scene_sim=""
         [[ ",$profiles_final," == *",isaac-sim,"* ]] && scene_sim="isaac"
         [[ ",$profiles_final," == *",ms-airsim,"* ]] && scene_sim="msairsim"
+        [[ ",$profiles_final," == *",project-airsim,"* ]] && scene_sim="projectairsim"
         if [[ -z "$scene_sim" ]]; then
-            log_error "--scene requires an Isaac or MS AirSim profile (resolved profiles: ${profiles_final:-<none>}); simple-sim has no scene catalog. Use 'airstack up --sim isaac|airsim --scene $AIRSTACK_INTENT_SCENE'."
+            log_error "--scene requires an Isaac, MS AirSim or Project AirSim profile (resolved profiles: ${profiles_final:-<none>}); simple-sim has no scene catalog. Use 'airstack up --sim isaac|airsim|projectairsim --scene $AIRSTACK_INTENT_SCENE'."
             python3 "$PROJECT_ROOT/simulation/resolve_scene.py" --table >&2 || true
             return 1
         fi
@@ -1455,6 +1484,9 @@ function apply_launch_intent {
         done <<< "$scene_exports"
         if [[ "$scene_sim" == "msairsim" ]]; then
             ensure_msairsim_scene "$(resolve_launch_var MS_AIRSIM_SCENE "$@")" "$@" || return 1
+        fi
+        if [[ "$scene_sim" == "projectairsim" ]]; then
+            ensure_projectairsim_env "$(resolve_launch_var PROJECT_AIRSIM_ENV "$@")" "$@" || return 1
         fi
     fi
     return 0
@@ -1504,6 +1536,44 @@ function ensure_msairsim_scene {
     return 0
 }
 
+# Project AirSim environments are packaged UE5 builds (0.9-3.3 GB) fetched
+# into the bind-mounted envs dir on first use — same flow as the MS AirSim
+# scenes above: ask before a multi-GB download when interactive, otherwise
+# let the container auto-fetch it (visible in the `pas` tmux window).
+function ensure_projectairsim_env {
+    local env_key="$1"; shift
+    local fetch_sh="$PROJECT_ROOT/simulation/project-airsim/assets/envs/fetch_env.sh"
+    local bin
+    bin=$(resolve_launch_var PROJECT_AIRSIM_BINARY_PATH "$@")
+    if [[ -n "$bin" ]]; then
+        log_warn "--scene is overridden by PROJECT_AIRSIM_BINARY_PATH=$bin (the explicit binary path wins in the container). Unset PROJECT_AIRSIM_BINARY_PATH to use --scene."
+        return 0
+    fi
+    local env_dir name
+    env_dir=$(resolve_launch_var PROJECT_AIRSIM_ENV_DIR "$@")
+    [[ -z "$env_dir" ]] && env_dir="$PROJECT_ROOT/simulation/project-airsim/assets/envs"
+    [[ "$env_dir" != /* ]] && env_dir="$PROJECT_ROOT/${env_dir#./}"
+    name=$(bash "$fetch_sh" --name "$env_key") || {
+        log_error "fetch_env.sh does not know environment key '$env_key' (simulation/scenes.yaml out of sync?)"
+        return 1
+    }
+    [[ -f "$(ENVS_DIR="$env_dir" bash "$fetch_sh" --launcher "$env_key")" ]] && return 0
+    log_warn "Project AirSim environment '$name' is not present locally under $env_dir."
+    if [[ -t 0 && -t 1 && "${AIRSTACK_ASSUME_YES:-}" != "1" ]]; then
+        local ans
+        read -r -p "Download it now from github.com/iamaisim/ProjectAirSim releases (0.9-3.3 GB)? [Y/n] " ans
+        case "$ans" in
+            n|N|no|NO)
+                log_error "Aborted. Point PROJECT_AIRSIM_BINARY_PATH at an existing environment launcher, or rerun and accept the download."
+                return 1;;
+        esac
+        ENVS_DIR="$env_dir" bash "$fetch_sh" "$env_key" || return 1
+    else
+        log_info "Non-interactive run: the project-airsim container will auto-fetch '$name' on first launch (progress in the pas tmux window)."
+    fi
+    return 0
+}
+
 # Print the resolved launch configuration and dump it (gitignored) so every
 # run leaves a record of what it actually launched.
 function print_launch_config {
@@ -1518,9 +1588,15 @@ function print_launch_config {
     [[ -n "$_fleet_cfg" ]] && keys+=(FLEET_CONFIG_FILE)
     # Scene keys likewise only appear when a scene is selected (--scene or env).
     local _sk
-    for _sk in ISAAC_SIM_SCENE ISAAC_SIM_STAGE_SCALE MS_AIRSIM_SCENE; do
+    for _sk in ISAAC_SIM_SCENE ISAAC_SIM_STAGE_SCALE MS_AIRSIM_SCENE PROJECT_AIRSIM_ENV; do
         [[ -n "$(resolve_launch_var "$_sk" "$@")" ]] && keys+=("$_sk")
     done
+    # Project AirSim keys only when that simulator is selected (the other
+    # simulators' effective config stays byte-identical).
+    if [[ ",$(resolve_launch_var COMPOSE_PROFILES "$@")," == *",project-airsim,"* ]]; then
+        keys+=(PROJECT_AIRSIM_HEADLESS)
+        [[ -n "$(resolve_launch_var PROJECT_AIRSIM_PHYSICS "$@")" ]] && keys+=(PROJECT_AIRSIM_PHYSICS)
+    fi
     local k v lines=()
     for k in "${keys[@]}"; do
         v=$(resolve_launch_var "$k" "$@")
@@ -1539,6 +1615,12 @@ function print_launch_config {
         local _airsim_scene
         _airsim_scene=$(resolve_launch_var MS_AIRSIM_SCENE "$@")
         [[ -n "$_airsim_scene" ]] && log_info "  ms-airsim: scene=$_airsim_scene"
+    fi
+    if [[ ",$profiles," == *",project-airsim,"* ]]; then
+        local _pas_env _pas_phys
+        _pas_env=$(resolve_launch_var PROJECT_AIRSIM_ENV "$@")
+        _pas_phys=$(resolve_launch_var PROJECT_AIRSIM_PHYSICS "$@")
+        log_info "  project-airsim: env=${_pas_env:-blocks} physics=${_pas_phys:-fast-physics} headless=$(resolve_launch_var PROJECT_AIRSIM_HEADLESS "$@")"
     fi
     log_info "  urdf=$(resolve_launch_var URDF_FILE "$@")"
     local _stack_dir
@@ -1613,11 +1695,11 @@ function preflight_up {
 
     # 1. Exactly one simulator profile
     local n=0 s
-    for s in isaac-sim ms-airsim simple; do [[ ",$profiles," == *",$s,"* ]] && n=$((n+1)); done
+    for s in isaac-sim ms-airsim project-airsim simple; do [[ ",$profiles," == *",$s,"* ]] && n=$((n+1)); done
     if (( n > 1 )); then
-        _pf_error "Only one simulator profile can be active at a time (isaac-sim, ms-airsim, simple). Resolved: $profiles"
+        _pf_error "Only one simulator profile can be active at a time (isaac-sim, ms-airsim, project-airsim, simple). Resolved: $profiles"
     elif (( n == 0 )); then
-        log_warn "No simulator profile active — robot containers will wait for a sim that never starts. Use 'airstack up --sim isaac|airsim|simple' (or add a sim profile)."
+        log_warn "No simulator profile active — robot containers will wait for a sim that never starts. Use 'airstack up --sim isaac|airsim|projectairsim|simple' (or add a sim profile)."
     fi
 
     # 2. URDF must match the simulator
@@ -1626,6 +1708,7 @@ function preflight_up {
     if [[ -n "$urdf" ]]; then
         [[ ",$profiles," == *",ms-airsim,"* && "$urdf" != *.ms-airsim.* ]] && log_warn "URDF_FILE ($urdf) does not match ms-airsim profile. Expected *.ms-airsim.* URDF (or use --sim airsim)."
         [[ ",$profiles," == *",isaac-sim,"* && "$urdf" != *.pegasus.* && "$urdf" != *.isaacsim.* ]] && log_warn "URDF_FILE ($urdf) does not match isaac-sim profile. Expected *.pegasus.* or *.isaacsim.* URDF (or use --sim isaac)."
+        [[ ",$profiles," == *",project-airsim,"* && "$urdf" != *.project-airsim.* ]] && log_warn "URDF_FILE ($urdf) does not match project-airsim profile. Expected *.project-airsim.* URDF (or use --sim projectairsim)."
     fi
 
     if [[ ",$profiles," == *",isaac-sim,"* ]]; then
@@ -2105,6 +2188,9 @@ function cmd_clean {
         "$PROJECT_ROOT/simulation/ms-airsim/ros_ws/build"
         "$PROJECT_ROOT/simulation/ms-airsim/ros_ws/install"
         "$PROJECT_ROOT/simulation/ms-airsim/ros_ws/log"
+        "$PROJECT_ROOT/simulation/project-airsim/ros_ws/build"
+        "$PROJECT_ROOT/simulation/project-airsim/ros_ws/install"
+        "$PROJECT_ROOT/simulation/project-airsim/ros_ws/log"
         "$PROJECT_ROOT/simulation/simple-sim/ros_ws/build"
         "$PROJECT_ROOT/simulation/simple-sim/ros_ws/install"
         "$PROJECT_ROOT/simulation/simple-sim/ros_ws/log"
@@ -2454,7 +2540,7 @@ function register_builtin_commands {
     COMMAND_HELP["install"]="Install dependencies (Docker Engine, NVIDIA Container Toolkit)"
     COMMAND_HELP["setup"]="Configure AirStack settings and add to shell profile"
     COMMAND_HELP["images"]="Manage Docker Compose service images: list (default)|build|push|pull|delete|rm (see 'airstack help images')"
-    COMMAND_HELP["up"]="Start services [--sim isaac|airsim|simple] [--robots N] [--stack NAME] [--fleet NAME] [--headless] [--play|--no-play] [--no-autolaunch] [--wait] [--dry-run] [--config-only]"
+    COMMAND_HELP["up"]="Start services [--sim isaac|airsim|projectairsim|simple] [--physics fast-physics|jsbsim] [--robots N] [--stack NAME] [--fleet NAME] [--headless] [--play|--no-play] [--no-autolaunch] [--wait] [--dry-run] [--config-only]"
     COMMAND_HELP["down"]="down services"
     COMMAND_HELP["clean"]="Remove all ROS 2 build artifacts (build/, install/, log/)"
     COMMAND_HELP["connect"]="Connect to a running container (supports partial name matching)"

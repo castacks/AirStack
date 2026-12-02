@@ -18,8 +18,8 @@ These variables assemble every image tag as `${PROJECT_DOCKER_REGISTRY}/${PROJEC
 
 | Variable | Purpose | Default | Consumed by |
 | -------- | ------- | ------- | ----------- |
-| `AUTOLAUNCH` | If `false`, containers spawn idle with no launch command (tmux session still created) | `"true"` | Container `command:` of every robot service, `isaac-sim`, `ms-airsim`, and `gcs` (each gates its tmux autolaunch on it) |
-| `NUM_ROBOTS` | Number of robot containers to launch (compose replicas) | `"1"` | `deploy.replicas` of `robot-desktop`/`robot-offboard`; forwarded into `isaac-sim`, `ms-airsim`, and `gcs` containers (drone spawn count / peer list). Overridden by `airstack up --robots N`; derived from the fleet file with `--fleet` |
+| `AUTOLAUNCH` | If `false`, containers spawn idle with no launch command (tmux session still created) | `"true"` | Container `command:` of every robot service, `isaac-sim`, `ms-airsim`, `project-airsim`, and `gcs` (each gates its tmux autolaunch on it) |
+| `NUM_ROBOTS` | Number of robot containers to launch (compose replicas) | `"1"` | `deploy.replicas` of `robot-desktop`/`robot-offboard`; forwarded into `isaac-sim`, `ms-airsim`, `project-airsim`, and `gcs` containers (drone spawn count / peer list). Overridden by `airstack up --robots N`; derived from the fleet file with `--fleet` |
 | `RECORD_BAGS` | Start the bag recorder node with the stack (see [Rosbags](../logging/rosbags.md)) | `"false"` | `robot_base` and `gcs` `environment:` → `bag_recorder_pid` via the logging bringup |
 
 ## Isaac Sim
@@ -62,11 +62,13 @@ All four are forwarded into (or read by the `command:` of) the `isaac-sim` servi
 | `AUTOLAUNCH` | `--no-autolaunch` | Overrides the `.env` value above (sets `false`) | As in Launch Behavior |
 | `ISAAC_SIM_HEADLESS` | `--headless` | Run Isaac Sim without a window | `isaac-sim` `environment:` (default `false`; forced `true` by the `isaac-sim-livestream` service) |
 | `MS_AIRSIM_HEADLESS` | `--headless` | Run the UE4 binary off-screen | `ms-airsim` `environment:` |
+| `PROJECT_AIRSIM_HEADLESS` | `--headless` | Run the UE5 environment off-screen (cameras and LiDAR still render) | `project-airsim` `environment:` |
+| `PROJECT_AIRSIM_PHYSICS` | `--physics fast-physics\|jsbsim` | Vehicle dynamics model for every robot; overrides the fleet and vehicle defaults | `project-airsim` `environment:` → `config/generate_scene.py` |
 | `QT_QPA_PLATFORM` | `--headless` (sets `offscreen`) | Keeps Qt tools (RViz etc.) from requiring a display | `robot_base` `environment:` |
-| `COMPOSE_PROFILES` | `--sim isaac\|airsim\|simple` (swaps the simulator profile; `simple` also drops `desktop`), `--fleet` (heterogeneous: swaps `desktop` for `fleet`) | Overrides the `.env` value above | Docker Compose profile selection |
-| `URDF_FILE` | `--sim isaac\|airsim` | Swaps to the simulator-matched sensor URDF | As in Robot Identity & Description |
+| `COMPOSE_PROFILES` | `--sim isaac\|airsim\|projectairsim\|simple` (swaps the simulator profile; `simple` also drops `desktop`), `--fleet` (heterogeneous: swaps `desktop` for `fleet`) | Overrides the `.env` value above | Docker Compose profile selection |
+| `URDF_FILE` | `--sim isaac\|airsim\|projectairsim` | Swaps to the simulator-matched sensor URDF | As in Robot Identity & Description |
 | `ISAAC_SIM_SCRIPT_NAME` | `--robots` (one ↔ multi example script) and `--fleet` (→ `fleet_spawn.py`); an explicit env value always wins | Overrides the `.env` value above | As in Isaac Sim |
-| `ISAAC_SIM_SCENE`, `ISAAC_SIM_STAGE_SCALE`, `MS_AIRSIM_SCENE` | `--scene <shortname>` via `simulation/resolve_scene.py` (`simulation/scenes.yaml` catalog) | Scene selection for the active simulator — see [Scenes](../../simulation/scenes.md) | `isaac-sim` / `ms-airsim` `environment:` → the launch scripts / `entrypoint.sh` |
+| `ISAAC_SIM_SCENE`, `ISAAC_SIM_STAGE_SCALE`, `MS_AIRSIM_SCENE`, `PROJECT_AIRSIM_ENV` | `--scene <shortname>` via `simulation/resolve_scene.py` (`simulation/scenes.yaml` catalog) | Scene selection for the active simulator — see [Scenes](../../simulation/scenes.md) | `isaac-sim` / `ms-airsim` / `project-airsim` `environment:` → the launch scripts / `entrypoint.sh` |
 
 ## Notable Optional Variables
 
@@ -76,6 +78,9 @@ These appear commented-out in `.env` (or are read by compose with a built-in def
 | -------- | ------- | ------------- |
 | `ISAAC_SIM_SCENE`, `ISAAC_SIM_STAGE_SCALE` | Direct scene override / stage scale for cm-authored stages (normally set via `--scene`) | [Scenes](../../simulation/scenes.md) |
 | `MS_AIRSIM_SCENE`, `MS_AIRSIM_ENV_DIR`, `MS_AIRSIM_BINARY_PATH`, `MS_AIRSIM_HEADLESS`, `MS_AIRSIM_PX4_START_DELAY` | UE4 scene fetching/selection, binary override, off-screen rendering, PX4 start delay | [MS AirSim Docker](../../simulation/ms-airsim/docker.md) |
+| `PROJECT_AIRSIM_ENV`, `PROJECT_AIRSIM_ENV_DIR`, `PROJECT_AIRSIM_BINARY_PATH`, `PROJECT_AIRSIM_RELEASE` | UE5 environment selection, host download directory, launcher override, Project AirSim release to fetch from (default `v1.1.0`) | [Project AirSim](../../simulation/project-airsim/index.md) |
+| `PROJECT_AIRSIM_HEADLESS`, `PROJECT_AIRSIM_PHYSICS`, `PROJECT_AIRSIM_LUMEN`, `PROJECT_AIRSIM_PX4_START_DELAY` | Off-screen rendering, dynamics model (`fast-physics`/`jsbsim`), Lumen global illumination, PX4 start delay | [Project AirSim](../../simulation/project-airsim/index.md) |
+| `PROJECT_AIRSIM_CAM_*`, `PROJECT_AIRSIM_LIDAR_*`, `PROJECT_AIRSIM_CHASE_CAM`, `PROJECT_AIRSIM_SPAWN_ORIGIN` | Stereo camera and LiDAR parameters, third-person chase camera, spawn origin | [Project AirSim](../../simulation/project-airsim/index.md) |
 | `BAG_STORAGE_PATH` | Host directory mounted at `/bags` on the `l4t` profile (default `/media/airlab/Storage/airstack_collection`) | [Rosbags](../logging/rosbags.md) |
 | `LOG_CONFIG` | Bag recorder topic-selection file in `logging_bringup/config/` (default `log.yaml`) | [Rosbags](../logging/rosbags.md) |
 | `ISAAC_SIM_FOLLOW_CAM`, `ISAAC_SIM_FOLLOW_CAM_OFFSET`, `ISAAC_SIM_FOLLOW_CAM_LIGHT`, `ISAAC_SIM_FOLLOW_CAM_TOPIC`, `ISAAC_SIM_FOLLOW_CAM_RES` | Viewport follow-camera: drone domain id to chase, world-frame offset, headlight for unlit interiors; optionally publish the camera as a raw `sensor_msgs/Image` topic (`WxH`, default 1280x720) for headless video capture | [Isaac Sim](../../simulation/isaac_sim/index.md) (read by `pegasus_app.py`) |

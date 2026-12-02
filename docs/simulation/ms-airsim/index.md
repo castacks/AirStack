@@ -25,7 +25,7 @@ Microsoft AirSim (legacy) provides an alternative simulation backend for AirStac
 
 ## Project status
 
-Microsoft archived AirSim, which is why AirStack labels it "legacy": it remains a stable, supported simulation backend here, but the upstream project receives no new features. For a maintained successor, see [Project AirSim](https://github.com/iamaisim/ProjectAirSim) (UE5, new API).
+Microsoft archived AirSim, which is why AirStack labels it "legacy": it remains a stable, supported simulation backend here, but the upstream project receives no new features. Its maintained successor, [Project AirSim](https://github.com/iamaisim/ProjectAirSim) (UE5, new API), is also integrated into AirStack — see [Project AirSim](../project-airsim/index.md) (`airstack up --sim projectairsim`), which adds a 3D LiDAR and runs the default MIGHTY stack.
 
 ## Quick Start
 

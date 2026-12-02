@@ -68,7 +68,8 @@ network: {domain_policy: auto, gossip_domain: 99, gcs_domain: 0}
 ```
 
 Per-robot keys: `vehicle`, `stack`, `unit`, `spawn` (sim-only, `[x, y, z]` m),
-`hosts` (split placement), `overrides` (leaf values only — accepted by the
+`hosts` (split placement), `physics` (Project AirSim only, see
+[Simulation](#simulation)), `overrides` (leaf values only — accepted by the
 schema, launch-time application is future work). `defaults:` keeps
 homogeneous fleets terse. A robot needing different *topology* points at a
 different stack folder — that division keeps fleet files skimmable.
@@ -84,6 +85,7 @@ then as `<alias>/<stack>` against external stack repos declared in
 airstack fleet list                              # what exists, robots, shape
 airstack up --fleet sim_one_default --sim isaac  # homogeneous: replicas
 airstack up --fleet sim_three_mixed --sim isaac  # heterogeneous: generated services
+airstack up --fleet sim_one_default --sim projectairsim  # same fleet on Project AirSim
 airstack ready
 ```
 
@@ -177,6 +179,21 @@ ground:
 - **ms-airsim** — `generate_settings.py` already consumes `NUM_ROBOTS`, which
   the fleet derives; nothing more is needed (spawn spacing stays the
   simulator's `AIRSIM_SPAWN_SPACING` grid for now).
+- **Project AirSim** — `simulation/project-airsim/config/generate_scene.py`
+  reads the fleet file: one vehicle per robot, at its `spawn` (relative to
+  the environment's spawn origin). Each robot's dynamics model
+  (`fast-physics`, or the experimental `jsbsim`) resolves, first hit wins:
+  `PROJECT_AIRSIM_PHYSICS` (`airstack up --physics`) › `robots.<name>.physics`
+  › `sim.physics` › the vehicle's `project_airsim.physics` › `fast-physics`.
+  Other simulators ignore both keys.
+
+  ```yaml
+  robots:
+    robot_1: {spawn: [0, 0, 0.07]}
+    robot_2: {spawn: [3, 0, 0.07], physics: jsbsim}   # per robot
+  sim: {scene: default, physics: fast-physics}         # fleet-wide default
+  ```
+
 - **Test harness** — `airstack test ... --fleet <name>` passes
   `FLEET_CONFIG_FILE` + the derived `NUM_ROBOTS` through `airstack_env`
   (Isaac runs pin `fleet_spawn.py`). Without `--fleet`, `--num-robots`

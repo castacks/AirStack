@@ -75,7 +75,7 @@ The secrets are optional — without them the run still works, just slower.
 |---|---|---|
 | `airstack_ref` | *(required)* | Tag/branch/SHA of `castacks/AirStack` to test against. Must include the module CLI (`airstack module add`/`sync`). |
 | `marks` | `build_packages or liveliness` | pytest marks expression (see [tests/README.md](../../tests/README.md)). `build_packages` auto-prepended when absent. |
-| `sim` | `isaacsim` | Sim targets, comma-separated: `isaacsim,msairsim`. |
+| `sim` | `isaacsim` | Sim targets, comma-separated: `isaacsim,msairsim,projectairsim`. |
 | `num_robots` | `1` | Robot counts, comma-separated (e.g. `1,3`). |
 | `stress_iterations` | `1` | Iterations per (sim, num_robots) config. |
 | `stable_duration` | `120` | Seconds for the `test_stable` polling window. |
@@ -129,7 +129,8 @@ the claim is inspectable; the CI caller is where they actually run.
   image, or `marks: build_packages` through this workflow — pure
   `build_packages` runs never bake sim images). Minutes, no GPU.
 - **PR / nightly:** `liveliness` (plus `sensors` where relevant) via this
-  workflow; `sim: msairsim` is the cheap bring-up.
+  workflow; `sim: msairsim` is the cheap bring-up (`sim: projectairsim` when
+  the module consumes LiDAR).
 - **Release / compatibility claim:** the module's full conformance mark set on
   GPU — this run is what stamps the badge.
 - **Trunk-side nightly canary** (planned) runs registered modules against

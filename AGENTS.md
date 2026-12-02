@@ -6,7 +6,7 @@ This file provides guidance to AI coding agents (OpenHands, Claude Code, etc.) w
 
 **Project:** AirStack - Comprehensive autonomous aerial robotics stack developed by AirLab CMU
 
-**Stack:** ROS 2 Jazzy | Docker-based development | Isaac Sim with Pegasus extension | Microsoft AirSim (legacy, UE4) | Field robotics
+**Stack:** ROS 2 Jazzy | Docker-based development | Isaac Sim with Pegasus extension | Project AirSim (UE5) | Microsoft AirSim (legacy, UE4) | Field robotics
 
 **Primary Goal:** Enable agents to understand the architecture, implement new algorithms/modules, and integrate them correctly into the layered autonomy stack.
 
@@ -14,7 +14,7 @@ This file provides guidance to AI coding agents (OpenHands, Claude Code, etc.) w
 
 AirStack provides a complete end-to-end system for autonomous drone operations including:
 - Modular autonomy stack (interface, sensors, perception, local planning, global planning, behavior)
-- High-fidelity simulation environments (Isaac Sim with Pegasus extension, Microsoft AirSim legacy/UE4)
+- High-fidelity simulation environments (Isaac Sim with Pegasus extension, Project AirSim/UE5, Microsoft AirSim legacy/UE4)
 - Ground Control Station for mission planning and monitoring
 - Multi-robot coordination capabilities
 - Hardware deployment tools
@@ -44,6 +44,7 @@ AirStack/
 │       └── behavior/        # High-level mission execution
 ├── simulation/isaac-sim/    # Isaac Sim (Pegasus extension)
 ├── simulation/ms-airsim/       # AirSim (UE4 + PX4 SITL)
+├── simulation/project-airsim/  # Project AirSim (UE5 + PX4 SITL + C++ ROS 2 bridge)
 ├── gcs/                     # Ground Control Station
 ├── common/                  # Shared packages & utilities
 ├── docs/                    # MkDocs documentation
@@ -176,7 +177,7 @@ airstack install        # Install Docker and dependencies
 
 # Container management
 airstack up [service]    # Start services (robot, isaac-sim, gcs)
-airstack up --sim isaac|airsim --robots N   # Intent flags: derive profiles/URDF/sim script (add --headless, --play/--no-play, --no-autolaunch, --wait, --dry-run, --config-only)
+airstack up --sim isaac|airsim|projectairsim|simple --robots N   # Intent flags: derive profiles/URDF/sim script (add --headless, --play/--no-play, --no-autolaunch, --wait, --dry-run, --config-only)
 airstack up --stack <name>[:<entry>] --sim isaac   # Stack launch (RFC #379): stacks/<name>/launch/<entry>.launch.xml — the ONLY dispatch (no --stack = full_default; legacy AUTONOMY_ROLE was removed); see docs/development/stacks.md
 airstack up --fleet <name> --sim isaac      # Fleet launch (RFC #380): config/fleets/<name>.yaml drives identity/placement/spawns; see docs/development/fleets.md
 airstack fleet list|generate <name>         # Fleet files: table / per-robot compose for heterogeneous fleets
@@ -251,7 +252,7 @@ docker exec airstack-robot-desktop-1 bash -c "ros2 topic echo <topic_name> --onc
 
 2. **Unit tests (`pytest`, `unit` mark):** Fast, hermetic checks. Test **source** lives co-located with each ROS 2 package in `<package>/test/` (standard colcon convention). [`tests/colcon_unit_test_packages.yaml`](tests/colcon_unit_test_packages.yaml) lists which packages have unit tests, and `tests/conftest.py` collects them from there under `--import-mode=importlib`. To add a package's unit tests, list it in that YAML. Python unit tests run automatically in `unit-tests.yml` on `ubuntu-latest`; C++ gtests run through the `system-tests.yml` `build_packages` path. Example: `airstack test -m unit -v`. See `add-unit-tests` skill.
 
-3. **System Level (`tests/system/`):** Full simulation tests (Isaac Sim or Microsoft AirSim legacy)
+3. **System Level (`tests/system/`):** Full simulation tests (Isaac Sim, Project AirSim, or Microsoft AirSim legacy)
    - End-to-end autonomy stack testing
    - Real sensor simulation
    - Multi-robot scenarios
@@ -263,10 +264,10 @@ Pytest-based system tests live under [`tests/system/`](tests/system/). They brin
 
 | File | Mark | What it tests | Hardware |
 |------|------|---------------|----------|
-| [`tests/system/test_build_docker.py`](tests/system/test_build_docker.py) | `build_docker` | Docker image builds (robot-desktop, gcs, isaac-sim, ms-airsim) | Docker |
+| [`tests/system/test_build_docker.py`](tests/system/test_build_docker.py) | `build_docker` | Docker image builds (robot-desktop, gcs, isaac-sim, ms-airsim, project-airsim) | Docker |
 | [`tests/system/test_build_packages.py`](tests/system/test_build_packages.py) | `build_packages` | `colcon build` inside each container | Docker |
 | [`tests/system/test_liveliness.py`](tests/system/test_liveliness.py) | `liveliness` | Stack bring-up: containers, ``/clock`` readiness, tmux, sentinel ROS 2 nodes, compute, infra-only stability poll | Docker, GPU, sim license |
-| [`tests/system/test_sensors.py`](tests/system/test_sensors.py) | `sensors` | Topic Hz (Isaac: batched sim + robot ``ros2 topic hz``; filtered LiDAR ``echo-once`` + validation script), RTF, sensor stability time-series | Docker, GPU, sim license |
+| [`tests/system/test_sensors.py`](tests/system/test_sensors.py) | `sensors` | Topic Hz (Isaac: batched sim + robot ``ros2 topic hz``; filtered LiDAR ``echo-once`` + validation script on Isaac and Project AirSim), RTF, sensor stability time-series | Docker, GPU, sim license |
 | [`tests/system/test_takeoff_hover_land.py`](tests/system/test_takeoff_hover_land.py) | `takeoff_hover_land` | 4-phase flight chain (PX4 ready → takeoff → hover → land) per (sim, num_robots, iter, velocity) | Docker, GPU, sim license |
 | [`tests/system/test_fixed_trajectory.py`](tests/system/test_fixed_trajectory.py) | `autonomy` | 4-phase flight chain (PX4 ready → takeoff → execute Circle/Figure8/Racetrack/Line trajectory → land) per (sim, num_robots, iter, trajectory_type); records cross-track error and path RMSE | Docker, GPU, sim license |
 | [`tests/system/test_waypoint_flight.py`](tests/system/test_waypoint_flight.py) | `waypoint_flight` | 4-phase flight chain (PX4 ready → takeoff → NavigateTask waypoint route → land) per (sim, num_robots, iter); pass/fail judged on the odometry track by the standalone [`tests/waypoint_checker.py`](tests/waypoint_checker.py) (in-order corridor arrival within `--waypoint-tolerance`, final goal within `--goal-tolerance`, per-waypoint `--waypoint-timeout`) | Docker, GPU, sim license |
@@ -403,6 +404,7 @@ Each major component has its own Docker container:
 - **robot**: ROS 2 autonomy stack (Jazzy)
 - **isaac-sim**: NVIDIA Isaac Sim with Pegasus extension (profile: `desktop` or `robot`)
 - **airsim**: AirSim UE4 binary + PX4 SITL + ROS 2 bridge (profile: `ms-airsim`)
+- **project-airsim**: Project AirSim UE5 packaged env + PX4 SITL + C++ ROS 2 bridge (profile: `project-airsim`)
 - **gcs**: Ground Control Station
 - **docs**: Documentation building (MkDocs)
 
@@ -466,7 +468,7 @@ Common mistakes when adding modules:
 6. **Testing Oversights**
    - ❌ Only testing module in isolation
    - ✅ Test in full autonomy stack context
-   - ✅ Verify in Isaac Sim or Microsoft AirSim (legacy) simulation
+   - ✅ Verify in Isaac Sim, Project AirSim, or Microsoft AirSim (legacy) simulation
 
 ## Key Differences from CLAUDE.md
 
@@ -497,6 +499,7 @@ This guide supersedes `CLAUDE.md` (which now symlinks here). Key updates:
 - [Getting Started](docs/getting_started/index.md)
 - [Autonomy Stack Overview](docs/robot/autonomy/index.md)
 - [Isaac Sim Setup](docs/simulation/isaac_sim/index.md)
+- [Project AirSim Setup](docs/simulation/project-airsim/index.md)
 - [Microsoft AirSim (legacy) Setup](docs/simulation/ms-airsim/index.md)
 - [Testing Guide](docs/development/intermediate/testing/index.md)
 

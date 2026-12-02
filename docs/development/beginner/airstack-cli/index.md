@@ -116,9 +116,9 @@ One command group — run `airstack help osmo` for the full reference.
 
 | Flag | Description |
 |------|-------------|
-| `--sim isaac\|airsim\|simple` | Pick the simulator: swaps in the matching compose profile (`isaac-sim` / `ms-airsim`) and selects the matching URDF; `simple` launches the lightweight kinematic simple-sim (no PX4/MAVROS) with the `simple-robot` service in place of `robot-desktop` |
+| `--sim isaac\|airsim\|projectairsim\|simple` | Pick the simulator: swaps in the matching compose profile (`isaac-sim` / `ms-airsim` / `project-airsim`) and selects the matching URDF. `airsim` is Microsoft AirSim (legacy, UE4); `projectairsim` (aliases `pas`, `project-airsim`) is [Project AirSim](../../../simulation/project-airsim/index.md) (UE5, stereo + depth + LiDAR); `simple` launches the lightweight kinematic simple-sim (no PX4/MAVROS) with the `simple-robot` service in place of `robot-desktop` |
 | `--robots N` | Number of robots (positive integer): exports `NUM_ROBOTS=N` and, on Isaac Sim, auto-selects the single-/multi-drone launch script to match. Mutually exclusive with `--fleet` (the fleet file defines the robot count) |
-| `--headless` | Run the simulator without a GUI (sets `ISAAC_SIM_HEADLESS`, `MS_AIRSIM_HEADLESS`, offscreen Qt) |
+| `--headless` | Run the simulator without a GUI (sets `ISAAC_SIM_HEADLESS`, `MS_AIRSIM_HEADLESS`, `PROJECT_AIRSIM_HEADLESS`, offscreen Qt) |
 | `--play` / `--no-play` | Start (or don't start) simulation playback automatically (`PLAY_SIM_ON_START`) |
 | `--no-autolaunch` | Start containers without auto-launching the autonomy stack (`AUTOLAUNCH=false`) — the usual mode for development |
 | `--wait` | After starting containers, block until the stack is flight-ready (runs `airstack ready`) |
@@ -126,6 +126,7 @@ One command group — run `airstack help osmo` for the full reference.
 | `--stack NAME[:ENTRY]` | Launch a stack folder: `stacks/NAME/launch/ENTRY.launch.xml` (default entry `stack`). Stacks are the only launch dispatch; no `--stack` launches the trunk reference stack `full_default`. See [Stacks](../../stacks.md) |
 | `--fleet NAME` | Launch a fleet (`config/fleets/NAME.yaml`): exports `FLEET_CONFIG_FILE`, derives `NUM_ROBOTS`, selects the Isaac fleet spawner, and (for heterogeneous fleets) includes the generated per-robot services. See [Fleets](../../fleets.md) |
 | `--scene NAME` | Select the simulation scene by shortname from the shared scene catalog (`simulation/scenes.yaml`): maps `NAME` to the active simulator's scene reference and exports it. See [Scenes](../../../simulation/scenes.md) |
+| `--physics fast-physics\|jsbsim` | Project AirSim only: vehicle dynamics model for every robot (exports `PROJECT_AIRSIM_PHYSICS`; default `fast-physics`; `jsbsim` is experimental). Requires the `project-airsim` profile. Per-robot choice goes in the fleet file (`robots.<name>.physics`) |
 
 Also supported: `--build` (build images before starting) and `--env-file FILE` (layer an extra env file on top of the root `.env`).
 

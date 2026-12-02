@@ -19,6 +19,38 @@ its own notes. -->
 
 ## 0.21.0 (Unreleased)
 
+- **Project AirSim simulator backend (`airstack up --sim projectairsim`).**
+  [Project AirSim](https://github.com/iamaisim/ProjectAirSim), the
+  IAMAI-maintained UE5 successor to Microsoft AirSim, joins Isaac Sim,
+  Microsoft AirSim (legacy) and Simple Sim
+  ([guide](../simulation/project-airsim/index.md)). One `project-airsim`
+  container runs a packaged UE5 environment (Blocks by default, others via
+  `--scene`, fetched and SHA-256-verified on first launch), PX4 SITL v1.16.1
+  in lockstep, and the C++ `pas_ros_bridge`. The bridge is a single process
+  serving every robot on its own DDS domain, because Project AirSim's topic
+  socket admits one client; it publishes the same stereo/depth/ground-truth
+  topics as the other simulators plus a 10 Hz LiDAR sweep
+  (`sensors/ouster/point_cloud_raw`). Unlike Microsoft AirSim (legacy), the
+  default MIGHTY stack therefore runs on it, and cameras render headless. New
+  flag `--physics fast-physics|jsbsim`, per robot via fleet
+  `robots.<name>.physics` / `sim.physics` (JSBSim is experimental: PX4's EKF
+  does not yet complete tilt alignment). Validated with liveliness, sensors,
+  takeoff/hover/land (0.5–2 m/s), fixed trajectories, MIGHTY waypoint flight,
+  and two robots. Integration findings now encoded as defaults:
+  - The packaged Blocks world origin is inside a block, so spawns are
+    anchored at a surveyed point.
+  - Project AirSim's dipole magnetometer only agrees with PX4's World
+    Magnetic Model near its reference location, which is now the default
+    home.
+  - Its own PX4 control link is parked on an unused port so it cannot take
+    MAVROS's.
+  - The C++ client is compiled from a pinned, SHA-verified sparse clone; no
+    Project AirSim source enters the repository.
+- **Fix: PX4 SITL image builds.** PX4's `Tools/setup/ubuntu.sh` pulls the
+  newest pandas, which needs numpy ≥ 2 and cannot replace the Debian numpy
+  1.26 that ROS Jazzy is built against. The ms-airsim and project-airsim
+  images pin `numpy<2` for that step.
+
 - **Fix: MAVROS 2.15–2.16 moved every MAVROS topic to
   `interface/mavros/mavros/...`.** Plugin sub-nodes took the UAS node's
   fully qualified name (mavros#2310, fixed upstream in 2.17.0), so

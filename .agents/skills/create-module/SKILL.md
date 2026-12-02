@@ -60,7 +60,7 @@ Summary:
   `license`, `type` (`isaac_extension` | `ros_package` | `data` | `platform`),
   `airstack_compat` (semver range vs trunk `.env` `VERSION`, e.g.
   `">=0.19.0 <0.21.0"` — never a branch name), `targets`
-  (non-empty: `robot` | `gcs` | `isaac-sim` | `ms-airsim`).
+  (non-empty: `robot` | `gcs` | `isaac-sim` | `ms-airsim` | `project-airsim`).
 - **Optional:** `deps` `{apt, pip}`, `dockerfile` (path ending
   `Dockerfile.module`), `overlay_image`, `compose`, `assets`
   (`[{url (https), sha256, dest}]` — no Git LFS), `docs`, `foxglove`, `hooks`

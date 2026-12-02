@@ -60,7 +60,7 @@ SPAWN_DEFAULT = [0.0, 0.0, 0.07]
 
 # Robot-level keys the schema accepts. Unknown keys are named errors so typos
 # (``vehicel:``) fail loudly instead of silently applying defaults.
-ROBOT_KEYS = {"vehicle", "unit", "stack", "spawn", "hosts", "overrides"}
+ROBOT_KEYS = {"vehicle", "unit", "stack", "spawn", "hosts", "overrides", "physics"}
 GROUND_KEYS = {"stack"}
 FLEET_KEYS = {"defaults", "robots", "ground", "sim", "network"}
 NETWORK_KEYS = {"domain_policy", "gossip_domain", "gcs_domain"}
@@ -265,6 +265,10 @@ def resolve_robot(fleet, root, key):
         "calibration_dir": calibration_rel,
         "overrides": overrides,
         "lidar": vehicle_has_lidar(vehicle_manifest),
+        # Sim physics model (Project AirSim: fast-physics | jsbsim). None =
+        # inherit fleet sim.physics / the vehicle default; validated by the
+        # simulator's scene generator, which owns the list of choices.
+        "physics": entry.get("physics"),
     }
 
 

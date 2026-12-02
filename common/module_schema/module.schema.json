@@ -49,7 +49,7 @@
       "minItems": 1,
       "items": {
         "type": "string",
-        "enum": ["robot", "gcs", "isaac-sim", "ms-airsim"]
+        "enum": ["robot", "gcs", "isaac-sim", "ms-airsim", "project-airsim"]
       },
       "description": "Host containers this module touches."
     },

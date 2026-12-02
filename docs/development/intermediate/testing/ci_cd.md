@@ -144,7 +144,7 @@ flowchart TB
     dockerd["inner dockerd<br/>+ nvidia-container-toolkit"]
     runner["actions-runner run.sh --jitconfig"]
     subgraph compose ["docker compose stack started by airstack up"]
-      sim["isaac-sim or ms-airsim"]
+      sim["isaac-sim, ms-airsim, or project-airsim"]
       robot["robot-desktop x NUM_ROBOTS"]
       gcs["gcs"]
     end

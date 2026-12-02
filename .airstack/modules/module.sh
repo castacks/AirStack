@@ -581,7 +581,7 @@ maintainer: ${maintainer}
 license: TODO
 type: ros_package                # isaac_extension | ros_package | data | platform
 airstack_compat: "${compat}"
-targets: [robot]                 # host containers touched: robot | gcs | isaac-sim | ms-airsim
+targets: [robot]                 # host containers touched: robot | gcs | isaac-sim | ms-airsim | project-airsim
 
 deps: {apt: [], pip: []}         # dep tier 1; rosdep keys live in package.xml
 dockerfile: null                 # tier 2: Dockerfile.module using ARG BASE_IMAGE

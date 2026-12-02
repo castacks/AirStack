@@ -26,7 +26,7 @@ If you only ever touch one robot, you can usually skip this skill — but the mo
 
 ## Prerequisites
 
-- Familiarity with the AirStack docker-compose layout (`.env`, `robot/docker/`, `simulation/{isaac-sim,ms-airsim}/`)
+- Familiarity with the AirStack docker-compose layout (`.env`, `robot/docker/`, `simulation/{isaac-sim,ms-airsim,project-airsim}/`)
 - Basic understanding of ROS 2 namespaces and TF frame names
 - You have already read [`docs/robot/docker/robot_identity.md`](../../../docs/robot/docker/robot_identity.md), or are willing to as you go — that file is the canonical reference for the resolution mechanism
 
@@ -269,7 +269,7 @@ self.target_frame = f"{robot_name}/base_link"
 
 ## Sim-Side Robot Spawning
 
-Both simulators read `NUM_ROBOTS` from the environment and spawn matching vehicles named `robot_1`, `robot_2`, … so the names line up with what the resolver assigns to robot containers.
+Every PX4 simulator (Isaac Sim, Microsoft AirSim, Project AirSim) reads `NUM_ROBOTS` from the environment and spawn matching vehicles named `robot_1`, `robot_2`, … so the names line up with what the resolver assigns to robot containers.
 
 ### Microsoft AirSim (legacy)
 
@@ -287,6 +287,10 @@ Both simulators read `NUM_ROBOTS` from the environment and spawn matching vehicl
 ```
 
 The `ms-airsim` container's `entrypoint.sh` (in `simulation/ms-airsim/docker/`) loops `for i in $(seq 1 "$NUM_ROBOTS")` to start one PX4 SITL instance per vehicle. AirSim binds them via the per-robot TCP ports.
+
+### Project AirSim
+
+[`simulation/project-airsim/config/generate_scene.py`](../../../simulation/project-airsim/config/generate_scene.py) writes one scene with a vehicle per robot: from the fleet file when `FLEET_CONFIG_FILE` is set (each robot's `spawn:` and optional `physics:`), else `robot_1..robot_NUM_ROBOTS` spaced `PROJECT_AIRSIM_SPAWN_SPACING` m (default 3) apart along x. The `project-airsim` container's `entrypoint.sh` then starts one PX4 SITL instance (`-i $i`) per generated robot. See [Fleets → Simulation](../../../docs/development/fleets.md#simulation) for physics resolution.
 
 ### Isaac Sim (Pegasus)
 
@@ -389,7 +393,7 @@ Two developers on the same LAN running `airstack up` will see each other's robot
 
 ### 6. Forgetting to pass `NUM_ROBOTS` to the simulator container
 
-Both Isaac Sim and AirSim read `NUM_ROBOTS` themselves at startup. `airstack up` and the test harness propagate it for you, but if you start the simulator alone (e.g. `docker compose up isaac-sim`), the simulator will spawn 1 drone regardless of how many robot containers you started. Always set `NUM_ROBOTS` at the top-level invocation, not after the simulator is already running.
+Isaac Sim, Microsoft AirSim, and Project AirSim read `NUM_ROBOTS` themselves at startup. `airstack up` and the test harness propagate it for you, but if you start the simulator alone (e.g. `docker compose up isaac-sim`), the simulator will spawn 1 drone regardless of how many robot containers you started. Always set `NUM_ROBOTS` at the top-level invocation, not after the simulator is already running.
 
 ### 7. Hardcoded TF frame `base_link` from outside the namespace
 
@@ -487,6 +491,7 @@ docker exec -e ROS_DOMAIN_ID=1 airstack-robot-desktop-1 bash -c \
 - [`robot/ros_ws/src/autonomy_bringup/launch/robot.launch.xml`](../../../robot/ros_ws/src/autonomy_bringup/launch/robot.launch.xml) — top-level `push_ros_namespace`
 - [`robot/ros_ws/src/autonomy_bringup/config/dds_router.yaml`](../../../robot/ros_ws/src/autonomy_bringup/config/dds_router.yaml) — cross-domain allowlist pattern
 - [`simulation/ms-airsim/config/generate_settings.py`](../../../simulation/ms-airsim/config/generate_settings.py) and [`settings.json.j2`](../../../simulation/ms-airsim/config/settings.json.j2)
+- [`simulation/project-airsim/config/generate_scene.py`](../../../simulation/project-airsim/config/generate_scene.py)
 - [`simulation/isaac-sim/launch_scripts/example_multi_px4_pegasus_launch_script.py`](../../../simulation/isaac-sim/launch_scripts/example_multi_px4_pegasus_launch_script.py)
 - [`tests/conftest.py`](../../../tests/conftest.py) — `airstack_env` fixture and `--num-robots` parametrization
 
