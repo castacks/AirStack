@@ -1,0 +1,87 @@
+--- T16/live.sh
++++ T17/live.sh
+@@ -2 +2 @@
+-# Run only with separate Director authorization. This script starts Isaac.
++# Only --preflight is offline. --smoke and --acquire each require separate authorization.
+@@ -4,5 +4,5 @@
+-preflight=false
+-if [[ ${1:-} == --preflight ]]; then
+-  preflight=true
+-  shift
+-fi
++mode=${1:-}
++case "$mode" in
++  --preflight|--smoke|--acquire) shift ;;
++  *) echo "Select --preflight, --smoke, or --acquire explicitly" >&2; exit 2 ;;
++esac
+@@ -10 +10 @@
+-  echo "Usage: live.sh [--preflight] APPROVAL_ID RUN_ID GPU_UUID NEW_SCRATCH_DIRECTORY" >&2
++  echo "Usage: live.sh (--preflight|--smoke|--acquire) APPROVAL_ID RUN_ID GPU_UUID NEW_SCRATCH_DIRECTORY" >&2
+@@ -17 +17 @@
+-research=$(realpath "${T16_RESEARCH_ROOT:?set T16_RESEARCH_ROOT to the frozen research directory}")
++research=$(realpath "${T17_RESEARCH_ROOT:?set T17_RESEARCH_ROOT to the frozen research directory}")
+@@ -30 +30,2 @@
+-       physics-sil/permission-corrected-geometry/worker_preflight.py)
++       physics-sil/permission-corrected-geometry/worker_preflight.py
++       physics-sil/kit-bootstrap/bootstrap.py)
+@@ -34,0 +36,2 @@
++(cd "$scratch/input" && sha256sum --strict -c \
++  "$research/physics-sil/kit-bootstrap/T16_INPUT_SHA256SUMS.txt") > "$scratch/run/t16-pin-check.txt"
+@@ -48,0 +52,6 @@
++gpu_options=()
++if [[ $mode != --preflight ]]; then
++  gpu_options=(--gpus "device=$gpu")
++else
++  gpu_options=(--env NVIDIA_VISIBLE_DEVICES=void)
++fi
+@@ -50,2 +59,2 @@
+-cid=$(docker create --pull never --name "ore-ms-t16-$run_id" --network none --ipc private \
+-  --read-only --cap-drop ALL --security-opt no-new-privileges --user 1234:1234 --gpus "device=$gpu" \
++cid=$(docker create --pull never --name "ore-ms-t17-$run_id" --network none --ipc private \
++  --read-only --cap-drop ALL --security-opt no-new-privileges --user 1234:1234 "${gpu_options[@]}" \
+@@ -59,2 +67,0 @@
+-    preflight=$1
+-    shift
+@@ -88,6 +95 @@
+-    /isaac-sim/python.sh /capture-input/physics-sil/permission-corrected-geometry/worker_preflight.py
+-    printf "%s\n" "ISOLATED_WORKER_PREFLIGHT_PASSED"
+-    if test "$preflight" = true; then
+-      exit 0
+-    fi
+-    exec /isaac-sim/python.sh /capture-input/physics-sil/fresh-geometry/capture.py "$@"
++    exec /isaac-sim/python.sh /capture-input/physics-sil/kit-bootstrap/bootstrap.py "$@"
+@@ -95 +97 @@
+-  t16 "$preflight" --approval "$approval" --run-id "$run_id" --output /capture-output/capture)
++  t17 "$mode" --approval "$approval" --run-id "$run_id" --output /capture-output)
+@@ -102,0 +105,4 @@
++if [[ $mode == --preflight ]]; then
++  docker inspect "$cid" --format '{{len .HostConfig.DeviceRequests}}' > "$scratch/run/device-requests.txt"
++  [[ $(cat "$scratch/run/device-requests.txt") == 0 ]]
++fi
+@@ -109,5 +114,0 @@
+-if "$preflight"; then
+-  test "$status" -eq 0
+-  rg -Fx ISOLATED_WORKER_PREFLIGHT_PASSED "$scratch/run/worker.log"
+-  test ! -e "$scratch/run/capture"
+-fi
+@@ -115 +116 @@
+-python3 - "$scratch/run" "$status" <<'PY'
++python3 - "$scratch/run" "$status" "$mode" <<'PY'
+@@ -120,0 +122 @@
++mode = sys.argv[3]
+@@ -124,0 +127,11 @@
++gates_file = root / "bootstrap.json"
++gates = json.loads(gates_file.read_text()) if gates_file.is_file() else {}
++capture = root / "capture"
++expected = {
++    "--preflight": ("NOT_RUN", "NOT_RUN", False, False),
++    "--smoke": ("PASS", "NOT_RUN", True, False),
++    "--acquire": ("PASS", "THREE_SLOTS_ADMITTED", True, True),
++}[mode]
++observed = (gates.get("python_kit"), gates.get("native_acquisition"), gates.get("kit_closed"),
++            capture.is_dir())
++result["worker_gates_match"] = gates.get("mode") == mode and gates.get("filesystem") == "PASS" and observed == expected
+@@ -127 +140,2 @@
+-                 and not (result["exit_code"] or result["attached_exit_code"]) else 2)
++                 and not (result["exit_code"] or result["attached_exit_code"])
++                 and result["worker_gates_match"] else 2)
