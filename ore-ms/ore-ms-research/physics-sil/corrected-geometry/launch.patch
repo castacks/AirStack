@@ -1,0 +1,75 @@
+--- T13/live.sh
++++ T15/live.sh
+@@ -17,2 +17 @@
+-here=$(cd "$(dirname "$0")" && pwd)
+-research=$(cd "$here/../.." && pwd)
++research=$(realpath "${T15_RESEARCH_ROOT:?set T15_RESEARCH_ROOT to the frozen research directory}")
+@@ -34,0 +34 @@
++find "$scratch/input" -type d -exec chmod a+rx {} +
+@@ -41,2 +41,5 @@
+-  docker ps -q --no-trunc | sort | xargs -r docker inspect \
+-    --format '{{.Id}} {{.Image}} {{.State.StartedAt}} {{.RestartCount}} {{.State.Status}}'
++  local id
++  for id in $(docker ps -q --no-trunc | sort); do
++    docker inspect --format '{{.Id}} {{.Image}} {{.State.StartedAt}} {{.RestartCount}} {{.State.Status}}' "$id"
++    docker top "$id" -eo pid,ppid,lstart,comm
++  done
+@@ -45 +48 @@
+-cid=$(docker create --pull never --name "ore-ms-t13-$run_id" --network none --ipc private \
++cid=$(docker create --pull never --name "ore-ms-t15-$run_id" --network none --ipc private \
+@@ -53,2 +56,37 @@
+-  'mkdir -p /tmp/t13; exec /isaac-sim/python.sh /capture-input/physics-sil/fresh-geometry/capture.py "$@"' \
+-  t13 --approval "$approval" --run-id "$run_id" --output /capture-output/capture)
++  '
++    preflight=$1
++    shift
++    id
++    test "$(id -u):$(id -g):$(id -G)" = "1234:1234:1234"
++    for interface in /sys/class/net/*; do
++      flags=$(cat "$interface/flags")
++      printf "interface=%s flags=%s\n" "${interface##*/}" "$flags"
++      if test "${interface##*/}" != lo; then
++        (( (flags & 1) == 0 ))
++      fi
++    done
++    test "$(wc -l < /proc/net/route)" -eq 1
++    if test -r /proc/net/ipv6_route; then
++      while read -r route; do
++        [[ ${route##* } == lo ]] || exit 1
++      done < /proc/net/ipv6_route
++    fi
++    test ! -S /var/run/docker.sock
++    test "$(sed -n "/^CapEff:/s/^.*[[:space:]]//p" /proc/self/status)" = 0000000000000000
++    test "$(sed -n "/^NoNewPrivs:/s/^.*[[:space:]]//p" /proc/self/status)" = 1
++    for directory in /capture-input /capture-input/physics-sil /capture-input/physics-sil/fresh-geometry; do
++      test -x "$directory"
++    done
++    test -r /capture-input/physics-sil/fresh-geometry/capture.py
++    test -w /capture-output
++    cd /capture-input
++    sha256sum --strict -c /capture-output/source.sha256
++    printf "%s\n" "ISOLATED_WORKER_PREFLIGHT_PASSED"
++    if test "$preflight" = true; then
++      exit 0
++    fi
++    cd /tmp
++    mkdir -p /tmp/t13
++    exec /isaac-sim/python.sh /capture-input/physics-sil/fresh-geometry/capture.py "$@"
++  ' \
++  t15 "$preflight" --approval "$approval" --run-id "$run_id" --output /capture-output/capture)
+@@ -62,9 +99,0 @@
+-if "$preflight"; then
+-  docker rm "$cid" >/dev/null
+-  trap - EXIT
+-  snapshot > "$scratch/run/operational-after.txt"
+-  cmp "$scratch/run/operational-before.txt" "$scratch/run/operational-after.txt"
+-  echo "Stopped-container preflight passed"
+-  exit 0
+-fi
+-
+@@ -76,0 +106,5 @@
++if "$preflight"; then
++  test "$status" -eq 0
++  rg -Fx ISOLATED_WORKER_PREFLIGHT_PASSED "$scratch/run/worker.log"
++  test ! -e "$scratch/run/capture"
++fi
