@@ -8,7 +8,7 @@
 
 Amendment A1 governs execution order, milestone authorization, and reporting. The original research specification remains the scientific authority. Future handoffs, implementation plans, milestone reports and acceptance records must reference this mandate.
 
-T25 reconciles the scientific progression, evidence boundaries and priorities for Program Director review. The [current roadmap](18_RESEARCH_ROADMAP.md) and [M11 scientific status](M11_SCIENTIFIC_STATUS.md) describe the available evidence through T24. T25 authorizes offline documentation and traceability reconciliation.
+This mandate governs scientific objectives, authorization, acceptance and change control. The operational roadmap records the scientific execution sequence, research priorities, dependencies and current decisions under this mandate. The M11 status addendum records detailed evidence, limitations and open scientific findings. [Operational roadmap](18_RESEARCH_ROADMAP.md) · [Identifier and traceability guide](18_RESEARCH_ROADMAP.md#task-identifier-vocabulary-and-traceability-guide) · [M11 scientific status](M11_SCIENTIFIC_STATUS.md)
 
 ### 2. Required milestones and phases
 
@@ -112,7 +112,7 @@ Every future experiment must record its scientific hypothesis, independent evide
 | M08 | Authorized | Accepted | [M08 requirements](m08/REQUIREMENTS_TRACEABILITY.csv) | [Classical forecast evidence](m08/ACCEPTANCE_REPORT.md) | [V01–V10 passed](m08/VERIFICATION_REPORT.md) | [Classified acceptance conditions](ACCEPTANCE_CONDITIONS_REGISTER.md) | Conditionally accepted under M09-R1, recorded 2026-11-25 |
 | M09 | Authorized | Accepted with conditions | [M09 requirements](m09/REQUIREMENTS_TRACEABILITY.csv) | [Learning comparison evidence](m09/ACCEPTANCE_REPORT.md) | [V01–V10 passed](m09/VERIFICATION_REPORT.md) | [Classified acceptance conditions](ACCEPTANCE_CONDITIONS_REGISTER.md) | Conditional acceptance recorded by M11-R1 prerequisite |
 | M10 | Authorized (R1 only) | Accepted with conditions | [Controlled synthetic fusion protocol](m10/experiment/PROTOCOL.md) | [Held-out adaptive comparison](m10/experiment/RESULTS.md) | [M10-R1 verification](m10/experiment/VERIFICATION_REPORT.md) | [Acceptance recommended with conditions](m10/experiment/ACCEPTANCE_REPORT.md) | Conditional acceptance recorded by M11-R1 prerequisite |
-| M11 | R1, R4 and bounded T01–T24 work ran under separate scopes. T25 is offline governance. Further scientific execution requires separate authorization. | R1 accepted with conditions within its scoped numerical and source assessment. R4 Option A closed that investigation. T24 closed the current static acquisition route as NOT READY. | [M11 plan](m11/VERIFICATION_PLAN.md) | [Frozen submission](m11/ACCEPTANCE_REPORT.md) · [Current scientific status and open findings](M11_SCIENTIFIC_STATUS.md) | [V01–V13 results](m11/VERIFICATION_REPORT.md) · [Independent review](m11-review/README.md) | Independent native geometry and stochastic dynamics remain incomplete. Forecast-to-fusion influence is unverified. V09/V11 INCONCLUSIVE. R4 cadence FAIL and sealed geometry NOT EXECUTED. INT-17 OPEN/HOLD. | Director conditionally accepted M11-R1 on 2026-12-01. R4 Option A remains approved. |
+| M11 | R1, R4 and bounded T01–T24 work ran under separate scopes. T25 and T25A are offline governance. Further scientific execution requires separate authorization. | R1 accepted with conditions within its scoped numerical and source assessment. [Current execution dispositions](18_RESEARCH_ROADMAP.md#m11-phase-iv-r4-int-17-decision-for-the-program-director) | [M11 plan](m11/VERIFICATION_PLAN.md) | [Frozen submission](m11/ACCEPTANCE_REPORT.md) | [V01–V13 results](m11/VERIFICATION_REPORT.md) · [Independent review](m11-review/README.md) | [Scientific status and open findings](M11_SCIENTIFIC_STATUS.md) | Director conditionally accepted M11-R1 on 2026-12-01. R4 Option A remains approved. |
 | M12 | Offline readiness and design review only | Physical execution pending | [Physical sensor verification](14_WORK_BREAKDOWN_STRUCTURE.csv) | Calibrated sensor recordings and transfer report | [Proposed controlled exposures and scoring](M12_STATIONARY_FORECAST_PROTOCOL.md) | [Bench, metrology and task-specific predecessor gaps](M12_BENCH_READINESS_R1.md) | Pending |
 | M13 | Pending | Not Started | Predictive world-model integration | World-model interface and qualification packet | Planned: End-to-end trace and deployment checks | Interface and qualified evidence readiness | Pending authorization |
 
@@ -131,7 +131,7 @@ If authorization or traceability is missing, Codex must stop and request clarifi
 
 ### 9. Change control
 
-The roadmap is a controlled research governance document.
+This mandate governs changes to the operational roadmap and to the research program.
 
 Codex may update factual progress, artifact references, verification status, and unresolved issues.
 
