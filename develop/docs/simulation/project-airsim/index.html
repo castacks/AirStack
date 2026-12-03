@@ -6322,12 +6322,12 @@
 <tr>
 <td>Status</td>
 <td>Validated: liveliness, sensors, takeoff/hover/land, fixed trajectories, MIGHTY waypoint flight, two robots</td>
-<td><strong>Experimental:</strong> the scene loads and sensors stream, but PX4's EKF does not complete tilt alignment at rest (IMU contact jitter)</td>
+<td>Validated: liveliness, takeoff/hover/land (0.5–2 m/s), one robot</td>
 </tr>
 <tr>
 <td>Use for</td>
 <td>All AirStack testing</td>
-<td>Investigating flight-dynamics fidelity</td>
+<td>Flight-dynamics fidelity: JSBSim's aerodynamics, propulsion and landing gear</td>
 </tr>
 </tbody>
 </table>
@@ -6347,6 +6347,8 @@
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">physics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fast-physics</span>
 </span></code></pre></div>
 <p>Both variants carry identical sensors and PX4 settings; only the dynamics differ. The choice per robot is printed in the container log (<code>generate_scene: robot_1: physics=...</code>).</p>
+<p>JSBSim integrates in 1 ms substeps, three per 3 ms simulator tick. At the tick itself, <code>quadrotor_x</code>'s landing-gear friction solves unstably: the vehicle chatters on the ground (IMU spikes near 50 m/s²) and PX4 takes about 90 s to pass preflight. With 1 ms substeps it is at rest and ready in seconds, at no measurable CPU or real-time-factor cost.</p>
+<p>The system tests take the same choice: <code>airstack test ... --sim projectairsim --physics jsbsim</code>.</p>
 <h2 id="spawn-origins">Spawn origins<a class="headerlink" href="#spawn-origins" title="Permanent link">&para;</a></h2>
 <p>Project AirSim places <code>0 0 0</code> at the Unreal world origin, not at a player start. In the packaged Blocks environment that origin lies inside a block and below the ground surface. A drone spawned there is pushed out of the geometry every few seconds, which looks like it teleports to the ground mid-flight. Each environment therefore has a <strong>spawn origin</strong> (NED metres, world frame), and fleet <code>spawn:</code> offsets apply relative to it:</p>
 <table>

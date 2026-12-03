@@ -168,6 +168,22 @@ def test_jsbsim_differs_only_in_dynamics(gen, tmp_path):
     assert escs == [f"fcs/esc-cmd-norm[{k}]" for k in range(4)]
 
 
+@pytest.mark.parametrize("step_ns, want_dt", [
+    (None, 0.001),          # default 3 ms tick -> three 1 ms JSBSim substeps
+    ("500000", 0.0005),     # a tick finer than the cap is used as-is
+])
+def test_jsbsim_substeps_at_most_1ms(gen, tmp_path, step_ns, want_dt):
+    """quadrotor_x's gear friction chatters at a 3 ms step (IMU spikes ~50
+    m/s^2, PX4 preflight ~90 s); jsbsim-dt is capped at 1 ms (016)."""
+    env = {"PROJECT_AIRSIM_PHYSICS": "jsbsim"}
+    if step_ns:
+        env["PROJECT_AIRSIM_STEP_NS"] = step_ns
+    scene, _ = _generate(gen, tmp_path, **env)
+    dt = scene["actors"][0]["robot-config"]["jsbsim-dt"]
+    assert dt == pytest.approx(want_dt)
+    assert dt <= gen.JSBSIM_MAX_DT_S
+
+
 def test_fleet_physics_per_robot(gen, tmp_path):
     fleet = {
         "defaults": {"vehicle": "quad_default", "stack": "stacks/full_default"},
