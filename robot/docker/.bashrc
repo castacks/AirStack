@@ -108,8 +108,8 @@ _resolve_container_name() {
 # When FLEET_CONFIG_FILE is set (airstack up --fleet <name>), resolve this
 # container's WHOLE fleet entry — name, domain, stack placement, vehicle,
 # calibration overlay — via tools/fleet/resolve_fleet.py. Contract:
-#   - pre-set ROBOT_NAME skips resolution entirely (same guard as the legacy
-#     branch below; heterogeneous-fleet services set it explicitly);
+#   - pre-set ROBOT_NAME skips identity resolution (heterogeneous-fleet services
+#     set it explicitly) but still selects that robot's API endpoints;
 #   - pre-set non-empty ROS_DOMAIN_ID / AIRSTACK_STACK_DIR(+ENTRY) / URDF_FILE
 #     win over the fleet's values (leaf-value precedence);
 #   - resolution failure warns and falls through to the legacy resolver.
@@ -154,6 +154,14 @@ if [ -n "${FLEET_CONFIG_FILE:-}" ] && [ -z "${ROBOT_NAME:-}" ]; then
              "is missing (tools/fleet should be bind-mounted) — falling back to the" \
              "legacy robot_name_map resolver."
     fi
+elif [ -n "${FLEET_CONFIG_FILE:-}" ] && [ -f "$HOME/AirStack/tools/fleet/resolve_fleet.py" ]; then
+    if _fleet_api_env=$(python3 "$HOME/AirStack/tools/fleet/resolve_fleet.py" \
+            "$FLEET_CONFIG_FILE" --robot "$ROBOT_NAME" --api-env); then
+        eval "$_fleet_api_env"
+    else
+        echo "WARNING: could not resolve API endpoints for '$ROBOT_NAME'." >&2
+    fi
+    unset _fleet_api_env
 fi
 
 # If ROBOT_NAME is pre-set (e.g. via docker compose), keep it.

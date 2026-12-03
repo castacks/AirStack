@@ -213,6 +213,13 @@ function print_command_help {
             echo "Anything else (e.g. --build, service names) is passed through to"
             echo "'docker compose up'."
             ;;
+        inference)
+            echo "Usage:"
+            echo "  airstack inference plan --fleet <name-or-path> [--output <new-dir>]"
+            echo "  airstack inference run --fleet <name-or-path> --host <name> [--server <name>] -- <compose command> [args...]"
+            echo "  plan shows endpoint assignments and can export one launcher per inference host."
+            echo "  run executes only the selected host's inference servers on the local Docker engine."
+            ;;
         fleet)
             echo "Usage: airstack fleet <subcommand>"
             echo ""

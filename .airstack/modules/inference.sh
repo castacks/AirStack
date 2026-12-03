@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+function cmd_inference_dispatch {
+    local sub="${1:-help}"
+    if [ "$#" -gt 0 ]; then shift; fi
+    case "$sub" in
+        plan|run)
+            if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
+                print_command_help inference
+                return
+            fi
+            if [[ "${1:-}" != "--fleet" || -z "${2:-}" ]]; then
+                print_command_help inference >&2
+                return 1
+            fi
+            _require_python_yaml "'airstack inference' commands" || return 1
+            local fleet_file
+            fleet_file="$(_fleet_file_of "$2")"
+            shift 2
+            python3 "$PROJECT_ROOT/tools/fleet/plan_inference.py" \
+                "$sub" "$fleet_file" --project-root "$PROJECT_ROOT" "$@"
+            ;;
+        help|-h|--help) print_command_help inference ;;
+        *)
+            log_error "Unknown inference subcommand: '$sub'"
+            print_command_help inference
+            return 1
+            ;;
+    esac
+}
+
+function register_inference_commands {
+    COMMANDS["inference"]="cmd_inference_dispatch"
+    COMMAND_HELP["inference"]="Plan and run standalone inference servers for a fleet"
+}
