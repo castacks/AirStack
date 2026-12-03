@@ -3388,17 +3388,23 @@
       "venue_or_version": "Scientific Data (2026)",
       "url": "https://doi.org/10.1038/s41597-026-06774-7",
       "inspection": "Targeted methods, data records and code-availability review of the publisher paper and author preprint. Release files and code were not inspected.",
-      "data": "https://smart-turb.roma2.infn.it/init/routes/",
+      "data": "https://smart-turb.roma2.infn.it/init/routes/#/logging/view_dataset/9/tabmeta",
       "reading_history": [
         {
           "date": "2026-12-03",
           "source_note": "ore-ms-research/physics-sil/stochastic-qualification/README.md",
           "inspection": "Checked §§2–3 and 5–6 for independent Navier–Stokes and tracer evolution, grid-cell count semantics, cadence, dependencies and release structure. No member hashes or code pin verified."
+        },
+        {
+          "date": "2026-12-03",
+          "source_note": "ore-ms-research/physics-sil/turb-smoke-qualification/README.md",
+          "inspection": "Rechecked publication and author preprint methods, data records, usage notes and dataset reference. Live portal returned expired TLS and HTTP 502. No author member or notebook could be verified. Inspected the linked SmartTURB GitHub tree for release availability only."
         }
       ],
-      "local_status": "Candidate for offline model discrepancy. Count fields lack a calibrated optical map and do not supply the T05 reference ensemble.",
+      "local_status": "T27 data access blocked. Candidate for offline structural discrepancy on source-0 counts once original field bytes and metadata are verified. No local data or code execution.",
       "decision_notes": [
-        "ore-ms-research/physics-sil/stochastic-qualification/README.md"
+        "ore-ms-research/physics-sil/stochastic-qualification/README.md",
+        "ore-ms-research/physics-sil/turb-smoke-qualification/README.md"
       ],
       "updated": "2026-12-03"
     }

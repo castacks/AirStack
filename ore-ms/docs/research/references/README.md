@@ -1,3 +1,5 @@
+[M11-SIL-T27 TURB-Smoke data qualification](../../../ore-ms-research/physics-sil/turb-smoke-qualification/README.md) checks the published field semantics and attempts access to the author archive. No field member was recovered. [TURB-Smoke data descriptor](https://doi.org/10.1038/s41597-026-06774-7)
+
 [M11-SIL-T26 stochastic reference qualification](../../../ore-ms-research/physics-sil/stochastic-qualification/README.md) reviews TURB-Smoke methods and concentration records as an independent model-discrepancy benchmark. The archived particle-count fields and release executable were not inspected locally. [TURB-Smoke](https://doi.org/10.1038/s41597-026-06774-7)
 
 [M11-SIL-T06 forecast mismatch](../../../ore-ms-research/physics-sil/forecast-mismatch/README.md) applies Gneiting and Raftery's CRPS identity to M08's empirical forecast distribution and checks it by explicit pairwise summation. [CRPS definition and energy representation](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf#page=9)
