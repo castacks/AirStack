@@ -28,4 +28,4 @@ This live register classifies outstanding conditions from M01–M11. The origina
 
 Closure of required obligations applies at their named gate. Planned validation and optional extensions remain distinct from failed verification. Codex's separate numerical reference and verification code are procedural controls. Organizational independence requires the appointed reviewer.
 
-M11 preserves AC05, AC10, AC17, AC19 and AC21. Measured transfer, identifiability, wrong-air, dynamics and learned future-shift results and the recommended dispositions are recorded in the [M11 discrepancy register](m11/DISCREPANCY_REGISTER.md). The M11 submission awaits a Project Director decision.
+The Program Director conditionally accepted M11-R1 on 1 December 2026 within its scoped numerical, synthetic and source-assessment evidence. AC02, AC05, AC10, AC17, AC19 and AC21 remain open in their recorded scopes. The [M11 scientific status](M11_SCIENTIFIC_STATUS.md) records subsequent findings and links to the frozen [M11 discrepancy register](m11/DISCREPANCY_REGISTER.md) and the [Director disposition](18_RESEARCH_ROADMAP.md#m11-r1-director-conditional-acceptance).

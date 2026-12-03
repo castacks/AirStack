@@ -8,6 +8,8 @@
 
 Amendment A1 governs execution order, milestone authorization, and reporting. The original research specification remains the scientific authority. Future handoffs, implementation plans, milestone reports and acceptance records must reference this mandate.
 
+T25 reconciles the scientific progression, evidence boundaries and priorities for Program Director review. The [current roadmap](18_RESEARCH_ROADMAP.md) and [M11 scientific status](M11_SCIENTIFIC_STATUS.md) describe the available evidence through T24. T25 authorizes offline documentation and traceability reconciliation.
+
 ### 2. Required milestones and phases
 
 | Milestone | Title | Primary objective |
@@ -22,35 +24,35 @@ Amendment A1 governs execution order, milestone authorization, and reporting. Th
 | M08 | Classical Probabilistic Prediction | Predict future environmental conditions and sensor degradation using Bayesian and statistical methods. |
 | M09 | Physics-Informed Machine Learning | Develop learning models that combine physical equations with data-driven prediction. |
 | M10 | Adaptive Multispectral Sensor Fusion | Dynamically combine RGB and thermal observations based on predicted sensor reliability and uncertainty. |
-| M11 | Independent Simulator Verification | Compare qualified independent reference implementations and report discrepancies. |
+| M11 | Independent Simulator Verification | Verify mathematical correctness, physical accuracy, numerical stability, and reproducibility through independent simulation comparisons. |
 | M12 | Physical Sensor Verification | Validate simulation predictions against controlled experiments using physical RGB and thermal sensors. |
 | M13 | ORE-MS Predictive World-Model Integration | Integrate environmental observability, sensor-quality prediction, and uncertainty-aware reasoning into the ORE-MS predictive world model. |
 
 ### 3. Research execution phases
 
-**Phase I — Scientific Foundations (M01–M04)**
+**Phase I — Deterministic Physics (M01–M04)**
 
-Mathematics, optical physics, thermal radiation, and geometric/dynamic occlusion modeling.
+Establish deterministic physics for RGB and LWIR transport and response, environmental degradation, scene geometry and static and dynamic occlusion. State the physical assumptions, units, numerical error and validity limits for each model.
 
 **Phase II — Stochastic Environmental Simulation (M05–M06)**
 
-Random environmental dynamics and combined multispectral simulation. Phase II is conditionally complete under M07-R1 (2026-11-25).
+Model temporal and spatial environmental variability, correlated disturbances, and their effects on paired multispectral observations. Verify transitions, correlation structure and uncertainty. Phase II is conditionally complete under M07-R1 (2026-11-25). Independent simulator and physical validation have their own evidence gates.
 
 **Phase III — Predictive Intelligence (M07–M10)**
 
-Environmental state estimation, probabilistic forecasting, physics-informed machine learning, and uncertainty-aware fusion. Phase III is conditionally accepted under the M11-R1 prerequisites.
+Estimate latent environmental state, forecast degradation and sensor reliability, develop physics-informed learning, and evaluate uncertainty-aware adaptive fusion. Judge forecasts by predictive accuracy, calibration and availability. Demonstrating a downstream decision benefit also requires a verified causal input to the consumer and a controlled comparison on a decision endpoint. Phase III is conditionally accepted under the M11-R1 prerequisites.
 
 **Phase IV — Verification and Physical Validation (M11–M12)**
 
-Independent simulator comparison and physical sensor validation.
+Test frozen predictions against qualified independent simulator observations, external benchmarks and real RGB/LWIR datasets within their reference limits. Use controlled, calibrated physical sensor measurements for M12 claims. Record synthetic numerical agreement, native simulator verification, external dataset validation and controlled physical validation separately. AC01 governs claims of organizationally independent assurance.
 
 **Phase V — World-Model Integration (M13)**
 
-Integration of predictive environmental observability and sensor-quality reasoning into the ORE-MS research architecture.
+Integrate qualified environmental prediction, multispectral observability and uncertainty-aware perception into the predictive world-model architecture under M13's authorization and upstream evidence gates.
 
 ### 4. Work breakdown and traceability
 
-The program retains 25 mathematics, 30 physics, 30 machine learning and 20 systems integration tasks. The [105-task catalog](14_WORK_BREAKDOWN_STRUCTURE.csv) links each task to a scientific objective, milestone, status, verification method and evidence. The [dependency table](17_TASK_DEPENDENCIES.csv) retains predecessor relationships. M01 planning tasks retain their planning scope. Future implementation requires explicit approval for the relevant milestone.
+The program retains 25 mathematics, 30 physics, 30 machine learning and 20 systems integration tasks. The [105-task catalog](14_WORK_BREAKDOWN_STRUCTURE.csv) links each task to a scientific objective, milestone, status, verification method and evidence. The [dependency table](17_TASK_DEPENDENCIES.csv) retains all 147 predecessor relationships. M01 planning tasks retain their planning scope. Future implementation requires explicit approval for the relevant milestone.
 
 ### 5. Milestone authorization policy
 
@@ -94,6 +96,8 @@ The governing research principles are:
 
 **Execute → Measure → Verify → Improve → Scale.**
 
+Every future experiment must record its scientific hypothesis, independent evidence source, frozen prediction, acceptance criterion and the decision that a pass, failure or blocked result would change. The decision identifies one bounded experiment and its authorization gate. A readiness check or successful execution supports only the scope it measures. [Current research priorities](18_RESEARCH_ROADMAP.md#research-priorities)
+
 ### 7. Milestone status register
 
 | Milestone | Authorization | Execution status | Requirements | Deliverables | Verification | Open issues | Acceptance decision |
@@ -108,7 +112,7 @@ The governing research principles are:
 | M08 | Authorized | Accepted | [M08 requirements](m08/REQUIREMENTS_TRACEABILITY.csv) | [Classical forecast evidence](m08/ACCEPTANCE_REPORT.md) | [V01–V10 passed](m08/VERIFICATION_REPORT.md) | [Classified acceptance conditions](ACCEPTANCE_CONDITIONS_REGISTER.md) | Conditionally accepted under M09-R1, recorded 2026-11-25 |
 | M09 | Authorized | Accepted with conditions | [M09 requirements](m09/REQUIREMENTS_TRACEABILITY.csv) | [Learning comparison evidence](m09/ACCEPTANCE_REPORT.md) | [V01–V10 passed](m09/VERIFICATION_REPORT.md) | [Classified acceptance conditions](ACCEPTANCE_CONDITIONS_REGISTER.md) | Conditional acceptance recorded by M11-R1 prerequisite |
 | M10 | Authorized (R1 only) | Accepted with conditions | [Controlled synthetic fusion protocol](m10/experiment/PROTOCOL.md) | [Held-out adaptive comparison](m10/experiment/RESULTS.md) | [M10-R1 verification](m10/experiment/VERIFICATION_REPORT.md) | [Acceptance recommended with conditions](m10/experiment/ACCEPTANCE_REPORT.md) | Conditional acceptance recorded by M11-R1 prerequisite |
-| M11 | R1 and separately scoped R4 executed. Further live work requires separate authorization. | R1 accepted with conditions within its scoped numerical and source assessment. R4 Option A closed the investigation. | [M11 plan](m11/VERIFICATION_PLAN.md) | [Frozen submission](m11/ACCEPTANCE_REPORT.md) · [Accepted scope and conditions](18_RESEARCH_ROADMAP.md#m11-r1-director-conditional-acceptance) | [V01–V13 results](m11/VERIFICATION_REPORT.md) · [Independent review](m11-review/README.md) | V09 and V11 inconclusive in independent review. Full simulator qualification remains open. R4 cadence FAIL and geometry NOT EXECUTED. INT-17 OPEN / HOLD with downstream dependencies retained. | Director conditionally accepted M11-R1 on 2026-12-01. R4 Option A remains approved. |
+| M11 | R1, R4 and bounded T01–T24 work ran under separate scopes. T25 is offline governance. Further scientific execution requires separate authorization. | R1 accepted with conditions within its scoped numerical and source assessment. R4 Option A closed that investigation. T24 closed the current static acquisition route as NOT READY. | [M11 plan](m11/VERIFICATION_PLAN.md) | [Frozen submission](m11/ACCEPTANCE_REPORT.md) · [Current scientific status and open findings](M11_SCIENTIFIC_STATUS.md) | [V01–V13 results](m11/VERIFICATION_REPORT.md) · [Independent review](m11-review/README.md) | Independent native geometry and stochastic dynamics remain incomplete. Forecast-to-fusion influence is unverified. V09/V11 INCONCLUSIVE. R4 cadence FAIL and sealed geometry NOT EXECUTED. INT-17 OPEN/HOLD. | Director conditionally accepted M11-R1 on 2026-12-01. R4 Option A remains approved. |
 | M12 | Offline readiness and design review only | Physical execution pending | [Physical sensor verification](14_WORK_BREAKDOWN_STRUCTURE.csv) | Calibrated sensor recordings and transfer report | [Proposed controlled exposures and scoring](M12_STATIONARY_FORECAST_PROTOCOL.md) | [Bench, metrology and task-specific predecessor gaps](M12_BENCH_READINESS_R1.md) | Pending |
 | M13 | Pending | Not Started | Predictive world-model integration | World-model interface and qualification packet | Planned: End-to-end trace and deployment checks | Interface and qualified evidence readiness | Pending authorization |
 
