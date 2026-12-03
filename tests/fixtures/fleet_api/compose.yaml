@@ -17,9 +17,9 @@ services:
 
         HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
     environment:
-      WORKER_ID: "${OFFBOARD_WORKER_ID:-mock}"
+      WORKER_ID: "${FLEET_API_WORKER_ID:-mock}"
     ports:
-      - "127.0.0.1:${OFFBOARD_API_PORT:?}:8000"
+      - "127.0.0.1:${FLEET_API_PORT:?}:8000"
   diagnostics:
     profiles: [offboard]
     image: python:3.12-alpine

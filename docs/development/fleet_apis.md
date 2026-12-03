@@ -1,9 +1,9 @@
-# Offboard Compute
+# Fleet APIs
 
 Move inference or another HTTP API to a computer with the CPU, GPU, or memory
 it needs. Each robot can use several named endpoints. Any subset of robots can
 share an endpoint, and the same fleet can also have dedicated workers.
-Offboard compute is opt-in. The fleet supplies URLs and deployment assignments,
+Fleet APIs are opt-in. The fleet supplies URLs and deployment assignments,
 and your client and server define the API.
 
 ## How it fits with onboard and offboard profiles
@@ -14,7 +14,7 @@ AirStack's `offboard` Compose profile starts the ground station and
 desktop. [Split fleet placement](fleets.md#split-placement-hosts) assigns
 individual ROS stack entries to ground hosts through `hosts:`.
 
-Offboard compute defines separate Compose projects for HTTP servers. One
+Fleet APIs define separate Compose projects for HTTP servers. One
 project can serve several drones, and a dedicated compute computer can run
 it with Docker Compose alone. A client can run in a full onboard stack or
 in either half of a split stack. Both halves get the URLs for their robot
@@ -24,7 +24,7 @@ usual profile and start the model project on that computer separately.
 
 ## Configure a fleet
 
-Add `offboard_compute` and per-robot `offboard_endpoints` in your
+Add `fleet_apis` and per-robot `api_endpoints` in your
 [fleet file](fleets.md). This example gives each robot its own detector and
 lets both call a shared VLM. The VLM can be a server you already operate.
 
@@ -36,20 +36,20 @@ defaults:
 
 robots:
   robot_1:
-    offboard_endpoints: {DETECTOR_URL: detector_1, VLM_URL: shared_vlm}
+    api_endpoints: {DETECTOR_URL: detector_1, VLM_URL: shared_vlm}
   robot_2:
-    offboard_endpoints: {DETECTOR_URL: detector_2, VLM_URL: shared_vlm}
+    api_endpoints: {DETECTOR_URL: detector_2, VLM_URL: shared_vlm}
 
-offboard_compute:
+fleet_apis:
   workers:
     detector_1:
       host: compute-1
-      compose: config/offboard/detector/compose.yaml
-      ports: {OFFBOARD_API_PORT: 8200}
+      compose: config/fleet-api/detector/compose.yaml
+      ports: {FLEET_API_PORT: 8200}
     detector_2:
       host: compute-2
-      compose: config/offboard/detector/compose.yaml
-      ports: {OFFBOARD_API_PORT: 8200}
+      compose: config/fleet-api/detector/compose.yaml
+      ports: {FLEET_API_PORT: 8200}
   endpoints:
     detector_1: {worker: detector_1, url: "http://compute-1:8200"}
     detector_2: {worker: detector_2, url: "http://compute-2:8200"}
@@ -77,12 +77,12 @@ identity per project by letting Compose name the containers. For a detector
 with a single HTTP server, a template in your checkout could look like this.
 
 ```yaml
-# config/offboard/detector/compose.yaml
+# config/fleet-api/detector/compose.yaml
 services:
   detector:
     image: "${DETECTOR_IMAGE:?Set DETECTOR_IMAGE to your serving image}"
     ports:
-      - "${OFFBOARD_BIND_IP:?Set the host field-network IP}:${OFFBOARD_API_PORT:?}:8200"
+      - "${FLEET_API_BIND_IP:?Set the host field-network IP}:${FLEET_API_PORT:?}:8200"
 ```
 
 The image in this example has an entrypoint that listens on port 8200
@@ -98,7 +98,7 @@ Worker paths are relative to the deployment checkout. You can add
 Compose interpolation file explicitly. The worker uses this file in place
 of the AirStack checkout's `.env`. It can set its own `COMPOSE_PROFILES`
 for services defined in the worker's Compose file. Supply values like
-`DETECTOR_IMAGE` and `OFFBOARD_BIND_IP` in that file or in the host shell.
+`DETECTOR_IMAGE` and `FLEET_API_BIND_IP` in that file or in the host shell.
 The worker's `ports` entries set the corresponding `*_PORT` variables when the launcher
 calls Compose. Use those variables in your Compose port mappings to let the
 planner catch duplicate declared ports on a host. Keep credentials in the
@@ -107,7 +107,7 @@ client's secret store or host-local Compose secrets.
 ## Plan and run
 
 ```bash
-airstack offboard-compute plan --fleet field_search
+airstack fleet-api plan --fleet field_search
 ```
 
 The plan prints placements and the URLs assigned to each robot. On a
@@ -115,20 +115,20 @@ compute computer with AirStack installed, select that computer's host label
 to run its assigned projects on the local Docker engine.
 
 ```bash
-airstack offboard-compute run --fleet field_search --host compute-1 -- up -d
-airstack offboard-compute run --fleet field_search --host compute-1 --worker detector_1 -- ps
+airstack fleet-api run --fleet field_search --host compute-1 -- up -d
+airstack fleet-api run --fleet field_search --host compute-1 --worker detector_1 -- ps
 ```
 
 For a Docker-only computer, export a launcher for each managed host.
 
 ```bash
-airstack offboard-compute plan --fleet field_search --output /tmp/field-search-workers
+airstack fleet-api plan --fleet field_search --output /tmp/field-search-workers
 ```
 
 Use a new output directory when regenerating. Copy the relevant script to
 each compute computer and make its Compose file, build context, and
 referenced files available in the same relative locations. Run the launcher
-from that deployment directory, or point `AIRSTACK_OFFBOARD_ROOT` at it.
+from that deployment directory, or point `AIRSTACK_FLEET_API_ROOT` at it.
 
 ```bash
 # On compute-1, from the deployment checkout, after providing its local settings
