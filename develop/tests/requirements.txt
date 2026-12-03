@@ -3,6 +3,9 @@ pytest-timeout
 pytest-dependency
 pyyaml
 tabulate
+# .github/orchestrator/orchestrator.py (tests/meta/test_orchestrator_contract.py)
+requests
+Jinja2
 psutil
 pandas
 numpy

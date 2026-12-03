@@ -6092,6 +6092,19 @@ its own notes. -->
   rolled <code>develop</code>'s VERSION forward. It now skips only when <code>main</code> is
   already an ancestor of <code>develop</code>.</p>
 </li>
+<li>
+<p><strong>Fixed: CI orchestrator recovers from dead workers and GitHub rate
+  limits.</strong> Self-hosted CI stalled for a day: GitHub stopped accepting the
+  workers' <code>actions/runner</code> 2.336.0, so every OSMO worker exited within a
+  second, and each dead worker held one of the orchestrator's slots for
+  48 h. The runner image now defaults to 2.338.2. The orchestrator frees the
+  slot of a worker that ended while its job is still queued, and deletes the
+  unused runner registration there and when an OSMO submit fails (leaked
+  registrations can fill GitHub's 10,000-runner cap). On a GitHub rate limit
+  it pauses all GitHub calls (<code>Retry-After</code>, else 60 s doubling to 15 min)
+  instead of retrying every queued job. See the
+  <a href="../../tests/ci-cd-orchestrator/">CI/CD Orchestrator runbook</a>.</p>
+</li>
 </ul>
 
 
