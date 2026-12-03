@@ -162,13 +162,18 @@ RUN sed -i \
 # ca-certificates/launchpadlib chain and fails with dpkg exit 100. Reconfigure
 # ca-certificates first and drop software-properties-common from the script
 # (add-apt-repository is unused on the --no-nuttx/--no-sim-tools path).
+# numpy<2: PX4's requirements pull the newest pandas, and pandas >= 3 needs
+# numpy >= 2, which pip cannot install over the Debian numpy 1.26 that the
+# ROS Jazzy Python packages are built against ("Cannot uninstall numpy").
 RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates && \
     update-ca-certificates && \
     dpkg --configure -a || true && \
     sed -i '/software-properties-common/d' PX4-Autopilot/Tools/setup/ubuntu.sh && \
     cd PX4-Autopilot && \
-    DEBIAN_FRONTEND=noninteractive ./Tools/setup/ubuntu.sh --no-nuttx --no-sim-tools && \
+    echo "numpy<2" > /tmp/pip-constraints.txt && \
+    DEBIAN_FRONTEND=noninteractive PIP_CONSTRAINT=/tmp/pip-constraints.txt \
+        ./Tools/setup/ubuntu.sh --no-nuttx --no-sim-tools && \
     rm -rf /var/lib/apt/lists/*
 
 # build px4

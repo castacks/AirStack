@@ -21,6 +21,15 @@ its own notes. -->
 
 - Nothing yet.
 
+## 0.20.12 — 2026-12-03
+
+- **Isaac Sim and ms-airsim images build again.** Both run PX4's
+  `Tools/setup/ubuntu.sh`, which pip-installs the newest pandas. pandas 3
+  needs numpy ≥ 2, and pip cannot replace the Debian numpy 1.26 that ROS
+  Jazzy is built against, so every cold build stopped with "Cannot uninstall
+  numpy". The step now runs with a `numpy<2` pip constraint (develop's
+  ms-airsim image already had it).
+
 ## 0.20.11 — 2026-12-02
 
 - **The docs deploys and the module-index sync run on Python 3.12.** GitHub's

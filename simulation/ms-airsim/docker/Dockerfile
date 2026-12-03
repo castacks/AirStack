@@ -12,7 +12,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # PX4 SITL
 ARG PX4_VERSION="v1.16.1"
 RUN git clone --branch ${PX4_VERSION} --recursive https://github.com/PX4/PX4-Autopilot.git
-RUN cd PX4-Autopilot && Tools/setup/ubuntu.sh --no-nuttx --no-sim-tools
+# numpy<2: PX4's requirements pull the newest pandas, and pandas >= 3 needs
+# numpy >= 2, which pip cannot install over the Debian numpy 1.26 that the
+# ROS Jazzy Python packages are built against ("Cannot uninstall numpy").
+RUN echo "numpy<2" > /tmp/pip-constraints.txt \
+    && cd PX4-Autopilot && PIP_CONSTRAINT=/tmp/pip-constraints.txt \
+       Tools/setup/ubuntu.sh --no-nuttx --no-sim-tools
 RUN cd PX4-Autopilot && make px4_sitl_default
 
 # Microsoft AirSim (legacy) Python client with msgpack fix
