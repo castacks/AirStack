@@ -19,12 +19,12 @@ its own notes. -->
 
 ## 0.21.0 (Unreleased)
 
-- **Fleet APIs.** Assign each robot any combination of
+- **Compute Services.** Assign each robot any combination of
   shared, dedicated, and existing HTTP endpoints. Use
-  `airstack fleet-api` to run user-supplied Compose workers by host or
+  `airstack compute` to run user-supplied Compose workers by host or
   export launchers for Docker-only computers. The worker projects are
   independent of the onboard and offboard ROS profiles.
-  See [Fleet APIs](../development/fleet_apis.md).
+  See [Compute Services](../development/compute_services.md).
 
 - **Project AirSim simulator backend (`airstack up --sim projectairsim`).**
   [Project AirSim](https://github.com/iamaisim/ProjectAirSim), the

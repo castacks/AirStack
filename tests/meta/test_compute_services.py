@@ -14,7 +14,7 @@ from harness.discovery import repo_path
 
 pytestmark = pytest.mark.unit
 ROOT = repo_path()
-COMPOSE = "tests/fixtures/fleet_api/compose.yaml"
+COMPOSE = "tests/fixtures/compute_services/compose.yaml"
 
 
 @pytest.fixture
@@ -26,11 +26,11 @@ def fleet():
             "robot_2": {"api_endpoints": {"DETECTOR_URL": "two", "VLM_URL": "shared"}},
             "robot_3": {},
         },
-        "fleet_apis": {
+        "compute_services": {
             "workers": {
-                "one": {"host": "box-a", "compose": COMPOSE, "ports": {"FLEET_API_PORT": 8200}},
-                "two": {"host": "box-b", "compose": COMPOSE, "ports": {"FLEET_API_PORT": 8200}},
-                "extra": {"host": "box-a", "compose": COMPOSE, "ports": {"FLEET_API_PORT": 8201}},
+                "one": {"host": "box-a", "compose": COMPOSE, "ports": {"COMPUTE_SERVICE_PORT": 8200}},
+                "two": {"host": "box-b", "compose": COMPOSE, "ports": {"COMPUTE_SERVICE_PORT": 8200}},
+                "extra": {"host": "box-a", "compose": COMPOSE, "ports": {"COMPUTE_SERVICE_PORT": 8201}},
             },
             "endpoints": {
                 "one": {"url": "http://box-a:8200/detect", "worker": "one"},
@@ -78,11 +78,11 @@ def test_shared_and_dedicated_endpoints(fleet, tmp_path):
 
 
 def test_plan_generates_host_launchers_and_skips_disabled_workers(fleet, tmp_path):
-    fleet["fleet_apis"]["workers"]["two"]["enabled"] = False
-    fleet["fleet_apis"]["workers"]["extra"]["env_file"] = "config/local/extra settings.env"
+    fleet["compute_services"]["workers"]["two"]["enabled"] = False
+    fleet["compute_services"]["workers"]["extra"]["env_file"] = "config/local/extra settings.env"
     path = write_fleet(tmp_path, fleet)
     output = tmp_path / "launchers"
-    result = run(ROOT / "airstack.sh", "fleet-api", "plan", "--fleet", path, "--output", output)
+    result = run(ROOT / "airstack.sh", "compute", "plan", "--fleet", path, "--output", output)
     assert "robot_2 DETECTOR_URL=<disabled>" in result.stdout
     assert "robot_2 VLM_URL=https://models.example/v1" in result.stdout
     assert resolve(path, "--robot", "robot_2", "--api-env").stdout.splitlines()[0] == (
@@ -93,14 +93,14 @@ def test_plan_generates_host_launchers_and_skips_disabled_workers(fleet, tmp_pat
     # Observe Compose's real argv and environment boundary with a fake Docker CLI.
     docker = tmp_path / "docker"
     docker.write_text(
-        '#!/bin/bash\nprintf "%s|" "${COMPOSE_PROFILES-unset}" "$FLEET_API_PORT" "$@"\n'
+        '#!/bin/bash\nprintf "%s|" "${COMPOSE_PROFILES-unset}" "$COMPUTE_SERVICE_PORT" "$@"\n'
         'printf "\\n"\n'
     )
     docker.chmod(0o755)
     launcher = output / "box-a.sh"
     env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}",
-           "FLEET_API_PORT": "9999", "COMPOSE_PROFILES": "offboard",
-           "AIRSTACK_FLEET_API_ROOT": str(ROOT)}
+           "COMPUTE_SERVICE_PORT": "9999", "COMPOSE_PROFILES": "offboard",
+           "AIRSTACK_COMPUTE_ROOT": str(ROOT)}
     invocations = run(launcher, "up", "-d", env=env)
     assert invocations.stdout.splitlines() == [
         f"unset|8201|compose|--project-name|airstack-offboard-mixed-offboard--extra|"
@@ -116,21 +116,21 @@ def test_plan_generates_host_launchers_and_skips_disabled_workers(fleet, tmp_pat
     missing = run(launcher, "--worker", "two", "down", env=env, check=False)
     assert missing.returncode == 1 and "Unknown worker" in missing.stderr
     assert not missing.stdout
-    retry = run(ROOT / "airstack.sh", "fleet-api", "plan", "--fleet", path, "--output", output,
+    retry = run(ROOT / "airstack.sh", "compute", "plan", "--fleet", path, "--output", output,
                 check=False)
     assert retry.returncode != 0
 
 
 def test_run_selects_local_host_and_worker(fleet, tmp_path):
     # A deployment checkout can contain just the selected host's Compose files.
-    fleet["fleet_apis"]["workers"]["two"]["compose"] = "other-host/compose.yaml"
+    fleet["compute_services"]["workers"]["two"]["compose"] = "other-host/compose.yaml"
     docker = tmp_path / "docker"
     docker.write_text('#!/bin/bash\nprintf "%s\\n" "${COMPOSE_PROFILES-unset}" "$@"\n')
     docker.chmod(0o755)
     env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}",
            "COMPOSE_PROFILES": "desktop_split"}
     path = write_fleet(tmp_path, fleet)
-    command = (ROOT / "airstack.sh", "fleet-api", "run", "--fleet", path, "--host", "box-a")
+    command = (ROOT / "airstack.sh", "compute", "run", "--fleet", path, "--host", "box-a")
     result = run(*command, "--worker", "one", "--", "up", "-d", env=env)
     assert result.stdout.splitlines() == [
         "unset", "compose", "--project-name", "airstack-offboard-mixed-offboard--one",
@@ -154,8 +154,8 @@ def test_run_selects_local_host_and_worker(fleet, tmp_path):
     ("invalid-flag", "enabled must be true or false"),
 ])
 def test_invalid_fleet_fails_validation(fleet, tmp_path, issue, message):
-    workers = fleet["fleet_apis"]["workers"]
-    endpoints = fleet["fleet_apis"]["endpoints"]
+    workers = fleet["compute_services"]["workers"]
+    endpoints = fleet["compute_services"]["endpoints"]
     bindings = fleet["robots"]["robot_1"]["api_endpoints"]
     if issue == "duplicate-port":
         workers["two"]["host"] = "box-a"
@@ -177,14 +177,14 @@ def test_invalid_fleet_fails_validation(fleet, tmp_path, issue, message):
 
 
 def test_existing_api_needs_no_worker(fleet, tmp_path):
-    fleet["fleet_apis"]["workers"].clear()
+    fleet["compute_services"]["workers"].clear()
     for name in ("one", "two"):
-        del fleet["fleet_apis"]["endpoints"][name]
+        del fleet["compute_services"]["endpoints"][name]
     for key in ("robot_1", "robot_2"):
         del fleet["robots"][key]["api_endpoints"]["DETECTOR_URL"]
     path = write_fleet(tmp_path, fleet)
     output = tmp_path / "launchers"
-    result = run(ROOT / "airstack.sh", "fleet-api", "plan", "--fleet", path, "--output", output)
+    result = run(ROOT / "airstack.sh", "compute", "plan", "--fleet", path, "--output", output)
     assert "robot_1 VLM_URL=https://models.example/v1" in result.stdout
     assert "No managed API workers" in result.stdout
     assert not output.exists()
@@ -192,7 +192,7 @@ def test_existing_api_needs_no_worker(fleet, tmp_path):
 
 def test_shell_exports_preserve_url_as_data(fleet, tmp_path):
     url = "https://models.example/?model=$(false)&label='literal'"
-    fleet["fleet_apis"]["endpoints"]["shared"]["url"] = url
+    fleet["compute_services"]["endpoints"]["shared"]["url"] = url
     path = write_fleet(tmp_path, fleet)
     exports = resolve(path, "--robot", "robot_1", "--api-env").stdout
     result = run("bash", "-ec", exports + 'printf "%s" "$VLM_URL"')

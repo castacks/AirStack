@@ -102,7 +102,7 @@ nav:
           - Modules: docs/development/modules.md
           - Stacks: docs/development/stacks.md
           - Fleets: docs/development/fleets.md
-          - Fleet APIs: docs/development/fleet_apis.md
+          - Compute Services: docs/development/compute_services.md
       - Robot Identity: docs/robot/docker/robot_identity.md
       - Simulation Platforms:
           - Overview: docs/simulation/index.md
