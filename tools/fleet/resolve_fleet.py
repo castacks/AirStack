@@ -49,8 +49,10 @@ file's checkout root (``<root>/config/fleets/<f>.yaml`` → ``<root>``), which i
 import argparse
 import json
 import re
+import shlex
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -60,12 +62,16 @@ SPAWN_DEFAULT = [0.0, 0.0, 0.07]
 
 # Robot-level keys the schema accepts. Unknown keys are named errors so typos
 # (``vehicel:``) fail loudly instead of silently applying defaults.
-ROBOT_KEYS = {"vehicle", "unit", "stack", "spawn", "hosts", "overrides", "physics"}
+ROBOT_KEYS = {"vehicle", "unit", "stack", "spawn", "hosts", "overrides", "physics",
+              "offboard_endpoints"}
 GROUND_KEYS = {"stack"}
-FLEET_KEYS = {"defaults", "robots", "ground", "sim", "network"}
+FLEET_KEYS = {"defaults", "robots", "ground", "sim", "network", "offboard_compute"}
 NETWORK_KEYS = {"domain_policy", "gossip_domain", "gcs_domain"}
 
 _TRAILING_INDEX_RE = re.compile(r"(\d+)$")
+OFFBOARD_NAME = re.compile(r"[a-z0-9]+(?:[-_][a-z0-9]+)*")
+_URL_VAR = re.compile(r"[A-Z][A-Z0-9_]*_URL")
+_PORT_VAR = re.compile(r"[A-Z][A-Z0-9_]*_PORT")
 
 
 class FleetError(Exception):
@@ -168,7 +174,109 @@ def _domain_policy(fleet):
     return policy
 
 
-def resolve_robot(fleet, root, key):
+def _offboard_mapping(value, label, keys=None):
+    if not isinstance(value, dict):
+        raise FleetError(f"{label} must be a mapping")
+    if keys is not None:
+        unknown = set(value) - keys
+        if unknown:
+            raise FleetError(f"{label} has unknown keys: {', '.join(map(str, unknown))}")
+    return value
+
+
+def _offboard_name(name, label):
+    if not isinstance(name, str) or not OFFBOARD_NAME.fullmatch(name):
+        raise FleetError(f"{label} must be a lowercase name (got {name!r})")
+
+
+def _offboard_path(path, label):
+    if (not isinstance(path, str) or not path or Path(path).is_absolute()
+            or ".." in Path(path).parts or not Path(path).name
+            or any(ord(ch) < 32 for ch in path)):
+        raise FleetError(f"{label} must be a file path relative to the checkout")
+
+
+def _offboard_url(url, label):
+    try:
+        if not isinstance(url, str) or any(ch.isspace() or ord(ch) < 32 for ch in url):
+            raise ValueError
+        parsed = urlsplit(url)
+        port = parsed.port
+        if (parsed.scheme not in {"http", "https"} or not parsed.hostname
+                or parsed.username is not None or parsed.password is not None
+                or parsed.fragment or port == 0):
+            raise ValueError
+    except ValueError:
+        raise FleetError(f"{label} must be an HTTP(S) URL without credentials or a fragment") from None
+
+
+def resolve_offboard_compute(fleet):
+    """Validate the fleet's HTTP endpoints and standalone Compose workers."""
+    section = _offboard_mapping(fleet.get("offboard_compute", {}), "offboard_compute",
+                                {"workers", "endpoints"})
+    workers = {}
+    host_ports = {}
+    for name, entry in _offboard_mapping(section.get("workers", {}), "workers").items():
+        _offboard_name(name, "worker name")
+        label = f"offboard worker '{name}'"
+        cfg = _offboard_mapping(entry, label, {"host", "compose", "env_file", "enabled", "ports"})
+        host = cfg.get("host")
+        _offboard_name(host, f"{label} host")
+        _offboard_path(cfg.get("compose"), f"{label} compose")
+        if "env_file" in cfg:
+            _offboard_path(cfg["env_file"], f"{label} env_file")
+        enabled = cfg.get("enabled", True)
+        if not isinstance(enabled, bool):
+            raise FleetError(f"{label} enabled must be true or false")
+        ports = _offboard_mapping(cfg.get("ports", {}), f"{label} ports")
+        for var, port in ports.items():
+            if not isinstance(var, str) or not _PORT_VAR.fullmatch(var):
+                raise FleetError(f"{label} port keys must be uppercase variables ending in _PORT")
+            if type(port) is not int or not 1 <= port <= 65535:
+                raise FleetError(f"{label} {var} must be a port from 1 to 65535")
+            if enabled:
+                if (host, port) in host_ports:
+                    raise FleetError(f"offboard host '{host}' port {port} is claimed by "
+                                     f"{host_ports[host, port]} and {name}.{var}")
+                host_ports[host, port] = f"{name}.{var}"
+        workers[name] = {**cfg, "enabled": enabled, "ports": ports}
+
+    endpoints = {}
+    for name, entry in _offboard_mapping(section.get("endpoints", {}), "endpoints").items():
+        _offboard_name(name, "endpoint name")
+        label = f"offboard endpoint '{name}'"
+        cfg = _offboard_mapping(entry, label, {"url", "worker"})
+        url = cfg.get("url")
+        _offboard_url(url, label)
+        if "worker" in cfg:
+            worker = cfg["worker"]
+            _offboard_name(worker, f"{label} worker")
+            if worker not in workers:
+                raise FleetError(f"{label} references unknown worker '{worker}'")
+            if not workers[worker]["enabled"]:
+                url = ""
+        endpoints[name] = url
+    return {"workers": workers, "endpoints": endpoints}
+
+
+def robot_offboard_env(fleet, key, offboard):
+    label = f"robot '{key}' offboard_endpoints"
+    robots = dict(_robots(fleet))
+    if key not in robots or not isinstance(robots[key], dict):
+        raise FleetError(f"robot '{key}' has no fleet mapping")
+    bindings = _offboard_mapping(robots[key].get("offboard_endpoints", {}), label)
+    env = {}
+    for var, endpoint in bindings.items():
+        if not isinstance(var, str) or not _URL_VAR.fullmatch(var):
+            raise FleetError(f"{label} keys must be uppercase variables ending in _URL")
+        _offboard_name(endpoint, f"{label}.{var} endpoint")
+        if endpoint not in offboard["endpoints"]:
+            raise FleetError(f"{label}.{var} references unknown endpoint '{endpoint}'")
+        env[var] = offboard["endpoints"][endpoint]
+    return env
+
+
+def resolve_robot(fleet, root, key, *, offboard=None):
     """Resolve one robot's full entry. Returns a plain dict (JSON-safe)."""
     robots = _robots(fleet)
     keys = [k for k, _ in robots]
@@ -264,6 +372,8 @@ def resolve_robot(fleet, root, key):
         "unit": unit,
         "calibration_dir": calibration_rel,
         "overrides": overrides,
+        "offboard_env": robot_offboard_env(
+            fleet, key, offboard if offboard is not None else resolve_offboard_compute(fleet)),
         "lidar": vehicle_has_lidar(vehicle_manifest),
         # Sim physics model (Project AirSim: fast-physics | jsbsim). None =
         # inherit fleet sim.physics / the vehicle default; validated by the
@@ -282,7 +392,8 @@ def vehicle_has_lidar(vehicle_manifest):
 
 def resolve_fleet(fleet, root):
     """Resolve every robot + ground host. Returns the full machine-readable view."""
-    robots = [resolve_robot(fleet, root, key) for key, _ in _robots(fleet)]
+    offboard = resolve_offboard_compute(fleet)
+    robots = [resolve_robot(fleet, root, key, offboard=offboard) for key, _ in _robots(fleet)]
     ground = {}
     for host, cfg in (fleet.get("ground") or {}).items():
         cfg = cfg or {}
@@ -303,6 +414,7 @@ def resolve_fleet(fleet, root):
     return {
         "robots": robots,
         "ground": ground,
+        "offboard_compute": offboard,
         "sim": fleet.get("sim") or {},
         "network": {
             "domain_policy": network.get("domain_policy", "auto"),
@@ -382,6 +494,12 @@ def print_exports(resolved, root):
     print(f"URDF_FILE={resolved['urdf_file']}")
     print(f"VEHICLE={resolved['vehicle']}")
     print(f"CALIBRATION_DIR={cal}")
+    print_offboard_exports(resolved["offboard_env"])
+
+
+def print_offboard_exports(env):
+    for var, url in env.items():
+        print(f"export {var}={shlex.quote(url)}")
 
 
 def print_table(resolved_fleet):
@@ -428,6 +546,8 @@ def main(argv=None):
                       help="dump the fully resolved fleet as JSON")
     mode.add_argument("--table", action="store_true",
                       help="print the resolved robot table (human)")
+    mode.add_argument("--offboard-env", action="store_true",
+                      help="print only endpoint exports for the selected robot")
     args = parser.parse_args(argv)
 
     root = Path(args.project_root) if args.project_root else project_root_of(args.fleet_file)
@@ -465,7 +585,10 @@ def main(argv=None):
             key = resolve_identity(fleet, args.name)
         else:
             parser.error("one of --name/--index/--robot (or a mode flag) is required")
-        print_exports(resolve_robot(fleet, root, key), root)
+        if args.offboard_env:
+            print_offboard_exports(robot_offboard_env(fleet, key, resolve_offboard_compute(fleet)))
+        else:
+            print_exports(resolve_robot(fleet, root, key), root)
         return 0
     except FleetError as exc:
         print(f"Error: {exc}", file=sys.stderr)

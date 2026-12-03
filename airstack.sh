@@ -213,6 +213,11 @@ function print_command_help {
             echo "Anything else (e.g. --build, service names) is passed through to"
             echo "'docker compose up'."
             ;;
+        offboard)
+            echo "Usage: airstack offboard plan --fleet <name-or-path> [--output <new-dir>]"
+            echo "  Show each robot's API URLs and optional Compose worker placement."
+            echo "  --output writes one launcher per compute host. Run it on that host."
+            ;;
         fleet)
             echo "Usage: airstack fleet <subcommand>"
             echo ""

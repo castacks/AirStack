@@ -68,7 +68,8 @@ network: {domain_policy: auto, gossip_domain: 99, gcs_domain: 0}
 ```
 
 Per-robot keys: `vehicle`, `stack`, `unit`, `spawn` (sim-only, `[x, y, z]` m),
-`hosts` (split placement), `physics` (Project AirSim only, see
+`hosts` (split placement), `offboard_endpoints` ([HTTP API assignments](offboard_compute.md)),
+`physics` (Project AirSim only, see
 [Simulation](#simulation)), `overrides` (leaf values only — accepted by the
 schema, launch-time application is future work). `defaults:` keeps
 homogeneous fleets terse. A robot needing different *topology* points at a
