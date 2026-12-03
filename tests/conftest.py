@@ -37,6 +37,12 @@ def pytest_addoption(parser):
                           "= the default dispatch, stacks/full_default. The "
                           "wiring test drift-checks against "
                           "stacks/<name>/wiring.md.")
+    parser.addoption("--physics", default=None,
+                     choices=("fast-physics", "jsbsim"),
+                     help="Project AirSim dynamics model for every robot, "
+                          "same as `airstack up --physics` (sets "
+                          "PROJECT_AIRSIM_PHYSICS). Ignored by other sims. "
+                          "Default: None = the sim's default (fast-physics).")
     parser.addoption("--fleet", default=None,
                      help="Fleet preset under config/fleets/ (RFC #380 §2), "
                           "e.g. sim_three_mixed. Sets FLEET_CONFIG_FILE for "
@@ -160,7 +166,7 @@ def pytest_sessionfinish(session, exitstatus):
             "sim", "num_robots", "stress_iterations", "stable_duration",
             "stable_interval", "gui", "takeoff_velocities",
             "trajectory_types", "waypoints", "waypoint_tolerance",
-            "goal_tolerance", "waypoint_timeout",
+            "goal_tolerance", "waypoint_timeout", "physics",
         ):
             try:
                 campaign_config[key] = session.config.getoption(
@@ -276,6 +282,9 @@ def airstack_env(request):
         # Forces rviz/Qt apps to render offscreen instead of spawning windows.
         env_overrides["QT_QPA_PLATFORM"] = "offscreen"
     env_overrides.update(cfg.get("extra_env", {}))
+    physics = request.config.getoption("--physics")
+    if physics and sim == "projectairsim":
+        env_overrides["PROJECT_AIRSIM_PHYSICS"] = physics
 
     # Stack dispatch (RFC #379 §3): route robot.launch.xml to the stack's
     # entry launch file (unset = the full_default default). Container path —

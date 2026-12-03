@@ -31,6 +31,12 @@ import sys
 from pathlib import Path
 
 PHYSICS_CHOICES = ("fast-physics", "jsbsim")
+# Largest JSBSim integration step. Project AirSim runs JSBSim in substeps of at
+# most jsbsim-dt per clock tick. At the 3 ms tick, quadrotor_x's landing-gear
+# friction (mu = 5) solves unstably: the vehicle chatters at rest (IMU spikes
+# near 50 m/s^2) and PX4 needs ~90 s to align and pass preflight. 1 ms substeps
+# remove the chatter (preflight in ~5 s) at no measurable CPU or RTF cost.
+JSBSIM_MAX_DT_S = 0.001
 DEFAULT_PHYSICS = "fast-physics"
 SCENE_ID = "SceneAirStack"
 HIL_TCP_BASE = 4560
@@ -454,7 +460,7 @@ def build_robot_config(robot, params):
             "jsbsim-aircraft-path": "aircraft",
             "jsbsim-engine-path": "engine",
             "jsbsim-systems-path": "systems",
-            "jsbsim-dt": params["step_ns"] / 1e9,
+            "jsbsim-dt": min(params["step_ns"] / 1e9, JSBSIM_MAX_DT_S),
         })
     else:
         cfg["physics-type"] = "fast-physics"

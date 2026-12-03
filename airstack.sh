@@ -411,6 +411,8 @@ function print_command_help {
             echo "                             the full_default dispatch)"
             echo "  --fleet=NAME               Fleet preset under config/fleets/ (derives the"
             echo "                             robot count, overriding --num-robots)"
+            echo "  --physics=MODEL            Project AirSim dynamics: fast-physics or jsbsim"
+            echo "                             (default: fast-physics; ignored by other sims)"
             echo "  --stress-iterations=N      Up/down cycles per config (default: 1)"
             echo "  --stable-duration=SECS     Seconds test_stable polls for (default: 120)"
             echo "  --stable-interval=SECS     Seconds between polls (default: 10)"
