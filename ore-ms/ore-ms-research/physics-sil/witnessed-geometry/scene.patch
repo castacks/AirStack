@@ -1,0 +1,26 @@
+--- T21/capture.py
++++ T23/capture.py
+@@ -11,0 +12 @@
++from scene_witness import SceneWitness, require_scene
+@@ -98,2 +99,4 @@
+-        events.append(completion_record(event.payload, time.monotonic_ns(),
+-                                        synthetic_data.parse_rendered_simulation_event))
++        record = completion_record(event.payload, time.monotonic_ns(),
++                                   synthetic_data.parse_rendered_simulation_event)
++        record["raw"] = event.payload.get_dict()
++        events.append(record)
+@@ -119,0 +123,5 @@
++        scene_witness = SceneWitness(scene)
++        startup_scene = output / "warmup-scene"
++        startup_scene.mkdir()
++        startup_before = scene_witness.record(stage, startup_scene, "before", 5)
++        require_scene(startup_before)
+@@ -125,0 +134 @@
++        require_scene(startup_before, scene_witness.record(stage, startup_scene, "after", 5))
+@@ -139,0 +149,2 @@
++            scene_before = scene_witness.record(stage, folder, "before", distance)
++            require_scene(scene_before)
+@@ -161,0 +173 @@
++            scene_after = scene_witness.record(stage, folder, "after", distance)
+@@ -168,0 +181 @@
++            require_scene(scene_before, scene_after)

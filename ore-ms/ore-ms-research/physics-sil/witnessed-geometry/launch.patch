@@ -1,0 +1,21 @@
+--- T20/live.sh
++++ T23/live.sh
+@@ -17 +17 @@
+-research=$(realpath "${T20_RESEARCH_ROOT:?set T20_RESEARCH_ROOT to the frozen research directory}")
++research=$(realpath "${T23_RESEARCH_ROOT:?set T23_RESEARCH_ROOT to the frozen research directory}")
+@@ -38,0 +39,9 @@
++physics_sil="$research/physics-sil"
++geometry="$scratch/input/physics-sil/fresh-geometry"
++cp "$physics_sil/render-provenance/product_witness.py" "$geometry/"
++cp "$physics_sil/witnessed-geometry/scene_witness.py" "$geometry/"
++git -C "$geometry" apply --no-index --unidiff-zero -p1 "$physics_sil/render-provenance/candidate.patch"
++git -C "$geometry" apply --no-index --unidiff-zero -p1 "$physics_sil/witnessed-geometry/scene.patch"
++files+=(physics-sil/fresh-geometry/{product_witness,scene_witness}.py)
++(cd "$scratch/input" && sha256sum --strict -c \
++  "$physics_sil/witnessed-geometry/OVERLAY_SHA256SUMS.txt") > "$scratch/run/overlay-pin-check.txt"
+@@ -60 +69 @@
+-cid=$(docker create --pull never --name "ore-ms-t20-$run_id" --network none --ipc private \
++cid=$(docker create --pull never --name "ore-ms-t23-$run_id" --network none --ipc private \
+@@ -102 +111 @@
+-  t20 "${mode#--}" --approval "$approval" --run-id "$run_id" --output /capture-output)
++  t23 "${mode#--}" --approval "$approval" --run-id "$run_id" --output /capture-output)
