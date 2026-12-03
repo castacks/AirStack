@@ -22,6 +22,8 @@ its own notes. -->
 - **Inference Servers.** Assign each robot any combination of
   shared, dedicated, and existing HTTP endpoints. `airstack up --fleet`
   starts enabled inference servers assigned to the local host.
+  For a server image or local model build, configure its host and port in
+  the fleet file. A starter model server is available to try or adapt.
   Use `--inference` on dedicated inference computers.
   See [Inference Servers](../development/inference_servers.md).
 

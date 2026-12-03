@@ -16,6 +16,7 @@ from harness.discovery import repo_path
 pytestmark = pytest.mark.unit
 ROOT = repo_path()
 COMPOSE = "tests/fixtures/inference_servers/compose.yaml"
+STARTER = "config/inference/starter"
 
 
 @pytest.fixture
@@ -193,6 +194,57 @@ def test_fleet_up_and_down_manage_servers_on_this_host(fleet, tmp_path):
         assert f"-f {ROOT / 'docker-compose.yaml'}" not in invocations
 
 
+def test_image_and_build_servers_generate_docker_config(fleet, tmp_path):
+    fleet["inference"] = {
+        "servers": {
+            "one": {"host": "box-a", "image": "example.test/detector:v1", "port": 8200,
+                    "container_port": 8000, "gpu": 0, "command": ["serve", "--model", "test"]},
+            "two": {"host": "box-b", "build": STARTER, "port": 8200, "bind": "127.0.0.1"},
+        },
+        "endpoints": {"shared": {"url": "https://models.example/v1"}},
+    }
+    path = write_fleet(tmp_path, fleet)
+    robots = json.loads(resolve(path, "--json").stdout)["robots"]
+    assert [r["api_env"]["DETECTOR_URL"] for r in robots[:2]] == [
+        "http://box-a:8200", "http://box-b:8200",
+    ]
+    docker = tmp_path / "docker"
+    docker.write_text("#!/bin/bash\ncat\n")
+    docker.chmod(0o755)
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"}
+    command = (ROOT / "airstack.sh", "inference")
+    result = run(*command, "run", "--fleet", path, "--host", "box-a", "--", "config", env=env)
+    service = yaml.safe_load(result.stdout)["services"]["inference"]
+    assert service["image"] == "example.test/detector:v1"
+    assert service["ports"] == [{"target": 8000, "published": "8200"}]
+    assert service["command"] == ["serve", "--model", "test"]
+    assert service["deploy"]["resources"]["reservations"]["devices"] == [
+        {"driver": "nvidia", "capabilities": ["gpu"], "device_ids": ["0"]},
+    ]
+
+    output = tmp_path / "launchers"
+    run(*command, "plan", "--fleet", path, "--output", output)
+    result = run(output / "box-b.sh", "config", env=env)
+    service = yaml.safe_load(result.stdout)["services"]["inference"]
+    assert service["build"] == STARTER
+    assert service["ports"] == [{"target": 8200, "published": "8200", "host_ip": "127.0.0.1"}]
+
+
+def test_implicit_endpoint_can_be_overridden_and_disabled(fleet, tmp_path):
+    fleet["inference"]["servers"]["one"] = {"host": "box-a", "image": "detector:v1", "port": 8200}
+    fleet["inference"]["endpoints"]["one"] = {"server": "one", "url": "https://detector.local/v1"}
+    path = write_fleet(tmp_path, fleet)
+    assert "export DETECTOR_URL=https://detector.local/v1" in resolve(
+        path, "--robot", "robot_1", "--api-env").stdout
+
+    fleet["inference"]["servers"]["one"]["enabled"] = False
+    assert "export DETECTOR_URL=''" in resolve(
+        write_fleet(tmp_path, fleet), "--robot", "robot_1", "--api-env").stdout
+    del fleet["inference"]["endpoints"]["one"]
+    assert "export DETECTOR_URL=''" in resolve(
+        write_fleet(tmp_path, fleet), "--robot", "robot_1", "--api-env").stdout
+
+
 @pytest.mark.parametrize("issue, message", [
     ("duplicate-port", "port 8200 is claimed"),
     ("unknown-endpoint", "references unknown endpoint"),
@@ -201,6 +253,8 @@ def test_fleet_up_and_down_manage_servers_on_this_host(fleet, tmp_path):
     ("invalid-url", "must be an HTTP(S) URL"),
     ("invalid-path", "file path relative to the checkout"),
     ("invalid-flag", "enabled must be true or false"),
+    ("image-port-conflict", "port 8200 is claimed"),
+    ("image-and-build", "set exactly one of image, build, or compose"),
 ])
 def test_invalid_fleet_fails_validation(fleet, tmp_path, issue, message):
     servers = fleet["inference"]["servers"]
@@ -218,8 +272,12 @@ def test_invalid_fleet_fails_validation(fleet, tmp_path, issue, message):
         endpoints["one"]["url"] = "https://user:token@example.com/"
     elif issue == "invalid-path":
         servers["one"]["compose"] = "../compose.yaml"
-    else:
+    elif issue == "invalid-flag":
         servers["one"]["enabled"] = "false"
+    elif issue == "image-port-conflict":
+        servers["two"] = {"host": "box-a", "image": "test:v1", "port": 8200}
+    else:
+        servers["one"] = {"host": "box-a", "image": "test:v1", "build": STARTER, "port": 8200}
     result = resolve(write_fleet(tmp_path, fleet), "--validate", check=False)
     assert result.returncode == 1
     assert message in result.stderr

@@ -51,6 +51,7 @@ import json
 import re
 import shlex
 import sys
+from ipaddress import ip_address
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -210,8 +211,67 @@ def _api_url(url, label):
         raise FleetError(f"{label} must be an HTTP(S) URL without credentials or a fragment") from None
 
 
+def _api_port(port, label):
+    if type(port) is not int or not 1 <= port <= 65535:
+        raise FleetError(f"{label} must be a port from 1 to 65535")
+
+
+def _inference_server(entry, label):
+    common = {"host", "env_file", "enabled"}
+    cfg = _api_mapping(entry, label)
+    _api_name(cfg.get("host"), f"{label} host")
+    if "env_file" in cfg:
+        _api_path(cfg["env_file"], f"{label} env_file")
+    enabled = cfg.get("enabled", True)
+    if not isinstance(enabled, bool):
+        raise FleetError(f"{label} enabled must be true or false")
+    if "compose" in cfg:
+        _api_mapping(cfg, label, common | {"compose", "ports"})
+        _api_path(cfg["compose"], f"{label} compose")
+        ports = _api_mapping(cfg.get("ports", {}), f"{label} ports")
+        for var, port in ports.items():
+            if not isinstance(var, str) or not _PORT_VAR.fullmatch(var):
+                raise FleetError(f"{label} port keys must be uppercase variables ending in _PORT")
+            _api_port(port, f"{label} {var}")
+        return {**cfg, "enabled": enabled, "ports": ports}
+
+    _api_mapping(cfg, label, common | {
+        "image", "build", "port", "container_port", "bind", "command", "environment", "gpu",
+    })
+    if ("image" in cfg) == ("build" in cfg):
+        raise FleetError(f"{label} must set exactly one of image, build, or compose")
+    if "image" in cfg:
+        image = cfg["image"]
+        if not isinstance(image, str) or not image or any(ch.isspace() for ch in image):
+            raise FleetError(f"{label} image must be a Docker image reference")
+    else:
+        _api_path(cfg["build"], f"{label} build")
+    port = cfg.get("port")
+    container_port = cfg.get("container_port", port)
+    _api_port(port, f"{label} port")
+    _api_port(container_port, f"{label} container_port")
+    if "bind" in cfg:
+        try:
+            if not isinstance(cfg["bind"], str):
+                raise ValueError
+            ip_address(cfg["bind"])
+        except ValueError:
+            raise FleetError(f"{label} bind must be a host IP address") from None
+    if "command" in cfg and (not isinstance(cfg["command"], list)
+                             or not all(isinstance(arg, str) for arg in cfg["command"])):
+        raise FleetError(f"{label} command must be a list of strings")
+    if "environment" in cfg:
+        environment = _api_mapping(cfg["environment"], f"{label} environment")
+        if any(not isinstance(k, str) or not isinstance(v, str) for k, v in environment.items()):
+            raise FleetError(f"{label} environment must map strings to strings")
+    if "gpu" in cfg and cfg["gpu"] != "all" and (
+            type(cfg["gpu"]) is not int or cfg["gpu"] < 0):
+        raise FleetError(f"{label} gpu must be a nonnegative device index or 'all'")
+    return {**cfg, "enabled": enabled, "container_port": container_port}
+
+
 def resolve_inference(fleet):
-    """Validate the fleet's HTTP endpoints and standalone Compose servers."""
+    """Validate inference servers and resolve API URLs for the fleet."""
     section = _api_mapping(fleet.get("inference", {}), "inference",
                                 {"servers", "endpoints"})
     servers = {}
@@ -219,43 +279,36 @@ def resolve_inference(fleet):
     for name, entry in _api_mapping(section.get("servers", {}), "servers").items():
         _api_name(name, "server name")
         label = f"inference server '{name}'"
-        cfg = _api_mapping(entry, label, {"host", "compose", "env_file", "enabled", "ports"})
-        host = cfg.get("host")
-        _api_name(host, f"{label} host")
-        _api_path(cfg.get("compose"), f"{label} compose")
-        if "env_file" in cfg:
-            _api_path(cfg["env_file"], f"{label} env_file")
-        enabled = cfg.get("enabled", True)
-        if not isinstance(enabled, bool):
-            raise FleetError(f"{label} enabled must be true or false")
-        ports = _api_mapping(cfg.get("ports", {}), f"{label} ports")
-        for var, port in ports.items():
-            if not isinstance(var, str) or not _PORT_VAR.fullmatch(var):
-                raise FleetError(f"{label} port keys must be uppercase variables ending in _PORT")
-            if type(port) is not int or not 1 <= port <= 65535:
-                raise FleetError(f"{label} {var} must be a port from 1 to 65535")
-            if enabled:
+        cfg = _inference_server(entry, label)
+        servers[name] = cfg
+        if cfg["enabled"]:
+            host = cfg["host"]
+            ports = cfg["ports"] if "compose" in cfg else {"port": cfg["port"]}
+            for var, port in ports.items():
                 if (host, port) in host_ports:
                     raise FleetError(f"inference server host '{host}' port {port} is claimed by "
                                      f"{host_ports[host, port]} and {name}.{var}")
                 host_ports[host, port] = f"{name}.{var}"
-        servers[name] = {**cfg, "enabled": enabled, "ports": ports}
-
-    endpoints = {}
+    default_urls = {
+        name: f"http://{server['host']}:{server['port']}"
+        for name, server in servers.items() if "port" in server
+    }
+    endpoints = {
+        name: url if servers[name]["enabled"] else "" for name, url in default_urls.items()
+    }
     for name, entry in _api_mapping(section.get("endpoints", {}), "endpoints").items():
         _api_name(name, "endpoint name")
         label = f"API endpoint '{name}'"
         cfg = _api_mapping(entry, label, {"url", "server"})
-        url = cfg.get("url")
-        _api_url(url, label)
+        server = None
         if "server" in cfg:
             server = cfg["server"]
             _api_name(server, f"{label} server")
             if server not in servers:
                 raise FleetError(f"{label} references unknown server '{server}'")
-            if not servers[server]["enabled"]:
-                url = ""
-        endpoints[name] = url
+        url = cfg.get("url", default_urls.get(server))
+        _api_url(url, label)
+        endpoints[name] = "" if server is not None and not servers[server]["enabled"] else url
     return {"servers": servers, "endpoints": endpoints}
 
 
