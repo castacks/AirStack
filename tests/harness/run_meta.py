@@ -42,6 +42,7 @@ CAMPAIGN_OPTION_KEYS = (
     "waypoint_tolerance",
     "goal_tolerance",
     "waypoint_timeout",
+    "physics",
 )
 
 

@@ -125,8 +125,8 @@ Because Project AirSim's own control link is parked on an unused port, its param
 | | `fast-physics` (default) | `jsbsim` |
 |---|---|---|
 | Model | Project AirSim's rigid-body quad: point-mass rotors, box drag | Auterion's `quadrotor_x` JSBSim flight-dynamics model |
-| Status | Validated: liveliness, sensors, takeoff/hover/land, fixed trajectories, MIGHTY waypoint flight, two robots | **Experimental:** the scene loads and sensors stream, but PX4's EKF does not complete tilt alignment at rest (IMU contact jitter) |
-| Use for | All AirStack testing | Investigating flight-dynamics fidelity |
+| Status | Validated: liveliness, sensors, takeoff/hover/land, fixed trajectories, MIGHTY waypoint flight, two robots | Validated: liveliness, takeoff/hover/land (0.5–2 m/s), one robot |
+| Use for | All AirStack testing | Flight-dynamics fidelity: JSBSim's aerodynamics, propulsion and landing gear |
 
 Selection, first match wins:
 
@@ -147,6 +147,10 @@ sim:
 ```
 
 Both variants carry identical sensors and PX4 settings; only the dynamics differ. The choice per robot is printed in the container log (`generate_scene: robot_1: physics=...`).
+
+JSBSim integrates in 1 ms substeps, three per 3 ms simulator tick. At the tick itself, `quadrotor_x`'s landing-gear friction solves unstably: the vehicle chatters on the ground (IMU spikes near 50 m/s²) and PX4 takes about 90 s to pass preflight. With 1 ms substeps it is at rest and ready in seconds, at no measurable CPU or real-time-factor cost.
+
+The system tests take the same choice: `airstack test ... --sim projectairsim --physics jsbsim`.
 
 ## Spawn origins
 

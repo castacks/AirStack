@@ -33,8 +33,9 @@ its own notes. -->
   (`sensors/ouster/point_cloud_raw`). Unlike Microsoft AirSim (legacy), the
   default MIGHTY stack therefore runs on it, and cameras render headless. New
   flag `--physics fast-physics|jsbsim`, per robot via fleet
-  `robots.<name>.physics` / `sim.physics` (JSBSim is experimental: PX4's EKF
-  does not yet complete tilt alignment). Validated with liveliness, sensors,
+  `robots.<name>.physics` / `sim.physics`, and `airstack test --physics`.
+  JSBSim integrates in 1 ms substeps (at the 3 ms simulator tick its landing
+  gear chattered and PX4 needed ~90 s to pass preflight). Validated with liveliness, sensors,
   takeoff/hover/land (0.5–2 m/s), fixed trajectories, MIGHTY waypoint flight,
   and two robots. `PROJECT_AIRSIM_LUMEN` toggles Lumen GI and reflections
   per camera in environments packaged with the plugin from Project AirSim
