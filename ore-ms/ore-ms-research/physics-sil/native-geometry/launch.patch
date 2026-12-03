@@ -1,0 +1,39 @@
+--- T19/live.sh
++++ T20/live.sh
+@@ -2 +2 @@
+-# --preflight is offline. --smoke requires separate non-acquisition authorization.
++# --preflight is offline. --acquire requires separate native acquisition authorization.
+@@ -6,2 +6,2 @@
+-  --preflight|--smoke) shift ;;
+-  *) echo "Select --preflight or --smoke explicitly" >&2; exit 2 ;;
++  --preflight|--acquire) shift ;;
++  *) echo "Select --preflight or --acquire explicitly" >&2; exit 2 ;;
+@@ -10 +10 @@
+-  echo "Usage: live.sh (--preflight|--smoke) APPROVAL_ID RUN_ID GPU_UUID NEW_SCRATCH_DIRECTORY" >&2
++  echo "Usage: live.sh (--preflight|--acquire) APPROVAL_ID RUN_ID GPU_UUID NEW_SCRATCH_DIRECTORY" >&2
+@@ -17 +17 @@
+-research=$(realpath "${T19_RESEARCH_ROOT:?set T19_RESEARCH_ROOT to the frozen research directory}")
++research=$(realpath "${T20_RESEARCH_ROOT:?set T20_RESEARCH_ROOT to the frozen research directory}")
+@@ -31 +31,2 @@
+-       physics-sil/kit-bootstrap/bootstrap.py physics-sil/kit-evidence/finalize.py)
++       physics-sil/kit-bootstrap/bootstrap.py physics-sil/kit-evidence/finalize.py
++       physics-sil/native-geometry/acquire.py)
+@@ -59 +60 @@
+-cid=$(docker create --pull never --name "ore-ms-t19-$run_id" --network none --ipc private \
++cid=$(docker create --pull never --name "ore-ms-t20-$run_id" --network none --ipc private \
+@@ -94,0 +96,4 @@
++    if [[ $1 == acquire ]]; then
++      shift
++      exec /isaac-sim/python.sh /capture-input/physics-sil/native-geometry/acquire.py "$@"
++    fi
+@@ -97 +102 @@
+-  t19 "${mode#--}" --approval "$approval" --run-id "$run_id" --output /capture-output)
++  t20 "${mode#--}" --approval "$approval" --run-id "$run_id" --output /capture-output)
+@@ -116 +121,6 @@
+-python3 "$research/physics-sil/kit-evidence/finalize.py" "${mode#--}" \
++if [[ $mode == --acquire ]]; then
++  verifier=("$research/physics-sil/native-geometry/acquire.py")
++else
++  verifier=("$research/physics-sil/kit-evidence/finalize.py" preflight)
++fi
++python3 "${verifier[@]}" \
