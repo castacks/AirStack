@@ -3407,6 +3407,47 @@
         "ore-ms-research/physics-sil/turb-smoke-qualification/README.md"
       ],
       "updated": "2026-12-03"
+    },
+    {
+      "id": "cassiani-les-plume",
+      "title": "The dynamics of concentration fluctuations within passive scalar plumes in a turbulent neutral boundary layer",
+      "venue_or_version": "Journal of Fluid Mechanics 1001, A18 (2024)",
+      "url": "https://doi.org/10.1017/jfm.2024.861",
+      "data": "https://doi.org/10.11582/2024.00142",
+      "inspection": "Read methods §2, reported downwind spectral trends and Appendix C. Qualified original PALM NetCDF ranges and a full ancillary profile. No PALM code or simulation execution.",
+      "local_status": "Selected for a bounded structural discrepancy study. No absolute scalar calibration or optical equivalence.",
+      "reading_history": [
+        {
+          "date": "2026-12-03",
+          "source_note": "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
+          "inspection": "Read methods §2, reported downwind spectral trends and Appendix C. Qualified original PALM NetCDF ranges and a full ancillary profile. No PALM code or simulation execution."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/passive-scalar-qualification/README.md"
+      ],
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "hinsen-red-vapor",
+      "title": "High-Resolution Wind Tunnel Dataset of Gas Sensor Responses to Vapor Plumes in Scale Model Landscapes",
+      "venue_or_version": "Scientific Data (2026)",
+      "url": "https://doi.org/10.1038/s41597-026-06927-8",
+      "data": "https://doi.org/10.5281/zenodo.18299926",
+      "code": "https://github.com/DLR-KN/red-vapor/tree/a267df617df665a7d7bcb9c28c942a2ece0a751c",
+      "inspection": "Reviewed author sensor response and original CSV header specification, checked pinned preprocessing and voxel averaging, and inspected a CRC-verified raw fixed monitor and run metadata. Author code was not executed.",
+      "local_status": "Accessible secondary candidate. Dynamic sensor response and moving-raster timing limit spatial and temporal comparison.",
+      "reading_history": [
+        {
+          "date": "2026-12-03",
+          "source_note": "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
+          "inspection": "Reviewed author sensor response and original CSV header specification, checked pinned preprocessing and voxel averaging, and inspected a CRC-verified raw fixed monitor and run metadata. Author code was not executed."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/passive-scalar-qualification/README.md"
+      ],
+      "updated": "2026-12-03"
     }
   ]
 }
