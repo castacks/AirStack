@@ -12,8 +12,19 @@ function cmd_dev_test {
     # Grant X access so sim containers spawned by tests in GUI mode
     # (`pytest --gui`) can reach the host's X server. No-op otherwise.
     xhost + || log_warn "xhost failed (is DISPLAY set? xhost installed?)"
+    # Writable mounts (see tests/docker/docker-compose.yaml). Create them as the
+    # host user so Docker doesn't create them root-owned.
+    local writable=("$PROJECT_ROOT/tests/results" "$PROJECT_ROOT/.airstack/generated")
+    mkdir -p "${writable[@]}"
     docker compose --env-file "$env_file" -f "$compose_file" build --quiet
-    docker compose --env-file "$env_file" -f "$compose_file" run --rm test pytest "$@"
+    local rc=0
+    docker compose --env-file "$env_file" -f "$compose_file" run --rm test pytest "$@" || rc=$?
+    # The runner is root: hand what it wrote back to the host user, or a later
+    # host-side `airstack fleet generate` can't overwrite it.
+    docker compose --env-file "$env_file" -f "$compose_file" run --rm --no-deps \
+        --entrypoint chown test -R "$(id -u):$(id -g)" "${writable[@]}" >/dev/null 2>&1 || \
+        log_warn "could not restore ownership of ${writable[*]#$PROJECT_ROOT/}"
+    return "$rc"
 }
 
 # Function to build documentation

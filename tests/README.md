@@ -171,8 +171,9 @@ environment variables.
 ### `airstack test` (primary interface)
 
 `airstack test` is the standard way to run tests. It builds the containerized
-test runner from `tests/docker/`, mounts the repo read-only, and forwards all
-arguments directly to pytest. No local Python environment needed.
+test runner from `tests/docker/`, mounts the repo read-only (except
+`tests/results/` and `.airstack/generated/`, which tests write to, as on CI),
+and forwards all arguments directly to pytest. No local Python environment needed.
 
 ```bash
 # From the repo root (AirStack must be set up: airstack setup):
