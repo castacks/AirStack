@@ -5968,6 +5968,13 @@ its own notes. -->
 <li>The C++ client is compiled from a pinned, SHA-verified sparse clone; no
     Project AirSim source enters the repository.</li>
 <li>
+<p><strong>Fix: <code>airstack test -m unit</code> failed a fleet test locally.</strong> The
+  containerized test runner mounted the repo read-only, so
+  <code>airstack fleet generate</code> could not write <code>.airstack/generated/</code>. That
+  directory is now writable, as it is on CI, and files the runner writes
+  there and in <code>tests/results/</code> are handed back to the host user afterwards.</p>
+</li>
+<li>
 <p><strong>Fix: PX4 SITL image builds.</strong> PX4's <code>Tools/setup/ubuntu.sh</code> pulls the
   newest pandas, which needs numpy ≥ 2 and cannot replace the Debian numpy
   1.26 that ROS Jazzy is built against. The ms-airsim and project-airsim

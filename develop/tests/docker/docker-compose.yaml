@@ -10,6 +10,10 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${AIRSTACK_PATH}:${AIRSTACK_PATH}:ro
       - ${AIRSTACK_PATH}/tests/results:${AIRSTACK_PATH}/tests/results
+      # Writable like CI's host checkout: `airstack fleet generate` / `airstack up`
+      # write fleet compose and DDS-router configs here, and robot containers
+      # bind-mount it from the host, so writes must land on the host path.
+      - ${AIRSTACK_PATH}/.airstack/generated:${AIRSTACK_PATH}/.airstack/generated
     environment:
       - AIRSTACK_ROOT=${AIRSTACK_PATH}
       - DISPLAY=${DISPLAY:-}

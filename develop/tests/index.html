@@ -6222,8 +6222,9 @@ environment variables.</p>
 <h2 id="running-tests">Running Tests<a class="headerlink" href="#running-tests" title="Permanent link">&para;</a></h2>
 <h3 id="airstack-test-primary-interface"><code>airstack test</code> (primary interface)<a class="headerlink" href="#airstack-test-primary-interface" title="Permanent link">&para;</a></h3>
 <p><code>airstack test</code> is the standard way to run tests. It builds the containerized
-test runner from <code>tests/docker/</code>, mounts the repo read-only, and forwards all
-arguments directly to pytest. No local Python environment needed.</p>
+test runner from <code>tests/docker/</code>, mounts the repo read-only (except
+<code>tests/results/</code> and <code>.airstack/generated/</code>, which tests write to, as on CI),
+and forwards all arguments directly to pytest. No local Python environment needed.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># From the repo root (AirStack must be set up: airstack setup):</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Unit tests only — no GPU, no full Docker stack (numpy-only + pure Python)</span>
