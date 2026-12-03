@@ -189,7 +189,7 @@ function print_command_help {
             echo "                      split-stack DDS-router configs. Mutually exclusive with"
             echo "                      --robots. See docs/development/fleets.md."
             echo "                      Starts any inference servers assigned to this host."
-            echo "  --inference-only    With --fleet, start only this host's inference servers."
+            echo "  --inference         With --fleet, start only this host's inference servers."
             echo "  --scene NAME        Select the simulation scene by shortname (simulation/scenes.yaml):"
             echo "                      maps NAME to the selected simulator's scene reference and"
             echo "                      exports it (Isaac: ISAAC_SIM_SCENE [+ ISAAC_SIM_STAGE_SCALE] —"
@@ -216,9 +216,9 @@ function print_command_help {
             echo "'docker compose up'."
             ;;
         down)
-            echo "Usage: airstack down [service_name] [--fleet <name-or-path>] [--inference-only]"
+            echo "Usage: airstack down [service_name] [--fleet <name-or-path>] [--inference]"
             echo "  --fleet stops that fleet's inference servers assigned to this host."
-            echo "  --inference-only stops those servers alone."
+            echo "  --inference stops those servers alone."
             ;;
         inference)
             echo "Usage:"
@@ -1196,7 +1196,7 @@ function parse_launch_intent {
                 fi
                 ;;
             --fleet=*)      AIRSTACK_INTENT_FLEET="${a#--fleet=}";;
-            --inference-only) AIRSTACK_INFERENCE_ONLY="1";;
+            --inference) AIRSTACK_INFERENCE_ONLY="1";;
             --scene)        i=$((i+1)); AIRSTACK_INTENT_SCENE="${args[$i]:-}";;
             --scene=*)      AIRSTACK_INTENT_SCENE="${a#--scene=}";;
             --physics)      i=$((i+1)); AIRSTACK_INTENT_PHYSICS="${args[$i]:-}";;
@@ -1925,7 +1925,7 @@ function cmd_up {
     if [[ "$AIRSTACK_INFERENCE_ONLY" == "1" ]]; then
         local fleet_ref="${AIRSTACK_INTENT_FLEET:-$(resolve_launch_var FLEET_CONFIG_FILE "${rest_args[@]}")}"
         if [[ -z "$fleet_ref" ]]; then
-            log_error "--inference-only requires --fleet NAME or FLEET_CONFIG_FILE."
+            log_error "--inference requires --fleet NAME or FLEET_CONFIG_FILE."
             return 1
         fi
         [[ "$AIRSTACK_DRY_RUN" == "1" ]] || check_docker
@@ -2197,7 +2197,7 @@ function cmd_down {
                 fi
                 fleet_ref="$2"; shift ;;
             --fleet=*) fleet_ref="${1#--fleet=}" ;;
-            --inference-only) inference_only=1 ;;
+            --inference) inference_only=1 ;;
             *) services+=("$1") ;;
         esac
         shift
@@ -2206,7 +2206,7 @@ function cmd_down {
         fleet_ref="$(resolve_launch_var FLEET_CONFIG_FILE)"
     fi
     if [[ "$inference_only" == "1" && -z "$fleet_ref" ]]; then
-        log_error "--inference-only requires --fleet NAME or FLEET_CONFIG_FILE."
+        log_error "--inference requires --fleet NAME or FLEET_CONFIG_FILE."
         return 1
     fi
     check_docker
@@ -2615,8 +2615,8 @@ function register_builtin_commands {
     COMMAND_HELP["install"]="Install dependencies (Docker Engine, NVIDIA Container Toolkit)"
     COMMAND_HELP["setup"]="Configure AirStack settings and add to shell profile"
     COMMAND_HELP["images"]="Manage Docker Compose service images: list (default)|build|push|pull|delete|rm (see 'airstack help images')"
-    COMMAND_HELP["up"]="Start services [--sim isaac|airsim|projectairsim|simple] [--physics fast-physics|jsbsim] [--robots N] [--stack NAME] [--fleet NAME] [--inference-only] [--headless] [--play|--no-play] [--no-autolaunch] [--wait] [--dry-run] [--config-only]"
-    COMMAND_HELP["down"]="Stop services [--fleet NAME] [--inference-only]"
+    COMMAND_HELP["up"]="Start services [--sim isaac|airsim|projectairsim|simple] [--physics fast-physics|jsbsim] [--robots N] [--stack NAME] [--fleet NAME] [--inference] [--headless] [--play|--no-play] [--no-autolaunch] [--wait] [--dry-run] [--config-only]"
+    COMMAND_HELP["down"]="Stop services [--fleet NAME] [--inference]"
     COMMAND_HELP["clean"]="Remove all ROS 2 build artifacts (build/, install/, log/)"
     COMMAND_HELP["connect"]="Connect to a running container (supports partial name matching)"
     COMMAND_HELP["status"]="Show status of all containers"

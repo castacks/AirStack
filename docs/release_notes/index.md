@@ -22,7 +22,7 @@ its own notes. -->
 - **Inference Servers.** Assign each robot any combination of
   shared, dedicated, and existing HTTP endpoints. `airstack up --fleet`
   starts enabled inference servers assigned to the local host.
-  Use `--inference-only` on dedicated inference computers.
+  Use `--inference` on dedicated inference computers.
   See [Inference Servers](../development/inference_servers.md).
 
 - **Project AirSim simulator backend (`airstack up --sim projectairsim`).**

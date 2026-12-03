@@ -1,89 +1,43 @@
 # Inference Servers
 
-Run inference on a computer with the CPU, GPU, or memory it needs, or have
-robots call an API that's already running. Each robot can use several named
-endpoints. Robots can share a server, have dedicated servers, or mix both.
-Inference server deployment is opt-in.
+An inference server exposes a model through an HTTP API. AirStack can start
+the server on a computer in your fleet and give each robot the URL it should
+call. You can run a detector on the drone, have several drones share a GPU
+server on the ground, or point a client at an existing API. A fleet can mix
+these setups.
 
-## How it fits with onboard and offboard profiles
+## Setup
 
-AirStack's `offboard` Compose profile starts the ground station and
-`robot-offboard`, which runs the offboard ROS stack entry once per robot.
-`desktop_split` runs the onboard and offboard ROS services on the same
-desktop. [Split fleet placement](fleets.md#split-placement-hosts) assigns
-individual ROS stack entries to ground hosts through `hosts:`.
+### Choose where the server runs
 
-An inference server can serve several drones, and a dedicated computer can run
-it with Docker Compose alone. A client can run in a full onboard stack or
-in either half of a split stack. Both halves get the URLs for their robot
-identity, so the client uses the same fleet assignment wherever it runs.
-When a ground station also hosts a model, run its ROS services using the
-usual profile and include the inference server in the fleet's host assignments.
+Add servers and endpoints to your [fleet file](fleets.md). For a server
+AirStack should start, set `host` to the short hostname of the computer
+that runs it. The hostname is independent of where the ROS client runs.
 
-## Start the fleet
+| Where the model runs | What to configure |
+| --- | --- |
+| On the drone | Set `host` to the drone computer's hostname. If each drone has its own server, give each server its own host and URL. |
+| On a separate computer | Set `host` to that computer's hostname. Any robot can use the same endpoint to share the server. |
+| At an existing API | Set the endpoint's `url`. Omit the `server` reference because the API is already running. |
 
-Set each inference server's `host` in the fleet file to the short hostname
-of the computer that should run it. Bring up the fleet as usual.
+If the host uses a different label in your fleet file, set
+`AIRSTACK_INFERENCE_HOST` to that label on the machine running AirStack.
+Use URLs that are reachable from the **container that calls the API**.
+A LAN IP address or DNS name and the server's published port work for
+clients on other machines.
 
-```bash
-airstack up --fleet field_search
-```
+### Configure the server and endpoint
 
-AirStack starts the enabled inference servers assigned to this computer
-before starting the robot and simulator services. When a server defines a
-Docker health check, AirStack waits for it to pass. Each robot gets the
-endpoint URLs assigned to it in the fleet. For a dedicated inference computer,
-run the same fleet file there and start just its servers.
+This example uses `my_fleet`, as in [Your First Fleet](../getting_started/first_fleet.md).
+`--fleet my_fleet` reads `config/fleets/my_fleet.yaml`. Substitute the name of
+your fleet file, without the `.yaml` extension.
 
-```bash
-# On a dedicated inference computer
-airstack up --fleet field_search --inference-only
-airstack down --fleet field_search --inference-only
-```
-
-Start servers on any dedicated computers before starting the fleet's ROS
-clients. By default AirStack matches the machine's short hostname. Set
-`AIRSTACK_INFERENCE_HOST` when the fleet uses a different label for that
-machine. Use `airstack down --fleet field_search` to stop the fleet and that
-computer's inference servers together.
-
-## How a ROS topic reaches an inference server
-
-The ROS node that needs inference subscribes to the input topics and acts as
-the HTTP client. It selects the messages it needs and encodes their data in
-the format the API expects. The response goes back to that node, which can
-publish a ROS result or consume the result directly.
-
-```mermaid
-flowchart LR
-    camera["ROS camera topic"] --> client["ROS subscriber and HTTP client"]
-    client -->|"HTTP request with image data"| server["Inference server"]
-    server -->|"HTTP inference result"| client
-    client --> result["ROS result topic or planner"]
-```
-
-For example, the disaster-dataset detector client gets an image from the
-planner's ROS input and sends a base64 encoded PNG in JSON to `POST /detect`.
-The server decodes the image and returns boxes and masks. The detector
-receives image bytes through HTTP and needs no ROS connection. If your model
-also needs data from depth, camera calibration, or odometry topics, have the
-client subscribe to those topics and include the required fields, timestamps,
-and frame IDs in the request. The client and server own the request schema.
-
-The client can run onboard, or in an offboard ROS stack that already receives
-the required topics. If those topics cross a split stack boundary, configure
-that stack's ROS bridge to carry them. The fleet supplies the API URL
-and can deploy the server. The subscriber and request encoding are part of
-your ROS node or a dedicated adapter.
-
-## Configure a fleet
-
-Add `inference` and per-robot `api_endpoints` in your
-[fleet file](fleets.md). This example shares one detector on the computer
-named `compute-1` and one VLM that is already running elsewhere.
+Both robots in this example share a detector on `compute-1` and a VLM at
+an existing API. To run the detector on a drone, change the detector's
+`host` and endpoint URL to that drone computer.
 
 ```yaml
-# config/fleets/field_search.yaml
+# config/fleets/my_fleet.yaml
 defaults:
   vehicle: quad_default
   stack: stacks/full_default
@@ -105,36 +59,9 @@ inference:
     shared_vlm: {url: "https://models.example.org/v1"}
 ```
 
-Each URL must use an address and port reachable **from the robot or ROS stack
-container that calls it**. Use the server's LAN address or reachable DNS name
-and the published port. Include a base path if the client expects one.
-
-| Layout | Configuration |
-| --- | --- |
-| One server for the whole fleet | Give every robot the same endpoint name. Declare its server once, or supply only a URL for an existing server. |
-| One compute computer per drone | Reuse the same Compose file and port. Give each server its own host and endpoint URL. |
-| Several servers on one computer | Use the same host label and give each server a distinct published port. Update the endpoint URLs to match. |
-| Several APIs from one server | Declare each published port and let multiple endpoints reference the server. |
-
-## Define the API
-
-Use whichever HTTP API your client and server agree on. The fleet sets the
-base URL. The server code defines routes, request bodies and responses, and
-the ROS client implements that contract. With a hosted API, use the provider's
-contract and configure its key in the client environment or secret store.
-
-For example, the disaster-dataset detector uses a custom `POST /detect`
-request with a base64 image and detection settings in JSON. A separate VLM
-client can send OpenAI-style requests to `/chat/completions`. Other clients
-can use their own routes, input encodings, and responses. An endpoint with
-only a `url` assigns an API that is already running. It creates no container.
-
-## Bring your own server
-
-The server's `compose` file tells Docker what to run. It specifies the serving
-image, model weights, GPU settings, and any supporting containers. Let Compose
-name the containers so multiple copies can run on one computer. For a detector
-that runs in one container, a template in your checkout could look like this.
+For a server you deploy yourself, its `compose` file tells Docker which image
+to run and how to supply weights, GPU access, and ports. Here's a minimal
+example for an image that listens on port 8200 inside the container.
 
 ```yaml
 # config/inference/detector/compose.yaml
@@ -145,53 +72,70 @@ services:
       - "${INFERENCE_BIND_IP:?Set the host field-network IP}:${INFERENCE_PORT:?}:8200"
 ```
 
-The image in this example has an entrypoint that listens on port 8200
-inside the container. Adapt that entrypoint, image, mounts, and GPU settings
-to your server. For the disaster-dataset detector, use the image and weights
-needed by `search_baselines.detector_server`. The planner uses `DETECTOR_URL`
-as its base URL and calls `/detect` and `/health` on it. Its VLM and ITM
-clients can likewise consume `VLM_URL` and `ITM_URL`. A ROS-based mapper
-that subscribes to topics belongs with the ROS stack or its module.
+Set `DETECTOR_IMAGE` and `INFERENCE_BIND_IP` on the host that runs the
+server. You can put them in a local file and reference it with
+`env_file: config/local/detector.env` in the server entry. Paths are relative
+to the AirStack checkout. When several servers run on one computer, give
+each a different published port and set the endpoint URL to match.
 
-Server paths are relative to the deployment checkout. You can add
-`env_file: config/local/detector.env` to a server to pass a host-local
-Compose interpolation file explicitly. The server uses this file in place
-of the AirStack checkout's `.env`. It can set its own `COMPOSE_PROFILES`
-for services defined in the server's Compose file. Supply values like
-`DETECTOR_IMAGE` and `INFERENCE_BIND_IP` in that file or in the host shell.
-The server's `ports` entries set the corresponding `*_PORT` variables when the launcher
-calls Compose. Use those variables in your Compose port mappings to let the
-planner catch duplicate declared ports on a host. Keep credentials in the
-client's secret store or host-local Compose secrets.
+### Call the API from a ROS node
 
-## Inspect or manage a single server
+Put the client where the inference result is used. The fleet makes each
+robot's API URLs available as environment variables to its ROS stack. Have
+the client read the variable or pass it to the node as a launch parameter.
+
+- **Onboard:** If a node on the drone uses the detections, have that node call
+  `DETECTOR_URL` directly. The server can run on the drone or on the ground.
+- **Offboard:** If a node in the offboard ROS stack uses the detections,
+  have that node call `DETECTOR_URL`. Bridge the topics it needs from the
+  drone if the node doesn't already receive them.
+
+The client subscribes to the ROS topics it needs, encodes the data for the
+HTTP request, and consumes or publishes the response. The fleet supplies
+the URL. Your client and server define the route, input, and response.
+
+For example, the disaster-dataset detector client takes an image from the
+planner, sends it as a base64-encoded PNG in JSON to `POST /detect`, and
+receives boxes and masks. A VLM client can call `/chat/completions` instead.
+For hosted APIs, keep API keys in the client environment or secret store.
+
+### Start and stop
+
+Start the fleet with your usual hardware or simulator settings. AirStack
+starts enabled inference servers assigned to the current host before moving
+on to robot services. If a server has a Docker health check, AirStack waits
+for it to pass.
 
 ```bash
-airstack inference plan --fleet field_search
-airstack inference run --fleet field_search --host compute-1 --server detector -- ps
+airstack up --fleet my_fleet
+airstack down --fleet my_fleet
 ```
 
-The plan prints placements and endpoint assignments. Run the second command
-on `compute-1`. You can substitute `logs --tail 50` or `down` for `ps`.
-For computers with Docker Compose alone, the optional
-`airstack inference plan --fleet field_search --output <new-dir>` command
-exports host launchers. Run each launcher from a directory containing its
-Compose file and dependencies at the relative paths specified in the fleet.
+On a dedicated inference computer, use `--inference` to target just that
+host's inference servers. Run the `up` command there before starting the
+ROS clients that call those servers.
 
-Launch the robot stack with `airstack up --fleet field_search` and your usual
-hardware or simulation options. The robot's AirStack shell exports each
-configured `*_URL` for that robot, including for a split stack tenant. Have the
-client read the corresponding variable or pass it to a ROS parameter from your
-stack. The clients still decide how to handle request timeouts and unavailable
-services.
+```bash
+airstack up --fleet my_fleet --inference
+airstack down --fleet my_fleet --inference
+```
 
-To disable a managed server, set `enabled: false` and stop the existing
-instance using the single-server command with `down`. Restart the affected
-stack clients to apply the new URLs. A binding to a disabled server exports
-an empty string. An unmapped variable is left alone.
+## Inspect a server
 
-If a client cannot connect, check the exact URL in its AirStack shell, then
-probe it from that same container. For the detector example, check
-`curl --fail --max-time 5 "$DETECTOR_URL/health"` before sending a frame.
-Check the server's logs for model loading errors, and check the host port and
-field-network firewall if the container is up but unreachable.
+Use `airstack inference plan --fleet my_fleet` to see the server placements
+and robot URLs. To check a single server, run this on its host. You can
+substitute `logs --tail 50` or `down` for `ps`.
+
+```bash
+airstack inference run --fleet my_fleet --host compute-1 --server detector -- ps
+```
+
+For a computer with Docker Compose alone, `airstack inference plan --fleet my_fleet --output <new-dir>`
+exports host launchers. Run each launcher from a directory with the Compose
+file and its dependencies at the paths specified in the fleet.
+
+To disable a managed server, set `enabled: false` and stop it. Restart the
+affected clients so they pick up the new endpoint settings. A binding to
+a disabled server exports an empty URL. If a client can't connect, try
+`curl --fail --max-time 5 "$DETECTOR_URL/health"` from the client container.
+Check the server logs and published port if the endpoint doesn't respond.

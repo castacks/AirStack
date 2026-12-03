@@ -187,7 +187,7 @@ def test_fleet_up_and_down_manage_servers_on_this_host(fleet, tmp_path):
 
     for action in ("up", "down"):
         trace.write_text("")
-        run(base, action, "--fleet", path, "--inference-only", env=env)
+        run(base, action, "--fleet", path, "--inference", env=env)
         invocations = trace.read_text()
         assert "--project-name airstack-offboard-mixed-offboard--one" in invocations
         assert f"-f {ROOT / 'docker-compose.yaml'}" not in invocations
