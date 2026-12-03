@@ -29,6 +29,11 @@ its own notes. -->
   Jazzy is built against, so every cold build stopped with "Cannot uninstall
   numpy". The step now runs with a `numpy<2` pip constraint (develop's
   ms-airsim image already had it).
+- **ms-airsim: `scipy` imports again.** The AirSim client install
+  (`--ignore-installed numpy`) put numpy 2 in `/usr/local`, shadowing the
+  Debian numpy 1.26 that scipy and cv_bridge are built against, so
+  `import scipy.spatial` failed with "numpy.dtype size changed". It now
+  runs under the same constraint and installs numpy 1.26.4.
 
 ## 0.20.11 — 2026-12-02
 
