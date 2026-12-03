@@ -285,8 +285,11 @@ Manual dispatch accepts `force_rebuild=true` to rebuild and relabel everything
 
 `system-tests.yml` is not the only workflow on the ephemeral runners.
 [`docker-build.yml`](../../../../.github/workflows/docker-build.yml)
-also requests `runs-on: [self-hosted, airstack-ephemeral]` and therefore gets
-the same per-job pod treatment.
+also runs on the ephemeral runners, through its own label
+`runs-on: [self-hosted, airstack-ephemeral-build]`. The orchestrator's `build`
+runner profile gives that label a GPU-free pod on a CPU-rich platform, so a
+release build neither waits for nor takes a simulator GPU. Otherwise it gets the
+same per-job pod treatment.
 
 ```mermaid
 flowchart LR

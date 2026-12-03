@@ -61,7 +61,9 @@ jobs:
   docker-build:
     needs: check-docker-tag-change
     if: github.event_name == 'workflow_dispatch' || needs.check-docker-tag-change.outputs.tag-changed == 'true'
-    runs-on: [self-hosted, airstack-ephemeral]
+    # Image builds need no GPU: the orchestrator's `build` profile runs this on
+    # a GPU-free worker, so releases don't wait for (or take) a simulator GPU.
+    runs-on: [self-hosted, airstack-ephemeral-build]
     timeout-minutes: 120
     permissions:
       contents: read

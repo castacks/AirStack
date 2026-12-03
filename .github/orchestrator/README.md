@@ -123,6 +123,7 @@ sudo bash /tmp/airstack/.github/orchestrator/setup.sh
 | `runner_version` | Runner version baked into `runner_image` | matches step 1 |
 | `max_concurrent` | Max simultaneous in-flight workflows | — |
 | `max_job_minutes` | Straggler cancel ceiling | exceed the longest job |
+| `runner_profiles` | Extra worker shapes chosen by runner labels, each with its own slots; see [Runner profiles](#runner-profiles) | — |
 
 ### 5. Start the service
 
@@ -183,6 +184,30 @@ First-party only: the reusable workflow refuses callers outside the castacks
 org, mirroring the fork-PR block. Org-level polling across registered repos
 (one instance, many repos) is planned as a future replacement for this
 per-repo setup.
+
+## Runner profiles
+
+A queued job's labels pick the worker shape. The top-level `runner_labels`,
+`platform`, `cpu`/`gpu`/`memory`/`storage`, `runner_image` and
+`max_concurrent` form the `default` profile; `runner_profiles:` adds more.
+A job goes to the profile whose `runner_labels` it all carries, the most
+specific one if several do, and each profile has its own `max_concurrent`
+slots (default 1). Unset keys inherit the top-level value.
+
+| Profile | Labels | Worker | Used by |
+|---|---|---|---|
+| `default` | `self-hosted`, `airstack-ephemeral` | RTX `default` platform, 1 GPU | `system-tests.yml`, module system tests |
+| `build` | `self-hosted`, `airstack-ephemeral-build` | `a100` platform, **no GPU**, 8 CPUs | `docker-build.yml` |
+
+Image builds need no GPU, so `build` keeps releases from waiting for a
+simulator GPU on a busy cluster. AirLab's `a100` platform has spare CPU and
+admits GPU-free tasks of at most 8 cores (fair-use rule); its A100s can't run
+Isaac Sim (no RT cores), which is why the tests stay on `default`. The worker
+image and entrypoint are the same: without a GPU the entrypoint's `nvidia-smi`
+check only warns.
+
+Add the `build` profile to the host's `config.yaml` **before** a workflow uses
+its label: a job whose labels match no profile is never picked up.
 
 ## Operational notes
 

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """AirStack CI orchestrator (OSMO backend).
 
-Polls the GitHub API for queued workflow_jobs whose labels match this
-orchestrator's runner_labels, and submits truly ephemeral OSMO workflows to
+Polls the GitHub API for queued workflow_jobs whose labels match one of this
+orchestrator's runner profiles, and submits truly ephemeral OSMO workflows to
 execute them. Each workflow runs a single-job GitHub Actions runner in a
-privileged, GPU-enabled container on an OSMO compute pool; the GitHub PAT never
+privileged container on an OSMO compute pool, shaped by the matching profile
+(the default profile is GPU-enabled; e.g. a `build` profile can run image
+builds without a GPU). The GitHub PAT never
 leaves this orchestrator, and an OSMO service-account token (not a personal
 account) is used only to submit / query / cancel workflows.
 
@@ -38,6 +40,7 @@ import sys
 import tempfile
 import threading
 import time
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -165,19 +168,22 @@ def gh_request(method: str, path: str, pat: str, **kwargs: Any) -> Any:
     return r.json()
 
 
-def find_queued_jobs(repo: str, runner_labels: list[str], pat: str) -> list[dict]:
-    """Return queued workflow_jobs whose labels include all runner_labels."""
+def find_queued_jobs(
+    repo: str, label_sets: list[list[str]], pat: str,
+) -> list[dict]:
+    """Return queued workflow_jobs whose labels include all of any label set."""
     runs = gh_request(
         "GET", f"/repos/{repo}/actions/runs?status=queued&per_page=20", pat
     )
-    label_set = set(runner_labels)
+    wanted = [set(labels) for labels in label_sets]
     matches: list[dict] = []
     for run in runs.get("workflow_runs", []):
         jobs = gh_request("GET", f"/repos/{repo}/actions/runs/{run['id']}/jobs", pat)
         for job in jobs.get("jobs", []):
             if job.get("status") != "queued":
                 continue
-            if not label_set.issubset(set(job.get("labels", []))):
+            job_labels = set(job.get("labels", []))
+            if not any(w.issubset(job_labels) for w in wanted):
                 continue
             if job.get("runner_id"):
                 continue
@@ -381,6 +387,88 @@ def _name_age_minutes(name: str | None) -> float | None:
     return (time.time() - ts) / 60.0
 
 
+# ── runner profiles ──────────────────────────────────────────────────────────
+
+DEFAULT_PROFILE = "default"
+_PROFILE_KEYS = (
+    "runner_labels", "runner_image", "platform", "cpu", "gpu", "memory",
+    "storage", "max_concurrent",
+)
+
+
+@dataclass(frozen=True)
+class RunnerProfile:
+    """Which jobs a worker shape serves (by labels) and what it requests."""
+
+    name: str
+    runner_labels: tuple[str, ...]
+    runner_image: str
+    platform: str
+    cpu: Any
+    gpu: Any
+    memory: str
+    storage: str
+    max_concurrent: int
+
+
+def build_profiles(config: dict) -> list[RunnerProfile]:
+    """Default profile from the top-level keys, plus `runner_profiles:` entries.
+
+    Each extra profile must set its own `runner_labels`; every other key falls
+    back to the top-level value, and `max_concurrent` to 1. Jobs go to the
+    profile whose labels they all carry, the most specific one when several do.
+    """
+    base = {
+        "runner_labels": config["runner_labels"],
+        "runner_image": config["runner_image"],
+        "platform": config.get("platform", "") or "",
+        "cpu": config.get("cpu", 8),
+        "gpu": config.get("gpu", 1),
+        "memory": config.get("memory", "32Gi"),
+        "storage": config.get("storage", "300Gi"),
+        "max_concurrent": int(config.get("max_concurrent", 3)),
+    }
+    specs = [(DEFAULT_PROFILE, base)]
+    for name, spec in (config.get("runner_profiles") or {}).items():
+        spec = spec or {}
+        unknown = set(spec) - set(_PROFILE_KEYS)
+        if unknown:
+            raise ValueError(f"runner_profiles.{name}: unknown keys {sorted(unknown)}")
+        if name == DEFAULT_PROFILE:
+            raise ValueError("runner_profiles: 'default' is the top-level profile")
+        if not spec.get("runner_labels"):
+            raise ValueError(f"runner_profiles.{name}: runner_labels is required")
+        specs.append((name, {**base, "max_concurrent": 1, **spec}))
+
+    profiles = [
+        RunnerProfile(
+            name=name,
+            runner_labels=tuple(s["runner_labels"]),
+            runner_image=s["runner_image"],
+            platform=s["platform"] or "",
+            cpu=s["cpu"], gpu=s["gpu"], memory=s["memory"], storage=s["storage"],
+            max_concurrent=int(s["max_concurrent"]),
+        )
+        for name, s in specs
+    ]
+    seen: dict[frozenset, str] = {}
+    for prof in profiles:
+        key = frozenset(prof.runner_labels)
+        if key in seen:
+            raise ValueError(
+                f"runner profiles {seen[key]!r} and {prof.name!r} have the same labels"
+            )
+        seen[key] = prof.name
+    return profiles
+
+
+def profile_for(profiles: list[RunnerProfile], job_labels: list[str]) -> RunnerProfile | None:
+    """The most specific profile whose labels the job carries, or None."""
+    have = set(job_labels)
+    matching = [p for p in profiles if set(p.runner_labels) <= have]
+    return max(matching, key=lambda p: len(p.runner_labels), default=None)
+
+
 # ── orchestrator ──────────────────────────────────────────────────────────────
 
 class Orchestrator:
@@ -418,6 +506,9 @@ class Orchestrator:
             raise KeyError("config needs `repos:` (list) or legacy `repo:`")
         self.repos: list[str] = list(repos)
         self.runner_labels = config["runner_labels"]
+        # Worker shapes keyed by runner labels; the top-level keys above are
+        # the default profile.
+        self.profiles = build_profiles(config)
 
         # Limits / timing.
         self.max_concurrent = int(config.get("max_concurrent", 3))
@@ -588,21 +679,25 @@ class Orchestrator:
 
     # ── workflow rendering ───────────────────────────────────────────────────
 
-    def render_workflow(self, workflow_name: str, encoded_jit_config: str) -> str:
+    def render_workflow(
+        self, workflow_name: str, encoded_jit_config: str,
+        profile: RunnerProfile | None = None,
+    ) -> str:
+        profile = profile or self.profiles[0]
         with open(self.template_path) as f:
             tmpl = Template(f.read())
         return tmpl.render(
             workflow_name=workflow_name,
-            runner_image=self.runner_image,
-            cpu=self.cpu,
-            gpu=self.gpu,
-            memory=self.memory,
-            storage=self.storage,
-            platform=self.platform,
+            runner_image=profile.runner_image,
+            cpu=profile.cpu,
+            gpu=profile.gpu,
+            memory=profile.memory,
+            storage=profile.storage,
+            platform=profile.platform,
             privileged="true" if self.privileged else "false",
             host_network="true" if self.host_network else "false",
             encoded_jit_config=encoded_jit_config,
-            runner_labels=self.runner_labels,
+            runner_labels=list(profile.runner_labels),
         )
 
     def _write_temp_workflow(self, name: str, content: str) -> str:
@@ -617,15 +712,20 @@ class Orchestrator:
         if self._gh_backing_off():
             return
         state = load_state(self.state_path)
-        active = len(state["jobs"])
-        if active >= self.max_concurrent:
+        # Slots are per profile: build workers never take a GPU worker's slot.
+        active = {p.name: 0 for p in self.profiles}
+        for entry in state["jobs"].values():
+            name = entry.get("profile", DEFAULT_PROFILE)
+            active[name] = active.get(name, 0) + 1
+        if all(active[p.name] >= p.max_concurrent for p in self.profiles):
             return
+        label_sets = [list(p.runner_labels) for p in self.profiles]
         queued: list[tuple[str, dict]] = []
         for repo in self.repos:
             try:
                 queued.extend(
                     (repo, j)
-                    for j in find_queued_jobs(repo, self.runner_labels, self.pat)
+                    for j in find_queued_jobs(repo, label_sets, self.pat)
                 )
             except GitHubRateLimited as e:
                 self._note_rate_limit(e)
@@ -635,10 +735,11 @@ class Orchestrator:
         self._gh_backoff_s = 0.0
 
         for repo, job in queued:
-            if active >= self.max_concurrent:
-                break
             job_id = job["job_id"]
             if job_id in state["jobs"]:
+                continue
+            profile = profile_for(self.profiles, job["labels"])
+            if profile is None or active[profile.name] >= profile.max_concurrent:
                 continue
 
             ts = int(time.time())
@@ -649,10 +750,10 @@ class Orchestrator:
             minted = False
             try:
                 runner_id, jit = mint_jit_config(
-                    repo, workflow_name, self.runner_labels, self.pat
+                    repo, workflow_name, list(profile.runner_labels), self.pat
                 )
                 minted = True
-                workflow_yaml = self.render_workflow(workflow_name, jit)
+                workflow_yaml = self.render_workflow(workflow_name, jit, profile)
                 tmp_path = self._write_temp_workflow(workflow_name, workflow_yaml)
                 workflow_id, live_name = self.submit_workflow(tmp_path)
             except GitHubRateLimited as e:
@@ -678,14 +779,15 @@ class Orchestrator:
                 "workflow_name": live_name,
                 "runner_name": workflow_name,
                 "runner_id": runner_id,
+                "profile": profile.name,
                 "submitted_at": now_utc_iso(),
                 "name": job["name"],
             }
             save_state(self.state_path, state)
-            active += 1
+            active[profile.name] += 1
             log.info(
-                "submitted workflow %s for job %s (%s)",
-                workflow_id, job_id, job["name"],
+                "submitted workflow %s for job %s (%s, profile %s)",
+                workflow_id, job_id, job["name"], profile.name,
             )
 
     def reap_once(self) -> None:
@@ -783,11 +885,15 @@ class Orchestrator:
 
     def run(self) -> None:
         log.info(
-            "orchestrator started (OSMO backend): repos=%s labels=%s pool=%s "
-            "platform=%s max_concurrent=%d",
-            self.repos, self.runner_labels, self.pool,
-            self.platform or "(pool default)", self.max_concurrent,
+            "orchestrator started (OSMO backend): repos=%s pool=%s priority=%s",
+            self.repos, self.pool, self.priority,
         )
+        for p in self.profiles:
+            log.info(
+                "profile %s: labels=%s platform=%s cpu=%s gpu=%s max_concurrent=%d",
+                p.name, list(p.runner_labels), p.platform or "(pool default)",
+                p.cpu, p.gpu, p.max_concurrent,
+            )
         last_spawn = 0.0
         last_reap = 0.0
         while not self.stop_evt.is_set():

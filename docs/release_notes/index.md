@@ -176,6 +176,15 @@ its own notes. -->
   instead of retrying every queued job. See the
   [CI/CD Orchestrator runbook](../../tests/ci-cd-orchestrator.md).
 
+- **Image builds run on GPU-free CI workers.** The CI orchestrator gains
+  runner profiles: a job's labels pick the worker shape, and each profile has
+  its own slots. `docker-build.yml` now runs on
+  `[self-hosted, airstack-ephemeral-build]`, which the new `build` profile
+  serves with an 8-core pod on the `a100` platform and no GPU, so release
+  builds no longer wait for (or take) a simulator GPU. System tests stay on
+  the RTX GPU profile. See the
+  [CI/CD Orchestrator runbook](../../tests/ci-cd-orchestrator.md#runner-profiles).
+
 ## 0.20.12 — 2026-12-03
 
 - **Isaac Sim and ms-airsim images build again.** Both run PX4's
