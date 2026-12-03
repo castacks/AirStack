@@ -45,6 +45,27 @@ gpu: 1
 memory: "32Gi"
 storage: "300Gi"
 
+# Extra worker shapes, chosen by runner labels. A queued job goes to the profile
+# whose `runner_labels` it all carries (the most specific one if several do);
+# the top-level keys above are the `default` profile. Each profile has its own
+# `max_concurrent` slots (default 1), so its jobs never wait for, or take, a
+# default worker's slot. Unset keys inherit the top-level value.
+#
+# `build`: docker-build.yml (`runs-on: [self-hosted, airstack-ephemeral-build]`)
+# builds and pushes images, which needs no GPU. AirLab's `a100` platform has
+# spare CPU and admits GPU-free tasks of up to 8 cores (fair-use rule); the
+# A100 itself can't run Isaac Sim (no RT cores), so the default profile stays
+# on the RTX `default` platform.
+runner_profiles:
+  build:
+    runner_labels:
+      - self-hosted
+      - airstack-ephemeral-build
+    platform: "a100"
+    cpu: 8
+    gpu: 0
+    max_concurrent: 2
+
 # REQUIRED for the AirStack tests: they run `airstack up` (docker compose)
 # inside the pod, which needs an inner Docker daemon -> a privileged container.
 # The pool's platform must have "Privileged Mode Allowed" enabled by your OSMO
