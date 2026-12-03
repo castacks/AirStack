@@ -68,7 +68,7 @@ network: {domain_policy: auto, gossip_domain: 99, gcs_domain: 0}
 ```
 
 Per-robot keys: `vehicle`, `stack`, `unit`, `spawn` (sim-only, `[x, y, z]` m),
-`hosts` (split placement), `api_endpoints` ([HTTP API assignments](compute_services.md)),
+`hosts` (split placement), `api_endpoints` ([HTTP API assignments](inference_servers.md)),
 `physics` (Project AirSim only, see
 [Simulation](#simulation)), `overrides` (leaf values only — accepted by the
 schema, launch-time application is future work). `defaults:` keeps
@@ -167,7 +167,7 @@ ground:
   split stack a fleet places.
 - There is no separate role variable: the entry point *is* the role.
 
-Use [Compute Services](compute_services.md) for HTTP APIs consumed from any
+Use [Inference Servers](inference_servers.md) for HTTP APIs consumed from any
 stack entry. A split stack can run its ROS offboard entry on a ground host
 while using a shared API on that host or a dedicated worker on another
 computer.

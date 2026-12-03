@@ -65,11 +65,11 @@ SPAWN_DEFAULT = [0.0, 0.0, 0.07]
 ROBOT_KEYS = {"vehicle", "unit", "stack", "spawn", "hosts", "overrides", "physics",
               "api_endpoints"}
 GROUND_KEYS = {"stack"}
-FLEET_KEYS = {"defaults", "robots", "ground", "sim", "network", "compute_services"}
+FLEET_KEYS = {"defaults", "robots", "ground", "sim", "network", "inference"}
 NETWORK_KEYS = {"domain_policy", "gossip_domain", "gcs_domain"}
 
 _TRAILING_INDEX_RE = re.compile(r"(\d+)$")
-COMPUTE_SERVICE_NAME = re.compile(r"[a-z0-9]+(?:[-_][a-z0-9]+)*")
+INFERENCE_NAME = re.compile(r"[a-z0-9]+(?:[-_][a-z0-9]+)*")
 _URL_VAR = re.compile(r"[A-Z][A-Z0-9_]*_URL")
 _PORT_VAR = re.compile(r"[A-Z][A-Z0-9_]*_PORT")
 
@@ -185,7 +185,7 @@ def _api_mapping(value, label, keys=None):
 
 
 def _api_name(name, label):
-    if not isinstance(name, str) or not COMPUTE_SERVICE_NAME.fullmatch(name):
+    if not isinstance(name, str) or not INFERENCE_NAME.fullmatch(name):
         raise FleetError(f"{label} must be a lowercase name (got {name!r})")
 
 
@@ -210,15 +210,15 @@ def _api_url(url, label):
         raise FleetError(f"{label} must be an HTTP(S) URL without credentials or a fragment") from None
 
 
-def resolve_compute_services(fleet):
-    """Validate the fleet's HTTP endpoints and standalone Compose workers."""
-    section = _api_mapping(fleet.get("compute_services", {}), "compute_services",
-                                {"workers", "endpoints"})
-    workers = {}
+def resolve_inference(fleet):
+    """Validate the fleet's HTTP endpoints and standalone Compose servers."""
+    section = _api_mapping(fleet.get("inference", {}), "inference",
+                                {"servers", "endpoints"})
+    servers = {}
     host_ports = {}
-    for name, entry in _api_mapping(section.get("workers", {}), "workers").items():
-        _api_name(name, "worker name")
-        label = f"API worker '{name}'"
+    for name, entry in _api_mapping(section.get("servers", {}), "servers").items():
+        _api_name(name, "server name")
+        label = f"inference server '{name}'"
         cfg = _api_mapping(entry, label, {"host", "compose", "env_file", "enabled", "ports"})
         host = cfg.get("host")
         _api_name(host, f"{label} host")
@@ -236,30 +236,30 @@ def resolve_compute_services(fleet):
                 raise FleetError(f"{label} {var} must be a port from 1 to 65535")
             if enabled:
                 if (host, port) in host_ports:
-                    raise FleetError(f"API worker host '{host}' port {port} is claimed by "
+                    raise FleetError(f"inference server host '{host}' port {port} is claimed by "
                                      f"{host_ports[host, port]} and {name}.{var}")
                 host_ports[host, port] = f"{name}.{var}"
-        workers[name] = {**cfg, "enabled": enabled, "ports": ports}
+        servers[name] = {**cfg, "enabled": enabled, "ports": ports}
 
     endpoints = {}
     for name, entry in _api_mapping(section.get("endpoints", {}), "endpoints").items():
         _api_name(name, "endpoint name")
         label = f"API endpoint '{name}'"
-        cfg = _api_mapping(entry, label, {"url", "worker"})
+        cfg = _api_mapping(entry, label, {"url", "server"})
         url = cfg.get("url")
         _api_url(url, label)
-        if "worker" in cfg:
-            worker = cfg["worker"]
-            _api_name(worker, f"{label} worker")
-            if worker not in workers:
-                raise FleetError(f"{label} references unknown worker '{worker}'")
-            if not workers[worker]["enabled"]:
+        if "server" in cfg:
+            server = cfg["server"]
+            _api_name(server, f"{label} server")
+            if server not in servers:
+                raise FleetError(f"{label} references unknown server '{server}'")
+            if not servers[server]["enabled"]:
                 url = ""
         endpoints[name] = url
-    return {"workers": workers, "endpoints": endpoints}
+    return {"servers": servers, "endpoints": endpoints}
 
 
-def robot_api_env(fleet, key, compute_services):
+def robot_api_env(fleet, key, inference):
     label = f"robot '{key}' api_endpoints"
     robots = dict(_robots(fleet))
     if key not in robots or not isinstance(robots[key], dict):
@@ -270,13 +270,13 @@ def robot_api_env(fleet, key, compute_services):
         if not isinstance(var, str) or not _URL_VAR.fullmatch(var):
             raise FleetError(f"{label} keys must be uppercase variables ending in _URL")
         _api_name(endpoint, f"{label}.{var} endpoint")
-        if endpoint not in compute_services["endpoints"]:
+        if endpoint not in inference["endpoints"]:
             raise FleetError(f"{label}.{var} references unknown endpoint '{endpoint}'")
-        env[var] = compute_services["endpoints"][endpoint]
+        env[var] = inference["endpoints"][endpoint]
     return env
 
 
-def resolve_robot(fleet, root, key, *, compute_services=None):
+def resolve_robot(fleet, root, key, *, inference=None):
     """Resolve one robot's full entry. Returns a plain dict (JSON-safe)."""
     robots = _robots(fleet)
     keys = [k for k, _ in robots]
@@ -373,7 +373,7 @@ def resolve_robot(fleet, root, key, *, compute_services=None):
         "calibration_dir": calibration_rel,
         "overrides": overrides,
         "api_env": robot_api_env(
-            fleet, key, compute_services if compute_services is not None else resolve_compute_services(fleet)),
+            fleet, key, inference if inference is not None else resolve_inference(fleet)),
         "lidar": vehicle_has_lidar(vehicle_manifest),
         # Sim physics model (Project AirSim: fast-physics | jsbsim). None =
         # inherit fleet sim.physics / the vehicle default; validated by the
@@ -392,8 +392,8 @@ def vehicle_has_lidar(vehicle_manifest):
 
 def resolve_fleet(fleet, root):
     """Resolve every robot + ground host. Returns the full machine-readable view."""
-    compute_services = resolve_compute_services(fleet)
-    robots = [resolve_robot(fleet, root, key, compute_services=compute_services) for key, _ in _robots(fleet)]
+    inference = resolve_inference(fleet)
+    robots = [resolve_robot(fleet, root, key, inference=inference) for key, _ in _robots(fleet)]
     ground = {}
     for host, cfg in (fleet.get("ground") or {}).items():
         cfg = cfg or {}
@@ -414,7 +414,7 @@ def resolve_fleet(fleet, root):
     return {
         "robots": robots,
         "ground": ground,
-        "compute_services": compute_services,
+        "inference": inference,
         "sim": fleet.get("sim") or {},
         "network": {
             "domain_policy": network.get("domain_policy", "auto"),
@@ -586,7 +586,7 @@ def main(argv=None):
         else:
             parser.error("one of --name/--index/--robot (or a mode flag) is required")
         if args.api_env:
-            print_api_exports(robot_api_env(fleet, key, resolve_compute_services(fleet)))
+            print_api_exports(robot_api_env(fleet, key, resolve_inference(fleet)))
         else:
             print_exports(resolve_robot(fleet, root, key), root)
         return 0

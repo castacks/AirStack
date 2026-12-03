@@ -19,12 +19,12 @@ its own notes. -->
 
 ## 0.21.0 (Unreleased)
 
-- **Compute Services.** Assign each robot any combination of
+- **Inference Servers.** Assign each robot any combination of
   shared, dedicated, and existing HTTP endpoints. Use
-  `airstack compute` to run user-supplied Compose workers by host or
-  export launchers for Docker-only computers. The worker projects are
-  independent of the onboard and offboard ROS profiles.
-  See [Compute Services](../development/compute_services.md).
+  `airstack inference` to run inference servers by host or export launchers
+  for Docker-only computers. Servers run independently of the onboard and
+  offboard ROS profiles.
+  See [Inference Servers](../development/inference_servers.md).
 
 - **Project AirSim simulator backend (`airstack up --sim projectairsim`).**
   [Project AirSim](https://github.com/iamaisim/ProjectAirSim), the

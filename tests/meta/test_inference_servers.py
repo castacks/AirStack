@@ -14,7 +14,7 @@ from harness.discovery import repo_path
 
 pytestmark = pytest.mark.unit
 ROOT = repo_path()
-COMPOSE = "tests/fixtures/compute_services/compose.yaml"
+COMPOSE = "tests/fixtures/inference_servers/compose.yaml"
 
 
 @pytest.fixture
@@ -26,15 +26,15 @@ def fleet():
             "robot_2": {"api_endpoints": {"DETECTOR_URL": "two", "VLM_URL": "shared"}},
             "robot_3": {},
         },
-        "compute_services": {
-            "workers": {
-                "one": {"host": "box-a", "compose": COMPOSE, "ports": {"COMPUTE_SERVICE_PORT": 8200}},
-                "two": {"host": "box-b", "compose": COMPOSE, "ports": {"COMPUTE_SERVICE_PORT": 8200}},
-                "extra": {"host": "box-a", "compose": COMPOSE, "ports": {"COMPUTE_SERVICE_PORT": 8201}},
+        "inference": {
+            "servers": {
+                "one": {"host": "box-a", "compose": COMPOSE, "ports": {"INFERENCE_PORT": 8200}},
+                "two": {"host": "box-b", "compose": COMPOSE, "ports": {"INFERENCE_PORT": 8200}},
+                "extra": {"host": "box-a", "compose": COMPOSE, "ports": {"INFERENCE_PORT": 8201}},
             },
             "endpoints": {
-                "one": {"url": "http://box-a:8200/detect", "worker": "one"},
-                "two": {"url": "http://box-b:8200/detect", "worker": "two"},
+                "one": {"url": "http://box-a:8200/detect", "server": "one"},
+                "two": {"url": "http://box-b:8200/detect", "server": "two"},
                 "shared": {"url": "https://models.example/v1"},
             },
         },
@@ -77,12 +77,12 @@ def test_shared_and_dedicated_endpoints(fleet, tmp_path):
     assert not resolve(path, "--robot", "robot_3", "--api-env").stdout
 
 
-def test_plan_generates_host_launchers_and_skips_disabled_workers(fleet, tmp_path):
-    fleet["compute_services"]["workers"]["two"]["enabled"] = False
-    fleet["compute_services"]["workers"]["extra"]["env_file"] = "config/local/extra settings.env"
+def test_plan_generates_host_launchers_and_skips_disabled_servers(fleet, tmp_path):
+    fleet["inference"]["servers"]["two"]["enabled"] = False
+    fleet["inference"]["servers"]["extra"]["env_file"] = "config/local/extra settings.env"
     path = write_fleet(tmp_path, fleet)
     output = tmp_path / "launchers"
-    result = run(ROOT / "airstack.sh", "compute", "plan", "--fleet", path, "--output", output)
+    result = run(ROOT / "airstack.sh", "inference", "plan", "--fleet", path, "--output", output)
     assert "robot_2 DETECTOR_URL=<disabled>" in result.stdout
     assert "robot_2 VLM_URL=https://models.example/v1" in result.stdout
     assert resolve(path, "--robot", "robot_2", "--api-env").stdout.splitlines()[0] == (
@@ -93,14 +93,14 @@ def test_plan_generates_host_launchers_and_skips_disabled_workers(fleet, tmp_pat
     # Observe Compose's real argv and environment boundary with a fake Docker CLI.
     docker = tmp_path / "docker"
     docker.write_text(
-        '#!/bin/bash\nprintf "%s|" "${COMPOSE_PROFILES-unset}" "$COMPUTE_SERVICE_PORT" "$@"\n'
+        '#!/bin/bash\nprintf "%s|" "${COMPOSE_PROFILES-unset}" "$INFERENCE_PORT" "$@"\n'
         'printf "\\n"\n'
     )
     docker.chmod(0o755)
     launcher = output / "box-a.sh"
     env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}",
-           "COMPUTE_SERVICE_PORT": "9999", "COMPOSE_PROFILES": "offboard",
-           "AIRSTACK_COMPUTE_ROOT": str(ROOT)}
+           "INFERENCE_PORT": "9999", "COMPOSE_PROFILES": "offboard",
+           "AIRSTACK_INFERENCE_ROOT": str(ROOT)}
     invocations = run(launcher, "up", "-d", env=env)
     assert invocations.stdout.splitlines() == [
         f"unset|8201|compose|--project-name|airstack-offboard-mixed-offboard--extra|"
@@ -108,91 +108,91 @@ def test_plan_generates_host_launchers_and_skips_disabled_workers(fleet, tmp_pat
         f"unset|8200|compose|--project-name|airstack-offboard-mixed-offboard--one|"
         f"--env-file|/dev/null|-f|{COMPOSE}|up|-d|",
     ]
-    chosen = run(launcher, "--worker", "one", "down", env=env)
+    chosen = run(launcher, "--server", "one", "down", env=env)
     assert chosen.stdout.splitlines() == [
         f"unset|8200|compose|--project-name|airstack-offboard-mixed-offboard--one|"
         f"--env-file|/dev/null|-f|{COMPOSE}|down|",
     ]
-    missing = run(launcher, "--worker", "two", "down", env=env, check=False)
-    assert missing.returncode == 1 and "Unknown worker" in missing.stderr
+    missing = run(launcher, "--server", "two", "down", env=env, check=False)
+    assert missing.returncode == 1 and "Unknown server" in missing.stderr
     assert not missing.stdout
-    retry = run(ROOT / "airstack.sh", "compute", "plan", "--fleet", path, "--output", output,
+    retry = run(ROOT / "airstack.sh", "inference", "plan", "--fleet", path, "--output", output,
                 check=False)
     assert retry.returncode != 0
 
 
-def test_run_selects_local_host_and_worker(fleet, tmp_path):
+def test_run_selects_local_host_and_server(fleet, tmp_path):
     # A deployment checkout can contain just the selected host's Compose files.
-    fleet["compute_services"]["workers"]["two"]["compose"] = "other-host/compose.yaml"
+    fleet["inference"]["servers"]["two"]["compose"] = "other-host/compose.yaml"
     docker = tmp_path / "docker"
     docker.write_text('#!/bin/bash\nprintf "%s\\n" "${COMPOSE_PROFILES-unset}" "$@"\n')
     docker.chmod(0o755)
     env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}",
            "COMPOSE_PROFILES": "desktop_split"}
     path = write_fleet(tmp_path, fleet)
-    command = (ROOT / "airstack.sh", "compute", "run", "--fleet", path, "--host", "box-a")
-    result = run(*command, "--worker", "one", "--", "up", "-d", env=env)
+    command = (ROOT / "airstack.sh", "inference", "run", "--fleet", path, "--host", "box-a")
+    result = run(*command, "--server", "one", "--", "up", "-d", env=env)
     assert result.stdout.splitlines() == [
         "unset", "compose", "--project-name", "airstack-offboard-mixed-offboard--one",
         "--env-file", "/dev/null", "-f", COMPOSE, "up", "-d",
     ]
-    all_workers = run(*command, "--", "ps", env=env)
-    assert all_workers.stdout.count("airstack-offboard-mixed-offboard--") == 2
-    wrong_host = run(*command, "--worker", "two", "--", "up", "-d", env=env, check=False)
+    all_servers = run(*command, "--", "ps", env=env)
+    assert all_servers.stdout.count("airstack-offboard-mixed-offboard--") == 2
+    wrong_host = run(*command, "--server", "two", "--", "up", "-d", env=env, check=False)
     assert wrong_host.returncode == 1
-    assert "no enabled worker 'two' on host 'box-a'" in wrong_host.stderr
+    assert "no enabled server 'two' on host 'box-a'" in wrong_host.stderr
     assert not wrong_host.stdout
 
 
 @pytest.mark.parametrize("issue, message", [
     ("duplicate-port", "port 8200 is claimed"),
     ("unknown-endpoint", "references unknown endpoint"),
-    ("unknown-worker", "references unknown worker"),
+    ("unknown-server", "references unknown server"),
     ("invalid-env", "variables ending in _URL"),
     ("invalid-url", "must be an HTTP(S) URL"),
     ("invalid-path", "file path relative to the checkout"),
     ("invalid-flag", "enabled must be true or false"),
 ])
 def test_invalid_fleet_fails_validation(fleet, tmp_path, issue, message):
-    workers = fleet["compute_services"]["workers"]
-    endpoints = fleet["compute_services"]["endpoints"]
+    servers = fleet["inference"]["servers"]
+    endpoints = fleet["inference"]["endpoints"]
     bindings = fleet["robots"]["robot_1"]["api_endpoints"]
     if issue == "duplicate-port":
-        workers["two"]["host"] = "box-a"
+        servers["two"]["host"] = "box-a"
     elif issue == "unknown-endpoint":
         bindings["DETECTOR_URL"] = "missing"
-    elif issue == "unknown-worker":
-        endpoints["one"]["worker"] = "missing"
+    elif issue == "unknown-server":
+        endpoints["one"]["server"] = "missing"
     elif issue == "invalid-env":
         bindings["PATH"] = "one"
     elif issue == "invalid-url":
         endpoints["one"]["url"] = "https://user:token@example.com/"
     elif issue == "invalid-path":
-        workers["one"]["compose"] = "../compose.yaml"
+        servers["one"]["compose"] = "../compose.yaml"
     else:
-        workers["one"]["enabled"] = "false"
+        servers["one"]["enabled"] = "false"
     result = resolve(write_fleet(tmp_path, fleet), "--validate", check=False)
     assert result.returncode == 1
     assert message in result.stderr
 
 
-def test_existing_api_needs_no_worker(fleet, tmp_path):
-    fleet["compute_services"]["workers"].clear()
+def test_existing_api_needs_no_server(fleet, tmp_path):
+    fleet["inference"]["servers"].clear()
     for name in ("one", "two"):
-        del fleet["compute_services"]["endpoints"][name]
+        del fleet["inference"]["endpoints"][name]
     for key in ("robot_1", "robot_2"):
         del fleet["robots"][key]["api_endpoints"]["DETECTOR_URL"]
     path = write_fleet(tmp_path, fleet)
     output = tmp_path / "launchers"
-    result = run(ROOT / "airstack.sh", "compute", "plan", "--fleet", path, "--output", output)
+    result = run(ROOT / "airstack.sh", "inference", "plan", "--fleet", path, "--output", output)
     assert "robot_1 VLM_URL=https://models.example/v1" in result.stdout
-    assert "No managed API workers" in result.stdout
+    assert "No managed inference servers" in result.stdout
     assert not output.exists()
 
 
 def test_shell_exports_preserve_url_as_data(fleet, tmp_path):
     url = "https://models.example/?model=$(false)&label='literal'"
-    fleet["compute_services"]["endpoints"]["shared"]["url"] = url
+    fleet["inference"]["endpoints"]["shared"]["url"] = url
     path = write_fleet(tmp_path, fleet)
     exports = resolve(path, "--robot", "robot_1", "--api-env").stdout
     result = run("bash", "-ec", exports + 'printf "%s" "$VLM_URL"')
