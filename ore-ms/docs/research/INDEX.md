@@ -8,7 +8,7 @@ protocols can contain proposed follow-ups that later findings have already close
 
 | Topic | Entry point |
 |---|---|
-| M11 native Isaac geometry | [T23 acquisition and USD scene-witness blocker](../../ore-ms-research/physics-sil/witnessed-geometry/README.md) · [T22 dual-product runtime qualification](../../ore-ms-research/physics-sil/dual-product/README.md) · [T21 render-product binding](../../ore-ms-research/physics-sil/render-provenance/README.md) · [T20 acquisition and provenance blocker](../../ore-ms-research/physics-sil/native-geometry/README.md) |
+| M11 native Isaac geometry | [T24 traversal correction and readiness decision](../../ore-ms-research/physics-sil/witness-readiness/README.md) · [T23 scene-witness blocker](../../ore-ms-research/physics-sil/witnessed-geometry/README.md) · [T22 dual-product qualification](../../ore-ms-research/physics-sil/dual-product/README.md) · [T21 render-product binding](../../ore-ms-research/physics-sil/render-provenance/README.md) · [T20 provenance blocker](../../ore-ms-research/physics-sil/native-geometry/README.md) |
 | M11 Isaac Kit bootstrap | [T19 verified pre-shutdown USD and stage evidence](../../ore-ms-research/physics-sil/kit-evidence/README.md) · [T18 shutdown evidence failure](../../ore-ms-research/physics-sil/kit-bootstrap/T18_RUNTIME_QUALIFICATION.md) · [T17 corrected import order](../../ore-ms-research/physics-sil/kit-bootstrap/README.md) |
 | M11 permission-corrected Isaac geometry | [T16 input hash checks and Kit import blocker](../../ore-ms-research/physics-sil/permission-corrected-geometry/README.md) |
 | M11 corrected Isaac geometry acquisition | [T15 isolated worker input check and verified preflight evidence](../../ore-ms-research/physics-sil/corrected-geometry/README.md) |

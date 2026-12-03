@@ -1,0 +1,4 @@
+94e38d6d8e53e7218ee9e09d475824af9f85b2a99bfc03dae3e7a4eed55f28a3  physics-sil/fresh-geometry/capture.py
+cd14e4d8c9cb2562dcdc368309bfb03c8099d59bf11201a0e1d0fb0ac7613a5d  physics-sil/fresh-geometry/verify.py
+c4984b277109a37ed89ba16726de7bc0b4910f221266646ad0a9cfd96f9150ec  physics-sil/fresh-geometry/product_witness.py
+cdd5fbf135f0700b0754cca44034587886f280603090c306bf7ac706078ca765  physics-sil/fresh-geometry/scene_witness.py

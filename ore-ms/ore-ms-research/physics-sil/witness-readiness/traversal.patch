@@ -1,0 +1,28 @@
+--- T23/scene_witness.py
++++ T24/scene_witness.py
+@@ -26 +26,24 @@
+-    return {str(path): info(layer.GetObjectAtPath(path)) for path in paths}
++    fields = {}
++    for path in sorted(paths, key=str):
++        spec = layer.GetObjectAtPath(path)
++        if spec is not None:
++            fields[str(path)] = info(spec)
++            continue
++
++        # A traversed target can be represented only by its owning property's
++        # list op in the Python API. Keep both the target and the owning spec.
++        if not path.IsTargetPath():
++            raise ValueError(f"USD layer traversal returned an unwrapped non-target path: {path}")
++        owner_path = path.GetParentPath()
++        owner = layer.GetPropertyAtPath(owner_path)
++        if isinstance(owner, Sdf.RelationshipSpec):
++            field = "targetPaths"
++        elif isinstance(owner, Sdf.AttributeSpec):
++            field = "connectionPaths"
++        else:
++            raise ValueError(f"USD target has no supported owning property spec: {path}")
++        authored = owner.GetInfo(field)
++        if authored is None or path.targetPath not in authored.GetAppliedItems():
++            raise ValueError(f"USD target is absent from its owning property's {field}: {path}")
++        fields[str(path)] = {"owner": str(owner_path), "field": field, "target": str(path.targetPath)}
++    return fields
