@@ -1,0 +1,45 @@
+--- T13/capture.py
++++ T21/capture.py
+@@ -10,0 +11 @@
++from product_witness import completion_record, require_product, writer_receipt
+@@ -25,2 +26,3 @@
+-    products = [str(p.GetPath()) for p in stage.Traverse() if p.IsA(UsdRender.Product)]
+-    require(products == [product], "completion event cannot be bound to one render product")
++    products = sorted(str(p.GetPath()) for p in stage.TraverseAll()
++                      if p.IsActive() and p.IsA(UsdRender.Product))
++    require_product(products, product)
+@@ -42,0 +45 @@
++        "render_products": products,
+@@ -57,0 +61 @@
++    import omni.syntheticdata._syntheticdata as native_sd
+@@ -90,0 +95 @@
++    synthetic_data = native_sd.acquire_syntheticdata_interface()
+@@ -93,10 +98,5 @@
+-        if event.type == 0:  # NEW_FRAME on the pinned Kit build, as observed in T04.
+-            payload = event.payload.get_dict()
+-            if "swh_frame_number" in payload:
+-                events.append({
+-                    "ns": time.monotonic_ns(), "numerator": int(payload["swh_frame_number"]),
+-                    "product_handle": int(payload["product_path_handle"]),
+-                    "status": int(payload["render_status"]), "progression": int(payload["progression"]),
+-                })
+-
+-    subscription = context.get_rendering_event_stream().create_subscription_to_pop(observe)
++        events.append(completion_record(event.payload, time.monotonic_ns(),
++                                        synthetic_data.parse_rendered_simulation_event))
++
++    subscription = context.get_rendering_event_stream().create_subscription_to_pop_by_type(
++        int(omni.usd.StageRenderingEventType.NEW_FRAME), observe)
+@@ -153,0 +154,3 @@
++                "dispatcher_products": [str(path) for path in
++                                        dispatcher.get_attribute("outputs:renderProductPaths").get()],
++                "writer_products": [writer_receipt(writer) for writer in writers],
+--- T13/verify.py
++++ T21/verify.py
+@@ -10,0 +11,2 @@
++
++from product_witness import bound_events
+@@ -95,2 +97 @@
+-    events = frame["new_frame_events"]
+-    matching = [event for event in events if event["numerator"] == ref[0]]
++    matching = bound_events(frame, before)
