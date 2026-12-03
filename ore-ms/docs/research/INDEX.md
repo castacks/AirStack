@@ -8,6 +8,7 @@ protocols can contain proposed follow-ups that later findings have already close
 
 | Topic | Entry point |
 |---|---|
+| M11 live Isaac geometry verification | [T14 worker startup blocker and verified failed-run evidence](../../ore-ms-research/physics-sil/live-geometry/README.md) |
 | M11 fresh Isaac geometry verification | [T13 static capture, scene-state checks, and durable evidence](../../ore-ms-research/physics-sil/fresh-geometry/README.md) |
 | M11 archived Isaac geometry verification | [T12 archive search, integrity pins, and recovery dependency](../../ore-ms-research/physics-sil/archive-verification/README.md) |
 | M11 independent verification recovery | [T11 static native geometry candidate and archive blocker](../../ore-ms-research/physics-sil/verification-recovery/README.md) |
