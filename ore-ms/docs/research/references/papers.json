@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "scope": "Living working references. Citation presence is not evidence of reading or reproduction. Unresolved historical links remain in citation-index.json; promote to reviewed entries only after checking metadata and relevance.",
   "papers": [
     {
@@ -3381,6 +3381,26 @@
         }
       ],
       "updated": "2026-12-02"
+    },
+    {
+      "id": "turb-smoke",
+      "title": "TURB-Smoke. A database of Lagrangian pollutants emitted from point-sources and dispersed in turbulent flows with a mean wind",
+      "venue_or_version": "Scientific Data (2026)",
+      "url": "https://doi.org/10.1038/s41597-026-06774-7",
+      "inspection": "Targeted methods, data records and code-availability review of the publisher paper and author preprint. Release files and code were not inspected.",
+      "data": "https://smart-turb.roma2.infn.it/init/routes/",
+      "reading_history": [
+        {
+          "date": "2026-12-03",
+          "source_note": "ore-ms-research/physics-sil/stochastic-qualification/README.md",
+          "inspection": "Checked §§2–3 and 5–6 for independent Navier–Stokes and tracer evolution, grid-cell count semantics, cadence, dependencies and release structure. No member hashes or code pin verified."
+        }
+      ],
+      "local_status": "Candidate for offline model discrepancy. Count fields lack a calibrated optical map and do not supply the T05 reference ensemble.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/stochastic-qualification/README.md"
+      ],
+      "updated": "2026-12-03"
     }
   ]
 }
