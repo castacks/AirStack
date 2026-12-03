@@ -1,0 +1,58 @@
+--- T17/live.sh
++++ T19/live.sh
+@@ -2 +2 @@
+-# Only --preflight is offline. --smoke and --acquire each require separate authorization.
++# --preflight is offline. --smoke requires separate non-acquisition authorization.
+@@ -6,2 +6,2 @@
+-  --preflight|--smoke|--acquire) shift ;;
+-  *) echo "Select --preflight, --smoke, or --acquire explicitly" >&2; exit 2 ;;
++  --preflight|--smoke) shift ;;
++  *) echo "Select --preflight or --smoke explicitly" >&2; exit 2 ;;
+@@ -10 +10 @@
+-  echo "Usage: live.sh (--preflight|--smoke|--acquire) APPROVAL_ID RUN_ID GPU_UUID NEW_SCRATCH_DIRECTORY" >&2
++  echo "Usage: live.sh (--preflight|--smoke) APPROVAL_ID RUN_ID GPU_UUID NEW_SCRATCH_DIRECTORY" >&2
+@@ -17 +17 @@
+-research=$(realpath "${T17_RESEARCH_ROOT:?set T17_RESEARCH_ROOT to the frozen research directory}")
++research=$(realpath "${T19_RESEARCH_ROOT:?set T19_RESEARCH_ROOT to the frozen research directory}")
+@@ -31 +31 @@
+-       physics-sil/kit-bootstrap/bootstrap.py)
++       physics-sil/kit-bootstrap/bootstrap.py physics-sil/kit-evidence/finalize.py)
+@@ -59 +59 @@
+-cid=$(docker create --pull never --name "ore-ms-t17-$run_id" --network none --ipc private \
++cid=$(docker create --pull never --name "ore-ms-t19-$run_id" --network none --ipc private \
+@@ -95 +95 @@
+-    exec /isaac-sim/python.sh /capture-input/physics-sil/kit-bootstrap/bootstrap.py "$@"
++    exec /isaac-sim/python.sh /capture-input/physics-sil/kit-evidence/finalize.py "$@"
+@@ -97 +97 @@
+-  t17 "$mode" --approval "$approval" --run-id "$run_id" --output /capture-output)
++  t19 "${mode#--}" --approval "$approval" --run-id "$run_id" --output /capture-output)
+@@ -116,27 +116,2 @@
+-python3 - "$scratch/run" "$status" "$mode" <<'PY'
+-import json
+-from pathlib import Path
+-import sys
+-
+-root = Path(sys.argv[1])
+-mode = sys.argv[3]
+-state = json.loads((root / "container-state.json").read_text())
+-restored = (root / "operational-before.txt").read_bytes() == (root / "operational-after.txt").read_bytes()
+-result = {"exit_code": state["ExitCode"], "oom_killed": state["OOMKilled"], "restored": restored,
+-          "attached_exit_code": int(sys.argv[2]), "exited": state["Status"] == "exited"}
+-gates_file = root / "bootstrap.json"
+-gates = json.loads(gates_file.read_text()) if gates_file.is_file() else {}
+-capture = root / "capture"
+-expected = {
+-    "--preflight": ("NOT_RUN", "NOT_RUN", False, False),
+-    "--smoke": ("PASS", "NOT_RUN", True, False),
+-    "--acquire": ("PASS", "THREE_SLOTS_ADMITTED", True, True),
+-}[mode]
+-observed = (gates.get("python_kit"), gates.get("native_acquisition"), gates.get("kit_closed"),
+-            capture.is_dir())
+-result["worker_gates_match"] = gates.get("mode") == mode and gates.get("filesystem") == "PASS" and observed == expected
+-(root / "host-result.json").write_text(json.dumps(result, sort_keys=True) + "\n")
+-raise SystemExit(0 if restored and result["exited"] and not result["oom_killed"]
+-                 and not (result["exit_code"] or result["attached_exit_code"])
+-                 and result["worker_gates_match"] else 2)
+-PY
++python3 "$research/physics-sil/kit-evidence/finalize.py" "${mode#--}" \
++  --output "$scratch/run" --attached-exit "$status" --run-id "$run_id" --approval "$approval"
