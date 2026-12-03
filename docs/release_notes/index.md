@@ -20,10 +20,9 @@ its own notes. -->
 ## 0.21.0 (Unreleased)
 
 - **Inference Servers.** Assign each robot any combination of
-  shared, dedicated, and existing HTTP endpoints. Use
-  `airstack inference` to run inference servers by host or export launchers
-  for Docker-only computers. Servers run independently of the onboard and
-  offboard ROS profiles.
+  shared, dedicated, and existing HTTP endpoints. `airstack up --fleet`
+  starts enabled inference servers assigned to the local host.
+  Use `--inference-only` on dedicated inference computers.
   See [Inference Servers](../development/inference_servers.md).
 
 - **Project AirSim simulator backend (`airstack up --sim projectairsim`).**

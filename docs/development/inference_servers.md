@@ -18,7 +18,34 @@ it with Docker Compose alone. A client can run in a full onboard stack or
 in either half of a split stack. Both halves get the URLs for their robot
 identity, so the client uses the same fleet assignment wherever it runs.
 When a ground station also hosts a model, run its ROS services using the
-usual profile and start the inference server on that computer separately.
+usual profile and include the inference server in the fleet's host assignments.
+
+## Start the fleet
+
+Set each inference server's `host` in the fleet file to the short hostname
+of the computer that should run it. Bring up the fleet as usual.
+
+```bash
+airstack up --fleet field_search
+```
+
+AirStack starts the enabled inference servers assigned to this computer
+before starting the robot and simulator services. When a server defines a
+Docker health check, AirStack waits for it to pass. Each robot gets the
+endpoint URLs assigned to it in the fleet. For a dedicated inference computer,
+run the same fleet file there and start just its servers.
+
+```bash
+# On a dedicated inference computer
+airstack up --fleet field_search --inference-only
+airstack down --fleet field_search --inference-only
+```
+
+Start servers on any dedicated computers before starting the fleet's ROS
+clients. By default AirStack matches the machine's short hostname. Set
+`AIRSTACK_INFERENCE_HOST` when the fleet uses a different label for that
+machine. Use `airstack down --fleet field_search` to stop the fleet and that
+computer's inference servers together.
 
 ## How a ROS topic reaches an inference server
 
@@ -52,8 +79,8 @@ your ROS node or a dedicated adapter.
 ## Configure a fleet
 
 Add `inference` and per-robot `api_endpoints` in your
-[fleet file](fleets.md). This example gives each robot its own detector and
-lets both call a shared VLM. The VLM can be a server you already operate.
+[fleet file](fleets.md). This example shares one detector on the computer
+named `compute-1` and one VLM that is already running elsewhere.
 
 ```yaml
 # config/fleets/field_search.yaml
@@ -63,30 +90,24 @@ defaults:
 
 robots:
   robot_1:
-    api_endpoints: {DETECTOR_URL: detector_1, VLM_URL: shared_vlm}
+    api_endpoints: {DETECTOR_URL: detector, VLM_URL: shared_vlm}
   robot_2:
-    api_endpoints: {DETECTOR_URL: detector_2, VLM_URL: shared_vlm}
+    api_endpoints: {DETECTOR_URL: detector, VLM_URL: shared_vlm}
 
 inference:
   servers:
-    detector_1:
+    detector:
       host: compute-1
       compose: config/inference/detector/compose.yaml
       ports: {INFERENCE_PORT: 8200}
-    detector_2:
-      host: compute-2
-      compose: config/inference/detector/compose.yaml
-      ports: {INFERENCE_PORT: 8200}
   endpoints:
-    detector_1: {server: detector_1, url: "http://compute-1:8200"}
-    detector_2: {server: detector_2, url: "http://compute-2:8200"}
+    detector: {server: detector, url: "http://compute-1:8200"}
     shared_vlm: {url: "https://models.example.org/v1"}
 ```
 
-The host label selects a launcher. Each URL must use an address and port
-reachable **from the robot or ROS stack container that calls it**. Set the
-plan's URL explicitly, using the API's expected base path. Use a short hostname
-or deployment label for each server host.
+Each URL must use an address and port reachable **from the robot or ROS stack
+container that calls it**. Use the server's LAN address or reachable DNS name
+and the published port. Include a base path if the client expects one.
 
 | Layout | Configuration |
 | --- | --- |
@@ -94,6 +115,19 @@ or deployment label for each server host.
 | One compute computer per drone | Reuse the same Compose file and port. Give each server its own host and endpoint URL. |
 | Several servers on one computer | Use the same host label and give each server a distinct published port. Update the endpoint URLs to match. |
 | Several APIs from one server | Declare each published port and let multiple endpoints reference the server. |
+
+## Define the API
+
+Use whichever HTTP API your client and server agree on. The fleet sets the
+base URL. The server code defines routes, request bodies and responses, and
+the ROS client implements that contract. With a hosted API, use the provider's
+contract and configure its key in the client environment or secret store.
+
+For example, the disaster-dataset detector uses a custom `POST /detect`
+request with a base64 image and detection settings in JSON. A separate VLM
+client can send OpenAI-style requests to `/chat/completions`. Other clients
+can use their own routes, input encodings, and responses. An endpoint with
+only a `url` assigns an API that is already running. It creates no container.
 
 ## Bring your own server
 
@@ -130,44 +164,19 @@ calls Compose. Use those variables in your Compose port mappings to let the
 planner catch duplicate declared ports on a host. Keep credentials in the
 client's secret store or host-local Compose secrets.
 
-## Plan and run
+## Inspect or manage a single server
 
 ```bash
 airstack inference plan --fleet field_search
+airstack inference run --fleet field_search --host compute-1 --server detector -- ps
 ```
 
-The plan prints placements and the URLs assigned to each robot. On a
-compute computer with AirStack installed, select that computer's host label
-to run its assigned servers on the local Docker engine.
-
-```bash
-airstack inference run --fleet field_search --host compute-1 -- up -d
-airstack inference run --fleet field_search --host compute-1 --server detector_1 -- ps
-```
-
-For a Docker-only computer, export a launcher for each managed host.
-
-```bash
-airstack inference plan --fleet field_search --output /tmp/field-search-servers
-```
-
-Use a new output directory when regenerating. Copy the relevant script to
-each compute computer and make its Compose file, build context, and
-referenced files available in the same relative locations. Run the launcher
-from that deployment directory, or point `AIRSTACK_INFERENCE_ROOT` at it.
-
-```bash
-# On compute-1, from the deployment checkout, after providing its local settings
-bash /path/to/compute-1.sh config --quiet
-bash /path/to/compute-1.sh up -d
-bash /path/to/compute-1.sh ps
-```
-
-Both commands start the servers assigned to that host. Use `logs --tail 50`
-to inspect startup or `down` to stop them. To target one server, use
-`bash /path/to/compute-1.sh --server detector_1 ps`. Docker Compose gives
-each server a stable project name so it can manage that server's containers
-independently. Existing API endpoints need no launcher.
+The plan prints placements and endpoint assignments. Run the second command
+on `compute-1`. You can substitute `logs --tail 50` or `down` for `ps`.
+For computers with Docker Compose alone, the optional
+`airstack inference plan --fleet field_search --output <new-dir>` command
+exports host launchers. Run each launcher from a directory containing its
+Compose file and dependencies at the relative paths specified in the fleet.
 
 Launch the robot stack with `airstack up --fleet field_search` and your usual
 hardware or simulation options. The robot's AirStack shell exports each
@@ -176,10 +185,10 @@ client read the corresponding variable or pass it to a ROS parameter from your
 stack. The clients still decide how to handle request timeouts and unavailable
 services.
 
-To disable a managed server, run `--server detector_1 down` with its existing
-launcher and set `enabled: false` on that server. Replan and restart the
-affected stack clients to apply the new URLs. A binding to a disabled server
-exports an empty string. An unmapped variable is left alone.
+To disable a managed server, set `enabled: false` and stop the existing
+instance using the single-server command with `down`. Restart the affected
+stack clients to apply the new URLs. A binding to a disabled server exports
+an empty string. An unmapped variable is left alone.
 
 If a client cannot connect, check the exact URL in its AirStack shell, then
 probe it from that same container. For the detector example, check

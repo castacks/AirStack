@@ -4,7 +4,9 @@
 """Plan where inference servers run and which endpoints each robot uses."""
 
 import argparse
+import os
 import shlex
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -12,15 +14,20 @@ from pathlib import Path
 from resolve_fleet import FleetError, INFERENCE_NAME, load_fleet, resolve_fleet, validate_fleet
 
 
-def server_commands(servers, root, fleet_name, *, selected_host=None, selected_server=None):
+def server_commands(servers, root, fleet_name, *, selected_host=None, selected_server=None,
+                    include_disabled=False):
     hosts = {}
     for name, server in sorted(servers.items()):
         host = server["host"]
-        if not server["enabled"] or (selected_host is not None and host != selected_host):
+        if not server["enabled"] and not include_disabled:
+            continue
+        if selected_host is not None and host != selected_host:
             continue
         if selected_server is not None and name != selected_server:
             continue
         compose = server["compose"]
+        if not INFERENCE_NAME.fullmatch(fleet_name):
+            raise FleetError("use a lowercase fleet filename for inference server deployment")
         if not (root / compose).is_file():
             raise FleetError(f"inference server '{name}' compose file not found: {compose}")
         # Keep project names stable so a regenerated launcher can stop an existing server.
@@ -87,36 +94,52 @@ def main(argv=None):
         argv, compose_args = argv[:boundary], argv[boundary + 1:]
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["plan", "run"])
+    parser.add_argument("action", choices=["plan", "run", "local"])
     parser.add_argument("fleet_file", type=Path)
     parser.add_argument("--project-root", type=Path, required=True)
     parser.add_argument("--output", type=Path,
                         help="write one launcher per host to a new directory")
     parser.add_argument("--host", help="run servers assigned to this host on the local Docker engine")
     parser.add_argument("--server", help="run only this server on the selected host")
+    parser.add_argument("--dry-run", action="store_true", help="show the local servers to start")
     args = parser.parse_args(argv)
     if args.action == "run":
-        if not args.host or not compose_args or args.output is not None:
+        if not args.host or not compose_args or args.output is not None or args.dry_run:
             parser.error("run needs --host <name> [--server <name>] -- <compose command> [args...]")
-    elif args.host is not None or args.server is not None or compose_args:
+    elif args.action == "local":
+        if (args.host is not None or args.server is not None or args.output is not None
+                or not compose_args or compose_args[0] not in {"up", "down"}):
+            parser.error("local needs [--dry-run] -- up|down [args...]")
+    elif args.host is not None or args.server is not None or compose_args or args.dry_run:
         parser.error("plan only accepts --output <new-dir> after the fleet selection")
     try:
         fleet_name = args.fleet_file.stem
-        if not INFERENCE_NAME.fullmatch(fleet_name):
-            raise FleetError("use a lowercase fleet filename for inference server deployment")
         fleet = load_fleet(args.fleet_file)
         errors = validate_fleet(fleet, args.project_root)
         if errors:
             raise FleetError("\n".join(errors))
         resolved = resolve_fleet(fleet, args.project_root)
         servers = resolved["inference"]["servers"]
+        host = args.host
+        if args.action == "local":
+            host = os.environ.get("AIRSTACK_INFERENCE_HOST") or socket.gethostname().split(".")[0].lower()
+        stopping = bool(compose_args and compose_args[0] == "down")
         hosts = server_commands(servers, args.project_root, fleet_name,
-                                selected_host=args.host, selected_server=args.server)
-        if args.action == "run":
-            if args.host not in hosts:
+                                selected_host=host, selected_server=args.server,
+                                include_disabled=stopping)
+        if args.action in {"run", "local"}:
+            commands = hosts.get(host, {})
+            if not commands and args.action == "run":
                 target = f"server '{args.server}' on host" if args.server else "servers on host"
-                raise FleetError(f"no enabled {target} '{args.host}'")
-            for command in hosts[args.host].values():
+                qualifier = "" if stopping else "enabled "
+                raise FleetError(f"no {qualifier}{target} '{host}'")
+            for name, command in commands.items():
+                if args.dry_run:
+                    print(f"Would start inference server {name} on {host}")
+                    continue
+                if args.action == "local":
+                    print(f"{'Stopping' if stopping else 'Starting'} inference server {name} on {host}",
+                          flush=True)
                 result = subprocess.run([*command, *compose_args], cwd=args.project_root)
                 if result.returncode:
                     return result.returncode

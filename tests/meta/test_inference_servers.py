@@ -4,6 +4,7 @@
 
 import json
 import os
+import socket
 import subprocess
 import sys
 
@@ -142,6 +143,54 @@ def test_run_selects_local_host_and_server(fleet, tmp_path):
     assert wrong_host.returncode == 1
     assert "no enabled server 'two' on host 'box-a'" in wrong_host.stderr
     assert not wrong_host.stdout
+
+
+def test_fleet_up_and_down_manage_servers_on_this_host(fleet, tmp_path):
+    servers = fleet["inference"]["servers"]
+    servers["one"]["host"] = socket.gethostname().split(".")[0].lower()
+    servers["extra"]["host"] = servers["one"]["host"]
+    servers["extra"]["enabled"] = False
+    servers["two"]["compose"] = "only-on-other-host/compose.yaml"
+    path = write_fleet(tmp_path, fleet)
+    docker = tmp_path / "docker"
+    trace = tmp_path / "docker.log"
+    docker.write_text('#!/bin/bash\nprintf "%s\\n" "$*" >> "$DOCKER_TRACE"\n')
+    docker.chmod(0o755)
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "DOCKER_TRACE": str(trace),
+           "AIRSTACK_SKIP_PREFLIGHT": "1", "AIRSTACK_NO_STACK_MODULE_SYNC": "1",
+           "AIRSTACK_NO_IMAGE_BUILD": "1", "AIRSTACK_REGISTRY_CACHE": "",
+           "AIRSTACK_INFERENCE_HOST": "", "AUTONOMY_ROLE": ""}
+    base = ROOT / "airstack.sh"
+
+    preview = run(base, "up", "--fleet", path, "--sim", "simple", "--config-only", env=env)
+    assert "Would start inference server one" in preview.stdout
+    assert "--project-name airstack-offboard-" not in (
+        trace.read_text() if trace.exists() else ""
+    )
+
+    trace.write_text("")
+    run(base, "up", "--fleet", path, "--sim", "simple", env=env)
+    up = [line for line in trace.read_text().splitlines() if " up " in line]
+    assert len(up) == 2
+    assert "--project-name airstack-offboard-mixed-offboard--one" in up[0]
+    assert " up -d --wait --no-build" in up[0]
+    assert f"-f {ROOT / 'docker-compose.yaml'}" in up[1]
+
+    trace.write_text("")
+    run(base, "down", "--fleet", path, env=env)
+    down = [line for line in trace.read_text().splitlines() if " down" in line]
+    assert len(down) == 3
+    assert f"-f {ROOT / 'docker-compose.yaml'}" in down[0]
+    # A server disabled since the last up still gets stopped.
+    assert "--project-name airstack-offboard-mixed-offboard--extra" in down[1]
+    assert "--project-name airstack-offboard-mixed-offboard--one" in down[2]
+
+    for action in ("up", "down"):
+        trace.write_text("")
+        run(base, action, "--fleet", path, "--inference-only", env=env)
+        invocations = trace.read_text()
+        assert "--project-name airstack-offboard-mixed-offboard--one" in invocations
+        assert f"-f {ROOT / 'docker-compose.yaml'}" not in invocations
 
 
 @pytest.mark.parametrize("issue, message", [
