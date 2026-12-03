@@ -6,11 +6,11 @@
 # a slow apt/bootstrap. Build it and push to a registry your OSMO pool can pull:
 #
 #   docker build -f runner.Dockerfile \
-#       --build-arg RUNNER_VERSION=2.336.0 \
-#       -t <registry>/airstack-ci-runner:2.336.0 .
-#   docker push <registry>/airstack-ci-runner:2.336.0
+#       --build-arg RUNNER_VERSION=2.338.2 \
+#       -t <registry>/airstack-ci-runner:2.338.2 .
+#   docker push <registry>/airstack-ci-runner:2.338.2
 #
-# Then set `runner_image: <registry>/airstack-ci-runner:2.336.0` in config.yaml.
+# Then set `runner_image: <registry>/airstack-ci-runner:2.338.2` in config.yaml.
 # Keep RUNNER_VERSION in sync with the actions/runner release you want.
 #
 # GPU-in-Docker-in-Docker: the OSMO task must run privileged (see
@@ -52,7 +52,7 @@ https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_C
   && rm -rf /var/lib/apt/lists/*
 
 # GitHub Actions runner (self-contained; version pinned at build time).
-ARG RUNNER_VERSION=2.336.0
+ARG RUNNER_VERSION=2.338.2
 RUN mkdir -p /home/runner/actions-runner \
   && cd /home/runner/actions-runner \
   && curl -fsSL -o runner.tar.gz \
