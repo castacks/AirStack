@@ -20,3 +20,7 @@ services:
       WORKER_ID: "${OFFBOARD_WORKER_ID:-mock}"
     ports:
       - "127.0.0.1:${OFFBOARD_API_PORT:?}:8000"
+  diagnostics:
+    profiles: [offboard]
+    image: python:3.12-alpine
+    command: ["python", "-V"]

@@ -6,6 +6,22 @@ share an endpoint, and the same fleet can also have dedicated workers.
 Offboard compute is opt-in. The fleet supplies URLs and deployment assignments,
 and your client and server define the API.
 
+## How it fits with onboard and offboard profiles
+
+AirStack's `offboard` Compose profile starts the ground station and
+`robot-offboard`, which runs the offboard ROS stack entry once per robot.
+`desktop_split` runs the onboard and offboard ROS services on the same
+desktop. [Split fleet placement](fleets.md#split-placement-hosts) assigns
+individual ROS stack entries to ground hosts through `hosts:`.
+
+Offboard compute defines separate Compose projects for HTTP servers. One
+project can serve several drones, and a dedicated compute computer can run
+it with Docker Compose alone. A client can run in a full onboard stack or
+in either half of a split stack. Both halves get the URLs for their robot
+identity, so the client uses the same fleet assignment wherever it runs.
+When a ground station also hosts a model, run its ROS services using the
+usual profile and start the model project on that computer separately.
+
 ## Configure a fleet
 
 Add `offboard_compute` and per-robot `offboard_endpoints` in your
@@ -79,9 +95,11 @@ that subscribes to topics belongs with the ROS stack or its module.
 
 Worker paths are relative to the deployment checkout. You can add
 `env_file: config/local/detector.env` to a worker to pass a host-local
-Compose interpolation file explicitly. Supply values like `DETECTOR_IMAGE`
-and `OFFBOARD_BIND_IP` in that file or in the host shell. The worker's
-`ports` entries set the corresponding `*_PORT` variables when the launcher
+Compose interpolation file explicitly. The worker uses this file in place
+of the AirStack checkout's `.env`. It can set its own `COMPOSE_PROFILES`
+for services defined in the worker's Compose file. Supply values like
+`DETECTOR_IMAGE` and `OFFBOARD_BIND_IP` in that file or in the host shell.
+The worker's `ports` entries set the corresponding `*_PORT` variables when the launcher
 calls Compose. Use those variables in your Compose port mappings to let the
 planner catch duplicate declared ports on a host. Keep credentials in the
 client's secret store or host-local Compose secrets.
@@ -89,17 +107,28 @@ client's secret store or host-local Compose secrets.
 ## Plan and run
 
 ```bash
-airstack offboard plan --fleet field_search
-airstack offboard plan --fleet field_search --output /tmp/field-search-workers
+airstack offboard-compute plan --fleet field_search
 ```
 
-The first command prints placements and the URLs assigned to each robot.
-The second also writes one script per managed host. Use a new output directory
-when regenerating. Copy the relevant script to each compute computer and make
-its Compose file, build context, and referenced files available in the same
-relative locations. The compute computer only needs Docker Compose and the
-dependencies of your chosen server. Run the launcher from the deployment
-checkout, or point `AIRSTACK_OFFBOARD_ROOT` at that directory.
+The plan prints placements and the URLs assigned to each robot. On a
+compute computer with AirStack installed, select that computer's host label
+to run its assigned projects on the local Docker engine.
+
+```bash
+airstack offboard-compute run --fleet field_search --host compute-1 -- up -d
+airstack offboard-compute run --fleet field_search --host compute-1 --worker detector_1 -- ps
+```
+
+For a Docker-only computer, export a launcher for each managed host.
+
+```bash
+airstack offboard-compute plan --fleet field_search --output /tmp/field-search-workers
+```
+
+Use a new output directory when regenerating. Copy the relevant script to
+each compute computer and make its Compose file, build context, and
+referenced files available in the same relative locations. Run the launcher
+from that deployment directory, or point `AIRSTACK_OFFBOARD_ROOT` at it.
 
 ```bash
 # On compute-1, from the deployment checkout, after providing its local settings
@@ -108,9 +137,9 @@ bash /path/to/compute-1.sh up -d
 bash /path/to/compute-1.sh ps
 ```
 
-The launcher runs Compose once for each worker assigned to that host, with a
-stable project name for each worker. Use `logs --tail 50` to inspect startup or
-`down` to stop the projects. To target one project, use a command such as
+Both commands run Compose once for each worker assigned to that host, with
+the same stable project name for each worker. Use `logs --tail 50` to
+inspect startup or `down` to stop the projects. To target one project, use
 `bash /path/to/compute-1.sh --worker detector_1 ps`. API-only endpoints have
 no launcher.
 

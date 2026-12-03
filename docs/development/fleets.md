@@ -167,6 +167,11 @@ ground:
   split stack a fleet places.
 - There is no separate role variable: the entry point *is* the role.
 
+Use [offboard compute](offboard_compute.md) for HTTP APIs consumed from any
+stack entry. A split stack can run its ROS offboard entry on a ground host
+while using a shared API on that host or a dedicated worker on another
+computer.
+
 ## Simulation
 
 - **Isaac Sim** — `simulation/isaac-sim/launch_scripts/fleet_spawn.py`

@@ -21,8 +21,10 @@ its own notes. -->
 
 - **Opt-in offboard compute for fleets.** Assign each robot any combination of
   shared, dedicated, and existing HTTP endpoints. Use
-  `airstack offboard plan` to create per-host launchers for user-supplied
-  Compose workers. See [Offboard Compute](../development/offboard_compute.md).
+  `airstack offboard-compute` to run user-supplied Compose workers by host or
+  export launchers for Docker-only computers. The worker projects are
+  independent of the onboard and offboard ROS profiles.
+  See [Offboard Compute](../development/offboard_compute.md).
 
 - **Project AirSim simulator backend (`airstack up --sim projectairsim`).**
   [Project AirSim](https://github.com/iamaisim/ProjectAirSim), the

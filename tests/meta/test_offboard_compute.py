@@ -82,7 +82,7 @@ def test_plan_generates_host_launchers_and_skips_disabled_workers(fleet, tmp_pat
     fleet["offboard_compute"]["workers"]["extra"]["env_file"] = "config/local/extra settings.env"
     path = write_fleet(tmp_path, fleet)
     output = tmp_path / "launchers"
-    result = run(ROOT / "airstack.sh", "offboard", "plan", "--fleet", path, "--output", output)
+    result = run(ROOT / "airstack.sh", "offboard-compute", "plan", "--fleet", path, "--output", output)
     assert "robot_2 DETECTOR_URL=<disabled>" in result.stdout
     assert "robot_2 VLM_URL=https://models.example/v1" in result.stdout
     assert resolve(path, "--robot", "robot_2", "--offboard-env").stdout.splitlines()[0] == (
@@ -92,27 +92,56 @@ def test_plan_generates_host_launchers_and_skips_disabled_workers(fleet, tmp_pat
 
     # Observe Compose's real argv and environment boundary with a fake Docker CLI.
     docker = tmp_path / "docker"
-    docker.write_text('#!/bin/bash\nprintf "%s|" "$OFFBOARD_API_PORT" "$@"\nprintf "\\n"\n')
+    docker.write_text(
+        '#!/bin/bash\nprintf "%s|" "${COMPOSE_PROFILES-unset}" "$OFFBOARD_API_PORT" "$@"\n'
+        'printf "\\n"\n'
+    )
     docker.chmod(0o755)
     launcher = output / "box-a.sh"
     env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}",
-           "OFFBOARD_API_PORT": "9999", "AIRSTACK_OFFBOARD_ROOT": str(ROOT)}
+           "OFFBOARD_API_PORT": "9999", "COMPOSE_PROFILES": "offboard",
+           "AIRSTACK_OFFBOARD_ROOT": str(ROOT)}
     invocations = run(launcher, "up", "-d", env=env)
     assert invocations.stdout.splitlines() == [
-        f"8201|compose|--project-name|airstack-offboard-mixed-offboard--extra|"
+        f"unset|8201|compose|--project-name|airstack-offboard-mixed-offboard--extra|"
         f"--env-file|config/local/extra settings.env|-f|{COMPOSE}|up|-d|",
-        f"8200|compose|--project-name|airstack-offboard-mixed-offboard--one|-f|{COMPOSE}|up|-d|",
+        f"unset|8200|compose|--project-name|airstack-offboard-mixed-offboard--one|"
+        f"--env-file|/dev/null|-f|{COMPOSE}|up|-d|",
     ]
     chosen = run(launcher, "--worker", "one", "down", env=env)
     assert chosen.stdout.splitlines() == [
-        f"8200|compose|--project-name|airstack-offboard-mixed-offboard--one|-f|{COMPOSE}|down|",
+        f"unset|8200|compose|--project-name|airstack-offboard-mixed-offboard--one|"
+        f"--env-file|/dev/null|-f|{COMPOSE}|down|",
     ]
     missing = run(launcher, "--worker", "two", "down", env=env, check=False)
     assert missing.returncode == 1 and "Unknown worker" in missing.stderr
     assert not missing.stdout
-    retry = run(ROOT / "airstack.sh", "offboard", "plan", "--fleet", path, "--output", output,
+    retry = run(ROOT / "airstack.sh", "offboard-compute", "plan", "--fleet", path, "--output", output,
                 check=False)
     assert retry.returncode != 0
+
+
+def test_run_selects_local_host_and_worker(fleet, tmp_path):
+    # A deployment checkout can contain just the selected host's Compose files.
+    fleet["offboard_compute"]["workers"]["two"]["compose"] = "other-host/compose.yaml"
+    docker = tmp_path / "docker"
+    docker.write_text('#!/bin/bash\nprintf "%s\\n" "${COMPOSE_PROFILES-unset}" "$@"\n')
+    docker.chmod(0o755)
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}",
+           "COMPOSE_PROFILES": "desktop_split"}
+    path = write_fleet(tmp_path, fleet)
+    command = (ROOT / "airstack.sh", "offboard-compute", "run", "--fleet", path, "--host", "box-a")
+    result = run(*command, "--worker", "one", "--", "up", "-d", env=env)
+    assert result.stdout.splitlines() == [
+        "unset", "compose", "--project-name", "airstack-offboard-mixed-offboard--one",
+        "--env-file", "/dev/null", "-f", COMPOSE, "up", "-d",
+    ]
+    all_workers = run(*command, "--", "ps", env=env)
+    assert all_workers.stdout.count("airstack-offboard-mixed-offboard--") == 2
+    wrong_host = run(*command, "--worker", "two", "--", "up", "-d", env=env, check=False)
+    assert wrong_host.returncode == 1
+    assert "no enabled worker 'two' on host 'box-a'" in wrong_host.stderr
+    assert not wrong_host.stdout
 
 
 @pytest.mark.parametrize("issue, message", [
@@ -155,7 +184,7 @@ def test_existing_api_needs_no_worker(fleet, tmp_path):
         del fleet["robots"][key]["offboard_endpoints"]["DETECTOR_URL"]
     path = write_fleet(tmp_path, fleet)
     output = tmp_path / "launchers"
-    result = run(ROOT / "airstack.sh", "offboard", "plan", "--fleet", path, "--output", output)
+    result = run(ROOT / "airstack.sh", "offboard-compute", "plan", "--fleet", path, "--output", output)
     assert "robot_1 VLM_URL=https://models.example/v1" in result.stdout
     assert "No managed offboard workers" in result.stdout
     assert not output.exists()
