@@ -70,9 +70,9 @@ cd .github/orchestrator
 ./build-and-push.sh
 # or manually:
 # docker build -f runner.Dockerfile \
-#   --build-arg RUNNER_VERSION=2.334.0 \
-#   -t airlab-docker.andrew.cmu.edu/airstack/airstack-ci-runner:2.334.0 .
-# docker push airlab-docker.andrew.cmu.edu/airstack/airstack-ci-runner:2.334.0
+#   --build-arg RUNNER_VERSION=2.338.2 \
+#   -t airlab-docker.andrew.cmu.edu/airstack/airstack-ci-runner:2.338.2 .
+# docker push airlab-docker.andrew.cmu.edu/airstack/airstack-ci-runner:2.338.2
 ```
 
 No local Docker? Submit the one-shot OSMO builder (needs your Harbor creds in OSMO):
@@ -82,7 +82,7 @@ osmo workflow submit .github/orchestrator/build-runner-on-osmo.yaml \
   --pool airstack --priority HIGH
 ```
 
-Set `runner_image: airlab-docker.andrew.cmu.edu/airstack/airstack-ci-runner:2.334.0` in `config.yaml` (step 4). Keep `RUNNER_VERSION` in sync with an [actions/runner release](https://github.com/actions/runner/releases).
+Set `runner_image: airlab-docker.andrew.cmu.edu/airstack/airstack-ci-runner:2.338.2` in `config.yaml` (step 4). Keep `RUNNER_VERSION` in sync with an [actions/runner release](https://github.com/actions/runner/releases). GitHub stops accepting old runner versions some time after a newer release, so bump it whenever workers log `Runner version vX is deprecated and cannot receive messages` (see the table in Debugging step 5): build and push the new tag, then point `runner_image` at it and restart the service.
 
 **Pool note (AirLab):** use the Keycloak-autosynced `airstack` pool (`privileged_allowed: true`). A hand-created `airstack-ci` pool is wiped by `synchronize_osmo_team_pools.py`. Ephemerality is per-job OSMO workflows, not a separate pool.
 
@@ -188,6 +188,9 @@ per-repo setup.
 
 - **State file**: `/var/lib/airstack-orchestrator/state.json` is the in-flight job tracker (`job_id → workflow_id`). Wiping it triggers an orphan sweep on the next reap iteration — active `gha-runner-*` workflows will be cancelled. Don't wipe it while jobs are mid-flight unless that's what you want.
 - **Straggler**: any workflow whose job has run longer than `max_job_minutes` (default 48h) is force-cancelled regardless of GitHub job status.
+- **Dead workers**: when a worker's OSMO workflow has ended but its job is still queued (the runner died before taking a job, or took another job with the same labels), the reap loop drops the entry and deletes the unused runner registration, and the spawn loop submits a new worker. The log line is `worker ... ended (...) while the job is still queued`; if it repeats for every job, read one worker's `osmo workflow logs`.
+- **Runner registrations**: every worker is a JIT runner registration on the repo. GitHub caps a repo at 10,000 registrations, after which every mint fails. The orchestrator deletes the registration when the OSMO submit fails or the worker dies unused; a worker that ran a job removes its own.
+- **GitHub rate limits**: on a 429, or a 403 that GitHub marks as rate limiting, the orchestrator pauses all GitHub calls for the `Retry-After` time, or 60 s doubling to 15 min while GitHub keeps refusing (`pausing GitHub calls for ...` in the log). Retrying straight away keeps GitHub's secondary limit tripped. The PAT's rate limit is per account: heavy `gh` use by the same account (for example bulk-deleting runners) starves the orchestrator.
 - **OSMO token rotation** (tokens expire — default 31 days): mint a new one and restart.
   ```bash
   # (admin) osmo token set svc-airstack-ci-token-2 --user svc-airstack-ci \
@@ -288,6 +291,7 @@ nvidia-smi
 | `nvidia-smi unavailable` / no GPU | GPU not requested/passed, or toolkit missing | Check `gpu:` request, platform GPUs, privileged |
 | `Could not connect to api.github.com` | Egress blocked from the pool | Allow outbound 443 from the CI pool |
 | `Bad credentials` / `Invalid ... runnerEvent` | JIT config TTL elapsed before `run.sh` started | Prebake the image (already done) so start is fast |
+| `Runner version vX is deprecated and cannot receive messages`, worker exits within a second | The image's `actions/runner` is too old for GitHub | Rebuild the image with a current `RUNNER_VERSION` (step 1) and update `runner_image`. Until then every worker dies; the reap loop frees each dead worker's slot and resubmits |
 | `Cannot connect to the Docker daemon` during tests | inner dockerd crashed | Read `/var/log/dockerd.log` via `osmo workflow exec` |
 | Runner registered, then `pytest` failed | A normal test failure | Read the GitHub Actions log — the canonical view |
 | `No space left on device` | `storage` too small for images + sim assets | Bump `storage` in `config.yaml` |

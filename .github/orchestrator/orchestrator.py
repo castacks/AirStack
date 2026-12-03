@@ -92,20 +92,74 @@ def parse_iso(s: str) -> datetime:
     return datetime.fromisoformat(s)
 
 
-# ── GitHub API (unchanged from the OpenStack backend) ─────────────────────────
+# ── GitHub API ────────────────────────────────────────────────────────────────
+
+# GitHub asks clients hit by a secondary rate limit to wait at least a minute
+# and to back off further if they keep getting limited; retrying straight away
+# extends the block.
+GH_BACKOFF_MIN_S = 60
+GH_BACKOFF_MAX_S = 900
+
+
+class GitHubRateLimited(Exception):
+    """GitHub refused a call with 403/429; stop calling for `retry_after_s`."""
+
+    def __init__(self, retry_after_s: float | None, detail: str):
+        super().__init__(detail)
+        self.retry_after_s = retry_after_s
+
+
+def _rate_limit_wait_s(r: requests.Response) -> float | None:
+    """Wait GitHub asked for, from Retry-After or an exhausted primary limit."""
+    retry_after = r.headers.get("Retry-After")
+    if retry_after and retry_after.isdigit():
+        return float(retry_after)
+    if r.headers.get("X-RateLimit-Remaining") == "0":
+        reset = r.headers.get("X-RateLimit-Reset")
+        if reset and reset.isdigit():
+            return max(0.0, int(reset) - time.time()) + 1
+    return None
+
+
+def _is_rate_limited(r: requests.Response) -> bool:
+    # A 403 is also "no access" (e.g. the PAT can't see one of `repos:`); only
+    # treat it as rate limiting when GitHub says so, so one inaccessible repo
+    # doesn't pause the whole orchestrator.
+    if r.status_code == 429:
+        return True
+    if r.status_code != 403:
+        return False
+    return (
+        "Retry-After" in r.headers
+        or r.headers.get("X-RateLimit-Remaining") == "0"
+        or "rate limit" in r.text.lower()
+    )
+
+
+def _check_response(r: requests.Response) -> None:
+    if _is_rate_limited(r):
+        detail = r.text[:200].strip()
+        raise GitHubRateLimited(
+            _rate_limit_wait_s(r),
+            f"{r.status_code} {r.url}: {detail}",
+        )
+    r.raise_for_status()
+
+
+def _gh_headers(pat: str) -> dict:
+    return {
+        "Authorization": f"Bearer {pat}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
 
 def gh_request(method: str, path: str, pat: str, **kwargs: Any) -> Any:
     url = f"{GITHUB_API}{path}"
     headers = kwargs.pop("headers", {})
-    headers.update(
-        {
-            "Authorization": f"Bearer {pat}",
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-        }
-    )
+    headers.update(_gh_headers(pat))
     r = requests.request(method, url, headers=headers, timeout=30, **kwargs)
-    r.raise_for_status()
+    _check_response(r)
     if not r.text:
         return None
     return r.json()
@@ -141,7 +195,12 @@ def find_queued_jobs(repo: str, runner_labels: list[str], pat: str) -> list[dict
 def mint_jit_config(
     repo: str, runner_name: str, runner_labels: list[str], pat: str,
     runner_group_id: int = 1,
-) -> str:
+) -> tuple[int | None, str]:
+    """Register a JIT runner. Returns (runner_id, encoded_jit_config).
+
+    The registration exists from this moment on: whoever mints it must delete
+    it if no worker ever runs it (see delete_runner).
+    """
     body = {
         "name": runner_name,
         "runner_group_id": runner_group_id,
@@ -153,24 +212,45 @@ def mint_jit_config(
         pat,
         json=body,
     )
-    return resp["encoded_jit_config"]
+    runner_id = (resp.get("runner") or {}).get("id")
+    return runner_id, resp["encoded_jit_config"]
+
+
+def delete_runner(
+    repo: str, pat: str, runner_id: int | None = None, runner_name: str | None = None,
+) -> bool:
+    """Delete a runner registration by id (or by name). True if one was removed.
+
+    Registrations a worker never used stay behind as offline runners; enough of
+    them hit GitHub's per-repo runner cap and block every new registration.
+    """
+    if runner_id is None and runner_name:
+        listed = gh_request(
+            "GET", f"/repos/{repo}/actions/runners?name={runner_name}", pat
+        )
+        for runner in (listed or {}).get("runners", []):
+            if runner.get("name") == runner_name:
+                runner_id = runner.get("id")
+                break
+    if runner_id is None:
+        return False
+    r = requests.delete(
+        f"{GITHUB_API}/repos/{repo}/actions/runners/{runner_id}",
+        headers=_gh_headers(pat), timeout=30,
+    )
+    if r.status_code == 404:
+        return False
+    _check_response(r)
+    return True
 
 
 def get_job_status(repo: str, job_id: str, pat: str) -> dict | None:
     """Return the job dict, or None if 404 (job purged)."""
     url = f"{GITHUB_API}/repos/{repo}/actions/jobs/{job_id}"
-    r = requests.get(
-        url,
-        headers={
-            "Authorization": f"Bearer {pat}",
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-        timeout=30,
-    )
+    r = requests.get(url, headers=_gh_headers(pat), timeout=30)
     if r.status_code == 404:
         return None
-    r.raise_for_status()
+    _check_response(r)
     return r.json()
 
 
@@ -349,6 +429,11 @@ class Orchestrator:
 
         self.stop_evt = threading.Event()
 
+        # GitHub rate-limit backoff (monotonic deadline + last wait, which
+        # doubles while GitHub keeps refusing).
+        self._gh_backoff_until = 0.0
+        self._gh_backoff_s = 0.0
+
         # Establish the OSMO session up-front for early feedback; individual
         # commands re-login on demand if the session lapses.
         self._login()
@@ -356,6 +441,38 @@ class Orchestrator:
     def stop(self, *_: Any) -> None:
         log.info("stop signal received; draining loops")
         self.stop_evt.set()
+
+    # ── GitHub rate limiting ─────────────────────────────────────────────────
+
+    def _gh_backing_off(self) -> bool:
+        return time.monotonic() < self._gh_backoff_until
+
+    def _note_rate_limit(self, e: GitHubRateLimited) -> None:
+        """Pause all GitHub calls. Retrying while limited extends the block."""
+        if e.retry_after_s is not None:
+            wait = max(e.retry_after_s, 1.0)
+        else:
+            wait = min(max(GH_BACKOFF_MIN_S, self._gh_backoff_s * 2), GH_BACKOFF_MAX_S)
+        self._gh_backoff_s = wait
+        self._gh_backoff_until = time.monotonic() + wait
+        log.warning("GitHub refused a call (%s); pausing GitHub calls for %.0fs",
+                    e, wait)
+
+    def _discard_registration(
+        self, repo: str, runner_id: int | None, runner_name: str | None,
+    ) -> None:
+        """Best-effort delete of a runner registration no worker will use."""
+        try:
+            if delete_runner(repo, self.pat, runner_id, runner_name):
+                log.info("deleted unused runner registration %s",
+                         runner_name or runner_id)
+        except GitHubRateLimited as e:
+            self._note_rate_limit(e)
+            log.warning("left runner registration %s behind (rate limited)",
+                        runner_name or runner_id)
+        except Exception as e:  # noqa: BLE001
+            log.warning("could not delete runner registration %s: %s",
+                        runner_name or runner_id, e)
 
     # ── OSMO CLI plumbing ────────────────────────────────────────────────────
 
@@ -497,6 +614,8 @@ class Orchestrator:
     # ── loops ────────────────────────────────────────────────────────────────
 
     def spawn_once(self) -> None:
+        if self._gh_backing_off():
+            return
         state = load_state(self.state_path)
         active = len(state["jobs"])
         if active >= self.max_concurrent:
@@ -508,8 +627,12 @@ class Orchestrator:
                     (repo, j)
                     for j in find_queued_jobs(repo, self.runner_labels, self.pat)
                 )
+            except GitHubRateLimited as e:
+                self._note_rate_limit(e)
+                return
             except Exception as e:  # noqa: BLE001
                 log.warning("find_queued_jobs(%s) failed: %s", repo, e)
+        self._gh_backoff_s = 0.0
 
         for repo, job in queued:
             if active >= self.max_concurrent:
@@ -522,15 +645,24 @@ class Orchestrator:
             # OSMO workflow name doubles as the JIT runner registration name.
             workflow_name = f"{self.workflow_prefix}{job_id}-{ts}"
             tmp_path: str | None = None
+            runner_id: int | None = None
+            minted = False
             try:
-                jit = mint_jit_config(
+                runner_id, jit = mint_jit_config(
                     repo, workflow_name, self.runner_labels, self.pat
                 )
+                minted = True
                 workflow_yaml = self.render_workflow(workflow_name, jit)
                 tmp_path = self._write_temp_workflow(workflow_name, workflow_yaml)
                 workflow_id, live_name = self.submit_workflow(tmp_path)
+            except GitHubRateLimited as e:
+                # Only the mint calls GitHub, so nothing was registered.
+                self._note_rate_limit(e)
+                break
             except Exception as e:  # noqa: BLE001
                 log.exception("submit failed for job %s: %s", job_id, e)
+                if minted:
+                    self._discard_registration(repo, runner_id, workflow_name)
                 continue
             finally:
                 if tmp_path:
@@ -545,6 +677,7 @@ class Orchestrator:
                 "workflow_id": workflow_id,
                 "workflow_name": live_name,
                 "runner_name": workflow_name,
+                "runner_id": runner_id,
                 "submitted_at": now_utc_iso(),
                 "name": job["name"],
             }
@@ -561,6 +694,8 @@ class Orchestrator:
 
         # 1. Cancel workflows for completed / purged jobs.
         for job_id in list(state["jobs"].keys()):
+            if self._gh_backing_off():
+                break
             entry = state["jobs"][job_id]
             wid = entry["workflow_id"]
             # Entries written before multi-repo support carry no repo field;
@@ -568,6 +703,9 @@ class Orchestrator:
             entry_repo = entry.get("repo", self.repos[0])
             try:
                 job = get_job_status(entry_repo, job_id, self.pat)
+            except GitHubRateLimited as e:
+                self._note_rate_limit(e)
+                break
             except Exception as e:  # noqa: BLE001
                 log.warning("get_job_status(%s) failed: %s", job_id, e)
                 continue
@@ -585,6 +723,28 @@ class Orchestrator:
                              wid, status, job_id)
                 del state["jobs"][job_id]
                 continue
+
+            # 1b. Worker gone but the job is still queued: the runner died
+            #     before taking a job (e.g. GitHub rejected its runner version)
+            #     or took a different job with the same labels. Free the slot
+            #     so spawn_once submits a new worker, and drop the unused
+            #     registration. Without this the slot stays held until
+            #     max_job_minutes and enough of them stop all spawning.
+            if job.get("status") == "queued":
+                status = self.query_status(wid)
+                if _is_terminal(status):
+                    log.warning(
+                        "worker %s for job %s ended (%s) while the job is still "
+                        "queued; freeing its slot to resubmit. Worker log: "
+                        "`osmo workflow logs %s`",
+                        entry.get("workflow_name", wid), job_id, status,
+                        entry.get("workflow_name", wid),
+                    )
+                    self._discard_registration(
+                        entry_repo, entry.get("runner_id"), entry.get("runner_name"),
+                    )
+                    del state["jobs"][job_id]
+                    continue
 
             # 2. Force-reap stragglers older than max_job_minutes.
             age_min = (now - parse_iso(entry["submitted_at"])).total_seconds() / 60.0

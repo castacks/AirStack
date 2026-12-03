@@ -160,7 +160,7 @@ flowchart TB
 
 | Piece | File | What it contributes |
 |---|---|---|
-| Image | [`runner.Dockerfile`](../../../../.github/orchestrator/runner.Dockerfile) | Ubuntu 24.04 + Docker CE + compose/buildx + NVIDIA container toolkit + pinned `actions/runner` (2.334.0) |
+| Image | [`runner.Dockerfile`](../../../../.github/orchestrator/runner.Dockerfile) | Ubuntu 24.04 + Docker CE + compose/buildx + NVIDIA container toolkit + pinned `actions/runner` (2.338.2) |
 | Entrypoint | [`runner-entrypoint.sh`](../../../../.github/orchestrator/runner-entrypoint.sh) | Starts `dockerd`, waits up to 60 s for it, runs `nvidia-smi` as a non-fatal GPU sanity check, then `exec`s `run.sh --jitconfig` |
 | Pod shape | [`runner-workflow.yaml.j2`](../../../../.github/orchestrator/runner-workflow.yaml.j2) | Resource request, `privileged: true`, the JIT config and `RUNNER_ALLOW_RUNASROOT` env |
 | Sizing | `config.yaml` | `cpu: 8`, `gpu: 1`, `memory: 32Gi`, `storage: 300Gi` — sized for sim + robot + GCS images plus Isaac assets |

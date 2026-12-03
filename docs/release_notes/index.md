@@ -164,6 +164,18 @@ its own notes. -->
   rolled `develop`'s VERSION forward. It now skips only when `main` is
   already an ancestor of `develop`.
 
+- **Fixed: CI orchestrator recovers from dead workers and GitHub rate
+  limits.** Self-hosted CI stalled for a day: GitHub stopped accepting the
+  workers' `actions/runner` 2.336.0, so every OSMO worker exited within a
+  second, and each dead worker held one of the orchestrator's slots for
+  48 h. The runner image now defaults to 2.338.2. The orchestrator frees the
+  slot of a worker that ended while its job is still queued, and deletes the
+  unused runner registration there and when an OSMO submit fails (leaked
+  registrations can fill GitHub's 10,000-runner cap). On a GitHub rate limit
+  it pauses all GitHub calls (`Retry-After`, else 60 s doubling to 15 min)
+  instead of retrying every queued job. See the
+  [CI/CD Orchestrator runbook](../../tests/ci-cd-orchestrator.md).
+
 ## 0.20.12 — 2026-12-03
 
 - **Isaac Sim and ms-airsim images build again.** Both run PX4's
