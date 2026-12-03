@@ -216,7 +216,7 @@ def test_image_and_build_servers_generate_docker_config(fleet, tmp_path):
     result = run(*command, "run", "--fleet", path, "--host", "box-a", "--", "config", env=env)
     service = yaml.safe_load(result.stdout)["services"]["inference"]
     assert service["image"] == "example.test/detector:v1"
-    assert service["ports"] == [{"target": 8000, "published": "8200"}]
+    assert service["ports"] == [{"target": 8000, "published": "8200", "protocol": "tcp"}]
     assert service["command"] == ["serve", "--model", "test"]
     assert service["deploy"]["resources"]["reservations"]["devices"] == [
         {"driver": "nvidia", "capabilities": ["gpu"], "device_ids": ["0"]},
@@ -227,7 +227,44 @@ def test_image_and_build_servers_generate_docker_config(fleet, tmp_path):
     result = run(output / "box-b.sh", "config", env=env)
     service = yaml.safe_load(result.stdout)["services"]["inference"]
     assert service["build"] == STARTER
-    assert service["ports"] == [{"target": 8200, "published": "8200", "host_ip": "127.0.0.1"}]
+    assert service["ports"] == [
+        {"target": 8200, "published": "8200", "protocol": "tcp", "host_ip": "127.0.0.1"}
+    ]
+
+
+def test_udp_endpoint_and_tcp_server_can_share_a_port(fleet, tmp_path):
+    fleet["inference"] = {
+        "servers": {
+            "one": {"host": "box-a", "image": "test-http:v1", "port": 8200},
+            "two": {"host": "box-a", "image": "test-udp:v1", "port": 8200, "protocol": "udp"},
+        },
+        "endpoints": {"shared": {"url": "https://models.example/v1"}},
+    }
+    path = write_fleet(tmp_path, fleet)
+    robots = json.loads(resolve(path, "--json").stdout)["robots"]
+    assert [r["api_env"]["DETECTOR_URL"] for r in robots[:2]] == [
+        "http://box-a:8200", "udp://box-a:8200",
+    ]
+    docker = tmp_path / "docker"
+    docker.write_text("#!/bin/bash\ncat\n")
+    docker.chmod(0o755)
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"}
+    result = run(ROOT / "airstack.sh", "inference", "run", "--fleet", path, "--host",
+                 "box-a", "--server", "two", "--", "config", env=env)
+    assert yaml.safe_load(result.stdout)["services"]["inference"]["ports"] == [
+        {"target": 8200, "published": "8200", "protocol": "udp"},
+    ]
+
+    fleet["inference"]["endpoints"]["two"] = {"server": "two", "url": "http://box-a:8200"}
+    mismatch = resolve(write_fleet(tmp_path, fleet), "--validate", check=False)
+    assert mismatch.returncode == 1
+    assert "uses http but server 'two' publishes udp" in mismatch.stderr
+
+    del fleet["inference"]["endpoints"]["two"]
+    fleet["inference"]["servers"]["one"]["protocol"] = "udp"
+    duplicate = resolve(write_fleet(tmp_path, fleet), "--validate", check=False)
+    assert duplicate.returncode == 1
+    assert "port 8200 is claimed" in duplicate.stderr
 
 
 def test_implicit_endpoint_can_be_overridden_and_disabled(fleet, tmp_path):
@@ -255,6 +292,8 @@ def test_implicit_endpoint_can_be_overridden_and_disabled(fleet, tmp_path):
     ("invalid-flag", "enabled must be true or false"),
     ("image-port-conflict", "port 8200 is claimed"),
     ("image-and-build", "set exactly one of image, build, or compose"),
+    ("invalid-protocol", "protocol must be tcp or udp"),
+    ("missing-udp-port", "udp://host:port"),
 ])
 def test_invalid_fleet_fails_validation(fleet, tmp_path, issue, message):
     servers = fleet["inference"]["servers"]
@@ -276,8 +315,12 @@ def test_invalid_fleet_fails_validation(fleet, tmp_path, issue, message):
         servers["one"]["enabled"] = "false"
     elif issue == "image-port-conflict":
         servers["two"] = {"host": "box-a", "image": "test:v1", "port": 8200}
-    else:
+    elif issue == "image-and-build":
         servers["one"] = {"host": "box-a", "image": "test:v1", "build": STARTER, "port": 8200}
+    elif issue == "invalid-protocol":
+        servers["one"] = {"host": "box-a", "image": "test:v1", "port": 8200, "protocol": "sctp"}
+    else:
+        endpoints["shared"]["url"] = "udp://box-a"
     result = resolve(write_fleet(tmp_path, fleet), "--validate", check=False)
     assert result.returncode == 1
     assert message in result.stderr

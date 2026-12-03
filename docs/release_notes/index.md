@@ -24,6 +24,7 @@ its own notes. -->
   starts enabled inference servers assigned to the local host.
   For a server image or local model build, configure its host and port in
   the fleet file. A starter model server is available to try or adapt.
+  TCP is the default, and custom UDP clients can opt into UDP endpoints.
   Use `--inference` on dedicated inference computers.
   See [Inference Servers](../development/inference_servers.md).
 

@@ -17,7 +17,11 @@ from resolve_fleet import FleetError, INFERENCE_NAME, load_fleet, resolve_fleet,
 
 
 def standard_compose(server):
-    port = {"target": server["container_port"], "published": str(server["port"])}
+    port = {
+        "target": server["container_port"],
+        "published": str(server["port"]),
+        "protocol": server["protocol"],
+    }
     if "bind" in server:
         port["host_ip"] = server["bind"]
     service = {key: server[key] for key in ("image", "build", "command", "environment")

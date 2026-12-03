@@ -198,17 +198,23 @@ def _api_path(path, label):
 
 
 def _api_url(url, label):
+    socket_schemes = {"tcp", "udp"}
     try:
         if not isinstance(url, str) or any(ch.isspace() or ord(ch) < 32 for ch in url):
             raise ValueError
         parsed = urlsplit(url)
         port = parsed.port
-        if (parsed.scheme not in {"http", "https"} or not parsed.hostname
+        if (parsed.scheme not in {"http", "https"} | socket_schemes or not parsed.hostname
                 or parsed.username is not None or parsed.password is not None
-                or parsed.fragment or port == 0):
+                or parsed.fragment or port == 0
+                or (parsed.scheme in socket_schemes and port is None)):
             raise ValueError
     except ValueError:
-        raise FleetError(f"{label} must be an HTTP(S) URL without credentials or a fragment") from None
+        raise FleetError(
+            f"{label} must be an HTTP(S) URL or tcp://host:port or udp://host:port "
+            "without credentials or a fragment"
+        ) from None
+    return parsed.scheme
 
 
 def _api_port(port, label):
@@ -236,7 +242,7 @@ def _inference_server(entry, label):
         return {**cfg, "enabled": enabled, "ports": ports}
 
     _api_mapping(cfg, label, common | {
-        "image", "build", "port", "container_port", "bind", "command", "environment", "gpu",
+        "image", "build", "port", "container_port", "protocol", "bind", "command", "environment", "gpu",
     })
     if ("image" in cfg) == ("build" in cfg):
         raise FleetError(f"{label} must set exactly one of image, build, or compose")
@@ -250,6 +256,9 @@ def _inference_server(entry, label):
     container_port = cfg.get("container_port", port)
     _api_port(port, f"{label} port")
     _api_port(container_port, f"{label} container_port")
+    protocol = cfg.get("protocol", "tcp")
+    if protocol not in ("tcp", "udp"):
+        raise FleetError(f"{label} protocol must be tcp or udp")
     if "bind" in cfg:
         try:
             if not isinstance(cfg["bind"], str):
@@ -267,7 +276,7 @@ def _inference_server(entry, label):
     if "gpu" in cfg and cfg["gpu"] != "all" and (
             type(cfg["gpu"]) is not int or cfg["gpu"] < 0):
         raise FleetError(f"{label} gpu must be a nonnegative device index or 'all'")
-    return {**cfg, "enabled": enabled, "container_port": container_port}
+    return {**cfg, "enabled": enabled, "container_port": container_port, "protocol": protocol}
 
 
 def resolve_inference(fleet):
@@ -281,16 +290,21 @@ def resolve_inference(fleet):
         label = f"inference server '{name}'"
         cfg = _inference_server(entry, label)
         servers[name] = cfg
-        if cfg["enabled"]:
-            host = cfg["host"]
-            ports = cfg["ports"] if "compose" in cfg else {"port": cfg["port"]}
-            for var, port in ports.items():
-                if (host, port) in host_ports:
+        if not cfg["enabled"]:
+            continue
+        host = cfg["host"]
+        ports = cfg["ports"] if "compose" in cfg else {"port": cfg["port"]}
+        # A custom file's port variables can be used by either transport.
+        protocols = ("tcp", "udp") if "compose" in cfg else (cfg["protocol"],)
+        for var, port in ports.items():
+            for protocol in protocols:
+                key = host, port, protocol
+                if key in host_ports:
                     raise FleetError(f"inference server host '{host}' port {port} is claimed by "
-                                     f"{host_ports[host, port]} and {name}.{var}")
-                host_ports[host, port] = f"{name}.{var}"
+                                     f"{host_ports[key]} and {name}.{var} for {protocol}")
+                host_ports[key] = f"{name}.{var}"
     default_urls = {
-        name: f"http://{server['host']}:{server['port']}"
+        name: f"{'udp' if server['protocol'] == 'udp' else 'http'}://{server['host']}:{server['port']}"
         for name, server in servers.items() if "port" in server
     }
     endpoints = {
@@ -307,7 +321,12 @@ def resolve_inference(fleet):
             if server not in servers:
                 raise FleetError(f"{label} references unknown server '{server}'")
         url = cfg.get("url", default_urls.get(server))
-        _api_url(url, label)
+        scheme = _api_url(url, label)
+        if server in default_urls:
+            protocol = "udp" if scheme == "udp" else "tcp"
+            if servers[server]["protocol"] != protocol:
+                raise FleetError(f"{label} uses {scheme} but server '{server}' "
+                                 f"publishes {servers[server]['protocol']}")
         endpoints[name] = "" if server is not None and not servers[server]["enabled"] else url
     return {"servers": servers, "endpoints": endpoints}
 

@@ -1,8 +1,8 @@
 # Inference Servers
 
-An inference server exposes a model through an HTTP API. AirStack can start
-the server on a computer in your fleet and give each robot the URL it should
-call. You can run a detector on the drone, have several drones share a GPU
+An inference server exposes a model through a network API, usually HTTP.
+AirStack can start the server on a computer in your fleet and give each robot
+the URL it should call. You can run a detector on the drone, have several drones share a GPU
 server on the ground, or point a client at an existing API. A fleet can mix
 these setups.
 
@@ -113,6 +113,30 @@ custom mounts, multiple containers, or other Docker options. With a custom
 Compose file, declare the endpoint URL explicitly. An `env_file` is
 optional if your server needs host-local settings.
 
+### Choose TCP or UDP
+
+AirStack publishes a TCP port by default and gives the robot an HTTP URL.
+Set `protocol: udp` for a server that accepts UDP datagrams.
+
+```yaml
+inference:
+  servers:
+    detector:
+      host: compute-1
+      image: registry.example.org/team/udp-detector:v1
+      port: 8200
+      protocol: udp
+```
+
+Clients assigned to this server receive `udp://compute-1:8200`. The server
+must listen on UDP, and the client must send the datagrams it expects.
+The client also handles timeouts and any retries. The starter and existing
+HTTP detector use TCP.
+For a custom TCP protocol, use `protocol: tcp` and set an explicit
+`tcp://host:port` endpoint URL. TCP and UDP servers can use the same port
+number on a host. If you supply a custom Compose file, choose the port
+protocol in that file and set the endpoint URL in the fleet.
+
 ### Call the API from a ROS node
 
 Put the client where the inference result is used. The fleet makes each
@@ -126,7 +150,7 @@ the client read the variable or pass it to the node as a launch parameter.
   drone if the node doesn't already receive them.
 
 The client subscribes to the ROS topics it needs, encodes the data for the
-HTTP request, and consumes or publishes the response. The fleet supplies
+request, and consumes or publishes the response. The fleet supplies
 the URL. Your client and server define the route, input, and response.
 
 For example, the disaster-dataset detector client takes an image from the
