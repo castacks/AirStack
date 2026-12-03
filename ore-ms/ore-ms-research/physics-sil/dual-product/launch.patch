@@ -1,0 +1,20 @@
+--- T19/live.sh
++++ T22/live.sh
+@@ -17 +17 @@
+-research=$(realpath "${T19_RESEARCH_ROOT:?set T19_RESEARCH_ROOT to the frozen research directory}")
++research=$(realpath "${T22_RESEARCH_ROOT:?set T22_RESEARCH_ROOT to the frozen research directory}")
+@@ -31 +31,2 @@
+-       physics-sil/kit-bootstrap/bootstrap.py physics-sil/kit-evidence/finalize.py)
++       physics-sil/kit-bootstrap/bootstrap.py physics-sil/kit-evidence/finalize.py
++       physics-sil/render-provenance/product_witness.py physics-sil/dual-product/probe.py)
+@@ -59 +60 @@
+-cid=$(docker create --pull never --name "ore-ms-t19-$run_id" --network none --ipc private \
++cid=$(docker create --pull never --name "ore-ms-t22-$run_id" --network none --ipc private \
+@@ -94,0 +96,4 @@
++    if [[ $1 == smoke ]]; then
++      shift
++      exec /isaac-sim/python.sh /capture-input/physics-sil/dual-product/probe.py "$@"
++    fi
+@@ -97 +102 @@
+-  t19 "${mode#--}" --approval "$approval" --run-id "$run_id" --output /capture-output)
++  t22 "${mode#--}" --approval "$approval" --run-id "$run_id" --output /capture-output)
