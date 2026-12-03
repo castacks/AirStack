@@ -25,6 +25,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -41,6 +42,7 @@ def _load_orchestrator():
         "airstack_ci_orchestrator", ORCH_DIR / "orchestrator.py"
     )
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module  # dataclasses resolve their module here
     spec.loader.exec_module(module)
     return module
 
@@ -233,3 +235,136 @@ def test_default_runner_version_is_the_same_everywhere():
         assert m, f"no runner version found in {name} ({pattern})"
         found[f"{name}: {pattern}"] = m.group(1)
     assert len(set(found.values())) == 1, found
+
+
+# ── runner profiles ──────────────────────────────────────────────────────────
+#
+# Image builds need no GPU, so a `build` profile (own labels, own platform and
+# resources, own slots) lets docker-build run without waiting for, or taking,
+# a GPU worker's slot.
+
+BASE_CONFIG = {
+    "runner_labels": ["self-hosted", "airstack-ephemeral"],
+    "runner_image": "registry.invalid/runner:1",
+    "platform": "default", "cpu": 8, "gpu": 1, "memory": "32Gi",
+    "storage": "300Gi", "max_concurrent": 3,
+}
+BUILD_LABELS = ["self-hosted", "airstack-ephemeral-build"]
+
+
+def test_without_runner_profiles_there_is_one_default_profile():
+    (p,) = orch.build_profiles(BASE_CONFIG)
+    assert (p.name, p.platform, p.gpu, p.max_concurrent) == ("default", "default", 1, 3)
+
+
+def test_extra_profile_inherits_top_level_keys_and_defaults_to_one_slot():
+    profiles = orch.build_profiles({**BASE_CONFIG, "runner_profiles": {
+        "build": {"runner_labels": BUILD_LABELS, "platform": "a100", "gpu": 0},
+    }})
+    build = profiles[1]
+    assert (build.platform, build.gpu, build.cpu, build.max_concurrent) == ("a100", 0, 8, 1)
+    assert build.runner_image == BASE_CONFIG["runner_image"]
+
+
+@pytest.mark.parametrize("profiles, error", [
+    ({"build": {"platform": "a100"}}, "runner_labels is required"),
+    ({"build": {"runner_labels": BUILD_LABELS, "gpus": 0}}, "unknown keys"),
+    ({"default": {"runner_labels": BUILD_LABELS}}, "top-level profile"),
+    ({"dup": {"runner_labels": list(reversed(BASE_CONFIG["runner_labels"]))}},
+     "same labels"),
+])
+def test_invalid_profiles_are_rejected(profiles, error):
+    with pytest.raises(ValueError, match=error):
+        orch.build_profiles({**BASE_CONFIG, "runner_profiles": profiles})
+
+
+def test_jobs_go_to_the_most_specific_matching_profile():
+    profiles = orch.build_profiles({**BASE_CONFIG, "runner_profiles": {
+        "build": {"runner_labels": BUILD_LABELS},
+        "gpu-big": {"runner_labels": [*BASE_CONFIG["runner_labels"], "big"]},
+    }})
+    def pick(labels):
+        profile = orch.profile_for(profiles, labels)
+        return profile.name if profile else None
+    assert pick(["self-hosted", "airstack-ephemeral"]) == "default"
+    assert pick(BUILD_LABELS) == "build"
+    assert pick(["self-hosted", "airstack-ephemeral", "big"]) == "gpu-big"
+    assert pick(["self-hosted", "linux"]) is None
+
+
+@pytest.fixture
+def two_profile_orchestrator(tmp_path, monkeypatch):
+    monkeypatch.setattr(orch.Orchestrator, "_login", lambda self: True)
+    config = {
+        **BASE_CONFIG, "osmo_url": "https://osmo.invalid", "pool": "ci",
+        "repos": ["org/repo"], "max_concurrent": 1,
+        "runner_profiles": {"build": {
+            "runner_labels": BUILD_LABELS, "platform": "a100", "gpu": 0,
+            "max_concurrent": 1,
+        }},
+    }
+    o = orch.Orchestrator(config, "pat", str(tmp_path / "state.json"),
+                          str(ORCH_DIR / "runner-workflow.yaml.j2"))
+    o.rendered, o.minted_labels = {}, {}
+
+    def mint(repo, name, labels, pat):
+        o.minted_labels[name] = labels
+        return 7, "jit"
+    monkeypatch.setattr(orch, "mint_jit_config", mint)
+    monkeypatch.setattr(o, "_write_temp_workflow",
+                        lambda name, content: o.rendered.__setitem__(name, content) or name)
+    monkeypatch.setattr(o, "submit_workflow", lambda path: (f"uuid-{path}", path))
+    monkeypatch.setattr(orch.os, "remove", lambda path: None)
+    return o
+
+
+def test_build_job_gets_build_worker_even_when_gpu_slots_are_full(
+    two_profile_orchestrator, monkeypatch,
+):
+    o = two_profile_orchestrator
+    gpu_jobs = _queued(2)
+    build_job = {"job_id": "900", "run_id": 9, "name": "docker-build",
+                 "labels": BUILD_LABELS}
+    monkeypatch.setattr(orch, "find_queued_jobs", lambda *a: [*gpu_jobs, build_job])
+
+    o.spawn_once()
+    jobs = _state(o)["jobs"]
+    assert sorted(jobs) == ["100", "900"], "one GPU slot, one build slot"
+    assert jobs["900"]["profile"] == "build" and jobs["100"]["profile"] == "default"
+
+    build_wf = o.rendered[jobs["900"]["runner_name"]]
+    assert "gpu: 0" in build_wf and "platform: a100" in build_wf
+    gpu_wf = o.rendered[jobs["100"]["runner_name"]]
+    assert "gpu: 1" in gpu_wf and "platform: default" in gpu_wf
+    assert o.minted_labels[jobs["900"]["runner_name"]] == BUILD_LABELS
+
+
+def test_state_entries_without_a_profile_count_as_default(
+    two_profile_orchestrator, monkeypatch,
+):
+    o = two_profile_orchestrator
+    _track(o, job_id="555")  # pre-profiles entry: no "profile" key
+    monkeypatch.setattr(orch, "find_queued_jobs", lambda *a: _queued(1))
+    o.spawn_once()
+    assert sorted(_state(o)["jobs"]) == ["555"], "default slot was already taken"
+
+
+def test_example_config_has_a_gpu_free_profile_for_docker_build():
+    import yaml
+    config = yaml.safe_load((ORCH_DIR / "config.example.yaml").read_text())
+    profiles = orch.build_profiles(config)
+    workflow = yaml.safe_load((REPO / ".github/workflows/docker-build.yml").read_text())
+    labels = workflow["jobs"]["docker-build"]["runs-on"]
+
+    profile = orch.profile_for(profiles, labels)
+    assert profile is not None and profile.name == "build", labels
+    assert int(profile.gpu) == 0
+    for wf in ("system-tests.yml",):
+        test_labels = yaml.safe_load(
+            (REPO / ".github/workflows" / wf).read_text()
+        )["jobs"]
+        runs_on = [j["runs-on"] for j in test_labels.values()
+                   if "self-hosted" in (j.get("runs-on") or [])]
+        assert runs_on and all(
+            orch.profile_for(profiles, r).name == "default" for r in runs_on
+        ), f"{wf} must stay on the GPU profile"

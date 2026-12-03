@@ -6379,8 +6379,11 @@ for those rebuilds.</p>
 <h2 id="the-release-path">The release path<a class="headerlink" href="#the-release-path" title="Permanent link">&para;</a></h2>
 <p><code>system-tests.yml</code> is not the only workflow on the ephemeral runners.
 <a href="../../../../../.github/workflows/docker-build.yml"><code>docker-build.yml</code></a>
-also requests <code>runs-on: [self-hosted, airstack-ephemeral]</code> and therefore gets
-the same per-job pod treatment.</p>
+also runs on the ephemeral runners, through its own label
+<code>runs-on: [self-hosted, airstack-ephemeral-build]</code>. The orchestrator's <code>build</code>
+runner profile gives that label a GPU-free pod on a CPU-rich platform, so a
+release build neither waits for nor takes a simulator GPU. Otherwise it gets the
+same per-job pod treatment.</p>
 <pre class="mermaid"><code>flowchart LR
   pr["PR merged to main or develop"] --&gt; chk{".env VERSION changed?"}
   chk -- no --&gt; stop["No build"]

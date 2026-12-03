@@ -5887,6 +5887,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#runner-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runner profiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#operational-notes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6338,6 +6349,11 @@
 <td>Straggler cancel ceiling</td>
 <td>exceed the longest job</td>
 </tr>
+<tr>
+<td><code>runner_profiles</code></td>
+<td>Extra worker shapes chosen by runner labels, each with its own slots; see <a href="#runner-profiles">Runner profiles</a></td>
+<td>—</td>
+</tr>
 </tbody>
 </table>
 <h3 id="5-start-the-service">5. Start the service<a class="headerlink" href="#5-start-the-service" title="Permanent link">&para;</a></h3>
@@ -6387,6 +6403,45 @@ no per-repo instances, prefixes, or state files needed.</p>
 org, mirroring the fork-PR block. Org-level polling across registered repos
 (one instance, many repos) is planned as a future replacement for this
 per-repo setup.</p>
+<h2 id="runner-profiles">Runner profiles<a class="headerlink" href="#runner-profiles" title="Permanent link">&para;</a></h2>
+<p>A queued job's labels pick the worker shape. The top-level <code>runner_labels</code>,
+<code>platform</code>, <code>cpu</code>/<code>gpu</code>/<code>memory</code>/<code>storage</code>, <code>runner_image</code> and
+<code>max_concurrent</code> form the <code>default</code> profile; <code>runner_profiles:</code> adds more.
+A job goes to the profile whose <code>runner_labels</code> it all carries, the most
+specific one if several do, and each profile has its own <code>max_concurrent</code>
+slots (default 1). Unset keys inherit the top-level value.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Labels</th>
+<th>Worker</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td><code>self-hosted</code>, <code>airstack-ephemeral</code></td>
+<td>RTX <code>default</code> platform, 1 GPU</td>
+<td><code>system-tests.yml</code>, module system tests</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td><code>self-hosted</code>, <code>airstack-ephemeral-build</code></td>
+<td><code>a100</code> platform, <strong>no GPU</strong>, 8 CPUs</td>
+<td><code>docker-build.yml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Image builds need no GPU, so <code>build</code> keeps releases from waiting for a
+simulator GPU on a busy cluster. AirLab's <code>a100</code> platform has spare CPU and
+admits GPU-free tasks of at most 8 cores (fair-use rule); its A100s can't run
+Isaac Sim (no RT cores), which is why the tests stay on <code>default</code>. The worker
+image and entrypoint are the same: without a GPU the entrypoint's <code>nvidia-smi</code>
+check only warns.</p>
+<p>Add the <code>build</code> profile to the host's <code>config.yaml</code> <strong>before</strong> a workflow uses
+its label: a job whose labels match no profile is never picked up.</p>
 <h2 id="operational-notes">Operational notes<a class="headerlink" href="#operational-notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>State file</strong>: <code>/var/lib/airstack-orchestrator/state.json</code> is the in-flight job tracker (<code>job_id → workflow_id</code>). Wiping it triggers an orphan sweep on the next reap iteration — active <code>gha-runner-*</code> workflows will be cancelled. Don't wipe it while jobs are mid-flight unless that's what you want.</li>
