@@ -250,6 +250,30 @@ def delete_runner(
     return True
 
 
+def get_runner(
+    repo: str, pat: str, runner_id: int | None = None, runner_name: str | None = None,
+) -> dict | None:
+    """Return a runner registration by id (or by name), or None if it's gone."""
+    if runner_id is None:
+        if not runner_name:
+            return None
+        listed = gh_request(
+            "GET", f"/repos/{repo}/actions/runners?name={runner_name}", pat
+        )
+        for runner in (listed or {}).get("runners", []):
+            if runner.get("name") == runner_name:
+                return runner
+        return None
+    r = requests.get(
+        f"{GITHUB_API}/repos/{repo}/actions/runners/{runner_id}",
+        headers=_gh_headers(pat), timeout=30,
+    )
+    if r.status_code == 404:
+        return None
+    _check_response(r)
+    return r.json()
+
+
 def get_job_status(repo: str, job_id: str, pat: str) -> dict | None:
     """Return the job dict, or None if 404 (job purged)."""
     url = f"{GITHUB_API}/repos/{repo}/actions/jobs/{job_id}"
@@ -565,6 +589,20 @@ class Orchestrator:
             log.warning("could not delete runner registration %s: %s",
                         runner_name or runner_id, e)
 
+    def _runner_busy(self, repo: str, entry: dict) -> bool | None:
+        """Whether this worker's runner is running a job; None if unknown."""
+        try:
+            runner = get_runner(
+                repo, self.pat, entry.get("runner_id"), entry.get("runner_name"),
+            )
+        except GitHubRateLimited as e:
+            self._note_rate_limit(e)
+            return None
+        except Exception as e:  # noqa: BLE001
+            log.warning("get_runner(%s) failed: %s", entry.get("runner_name"), e)
+            return None
+        return bool(runner and runner.get("busy"))
+
     # ── OSMO CLI plumbing ────────────────────────────────────────────────────
 
     def _run_osmo(self, args: list[str], timeout: int) -> subprocess.CompletedProcess:
@@ -813,23 +851,42 @@ class Orchestrator:
                 continue
 
             if job is None or job.get("status") == "completed":
-                # The runner usually exits on its own (task self-completes and
-                # the pod is torn down); only cancel if it's somehow still live.
+                # A runner that ran this job deregistered itself and exits on
+                # its own. Otherwise the job ended (e.g. was cancelled) before
+                # this worker took it, or another runner took it, and this
+                # worker may be idle or running a different job with the same
+                # labels.
+                ran_it = (job is not None
+                          and job.get("runner_name") == entry.get("runner_name"))
                 status = self.query_status(wid)
-                if not _is_terminal(status):
+                live = not _is_terminal(status)
+                if live and not ran_it:
+                    busy = self._runner_busy(entry_repo, entry)
+                    if busy is None:
+                        continue  # unknown: decide on the next pass
+                    if busy:
+                        # Cancelling would kill the other job. Keep the slot
+                        # until the worker exits after that job.
+                        if not entry.get("running_other_job"):
+                            log.info(
+                                "worker %s for job %s is running another job; "
+                                "leaving it to finish", wid, job_id,
+                            )
+                            entry["running_other_job"] = True
+                        continue
+                if not ran_it:
+                    # Delete before cancelling, so an idle runner can't take a
+                    # job in between.
+                    self._discard_registration(
+                        entry_repo, entry.get("runner_id"), entry.get("runner_name"),
+                    )
+                if live:
                     log.info("reaping workflow %s (job %s done, wf status=%s)",
                              wid, job_id, status)
                     self.cancel_workflow(wid)
                 else:
                     log.info("workflow %s already terminal (%s) for job %s",
                              wid, status, job_id)
-                # A runner that ran this job deregistered itself. If the job
-                # ended (e.g. was cancelled) before this worker took it, or
-                # another runner took it, the registration may be unused.
-                if job is None or job.get("runner_name") != entry.get("runner_name"):
-                    self._discard_registration(
-                        entry_repo, entry.get("runner_id"), entry.get("runner_name"),
-                    )
                 del state["jobs"][job_id]
                 continue
 

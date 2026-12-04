@@ -240,6 +240,91 @@ def test_finished_job_run_by_its_own_worker_skips_the_delete(
     assert orchestrator.deleted == []
 
 
+_TAKEN_BY_OTHER = {"status": "completed", "conclusion": "success",
+                   "runner_name": "gha-runner-999-1"}
+
+
+def _live_worker_for_finished_job(o, monkeypatch, get_runner):
+    """Job 100 finished on another runner; its own worker is still RUNNING."""
+    _track(o)
+    o.events = []
+    monkeypatch.setattr(orch, "get_job_status", lambda *a: _TAKEN_BY_OTHER)
+    monkeypatch.setattr(o, "query_status", lambda wid: "RUNNING")
+    monkeypatch.setattr(orch, "get_runner", get_runner)
+    monkeypatch.setattr(o, "cancel_workflow", lambda wid: o.events.append("cancel"))
+    monkeypatch.setattr(
+        orch, "delete_runner",
+        lambda *a, **k: o.events.append("delete") or True,
+    )
+
+
+def test_worker_running_another_job_is_left_to_finish(orchestrator, monkeypatch):
+    _live_worker_for_finished_job(
+        orchestrator, monkeypatch, lambda *a: {"name": "gha-runner-100-1", "busy": True},
+    )
+
+    orchestrator.reap_once()
+    orchestrator.reap_once()
+    assert orchestrator.events == []  # not cancelled, registration kept
+    entry = _state(orchestrator)["jobs"]["100"]
+    assert entry["running_other_job"] is True
+
+    # Once that other job ends, the worker exits and the slot is freed.
+    monkeypatch.setattr(orchestrator, "query_status", lambda wid: "COMPLETED")
+    orchestrator.reap_once()
+    assert _state(orchestrator)["jobs"] == {}
+    assert orchestrator.events == ["delete"]  # best effort; 404 in practice
+
+
+@pytest.mark.parametrize("runner", [{"busy": False}, None], ids=["idle", "gone"])
+def test_idle_worker_for_finished_job_is_deregistered_then_cancelled(
+    orchestrator, monkeypatch, runner,
+):
+    _live_worker_for_finished_job(orchestrator, monkeypatch, lambda *a: runner)
+
+    orchestrator.reap_once()
+    assert _state(orchestrator)["jobs"] == {}
+    assert orchestrator.events == ["delete", "cancel"]
+
+
+def test_unknown_runner_state_keeps_the_worker(orchestrator, monkeypatch):
+    def broken(*a):
+        raise RuntimeError("502 Bad Gateway")
+    _live_worker_for_finished_job(orchestrator, monkeypatch, broken)
+
+    orchestrator.reap_once()
+    assert list(_state(orchestrator)["jobs"]) == ["100"]
+    assert orchestrator.events == []
+
+
+def test_rate_limited_runner_lookup_keeps_the_worker_and_backs_off(
+    orchestrator, monkeypatch,
+):
+    def limited(*a):
+        raise orch.GitHubRateLimited(30, "429")
+    _live_worker_for_finished_job(orchestrator, monkeypatch, limited)
+
+    orchestrator.reap_once()
+    assert list(_state(orchestrator)["jobs"]) == ["100"]
+    assert orchestrator.events == []
+    assert orchestrator._gh_backing_off()
+
+
+def test_live_worker_that_ran_its_job_is_cancelled_without_a_lookup(
+    orchestrator, monkeypatch,
+):
+    def no_lookup(*a):
+        raise AssertionError("get_runner must not be called")
+    _live_worker_for_finished_job(orchestrator, monkeypatch, no_lookup)
+    monkeypatch.setattr(orch, "get_job_status", lambda *a: {
+        "status": "completed", "runner_name": "gha-runner-100-1",
+    })
+
+    orchestrator.reap_once()
+    assert _state(orchestrator)["jobs"] == {}
+    assert orchestrator.events == ["cancel"]
+
+
 def test_force_reaped_worker_deletes_its_registration(orchestrator, monkeypatch):
     _track(orchestrator)
     state = _state(orchestrator)
