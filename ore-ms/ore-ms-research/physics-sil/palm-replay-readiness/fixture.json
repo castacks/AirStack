@@ -1,0 +1,306 @@
+{
+  "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1_250.nc",
+  "object_etag": "\"mtime-csp4exys00lc-ino-23rhtc\"",
+  "object_bytes": 52633655201,
+  "publisher_manifest_sha256": "fde1c64816ff462782593d967978b6d735c82eabf1b04441185b6092dcf9c4c8",
+  "t33_evidence_sha256": "99344f5b8e352177bf6df083c1fe21aac5cd72be3ca3b00347fa2e1ad62290dc",
+  "retained_npz_sha256": "5af3b2907046e01de4d69bd53e30ab4becdbfb182414c7f5dae5a06e178f2de2",
+  "native_frame_index_0_based": [
+    0,
+    4,
+    8
+  ],
+  "parent_index_1_based": [
+    1,
+    5,
+    9
+  ],
+  "time_s_binary64": [
+    180.00082249999366,
+    180.00412849999375,
+    180.00740549999367
+  ],
+  "node_order": "increasing y at near x, then increasing y at far x",
+  "variables": {
+    "s_yz": {
+      "native_axes_tzyx": [
+        "time",
+        "zu",
+        "y",
+        "x_yz"
+      ],
+      "units": "kg/m3",
+      "z_index": 98,
+      "x_indices": [
+        2,
+        37
+      ],
+      "y_indices": [
+        253,
+        255,
+        257
+      ],
+      "x_m": [
+        0.322265625,
+        3.1980468749999997
+      ],
+      "y_m": [
+        0.39609375,
+        0.39921875,
+        0.40234375
+      ],
+      "z_m": 0.15234374999999972,
+      "revisions": [
+        {
+          "archive_range_inclusive_bytes": "10534813041-10534814480",
+          "archive_range_sha256": "cec78071cf5870d96a67161fb225ca6970507b50c3159f74f6e27584deaab5ea",
+          "nodes_le_binary32_sha256": "214ccd11927c6d42de9e056c08c4cab6667f0f43bf5e3558f7ebd9abc84cb228",
+          "node_words_hex": [
+            "42bfb578",
+            "425243b7",
+            "42122920",
+            "3cbb0f95",
+            "3d0c873d",
+            "3d0735f1"
+          ]
+        },
+        {
+          "archive_range_inclusive_bytes": "10703240561-10703242000",
+          "archive_range_sha256": "25818ffeda16458c506aa7a0388ef9fa6cb9d832464d7b7b04402eee36993cc8",
+          "nodes_le_binary32_sha256": "b115fc9c17c9a9827d9a88bb2950205ecdebc85d62509339077f80ae91fec614",
+          "node_words_hex": [
+            "44269c18",
+            "440a3282",
+            "43a9cc21",
+            "3c1c1205",
+            "3cdfc646",
+            "3d4f333c"
+          ]
+        },
+        {
+          "archive_range_inclusive_bytes": "10871668081-10871669520",
+          "archive_range_sha256": "4ff00f6728dee1f5a841563f8ef9a86cfbfcd75d28f3dce416c6e8641c23bddf",
+          "nodes_le_binary32_sha256": "d9bdfcd80ce71f49194a04521e002b79139ce49f3594d7cb8ab2bfd4e8ec26e6",
+          "node_words_hex": [
+            "44b4aee8",
+            "44ad4247",
+            "4438c0f6",
+            "3cb9c9ad",
+            "3d3b0950",
+            "3db27d01"
+          ]
+        }
+      ]
+    },
+    "u_yz": {
+      "native_axes_tzyx": [
+        "time",
+        "zu",
+        "y",
+        "xu_yz"
+      ],
+      "units": "m/s",
+      "z_index": 98,
+      "x_indices": [
+        2,
+        37
+      ],
+      "y_indices": [
+        253,
+        255,
+        257
+      ],
+      "x_m": [
+        0.32109375,
+        3.196875
+      ],
+      "y_m": [
+        0.39609375,
+        0.39921875,
+        0.40234375
+      ],
+      "z_m": 0.15234374999999972,
+      "revisions": [
+        {
+          "archive_range_inclusive_bytes": "21061538793-21061540232",
+          "archive_range_sha256": "19435f808813e7ed8817d0578319c7ebcba3bb85e5fd2f00c8f690ab0eab416b",
+          "nodes_le_binary32_sha256": "f29ecc4d3272d3ce363eddcb082291703c34c631ef957fa29d324c426650a0d9",
+          "node_words_hex": [
+            "40844fe1",
+            "40829626",
+            "407f4777",
+            "4091c0bd",
+            "408ecd25",
+            "408d7932"
+          ]
+        },
+        {
+          "archive_range_inclusive_bytes": "21229966313-21229967752",
+          "archive_range_sha256": "2b72cfeb15c3a2d6c0b6aafc0f2cc5b3a489f6ced165e7a5c8feffce44f6caa9",
+          "nodes_le_binary32_sha256": "4faecb71bbcfb8f956492187655f164f2a4e9b165628762a5ee7e2a2d521575e",
+          "node_words_hex": [
+            "40839d8b",
+            "4084f389",
+            "4082a990",
+            "408e1511",
+            "408eba5d",
+            "408f602e"
+          ]
+        },
+        {
+          "archive_range_inclusive_bytes": "21398393833-21398395272",
+          "archive_range_sha256": "b11870824becb1900fc4e07f67cd64f9ae5d89120b1838075df284367e334075",
+          "nodes_le_binary32_sha256": "2c3fc4f5eb28cc3bb9e92ee69d595be665af6cf97ae2cd90b809a2c09da34dc8",
+          "node_words_hex": [
+            "407eb7c3",
+            "407b7420",
+            "407d86a1",
+            "408d3b32",
+            "408efd5b",
+            "408c11de"
+          ]
+        }
+      ]
+    },
+    "v_yz": {
+      "native_axes_tzyx": [
+        "time",
+        "zu",
+        "yv",
+        "x_yz"
+      ],
+      "units": "m/s",
+      "z_index": 98,
+      "x_indices": [
+        2,
+        37
+      ],
+      "y_indices": [
+        253,
+        255,
+        257
+      ],
+      "x_m": [
+        0.322265625,
+        3.1980468749999997
+      ],
+      "y_m": [
+        0.3953125,
+        0.3984375,
+        0.40156250000000004
+      ],
+      "z_m": 0.15234374999999972,
+      "revisions": [
+        {
+          "archive_range_inclusive_bytes": "31588262449-31588263888",
+          "archive_range_sha256": "ad543c93dcb4a231aac8c95b1e6be5ccbdd19c4f195acd1419e9b5988e56b2cd",
+          "nodes_le_binary32_sha256": "7d97e05e594b78f460f448b022d6c1c176cff0e14955b71522261655112a1501",
+          "node_words_hex": [
+            "be28cdda",
+            "be17a6d7",
+            "be303e8a",
+            "3e205077",
+            "3e054769",
+            "3e0e0038"
+          ]
+        },
+        {
+          "archive_range_inclusive_bytes": "31756689969-31756691408",
+          "archive_range_sha256": "28303e051c7f345326cbc8b44ce6f968b82c323c33dc69cc1137870f9a833fd2",
+          "nodes_le_binary32_sha256": "290cb1c5b81ff9ff463c04d4b38e8f7d77792cef89ee9f03efdea479c1f3d24e",
+          "node_words_hex": [
+            "bdf11ee0",
+            "be2bbeda",
+            "be1ec478",
+            "3ed71b02",
+            "3eda1d01",
+            "3ebe9c9d"
+          ]
+        },
+        {
+          "archive_range_inclusive_bytes": "31925117489-31925118928",
+          "archive_range_sha256": "e5e562ac5a4758f15ce6884abf91da8863efb3ba68e0e473beb6b477a7849f14",
+          "nodes_le_binary32_sha256": "19bd254f1a7df7a9ea60af7c028f99cc1428d7c395ffc19c16a275c133e5119d",
+          "node_words_hex": [
+            "bd04dccf",
+            "3c8f97cd",
+            "bd29e2b3",
+            "3e8fb2e0",
+            "3ea1d4a5",
+            "3eaabc4a"
+          ]
+        }
+      ]
+    },
+    "w_yz": {
+      "native_axes_tzyx": [
+        "time",
+        "zw",
+        "y",
+        "x_yz"
+      ],
+      "units": "m/s",
+      "z_index": 98,
+      "x_indices": [
+        2,
+        37
+      ],
+      "y_indices": [
+        253,
+        255,
+        257
+      ],
+      "x_m": [
+        0.322265625,
+        3.1980468749999997
+      ],
+      "y_m": [
+        0.39609375,
+        0.39921875,
+        0.40234375
+      ],
+      "z_m": 0.15312499999999973,
+      "revisions": [
+        {
+          "archive_range_inclusive_bytes": "42114986105-42114987544",
+          "archive_range_sha256": "d5a062c9ed41ad057e0b29c858e906e4543e5443841a180d3bb6b3d23159ffd3",
+          "nodes_le_binary32_sha256": "e5665e30baa4c0a8ad05b8024e00123e7041d94f2fd05c81d9fc2a9f2bb8c4b0",
+          "node_words_hex": [
+            "be724754",
+            "be8138f6",
+            "be5473ff",
+            "bd9202d1",
+            "3cae6ddd",
+            "3d6800d3"
+          ]
+        },
+        {
+          "archive_range_inclusive_bytes": "42283413625-42283415064",
+          "archive_range_sha256": "7332ea0ab82bcbd3292117937d0c23d09a6847f7965660c29810c0b3d4bfe00a",
+          "nodes_le_binary32_sha256": "4553008990e29ebc29a11fce599822ce4ea3fe5a3cc760156e0c44e9b705687d",
+          "node_words_hex": [
+            "be512650",
+            "be77f190",
+            "be79d72d",
+            "bd1ca65f",
+            "bdaa2ec0",
+            "3d010f89"
+          ]
+        },
+        {
+          "archive_range_inclusive_bytes": "42451841145-42451842584",
+          "archive_range_sha256": "6a907d45d67a87fb33ba28d533121cca9989b0f7cdbf90d7c314874644eaf997",
+          "nodes_le_binary32_sha256": "ca105eee2163dffbcc9d1cb27ac124d010e1aba8e8a794083e18b40709e897a4",
+          "node_words_hex": [
+            "3d81b600",
+            "3dab6ec1",
+            "3d0c8d2f",
+            "bd53bb0a",
+            "bdea5859",
+            "bdf80645"
+          ]
+        }
+      ]
+    }
+  }
+}
