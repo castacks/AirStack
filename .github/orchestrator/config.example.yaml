@@ -29,8 +29,10 @@ pool: "airstack"
 # use the pool's default platform. List options with `osmo pool list` / the UI.
 platform: "default"
 
-# Scheduling priority: HIGH | NORMAL | LOW.
-priority: "NORMAL"
+# Scheduling priority: HIGH | NORMAL | LOW. HIGH lets CI workers schedule (and
+# preempt lower-priority jobs) when a shared cluster's GPUs are full; on NORMAL
+# a CI job can wait behind long-running research jobs for hours.
+priority: "HIGH"
 
 # --- Runner task (the per-job worker) ---
 
