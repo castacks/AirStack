@@ -1,0 +1,503 @@
+{
+  "manifest_sha256": "fde1c64816ff462782593d967978b6d735c82eabf1b04441185b6092dcf9c4c8",
+  "lock_sha256": "4a4043d32131107c1a1e4282a4e22412af39fd9e1683cde6574b8435c874faec",
+  "sample_local_indices": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    88,
+    96,
+    104,
+    112,
+    120,
+    128,
+    136,
+    144,
+    152,
+    160,
+    168,
+    176,
+    184,
+    192,
+    200,
+    208,
+    216,
+    224,
+    232,
+    240,
+    248
+  ],
+  "development_holdout_gap_s": 1.6008870000025865,
+  "verified_range_bytes": {
+    "metadata": 2111430,
+    "development": 21002240,
+    "holdout": 409600,
+    "combined": 23523270
+  },
+  "members": [
+    {
+      "window": "development",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1_250.nc",
+      "parent_indices_one_based": [
+        1,
+        250
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1_250.nc",
+      "object_bytes": 52633655201,
+      "publisher_md5_full_object_unverified": "2c20ef6e65c28326a03fe61c23256721",
+      "object_etag": "\"mtime-csp4exys00lc-ino-23rhtc\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 01:37:50 2023: ncks -F -d time,1,250 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_1_250.nc",
+      "metadata_range_bytes": 87969,
+      "native_first_last_s": [
+        180.00082249999366,
+        180.20033549999326
+      ]
+    },
+    {
+      "window": "development",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_251_500.nc",
+      "parent_indices_one_based": [
+        251,
+        500
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_251_500.nc",
+      "object_bytes": 52633655205,
+      "publisher_md5_full_object_unverified": "e31886bca79c4ef4845314f6a72f3e78",
+      "object_etag": "\"mtime-csp6vnnbohds-ino-23rhry\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 01:40:47 2023: ncks -F -d time,251,500 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_251_500.nc",
+      "metadata_range_bytes": 87973,
+      "native_first_last_s": [
+        180.20108249999325,
+        180.40036549999516
+      ]
+    },
+    {
+      "window": "development",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_501_750.nc",
+      "parent_indices_one_based": [
+        501,
+        750
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_501_750.nc",
+      "object_bytes": 52633655205,
+      "publisher_md5_full_object_unverified": "04f3c5ed083385e2b1e9b476a332a28c",
+      "object_etag": "\"mtime-csp5jyk32qdc-ino-23rhr2\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 01:43:13 2023: ncks -F -d time,501,750 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_501_750.nc",
+      "metadata_range_bytes": 87973,
+      "native_first_last_s": [
+        180.40110249999518,
+        180.6002234999969
+      ]
+    },
+    {
+      "window": "development",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_751_1000.nc",
+      "parent_indices_one_based": [
+        751,
+        1000
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_751_1000.nc",
+      "object_bytes": 52633655207,
+      "publisher_md5_full_object_unverified": "3ddf4e597d26a71ba632b06c033701b2",
+      "object_etag": "\"mtime-csp4lkdh9mo0-ino-23lv12\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 01:46:02 2023: ncks -F -d time,751,1000 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_751_1000.nc",
+      "metadata_range_bytes": 87975,
+      "native_first_last_s": [
+        180.6009684999969,
+        180.80013249999476
+      ]
+    },
+    {
+      "window": "development",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1001_1250.nc",
+      "parent_indices_one_based": [
+        1001,
+        1250
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1001_1250.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "df960deb80976f7b155fbfb36bf45793",
+      "object_etag": "\"mtime-csp5x7jvc3y8-ino-23rhl5\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 01:49:14 2023: ncks -F -d time,1001,1250 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_1001_1250.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        180.80086249999474,
+        181.0002574999942
+      ]
+    },
+    {
+      "window": "development",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1251_1500.nc",
+      "parent_indices_one_based": [
+        1251,
+        1500
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1251_1500.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "3fe9cc3f163e8baa66ca18c4908bdf99",
+      "object_etag": "\"mtime-csp6d3y64buo-ino-23rhvm\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 01:52:00 2023: ncks -F -d time,1251,1500 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_1251_1500.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        181.0009994999942,
+        181.20035649999548
+      ]
+    },
+    {
+      "window": "development",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1501_1750.nc",
+      "parent_indices_one_based": [
+        1501,
+        1750
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1501_1750.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "85370492b973bff8d3fcf249b59db9f4",
+      "object_etag": "\"mtime-csp6ieuxz9c0-ino-23rhxc\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 01:56:04 2023: ncks -F -d time,1501,1750 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_1501_1750.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        181.2010904999955,
+        181.40029549999784
+      ]
+    },
+    {
+      "window": "development",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1751_2000.nc",
+      "parent_indices_one_based": [
+        1751,
+        2000
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_1751_2000.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "f51174a80e58e0e126753afd40961919",
+      "object_etag": "\"mtime-csp4o7np3jeo-ino-23lv0r\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 01:59:33 2023: ncks -F -d time,1751,2000 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_1751_2000.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        181.40099149999784,
+        181.6000364999966
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_4001_4250.nc",
+      "parent_indices_one_based": [
+        4001,
+        4250
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_4001_4250.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "e8da8c1bf3f6b6a01943fd18561a5ebd",
+      "object_etag": "\"mtime-csp4xf9hhwjk-ino-23rhu6\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 02:42:58 2023: ncks -F -d time,4001,4250 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_4001_4250.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        183.2009234999992,
+        183.40020449999864
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_4251_4500.nc",
+      "parent_indices_one_based": [
+        4251,
+        4500
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_4251_4500.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "203c5a11c3df9cc06fda307b538f1f7c",
+      "object_etag": "\"mtime-csp63u58u2o0-ino-23lv2x\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 02:48:36 2023: ncks -F -d time,4251,4500 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_4251_4500.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        183.40097249999863,
+        183.60019749999645
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_4501_4750.nc",
+      "parent_indices_one_based": [
+        4501,
+        4750
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_4501_4750.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "61865d79451e03cae69d01a12803c5ce",
+      "object_etag": "\"mtime-csp4dmcbnpc0-ino-23rhpg\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 02:52:29 2023: ncks -F -d time,4501,4750 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_4501_4750.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        183.60096249999646,
+        183.80034449999607
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_4751_5000.nc",
+      "parent_indices_one_based": [
+        4751,
+        5000
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_4751_5000.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "1cff39d1aea35b1b846836a45d107b73",
+      "object_etag": "\"mtime-csp5dby544qo-ino-23rhua\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 02:57:32 2023: ncks -F -d time,4751,5000 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_4751_5000.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        183.80111049999607,
+        184.00014849999505
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_5001_5250.nc",
+      "parent_indices_one_based": [
+        5001,
+        5250
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_5001_5250.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "5d7fa340144881d6bde8e0c2aa212c90",
+      "object_etag": "\"mtime-csp5rwretkw0-ino-23rhrp\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:03:13 2023: ncks -F -d time,5001,5250 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_5001_5250.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        184.00091949999504,
+        184.2001834999931
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_5251_5500.nc",
+      "parent_indices_one_based": [
+        5251,
+        5500
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_5251_5500.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "1f87198f350248d7fbb0e4202a98742f",
+      "object_etag": "\"mtime-csp58124r2m8-ino-23rhg5\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:08:49 2023: ncks -F -d time,5251,5500 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_5251_5500.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        184.2009524999931,
+        184.40024049999388
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_5501_5750.nc",
+      "parent_indices_one_based": [
+        5501,
+        5750
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_5501_5750.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "5a0eba1449ac0f6e4246581776e577f0",
+      "object_etag": "\"mtime-csp4capgcwzk-ino-23rhkw\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:16:01 2023: ncks -F -d time,5501,5750 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_5501_5750.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        184.40100649999388,
+        184.60014949999265
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_5751_6000.nc",
+      "parent_indices_one_based": [
+        5751,
+        6000
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_5751_6000.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "0f28009eaca777ad619877d64aaa1118",
+      "object_etag": "\"mtime-csp5p9fch7uo-ino-23lv29\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:22:48 2023: ncks -F -d time,5751,6000 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_5751_6000.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        184.60092349999263,
+        184.80016549999004
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_6001_6250.nc",
+      "parent_indices_one_based": [
+        6001,
+        6250
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_6001_6250.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "0e0de54e540db6d3a555e3b92198f1fe",
+      "object_etag": "\"mtime-csp4az2gh5hc-ino-23rhxk\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:28:30 2023: ncks -F -d time,6001,6250 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_6001_6250.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        184.80092949999005,
+        185.00000949998926
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_6251_6500.nc",
+      "parent_indices_one_based": [
+        6251,
+        6500
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_6251_6500.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "191023b5ace9d7fab5265c5814858664",
+      "object_etag": "\"mtime-csp5la9db85c-ino-23rhjv\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:33:57 2023: ncks -F -d time,6251,6500 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_6251_6500.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        185.0011794999893,
+        185.20016449998766
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_6501_6750.nc",
+      "parent_indices_one_based": [
+        6501,
+        6750
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_6501_6750.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "072675e2f824a63b9a2d9dc4c3b7fcf8",
+      "object_etag": "\"mtime-csp6h35bq6tc-ino-23lv1m\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:38:29 2023: ncks -F -d time,6501,6750 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_6501_6750.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        185.20090249998768,
+        185.400266499987
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_6751_7000.nc",
+      "parent_indices_one_based": [
+        6751,
+        7000
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_6751_7000.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "75c04fd0f064080ba6cfd75238f38da3",
+      "object_etag": "\"mtime-csp5nxswtwjk-ino-23rho7\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:43:14 2023: ncks -F -d time,6751,7000 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_6751_7000.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        185.401008499987,
+        185.60027949998388
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_7001_7250.nc",
+      "parent_indices_one_based": [
+        7001,
+        7250
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_7001_7250.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "90ea75dfd9b3ac414ecdda05422fc2a9",
+      "object_etag": "\"mtime-csp6zmmezfgg-ino-23ri1h\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:47:58 2023: ncks -F -d time,7001,7250 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_7001_7250.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        185.6010194999839,
+        185.80027749998635
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_7251_7500.nc",
+      "parent_indices_one_based": [
+        7251,
+        7500
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_7251_7500.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "716ed9e4da0a0ed1293047ca5d073d76",
+      "object_etag": "\"mtime-csp56pc1l88w-ino-23rhp9\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:52:43 2023: ncks -F -d time,7251,7500 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_7251_7500.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        185.80101949998635,
+        186.0002744999848
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_7501_7750.nc",
+      "parent_indices_one_based": [
+        7501,
+        7750
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_7501_7750.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "896fd263692f23fdbc0ac947c00aef30",
+      "object_etag": "\"mtime-csp6yawjaneo-ino-23rht6\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 03:56:43 2023: ncks -F -d time,7501,7750 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_7501_7750.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        186.0010034999848,
+        186.2003034999835
+      ]
+    },
+    {
+      "window": "holdout",
+      "member": "LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_7751_8000.nc",
+      "parent_indices_one_based": [
+        7751,
+        8000
+      ],
+      "url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_12mm/OUTPUT/180s_195s/higres_fnl_12mm_yz.6_7751_8000.nc",
+      "object_bytes": 52633655209,
+      "publisher_md5_full_object_unverified": "3a1d34a780f9cd9390061d2217ec9b27",
+      "object_etag": "\"mtime-csp5yj9cv400-ino-23rhqw\"",
+      "title": "PALM 4.0  Rev: Unversi  run: higres_fnl_12mm.06  host: default  26-03-18 06:37:32",
+      "history": "Mon Mar 13 04:00:48 2023: ncks -F -d time,7751,8000 --cnk_dmn time,25 --mk_rec_dmn time ./higres_fnl_12mm_yz.6.nc higres_fnl_12mm_yz.6_7751_8000.nc",
+      "metadata_range_bytes": 87977,
+      "native_first_last_s": [
+        186.2010474999835,
+        186.40031149998595
+      ]
+    }
+  ]
+}
