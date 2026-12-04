@@ -1,0 +1,12 @@
+{
+  "workflow": {
+    "resources": {
+      "workspace-gpu": {
+        "platform": "ore-ms-workspace-rtxpro5000"
+      },
+      "palm-replay-gpu": {
+        "platform": "ore-ms-replay-rtxpro5000"
+      }
+    }
+  }
+}
