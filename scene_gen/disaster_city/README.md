@@ -154,7 +154,14 @@ $PY georef.py --write                                                 # WGS84 si
 OMNI_KIT_ACCEPT_EULA=YES ~/isaacsim/python.sh overview.py <out_dir>       # top-down site: render, geofence, semantic segmentation
 OMNI_KIT_ACCEPT_EULA=YES ~/isaacsim/python.sh package.py --scene summer --zip        # data/dist/disaster_city_summer{/,.zip} (Kit USD); --scene autumn likewise
 OMNI_KIT_ACCEPT_EULA=YES ~/isaacsim/python.sh package.py --scene all --zip           # every root + survivors/ + DisasterWorld manifest -> data/dist/disaster_city{/,.zip}
+$PY release.py --zip                                                  # data/dist/disaster_city -> data/release/disaster_city{/,.zip}: one scene with nobody in it, people as layers (pip usd-core)
 ```
+
+**What is released** (`data/release/`, mirrored at `omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/DTC/GeneratedDisasterCity/`):
+`disaster_city.usda` has nobody in it, `disaster_city_autumn.usda` is the autumn look as overrides on it,
+`people/<name>.usd` holds people only (`video`, `v1` to `v5`), and `disaster_city_<name>.usda` is a few lines that
+stack one people file on the scene. A people file works on either look: the launch script's `DISASTER_CITY_PEOPLE`
+adds one to whichever stage `DISASTER_CITY_USD` names.
 
 `place_assets.py` reads local copies of assets under `data/recon/assets/`, taken
 from `scene_gen/assets/aec/brownstone/Assets/Vegetation/Trees/` (4 trees and

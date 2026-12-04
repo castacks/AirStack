@@ -17,6 +17,10 @@ Env:
                      Nucleus copy, for an OSMO pod with no data mount). Default: the
                      mounted data dir's recon/disaster_city.usda (the mount is
                      `DISASTER_CITY_DATA` in docker-compose.yaml)
+  DISASTER_CITY_PEOPLE  a people file to add on top, for a stage with nobody in it (the
+                     release's disaster_city.usda or disaster_city_autumn.usda): a path or
+                     URL, or relative to the stage's folder, e.g. people/v3.usd. One people
+                     file works on either look. Default: none
   SPAWN_CONFIGS      JSON list of {x_m, y_m, z_m[, orient, domain_id]} in TWIN WORLD metres.
                      The ground is NOT at z=0 (z is WGS84 ellipsoidal height, ~55 m on the
                      north field), so z_m is required: there is no terrain raycast.
@@ -112,6 +116,9 @@ from scene_prep import dedupe_physics_scenes  # noqa: E402
 
 TWIN_USD = os.environ.get("DISASTER_CITY_USD", "").strip() or \
     "/isaac-sim/disaster_city_data/recon/disaster_city.usda"
+PEOPLE_USD = os.environ.get("DISASTER_CITY_PEOPLE", "").strip()
+if PEOPLE_USD and "://" not in PEOPLE_USD and not PEOPLE_USD.startswith("/"):
+    PEOPLE_USD = TWIN_USD.rsplit("/", 1)[0] + "/" + PEOPLE_USD
 DRONE_USD = "~/.local/share/ov/data/documents/Kit/shared/exts/pegasus.simulator/pegasus/simulator/assets/Robots/Iris/iris.usd"
 ZED_PITCH_DEG = float(os.environ.get("ZED_PITCH_DEG", "").strip() or 0.0)
 ZED_WIDTH = int(os.environ.get("ZED_WIDTH", "").strip() or 720)
@@ -136,12 +143,13 @@ def drone_configs():
 
 
 def main():
-    if TWIN_USD.startswith("omniverse://"):
-        if omni.client.stat(TWIN_USD)[0] != omni.client.Result.OK:
-            raise SystemExit(f"twin USD not reachable on Nucleus: {TWIN_USD} (OMNI_USER / OMNI_PASS?)")
-    elif not os.path.exists(TWIN_USD):
-        raise SystemExit(f"twin USD not found in the container: {TWIN_USD} "
-                         "(set DISASTER_CITY_DATA so docker-compose mounts the data dir)")
+    for usd in filter(None, (TWIN_USD, PEOPLE_USD)):
+        if usd.startswith("omniverse://"):
+            if omni.client.stat(usd)[0] != omni.client.Result.OK:
+                raise SystemExit(f"not reachable on Nucleus: {usd} (OMNI_USER / OMNI_PASS?)")
+        elif not os.path.exists(usd):
+            raise SystemExit(f"not found in the container: {usd} "
+                             "(set DISASTER_CITY_DATA so docker-compose mounts the data dir)")
     cfgs = drone_configs()
     set_gps_origins(cfgs)
 
@@ -155,6 +163,8 @@ def main():
         omni.kit.app.get_app().update()
         if stage.GetPrimAtPath("/World/stage").IsValid():
             break
+    if PEOPLE_USD:                       # the people are a layer of their own: they go where the twin's would be
+        stage.DefinePrim("/World/stage/people").GetReferences().AddReference(PEOPLE_USD, "/World/people")
     dedupe_physics_scenes(stage)
 
     for c in cfgs:

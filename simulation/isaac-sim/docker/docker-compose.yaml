@@ -167,6 +167,7 @@ services:
       # the mission rather than like a plumbing gap.
       - SPAWN_CONFIGS=${SPAWN_CONFIGS:-}
       - DISASTER_CITY_USD=${DISASTER_CITY_USD:-}
+      - DISASTER_CITY_PEOPLE=${DISASTER_CITY_PEOPLE:-}
       - SPAWN_POLY=${SPAWN_POLY:-}
       - SPAWN_SEED=${SPAWN_SEED:-}
       - SPAWN_HEIGHT_M=${SPAWN_HEIGHT_M:-}
@@ -457,6 +458,7 @@ services:
       # the mission rather than like a plumbing gap.
       - SPAWN_CONFIGS=${SPAWN_CONFIGS:-}
       - DISASTER_CITY_USD=${DISASTER_CITY_USD:-}
+      - DISASTER_CITY_PEOPLE=${DISASTER_CITY_PEOPLE:-}
       - SPAWN_POLY=${SPAWN_POLY:-}
       - SPAWN_SEED=${SPAWN_SEED:-}
       - SPAWN_HEIGHT_M=${SPAWN_HEIGHT_M:-}
