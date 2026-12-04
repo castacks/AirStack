@@ -1,0 +1,2043 @@
+{
+  "input_sha256": {
+    "development.npz": "61e7d2e2290b1bf9d259aee3f2cef805faced0d617e9b28b629ffb32a71c559e",
+    "model.json": "a5dbe329a9f92bc299f474ebcfed4cc16f81ce064ff83963a22c8e49ee24b9a4"
+  },
+  "seed": 260035,
+  "draws_per_scheme": 10000,
+  "selection_family_size": 48,
+  "retained_step_ms_min_median_max": [
+    6.072000000131084,
+    6.344999999882361,
+    6.709999999941374
+  ],
+  "member_duration_ms": [
+    198.39099999961718,
+    198.17800000188868,
+    198.3770000017273,
+    198.43399999788858,
+    198.65299999946728,
+    198.256000001237,
+    198.16200000232698,
+    198.31699999878083
+  ],
+  "profiles": [
+    {
+      "lag_ms": 6.25,
+      "pairs_per_member": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "pairs_each_station": 248,
+      "unique_label_counts_by_member": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "realized_lag_ms_min_median_max": [
+        6.072000000131084,
+        6.344999999882361,
+        6.709999999941374
+      ],
+      "retained_stride_min_max": [
+        1,
+        1
+      ],
+      "frozen_average_temporal_multiplier": 0.7796839346269167,
+      "cadence_checks": {
+        "disjoint": {
+          "pairs_per_member": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "pearson_near_far": [
+            0.5475148297635836,
+            0.8666243311701294
+          ]
+        },
+        "decimated_parity_0": {
+          "pairs_per_member": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pearson_near_far": [
+            null,
+            null
+          ]
+        },
+        "decimated_parity_1": {
+          "pairs_per_member": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pearson_near_far": [
+            null,
+            null
+          ]
+        }
+      },
+      "stations": [
+        {
+          "station": "near",
+          "center_pearson": 0.5408712586480049,
+          "temporal_residual": -0.23881267597891176,
+          "width_equivalent_temporal_shift_abs": 0.03868775184110508,
+          "rms_mean_movement": 0.031318812804471186,
+          "rms_sd_movement": 0.003775453590178234,
+          "development_crps_common_varying": [
+            0.506526141995976,
+            0.5076510740176057
+          ],
+          "development_crps_change": 0.001124932021629716,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.43032161173758565,
+                  0.6049441349000086
+                ],
+                "simultaneous95": [
+                  0.34461882113341996,
+                  0.6267659280835304
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.34931241628331955,
+                  -0.17476489694922231
+                ],
+                "simultaneous95": [
+                  -0.43499831885271034,
+                  -0.15280043191432782
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.0006070749035215639,
+                  0.003071142923065135
+                ],
+                "simultaneous95": [
+                  -0.0015425852081804323,
+                  0.004401763216822587
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.4640735863043389,
+                  0.5977958287131367
+                ],
+                "simultaneous95": [
+                  0.45430321810549806,
+                  0.6172908650887131
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.3156327877353774,
+                  -0.1818349791282452
+                ],
+                "simultaneous95": [
+                  -0.32532318853695524,
+                  -0.16228809822080303
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.0008418871936287405,
+                  0.003091751236888172
+                ],
+                "simultaneous95": [
+                  -0.0013431328549319756,
+                  0.00347234526179401
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        },
+        {
+          "station": "far",
+          "center_pearson": 0.8637259834372732,
+          "temporal_residual": 0.0840420488103566,
+          "width_equivalent_temporal_shift_abs": 0.004617457527682524,
+          "rms_mean_movement": 0.004656806815231078,
+          "rms_sd_movement": 4.3797412617458065e-05,
+          "development_crps_common_varying": [
+            0.26909286295880297,
+            0.2694527163521673
+          ],
+          "development_crps_change": 0.0003598533933642663,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.811847205646963,
+                  0.8895124948670037
+                ],
+                "simultaneous95": [
+                  0.764427410626431,
+                  0.9076648002306958
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  0.03222921518749988,
+                  0.10976179727401403
+                ],
+                "simultaneous95": [
+                  -0.015140328193256638,
+                  0.12788764105011935
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  0.00014907532009232537,
+                  0.0006154902516702949
+                ],
+                "simultaneous95": [
+                  5.05896256944338e-05,
+                  0.0007777687442764919
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.8122411605873429,
+                  0.8798596459267602
+                ],
+                "simultaneous95": [
+                  0.7647163563550465,
+                  0.8818745197204954
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  0.03262093132552624,
+                  0.10011328818841236
+                ],
+                "simultaneous95": [
+                  -0.014862606954469615,
+                  0.10216814568077903
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  8.607910227864657e-05,
+                  0.0007120792158987212
+                ],
+                "simultaneous95": [
+                  1.986049309103632e-05,
+                  0.0008567493565351668
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        }
+      ]
+    },
+    {
+      "lag_ms": 12.5,
+      "pairs_per_member": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "pairs_each_station": 240,
+      "unique_label_counts_by_member": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "realized_lag_ms_min_median_max": [
+        12.453000000391512,
+        12.790500000335214,
+        13.121999999611944
+      ],
+      "retained_stride_min_max": [
+        2,
+        2
+      ],
+      "frozen_average_temporal_multiplier": 0.6078390370048384,
+      "cadence_checks": {
+        "disjoint": {
+          "pairs_per_member": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "pearson_near_far": [
+            0.26050907369658394,
+            0.6161383259811516
+          ]
+        },
+        "decimated_parity_0": {
+          "pairs_per_member": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "pearson_near_far": [
+            0.25247779389471653,
+            0.6607686091195213
+          ]
+        },
+        "decimated_parity_1": {
+          "pairs_per_member": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "pearson_near_far": [
+            0.28797021066429795,
+            0.6611322924308566
+          ]
+        }
+      },
+      "stations": [
+        {
+          "station": "near",
+          "center_pearson": 0.26960726754609415,
+          "temporal_residual": -0.3382317694587443,
+          "width_equivalent_temporal_shift_abs": 0.03016084438655516,
+          "rms_mean_movement": 0.024548472832657747,
+          "rms_sd_movement": 0.0018122931806191795,
+          "development_crps_common_varying": [
+            0.5866703312430049,
+            0.5894838613230708
+          ],
+          "development_crps_change": 0.00281353008006572,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.11088010092910815,
+                  0.3604930228065161
+                ],
+                "simultaneous95": [
+                  -0.002616026147720468,
+                  0.4017883432450703
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.4969927851841975,
+                  -0.24735466470504103
+                ],
+                "simultaneous95": [
+                  -0.6105352115541777,
+                  -0.2060411278185832
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  0.0014918971940334508,
+                  0.0044886503113923835
+                ],
+                "simultaneous95": [
+                  0.0012429248170601759,
+                  0.005715645941778206
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.19015230792484825,
+                  0.3443152998320986
+                ],
+                "simultaneous95": [
+                  0.15517796325864508,
+                  0.38047262247980734
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.4176314569057301,
+                  -0.263609440708856
+                ],
+                "simultaneous95": [
+                  -0.4526248716852558,
+                  -0.22750546666904686
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  0.0017765440238694103,
+                  0.0038505161362620303
+                ],
+                "simultaneous95": [
+                  0.0013494045112161309,
+                  0.004347192911466672
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        },
+        {
+          "station": "far",
+          "center_pearson": 0.6609086182053416,
+          "temporal_residual": 0.0530695812005032,
+          "width_equivalent_temporal_shift_abs": 0.0035997547370015975,
+          "rms_mean_movement": 0.003659682993827211,
+          "rms_sd_movement": 2.0983823066755107e-05,
+          "development_crps_common_varying": [
+            0.3921237410536609,
+            0.3922462873412229
+          ],
+          "development_crps_change": 0.00012254628756197422,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.575024750847727,
+                  0.7114170443949929
+                ],
+                "simultaneous95": [
+                  0.47779942126048724,
+                  0.7532000536830937
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.03292349319194876,
+                  0.10360835020745518
+                ],
+                "simultaneous95": [
+                  -0.1300725933524763,
+                  0.1454451937656937
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.00010299740029491874,
+                  0.00036485181726115764
+                ],
+                "simultaneous95": [
+                  -0.00018904322940021352,
+                  0.0005154016426582694
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.5806469051899201,
+                  0.7066513381913926
+                ],
+                "simultaneous95": [
+                  0.5723433780127722,
+                  0.7105463558663427
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.027247403989178576,
+                  0.0988675733608142
+                ],
+                "simultaneous95": [
+                  -0.035634711136081965,
+                  0.1027721260924257
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.00016599380187340927,
+                  0.0004110863769973577
+                ],
+                "simultaneous95": [
+                  -0.00024184377705109423,
+                  0.0005148369479641105
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": true,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        }
+      ]
+    },
+    {
+      "lag_ms": 25,
+      "pairs_per_member": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28
+      ],
+      "pairs_each_station": 224,
+      "unique_label_counts_by_member": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28
+      ],
+      "realized_lag_ms_min_median_max": [
+        25.24900000071284,
+        25.583500000124104,
+        25.951000000134172
+      ],
+      "retained_stride_min_max": [
+        4,
+        4
+      ],
+      "frozen_average_temporal_multiplier": 0.3694581654501757,
+      "cadence_checks": {
+        "disjoint": {
+          "pairs_per_member": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "pearson_near_far": [
+            0.006191558920252489,
+            0.2815725415045338
+          ]
+        },
+        "decimated_parity_0": {
+          "pairs_per_member": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "pearson_near_far": [
+            0.12652077930402786,
+            0.28414741278811684
+          ]
+        },
+        "decimated_parity_1": {
+          "pairs_per_member": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "pearson_near_far": [
+            0.15586859383912974,
+            0.3756412207972129
+          ]
+        }
+      },
+      "stations": [
+        {
+          "station": "near",
+          "center_pearson": 0.14021747451814506,
+          "temporal_residual": -0.22924069093203062,
+          "width_equivalent_temporal_shift_abs": 0.018332435985673946,
+          "rms_mean_movement": 0.014871833970922515,
+          "rms_sd_movement": 0.000572563755134412,
+          "development_crps_common_varying": [
+            0.5955756585461861,
+            0.5969422342942321
+          ],
+          "development_crps_change": 0.00136657574804598,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.008396364252222382,
+                  0.2479267166381241
+                ],
+                "simultaneous95": [
+                  -0.10423974866056462,
+                  0.33579258764989506
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.36105265259247227,
+                  -0.12150928666676455
+                ],
+                "simultaneous95": [
+                  -0.47377141137901596,
+                  -0.033687374236565086
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -2.7859592340601785e-05,
+                  0.0026063387262935914
+                ],
+                "simultaneous95": [
+                  -0.0008534002639748451,
+                  0.003181921427046441
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.005184361110519988,
+                  0.279099371438008
+                ],
+                "simultaneous95": [
+                  -0.03447318710444132,
+                  0.2790993714380081
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.3642933987511746,
+                  -0.09033919960064868
+                ],
+                "simultaneous95": [
+                  -0.40406110211527385,
+                  -0.09033919960064857
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.00035701227462957795,
+                  0.0029440308838335357
+                ],
+                "simultaneous95": [
+                  -0.0013240605264743714,
+                  0.0033439292867622696
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        },
+        {
+          "station": "far",
+          "center_pearson": 0.32787668639823164,
+          "temporal_residual": -0.04158147905194404,
+          "width_equivalent_temporal_shift_abs": 0.002188011463950453,
+          "rms_mean_movement": 0.0021276256867871083,
+          "rms_sd_movement": 6.623904157489025e-06,
+          "development_crps_common_varying": [
+            0.5090163127939965,
+            0.5089766259350439
+          ],
+          "development_crps_change": -3.9686858952597504e-05,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.14440060275546648,
+                  0.435125533489563
+                ],
+                "simultaneous95": [
+                  0.013484874295774885,
+                  0.5037727402614399
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.22508338708935402,
+                  0.06569738647390433
+                ],
+                "simultaneous95": [
+                  -0.3559988014201663,
+                  0.13440200995774487
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.00019767204578236084,
+                  0.00013761692271599532
+                ],
+                "simultaneous95": [
+                  -0.00026167462540076247,
+                  0.00025270537867320395
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.12958393097410068,
+                  0.4449069449361626
+                ],
+                "simultaneous95": [
+                  0.1256369802614016,
+                  0.45343703469206503
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.2398944821408688,
+                  0.07553901359696852
+                ],
+                "simultaneous95": [
+                  -0.24389618380149944,
+                  0.08403427344309577
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.00022293131841784057,
+                  0.00016338896914495704
+                ],
+                "simultaneous95": [
+                  -0.00030272408706647776,
+                  0.0002630131064259057
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": true,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        }
+      ]
+    },
+    {
+      "lag_ms": 37.5,
+      "pairs_per_member": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "pairs_each_station": 208,
+      "unique_label_counts_by_member": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "realized_lag_ms_min_median_max": [
+        38.07100000074115,
+        38.420000000911614,
+        38.703000000055
+      ],
+      "retained_stride_min_max": [
+        6,
+        6
+      ],
+      "frozen_average_temporal_multiplier": 0.22455814322969386,
+      "cadence_checks": {
+        "disjoint": {
+          "pairs_per_member": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "pearson_near_far": [
+            0.014436508315249098,
+            -0.05578353720762124
+          ]
+        },
+        "decimated_parity_0": {
+          "pairs_per_member": [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "pearson_near_far": [
+            -0.0027997325682396343,
+            0.2340578599490643
+          ]
+        },
+        "decimated_parity_1": {
+          "pairs_per_member": [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "pearson_near_far": [
+            0.06395155359146164,
+            0.15833145282882924
+          ]
+        }
+      },
+      "stations": [
+        {
+          "station": "near",
+          "center_pearson": 0.029152641108706516,
+          "temporal_residual": -0.19540550212098734,
+          "width_equivalent_temporal_shift_abs": 0.011142527546533094,
+          "rms_mean_movement": 0.009180048992597981,
+          "rms_sd_movement": 0.000201748105303774,
+          "development_crps_common_varying": [
+            0.5927355016905533,
+            0.593658529447397
+          ],
+          "development_crps_change": 0.0009230277568437021,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.12154788316441864,
+                  0.13247481994892685
+                ],
+                "simultaneous95": [
+                  -0.2512333396304799,
+                  0.20774097585225154
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.3460991345384155,
+                  -0.09207754019715891
+                ],
+                "simultaneous95": [
+                  -0.4757607127822661,
+                  -0.01684832461741273
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -9.33626441074993e-06,
+                  0.001846738409528856
+                ],
+                "simultaneous95": [
+                  -0.0005687046852459844,
+                  0.002366035837920087
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.11196115228217056,
+                  0.16418648609631975
+                ],
+                "simultaneous95": [
+                  -0.18451982220679763,
+                  0.16418648609631978
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.3365263456188961,
+                  -0.06038507280221561
+                ],
+                "simultaneous95": [
+                  -0.4090555192343813,
+                  -0.060385072802215584
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.0002357565672281986,
+                  0.002081812080915603
+                ],
+                "simultaneous95": [
+                  -0.00025892341761944075,
+                  0.0022007274363365194
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        },
+        {
+          "station": "far",
+          "center_pearson": 0.19577360622159085,
+          "temporal_residual": -0.028784537008103017,
+          "width_equivalent_temporal_shift_abs": 0.0013298820750417503,
+          "rms_mean_movement": 0.0011773307377953564,
+          "rms_sd_movement": 2.333510606909371e-06,
+          "development_crps_common_varying": [
+            0.5426047816328775,
+            0.5425949471831639
+          ],
+          "development_crps_change": -9.834449713606863e-06,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.02425697715240577,
+                  0.31415160172879547
+                ],
+                "simultaneous95": [
+                  -0.10167435666864603,
+                  0.37929637893250534
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.24887129627293386,
+                  0.08961509088661979
+                ],
+                "simultaneous95": [
+                  -0.3262144017058463,
+                  0.15475578202926127
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.00011039161837394835,
+                  0.00010788810528114934
+                ],
+                "simultaneous95": [
+                  -0.0001698641196902736,
+                  0.00019772716442040025
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  0.04526045897568617,
+                  0.27909090668032843
+                ],
+                "simultaneous95": [
+                  -0.10719824396142585,
+                  0.29729802597185123
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.17926113783783412,
+                  0.05456677502641072
+                ],
+                "simultaneous95": [
+                  -0.3316876794943455,
+                  0.07273283263512567
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.00011184060882136546,
+                  0.00011007431555792588
+                ],
+                "simultaneous95": [
+                  -0.00012982697676852832,
+                  0.00017805050103530202
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        }
+      ]
+    },
+    {
+      "lag_ms": 50,
+      "pairs_per_member": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "pairs_each_station": 192,
+      "unique_label_counts_by_member": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "realized_lag_ms_min_median_max": [
+        50.865000001181215,
+        51.18050000010044,
+        51.53800000024944
+      ],
+      "retained_stride_min_max": [
+        8,
+        8
+      ],
+      "frozen_average_temporal_multiplier": 0.1364915929032454,
+      "cadence_checks": {
+        "disjoint": {
+          "pairs_per_member": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "pearson_near_far": [
+            0.13052777785175787,
+            0.3461301814619448
+          ]
+        },
+        "decimated_parity_0": {
+          "pairs_per_member": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "pearson_near_far": [
+            0.055689920599359746,
+            0.21956590423921107
+          ]
+        },
+        "decimated_parity_1": {
+          "pairs_per_member": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "pearson_near_far": [
+            0.2313712493579396,
+            0.12897838058615088
+          ]
+        }
+      },
+      "stations": [
+        {
+          "station": "near",
+          "center_pearson": 0.14121169769473,
+          "temporal_residual": 0.004720104791484603,
+          "width_equivalent_temporal_shift_abs": 0.0067726839557937955,
+          "rms_mean_movement": 0.005544830638761464,
+          "rms_sd_movement": 7.332237518832022e-05,
+          "development_crps_common_varying": [
+            0.5836378988754198,
+            0.5834814050654765
+          ],
+          "development_crps_change": -0.00015649380994334086,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.050664756389270454,
+                  0.2819417708445441
+                ],
+                "simultaneous95": [
+                  -0.16671116515882126,
+                  0.37635004084345375
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.18716844416410333,
+                  0.14547435731575037
+                ],
+                "simultaneous95": [
+                  -0.3031741596261998,
+                  0.2398691131514548
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.0008413922100787338,
+                  0.0005529731124973975
+                ],
+                "simultaneous95": [
+                  -0.001200249622786137,
+                  0.0009653513007187929
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.08134700501729683,
+                  0.3270846105507118
+                ],
+                "simultaneous95": [
+                  -0.221836196898759,
+                  0.35277374844750176
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.21782500081894202,
+                  0.19058232421428786
+                ],
+                "simultaneous95": [
+                  -0.35827272293055423,
+                  0.2161713433363067
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.0009167194290728041,
+                  0.0006037318091861223
+                ],
+                "simultaneous95": [
+                  -0.0011157014104332976,
+                  0.0008779709426715906
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        },
+        {
+          "station": "far",
+          "center_pearson": 0.17225929720526587,
+          "temporal_residual": 0.035767704302020475,
+          "width_equivalent_temporal_shift_abs": 0.0008083328450496347,
+          "rms_mean_movement": 0.0006827298468931722,
+          "rms_sd_movement": 8.480229671370252e-07,
+          "development_crps_common_varying": [
+            0.5538947331367332,
+            0.5539055440750013
+          ],
+          "development_crps_change": 1.081093826787137e-05,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.13255690951836524,
+                  0.37027659834726334
+                ],
+                "simultaneous95": [
+                  -0.2644964368841789,
+                  0.49016665642790985
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.26912601681844167,
+                  0.23377893139735859
+                ],
+                "simultaneous95": [
+                  -0.40098528837226394,
+                  0.3537130767180066
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -7.645030201527401e-05,
+                  0.00010826038002780183
+                ],
+                "simultaneous95": [
+                  -0.00012499986497536546,
+                  0.0001697852134377631
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.07563493834051474,
+                  0.4164902128154713
+                ],
+                "simultaneous95": [
+                  -0.36058589928676454,
+                  0.4297998330082015
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.21208716528955313,
+                  0.28000931334540446
+                ],
+                "simultaneous95": [
+                  -0.49698806684841734,
+                  0.2932745600998631
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -8.620404537994723e-05,
+                  0.00010782592191568997
+                ],
+                "simultaneous95": [
+                  -0.00010453579953403729,
+                  0.00011814900386298716
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        }
+      ]
+    },
+    {
+      "lag_ms": 75,
+      "pairs_per_member": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "pairs_each_station": 160,
+      "unique_label_counts_by_member": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "realized_lag_ms_min_median_max": [
+        76.44900000101984,
+        76.77400000055457,
+        77.1379999998203
+      ],
+      "retained_stride_min_max": [
+        12,
+        12
+      ],
+      "frozen_average_temporal_multiplier": 0.05041922420647469,
+      "cadence_checks": {
+        "disjoint": {
+          "pairs_per_member": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "pearson_near_far": [
+            0.15395114019987063,
+            -0.2525282043674714
+          ]
+        },
+        "decimated_parity_0": {
+          "pairs_per_member": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "pearson_near_far": [
+            0.0578111720789529,
+            -0.14215013501647666
+          ]
+        },
+        "decimated_parity_1": {
+          "pairs_per_member": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "pearson_near_far": [
+            0.1006344054553179,
+            -0.0966618869717675
+          ]
+        }
+      },
+      "stations": [
+        {
+          "station": "near",
+          "center_pearson": 0.07860513332908559,
+          "temporal_residual": 0.028185909122610896,
+          "width_equivalent_temporal_shift_abs": 0.002501791235514565,
+          "rms_mean_movement": 0.0020633617268801152,
+          "rms_sd_movement": 9.92428652596682e-06,
+          "development_crps_common_varying": [
+            0.5843110361478635,
+            0.584218899050985
+          ],
+          "development_crps_change": -9.213709687850759e-05,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.15005984338634307,
+                  0.2742801736999477
+                ],
+                "simultaneous95": [
+                  -0.2821567821154982,
+                  0.3879524483775053
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.20049335919210526,
+                  0.22385865901008115
+                ],
+                "simultaneous95": [
+                  -0.33256649435297647,
+                  0.3375358629637647
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.00031502657490474516,
+                  0.00011923365553600357
+                ],
+                "simultaneous95": [
+                  -0.0004339976563545248,
+                  0.00021554233652824396
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.22748074785322872,
+                  0.24791689025637156
+                ],
+                "simultaneous95": [
+                  -0.3998143941816909,
+                  0.2934996634744928
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.27789376878825733,
+                  0.19746815229943854
+                ],
+                "simultaneous95": [
+                  -0.4502248970025024,
+                  0.24304153795780878
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -0.0002555646555730356,
+                  0.00012944012906146023
+                ],
+                "simultaneous95": [
+                  -0.0002838612910998878,
+                  0.00024834284543067477
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        },
+        {
+          "station": "far",
+          "center_pearson": -0.11912763124437248,
+          "temporal_residual": -0.16954685545084716,
+          "width_equivalent_temporal_shift_abs": 0.0002985935915987544,
+          "rms_mean_movement": 0.000236772636706088,
+          "rms_sd_movement": 1.1477737964857242e-07,
+          "development_crps_common_varying": [
+            0.5879635411594755,
+            0.587948450232958
+          ],
+          "development_crps_change": -1.509092651741737e-05,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.33863360970061085,
+                  0.15550083938761183
+                ],
+                "simultaneous95": [
+                  -0.43714322583937226,
+                  0.28964506166288534
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.3891129243739149,
+                  0.10509651790446817
+                ],
+                "simultaneous95": [
+                  -0.48752770995180444,
+                  0.23924105109642316
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -5.5383235369006574e-05,
+                  2.3725457761645044e-05
+                ],
+                "simultaneous95": [
+                  -8.36814577689243e-05,
+                  4.56489021777437e-05
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.3544010880381899,
+                  0.19725742502023264
+                ],
+                "simultaneous95": [
+                  -0.4116357196242439,
+                  0.2089575501107138
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.40482399740189356,
+                  0.14684188597098688
+                ],
+                "simultaneous95": [
+                  -0.4620234128349671,
+                  0.1585369748330338
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -5.936248872618448e-05,
+                  2.9180635691349737e-05
+                ],
+                "simultaneous95": [
+                  -8.056049753517175e-05,
+                  4.090973798018399e-05
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        }
+      ]
+    },
+    {
+      "lag_ms": 100,
+      "pairs_per_member": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "pairs_each_station": 128,
+      "unique_label_counts_by_member": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "realized_lag_ms_min_median_max": [
+        102.09400000107394,
+        102.38600000027986,
+        102.73500000033664
+      ],
+      "retained_stride_min_max": [
+        16,
+        16
+      ],
+      "frozen_average_temporal_multiplier": 0.018629074467512045,
+      "cadence_checks": {
+        "disjoint": {
+          "pairs_per_member": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "pearson_near_far": [
+            0.01304665580559469,
+            -0.26545485217519227
+          ]
+        },
+        "decimated_parity_0": {
+          "pairs_per_member": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "pearson_near_far": [
+            -0.028587629299383407,
+            -0.2628810010926399
+          ]
+        },
+        "decimated_parity_1": {
+          "pairs_per_member": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "pearson_near_far": [
+            0.05996916708442799,
+            -0.2697592057650802
+          ]
+        }
+      },
+      "stations": [
+        {
+          "station": "near",
+          "center_pearson": 0.01304665580559469,
+          "temporal_residual": -0.005582418661917355,
+          "width_equivalent_temporal_shift_abs": 0.0009243707328321958,
+          "rms_mean_movement": 0.0007879234541398116,
+          "rms_sd_movement": 1.3533302647214166e-06,
+          "development_crps_common_varying": [
+            0.5666087446254614,
+            0.5665870609808646
+          ],
+          "development_crps_change": -2.168364459668613e-05,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.16456453067304158,
+                  0.18441627261968385
+                ],
+                "simultaneous95": [
+                  -0.24850087242712487,
+                  0.26287818841994137
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.18318469347129546,
+                  0.16578988141654058
+                ],
+                "simultaneous95": [
+                  -0.26713172150155645,
+                  0.2442444642510846
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -9.142966124239447e-05,
+                  5.0841634207688356e-05
+                ],
+                "simultaneous95": [
+                  -0.00012797434081470737,
+                  9.764307545413351e-05
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.20089250152432173,
+                  0.2116868672157717
+                ],
+                "simultaneous95": [
+                  -0.29270199330426433,
+                  0.25998392029077516
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.21952512707468785,
+                  0.1930653659733783
+                ],
+                "simultaneous95": [
+                  -0.3113284575858965,
+                  0.2413602799219124
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -8.965727390156933e-05,
+                  6.438952020296684e-05
+                ],
+                "simultaneous95": [
+                  -0.0001097946340526618,
+                  0.00010262641584882909
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        },
+        {
+          "station": "far",
+          "center_pearson": -0.26545485217519227,
+          "temporal_residual": -0.2840839266427043,
+          "width_equivalent_temporal_shift_abs": 0.00011032542330750007,
+          "rms_mean_movement": 7.695881167563251e-05,
+          "rms_sd_movement": 1.5651606462658535e-08,
+          "development_crps_common_varying": [
+            0.6410707686485804,
+            0.6410615124584551
+          ],
+          "development_crps_change": -9.256190125380521e-06,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.4214127363554798,
+                  0.13022226717941932
+                ],
+                "simultaneous95": [
+                  -0.5209417314965334,
+                  0.3728060146355481
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.44003018862197735,
+                  0.11158513156176836
+                ],
+                "simultaneous95": [
+                  -0.5395507424493345,
+                  0.35417860286960534
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -2.474536446387283e-05,
+                  5.616820648718639e-06
+                ],
+                "simultaneous95": [
+                  -3.5056049850905845e-05,
+                  1.3382991566690254e-05
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.37647176171848346,
+                  0.25325788582327635
+                ],
+                "simultaneous95": [
+                  -0.3948560724171506,
+                  0.25415869686120396
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.39510913658119884,
+                  0.23463711175096763
+                ],
+                "simultaneous95": [
+                  -0.41350718177371854,
+                  0.2355350776842335
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -2.5394905049116144e-05,
+                  6.882524798355102e-06
+                ],
+                "simultaneous95": [
+                  -2.895658697133971e-05,
+                  1.203110772267802e-05
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        }
+      ]
+    },
+    {
+      "lag_ms": 150,
+      "pairs_per_member": [
+        6,
+        9,
+        9,
+        9,
+        9,
+        9,
+        7,
+        9
+      ],
+      "pairs_each_station": 67,
+      "unique_label_counts_by_member": [
+        6,
+        9,
+        9,
+        9,
+        9,
+        9,
+        7,
+        9
+      ],
+      "realized_lag_ms_min_median_max": [
+        147.00199999830943,
+        147.20000000190225,
+        147.55300000075522
+      ],
+      "retained_stride_min_max": [
+        23,
+        23
+      ],
+      "frozen_average_temporal_multiplier": 0.0032586961004171817,
+      "cadence_checks": {
+        "disjoint": {
+          "pairs_per_member": [
+            6,
+            9,
+            9,
+            9,
+            9,
+            9,
+            7,
+            9
+          ],
+          "pearson_near_far": [
+            0.11720127548319358,
+            -0.35677610286213085
+          ]
+        },
+        "decimated_parity_0": {
+          "pairs_per_member": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pearson_near_far": [
+            null,
+            null
+          ]
+        },
+        "decimated_parity_1": {
+          "pairs_per_member": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pearson_near_far": [
+            null,
+            null
+          ]
+        }
+      },
+      "stations": [
+        {
+          "station": "near",
+          "center_pearson": 0.11720127548319358,
+          "temporal_residual": 0.1139425793827764,
+          "width_equivalent_temporal_shift_abs": 0.00016169581090425157,
+          "rms_mean_movement": 0.00013682568772761282,
+          "rms_sd_movement": 4.140269747962332e-08,
+          "development_crps_common_varying": [
+            0.5968134416444449,
+            0.5968083347861336
+          ],
+          "development_crps_change": -5.106858311322674e-06,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.14448473544286516,
+                  0.40134187007256245
+                ],
+                "simultaneous95": [
+                  -0.32458057709592186,
+                  0.5448595827365712
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.14774230960444665,
+                  0.39808138829916095
+                ],
+                "simultaneous95": [
+                  -0.3278393626671419,
+                  0.5415979311273108
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -2.9576928295610427e-05,
+                  2.2951759020140018e-05
+                ],
+                "simultaneous95": [
+                  -4.246988917653178e-05,
+                  4.28418654731134e-05
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.1850633385533055,
+                  0.45117970683371605
+                ],
+                "simultaneous95": [
+                  -0.18868810631498734,
+                  0.5680428716506701
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.18832183192199126,
+                  0.4479198541591979
+                ],
+                "simultaneous95": [
+                  -0.19194452019915206,
+                  0.5647821502520836
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -3.254050329249057e-05,
+                  1.8241202664776024e-05
+                ],
+                "simultaneous95": [
+                  -4.4112738879014004e-05,
+                  2.5306273886064694e-05
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        },
+        {
+          "station": "far",
+          "center_pearson": -0.35677610286213085,
+          "temporal_residual": -0.36003479896254803,
+          "width_equivalent_temporal_shift_abs": 1.929870575889322e-05,
+          "rms_mean_movement": 1.3535539374065024e-05,
+          "rms_sd_movement": 4.788323387066127e-10,
+          "development_crps_common_varying": [
+            0.7419133292277755,
+            0.7419107580098431
+          ],
+          "development_crps_change": -2.5712179323460183e-06,
+          "intervals": {
+            "single_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.5609866578206812,
+                  0.06513733297806518
+                ],
+                "simultaneous95": [
+                  -0.6744588358091331,
+                  0.45592747225923175
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.5642466312652274,
+                  0.06187744505527488
+                ],
+                "simultaneous95": [
+                  -0.6777172515884077,
+                  0.4526691378311228
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -5.200507610366291e-06,
+                  4.914152779140861e-07
+                ],
+                "simultaneous95": [
+                  -6.105687250722239e-06,
+                  2.299992013018423e-06
+                ]
+              }
+            },
+            "two_member": {
+              "center_pearson": {
+                "pointwise95": [
+                  -0.4447783622805533,
+                  0.31361186442396916
+                ],
+                "simultaneous95": [
+                  -0.4539778951901547,
+                  0.4932046099674585
+                ]
+              },
+              "temporal_residual": {
+                "pointwise95": [
+                  -0.44804017584031114,
+                  0.3103542787613951
+                ],
+                "simultaneous95": [
+                  -0.45724030447418773,
+                  0.489950160040897
+                ]
+              },
+              "crps_change": {
+                "pointwise95": [
+                  -5.425219364776106e-06,
+                  -1.1360558775344278e-07
+                ],
+                "simultaneous95": [
+                  -6.159197752151832e-06,
+                  9.06338836006684e-07
+                ]
+              }
+            }
+          },
+          "positive_temporal_support": false,
+          "width_attribution_resolved": false,
+          "directional_development_crps_improvement": false,
+          "qualifies_before_dependence_review": false
+        }
+      ]
+    }
+  ],
+  "pre_dependence_candidates": []
+}

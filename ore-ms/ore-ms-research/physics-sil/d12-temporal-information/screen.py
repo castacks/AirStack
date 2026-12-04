@@ -107,7 +107,7 @@ def records_for_lag(times, data, target, model):
     return analysis, cadence, distance
 
 
-def summarize(lag_ms, analysis, cadence, model, distance, draws):
+def summarize(lag_ms, analysis, cadence, distance, model, draws):
     arr = {k: np.array([row[k] for row in analysis]) for k in analysis[0]
            if k not in ("lag", "stride_steps")}
     count = arr["count"]
