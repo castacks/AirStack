@@ -823,6 +823,13 @@ class Orchestrator:
                 else:
                     log.info("workflow %s already terminal (%s) for job %s",
                              wid, status, job_id)
+                # A runner that ran this job deregistered itself. If the job
+                # ended (e.g. was cancelled) before this worker took it, or
+                # another runner took it, the registration may be unused.
+                if job is None or job.get("runner_name") != entry.get("runner_name"):
+                    self._discard_registration(
+                        entry_repo, entry.get("runner_id"), entry.get("runner_name"),
+                    )
                 del state["jobs"][job_id]
                 continue
 
@@ -856,6 +863,9 @@ class Orchestrator:
                     wid, job_id, age_min, self.max_job_minutes,
                 )
                 self.cancel_workflow(wid)
+                self._discard_registration(
+                    entry_repo, entry.get("runner_id"), entry.get("runner_name"),
+                )
                 del state["jobs"][job_id]
 
         save_state(self.state_path, state)

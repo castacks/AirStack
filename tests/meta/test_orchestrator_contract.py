@@ -207,6 +207,52 @@ def test_live_or_unknown_worker_keeps_its_slot(orchestrator, monkeypatch, wf_sta
     assert orchestrator.deleted == []
 
 
+@pytest.mark.parametrize("job", [
+    {"status": "completed", "conclusion": "cancelled", "runner_name": None},
+    {"status": "completed", "conclusion": "success", "runner_name": "gha-runner-999-1"},
+    None,  # job purged
+], ids=["cancelled-before-pickup", "taken-by-another-runner", "purged"])
+def test_finished_job_not_run_by_its_worker_deletes_the_registration(
+    orchestrator, monkeypatch, job,
+):
+    _track(orchestrator)
+    monkeypatch.setattr(orch, "get_job_status", lambda *a: job)
+    monkeypatch.setattr(orchestrator, "query_status", lambda wid: "COMPLETED")
+
+    orchestrator.reap_once()
+    assert _state(orchestrator)["jobs"] == {}
+    assert orchestrator.deleted == [(42, "gha-runner-100-1")]
+
+
+def test_finished_job_run_by_its_own_worker_skips_the_delete(
+    orchestrator, monkeypatch,
+):
+    # The ephemeral runner deregistered itself; no GitHub call is needed.
+    _track(orchestrator)
+    monkeypatch.setattr(orch, "get_job_status", lambda *a: {
+        "status": "completed", "conclusion": "success",
+        "runner_name": "gha-runner-100-1",
+    })
+    monkeypatch.setattr(orchestrator, "query_status", lambda wid: "COMPLETED")
+
+    orchestrator.reap_once()
+    assert _state(orchestrator)["jobs"] == {}
+    assert orchestrator.deleted == []
+
+
+def test_force_reaped_worker_deletes_its_registration(orchestrator, monkeypatch):
+    _track(orchestrator)
+    state = _state(orchestrator)
+    state["jobs"]["100"]["submitted_at"] = "2020-01-01T00:00:00+00:00"
+    orch.save_state(orchestrator.state_path, state)
+    monkeypatch.setattr(orch, "get_job_status", lambda *a: {"status": "in_progress"})
+    monkeypatch.setattr(orchestrator, "query_status", lambda wid: "RUNNING")
+
+    orchestrator.reap_once()
+    assert _state(orchestrator)["jobs"] == {}
+    assert orchestrator.deleted == [(42, "gha-runner-100-1")]
+
+
 def test_reap_stops_on_rate_limit_and_keeps_state(orchestrator, monkeypatch):
     _track(orchestrator)
 
