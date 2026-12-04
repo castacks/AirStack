@@ -1,0 +1,230 @@
+{
+  "t29_descriptive": [
+    {
+      "x_m": 0.322265625,
+      "window": "all",
+      "frames": 512,
+      "center_mean_header_units": 689.3879069238874,
+      "center_variance_header_units_squared": 1257349.4755984496,
+      "crosswind_endpoint_means_header_units": [
+        594.7676041467756,
+        698.2013883638883
+      ],
+      "crosswind_endpoint_variances_header_units_squared": [
+        1231119.6716499573,
+        1610995.9155454952
+      ],
+      "crosswind_covariance_header_units_squared": 36289.70780210963,
+      "crosswind_pearson": 0.025768320665824084
+    },
+    {
+      "x_m": 0.322265625,
+      "window": "first_half",
+      "frames": 256,
+      "center_mean_header_units": 616.2433181052975,
+      "center_variance_header_units_squared": 1154097.568575536,
+      "crosswind_endpoint_means_header_units": [
+        578.7679802092105,
+        586.401462075599
+      ],
+      "crosswind_endpoint_variances_header_units_squared": [
+        1287113.7818071265,
+        1227522.8771463195
+      ],
+      "crosswind_covariance_header_units_squared": 99656.1791703272,
+      "crosswind_pearson": 0.07928316238128767
+    },
+    {
+      "x_m": 0.322265625,
+      "window": "last_half",
+      "frames": 256,
+      "center_mean_header_units": 762.5324957424772,
+      "center_variance_header_units_squared": 1349901.1208744815,
+      "crosswind_endpoint_means_header_units": [
+        610.7672280843408,
+        810.0013146521776
+      ],
+      "crosswind_endpoint_variances_header_units_squared": [
+        1174613.5855605016,
+        1969470.5069085385
+      ],
+      "crosswind_covariance_header_units_squared": -30654.277119828195,
+      "crosswind_pearson": -0.020154351501886027
+    },
+    {
+      "x_m": 3.1980468749999997,
+      "window": "all",
+      "frames": 512,
+      "center_mean_header_units": 4.064446729300947,
+      "center_variance_header_units_squared": 39.503059549932566,
+      "crosswind_endpoint_means_header_units": [
+        4.042475651982776,
+        4.058982990726237
+      ],
+      "crosswind_endpoint_variances_header_units_squared": [
+        39.30444218279979,
+        39.06078510829784
+      ],
+      "crosswind_covariance_header_units_squared": 37.7245083015317,
+      "crosswind_pearson": 0.9627915838828511
+    },
+    {
+      "x_m": 3.1980468749999997,
+      "window": "first_half",
+      "frames": 256,
+      "center_mean_header_units": 3.580110066897686,
+      "center_variance_header_units_squared": 30.844573197476684,
+      "crosswind_endpoint_means_header_units": [
+        3.538117851167209,
+        3.5976775763508426
+      ],
+      "crosswind_endpoint_variances_header_units_squared": [
+        28.855015210916207,
+        31.76642961700427
+      ],
+      "crosswind_covariance_header_units_squared": 29.430646728297663,
+      "crosswind_pearson": 0.9720865839120312
+    },
+    {
+      "x_m": 3.1980468749999997,
+      "window": "last_half",
+      "frames": 256,
+      "center_mean_header_units": 4.548783391704207,
+      "center_variance_header_units_squared": 47.69238189729259,
+      "crosswind_endpoint_means_header_units": [
+        4.546833452798342,
+        4.520288405101632
+      ],
+      "crosswind_endpoint_variances_header_units_squared": [
+        49.24511557219637,
+        45.92953522892741
+      ],
+      "crosswind_covariance_header_units_squared": 45.55304390616838,
+      "crosswind_pearson": 0.9578330018682798
+    }
+  ],
+  "sensitivity": {
+    "case": {
+      "case": "matched",
+      "realization": "ray10-001",
+      "split": "qualification",
+      "R_code": "876",
+      "G_code": "991",
+      "B_code": "750",
+      "lwir_code": "2062"
+    },
+    "draws_per_arm": 65536,
+    "seed": 260030,
+    "time_s": [
+      0,
+      6
+    ],
+    "homogeneous_m08_scalar_max_abs_error": 1.1102230246251565e-16,
+    "m07_issue": {
+      "status": "informed",
+      "mean": 0.294048959009344,
+      "interval_95": [
+        0.23369320105453056,
+        0.35825802970414383
+      ],
+      "sd": 0.03177138187499404
+    },
+    "homogeneous": {
+      "minimum_maximum_latent_point_variance": [
+        0.9999999999999999,
+        1.0
+      ],
+      "same_separation_latent_correlation_at_early_late_path_pairs": [
+        0.9495920059017786,
+        0.9495920059017785
+      ],
+      "analytic_latent_path_mean_variance_issue_future": [
+        0.8767098009328191,
+        0.8767098009328194
+      ],
+      "analytic_latent_path_mean_issue_future_correlation": 0.27945004862590384,
+      "prior_burden_sd_issue_future": [
+        0.19440768184911475,
+        0.19484863579694667
+      ],
+      "prior_burden_issue_future_correlation": 0.2710310361837417,
+      "posterior_issue_ess": 9599.11615208793,
+      "posterior_issue": {
+        "mean": 0.29710220668711,
+        "sd": 0.031477381285514944,
+        "interval_95": [
+          0.23762001442884517,
+          0.36079601488813373
+        ]
+      },
+      "posterior_future": {
+        "mean": 0.4535662508175077,
+        "sd": 0.18724806133048474,
+        "interval_95": [
+          0.12752519108060695,
+          0.8149921441450643
+        ]
+      },
+      "posterior_future_rgb_lwir_attenuation_event_probability": [
+        0.5496307530512057,
+        0.49291850416599964
+      ]
+    },
+    "spatially_varying": {
+      "minimum_maximum_latent_point_variance": [
+        0.9999999999999999,
+        1.0000000000000002
+      ],
+      "same_separation_latent_correlation_at_early_late_path_pairs": [
+        0.8743304142408688,
+        0.7491326036071406
+      ],
+      "analytic_latent_path_mean_variance_issue_future": [
+        0.6610951475706379,
+        0.6610951475706377
+      ],
+      "analytic_latent_path_mean_issue_future_correlation": 0.21551826993844198,
+      "prior_burden_sd_issue_future": [
+        0.16897079988846322,
+        0.16968483233402584
+      ],
+      "prior_burden_issue_future_correlation": 0.2105333949195987,
+      "posterior_issue_ess": 9583.51937408044,
+      "posterior_issue": {
+        "mean": 0.2993017326626716,
+        "sd": 0.031321124579617,
+        "interval_95": [
+          0.24013505810711538,
+          0.3624773617218362
+        ]
+      },
+      "posterior_future": {
+        "mean": 0.4607218567050145,
+        "sd": 0.1658636450356898,
+        "interval_95": [
+          0.16078022980105783,
+          0.7838922479815493
+        ]
+      },
+      "posterior_future_rgb_lwir_attenuation_event_probability": [
+        0.5776199510521718,
+        0.514277353540704
+      ]
+    },
+    "batch_change_columns": [
+      "future_burden_sd",
+      "future_rgb_event_probability",
+      "future_lwir_event_probability"
+    ],
+    "varying_minus_homogeneous_paired_batch_min": [
+      -0.025902215968692605,
+      0.0018455617741135466,
+      -0.0006684594938478616
+    ],
+    "varying_minus_homogeneous_paired_batch_max": [
+      -0.014469400279424893,
+      0.06620213418760235,
+      0.07438763854944508
+    ]
+  }
+}
