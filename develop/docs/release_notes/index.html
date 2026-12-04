@@ -6106,6 +6106,20 @@ its own notes. -->
   <a href="../../tests/ci-cd-orchestrator/">CI/CD Orchestrator runbook</a>.</p>
 </li>
 <li>
+<p><strong>Fixed: CI orchestrator no longer leaks runner registrations or kills
+  jobs on reused workers.</strong> A runner takes any queued job with matching
+  labels, so a worker can run a different job than the one it was started
+  for. When a job ended before its own worker ran it (typically cancelled
+  while queued), the orchestrator cancelled that worker even if it was busy
+  with another job, killing that job, and left the worker's runner
+  registration on the repo, one more toward GitHub's 10,000-runner cap. It
+  now asks GitHub whether the runner is busy: a busy worker is left to
+  finish, and an idle one has its registration deleted before it is
+  cancelled. A force-reaped straggler's registration is deleted too. The
+  example orchestrator config now uses <code>priority: "HIGH"</code>, so CI workers get
+  a GPU on a busy shared cluster.</p>
+</li>
+<li>
 <p><strong>Image builds run on GPU-free CI workers.</strong> The CI orchestrator gains
   runner profiles: a job's labels pick the worker shape, and each profile has
   its own slots. <code>docker-build.yml</code> now runs on

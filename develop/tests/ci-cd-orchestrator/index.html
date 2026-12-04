@@ -6326,7 +6326,7 @@
 </tr>
 <tr>
 <td><code>priority</code></td>
-<td><code>HIGH</code> | <code>NORMAL</code> | <code>LOW</code></td>
+<td><code>HIGH</code> | <code>NORMAL</code> | <code>LOW</code>; the example uses <code>HIGH</code> so CI isn't stuck behind other users' jobs on a shared cluster</td>
 <td>—</td>
 </tr>
 <tr>
@@ -6447,7 +6447,8 @@ its label: a job whose labels match no profile is never picked up.</p>
 <li><strong>State file</strong>: <code>/var/lib/airstack-orchestrator/state.json</code> is the in-flight job tracker (<code>job_id → workflow_id</code>). Wiping it triggers an orphan sweep on the next reap iteration — active <code>gha-runner-*</code> workflows will be cancelled. Don't wipe it while jobs are mid-flight unless that's what you want.</li>
 <li><strong>Straggler</strong>: any workflow whose job has run longer than <code>max_job_minutes</code> (default 48h) is force-cancelled regardless of GitHub job status.</li>
 <li><strong>Dead workers</strong>: when a worker's OSMO workflow has ended but its job is still queued (the runner died before taking a job, or took another job with the same labels), the reap loop drops the entry and deletes the unused runner registration, and the spawn loop submits a new worker. The log line is <code>worker ... ended (...) while the job is still queued</code>; if it repeats for every job, read one worker's <code>osmo workflow logs</code>.</li>
-<li><strong>Runner registrations</strong>: every worker is a JIT runner registration on the repo. GitHub caps a repo at 10,000 registrations, after which every mint fails. The orchestrator deletes the registration when the OSMO submit fails or the worker dies unused; a worker that ran a job removes its own.</li>
+<li><strong>Workers that took another job</strong>: a JIT runner takes any queued job with matching labels, so the worker started for job A may run job B. When job A ends while that worker is still running, the reap loop asks GitHub whether its runner is busy: if so it leaves the worker to finish job B (<code>... is running another job; leaving it to finish</code>) and frees the slot when it exits; if the runner is idle it deletes the registration, then cancels the worker.</li>
+<li><strong>Runner registrations</strong>: every worker is a JIT runner registration on the repo. GitHub caps a repo at 10,000 registrations, after which every mint fails. The orchestrator deletes the registration when the OSMO submit fails, when the worker dies unused, when the job ends without this worker running it (for example cancelled while queued), and when it force-reaps a straggler; a worker that ran its job removes its own.</li>
 <li><strong>GitHub rate limits</strong>: on a 429, or a 403 that GitHub marks as rate limiting, the orchestrator pauses all GitHub calls for the <code>Retry-After</code> time, or 60 s doubling to 15 min while GitHub keeps refusing (<code>pausing GitHub calls for ...</code> in the log). Retrying straight away keeps GitHub's secondary limit tripped. The PAT's rate limit is per account: heavy <code>gh</code> use by the same account (for example bulk-deleting runners) starves the orchestrator.</li>
 <li><strong>OSMO token rotation</strong> (tokens expire — default 31 days): mint a new one and restart.
   <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># (admin) osmo token set svc-airstack-ci-token-2 --user svc-airstack-ci \</span>
