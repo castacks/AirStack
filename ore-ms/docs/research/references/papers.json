@@ -3415,7 +3415,7 @@
       "url": "https://doi.org/10.1017/jfm.2024.861",
       "data": "https://doi.org/10.11582/2024.00142",
       "inspection": "Read methods §2, reported downwind spectral trends and Appendix C. Qualified original PALM NetCDF ranges and a full ancillary profile. No PALM code or simulation execution.",
-      "local_status": "T29 measured a scoped structural discrepancy in D6. T31 found no qualifying independent replication pair in the published archive.",
+      "local_status": "T29 measured a scoped structural discrepancy in D6. T31 found no qualifying independent replication pair in the published archive. T33 qualified D12 sample access for a separate proposed width-conditioned covariance benchmark.",
       "reading_history": [
         {
           "date": "2026-12-03",
@@ -3426,11 +3426,17 @@
           "date": "2026-12-04",
           "source_note": "ore-ms-research/physics-sil/palm-replication-qualification/README.md",
           "inspection": "Read Table 1 and Appendix C for source-case scope and continuity. Read original first/last NetCDF headers and coordinates across all five D6 sections. No additional scalar arrays or PALM execution."
+        },
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+          "inspection": "Rechecked methods, concentration spectra and Appendix C. Inspected original D12 time, scalar and three staggered velocity arrays under a bounded range budget. No fit or solver execution."
         }
       ],
       "decision_notes": [
         "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
-        "ore-ms-research/physics-sil/palm-replication-qualification/README.md"
+        "ore-ms-research/physics-sil/palm-replication-qualification/README.md",
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
       ],
       "updated": "2026-12-04"
     },
@@ -3471,6 +3477,158 @@
       "local_status": "Related resolution study. No verified independent geometry-matched D6 replication pair.",
       "decision_notes": [
         "ore-ms-research/physics-sil/palm-replication-qualification/README.md"
+      ],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "fackrell-robins-plume",
+      "title": "Concentration fluctuations and fluxes in plumes from point sources in a turbulent boundary layer",
+      "venue_or_version": "Journal of Fluid Mechanics (1982)",
+      "url": "https://doi.org/10.1017/S0022112082001499",
+      "inspection": "Read author summary and introductory experiment context for neutral tunnel fluctuation production and downstream dissipation. No raw fields acquired.",
+      "reading_history": [
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+          "inspection": "Read author summary and introductory experiment context for neutral tunnel fluctuation production and downstream dissipation. No raw fields acquired."
+        }
+      ],
+      "local_status": "Targeted research reference for T33. No author system reproduction.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
+      ],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "nironi-plume-measurements",
+      "title": "Dispersion of a Passive Scalar Fluctuating Plume in a Turbulent Boundary Layer. Part I: Velocity and Concentration Measurements",
+      "venue_or_version": "Boundary-Layer Meteorology (2015)",
+      "url": "https://doi.org/10.1007/s10546-015-0040-x",
+      "inspection": "Reviewed the author article description and author-reproduced methods context for geometry and two-point velocity scales. No original field archive verified.",
+      "reading_history": [
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+          "inspection": "Reviewed the author article description and author-reproduced methods context for geometry and two-point velocity scales. No original field archive verified."
+        }
+      ],
+      "local_status": "Targeted research reference for T33. No author system reproduction.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
+      ],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "thomson-well-mixed",
+      "title": "Criteria for the selection of stochastic models of particle trajectories in turbulent flows",
+      "venue_or_version": "Journal of Fluid Mechanics (1987)",
+      "url": "https://doi.org/10.1017/S0022112087001940",
+      "inspection": "Targeted theory/criteria review for consistency of stochastic trajectories in inhomogeneous turbulence. No particle implementation checked.",
+      "reading_history": [
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+          "inspection": "Targeted theory/criteria review for consistency of stochastic trajectories in inhomogeneous turbulence. No particle implementation checked."
+        }
+      ],
+      "local_status": "Targeted research reference for T33. No author system reproduction.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
+      ],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "paciorek-schervish-nonstationary",
+      "title": "Spatial modelling using a new class of nonstationary covariance functions",
+      "venue_or_version": "Environmetrics (2006)",
+      "url": "https://doi.org/10.1002/env.785",
+      "inspection": "Reviewed construction scope for positive-definite spatial covariance with local scales. No code inspection or estimate fitting.",
+      "reading_history": [
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+          "inspection": "Reviewed construction scope for positive-definite spatial covariance with local scales. No code inspection or estimate fitting."
+        }
+      ],
+      "local_status": "Targeted research reference for T33. No author system reproduction.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
+      ],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "sigrist-spectral-spde",
+      "title": "Stochastic partial differential equation based modelling of large space–time data sets",
+      "venue_or_version": "Journal of the Royal Statistical Society Series B (2015)",
+      "url": "https://doi.org/10.1111/rssb.12061",
+      "inspection": "Reviewed stochastic advection–diffusion formulation and published spectral scaling. The application is precipitation and does not validate a plume closure.",
+      "reading_history": [
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+          "inspection": "Reviewed stochastic advection–diffusion formulation and published spectral scaling. The application is precipitation and does not validate a plume closure."
+        }
+      ],
+      "local_status": "Targeted research reference for T33. No author system reproduction.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
+      ],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "berild-fuglstad-advection-spde",
+      "title": "Non-stationary spatio-temporal modeling using the stochastic advection–diffusion equation",
+      "venue_or_version": "Spatial Statistics (2024)",
+      "url": "https://doi.org/10.1016/j.spasta.2024.100867",
+      "inspection": "Reviewed authors’ variable-advection and anisotropic diffusion model, GMRF approximation and finite-volume construction. No local implementation or fit.",
+      "reading_history": [
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+          "inspection": "Reviewed authors’ variable-advection and anisotropic diffusion model, GMRF approximation and finite-volume construction. No local implementation or fit."
+        }
+      ],
+      "local_status": "Targeted research reference for T33. No author system reproduction.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
+      ],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "nony-les-rom",
+      "title": "Reduced-order modeling for parameterized large-eddy simulations of atmospheric pollutant dispersion",
+      "venue_or_version": "Stochastic Environmental Research and Risk Assessment (2023)",
+      "url": "https://doi.org/10.1007/s00477-023-02383-7",
+      "inspection": "Read publisher methods summary and author preprint for POD/GPR plume-statistic objectives and near-source rank limits. No solver or ROM reproduced.",
+      "reading_history": [
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+          "inspection": "Read publisher methods summary and author preprint for POD/GPR plume-statistic objectives and near-source rank limits. No solver or ROM reproduced."
+        }
+      ],
+      "local_status": "Targeted research reference for T33. No author system reproduction.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
+      ],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "hess-opac",
+      "title": "Optical Properties of Aerosols and Clouds: The Software Package OPAC",
+      "venue_or_version": "Bulletin of the American Meteorological Society (1998)",
+      "url": "https://doi.org/10.1175/1520-0477(1998)079%3C0831:OPOAAC%3E2.0.CO;2",
+      "inspection": "Reviewed author summary and optical table context for dependence on size, composition, wavelength and humidity. No optical parameters imported or calibrated.",
+      "reading_history": [
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+          "inspection": "Reviewed author summary and optical table context for dependence on size, composition, wavelength and humidity. No optical parameters imported or calibrated."
+        }
+      ],
+      "local_status": "Targeted research reference for T33. No author system reproduction.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
       ],
       "updated": "2026-12-04"
     }
