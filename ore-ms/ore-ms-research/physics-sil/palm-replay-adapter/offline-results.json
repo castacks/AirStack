@@ -1,0 +1,20 @@
+{
+  "accepted_forecast_issues": 2,
+  "accepted_revisions": 3,
+  "field_rejections": {
+    "misaligned": "coordinates",
+    "missing": "field_roster",
+    "mixed": "payload",
+    "stale": "revision_order",
+    "swapped": "payload"
+  },
+  "mode": "offline_usd_mock_ticks",
+  "node_words": 72,
+  "premature_target_access_denied": true,
+  "update_brackets": 8,
+  "verified_consumer_payload_sha256": [
+    "9e89fa5ba6a7e2b10c46ade3465ebd44bddb8715227a66f86425c5c265faada7",
+    "4f2ba7eef6861cae5d32b9bc8f6e6b2729dc738672326a9e4a84d63ed7789cd3",
+    "718d5e473d3ab64758024b1ae12abf76f7814f3880d556e994527f37019e87aa"
+  ]
+}
