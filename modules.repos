@@ -1,0 +1,13 @@
+# AirStack modules (RFC #379 §3) — managed by `airstack module add/remove`.
+# `repositories:` is vcstool/vcs2l format, PINNED to tags/SHAs (never branches).
+# `x-local-modules:` records local-path modules; vcs tools ignore this key.
+repositories:
+  asm_mighty:
+    type: git
+    url: https://github.com/castacks/asm_mighty
+    version: v0.1.5
+  asm_scene_gen:
+    type: git
+    url: git@github.com:COA-SEI/asm_scene_gen.git
+    version: v0.1.1
+x-local-modules: []
