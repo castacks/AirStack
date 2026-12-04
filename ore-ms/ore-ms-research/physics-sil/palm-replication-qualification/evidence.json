@@ -1,0 +1,699 @@
+{
+  "archive_doi": "10.11582/2024.00142",
+  "manifest_sha256": "fde1c64816ff462782593d967978b6d735c82eabf1b04441185b6092dcf9c4c8",
+  "member_count": 2567,
+  "files_by_group": {
+    "AMT_radiation": 3,
+    "higres_fnl_12mm": 466,
+    "higres_fnl_12mm_ground": 385,
+    "higres_fnl_12mm_middle": 385,
+    "higres_fnl_6mm": 385,
+    "higres_fnl_6mm_ground": 237,
+    "higres_fnl_6mm_ground_Xie": 231,
+    "higres_fnl_6mm_middle": 385,
+    "intres_fnl_12mm": 65,
+    "lowres_fnl_12mm": 22,
+    "minres_fnl_12mm": 3
+  },
+  "non_netcdf_member_count": 0,
+  "d6_series": [
+    {
+      "suffix": 4,
+      "files": 75,
+      "edge_metadata": [
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/123s_153s/higres_fnl_6mm_yz.4_1_500.nc",
+          "parent_frame_indices_one_based": [
+            1,
+            500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/123s_153s/higres_fnl_6mm_yz.4_1_500.nc",
+          "archive_object_bytes": 105267238239,
+          "publisher_md5_full_member_unverified": "25715865ca4c4d4aea2012f87fea874e",
+          "object_etag": "\"mtime-csrojpef0ao0-ino-23qth5\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.04  host: default_2048  15-05-18 19:52:22",
+          "history": "Thu Feb 16 15:05:18 2023: ncks -F -d time,1,500 ./higres_fnl_6mm_yz.4.nc higres_fnl_6mm_yz.4_1_500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            123.0006825000107,
+            123.40018150001069
+          ],
+          "dt_min_max_s": [
+            0.0007160000000112632,
+            0.001151999999990494
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46431,
+          "range_sha256": {
+            "0-8191": "5e5d3a2145d2966097f00a11c2685e03695b707ca19fb504b8f31f4f0b10663b",
+            "8192-16383": "b8e1c79e5d1bdf49fa070a35ecdeb2cbb40f0623ee8526f054917927f1200da4",
+            "42106896384-42106904575": "e2dd05444ab58297a8cab51ff09f76124fdc6dea2c91774bed81761c7e8fc319",
+            "105267216384-105267224575": "6bb843a34207299183d0b69e4956747e84bb42be987a6c443a1b2f535c02191b",
+            "105267224576-105267232767": "a8cfc35bb2f58f1da4e75c1f07bf7b7f579b5ba015cef2565012bae3432cfc85",
+            "105267232768-105267238238": "e8135e8a7e7a4d82fc81db00d9becc615349d7a76aa8e9aa5538da8905cfab06"
+          }
+        },
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/123s_153s/higres_fnl_6mm_yz.4_37001_37500.nc",
+          "parent_frame_indices_one_based": [
+            37001,
+            37500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/123s_153s/higres_fnl_6mm_yz.4_37001_37500.nc",
+          "archive_object_bytes": 105267238251,
+          "publisher_md5_full_member_unverified": "e43e96bec50a167eb14629224f13146b",
+          "object_etag": "\"mtime-csrqojcellhc-ino-23qtit\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.04  host: default_2048  15-05-18 19:52:22",
+          "history": "Thu Feb 16 19:15:35 2023: ncks -F -d time,37001,37500 ./higres_fnl_6mm_yz.4.nc higres_fnl_6mm_yz.4_37001_37500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            152.60096949999337,
+            153.00017649999216
+          ],
+          "dt_min_max_s": [
+            0.0007519999999772153,
+            0.0011639999999601969
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46443,
+          "range_sha256": {
+            "0-8191": "5cfd30fc5ba4510de64147d252c6c08cc701e82ed292a2708f3bb0babb63fdbc",
+            "8192-16383": "7ec956333c6d4f3215c6c4c13bca5e2a712909e1da28b666ddb58aa351d151b6",
+            "42106896384-42106904575": "4a86e094490f10de23e1c2b0f70c48f56d3bc1177ea907ad0c71e45c5649e5e0",
+            "105267216384-105267224575": "3dacdb29d63e3a926f782baa9e0185d043aff9a57891a97b52e12902e739f636",
+            "105267224576-105267232767": "756525a826708844f79bf5dbba9b1e5c9de7bbccb65caa02ab6431ebe2c6adb0",
+            "105267232768-105267238250": "2bdbf04098b2251b4644fe5254ba32c4ff8362586525c2a88815b26bfb897630"
+          }
+        }
+      ]
+    },
+    {
+      "suffix": 5,
+      "files": 75,
+      "edge_metadata": [
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/153s_183s/higres_fnl_6mm_yz.5_1_500.nc",
+          "parent_frame_indices_one_based": [
+            1,
+            500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/153s_183s/higres_fnl_6mm_yz.5_1_500.nc",
+          "archive_object_bytes": 105267238239,
+          "publisher_md5_full_member_unverified": "9a8310a01b3c6e5b5111a725cc7561dc",
+          "object_etag": "\"mtime-css37pru7vnk-ino-26txza\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.05  host: default_2048  19-05-18 08:10:10",
+          "history": "Wed Feb 15 11:25:15 2023: ncks -F -d time,1,500 ./higres_fnl_6mm_yz.5.nc higres_fnl_6mm_yz.5_1_500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            153.00094649999215,
+            153.39985049999385
+          ],
+          "dt_min_max_s": [
+            0.0007539999999721658,
+            0.001176000000015165
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46431,
+          "range_sha256": {
+            "0-8191": "3917e11bf5d20cab5f5f9c8fa7d3cf77009553e41591dd8aa8407b9656c38845",
+            "8192-16383": "b8e1c79e5d1bdf49fa070a35ecdeb2cbb40f0623ee8526f054917927f1200da4",
+            "42106896384-42106904575": "a269c6bac10ed66c42fe41c0074f54aa9e9f1d55e46bee7b7b9a913a1b253a9e",
+            "105267216384-105267224575": "6bb843a34207299183d0b69e4956747e84bb42be987a6c443a1b2f535c02191b",
+            "105267224576-105267232767": "a8cfc35bb2f58f1da4e75c1f07bf7b7f579b5ba015cef2565012bae3432cfc85",
+            "105267232768-105267238238": "e8135e8a7e7a4d82fc81db00d9becc615349d7a76aa8e9aa5538da8905cfab06"
+          }
+        },
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/153s_183s/higres_fnl_6mm_yz.5_37001_37500.nc",
+          "parent_frame_indices_one_based": [
+            37001,
+            37500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/153s_183s/higres_fnl_6mm_yz.5_37001_37500.nc",
+          "archive_object_bytes": 105267238251,
+          "publisher_md5_full_member_unverified": "20101731643f9b21cbcac6f15bab8210",
+          "object_etag": "\"mtime-css2rqipez28-ino-26txyy\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.05  host: default_2048  19-05-18 08:10:10",
+          "history": "Wed Feb 15 15:21:47 2023: ncks -F -d time,37001,37500 ./higres_fnl_6mm_yz.5.nc higres_fnl_6mm_yz.5_37001_37500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            182.60070449999841,
+            183.00018049999773
+          ],
+          "dt_min_max_s": [
+            0.0007560000000239597,
+            0.0011579999999753454
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46443,
+          "range_sha256": {
+            "0-8191": "fea8d709bebe222922ad6d58420da163fd91de73547a3ea7e69252a375e43558",
+            "8192-16383": "7ec956333c6d4f3215c6c4c13bca5e2a712909e1da28b666ddb58aa351d151b6",
+            "42106896384-42106904575": "fbfaf2053aad5a3506bfccb22d47bae26516723a2f3813f7ae4376806a0e0919",
+            "105267216384-105267224575": "3dacdb29d63e3a926f782baa9e0185d043aff9a57891a97b52e12902e739f636",
+            "105267224576-105267232767": "756525a826708844f79bf5dbba9b1e5c9de7bbccb65caa02ab6431ebe2c6adb0",
+            "105267232768-105267238250": "2bdbf04098b2251b4644fe5254ba32c4ff8362586525c2a88815b26bfb897630"
+          }
+        }
+      ]
+    },
+    {
+      "suffix": 6,
+      "files": 75,
+      "edge_metadata": [
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/183s_213s/higres_fnl_6mm_yz.6_1_500.nc",
+          "parent_frame_indices_one_based": [
+            1,
+            500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/183s_213s/higres_fnl_6mm_yz.6_1_500.nc",
+          "archive_object_bytes": 105267238239,
+          "publisher_md5_full_member_unverified": "890d4168998917117408258c872e27b7",
+          "object_etag": "\"mtime-cssb4loqve9s-ino-23rhmq\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.06  host: default_2048  22-05-18 10:47:22",
+          "history": "Tue Feb 14 23:12:57 2023: ncks -F -d time,1,500 ./higres_fnl_6mm_yz.6.nc higres_fnl_6mm_yz.6_1_500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            183.00094249999773,
+            183.39982049999864
+          ],
+          "dt_min_max_s": [
+            0.0007560000000239597,
+            0.0011639999999601969
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46431,
+          "range_sha256": {
+            "0-8191": "a253aaa194316d699faf3a0d6e0ce22e3c105c261b4247ecf8a4c6df998646b3",
+            "8192-16383": "b8e1c79e5d1bdf49fa070a35ecdeb2cbb40f0623ee8526f054917927f1200da4",
+            "42106896384-42106904575": "82229545bcc69ad4f3ab02c253bcde36c33f76c889ce4fc2f17ff184b87434b5",
+            "105267216384-105267224575": "6bb843a34207299183d0b69e4956747e84bb42be987a6c443a1b2f535c02191b",
+            "105267224576-105267232767": "a8cfc35bb2f58f1da4e75c1f07bf7b7f579b5ba015cef2565012bae3432cfc85",
+            "105267232768-105267238238": "e8135e8a7e7a4d82fc81db00d9becc615349d7a76aa8e9aa5538da8905cfab06"
+          }
+        },
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/183s_213s/higres_fnl_6mm_yz.6_37001_37500.nc",
+          "parent_frame_indices_one_based": [
+            37001,
+            37500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/183s_213s/higres_fnl_6mm_yz.6_37001_37500.nc",
+          "archive_object_bytes": 105267238251,
+          "publisher_md5_full_member_unverified": "71a22496fc1381181d66734bbdcfa8b3",
+          "object_etag": "\"mtime-css9sn2ubj7k-ino-23rho1\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.06  host: default_2048  22-05-18 10:47:22",
+          "history": "Wed Feb 15 03:45:20 2023: ncks -F -d time,37001,37500 ./higres_fnl_6mm_yz.6.nc higres_fnl_6mm_yz.6_37001_37500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            212.60098449996357,
+            213.0000994999612
+          ],
+          "dt_min_max_s": [
+            0.0007640000000037617,
+            0.0011730000000227392
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46443,
+          "range_sha256": {
+            "0-8191": "0c45eb97356aec82161eba645f222e6bbc893a6b659a0534e4c46a791050552f",
+            "8192-16383": "7ec956333c6d4f3215c6c4c13bca5e2a712909e1da28b666ddb58aa351d151b6",
+            "42106896384-42106904575": "72e396b035fa7633b6c7b12aac22a0af7647fa05c3505052d62cb9f797b9a4d0",
+            "105267216384-105267224575": "3dacdb29d63e3a926f782baa9e0185d043aff9a57891a97b52e12902e739f636",
+            "105267224576-105267232767": "756525a826708844f79bf5dbba9b1e5c9de7bbccb65caa02ab6431ebe2c6adb0",
+            "105267232768-105267238250": "2bdbf04098b2251b4644fe5254ba32c4ff8362586525c2a88815b26bfb897630"
+          }
+        }
+      ]
+    },
+    {
+      "suffix": 7,
+      "files": 75,
+      "edge_metadata": [
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/213s_243s/higres_fnl_6mm_yz.7_1_500.nc",
+          "parent_frame_indices_one_based": [
+            1,
+            500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/213s_243s/higres_fnl_6mm_yz.7_1_500.nc",
+          "archive_object_bytes": 105267238239,
+          "publisher_md5_full_member_unverified": "cc62970f956e317a41d66534cb91807f",
+          "object_etag": "\"mtime-css02efsvlds-ino-23um94\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.07  host: default_2048  26-05-18 08:59:52",
+          "history": "Tue Feb 14 17:46:56 2023: ncks -F -d time,1,500 ./higres_fnl_6mm_yz.7.nc higres_fnl_6mm_yz.7_1_500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            213.0008634999612,
+            213.40013049996213
+          ],
+          "dt_min_max_s": [
+            0.0007539999999721658,
+            0.0011829999999974916
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46431,
+          "range_sha256": {
+            "0-8191": "8e9c88b1e7dde5c4537fa8ab9258f43c12795547fb6140ef83651510acbd3169",
+            "8192-16383": "b8e1c79e5d1bdf49fa070a35ecdeb2cbb40f0623ee8526f054917927f1200da4",
+            "42106896384-42106904575": "8dc41803a42dc33c9d28640388780a9c110506e589fb26502d5fcf7a46b765cc",
+            "105267216384-105267224575": "6bb843a34207299183d0b69e4956747e84bb42be987a6c443a1b2f535c02191b",
+            "105267224576-105267232767": "a8cfc35bb2f58f1da4e75c1f07bf7b7f579b5ba015cef2565012bae3432cfc85",
+            "105267232768-105267238238": "e8135e8a7e7a4d82fc81db00d9becc615349d7a76aa8e9aa5538da8905cfab06"
+          }
+        },
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/213s_243s/higres_fnl_6mm_yz.7_37001_37500.nc",
+          "parent_frame_indices_one_based": [
+            37001,
+            37500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/213s_243s/higres_fnl_6mm_yz.7_37001_37500.nc",
+          "archive_object_bytes": 105267238251,
+          "publisher_md5_full_member_unverified": "151295c44e7e8aa3281d7ee1094d536b",
+          "object_etag": "\"mtime-csrzufv2ujgg-ino-23um8y\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.07  host: default_2048  26-05-18 08:59:52",
+          "history": "Tue Feb 14 20:56:54 2023: ncks -F -d time,37001,37500 ./higres_fnl_6mm_yz.7.nc higres_fnl_6mm_yz.7_37001_37500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            242.6009824999238,
+            242.99997749992343
+          ],
+          "dt_min_max_s": [
+            0.0007259999999860156,
+            0.0011299999999607735
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46443,
+          "range_sha256": {
+            "0-8191": "b792b90ccc7f4bf1907098581332df2a04318eae77edba89fbf6e3e87d121e93",
+            "8192-16383": "7ec956333c6d4f3215c6c4c13bca5e2a712909e1da28b666ddb58aa351d151b6",
+            "42106896384-42106904575": "fc0980c7d59a4ecbf95d5c3ab9202ebdd3b644b26b693ee4aceb7977e1222982",
+            "105267216384-105267224575": "3dacdb29d63e3a926f782baa9e0185d043aff9a57891a97b52e12902e739f636",
+            "105267224576-105267232767": "756525a826708844f79bf5dbba9b1e5c9de7bbccb65caa02ab6431ebe2c6adb0",
+            "105267232768-105267238250": "2bdbf04098b2251b4644fe5254ba32c4ff8362586525c2a88815b26bfb897630"
+          }
+        }
+      ]
+    },
+    {
+      "suffix": 8,
+      "files": 75,
+      "edge_metadata": [
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/243s_273s/higres_fnl_6mm_yz.8_1_500.nc",
+          "parent_frame_indices_one_based": [
+            1,
+            500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/243s_273s/higres_fnl_6mm_yz.8_1_500.nc",
+          "archive_object_bytes": 105267238239,
+          "publisher_md5_full_member_unverified": "51f4375ebafac065081073c6189d3129",
+          "object_etag": "\"mtime-csrvknsdds00-ino-249xz8\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.08  host: default_2048  03-06-18 09:10:43",
+          "history": "Tue Feb 14 13:31:58 2023: ncks -F -d time,1,500 ./higres_fnl_6mm_yz.8.nc higres_fnl_6mm_yz.8_1_500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            243.00072249992343,
+            243.40016149991953
+          ],
+          "dt_min_max_s": [
+            0.000734000000022661,
+            0.0011370000000283653
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46431,
+          "range_sha256": {
+            "0-8191": "2b33e495e8a7088c29347a1006c5feed2c2b4e9e498db7e8ffc9e2d181d6e47a",
+            "8192-16383": "b8e1c79e5d1bdf49fa070a35ecdeb2cbb40f0623ee8526f054917927f1200da4",
+            "42106896384-42106904575": "486eb3e8631e1f6331c1d7afaf9e6e1db7a098ac722772dc2887754683d325f2",
+            "105267216384-105267224575": "6bb843a34207299183d0b69e4956747e84bb42be987a6c443a1b2f535c02191b",
+            "105267224576-105267232767": "a8cfc35bb2f58f1da4e75c1f07bf7b7f579b5ba015cef2565012bae3432cfc85",
+            "105267232768-105267238238": "e8135e8a7e7a4d82fc81db00d9becc615349d7a76aa8e9aa5538da8905cfab06"
+          }
+        },
+        {
+          "member": "LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/243s_273s/higres_fnl_6mm_yz.8_37001_37500.nc",
+          "parent_frame_indices_one_based": [
+            37001,
+            37500
+          ],
+          "archive_url": "https://data.archive.sigma2.no/dataset/2f530182-5748-4344-8190-24638fa31e37/download/LES_POINT_SOURCES/higres_fnl_6mm/OUTPUT/243s_273s/higres_fnl_6mm_yz.8_37001_37500.nc",
+          "archive_object_bytes": 105267238251,
+          "publisher_md5_full_member_unverified": "6e4394d5d2881f3990ccd05547330ff0",
+          "object_etag": "\"mtime-csrtigduvi80-ino-249xxo\"",
+          "title": "PALM 4.0  Rev: exporte  run: higres_fnl_6mm.08  host: default_2048  03-06-18 09:10:43",
+          "history": "Tue Feb 14 16:33:06 2023: ncks -F -d time,37001,37500 ./higres_fnl_6mm_yz.8.nc higres_fnl_6mm_yz.8_37001_37500.nc",
+          "dimensions": [
+            500,
+            514,
+            512,
+            40
+          ],
+          "axis_names": [
+            [
+              "time"
+            ],
+            [
+              "zu"
+            ],
+            [
+              "y"
+            ],
+            [
+              "x_yz"
+            ]
+          ],
+          "first_last_time_s": [
+            272.6007984999252,
+            272.999833499943
+          ],
+          "dt_min_max_s": [
+            0.0007440000000542568,
+            0.0011460000000056425
+          ],
+          "x_near_far_m": [
+            0.322265625,
+            3.1980468749999997
+          ],
+          "y_pair_m": [
+            0.39609375,
+            0.40234375
+          ],
+          "z_m": 0.15234374999999972,
+          "axis_hashes": {
+            "x": "eabe177771d6271e3c52995a2ef8676195f9ca7d6d56175fea464840d3eb2383",
+            "y": "10458fc7190b6f4e6619ccfb1226abd4e643a81800d7cfe7632993e7b34a834a",
+            "z": "31a238bc04efa29787c968fa734175c4d32d97eff099d9d4c12e18a16d55949d"
+          },
+          "range_bytes": 46443,
+          "range_sha256": {
+            "0-8191": "463861a0ef84dd390da22bb23ce5c2e56d68c29ffa9c7f7789b5274585beaf54",
+            "8192-16383": "7ec956333c6d4f3215c6c4c13bca5e2a712909e1da28b666ddb58aa351d151b6",
+            "42106896384-42106904575": "1b79ef46237433451c5059251e169aafe14dfe21685557e9865e0bb33ac41cd0",
+            "105267216384-105267224575": "3dacdb29d63e3a926f782baa9e0185d043aff9a57891a97b52e12902e739f636",
+            "105267224576-105267232767": "756525a826708844f79bf5dbba9b1e5c9de7bbccb65caa02ab6431ebe2c6adb0",
+            "105267232768-105267238250": "2bdbf04098b2251b4644fe5254ba32c4ff8362586525c2a88815b26bfb897630"
+          }
+        }
+      ]
+    }
+  ],
+  "d6_section_boundary_steps_s": [
+    0.0007699999999886131,
+    0.0007620000000088112,
+    0.0007640000000037617,
+    0.0007449999999948886
+  ],
+  "total_verified_range_bytes": 464370,
+  "scalar_value_arrays_requested": 0
+}

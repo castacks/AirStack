@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "scope": "Living working references. Citation presence is not evidence of reading or reproduction. Unresolved historical links remain in citation-index.json; promote to reviewed entries only after checking metadata and relevance.",
   "papers": [
     {
@@ -3415,18 +3415,24 @@
       "url": "https://doi.org/10.1017/jfm.2024.861",
       "data": "https://doi.org/10.11582/2024.00142",
       "inspection": "Read methods §2, reported downwind spectral trends and Appendix C. Qualified original PALM NetCDF ranges and a full ancillary profile. No PALM code or simulation execution.",
-      "local_status": "Selected for a bounded structural discrepancy study. No absolute scalar calibration or optical equivalence.",
+      "local_status": "T29 measured a scoped structural discrepancy in D6. T31 found no qualifying independent replication pair in the published archive.",
       "reading_history": [
         {
           "date": "2026-12-03",
           "source_note": "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
           "inspection": "Read methods §2, reported downwind spectral trends and Appendix C. Qualified original PALM NetCDF ranges and a full ancillary profile. No PALM code or simulation execution."
+        },
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/palm-replication-qualification/README.md",
+          "inspection": "Read Table 1 and Appendix C for source-case scope and continuity. Read original first/last NetCDF headers and coordinates across all five D6 sections. No additional scalar arrays or PALM execution."
         }
       ],
       "decision_notes": [
-        "ore-ms-research/physics-sil/passive-scalar-qualification/README.md"
+        "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
+        "ore-ms-research/physics-sil/palm-replication-qualification/README.md"
       ],
-      "updated": "2026-12-03"
+      "updated": "2026-12-04"
     },
     {
       "id": "hinsen-red-vapor",
@@ -3448,6 +3454,25 @@
         "ore-ms-research/physics-sil/passive-scalar-qualification/README.md"
       ],
       "updated": "2026-12-03"
+    },
+    {
+      "id": "ardeshiri-les-plume-convergence",
+      "title": "On the Convergence and Capability of the Large-Eddy Simulation of Concentration Fluctuations in Passive Plumes for a Neutral Boundary Layer at Infinite Reynolds Number",
+      "venue_or_version": "Boundary-Layer Meteorology (2020)",
+      "url": "https://doi.org/10.1007/S10546-020-00537-6",
+      "inspection": "Targeted scope review of source plume and grid-convergence design, cross-checked against Cassiani et al. (2024) §5 and Appendix C. Solver code and ancillary field values were not inspected.",
+      "reading_history": [
+        {
+          "date": "2026-12-04",
+          "source_note": "ore-ms-research/physics-sil/palm-replication-qualification/README.md",
+          "inspection": "Reviewed the related resolution study for a geometry-matched independently forced D6 production. Its source is the larger 12.5 mm case."
+        }
+      ],
+      "local_status": "Related resolution study. No verified independent geometry-matched D6 replication pair.",
+      "decision_notes": [
+        "ore-ms-research/physics-sil/palm-replication-qualification/README.md"
+      ],
+      "updated": "2026-12-04"
     }
   ]
 }
