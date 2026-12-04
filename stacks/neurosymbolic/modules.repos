@@ -4,6 +4,8 @@
 # asm_neurosymbolic (the method), asm_search_oracle (known-positions upper bound) and
 # asm_search_baselines (lawnmower, coverage frontier). All COA-SEI, private: cloning needs
 # GitHub access. To debug local checkouts instead: `airstack module add /path/to/<module>`.
+# Pins = the commits the local checkouts were at on 2026-12-04, which is what runs used (asm_neurosymbolic
+# is lite v6 on main; the paper's CVMP runs mounted branch v5-hetero over it, see local_runner/compose_v5het.yaml).
 airstack_compat: ">=0.21.0-dev.15 <0.22.0"
 repositories:
   asm_mighty:
@@ -13,11 +15,11 @@ repositories:
   asm_neurosymbolic:
     type: git
     url: https://github.com/COA-SEI/asm_neurosymbolic
-    version: 3f00de23d76bffc879f56bccd3ef31337e67affd
+    version: 51ebabb1164e0e02ea1f2efbdad5dcf02e244c39
   asm_team_platform:
     type: git
     url: https://github.com/COA-SEI/asm_team_platform
-    version: 311edc3bbc35b83a9e04f427980abd5a73e46cdf
+    version: 5a88d8a79dcc283ca434b7538a1f85f2a5ed701a
   asm_search_oracle:
     type: git
     url: https://github.com/COA-SEI/asm_search_oracle
@@ -25,5 +27,5 @@ repositories:
   asm_search_baselines:
     type: git
     url: https://github.com/COA-SEI/asm_search_baselines
-    version: ec546ba5ebda1cddd10f754c0db4ec528dbb1cb2
+    version: 3f8f058d469e3e35e271d6b38f9472c88c49f35b
 x-local-modules: []
