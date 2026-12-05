@@ -1,0 +1,53 @@
+RRM-C001-F00 — M02-SIL-R64
+Inspection date: 2026-12-05 UTC
+Working directory: /root/AirStack
+Start: clean ore_proj at 1f543e626b603b28c2989be9db82e2be6fe83e3a
+
+Current environment, read-only
+  ps -p 1 -o comm=: osmo_exec
+  /proc/1/environ: OSMO_AIRSTACK_UP=false
+  OSMO_WORKFLOW_ID, OSMO_WORKFLOW_NAME, OSMO_TASK_NAME absent from PID 1 environment
+  Interactive shell OSMO_AIRSTACK_UP unset; no entrypoint execution assumed from shell
+  docker context show: default
+  docker info: containers=0 running=0 images=0
+  docker ps -a: no rows
+  Scoped process-name inventory: dockerd and osmo_exec present; no matching
+  MAVROS, PX4, Isaac, Pegasus, or robot interface process names
+  Submitted workflow identity and entrypoint log unavailable in this inspection
+  docker image inspect sha256:68e3c5506708dbbf027577bfa603299cd074f779382d26bf8d00a4164f01177d:
+    exit 1, No such image
+  robot/ros_ws/install, robot/ros_ws/build, /opt/ros/jazzy and /root/rrm-m04a-stage absent
+
+Offline source and configuration checks
+  M04A SHA256SUMS filtered to the sealed interface_bringup package:
+    8 OK: CMakeLists.txt, LICENSE, config/px4_config.yaml, launch/README.md,
+    launch/interface.launch.py, launch/mavros_px4.launch.xml, package.xml,
+    scripts/wait_for_mavros.py
+  SHA-256 from working tree at the R63 predecessor:
+    f00_m04b.launch.xml  3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe
+    compose.m04a.yaml    a98b3dd5e498a18b33cc2ac7867a0f480202be4749c7da77ed7bd4d73db51c6d
+    stage_overlay.sh     2c7ba84f500d081480150669550af30b6651ecf38e8f395c78576838fa48cfbd
+  git diff --exit-code against R63 for R63 overlay, M04A, M04B-0,
+    RRM-transfer, robot, osmo and stacks: exit 0
+  bash -n RRM/engineering/F00-SIL-M02-R63/stage_overlay.sh: exit 0
+  RRM_M04A_STAGE=/root/rrm-m04a-stage AIRSTACK_STACK_ENTRY=f00_m04b docker compose
+    -f docker-compose.yaml -f RRM/engineering/F00-SIL-M02-R63/compose.m04a.yaml
+    config --format json robot-desktop: exit 0; DISPLAY unset warnings
+    AUTOLAUNCH=false; AIRSTACK_STACK_DIR=/root/AirStack/stacks/full_default
+    AIRSTACK_STACK_ENTRY=f00_m04b
+    /root/rrm-m04a-stage/stacks -> /root/AirStack/stacks
+    /root/rrm-m04a-stage/install -> /rrm-m04a/install
+    Both mounts: read_only=true, bind.create_host_path=false
+    Render only; no mount source or installed launch path was created
+  Source review: entrypoint skips airstack up at hold; separate Isaac livestream
+    command launches independently of robot AUTOLAUNCH. Wrapper enables deferral
+    and forwards the existing 180 s experimental dependency budget.
+  Native source retains default 10 s startup and 250 ms service/future bounds
+    with 500 ms state/ground and verified-readback freshness.
+  Carried forward R63 fixture evidence: delayed dependencies allowed one symbolic
+    native start; missing typed service discovery withheld start; zero service
+    calls in both cases. R64 executed neither fixture.
+
+Disposition: BLOCKED — STAGING DEPENDENCY
+No staging install, image pull, build, container creation, ROS launch or lifecycle
+action. No target-specific route, monitor continuity or containment verified.

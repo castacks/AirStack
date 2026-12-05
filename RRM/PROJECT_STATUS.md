@@ -1,3 +1,7 @@
+# M02-SIL-R64 current checkpoint
+
+2026-12-05: **BLOCKED — STAGING DEPENDENCY.** The inspected OSMO process has `OSMO_AIRSTACK_UP=false` and the local Docker daemon is empty. The R63 source seal and static overlay render passed. The pinned Jazzy robot image and compatible original robot underlay are unavailable locally, so operational staging and package resolution remain pending. Target-specific isolation, monitor coverage and containment remain unverified. Bringup remains held. No new F00 verdict. [R64 handoff](handoffs/F00_SIL_M02_R64_HANDOFF.md)
+
 # M02-SIL-R63 current checkpoint
 
 2026-12-05: **READY FOR HELD-WORKSPACE STAGING.** The sealed M04A package built in the pinned Jazzy robot image. The opt-in wrapper and overlay mount paths were verified. The installed gate admitted one symbolic native start after delayed dependencies and withheld startup on missing service discovery. Separate PD release and live admission remain required. No operational startup or new F00 verdict. [R63 handoff](handoffs/F00_SIL_M02_R63_HANDOFF.md)
