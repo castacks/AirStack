@@ -1,3 +1,7 @@
+# M02-SIL-R63 current checkpoint
+
+2026-12-05: **READY FOR HELD-WORKSPACE STAGING.** The sealed M04A package built in the pinned Jazzy robot image. The opt-in wrapper and overlay mount paths were verified. The installed gate admitted one symbolic native start after delayed dependencies and withheld startup on missing service discovery. Separate PD release and live admission remain required. No operational startup or new F00 verdict. [R63 handoff](handoffs/F00_SIL_M02_R63_HANDOFF.md)
+
 # M02-SIL-R62 current checkpoint
 
 2026-12-05: **BLOCKED — PRE-START INTEGRATION.** The normal autolaunch checkout lacks the operational M04A package and `f00_m04b` entry at the mounted launch paths. The existing `OSMO_AIRSTACK_UP=false` key allows a fresh held workspace, but a deployment-ready no-build staging path is still required before startup. Static checks passed. No runtime change or new F00 verdict. [R62 handoff](handoffs/F00_SIL_M02_R62_HANDOFF.md)

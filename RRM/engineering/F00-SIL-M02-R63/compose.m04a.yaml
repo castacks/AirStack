@@ -1,0 +1,20 @@
+# Apply only to a separately authorized, fresh, held workspace.
+services:
+  robot-desktop:
+    environment:
+      AUTOLAUNCH: "false"
+      AIRSTACK_STACK_DIR: /root/AirStack/stacks/full_default
+      AIRSTACK_STACK_ENTRY: ${AIRSTACK_STACK_ENTRY:?Select f00_m04b for the M04A trial}
+    volumes:
+      - type: bind
+        source: ${RRM_M04A_STAGE:?Set the verified staging directory}/stacks
+        target: /root/AirStack/stacks
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${RRM_M04A_STAGE:?Set the verified staging directory}/install
+        target: /rrm-m04a/install
+        read_only: true
+        bind:
+          create_host_path: false
