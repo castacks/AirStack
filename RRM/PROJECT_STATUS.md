@@ -1,3 +1,7 @@
+# M02-SIL-R73 current checkpoint
+
+2026-12-05: **BLOCKED — TARGET ISOLATION.** Held workspace contains the retained R70 image and underlay, and the host GPU is visible. No intended workflow, simulator image, approved local scene or live isolation boundary is bound. Passive pre-operational health and R72 containment evidence fixtures passed. Startup sequencing before native activation and target-specific stop/restoration remain open. [R73 handoff](handoffs/F00_SIL_M02_R73_HANDOFF.md)
+
 # M02-SIL-R72 current checkpoint
 
 2026-12-05: **BLOCKED — ISOLATION DESIGN.** The standalone RRM render pins the retained R70 underlay, removes stock privilege and cross-domain command routing, and separates the unchanged safety monitor from robot launch ownership. Static and read-only candidate checks passed. Effective simulator GPU/device, route and local asset boundaries remain unverified. Startup-phase monitor coverage and target-bound containment/restoration remain separate blockers. Bringup held. [R72 handoff](handoffs/F00_SIL_M02_R72_HANDOFF.md)

@@ -1,0 +1,54 @@
+RRM-C001-F00 — M02-SIL-R73
+2026-12-05 UTC
+86fc058938e0a88549b86da648c49605b0a23ae2
+test_missing_late_ack_and_monitor_loss_do_not_recover (__main__.ContainmentTests.test_missing_late_ack_and_monitor_loss_do_not_recover) ... ok
+test_pending_then_bounded_positive_acknowledgment (__main__.ContainmentTests.test_pending_then_bounded_positive_acknowledgment) ... ok
+test_duplicate_and_regressing_clock (__main__.StartupTests.test_duplicate_and_regressing_clock) ... ok
+test_escalation_stops_before_other_dependencies (__main__.StartupTests.test_escalation_stops_before_other_dependencies) ... ok
+test_lost_health_is_latched_and_cannot_auto_recover (__main__.StartupTests.test_lost_health_is_latched_and_cannot_auto_recover) ... ok
+test_missing_heartbeat_or_dependency_stops (__main__.StartupTests.test_missing_heartbeat_or_dependency_stops) ... ok
+test_waiting_and_delayed_dependencies (__main__.StartupTests.test_waiting_and_delayed_dependencies) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+containers=0 images=1
+445a1f62e4e0 airlab-docker.andrew.cmu.edu/airstack/airstack:cache_robot-x86-64_dev
+445a1f62e4e0 airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev
+bridge bridge
+host host
+none null
+GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c, NVIDIA RTX PRO 5000 Blackwell
+default via 169.254.1.1 dev eth0
+169.254.1.1 dev eth0 scope link
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown
+
+Final bounded observation fixture set
+test_missing_late_ack_and_monitor_loss_do_not_recover (__main__.ContainmentTests.test_missing_late_ack_and_monitor_loss_do_not_recover) ... ok
+test_pending_then_bounded_positive_acknowledgment (__main__.ContainmentTests.test_pending_then_bounded_positive_acknowledgment) ... ok
+test_duplicate_and_regressing_clock (__main__.StartupTests.test_duplicate_and_regressing_clock) ... ok
+test_escalation_stops_before_other_dependencies (__main__.StartupTests.test_escalation_stops_before_other_dependencies) ... ok
+test_healthy_watch_still_expires_at_observation_bound (__main__.StartupTests.test_healthy_watch_still_expires_at_observation_bound) ... ok
+test_lost_health_is_latched_and_cannot_auto_recover (__main__.StartupTests.test_lost_health_is_latched_and_cannot_auto_recover) ... ok
+test_missing_heartbeat_or_dependency_stops (__main__.StartupTests.test_missing_heartbeat_or_dependency_stops) ... ok
+test_waiting_and_delayed_dependencies (__main__.StartupTests.test_waiting_and_delayed_dependencies) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 linux/amd64
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /root/rrm-r70-candidate/m04a/stacks/full_default/launch/f00_m04b.launch.xml
+PID1 OSMO_AIRSTACK_UP: false
+OSMO_WORKFLOW_ID absent
+OSMO_TASK_NAME absent
+RRM_R72_SIM_IMAGE absent
+RRM_R72_GPU_ID absent
+RRM_R72_SCENE_DIR absent
+/dev/bus/usb present
+/root/rrm-r70-candidate/robot/ros_ws/install present
+/root/rrm-r70-candidate/m04a/install present
+/root/docker/isaac-sim absent
+Candidate Jazzy Node.count_services API: present
+Final containers=0 images=1
