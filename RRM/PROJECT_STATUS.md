@@ -1,3 +1,7 @@
+# M02-SIL-R72 current checkpoint
+
+2026-12-05: **BLOCKED — ISOLATION DESIGN.** The standalone RRM render pins the retained R70 underlay, removes stock privilege and cross-domain command routing, and separates the unchanged safety monitor from robot launch ownership. Static and read-only candidate checks passed. Effective simulator GPU/device, route and local asset boundaries remain unverified. Startup-phase monitor coverage and target-bound containment/restoration remain separate blockers. Bringup held. [R72 handoff](handoffs/F00_SIL_M02_R72_HANDOFF.md)
+
 # M02-SIL-R71 current checkpoint
 
 2026-12-05: **BLOCKED — SITL ISOLATION.** R70 image and both install fingerprints match. The rendered desktop and Isaac services are privileged, and the stock DDS topology exposes cross-domain command routing without verified isolation. The standard robot mount also selects the stock checkout instead of the retained underlay. Independent monitor coverage and bounded stop/restoration remain open. Startup withheld. [R71 handoff](handoffs/F00_SIL_M02_R71_HANDOFF.md)

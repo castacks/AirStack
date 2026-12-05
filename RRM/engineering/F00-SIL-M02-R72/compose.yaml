@@ -1,0 +1,142 @@
+# Standalone, held configuration. Do not merge with the root Compose file.
+name: rrm-r72
+x-held: &held
+  pull_policy: never
+  privileged: false
+  init: true
+  restart: "no"
+  healthcheck: {disable: true}
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  # No device access is granted by this common configuration.
+x-ros-env: &ros-env
+  ROBOT_NAME: robot_1
+  ROS_DOMAIN_ID: "1"
+  AUTOLAUNCH: "false"
+  ROS_HOME: /tmp/rrm-ros
+  ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET
+  RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+  FASTRTPS_DEFAULT_PROFILES_FILE: /rrm/fastdds.xml
+  FASTDDS_DEFAULT_PROFILES_FILE: /rrm/fastdds.xml
+x-robot: &robot
+  <<: *held
+  image: sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625
+  platform: linux/amd64
+  runtime: runc
+  read_only: true
+  tmpfs: [/tmp]
+  entrypoint: [/bin/bash, --noprofile, --norc, /rrm/r72/candidate.sh]
+  command: [hold]
+  volumes:
+    - type: bind
+      source: ${RRM_R72_CANDIDATE:?Set retained R70 directory}/robot/ros_ws
+      target: /root/AirStack/robot/ros_ws
+      read_only: true
+      bind: {create_host_path: false}
+    - type: bind
+      source: ${RRM_R72_CANDIDATE:?Set retained R70 directory}/common/ros_packages
+      target: /root/AirStack/robot/ros_ws/src/common
+      read_only: true
+      bind: {create_host_path: false}
+    - type: bind
+      source: ${RRM_R72_CANDIDATE:?Set retained R70 directory}/m04a/install
+      target: /rrm-m04a/install
+      read_only: true
+      bind: {create_host_path: false}
+    - type: bind
+      source: ${RRM_R72_STACK:?Set generated R72 launch directory}
+      target: /root/AirStack/stacks/full_default/launch
+      read_only: true
+      bind: {create_host_path: false}
+    - type: bind
+      source: .
+      target: /rrm/r72
+      read_only: true
+      bind: {create_host_path: false}
+    - type: bind
+      source: ../../../common/fastdds.xml
+      target: /rrm/fastdds.xml
+      read_only: true
+      bind: {create_host_path: false}
+services:
+  robot:
+    <<: *robot
+    environment:
+      <<: *ros-env
+      RRM_R72_ROLE: robot
+      FCU_URL: udp://172.31.0.201:14541@172.31.0.200:14581
+      TGT_SYSTEM: "2"
+      SIM_IP: 172.31.0.200
+      RECORD_BAGS: "false"
+      DEBUG_RVIZ: "false"
+      URDF_FILE: robot_descriptions/iris/urdf/iris_with_sensors.pegasus.robot.urdf
+      AIRSTACK_STACK_DIR: /root/AirStack/stacks/full_default
+      AIRSTACK_STACK_ENTRY: f00_m04b
+    networks:
+      sitl: {ipv4_address: 172.31.0.201}
+  monitor:
+    <<: *robot
+    environment:
+      <<: *ros-env
+      RRM_R72_ROLE: monitor
+    networks:
+      sitl: {ipv4_address: 172.31.0.202}
+  simulator:
+    <<: *held
+    image: ${RRM_R72_SIM_IMAGE:?Set separately approved immutable local simulator reference}
+    platform: linux/amd64
+    entrypoint: [/bin/sleep]
+    command: [infinity]
+    environment:
+      <<: *ros-env
+      NVIDIA_DRIVER_CAPABILITIES: graphics,compute,utility
+      NVIDIA_VISIBLE_DEVICES: ${RRM_R72_GPU_ID:?Set the approved NVIDIA GPU UUID}
+      NUM_ROBOTS: "1"
+      ISAAC_SIM_HEADLESS: "true"
+      ISAAC_SIM_LIVESTREAM: "false"
+      ISAAC_SIM_SCENE: /rrm/scene/scene.usd
+      PLAY_SIM_ON_START: "true"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${RRM_R72_GPU_ID:?Set the approved NVIDIA GPU UUID}"]
+              capabilities: [gpu]
+    networks:
+      sitl: {ipv4_address: 172.31.0.200}
+    volumes:
+      - type: bind
+        source: ../../../simulation/isaac-sim/launch_scripts
+        target: /isaac-sim/AirStack/simulation/isaac-sim/launch_scripts
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../../simulation/isaac-sim/utils
+        target: /isaac-sim/AirStack/simulation/isaac-sim/utils
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../../simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator
+        target: /isaac-sim/.local/share/ov/data/documents/Kit/shared/exts/pegasus.simulator
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../../common/fastdds.xml
+        target: /rrm/fastdds.xml
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${RRM_R72_SCENE_DIR:?Set approved complete local scene directory}
+        target: /rrm/scene
+        read_only: true
+        bind: {create_host_path: false}
+networks:
+  sitl:
+    driver: bridge
+    internal: true
+    enable_ipv6: false
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config: [{subnet: 172.31.0.0/24}]

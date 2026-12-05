@@ -1,0 +1,5 @@
+<launch>
+  <push_ros_namespace namespace="robot_1" />
+  <set_parameter name="use_sim_time" value="true" />
+  <include file="$(find-pkg-share drone_safety_monitor)/launch/drone_safety_monitor.launch.xml" />
+</launch>

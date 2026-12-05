@@ -1,0 +1,106 @@
+RRM-C001-F00 — M02-SIL-R72
+39e633d2c5b545d29a12d7a70f87f2c97ec78dea
+Server=29.8.2
+Before: containers=0 images=1
+sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 linux/amd64
+PID 1 OSMO_AIRSTACK_UP=false
+test_pending_process_is_not_contained_and_monitor_loss_latches (__main__.ContainmentTests.test_pending_process_is_not_contained_and_monitor_loss_latches) ... ok
+test_release_requires_independent_monitor_and_each_admission (__main__.ContainmentTests.test_release_requires_independent_monitor_and_each_admission) ... ok
+test_restoration_requires_new_release_and_fresh_evidence (__main__.ContainmentTests.test_restoration_requires_new_release_and_fresh_evidence) ... ok
+test_wrong_epoch_clock_regression_and_late_exit_are_critical (__main__.ContainmentTests.test_wrong_epoch_clock_regression_and_late_exit_are_critical) ... ok
+test_missing_or_modified_source_refuses_to_create_output (__main__.TopologyTests.test_missing_or_modified_source_refuses_to_create_output) ... ok
+test_render_is_held_single_network_and_selects_candidate (__main__.TopologyTests.test_render_is_held_single_network_and_selects_candidate) ... ok
+test_required_render_inputs_have_no_fallback (__main__.TopologyTests.test_required_render_inputs_have_no_fallback) ... ok
+test_stack_changes_only_three_includes_and_preserves_wrapper (__main__.TopologyTests.test_stack_changes_only_three_includes_and_preserves_wrapper) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.395s
+
+OK
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /tmp/tmp.acyza3qur1/launch/f00_m04b.launch.xml
+7efd4ac0a88ae9e19b5e8caa0841056adde0c1896aa28a5797f9f1e72de2f031  /tmp/tmp.acyza3qur1/launch/stack.launch.xml
+
+Read-only, network-none check-mode fixtures (no ROS launch)
+
+Fixture robot
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: OK
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: OK
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: OK
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: OK
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+R72 robot candidate paths verified
+Fixture robot exit=0
+
+Fixture monitor
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: OK
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: OK
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: OK
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: OK
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+R72 monitor candidate paths verified
+Fixture monitor exit=0
+
+Fixture missing-underlay
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting "/root/rrm-r70-candidate/common/ros_packages" to rootfs at "/root/AirStack/robot/ros_ws/src/common": create mountpoint for /root/AirStack/robot/ros_ws/src/common mount: make mountpoint "/root/AirStack/robot/ros_ws/src/common": mkdirat /osmo/run/docker/overlay2/c3c43470e815b69aad8c5e349318f616015ed7fb016b532916d3c4dbf260ccf5/merged/root/AirStack/robot/ros_ws/src: read-only file system
+
+Run 'docker run --help' for more information
+Fixture missing-underlay exit=125
+
+Negative check-mode fixtures with existing bind mountpoints
+sha256sum: /root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: No such file or directory
+sha256sum: /root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: No such file or directory
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: FAILED open or read
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: FAILED open or read
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: OK
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: OK
+sha256sum: WARNING: 2 listed files could not be read
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+Fixture missing-underlay exit=1
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: OK
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: OK
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+sha256sum: /rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: No such file or directory
+sha256sum: /rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: No such file or directory
+sha256sum: WARNING: 2 listed files could not be read
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: FAILED open or read
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: FAILED open or read
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+Fixture missing-overlay exit=1
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: OK
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: OK
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: OK
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: OK
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+Fixture wrong-entry exit=1
+After: containers=0 images=1
+
+Final static render also disables inherited image healthchecks
+test_pending_process_is_not_contained_and_monitor_loss_latches (__main__.ContainmentTests.test_pending_process_is_not_contained_and_monitor_loss_latches) ... ok
+test_release_requires_independent_monitor_and_each_admission (__main__.ContainmentTests.test_release_requires_independent_monitor_and_each_admission) ... ok
+test_restoration_requires_new_release_and_fresh_evidence (__main__.ContainmentTests.test_restoration_requires_new_release_and_fresh_evidence) ... ok
+test_wrong_epoch_clock_regression_and_late_exit_are_critical (__main__.ContainmentTests.test_wrong_epoch_clock_regression_and_late_exit_are_critical) ... ok
+test_missing_or_modified_source_refuses_to_create_output (__main__.TopologyTests.test_missing_or_modified_source_refuses_to_create_output) ... ok
+test_render_is_held_single_network_and_selects_candidate (__main__.TopologyTests.test_render_is_held_single_network_and_selects_candidate) ... ok
+test_required_render_inputs_have_no_fallback (__main__.TopologyTests.test_required_render_inputs_have_no_fallback) ... ok
+test_stack_changes_only_three_includes_and_preserves_wrapper (__main__.TopologyTests.test_stack_changes_only_three_includes_and_preserves_wrapper) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.388s
+
+OK
+bc9b34cadba04324a4813be1cef2265c02b6f3b22dfd9a1f79ca56e30b41823a  RRM/engineering/F00-SIL-M02-R72/compose.yaml
+1fa11b9be97c7edefe5a8f52b8d5f071b5b4335556ab979a0101ca55ed5a5345  RRM/engineering/F00-SIL-M02-R72/candidate.sh
+aa78bee3a0ff3c351d4e3f40efa829433518938ddda0c81f0f36e3392a70227d  RRM/engineering/F00-SIL-M02-R72/monitor.launch.xml
+c32d87c2342f91c10de990f6ca77377d88dbf1bc5550dd64b718927fe06b08b0  RRM/engineering/F00-SIL-M02-R72/prepare_stack.py
+877337f1b4a9de5d5b63a9b8c60de9b9d49f988b7f9e0d8d7fefa6770920e9dd  RRM/engineering/F00-SIL-M02-R72/stop_policy.py
+0ee18a2e653665c90f9286613fb2cbe0bb6c2de639c0094aeacf41f6b4b6f793  RRM/engineering/F00-SIL-M02-R72/test_offline.py
+Final: containers=0 images=1
