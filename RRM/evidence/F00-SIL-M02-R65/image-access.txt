@@ -1,0 +1,44 @@
+RRM-C001-F00 — M02-SIL-R65
+2026-12-05 UTC
+Starting checkout: clean ore_proj, bc305aeb352e3cf186568c7895509b464c4d4cce
+
+R63 authority
+  R63 qualification and handoff pin Docker image/config ID:
+    sha256:68e3c5506708dbbf027577bfa603299cd074f779382d26bf8d00a4164f01177d
+  No registry manifest digest, repository binding, or image archive is recorded
+  for that ID in R63 or its traced project records.
+
+Read-only registry lookups (docker manifest inspect, 15s bound per reference)
+  Repository: airlab-docker.andrew.cmu.edu/airstack/airstack
+  docker compose config --images robot-desktop:
+    airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev
+    DISPLAY unset warnings; render only
+  :v0.20.8_robot-x86-64_dev
+    exit 1: unknown: artifact airstack/airstack:v0.20.8_robot-x86-64_dev not found
+  :cache_robot-x86-64_dev
+    exit 0: linux/amd64 manifest sha256:c0e4386956d6b49954bc3cc456ad1a967713aa5026ea98fad8b7ac6c242617da
+    manifest query exit 0: config sha256:83d9c8b94e95975eb56abbc930055bc1d4712f56798849e7466f226409c9c421
+    differs from R63 config
+  Historical R43 cache manifest @sha256:1c1e33e77e5cabce3e84ad6442bb1f27e89c99cd033f130282572cd4ab8a2786
+    exit 0: config sha256:36d4ab8c3308c27b01b1d69a42f3a5365f970a76376a442cc1c0b63e1a677b5d
+    differs from R63 config
+  @sha256:68e3c5506708dbbf027577bfa603299cd074f779382d26bf8d00a4164f01177d
+    exit 1: registry reports artifact not found when queried as a manifest.
+    R63 records a config ID; this probe cannot determine whether the config
+    is referenced by some other manifest.
+  No exact pull candidate established. No image pulled or loaded.
+
+Local evidence
+  PID 1 still has OSMO_AIRSTACK_UP=false.
+  docker info: containers=0 images=0.
+  robot/ros_ws/install and /root/rrm-m04a-stage absent.
+  R43/R54 recorded delivery payloads absent at their source/receive locations:
+    /tmp/rrm-r43-delivery/robot-d3580be0.verified.docker.tar
+    /tmp/rrm-r43-delivery/f00-workspace-cdb2591cc.tar.gz
+    /root/.rrm-r54/incoming/robot-d3580be0.verified.docker.tar
+    /root/.rrm-r54/incoming/f00-workspace-cdb2591cc.tar.gz
+  R43 robot archive references another config ID, sha256:d3580be0c6e27fbf0933ed41ac6ccf079074de842c3b834fa881b7822c5b544f.
+  The retained R43 original-native restoration archive is a partial closure.
+  Target paths and original artifact hashes are recorded in R43 original-native-restoration.json.
+  The R64 sealed-source and static launch selection results carry forward.
+  No local ROS package resolution, mount verification, or native runtime checks were possible.

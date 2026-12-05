@@ -1,3 +1,7 @@
+# M02-SIL-R65 current checkpoint
+
+2026-12-05: **BLOCKED — IMAGE ACCESS.** The configured AirLab versioned robot tag returned artifact not found, and the current and historically recorded cache manifests resolve to image IDs different from R63. No registry manifest or retained archive was identified for the exact R63 image. The original mounted underlay remains absent. Bringup remains held and target-specific safety admission remains open. [R65 handoff](handoffs/F00_SIL_M02_R65_HANDOFF.md)
+
 # M02-SIL-R64 current checkpoint
 
 2026-12-05: **BLOCKED — STAGING DEPENDENCY.** The inspected OSMO process has `OSMO_AIRSTACK_UP=false` and the local Docker daemon is empty. The R63 source seal and static overlay render passed. The pinned Jazzy robot image and compatible original robot underlay are unavailable locally, so operational staging and package resolution remain pending. Target-specific isolation, monitor coverage and containment remain unverified. Bringup remains held. No new F00 verdict. [R64 handoff](handoffs/F00_SIL_M02_R64_HANDOFF.md)
