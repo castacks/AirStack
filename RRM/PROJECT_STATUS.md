@@ -1,3 +1,7 @@
+# M02-SIL-R68 current checkpoint
+
+2026-12-05: **BLOCKED — BUILD INPUT.** The Linux/amd64 CUDA base manifest was verified by digest and all eight sealed M04A source files matched. The desktop recipe still consumes unpinned Ubuntu and ROS apt inputs and other moving dependencies. No enforceable mandatory dependency lock was established. SDK and underlay builds were withheld, and replacement compatibility remains untested. The workspace remains held. [R68 handoff](handoffs/F00_SIL_M02_R68_HANDOFF.md)
+
 # M02-SIL-R67 current checkpoint
 
 2026-12-05: **CONFIGURATION RECONCILIATION REQUIRED.** The standard desktop CLI path builds a Jazzy SDK image. The robot underlay is a separate colcon build of the mounted workspace. The recipe has floating external inputs and provides no demonstrated R63 identity or compatibility. A replacement requires approved input identities and fresh SDK, underlay and M04A compatibility checks. No build or staging performed. [R67 handoff](handoffs/F00_SIL_M02_R67_HANDOFF.md)
