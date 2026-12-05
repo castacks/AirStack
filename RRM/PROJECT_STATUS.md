@@ -1,3 +1,7 @@
+# M02-SIL-R60 current checkpoint
+
+2026-12-05: **BLOCKED — SPECIFIC DEPENDENCY.** M04A fits the R59 topology at source level and defers the native startup window until MAVROS dependencies are present. Offline tests and configuration checks passed. Hold execution pending a target-bound shutdown and original-configuration restoration path with bounded containment and verified safety-monitor continuity. No runtime action or new F00 verdict. [R60 handoff](handoffs/F00_SIL_M02_R60_HANDOFF.md)
+
 # M02-SIL-R59 current checkpoint
 
 2026-12-05: **NATIVE ADMISSION BLOCKED.** In the observed normal AirStack stack, the original native executable reported 40 `STARTUP_DEADLINE` and 40 false readiness samples during one bounded passive window. Concurrent MAVROS and monitor receipts reported connected/disarmed/`ON_GROUND` and healthy. Robot logs put the connected heartbeat 15.210 seconds after the deadline. Keep the hold pending a scoped decision on a planned startup using the existing dependency gate. No new F00 verdicts. [R59 handoff](handoffs/F00_SIL_M02_R59_HANDOFF.md)

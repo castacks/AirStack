@@ -1,0 +1,51 @@
+python3 -B -m unittest discover -s RRM/tests -p test_m04a_startup.py -v
+test_air_takeoff_landing_evidence_blocks_gate (m04a_reused.DependencyTests.test_air_takeoff_landing_evidence_blocks_gate) ... ok
+test_armed_history_cannot_be_cleared_by_later_safe_state (m04a_reused.DependencyTests.test_armed_history_cannot_be_cleared_by_later_safe_state) ... ok
+test_duplicate_equal_time_events_cannot_skip_missing_service (m04a_reused.DependencyTests.test_duplicate_equal_time_events_cannot_skip_missing_service) ... ok
+test_exact_boundary_does_not_start_interface (m04a_reused.DependencyTests.test_exact_boundary_does_not_start_interface) ... ok
+test_exact_get_and_set_types_both_required (m04a_reused.DependencyTests.test_exact_get_and_set_types_both_required) ... ok
+test_invalid_fields_and_budget_fail_closed (m04a_reused.DependencyTests.test_invalid_fields_and_budget_fail_closed) ... ok
+test_late_after_dependency_budget_terminal (m04a_reused.DependencyTests.test_late_after_dependency_budget_terminal) ... ok
+test_missing_each_dependency_never_grants (m04a_reused.DependencyTests.test_missing_each_dependency_never_grants) ... ok
+test_normal_before_explicit_wait_deadline (m04a_reused.DependencyTests.test_normal_before_explicit_wait_deadline) ... ok
+test_out_of_order_receipt_fails_and_stays_terminal (m04a_reused.DependencyTests.test_out_of_order_receipt_fails_and_stays_terminal) ... ok
+test_repeated_events_do_not_extend_total_wait (m04a_reused.DependencyTests.test_repeated_events_do_not_extend_total_wait) ... ok
+test_stale_receipts_require_both_inputs_refreshed (m04a_reused.DependencyTests.test_stale_receipts_require_both_inputs_refreshed) ... ok
+test_unknown_ground_and_disconnected_are_not_ready (m04a_reused.DependencyTests.test_unknown_ground_and_disconnected_are_not_ready) ... ok
+test_delayed_dependency_counterfactual_preserves_guard_timeout (m04a_reused.GuardAndSequencingTests.test_delayed_dependency_counterfactual_preserves_guard_timeout) ... ok
+test_gate_success_is_not_native_ready_and_cannot_bypass_unsafe (m04a_reused.GuardAndSequencingTests.test_gate_success_is_not_native_ready_and_cannot_bypass_unsafe) ... ok
+test_post_handoff_dependency_loss_still_deadlines_native (m04a_reused.GuardAndSequencingTests.test_post_handoff_dependency_loss_still_deadlines_native) ... ok
+test_default_legacy_launch_not_changed (m04a_reused.ProposedLaunchTests.test_default_legacy_launch_not_changed) ... ok
+test_exact_patch_applies_only_to_isolated_RRM_copy (m04a_reused.ProposedLaunchTests.test_exact_patch_applies_only_to_isolated_RRM_copy) ... ok
+test_explicit_valid_budget_required_only_when_enabled (m04a_reused.ProposedLaunchTests.test_explicit_valid_budget_required_only_when_enabled) ... ok
+test_gate_error_or_signal_never_launches_or_retries_interface (m04a_reused.ProposedLaunchTests.test_gate_error_or_signal_never_launches_or_retries_interface) ... ok
+test_gate_has_no_control_or_ROS_time_api_and_does_not_run_on_import (m04a_reused.ProposedLaunchTests.test_gate_has_no_control_or_ROS_time_api_and_does_not_run_on_import) ... ok
+test_opt_in_withholds_interface_until_gate_exit_success (m04a_reused.ProposedLaunchTests.test_opt_in_withholds_interface_until_gate_exit_success) ... ok
+test_package_installs_gate_and_declares_its_dependencies (m04a_reused.ProposedLaunchTests.test_package_installs_gate_and_declares_its_dependencies) ... ok
+test_simple_sim_and_invalid_boolean_cannot_enable_gate (m04a_reused.ProposedLaunchTests.test_simple_sim_and_invalid_boolean_cannot_enable_gate) ... ok
+test_episode_and_clock_gaps_not_manufactured (m04a_reused.TimelineTests.test_episode_and_clock_gaps_not_manufactured) ... ok
+test_primary_intervals_recomputed_without_new_runtime (m04a_reused.TimelineTests.test_primary_intervals_recomputed_without_new_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.034s
+
+OK
+PYTHONPATH=RRM/engineering/M00-H python3 -B -m unittest -v test_h.GuardTests
+test_app_and_graph_are_not_guard_inputs (test_h.GuardTests.test_app_and_graph_are_not_guard_inputs) ... ok
+test_config_rejected (test_h.GuardTests.test_config_rejected) ... ok
+test_deadline_exact_boundary_wins (test_h.GuardTests.test_deadline_exact_boundary_wins) ... ok
+test_failed_transaction_latches_regression (test_h.GuardTests.test_failed_transaction_latches_regression) ... ok
+test_freshness (test_h.GuardTests.test_freshness) ... ok
+test_in_air_latches (test_h.GuardTests.test_in_air_latches) ... ok
+test_original_identity_and_correspondence (test_h.GuardTests.test_original_identity_and_correspondence) ... ok
+test_query_busy_delays_evaluation (test_h.GuardTests.test_query_busy_delays_evaluation) ... ok
+test_readback_can_recover_only_after_initial_success (test_h.GuardTests.test_readback_can_recover_only_after_initial_success) ... ok
+test_transaction_exception_latches (test_h.GuardTests.test_transaction_exception_latches) ... ok
+test_unsafe_latch_priority (test_h.GuardTests.test_unsafe_latch_priority) ... ok
+test_waiting_service_does_not_attempt (test_h.GuardTests.test_waiting_service_does_not_attempt) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+PASS: 10 sealed source/patch hashes, AST parsing, patch applicability, XML wrapper and stack includes, native deadline constants
