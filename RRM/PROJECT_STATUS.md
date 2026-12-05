@@ -1,3 +1,7 @@
+# M02-SIL-R62 current checkpoint
+
+2026-12-05: **BLOCKED — PRE-START INTEGRATION.** The normal autolaunch checkout lacks the operational M04A package and `f00_m04b` entry at the mounted launch paths. The existing `OSMO_AIRSTACK_UP=false` key allows a fresh held workspace, but a deployment-ready no-build staging path is still required before startup. Static checks passed. No runtime change or new F00 verdict. [R62 handoff](handoffs/F00_SIL_M02_R62_HANDOFF.md)
+
 # M02-SIL-R61 current checkpoint
 
 2026-12-05: **BLOCKED — UNSUPPORTED LIFECYCLE.** The normal AirStack Compose/ROS launch path lacks a verified target-bound shutdown and restoration operation that maintains monitor coverage through a MAVROS stop overrun. Focused R39 recovery and R54 teardown fixtures passed. Hold M04A startup pending demonstrated containment and restoration. No runtime change or new F00 verdict. [R61 handoff](handoffs/F00_SIL_M02_R61_HANDOFF.md)

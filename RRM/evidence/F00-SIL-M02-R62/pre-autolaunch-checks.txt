@@ -1,0 +1,6 @@
+PASS: baked entrypoint checks out branch before optional bringup; existing checkout skips clone; hold bypasses bringup
+PASS: stack selector propagates to launch entry; proposal forwards the two exact opt-ins
+PASS: normal checkout has neither selected wrapper nor gate; autolaunch builds from the mounted workspace
+PASS: development archive contains gate helper; generated setup.sh references the development prefix
+PASS: livestream dispatch is independent of robot AUTOLAUNCH
+PASS: entrypoint and robot shell syntax
