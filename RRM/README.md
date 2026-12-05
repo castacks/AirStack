@@ -4,6 +4,8 @@ M00 establishes repository control and assesses the supplied F00-EXT package. Al
 
 Start with [M00 assessment](verification/reports/M00_ASSESSMENT.md), [G0 recommendation](verification/reports/M00_G0_READINESS.md), and [handoff](handoffs/M00_HANDOFF.md).
 
+See the [task identifier vocabulary](TASK_IDENTIFIER_VOCABULARY.md) for RRM engineering task names and historical aliases.
+
 The user supplied `RRM-C001-F00-EXT/` in this directory during M00. It remains a read-only local input, excluded from the engineering commit. Its 48 files are inventoried in [the controlled-package manifest](evidence/M00/controlled-package-manifest.json). The package is an EXT preparation draft that quotes frozen F00/SRS sources; it does not include the original frozen qualification matrix, full SRS, amendment approvals or BOUNDARY corrective package. These limitations remain explicit.
 
 F00 remains **CLOSED / FROZEN / QUALIFICATION BLOCKED**. New evidence belongs to a successor campaign. Repository control documentation does not replace controlled requirements or authorize execution.
