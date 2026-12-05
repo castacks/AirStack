@@ -1,0 +1,23 @@
+{
+  "exit_code": 0,
+  "start_utc": "2026-12-05T18:41:43Z",
+  "finish_utc": "2026-12-05T18:41:52Z",
+  "source": "RRM/engineering/F00-SIL-M02-R50/joint_observer.py",
+  "source_sha256": "9fa07782a5367ce01bf366b0fa60e7dcc5c23718b05ce8030a4b653827e717d3",
+  "method": "Unchanged script streamed to python3 -B - via docker exec -i in f4ac53bafac5 with Jazzy and robot install sourced, robot_1/domain 1, Fast DDS and the active fastdds.xml. Host timeout 16 seconds; subscriptions and endpoint metadata only.",
+  "sample_counts": {
+    "/robot_1/behavior/drone_safety_monitor/pause_escalation_required": 32,
+    "/robot_1/behavior/drone_safety_monitor/pause_intervention_status": 32,
+    "/robot_1/behavior/drone_safety_monitor/state_estimate_timed_out": 32,
+    "/robot_1/behavior/drone_safety_monitor/state_health_reason": 32,
+    "/robot_1/interface/actuation_ready": 40,
+    "/robot_1/interface/actuation_status": 40,
+    "/robot_1/interface/mavros/extended_state": 18,
+    "/robot_1/interface/mavros/state": 4
+  },
+  "concurrent_latest_receipt_sets_at_status_updates": 36,
+  "largest_receipt_age_s": 2.533771608,
+  "receipt_age_interpretation": "Local monotonic receipt age, not source freshness or an acceptance threshold.",
+  "startup_log_source": "docker logs --tail 3500 f4ac53bafac5; filtered to deadline and connected-heartbeat lines, ANSI and CR stripped",
+  "logged_heartbeat_after_deadline_s": "15.210468990"
+}

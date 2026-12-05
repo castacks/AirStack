@@ -1,0 +1,2 @@
+[robot_interface_node-4] [ERROR] [1796487449.860718298] [robot_1.interface.robot_interface]: Actuation NOT_READY: STARTUP_DEADLINE
+[mavros_node-3] [INFO] [1796487465.071187288] [robot_1.interface.mavros]: CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot

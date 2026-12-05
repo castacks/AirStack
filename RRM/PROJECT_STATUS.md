@@ -1,3 +1,7 @@
+# M02-SIL-R59 current checkpoint
+
+2026-12-05: **NATIVE ADMISSION BLOCKED.** In the observed normal AirStack stack, the original native executable reported 40 `STARTUP_DEADLINE` and 40 false readiness samples during one bounded passive window. Concurrent MAVROS and monitor receipts reported connected/disarmed/`ON_GROUND` and healthy. Robot logs put the connected heartbeat 15.210 seconds after the deadline. Keep the hold pending a scoped decision on a planned startup using the existing dependency gate. No new F00 verdicts. [R59 handoff](handoffs/F00_SIL_M02_R59_HANDOFF.md)
+
 # M02-SIL-R58 current checkpoint
 
 2026-12-05: **R55 STATUS UNRESOLVED.** R57 predecessor `a52d9e18c`. Trusted read-only OSMO history access was unavailable, so no platform request was made. Hold `rrm-f00-r54-matched-once/workspace` pending authoritative all-attempt history with startup-release coverage, including archived or disposed instances. No new F00 verdicts. [R58 handoff](handoffs/F00_SIL_M02_R58_HANDOFF.md)
