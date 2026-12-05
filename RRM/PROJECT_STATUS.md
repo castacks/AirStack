@@ -1,3 +1,7 @@
+# M02-SIL-R71 current checkpoint
+
+2026-12-05: **BLOCKED — SITL ISOLATION.** R70 image and both install fingerprints match. The rendered desktop and Isaac services are privileged, and the stock DDS topology exposes cross-domain command routing without verified isolation. The standard robot mount also selects the stock checkout instead of the retained underlay. Independent monitor coverage and bounded stop/restoration remain open. Startup withheld. [R71 handoff](handoffs/F00_SIL_M02_R71_HANDOFF.md)
+
 # M02-SIL-R70 current checkpoint
 
 2026-12-05: **CANDIDATE QUALIFIED — SAFETY ADMISSION PENDING.** The standard desktop CLI build exported a new Linux/amd64 Jazzy candidate. All 43 underlay packages built. Native executable and MAVROS plugin link resolution, installed M04A overlay and wrapper paths, and two bounded symbolic gate fixtures passed. R63 remains a separate qualified configuration. The held workspace has no operational services. [R70 handoff](handoffs/F00_SIL_M02_R70_HANDOFF.md)
