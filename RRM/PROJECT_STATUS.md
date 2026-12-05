@@ -1,3 +1,7 @@
+# M02-SIL-R69 current checkpoint
+
+2026-12-05: **BLOCKED — AUTHORITATIVE INPUT.** An unapplied desktop Dockerfile patch and opt-in Compose override select a checksum-verified dependency bundle and offline build networking. Synthetic checksum, missing-input and Compose checks passed. No verified Ubuntu/ROS package closure and external artifact bundle is available. No build, staging or runtime change. [R69 handoff](handoffs/F00_SIL_M02_R69_HANDOFF.md)
+
 # M02-SIL-R68 current checkpoint
 
 2026-12-05: **BLOCKED — BUILD INPUT.** The Linux/amd64 CUDA base manifest was verified by digest and all eight sealed M04A source files matched. The desktop recipe still consumes unpinned Ubuntu and ROS apt inputs and other moving dependencies. No enforceable mandatory dependency lock was established. SDK and underlay builds were withheld, and replacement compatibility remains untested. The workspace remains held. [R68 handoff](handoffs/F00_SIL_M02_R68_HANDOFF.md)

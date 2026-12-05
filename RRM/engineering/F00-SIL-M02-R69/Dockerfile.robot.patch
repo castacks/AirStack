@@ -1,0 +1,142 @@
+--- a/robot/docker/Dockerfile.robot
++++ b/robot/docker/Dockerfile.robot
+@@ -1,15 +1,34 @@
+ # either ubuntu:24.04 / nvidia CUDA, or Jetson intermediary from Dockerfile.l4t-stack-base (see robot-l4t in compose).
+ ARG BASE_IMAGE
++FROM ${BASE_IMAGE} AS locked_inputs
++ARG RRM_DEPENDENCY_SHA256
++RUN --mount=type=bind,from=rrm_inputs,source=/,target=/input,readonly \
++    set -eu; \
++    printf '%s\n' "${RRM_DEPENDENCY_SHA256}" | grep -Eq '^[a-f0-9]{64}$'; \
++    printf '%s  %s\n' "${RRM_DEPENDENCY_SHA256}" /input/dependencies.tar | sha256sum --strict -c -; \
++    mkdir /rrm-inputs; \
++    tar -xf /input/dependencies.tar -C /rrm-inputs; \
++    for file in apt-keyring.gpg apt/dists/noble/InRelease provenance.json \
++        stereo.tar.gz dds-router.tar.gz tpm.tar.gz geographiclib.tar.gz foxglove.deb; do \
++        test -s "/rrm-inputs/$file"; \
++    done; \
++    test -d /rrm-inputs/wheels; \
++    rm -rf /var/lib/apt/lists/*; \
++    rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; \
++    printf '%s\n' 'deb [arch=amd64 signed-by=/rrm-inputs/apt-keyring.gpg] file:/rrm-inputs/apt noble main' \
++        > /etc/apt/sources.list.d/rrm-locked.list
++ENV PIP_CONFIG_FILE=/dev/null PIP_NO_INDEX=1 PIP_FIND_LINKS=/rrm-inputs/wheels
++
+ # ============================================================
+ # Stage 1 — builder: compile/download everything
+ # ============================================================
+-FROM ${BASE_IMAGE:-ubuntu:24.04} AS builder
++FROM locked_inputs AS builder
+ 
+ # Re-declare ARGs (Docker ARGs do not persist across FROM)
+ ARG BASE_IMAGE
+ ARG REAL_ROBOT
+-ARG UPDATE_FLAGS="-o Acquire::AllowInsecureRepositories=true -o Acquire::AllowDowngradeToInsecureRepositories=true"
+-ARG INSTALL_FLAGS="-o APT::Get::AllowUnauthenticated=true"
++ARG UPDATE_FLAGS="-o APT::Update::Error-Mode=any"
++ARG INSTALL_FLAGS=""
+ ARG TARGET_ARCH=x86_64
+ 
+ ARG PIP_VERSION=24.0
+@@ -54,10 +73,7 @@
+   && rm -rf /var/lib/apt/lists/*
+ 
+ # Install ROS2
+-RUN sudo add-apt-repository universe \
+-  && curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg \
+-  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null \
+-  && apt-get ${UPDATE_FLAGS} update -y && apt-get ${INSTALL_FLAGS} install -y --no-install-recommends \
++RUN apt-get ${UPDATE_FLAGS} update -y && apt-get ${INSTALL_FLAGS} install -y --no-install-recommends \
+   ros-${ROS_DISTRO}-desktop \
+   python3-argcomplete \
+   && rm -rf /var/lib/apt/lists/*
+@@ -108,13 +124,16 @@
+   python3-colcon-common-extensions \
+   && rm -rf /var/lib/apt/lists/*
+ 
+-RUN /opt/ros/${ROS_DISTRO}/lib/mavros/install_geographiclib_datasets.sh
++RUN tar -xf /rrm-inputs/geographiclib.tar.gz -C /usr/share \
++  && test -f /usr/share/GeographicLib/geoids/egm96-5.pgm
+ 
+ # Pinned stereo_image_proc dependency fix: the apt 5.0.13 node computes its
+ # valid-window metadata before its output image dimensions have been populated.
+ # Build separately; retain apt ROS as the underlay and record source/patch hashes.
+ COPY stereo_image_proc_overlay /tmp/stereo_image_proc_overlay
+-RUN CMAKE_BUILD_PARALLEL_LEVEL=2 bash /tmp/stereo_image_proc_overlay/build.sh \
++RUN sed -i '/^curl --fail/,/--output /c\cp /rrm-inputs/stereo.tar.gz "$rrm_stereo_build/source.tar.gz"' \
++      /tmp/stereo_image_proc_overlay/build.sh \
++    && CMAKE_BUILD_PARALLEL_LEVEL=2 bash /tmp/stereo_image_proc_overlay/build.sh \
+       /opt/airstack/stereo_image_proc \
+     && source /opt/ros/${ROS_DISTRO}/setup.bash \
+     && source /opt/airstack/stereo_image_proc/local_setup.bash \
+@@ -148,7 +167,8 @@
+   "pytest>=7.4,<8.1"
+ 
+ # TMux config
+-RUN git clone --depth 1 https://github.com/tmux-plugins/tpm /root/.tmux/plugins/tpm
++RUN mkdir -p /root/.tmux/plugins/tpm \
++  && tar -xf /rrm-inputs/tpm.tar.gz -C /root/.tmux/plugins/tpm
+ 
+ # Install eProsima DDS Router
+ # System library dependencies (Asio, TinyXML2, OpenSSL, yaml-cpp)
+@@ -159,8 +179,7 @@
+ # Clone sources and build + install globally into /usr/local. Pinned to v3.4.0
+ RUN mkdir -p /tmp/DDS-Router/src \
+   && cd /tmp/DDS-Router \
+-  && wget https://raw.githubusercontent.com/eProsima/DDS-Router/v3.4.0/ddsrouter.repos \
+-  && vcs import src < ddsrouter.repos \
++  && tar -xf /rrm-inputs/dds-router.tar.gz -C src \
+   && colcon build --merge-install --install-base /usr/local \
+   && rm -rf /tmp/DDS-Router
+ 
+@@ -173,13 +192,13 @@
+ # ============================================================
+ # Stage 2 — runtime: lean final image
+ # ============================================================
+-FROM ${BASE_IMAGE:-ubuntu:24.04} AS runtime
++FROM locked_inputs AS runtime
+ 
+ # Re-declare ARGs (Docker ARGs do not persist across FROM)
+ ARG BASE_IMAGE
+ ARG REAL_ROBOT
+-ARG UPDATE_FLAGS="-o Acquire::AllowInsecureRepositories=true -o Acquire::AllowDowngradeToInsecureRepositories=true"
+-ARG INSTALL_FLAGS="-o APT::Get::AllowUnauthenticated=true"
++ARG UPDATE_FLAGS="-o APT::Update::Error-Mode=any"
++ARG INSTALL_FLAGS=""
+ ARG TARGET_ARCH=x86_64
+ 
+ ARG PIP_VERSION=24.0
+@@ -223,10 +242,7 @@
+   && rm -rf /var/lib/apt/lists/*
+ 
+ # Install ROS2
+-RUN sudo add-apt-repository universe \
+-  && curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg \
+-  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null \
+-  && apt-get ${UPDATE_FLAGS} update -y && apt-get ${INSTALL_FLAGS} install -y --no-install-recommends \
++RUN apt-get ${UPDATE_FLAGS} update -y && apt-get ${INSTALL_FLAGS} install -y --no-install-recommends \
+   ros-${ROS_DISTRO}-desktop \
+   python3-argcomplete \
+   && rm -rf /var/lib/apt/lists/*
+@@ -293,7 +309,7 @@
+ # MAVROS requires geographiclib-tools to be installed for any offboard control to work.
+ RUN apt-get update \
+   && apt-get install -y --no-install-recommends geographiclib-tools \
+-  && /opt/ros/${ROS_DISTRO}/lib/mavros/install_geographiclib_datasets.sh \
++  && tar -xf /rrm-inputs/geographiclib.tar.gz -C /usr/share \
+   && test -f /usr/share/GeographicLib/geoids/egm96-5.pgm \
+   && rm -rf /var/lib/apt/lists/*
+ 
+@@ -305,10 +321,9 @@
+ 
+ # Install Foxglove Studio desktop app only for non-real-robot images
+ RUN if [ "${REAL_ROBOT}" != "true" ] && [ "$(dpkg --print-architecture)" = "amd64" ]; then \
+-      wget -q https://get.foxglove.dev/desktop/latest/foxglove-studio-latest-linux-amd64.deb -O /tmp/foxglove-studio.deb && \
+       apt-get ${UPDATE_FLAGS} update && \
+-      apt-get ${INSTALL_FLAGS} install -y --no-install-recommends /tmp/foxglove-studio.deb && \
+-      rm /tmp/foxglove-studio.deb; \
++      apt-get ${INSTALL_FLAGS} install -y --no-install-recommends /rrm-inputs/foxglove.deb && \
++      rm /rrm-inputs/foxglove.deb; \
+     else \
+       echo "Skipping Foxglove Studio install (REAL_ROBOT=${REAL_ROBOT}, arch=$(dpkg --print-architecture))"; \
+     fi && \

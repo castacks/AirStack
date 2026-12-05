@@ -1,0 +1,11 @@
+services:
+  robot-desktop:
+    build:
+      dockerfile: Dockerfile.robot.locked
+      network: none
+      cache_from: !reset []
+      args:
+        BASE_IMAGE: docker.io/nvidia/cuda@sha256:605fb0c8acf8674e164d822da8a8521f3a655056e569f0899e72ae940e1fe7dc
+        RRM_DEPENDENCY_SHA256: ${RRM_DEPENDENCY_SHA256:?Set the approved dependency bundle SHA-256}
+      additional_contexts:
+        rrm_inputs: ${RRM_DEPENDENCY_DIR:?Set the directory containing dependencies.tar}
