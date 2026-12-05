@@ -1,3 +1,7 @@
+# M02-SIL-R61 current checkpoint
+
+2026-12-05: **BLOCKED — UNSUPPORTED LIFECYCLE.** The normal AirStack Compose/ROS launch path lacks a verified target-bound shutdown and restoration operation that maintains monitor coverage through a MAVROS stop overrun. Focused R39 recovery and R54 teardown fixtures passed. Hold M04A startup pending demonstrated containment and restoration. No runtime change or new F00 verdict. [R61 handoff](handoffs/F00_SIL_M02_R61_HANDOFF.md)
+
 # M02-SIL-R60 current checkpoint
 
 2026-12-05: **BLOCKED — SPECIFIC DEPENDENCY.** M04A fits the R59 topology at source level and defers the native startup window until MAVROS dependencies are present. Offline tests and configuration checks passed. Hold execution pending a target-bound shutdown and original-configuration restoration path with bounded containment and verified safety-monitor continuity. No runtime action or new F00 verdict. [R60 handoff](handoffs/F00_SIL_M02_R60_HANDOFF.md)

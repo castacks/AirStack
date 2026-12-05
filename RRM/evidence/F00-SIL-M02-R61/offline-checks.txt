@@ -1,0 +1,128 @@
+R39 recovery policy (deterministic, no signals)
+test_actual_native_stop_still_pending_cannot_be_restored (test_recovery.CandidateIntegrationTests.test_actual_native_stop_still_pending_cannot_be_restored) ... ok
+test_actual_no_safe_observation_never_starts_native (test_recovery.CandidateIntegrationTests.test_actual_no_safe_observation_never_starts_native) ... ok
+test_actual_original_verification_failure_blocks_all_starts (test_recovery.CandidateIntegrationTests.test_actual_original_verification_failure_blocks_all_starts) ... ok
+test_actual_r38_pending_exit_never_launches_native (test_recovery.CandidateIntegrationTests.test_actual_r38_pending_exit_never_launches_native) ... ok
+test_actual_reused_original_pid_blocks_all_starts (test_recovery.CandidateIntegrationTests.test_actual_reused_original_pid_blocks_all_starts) ... ok
+test_actual_server_zombie_does_not_require_reaping (test_recovery.CandidateIntegrationTests.test_actual_server_zombie_does_not_require_reaping) ... ok
+test_actual_success_server_before_native_and_marker_last (test_recovery.CandidateIntegrationTests.test_actual_success_server_before_native_and_marker_last) ... ok
+test_both_originals_running_never_restart_for_readiness (test_recovery.CoordinatorTests.test_both_originals_running_never_restart_for_readiness) ... ok
+test_critical_stop_remains_latched_after_successful_rollback (test_recovery.CoordinatorTests.test_critical_stop_remains_latched_after_successful_rollback) ... ok
+test_dead_restored_process_is_not_started_again (test_recovery.CoordinatorTests.test_dead_restored_process_is_not_started_again) ... ok
+test_halted_session_cannot_resume_after_late_exit (test_recovery.CoordinatorTests.test_halted_session_cannot_resume_after_late_exit) ... ok
+test_never_retries_failed_launch (test_recovery.CoordinatorTests.test_never_retries_failed_launch) ... ok
+test_observation_error_is_not_process_death (test_recovery.CoordinatorTests.test_observation_error_is_not_process_death) ... ok
+test_pid_reuse_rejects_restore (test_recovery.CoordinatorTests.test_pid_reuse_rejects_restore) ... ok
+test_r38_pending_original_blocks_native_and_completion (test_recovery.CoordinatorTests.test_r38_pending_original_blocks_native_and_completion) ... ok
+test_safety_exception_blocks_native (test_recovery.CoordinatorTests.test_safety_exception_blocks_native) ... ok
+test_server_then_observed_safe_then_native (test_recovery.CoordinatorTests.test_server_then_observed_safe_then_native) ... ok
+test_unverified_identity_cannot_start_anything (test_recovery.CoordinatorTests.test_unverified_identity_cannot_start_anything) ... ok
+test_unverified_original_binary_blocks_native (test_recovery.CoordinatorTests.test_unverified_original_binary_blocks_native) ... ok
+test_zombie_is_exited_without_waiting_for_reaper (test_recovery.CoordinatorTests.test_zombie_is_exited_without_waiting_for_reaper) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.006s
+
+OK
+R54 execution-path fixtures (fake backend and inert local fixtures)
+test_existing_adapter_refuses_hold_and_jazzy_filter_is_exact (test_execution_path.StartupAndDelivery.test_existing_adapter_refuses_hold_and_jazzy_filter_is_exact) ... ERROR
+test_existing_stage_prefix_and_original_environment_reused (test_execution_path.StartupAndDelivery.test_existing_stage_prefix_and_original_environment_reused) ... ok
+test_frozen_livestream_ignores_autolaunch_but_overlay_never_starts_it (test_execution_path.StartupAndDelivery.test_frozen_livestream_ignores_autolaunch_but_overlay_never_starts_it) ... ERROR
+test_new_config_is_exact_held_base_without_dataset_inputs (test_execution_path.StartupAndDelivery.test_new_config_is_exact_held_base_without_dataset_inputs) ... ERROR
+test_cgroup_paths_full_ids_and_roles_are_bounded (test_execution_path.Teardown.test_cgroup_paths_full_ids_and_roles_are_bounded) ... ok
+test_changed_workspace_namespace_no_backend (test_execution_path.Teardown.test_changed_workspace_namespace_no_backend) ... ok
+test_cli_refuses_authority_and_exclusive_record_reuse (test_execution_path.Teardown.test_cli_refuses_authority_and_exclusive_record_reuse) ... usage: tool [-h] --binding BINDING --output OUTPUT [--authorized]
+tool: error: FUTURE_TARGET_SPECIFIC_PD_AUTHORIZATION_REQUIRED
+ok
+test_delayed_rpc_cannot_pass_after_deadline (test_execution_path.Teardown.test_delayed_rpc_cannot_pass_after_deadline) ... ok
+test_inspection_consumes_same_budget (test_execution_path.Teardown.test_inspection_consumes_same_budget) ... ok
+test_no_graceful_stop_or_retry_on_rpc_timeout (test_execution_path.Teardown.test_no_graceful_stop_or_retry_on_rpc_timeout) ... ok
+test_pid_reuse_or_changed_cgroup_before_dispatch_no_kill (test_execution_path.Teardown.test_pid_reuse_or_changed_cgroup_before_dispatch_no_kill) ... ok
+test_protected_target_identities_reject_before_backend (test_execution_path.Teardown.test_protected_target_identities_reject_before_backend) ... ok
+test_real_backend_uses_explicit_socket_and_exact_kill_only (test_execution_path.Teardown.test_real_backend_uses_explicit_socket_and_exact_kill_only) ... ok
+test_real_filesystem_checks_child_cgroups_and_comm_with_spaces (test_execution_path.Teardown.test_real_filesystem_checks_child_cgroups_and_comm_with_spaces) ... ok
+test_remaining_descendants_cannot_pass_docker_stopped_receipt (test_execution_path.Teardown.test_remaining_descendants_cannot_pass_docker_stopped_receipt) ... ok
+test_success_uses_one_kill_and_never_claims_runtime_restoration (test_execution_path.Teardown.test_success_uses_one_kill_and_never_claims_runtime_restoration) ... ok
+test_unreadable_cgroup_does_not_become_absence (test_execution_path.Teardown.test_unreadable_cgroup_does_not_become_absence) ... ok
+test_unreleased_and_unbound_targets_rejected (test_execution_path.Teardown.test_unreleased_and_unbound_targets_rejected) ... ok
+test_wrong_container_owner_or_init_identity_no_kill (test_execution_path.Teardown.test_wrong_container_owner_or_init_identity_no_kill) ... ok
+test_wrong_daemon_no_kill (test_execution_path.Teardown.test_wrong_daemon_no_kill) ... ok
+
+======================================================================
+ERROR: test_existing_adapter_refuses_hold_and_jazzy_filter_is_exact (test_execution_path.StartupAndDelivery.test_existing_adapter_refuses_hold_and_jazzy_filter_is_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/engineering/F00-SIL-M02-R54/test_execution_path.py", line 246, in test_existing_adapter_refuses_hold_and_jazzy_filter_is_exact
+    from launch import LaunchContext
+ModuleNotFoundError: No module named 'launch'
+
+======================================================================
+ERROR: test_frozen_livestream_ignores_autolaunch_but_overlay_never_starts_it (test_execution_path.StartupAndDelivery.test_frozen_livestream_ignores_autolaunch_but_overlay_never_starts_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/engineering/F00-SIL-M02-R54/test_execution_path.py", line 202, in test_frozen_livestream_ignores_autolaunch_but_overlay_never_starts_it
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+
+======================================================================
+ERROR: test_new_config_is_exact_held_base_without_dataset_inputs (test_execution_path.StartupAndDelivery.test_new_config_is_exact_held_base_without_dataset_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/AirStack/RRM/engineering/F00-SIL-M02-R54/test_execution_path.py", line 221, in test_new_config_is_exact_held_base_without_dataset_inputs
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.050s
+
+FAILED (errors=3)
+Focused rerun: R39 recovery policy and R54 teardown class only (fake backend). Initial wider R54 run passed 17 of 20; three startup/configuration tests could not import host launch or yaml. Reused R60 configuration results.
+test_actual_native_stop_still_pending_cannot_be_restored (test_recovery.CandidateIntegrationTests.test_actual_native_stop_still_pending_cannot_be_restored) ... ok
+test_actual_no_safe_observation_never_starts_native (test_recovery.CandidateIntegrationTests.test_actual_no_safe_observation_never_starts_native) ... ok
+test_actual_original_verification_failure_blocks_all_starts (test_recovery.CandidateIntegrationTests.test_actual_original_verification_failure_blocks_all_starts) ... ok
+test_actual_r38_pending_exit_never_launches_native (test_recovery.CandidateIntegrationTests.test_actual_r38_pending_exit_never_launches_native) ... ok
+test_actual_reused_original_pid_blocks_all_starts (test_recovery.CandidateIntegrationTests.test_actual_reused_original_pid_blocks_all_starts) ... ok
+test_actual_server_zombie_does_not_require_reaping (test_recovery.CandidateIntegrationTests.test_actual_server_zombie_does_not_require_reaping) ... ok
+test_actual_success_server_before_native_and_marker_last (test_recovery.CandidateIntegrationTests.test_actual_success_server_before_native_and_marker_last) ... ok
+test_both_originals_running_never_restart_for_readiness (test_recovery.CoordinatorTests.test_both_originals_running_never_restart_for_readiness) ... ok
+test_critical_stop_remains_latched_after_successful_rollback (test_recovery.CoordinatorTests.test_critical_stop_remains_latched_after_successful_rollback) ... ok
+test_dead_restored_process_is_not_started_again (test_recovery.CoordinatorTests.test_dead_restored_process_is_not_started_again) ... ok
+test_halted_session_cannot_resume_after_late_exit (test_recovery.CoordinatorTests.test_halted_session_cannot_resume_after_late_exit) ... ok
+test_never_retries_failed_launch (test_recovery.CoordinatorTests.test_never_retries_failed_launch) ... ok
+test_observation_error_is_not_process_death (test_recovery.CoordinatorTests.test_observation_error_is_not_process_death) ... ok
+test_pid_reuse_rejects_restore (test_recovery.CoordinatorTests.test_pid_reuse_rejects_restore) ... ok
+test_r38_pending_original_blocks_native_and_completion (test_recovery.CoordinatorTests.test_r38_pending_original_blocks_native_and_completion) ... ok
+test_safety_exception_blocks_native (test_recovery.CoordinatorTests.test_safety_exception_blocks_native) ... ok
+test_server_then_observed_safe_then_native (test_recovery.CoordinatorTests.test_server_then_observed_safe_then_native) ... ok
+test_unverified_identity_cannot_start_anything (test_recovery.CoordinatorTests.test_unverified_identity_cannot_start_anything) ... ok
+test_unverified_original_binary_blocks_native (test_recovery.CoordinatorTests.test_unverified_original_binary_blocks_native) ... ok
+test_zombie_is_exited_without_waiting_for_reaper (test_recovery.CoordinatorTests.test_zombie_is_exited_without_waiting_for_reaper) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.005s
+
+OK
+test_cgroup_paths_full_ids_and_roles_are_bounded (test_execution_path.Teardown.test_cgroup_paths_full_ids_and_roles_are_bounded) ... ok
+test_changed_workspace_namespace_no_backend (test_execution_path.Teardown.test_changed_workspace_namespace_no_backend) ... ok
+test_cli_refuses_authority_and_exclusive_record_reuse (test_execution_path.Teardown.test_cli_refuses_authority_and_exclusive_record_reuse) ... usage: tool [-h] --binding BINDING --output OUTPUT [--authorized]
+tool: error: FUTURE_TARGET_SPECIFIC_PD_AUTHORIZATION_REQUIRED
+ok
+test_delayed_rpc_cannot_pass_after_deadline (test_execution_path.Teardown.test_delayed_rpc_cannot_pass_after_deadline) ... ok
+test_inspection_consumes_same_budget (test_execution_path.Teardown.test_inspection_consumes_same_budget) ... ok
+test_no_graceful_stop_or_retry_on_rpc_timeout (test_execution_path.Teardown.test_no_graceful_stop_or_retry_on_rpc_timeout) ... ok
+test_pid_reuse_or_changed_cgroup_before_dispatch_no_kill (test_execution_path.Teardown.test_pid_reuse_or_changed_cgroup_before_dispatch_no_kill) ... ok
+test_protected_target_identities_reject_before_backend (test_execution_path.Teardown.test_protected_target_identities_reject_before_backend) ... ok
+test_real_backend_uses_explicit_socket_and_exact_kill_only (test_execution_path.Teardown.test_real_backend_uses_explicit_socket_and_exact_kill_only) ... ok
+test_real_filesystem_checks_child_cgroups_and_comm_with_spaces (test_execution_path.Teardown.test_real_filesystem_checks_child_cgroups_and_comm_with_spaces) ... ok
+test_remaining_descendants_cannot_pass_docker_stopped_receipt (test_execution_path.Teardown.test_remaining_descendants_cannot_pass_docker_stopped_receipt) ... ok
+test_success_uses_one_kill_and_never_claims_runtime_restoration (test_execution_path.Teardown.test_success_uses_one_kill_and_never_claims_runtime_restoration) ... ok
+test_unreadable_cgroup_does_not_become_absence (test_execution_path.Teardown.test_unreadable_cgroup_does_not_become_absence) ... ok
+test_unreleased_and_unbound_targets_rejected (test_execution_path.Teardown.test_unreleased_and_unbound_targets_rejected) ... ok
+test_wrong_container_owner_or_init_identity_no_kill (test_execution_path.Teardown.test_wrong_container_owner_or_init_identity_no_kill) ... ok
+test_wrong_daemon_no_kill (test_execution_path.Teardown.test_wrong_daemon_no_kill) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.006s
+
+OK
+PASS: entrypoint and CLI shell parse
