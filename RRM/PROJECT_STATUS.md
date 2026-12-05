@@ -1,3 +1,7 @@
+# M02-SIL-R70 current checkpoint
+
+2026-12-05: **CANDIDATE QUALIFIED — SAFETY ADMISSION PENDING.** The standard desktop CLI build exported a new Linux/amd64 Jazzy candidate. All 43 underlay packages built. Native executable and MAVROS plugin link resolution, installed M04A overlay and wrapper paths, and two bounded symbolic gate fixtures passed. R63 remains a separate qualified configuration. The held workspace has no operational services. [R70 handoff](handoffs/F00_SIL_M02_R70_HANDOFF.md)
+
 # M02-SIL-R69 current checkpoint
 
 2026-12-05: **BLOCKED — AUTHORITATIVE INPUT.** An unapplied desktop Dockerfile patch and opt-in Compose override select a checksum-verified dependency bundle and offline build networking. Synthetic checksum, missing-input and Compose checks passed. No verified Ubuntu/ROS package closure and external artifact bundle is available. No build, staging or runtime change. [R69 handoff](handoffs/F00_SIL_M02_R69_HANDOFF.md)

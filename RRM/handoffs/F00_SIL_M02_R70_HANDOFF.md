@@ -1,0 +1,27 @@
+# RRM-C001-F00 — M02-SIL-R70
+
+**2026-12-05 UTC · CANDIDATE QUALIFIED — SAFETY ADMISSION PENDING**
+
+Predecessor RRM-C001-F00 — M02-SIL-R69 at `2ff8b9c407715d6350e0ebe553e20efd49b66930`, verified on clean `ore_proj`. This is a distinct development configuration with fresh offline compatibility evidence. R63's image pin and qualification remain separate.
+
+## Candidate configuration
+
+The single `./airstack.sh images build robot-desktop` invocation used the unmodified development recipe and exited 0 within its 25-minute bound. Linux/amd64 SDK image ID is `sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625`, with two local Compose tags and no repo digest. The versioned cache tag was unavailable, and BuildKit continued successfully. The build resolved the CUDA base to amd64 manifest `sha256:605fb0c8acf8674e164d822da8a8521f3a655056e569f0899e72ae940e1fe7dc`. The recorded SDK package inventory includes Jazzy MAVROS 2.16.0, rclpy 7.1.13, the stereo source/patch provenance, Foxglove 3.7.0, the installed TPM commit and GeographicLib file hashes. DDS Router 3.4.0 and imported Fast DDS 3.4.1 and Fast CDR 2.3.4 are observed in the build log. Moving apt, Python and external fetches remain outside a strict release lock. [Command and preflight](../evidence/F00-SIL-M02-R70/preflight.md) · [SDK build log](../evidence/F00-SIL-M02-R70/sdk-build.log) · [Image identity](../evidence/F00-SIL-M02-R70/candidate-image.txt) · [Installed inventory](../evidence/F00-SIL-M02-R70/sdk-package-inventory.txt)
+
+The candidate's workspace is retained at `/root/rrm-r70-candidate` on this host. The source copy came from the predecessor checkout and its recorded robot and common gitlinks. In a disposable runc container with the production entrypoint bypassed and networking disabled, the R67 flock/colcon symlink-install procedure built all 43 discovered packages with four colcon workers and `CMAKE_BUILD_PARALLEL_LEVEL=3`. The complete package selection, compile diagnostics and exit 0 are recorded. The underlay resolves at `/root/AirStack/robot/ros_ws/install` when mounted into the candidate container. Preserve its build and source trees with the symlink install. The recorded install fingerprints cover sorted relative paths, modes, link targets and resolved regular-file bytes. Both the underlay and the M04A install had zero unresolved symlinks in the qualification mounts. These fingerprints identify the retained local installs. No transfer archive was produced. [Underlay build log](../evidence/F00-SIL-M02-R70/underlay-build.log) · [Install identities](../evidence/F00-SIL-M02-R70/install-identities.json)
+
+## Offline compatibility
+
+| Check | Result and scope |
+|---|---|
+| Jazzy ABI and packages | Jazzy and amd64 confirmed. Required ROS Python imports and MAVROS message and parameter service types resolved. Native executable, MAVROS executable and plugin are x86-64 ELF and passed `ldd -r` without missing libraries or unresolved symbols. This checks the built environment's linkage and ABI surface exercised by the fixtures. |
+| Native and underlay interfaces | Native executable, MAVROS plugin and MAVROS executable hashes match the R43 originals. Ament package prefixes resolved for these interface packages, both bringup packages and the separate monitor. The first check assumed a shared `librobot_interface.so` file; the standard build installs a static `librobot_interface.a`. The final check verified that archive and the native ELF binaries without rebuilding either environment. |
+| R63 overlay and launch paths | All eight sealed source hashes passed. The package built into `/rrm-m04a/install/interface_bringup`. The installed helper and interface launch matched the sealed bytes, with executable helper mode and matching wrapper at `/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml`. Both staged paths were bound read-only for the final check. Desktop and selected wrapper `--show-args` passed with `AIRSTACK_STACK_ENTRY=f00_m04b`; no launch graph was run. |
+| Native deadlines | The unchanged source retains the 10-second startup default, 250 ms readback service/response bounds and existing readiness predicates. Actual native timing and transactions were outside the offline test. |
+| Fail-closed fixtures | Delayed dependencies produced gate exit 0 and exactly one symbolic native start. Missing typed service discovery produced `DEPENDENCY_DEADLINE`, gate exit 2 and zero symbolic starts. Both made zero parameter service calls and joined their fixture threads. The fixture invokes only the installed gate and symbolic handler in an isolated local ROS domain. |
+
+[Initial path check](../evidence/F00-SIL-M02-R70/compatibility.log) · [Final linkage, launch and fixture results](../evidence/F00-SIL-M02-R70/compatibility-final.log)
+
+## Remaining admission
+
+The candidate remains local and separate from the R63-approved configuration. The actual staging target and workflow identity, actual SITL-only FCU and DDS routing, independent safety-monitor/observer coverage, bounded target-scoped containment and original restoration remain unverified. Fresh MAVROS and guard readiness and actual typed readback remain live-only under a separate PD startup decision. The local hold remains effective with zero containers and one candidate image in the daemon. No operational service, simulator, MAVROS process or native guard was started. No push or changes to the F00 baseline, M01-SF01, historical evidence or protected source. [R61 lifecycle](F00_SIL_M02_R61_HANDOFF.md)

@@ -1,0 +1,612 @@
++ test jazzy = jazzy
++ dpkg --print-architecture
+amd64
++ python3 -B -c 'import rclpy, launch, launch_ros, ament_index_python; from mavros_msgs.msg import State, ExtendedState; from rcl_interfaces.srv import GetParameters, SetParameters'
++ for p in desktop_bringup autonomy_bringup interface_bringup robot_interface mavros_interface drone_safety_monitor mavros mavros_msgs
++ ros2 pkg prefix desktop_bringup
+/root/AirStack/robot/ros_ws/install/desktop_bringup
++ for p in desktop_bringup autonomy_bringup interface_bringup robot_interface mavros_interface drone_safety_monitor mavros mavros_msgs
++ ros2 pkg prefix autonomy_bringup
+/root/AirStack/robot/ros_ws/install/autonomy_bringup
++ for p in desktop_bringup autonomy_bringup interface_bringup robot_interface mavros_interface drone_safety_monitor mavros mavros_msgs
++ ros2 pkg prefix interface_bringup
+/root/AirStack/robot/ros_ws/install/interface_bringup
++ for p in desktop_bringup autonomy_bringup interface_bringup robot_interface mavros_interface drone_safety_monitor mavros mavros_msgs
++ ros2 pkg prefix robot_interface
+/root/AirStack/robot/ros_ws/install/robot_interface
++ for p in desktop_bringup autonomy_bringup interface_bringup robot_interface mavros_interface drone_safety_monitor mavros mavros_msgs
++ ros2 pkg prefix mavros_interface
+/root/AirStack/robot/ros_ws/install/mavros_interface
++ for p in desktop_bringup autonomy_bringup interface_bringup robot_interface mavros_interface drone_safety_monitor mavros mavros_msgs
++ ros2 pkg prefix drone_safety_monitor
+/root/AirStack/robot/ros_ws/install/drone_safety_monitor
++ for p in desktop_bringup autonomy_bringup interface_bringup robot_interface mavros_interface drone_safety_monitor mavros mavros_msgs
++ ros2 pkg prefix mavros
+/opt/ros/jazzy
++ for p in desktop_bringup autonomy_bringup interface_bringup robot_interface mavros_interface drone_safety_monitor mavros mavros_msgs
++ ros2 pkg prefix mavros_msgs
+/opt/ros/jazzy
++ ws=/root/AirStack/robot/ros_ws/install
++ native=/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node
++ archive=/root/AirStack/robot/ros_ws/install/robot_interface/lib/librobot_interface.a
++ plugin=/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so
++ mavros=/opt/ros/jazzy/lib/mavros/mavros_node
++ test -x /root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node
++ test -f /root/AirStack/robot/ros_ws/install/mavros_interface/share/ament_index/resource_index/robot_interface__pluginlib__plugin/mavros_interface
++ sha256sum /root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node /root/AirStack/robot/ros_ws/install/robot_interface/lib/librobot_interface.a /root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so /opt/ros/jazzy/lib/mavros/mavros_node
+5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab  /root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node
+02b643a3349476e8eaa90837c2bec99f018414c60e0d1de0407540aa30002d08  /root/AirStack/robot/ros_ws/install/robot_interface/lib/librobot_interface.a
+5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b  /root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so
+f9169b41f3759561205ca3443f9defbe5ee55203cc2e2aa71968e4f3e5c52c94  /opt/ros/jazzy/lib/mavros/mavros_node
++ ar t /root/AirStack/robot/ros_ws/install/robot_interface/lib/librobot_interface.a
+robot_interface.cpp.o
++ for f in "$native" "$plugin" "$mavros"
++ readelf -h /root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node
++ grep -E 'Class:|Machine:'
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
++ ldd -r /root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node
++ cat /tmp/r70-elf-links.txt
+	linux-vdso.so.1 (0x00007fff3caf0000)
+	libmav_msgs__rosidl_typesupport_cpp.so => /root/AirStack/robot/ros_ws/install/mav_msgs/lib/libmav_msgs__rosidl_typesupport_cpp.so (0x00007a46362cc000)
+	libairstack_msgs__rosidl_typesupport_cpp.so => /root/AirStack/robot/ros_ws/install/airstack_msgs/lib/libairstack_msgs__rosidl_typesupport_cpp.so (0x00007a4636299000)
+	librclcpp.so => /opt/ros/jazzy/lib/librclcpp.so (0x00007a463600f000)
+	libgeometry_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libgeometry_msgs__rosidl_typesupport_cpp.so (0x00007a4636001000)
+	libclass_loader.so => /opt/ros/jazzy/lib/libclass_loader.so (0x00007a4635fee000)
+	libconsole_bridge.so.1.0 => /lib/x86_64-linux-gnu/libconsole_bridge.so.1.0 (0x00007a4635fce000)
+	libtinyxml2.so.10 => /lib/x86_64-linux-gnu/libtinyxml2.so.10 (0x00007a4635fb5000)
+	liblibstatistics_collector.so => /opt/ros/jazzy/lib/liblibstatistics_collector.so (0x00007a4635fad000)
+	libstatistics_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libstatistics_msgs__rosidl_typesupport_cpp.so (0x00007a4635fa7000)
+	librcl.so => /opt/ros/jazzy/lib/librcl.so (0x00007a4635f60000)
+	libtracetools.so => /opt/ros/jazzy/lib/libtracetools.so (0x00007a4635f46000)
+	libament_index_cpp.so => /opt/ros/jazzy/lib/libament_index_cpp.so (0x00007a4635f37000)
+	libstd_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libstd_msgs__rosidl_typesupport_cpp.so (0x00007a4635f2b000)
+	librmw.so => /opt/ros/jazzy/lib/librmw.so (0x00007a4635f20000)
+	librcpputils.so => /opt/ros/jazzy/lib/librcpputils.so (0x00007a4635f11000)
+	librcutils.so => /opt/ros/jazzy/lib/librcutils.so (0x00007a4635ef1000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007a4635c73000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007a4635c43000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007a4635a30000)
+	libmav_msgs__rosidl_generator_c.so => /root/AirStack/robot/ros_ws/install/mav_msgs/lib/libmav_msgs__rosidl_generator_c.so (0x00007a4635a1a000)
+	librosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/librosidl_typesupport_cpp.so (0x00007a4635a14000)
+	libairstack_msgs__rosidl_generator_c.so => /root/AirStack/robot/ros_ws/install/airstack_msgs/lib/libairstack_msgs__rosidl_generator_c.so (0x00007a46359d8000)
+	librcl_yaml_param_parser.so => /opt/ros/jazzy/lib/librcl_yaml_param_parser.so (0x00007a46359cc000)
+	librosgraph_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/librosgraph_msgs__rosidl_typesupport_cpp.so (0x00007a46359c3000)
+	librcl_logging_interface.so => /opt/ros/jazzy/lib/librcl_logging_interface.so (0x00007a46359be000)
+	librmw_implementation.so => /opt/ros/jazzy/lib/librmw_implementation.so (0x00007a46359b1000)
+	libtype_description_interfaces__rosidl_typesupport_c.so => /opt/ros/jazzy/lib/libtype_description_interfaces__rosidl_typesupport_c.so (0x00007a46359aa000)
+	librcl_interfaces__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/librcl_interfaces__rosidl_typesupport_cpp.so (0x00007a463598f000)
+	librosidl_dynamic_typesupport.so => /opt/ros/jazzy/lib/librosidl_dynamic_typesupport.so (0x00007a4635974000)
+	librosidl_typesupport_introspection_cpp.so => /opt/ros/jazzy/lib/librosidl_typesupport_introspection_cpp.so (0x00007a463596f000)
+	librosidl_runtime_c.so => /opt/ros/jazzy/lib/librosidl_runtime_c.so (0x00007a4635950000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007a4635867000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007a4636dd4000)
+	libgeometry_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libgeometry_msgs__rosidl_generator_c.so (0x00007a4635828000)
+	libstatistics_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libstatistics_msgs__rosidl_generator_c.so (0x00007a463581d000)
+	librcl_logging_spdlog.so => /opt/ros/jazzy/lib/librcl_logging_spdlog.so (0x00007a4635813000)
+	librcl_interfaces__rosidl_typesupport_c.so => /opt/ros/jazzy/lib/librcl_interfaces__rosidl_typesupport_c.so (0x00007a4635803000)
+	libtype_description_interfaces__rosidl_generator_c.so => /opt/ros/jazzy/lib/libtype_description_interfaces__rosidl_generator_c.so (0x00007a46357eb000)
+	libyaml-0.so.2 => /lib/x86_64-linux-gnu/libyaml-0.so.2 (0x00007a46357ca000)
+	liblttng-ust.so.1 => /lib/x86_64-linux-gnu/liblttng-ust.so.1 (0x00007a4635745000)
+	libstd_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libstd_msgs__rosidl_generator_c.so (0x00007a4635714000)
+	libbuiltin_interfaces__rosidl_generator_c.so => /opt/ros/jazzy/lib/libbuiltin_interfaces__rosidl_generator_c.so (0x00007a463570d000)
+	libsensor_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libsensor_msgs__rosidl_generator_c.so (0x00007a46356c8000)
+	libdiagnostic_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libdiagnostic_msgs__rosidl_generator_c.so (0x00007a46356b3000)
+	libservice_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libservice_msgs__rosidl_generator_c.so (0x00007a46356ac000)
+	librosgraph_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/librosgraph_msgs__rosidl_generator_c.so (0x00007a4635694000)
+	librosidl_typesupport_c.so => /opt/ros/jazzy/lib/librosidl_typesupport_c.so (0x00007a463568e000)
+	librcl_interfaces__rosidl_generator_c.so => /opt/ros/jazzy/lib/librcl_interfaces__rosidl_generator_c.so (0x00007a4635640000)
+	libspdlog.so.1.12 => /lib/x86_64-linux-gnu/libspdlog.so.1.12 (0x00007a46355b9000)
+	libnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x00007a46355a9000)
+	liblttng-ust-common.so.1 => /lib/x86_64-linux-gnu/liblttng-ust-common.so.1 (0x00007a463559c000)
+	liblttng-ust-tracepoint.so.1 => /lib/x86_64-linux-gnu/liblttng-ust-tracepoint.so.1 (0x00007a463557f000)
+	libfmt.so.9 => /lib/x86_64-linux-gnu/libfmt.so.9 (0x00007a463555e000)
++ grep -Eq 'not found|undefined symbol' /tmp/r70-elf-links.txt
++ for f in "$native" "$plugin" "$mavros"
++ readelf -h /root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so
++ grep -E 'Class:|Machine:'
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
++ ldd -r /root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so
++ cat /tmp/r70-elf-links.txt
+	linux-vdso.so.1 (0x00007ffdd69bd000)
+	libmavros_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_cpp.so (0x000079ee6ce3a000)
+	libstd_srvs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libstd_srvs__rosidl_typesupport_cpp.so (0x000079ee6ce2e000)
+	librclcpp.so => /opt/ros/jazzy/lib/librclcpp.so (0x000079ee6cba4000)
+	libnav_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libnav_msgs__rosidl_typesupport_cpp.so (0x000079ee6cb96000)
+	libstd_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libstd_msgs__rosidl_typesupport_cpp.so (0x000079ee6cb8a000)
+	librcutils.so => /opt/ros/jazzy/lib/librcutils.so (0x000079ee6cb6a000)
+	librmw.so => /opt/ros/jazzy/lib/librmw.so (0x000079ee6cb5f000)
+	libsensor_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libsensor_msgs__rosidl_typesupport_cpp.so (0x000079ee6cb4e000)
+	libgeometry_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libgeometry_msgs__rosidl_typesupport_cpp.so (0x000079ee6cb40000)
+	libGeographicLib.so.26 => /lib/x86_64-linux-gnu/libGeographicLib.so.26 (0x000079ee6ca8c000)
+	libyaml-cpp.so.0.8 => /lib/x86_64-linux-gnu/libyaml-cpp.so.0.8 (0x000079ee6ca43000)
+	libclass_loader.so => /opt/ros/jazzy/lib/libclass_loader.so (0x000079ee6ca30000)
+	libconsole_bridge.so.1.0 => /lib/x86_64-linux-gnu/libconsole_bridge.so.1.0 (0x000079ee6ca28000)
+	libmav_msgs__rosidl_typesupport_cpp.so => /root/AirStack/robot/ros_ws/install/mav_msgs/lib/libmav_msgs__rosidl_typesupport_cpp.so (0x000079ee6ca21000)
+	libmessage_filters.so => /opt/ros/jazzy/lib/libmessage_filters.so (0x000079ee6ca1c000)
+	liblibstatistics_collector.so => /opt/ros/jazzy/lib/liblibstatistics_collector.so (0x000079ee6ca14000)
+	librcl.so => /opt/ros/jazzy/lib/librcl.so (0x000079ee6c9cd000)
+	libament_index_cpp.so => /opt/ros/jazzy/lib/libament_index_cpp.so (0x000079ee6c9be000)
+	libstatistics_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libstatistics_msgs__rosidl_typesupport_cpp.so (0x000079ee6c9b8000)
+	libtracetools.so => /opt/ros/jazzy/lib/libtracetools.so (0x000079ee6c99e000)
+	librcl_interfaces__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/librcl_interfaces__rosidl_typesupport_cpp.so (0x000079ee6c983000)
+	libgeographic_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libgeographic_msgs__rosidl_typesupport_cpp.so (0x000079ee6c972000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000079ee6c6f2000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000079ee6c609000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000079ee6c5db000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000079ee6c3c8000)
+	/lib64/ld-linux-x86-64.so.2 (0x000079ee6e691000)
+	libmavros_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libmavros_msgs__rosidl_generator_c.so (0x000079ee6c205000)
+	librosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/librosidl_typesupport_cpp.so (0x000079ee6c1ff000)
+	libstd_srvs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libstd_srvs__rosidl_generator_c.so (0x000079ee6c1e9000)
+	librcl_yaml_param_parser.so => /opt/ros/jazzy/lib/librcl_yaml_param_parser.so (0x000079ee6c1dd000)
+	librosgraph_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/librosgraph_msgs__rosidl_typesupport_cpp.so (0x000079ee6c1d6000)
+	librcl_logging_interface.so => /opt/ros/jazzy/lib/librcl_logging_interface.so (0x000079ee6c1d1000)
+	librmw_implementation.so => /opt/ros/jazzy/lib/librmw_implementation.so (0x000079ee6c1c4000)
+	libtype_description_interfaces__rosidl_typesupport_c.so => /opt/ros/jazzy/lib/libtype_description_interfaces__rosidl_typesupport_c.so (0x000079ee6c1bb000)
+	librosidl_dynamic_typesupport.so => /opt/ros/jazzy/lib/librosidl_dynamic_typesupport.so (0x000079ee6c1a2000)
+	librosidl_typesupport_introspection_cpp.so => /opt/ros/jazzy/lib/librosidl_typesupport_introspection_cpp.so (0x000079ee6c19d000)
+	librcpputils.so => /opt/ros/jazzy/lib/librcpputils.so (0x000079ee6c18e000)
+	librosidl_runtime_c.so => /opt/ros/jazzy/lib/librosidl_runtime_c.so (0x000079ee6c16f000)
+	libnav_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libnav_msgs__rosidl_generator_c.so (0x000079ee6c134000)
+	libstd_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libstd_msgs__rosidl_generator_c.so (0x000079ee6c103000)
+	libsensor_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libsensor_msgs__rosidl_generator_c.so (0x000079ee6c0be000)
+	libgeometry_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libgeometry_msgs__rosidl_generator_c.so (0x000079ee6c07f000)
+	libmav_msgs__rosidl_generator_c.so => /root/AirStack/robot/ros_ws/install/mav_msgs/lib/libmav_msgs__rosidl_generator_c.so (0x000079ee6c069000)
+	librcl_logging_spdlog.so => /opt/ros/jazzy/lib/librcl_logging_spdlog.so (0x000079ee6c05d000)
+	librcl_interfaces__rosidl_typesupport_c.so => /opt/ros/jazzy/lib/librcl_interfaces__rosidl_typesupport_c.so (0x000079ee6c04d000)
+	libtype_description_interfaces__rosidl_generator_c.so => /opt/ros/jazzy/lib/libtype_description_interfaces__rosidl_generator_c.so (0x000079ee6c035000)
+	libyaml-0.so.2 => /lib/x86_64-linux-gnu/libyaml-0.so.2 (0x000079ee6c014000)
+	libstatistics_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libstatistics_msgs__rosidl_generator_c.so (0x000079ee6c00b000)
+	liblttng-ust.so.1 => /lib/x86_64-linux-gnu/liblttng-ust.so.1 (0x000079ee6bf86000)
+	librcl_interfaces__rosidl_generator_c.so => /opt/ros/jazzy/lib/librcl_interfaces__rosidl_generator_c.so (0x000079ee6bf38000)
+	libgeographic_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libgeographic_msgs__rosidl_generator_c.so (0x000079ee6bef2000)
+	libservice_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libservice_msgs__rosidl_generator_c.so (0x000079ee6beed000)
+	libbuiltin_interfaces__rosidl_generator_c.so => /opt/ros/jazzy/lib/libbuiltin_interfaces__rosidl_generator_c.so (0x000079ee6bee6000)
+	librosgraph_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/librosgraph_msgs__rosidl_generator_c.so (0x000079ee6becc000)
+	librosidl_typesupport_c.so => /opt/ros/jazzy/lib/librosidl_typesupport_c.so (0x000079ee6bec6000)
+	libspdlog.so.1.12 => /lib/x86_64-linux-gnu/libspdlog.so.1.12 (0x000079ee6be3f000)
+	libnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x000079ee6be31000)
+	liblttng-ust-common.so.1 => /lib/x86_64-linux-gnu/liblttng-ust-common.so.1 (0x000079ee6be22000)
+	liblttng-ust-tracepoint.so.1 => /lib/x86_64-linux-gnu/liblttng-ust-tracepoint.so.1 (0x000079ee6be05000)
+	libunique_identifier_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libunique_identifier_msgs__rosidl_generator_c.so (0x000079ee6be00000)
+	libfmt.so.9 => /lib/x86_64-linux-gnu/libfmt.so.9 (0x000079ee6bddf000)
++ grep -Eq 'not found|undefined symbol' /tmp/r70-elf-links.txt
++ for f in "$native" "$plugin" "$mavros"
++ readelf -h /opt/ros/jazzy/lib/mavros/mavros_node
++ grep -E 'Class:|Machine:'
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
++ ldd -r /opt/ros/jazzy/lib/mavros/mavros_node
++ cat /tmp/r70-elf-links.txt
+	linux-vdso.so.1 (0x00007ffef19c8000)
+	libmavros.so => /opt/ros/jazzy/lib/libmavros.so (0x00007adecae50000)
+	libmavros_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libmavros_msgs__rosidl_typesupport_cpp.so (0x00007adecadd9000)
+	libdiagnostic_updater.so => /opt/ros/jazzy/lib/libdiagnostic_updater.so (0x00007adecadb9000)
+	librclcpp.so => /opt/ros/jazzy/lib/librclcpp.so (0x00007adecab2f000)
+	librcl.so => /opt/ros/jazzy/lib/librcl.so (0x00007adecaae8000)
+	libtracetools.so => /opt/ros/jazzy/lib/libtracetools.so (0x00007adecaace000)
+	librcutils.so => /opt/ros/jazzy/lib/librcutils.so (0x00007adecaaae000)
+	libmavconn.so => /opt/ros/jazzy/lib/libmavconn.so (0x00007adecaa54000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007adeca7bc000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007adeca78e000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007adeca57b000)
+	libtf2_ros.so => /opt/ros/jazzy/lib/libtf2_ros.so (0x00007adeca4ed000)
+	libconsole_bridge.so.1.0 => /lib/x86_64-linux-gnu/libconsole_bridge.so.1.0 (0x00007adeca4e7000)
+	libGeographicLib.so.26 => /lib/x86_64-linux-gnu/libGeographicLib.so.26 (0x00007adeca44b000)
+	libtinyxml2.so.10 => /lib/x86_64-linux-gnu/libtinyxml2.so.10 (0x00007adeca434000)
+	libclass_loader.so => /opt/ros/jazzy/lib/libclass_loader.so (0x00007adeca421000)
+	libtf2.so => /opt/ros/jazzy/lib/libtf2.so (0x00007adeca3fe000)
+	liblibstatistics_collector.so => /opt/ros/jazzy/lib/liblibstatistics_collector.so (0x00007adeca3f6000)
+	libstatistics_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libstatistics_msgs__rosidl_typesupport_cpp.so (0x00007adeca3ee000)
+	librcl_yaml_param_parser.so => /opt/ros/jazzy/lib/librcl_yaml_param_parser.so (0x00007adeca3e2000)
+	libament_index_cpp.so => /opt/ros/jazzy/lib/libament_index_cpp.so (0x00007adeca3d5000)
+	libtf2_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libtf2_msgs__rosidl_typesupport_cpp.so (0x00007adeca3c9000)
+	librmw.so => /opt/ros/jazzy/lib/librmw.so (0x00007adeca3be000)
+	librcpputils.so => /opt/ros/jazzy/lib/librcpputils.so (0x00007adeca3af000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007adeca2c4000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007adecafad000)
+	libmavros_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libmavros_msgs__rosidl_generator_c.so (0x00007adeca101000)
+	librosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/librosidl_typesupport_cpp.so (0x00007adeca0fb000)
+	libdiagnostic_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libdiagnostic_msgs__rosidl_typesupport_cpp.so (0x00007adeca0f1000)
+	librosgraph_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/librosgraph_msgs__rosidl_typesupport_cpp.so (0x00007adeca0ea000)
+	librcl_logging_interface.so => /opt/ros/jazzy/lib/librcl_logging_interface.so (0x00007adeca0e3000)
+	librmw_implementation.so => /opt/ros/jazzy/lib/librmw_implementation.so (0x00007adeca0d6000)
+	libtype_description_interfaces__rosidl_typesupport_c.so => /opt/ros/jazzy/lib/libtype_description_interfaces__rosidl_typesupport_c.so (0x00007adeca0cf000)
+	librcl_interfaces__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/librcl_interfaces__rosidl_typesupport_cpp.so (0x00007adeca0b4000)
+	librosidl_dynamic_typesupport.so => /opt/ros/jazzy/lib/librosidl_dynamic_typesupport.so (0x00007adeca09b000)
+	librosidl_typesupport_introspection_cpp.so => /opt/ros/jazzy/lib/librosidl_typesupport_introspection_cpp.so (0x00007adeca094000)
+	librosidl_runtime_c.so => /opt/ros/jazzy/lib/librosidl_runtime_c.so (0x00007adeca075000)
+	librcl_logging_spdlog.so => /opt/ros/jazzy/lib/librcl_logging_spdlog.so (0x00007adeca06b000)
+	librcl_interfaces__rosidl_typesupport_c.so => /opt/ros/jazzy/lib/librcl_interfaces__rosidl_typesupport_c.so (0x00007adeca05b000)
+	libtype_description_interfaces__rosidl_generator_c.so => /opt/ros/jazzy/lib/libtype_description_interfaces__rosidl_generator_c.so (0x00007adeca043000)
+	libyaml-0.so.2 => /lib/x86_64-linux-gnu/libyaml-0.so.2 (0x00007adeca020000)
+	liblttng-ust.so.1 => /lib/x86_64-linux-gnu/liblttng-ust.so.1 (0x00007adec9f9d000)
+	librclcpp_action.so => /opt/ros/jazzy/lib/librclcpp_action.so (0x00007adec9f62000)
+	libstatistics_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libstatistics_msgs__rosidl_generator_c.so (0x00007adec9f59000)
+	libtf2_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libtf2_msgs__rosidl_generator_c.so (0x00007adec9f30000)
+	libaction_msgs__rosidl_typesupport_cpp.so => /opt/ros/jazzy/lib/libaction_msgs__rosidl_typesupport_cpp.so (0x00007adec9f29000)
+	librcl_interfaces__rosidl_generator_c.so => /opt/ros/jazzy/lib/librcl_interfaces__rosidl_generator_c.so (0x00007adec9edb000)
+	libgeographic_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libgeographic_msgs__rosidl_generator_c.so (0x00007adec9e95000)
+	libservice_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libservice_msgs__rosidl_generator_c.so (0x00007adec9e90000)
+	libgeometry_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libgeometry_msgs__rosidl_generator_c.so (0x00007adec9e4f000)
+	libstd_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libstd_msgs__rosidl_generator_c.so (0x00007adec9e1e000)
+	libbuiltin_interfaces__rosidl_generator_c.so => /opt/ros/jazzy/lib/libbuiltin_interfaces__rosidl_generator_c.so (0x00007adec9e17000)
+	libdiagnostic_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libdiagnostic_msgs__rosidl_generator_c.so (0x00007adec9e02000)
+	librosgraph_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/librosgraph_msgs__rosidl_generator_c.so (0x00007adec9dea000)
+	librosidl_typesupport_c.so => /opt/ros/jazzy/lib/librosidl_typesupport_c.so (0x00007adec9de2000)
+	libspdlog.so.1.12 => /lib/x86_64-linux-gnu/libspdlog.so.1.12 (0x00007adec9d5b000)
+	libnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x00007adec9d4d000)
+	liblttng-ust-common.so.1 => /lib/x86_64-linux-gnu/liblttng-ust-common.so.1 (0x00007adec9d40000)
+	liblttng-ust-tracepoint.so.1 => /lib/x86_64-linux-gnu/liblttng-ust-tracepoint.so.1 (0x00007adec9d23000)
+	librcl_action.so => /opt/ros/jazzy/lib/librcl_action.so (0x00007adec9d0e000)
+	libunique_identifier_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libunique_identifier_msgs__rosidl_generator_c.so (0x00007adec9d09000)
+	libaction_msgs__rosidl_generator_c.so => /opt/ros/jazzy/lib/libaction_msgs__rosidl_generator_c.so (0x00007adec9cf9000)
+	libfmt.so.9 => /lib/x86_64-linux-gnu/libfmt.so.9 (0x00007adec9cd8000)
++ grep -Eq 'not found|undefined symbol' /tmp/r70-elf-links.txt
++ set +x
++ prefix=/rrm-m04a/install/interface_bringup
+++ ros2 pkg prefix interface_bringup
++ test /rrm-m04a/install/interface_bringup = /rrm-m04a/install/interface_bringup
++ test -x /rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py
++ cmp /rrm-m04a-source/scripts/wait_for_mavros.py /rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py
++ cmp /rrm-m04a-source/launch/interface.launch.py /rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py
++ sha256sum /rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py /rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py /root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml
+bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6  /rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py
+d981e3e6f917c5be7a578081feca3f3da4a4e697ed3162ec262a7b815520f5fc  /rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml
++ test f00_m04b = f00_m04b
++ timeout 20s ros2 launch desktop_bringup robot.launch.xml --show-args
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'sim':
+        Use simulation time and sim defaults
+        (default: 'true')
+
+    'urdf_file':
+        Robot description URDF filename (robot_descriptions package)
+        (default: EnvVar('URDF_FILE'))
+
+    'debug_rviz':
+        Also start RViz with the desktop_bringup robot config
+        (default: EnvVar('DEBUG_RVIZ'))
+
+    'stack_dir':
+        no description given
+        (default: EnvVar('AIRSTACK_STACK_DIR'))
+
+    'stack_entry':
+        no description given
+        (default: EnvVar('AIRSTACK_STACK_ENTRY'))
+
+    'robot_name':
+        Name of the robot
+        (default: 'robot_1')
+
+    'robot_description':
+        The robot description in URDF form. If empty, will use the default URDF file.
+        (default: '')
+
+    'urdf_file_path':
+        Path to the URDF/xacro file. Bare filename → robot_descriptions/iris/urdf/.
+        (default: 'iris_with_sensors.pegasus.robot.urdf')
+
+    'publish_frequency':
+        The maximum frequency at which non-static transforms will be published to /tf
+        (default: '20.0')
+
+    'ignore_timestamp':
+        Whether to accept all joint states no matter what the timestamp
+        (default: 'false')
+
+    'frame_prefix':
+        An arbitrary prefix to add to the published tf2 frames
+        (default: '')
+
+    'use_sim_time':
+        Enable simulation time for proper TF synchronization
+        (default: 'true')
++ timeout 20s ros2 launch /root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml --show-args
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'interface_defer_until_mavros_ready':
+        Opt-in dependency barrier before native interface construction
+        (default: 'false')
+
+    'interface_startup_dependency_timeout_s':
+        Required explicit total wait budget when deferral is enabled
+        (default: '')
+
+    'interface_odometry_in_topic':
+        Input odometry topic remapped into the odometry_conversion node
+        (default: '/robot_1/interface/mavros/local_position/odom')
+
+    'lidar_point_cloud_filter_config':
+        Node parameter YAML (loaded with allow_substs); topic args below override its topic entries
+        (default: FindPackageShare(pkg='lidar_point_cloud_filter') + '/config/lidar_point_cloud_filter.yaml')
+
+    'lidar_point_cloud_filter_input_topic':
+        Input raw LiDAR point cloud (sensor_msgs/PointCloud2)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/sensors/ouster/point_cloud_raw')
+
+    'lidar_point_cloud_filter_output_topic':
+        Output near-range-filtered point cloud (sensor_msgs/PointCloud2)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/sensors/ouster/point_cloud')
+
+    'stereo_image_proc_namespace':
+        Namespace to run in; 'perception' so outputs land on the canonical /$ROBOT_NAME/perception/stereo_image_proc/* topics
+        (default: 'perception')
+
+    'stereo_image_proc_left_image_topic':
+        Input left rectified image (sensor_msgs/Image); also used as the point-cloud node's color image
+        (default: '/' + EnvVar('ROBOT_NAME') + '/sensors/front_stereo/left/image_rect')
+
+    'stereo_image_proc_left_camera_info_topic':
+        Input left camera info (sensor_msgs/CameraInfo)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/sensors/front_stereo/left/camera_info')
+
+    'stereo_image_proc_right_image_topic':
+        Input right rectified image (sensor_msgs/Image)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/sensors/front_stereo/right/image_rect')
+
+    'stereo_image_proc_right_camera_info_topic':
+        Input right camera info (sensor_msgs/CameraInfo)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/sensors/front_stereo/right/camera_info')
+
+    'stereo_image_proc_disparity_topic':
+        Output disparity image (stereo_msgs/DisparityImage); also the point-cloud node's disparity input
+        (default: '/' + EnvVar('ROBOT_NAME') + '/perception/stereo_image_proc/disparity')
+
+    'stereo_image_proc_point_cloud_topic':
+        Output stereo point cloud (sensor_msgs/PointCloud2)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/perception/stereo_image_proc/point_cloud')
+
+    'takeoff_landing_config':
+        Node parameter YAML (loaded with allow_substs)
+        (default: FindPackageShare(pkg='takeoff_landing_planner') + '/config/takeoff_landing_planner.yaml')
+
+    'takeoff_landing_odometry_topic':
+        Input robot odometry (nav_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/odometry_conversion/odometry')
+
+    'takeoff_landing_trajectory_override_topic':
+        Output takeoff/land trajectory override (airstack_msgs/TrajectoryXYZVYaw)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/trajectory_override')
+
+    'takeoff_landing_set_trajectory_mode_topic':
+        Output trajectory-controller mode command
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/set_trajectory_mode')
+
+    'takeoff_landing_tracking_point_topic':
+        Input trajectory-controller tracking point (airstack_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/tracking_point')
+
+    'takeoff_landing_is_armed_topic':
+        Input arming state from the robot interface (std_msgs/Bool)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/interface/is_armed')
+
+    'takeoff_landing_has_control_topic':
+        Input offboard-control state from the robot interface (std_msgs/Bool)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/interface/has_control')
+
+    'takeoff_landing_state_estimate_timed_out_topic':
+        Input state-estimate timeout flag from the safety monitor (std_msgs/Bool)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/behavior/drone_safety_monitor/state_estimate_timed_out')
+
+    'takeoff_landing_extended_state_topic':
+        Input MAVROS extended state (mavros_msgs/ExtendedState)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/interface/mavros/extended_state')
+
+    'takeoff_landing_robot_command_topic':
+        Output robot command (arm/disarm etc.) to the robot interface
+        (default: '/' + EnvVar('ROBOT_NAME') + '/interface/robot_command')
+
+    'takeoff_landing_takeoff_task_action':
+        Takeoff task action server name (task_msgs)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/tasks/takeoff')
+
+    'takeoff_landing_land_task_action':
+        Land task action server name (task_msgs)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/tasks/land')
+
+    'fixed_trajectory_odometry_topic':
+        Input robot odometry (nav_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/odometry_conversion/odometry')
+
+    'fixed_trajectory_trajectory_override_topic':
+        Output fixed trajectory override (airstack_msgs/TrajectoryXYZVYaw)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/trajectory_override')
+
+    'fixed_trajectory_set_trajectory_mode_topic':
+        Output trajectory-controller mode command
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/set_trajectory_mode')
+
+    'fixed_trajectory_completion_percentage_topic':
+        Input trajectory completion percentage (std_msgs/Float32)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/trajectory_completion_percentage')
+
+    'fixed_trajectory_task_action':
+        Fixed-trajectory task action server name (task_msgs)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/tasks/fixed_trajectory')
+
+    'droan_gl_config':
+        Node parameter YAML (loaded with allow_substs)
+        (default: FindPackageShare(pkg='droan_gl') + '/config/droan_gl.yaml')
+
+    'droan_gl_disparity_topic':
+        Input disparity image (stereo_msgs/DisparityImage)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/perception/stereo_image_proc/disparity')
+
+    'droan_gl_camera_info_topic':
+        Input camera info for the disparity camera (sensor_msgs/CameraInfo); right camera because the baseline is encoded in the right projection matrix
+        (default: '/' + EnvVar('ROBOT_NAME') + '/sensors/front_stereo/right/camera_info')
+
+    'droan_gl_global_plan_topic':
+        Input global waypoint path (nav_msgs/Path)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/global_plan')
+
+    'droan_gl_look_ahead_topic':
+        Input trajectory-controller look-ahead point (airstack_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/look_ahead')
+
+    'droan_gl_tracking_point_topic':
+        Input trajectory-controller tracking point (airstack_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/tracking_point')
+
+    'droan_gl_robot_odometry_topic':
+        Physical map-frame robot odometry for NavigateTask completion (nav_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/odometry_conversion/odometry')
+
+    'droan_gl_set_trajectory_mode_topic':
+        Output trajectory-controller mode command
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/set_trajectory_mode')
+
+    'droan_gl_trajectory_segment_topic':
+        Output planned trajectory segment (airstack_msgs/TrajectoryXYZVYaw)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/trajectory_segment_to_add')
+
+    'droan_gl_navigate_task_action':
+        Navigate task action server name (task_msgs)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/tasks/navigate')
+
+    'trajectory_controller_config':
+        Node parameter YAML (loaded with allow_substs)
+        (default: FindPackageShare(pkg='trajectory_controller') + '/config/trajectory_controller.yaml')
+
+    'trajectory_controller_odometry_topic':
+        Input robot odometry (nav_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/odometry_conversion/odometry')
+
+    'pid_controller_config':
+        Node parameter YAML with the PID gains (loaded with allow_substs)
+        (default: FindPackageShare(pkg='pid_controller') + '/config/pid_controller.yaml')
+
+    'pid_controller_odometry_topic':
+        Input robot odometry (nav_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/odometry_conversion/odometry')
+
+    'pid_controller_tracking_point_topic':
+        Input trajectory-controller tracking point setpoint (airstack_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/tracking_point')
+
+    'pid_controller_command_topic':
+        Output attitude/thrust command to the robot interface (mav_msgs/RollPitchYawrateThrust)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/interface/cmd_roll_pitch_yawrate_thrust')
+
+    'pid_controller_is_armed_topic':
+        Input fresh armed state (std_msgs/Bool)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/interface/is_armed')
+
+    'pid_controller_has_control_topic':
+        Input fresh interface command authority (std_msgs/Bool)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/interface/has_control')
+
+    'config':
+        no description given
+        (default: '/root/AirStack/robot/ros_ws/install/vdb_mapping_ros2/share/vdb_mapping_ros2/config/vdb_params.yaml')
+
+    'random_walk_config':
+        Node parameter YAML (loaded with allow_substs)
+        (default: FindPackageShare(pkg='random_walk_planner') + '/config/random_walk_config.yaml')
+
+    'random_walk_vdb_map_topic':
+        Input global world-model visualization used for collision checking (visualization_msgs/Marker, from vdb_mapping)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/vdb_mapping/vdb_map_visualization')
+
+    'random_walk_odometry_topic':
+        Input robot odometry (nav_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/odometry_conversion/odometry')
+
+    'random_walk_global_plan_topic':
+        Output global waypoint path (nav_msgs/Path)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/global_plan')
+
+    'random_walk_global_plan_toggle_topic':
+        Input toggle enabling/disabling plan publication (from the behavior layer)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/behavior/global_plan_toggle')
+
+    'random_walk_exploration_task_topic':
+        Exploration task action name (canonical tasks/* group)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/tasks/exploration')
+
+    'random_walk_navigate_task_topic':
+        Navigate task action name (canonical tasks/* group)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/tasks/navigate')
+
+    'drone_safety_monitor_namespace':
+        Namespace to run in; 'behavior' gives the canonical node path /$ROBOT_NAME/behavior/drone_safety_monitor/drone_safety_monitor
+        (default: 'behavior')
+
+    'drone_safety_monitor_state_estimate_topic':
+        Input state estimate watched for staleness (nav_msgs/Odometry)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/odometry_conversion/odometry')
+
+    'drone_safety_monitor_set_trajectory_mode_topic':
+        Output trajectory-mode command to the trajectory controller (pause/resume/rewind on safety events)
+        (default: '/' + EnvVar('ROBOT_NAME') + '/trajectory_controller/set_trajectory_mode')
+
+    'record_bag':
+        Record a bag of the configured topic set (true/false)
+        (default: EnvVar('RECORD_BAGS'))
+
+    'log_config':
+        Which topic set to record: a filename in logging_bringup/config
+        (default: EnvVar('LOG_CONFIG'))
+
+    'dds_router_config_file':
+        Absolute path to the DDS Router YAML config file. Supports $(find-pkg-share PKG), $(env ENV_VAR), $(var key) substitution syntax and an "extends:" key for config inheritance. Required (default is empty only so the deprecated alias can fill in).
+        (default: '')
+
+    'dds_router_args':
+        Space-separated key:=value pairs used to resolve $(var key) substitutions in the config file, e.g. "gcs_domain:=0 foo:=bar".
+        (default: '')
+
+    'config_file':
+        DEPRECATED alias for dds_router_config_file.
+        (default: '')
+
+    'args':
+        DEPRECATED alias for dds_router_args.
+        (default: '')
+
+    'gossip_domain':
+        ROS_DOMAIN_ID of the shared gossip DDS domain bridged for /gossip/peers
+        (default: '99')
+
+    'publish_rate':
+        DEPRECATED alias for gossip_publish_rate
+        (default: '1.0')
+
+    'gossip_publish_rate':
+        PeerProfile publish rate in Hz
+        (default: LaunchConfig('publish_rate'))
++ for case in delayed missing_service
++ timeout 15s python3 -B /fixture/RRM/scripts/m04a_ros_fixtures.py delayed
+[WARN] [1796505204.318970357] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1796505204.318991068] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-05-21-13-24-378021-7c40c27ac0ec-150
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [wait_for_mavros.py-1]: process started with pid [212]
+[wait_for_mavros.py-1] [WARN] [1796505204.683190679] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[wait_for_mavros.py-1] [WARN] [1796505204.683209568] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[wait_for_mavros.py-1] {"startup_dependency_gate": "DEPENDENCIES_READY", "elapsed_monotonic_ns": 1057907389}
+[INFO] [wait_for_mavros.py-1]: process has finished cleanly [pid 212]
+[INFO] [python3-2]: process started with pid [273]
+[INFO] [python3-2]: process has finished cleanly [pid 273]
+{"case": "delayed", "synthetic_budget_s": 3.0, "elapsed_s": 1.7278784699738026, "launch_exit": 0, "gate_exits": [0], "sentinel_starts": 1, "counters": {"service_calls": 0, "state_sent": 10, "ground_sent": 10}, "fixture_errors": [], "thread_joined": true, "native_process": "symbolic ExecuteProcess only"}
++ for case in delayed missing_service
++ timeout 15s python3 -B /fixture/RRM/scripts/m04a_ros_fixtures.py missing_service
+[WARN] [1796505206.439107274] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1796505206.439127955] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-05-21-13-26-467264-7c40c27ac0ec-275
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [wait_for_mavros.py-1]: process started with pid [337]
+[wait_for_mavros.py-1] [WARN] [1796505206.669527774] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[wait_for_mavros.py-1] [WARN] [1796505206.669544940] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[wait_for_mavros.py-1] {"startup_dependency_gate": "DEPENDENCY_DEADLINE", "elapsed_monotonic_ns": 3006855282}
+[ERROR] [wait_for_mavros.py-1]: process has died [pid 337, exit code 2, cmd '/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py --ros-args -r __ns:=/robot_1/interface --params-file /tmp/launch_params_43t8mtpz'].
+[ERROR] [launch.user]: MAVROS startup dependency gate failed; native interface withheld; no automatic retry
+{"case": "missing_service", "synthetic_budget_s": 3.0, "elapsed_s": 3.427394398022443, "launch_exit": 0, "gate_exits": [2], "sentinel_starts": 0, "counters": {"service_calls": 0, "state_sent": 156, "ground_sent": 156}, "fixture_errors": [], "thread_joined": true, "native_process": "symbolic ExecuteProcess only"}
+
+R70 compatibility container exit status: 0

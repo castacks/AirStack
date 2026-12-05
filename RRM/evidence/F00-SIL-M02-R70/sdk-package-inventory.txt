@@ -1,0 +1,1966 @@
+adduser	3.137ubuntu1
+adwaita-icon-theme	46.0-1
+apt	2.8.3
+at-spi2-common	2.52.0-1build1
+autoconf	2.71-3
+automake	1:1.16.5-1.3ubuntu1
+autotools-dev	20220109.1
+base-files	13ubuntu10.3
+base-passwd	3.6.3build1
+bash	5.2.21-2ubuntu4
+bind9-host	1:9.18.39-0ubuntu0.24.04.9
+bind9-libs:amd64	1:9.18.39-0ubuntu0.24.04.9
+binutils	2.42-4ubuntu2.11
+binutils-common:amd64	2.42-4ubuntu2.11
+binutils-x86-64-linux-gnu	2.42-4ubuntu2.11
+blt	2.5.3+dfsg-7build1
+brz	3.3.5-6build2
+bsdutils	1:2.39.3-9ubuntu6.7
+build-essential	12.10ubuntu1
+bzip2	1.0.8-5.1ubuntu0.1
+bzr	2.7.0+bzr6622+brz
+ca-certificates	20261130ubuntu0.24.04.1
+ca-certificates-java	20240118ubuntu0.24.04.2
+catch2	3.4.0-1build1
+cmake	3.28.3-1build7
+cmake-data	3.28.3-1build7
+coreutils	9.4-3ubuntu6.1
+cpp	4:13.2.0-7ubuntu1
+cpp-13	13.3.0-6ubuntu2~24.04.1
+cpp-13-x86-64-linux-gnu	13.3.0-6ubuntu2~24.04.1
+cpp-x86-64-linux-gnu	4:13.2.0-7ubuntu1
+cppcheck	2.13.0-2ubuntu3
+cuda-compat-13-0	580.95.05-0ubuntu1
+cuda-cudart-13-0	13.0.96-1
+cuda-toolkit-13-0-config-common	13.0.96-1
+cuda-toolkit-13-config-common	13.0.96-1
+cuda-toolkit-config-common	13.0.96-1
+curl	8.5.0-2ubuntu10.16
+dash	0.5.12-6ubuntu5
+dbus	1.14.10-4ubuntu4.1
+dbus-bin	1.14.10-4ubuntu4.1
+dbus-daemon	1.14.10-4ubuntu4.1
+dbus-session-bus-common	1.14.10-4ubuntu4.1
+dbus-system-bus-common	1.14.10-4ubuntu4.1
+dbus-user-session	1.14.10-4ubuntu4.1
+dconf-gsettings-backend:amd64	0.40.0-4ubuntu0.1
+dconf-service	0.40.0-4ubuntu0.1
+debconf	1.5.86ubuntu1
+debianutils	5.17build1
+default-jdk	2:1.21-75+exp1
+default-jdk-headless	2:1.21-75+exp1
+default-jre	2:1.21-75+exp1
+default-jre-headless	2:1.21-75+exp1
+default-libmysqlclient-dev:amd64	1.1.0build1
+diffutils	1:3.10-1build1
+dirmngr	2.4.4-2ubuntu17.6
+distro-info-data	2026.10.12-0ubuntu0.24.04.1
+docutils-common	0.20.1+dfsg-3
+dpkg	1.22.6ubuntu6.6
+dpkg-dev	1.22.6ubuntu6.6
+e2fsprogs	1.47.0-2.4~exp1ubuntu4.1
+emacs	1:29.3+1-1ubuntu2
+emacs-bin-common	1:29.3+1-1ubuntu2
+emacs-common	1:29.3+1-1ubuntu2
+emacs-el	1:29.3+1-1ubuntu2
+emacs-gtk	1:29.3+1-1ubuntu2
+emacsen-common	3.0.5
+findutils	4.9.0-5build1
+fontconfig	2.15.0-1.1ubuntu2
+fontconfig-config	2.15.0-1.1ubuntu2
+fonts-dejavu-core	2.37-8
+fonts-dejavu-mono	2.37-8
+fonts-lyx	2.4.0~RC3-1build4
+fonts-noto-color-emoji	2.047-0ubuntu0.24.04.1
+foxglove-studio	3.7.0
+g++	4:13.2.0-7ubuntu1
+g++-13	13.3.0-6ubuntu2~24.04.1
+g++-13-x86-64-linux-gnu	13.3.0-6ubuntu2~24.04.1
+g++-x86-64-linux-gnu	4:13.2.0-7ubuntu1
+gcc	4:13.2.0-7ubuntu1
+gcc-13	13.3.0-6ubuntu2~24.04.1
+gcc-13-base:amd64	13.3.0-6ubuntu2~24.04.1
+gcc-13-x86-64-linux-gnu	13.3.0-6ubuntu2~24.04.1
+gcc-14-base:amd64	14.2.0-4ubuntu2~24.04.1
+gcc-x86-64-linux-gnu	4:13.2.0-7ubuntu1
+gdal-data	3.8.4+dfsg-3ubuntu3
+gdal-plugins:amd64	3.8.4+dfsg-3ubuntu3
+geographiclib-tools	2.3-1build1
+gfortran-13	13.3.0-6ubuntu2~24.04.1
+gfortran-13-x86-64-linux-gnu	13.3.0-6ubuntu2~24.04.1
+gir1.2-girepository-2.0:amd64	1.80.1-1
+gir1.2-glib-2.0:amd64	2.80.0-6ubuntu3.10
+gir1.2-ibus-1.0:amd64	1.5.29-2
+gir1.2-packagekitglib-1.0	1.2.8-2ubuntu1.5
+git	1:2.43.0-1ubuntu7.5
+git-man	1:2.43.0-1ubuntu7.5
+gnupg	2.4.4-2ubuntu17.6
+gnupg-utils	2.4.4-2ubuntu17.6
+gnupg2	2.4.4-2ubuntu17.6
+google-mock:amd64	1.14.0-1
+googletest	1.14.0-1
+gpg	2.4.4-2ubuntu17.6
+gpg-agent	2.4.4-2ubuntu17.6
+gpgconf	2.4.4-2ubuntu17.6
+gpgsm	2.4.4-2ubuntu17.6
+gpgv	2.4.4-2ubuntu17.6
+graphviz	2.42.2-9ubuntu0.1
+grep	3.11-4build1
+gtk-update-icon-cache	3.24.41-4ubuntu1.3
+gzip	1.12-1ubuntu3.1
+hdf5-helpers	1.10.10+repack-3.1ubuntu4
+hicolor-icon-theme	0.17-2
+hostname	3.23+nmu2ubuntu2
+htop	3.3.0-4build1
+humanity-icon-theme	0.6.16
+ibverbs-providers:amd64	50.0-2ubuntu0.2
+icu-devtools	74.2-1ubuntu3.2
+init-system-helpers	1.66ubuntu1
+install-info	7.1-3build2
+iputils-ping	3:20240117-1ubuntu0.1
+iso-codes	4.16.0-1
+java-common	0.75+exp1
+jq	1.7.1-3ubuntu0.24.04.3
+keyboxd	2.4.4-2ubuntu17.6
+less	590-2ubuntu2.1
+libacl1:amd64	2.3.2-1build1.1
+libaec-dev:amd64	1.1.2-1build1
+libaec0:amd64	1.1.2-1build1
+libamd-comgr2:amd64	6.0+git20231212.4510c28+dfsg-3build2
+libamdhip64-5	5.7.1-3
+libann0	1.1.2+doc-9build1
+libaom-dev:amd64	3.8.2-2ubuntu0.2
+libaom3:amd64	3.8.2-2ubuntu0.2
+libapparmor1:amd64	4.0.1really4.0.1-0ubuntu0.24.04.9
+libappstream5:amd64	1.0.2-1build6
+libapr1t64:amd64	1.7.2-3.1ubuntu0.1
+libaprutil1t64:amd64	1.6.3-1.1ubuntu7.1
+libapt-pkg6.0t64:amd64	2.8.3
+libarchive13t64:amd64	3.7.2-2ubuntu0.9
+libargon2-1:amd64	0~20190702+dfsg-4build1
+libarmadillo-dev	1:12.6.7+dfsg-1build2
+libarmadillo12	1:12.6.7+dfsg-1build2
+libarpack2-dev:amd64	3.9.1-1.1build2
+libarpack2t64:amd64	3.9.1-1.1build2
+libasan8:amd64	14.2.0-4ubuntu2~24.04.1
+libasio-dev	1:1.28.1-0.2
+libasound2-data	1.2.11-1ubuntu0.6
+libasound2-dev:amd64	1.2.11-1ubuntu0.6
+libasound2t64:amd64	1.2.11-1ubuntu0.6
+libassimp-dev:amd64	5.3.1+ds-2build1
+libassimp5:amd64	5.3.1+ds-2build1
+libassuan0:amd64	2.5.6-1build1
+libasyncns0:amd64	0.8-6build4
+libatk-bridge2.0-0t64:amd64	2.52.0-1build1
+libatk1.0-0t64:amd64	2.52.0-1build1
+libatomic1:amd64	14.2.0-4ubuntu2~24.04.1
+libatspi2.0-0t64:amd64	2.52.0-1build1
+libattr1:amd64	1:2.5.2-1build1.1
+libaudit-common	1:3.1.2-2.1build1.1
+libaudit1:amd64	1:3.1.2-2.1build1.1
+libavahi-client3:amd64	0.8-13ubuntu6.2
+libavahi-common-data:amd64	0.8-13ubuntu6.2
+libavahi-common3:amd64	0.8-13ubuntu6.2
+libavcodec-dev:amd64	7:6.1.1-3ubuntu5
+libavcodec60:amd64	7:6.1.1-3ubuntu5
+libavformat-dev:amd64	7:6.1.1-3ubuntu5
+libavformat60:amd64	7:6.1.1-3ubuntu5
+libavutil-dev:amd64	7:6.1.1-3ubuntu5
+libavutil58:amd64	7:6.1.1-3ubuntu5
+libbinutils:amd64	2.42-4ubuntu2.11
+libblas-dev:amd64	3.12.0-3build1.1
+libblas3:amd64	3.12.0-3build1.1
+libblkid-dev:amd64	2.39.3-9ubuntu6.7
+libblkid1:amd64	2.39.3-9ubuntu6.7
+libblosc-dev:amd64	1.21.5+ds-1build1
+libblosc1:amd64	1.21.5+ds-1build1
+libbluray2:amd64	1:1.3.4-1build1
+libboost-all-dev	1.83.0.1ubuntu2
+libboost-atomic-dev:amd64	1.83.0.1ubuntu2
+libboost-atomic1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-atomic1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-chrono-dev:amd64	1.83.0.1ubuntu2
+libboost-chrono1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-chrono1.83.0t64:amd64	1.83.0-2.1ubuntu3.3
+libboost-container-dev:amd64	1.83.0.1ubuntu2
+libboost-container1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-container1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-context-dev:amd64	1.83.0.1ubuntu2
+libboost-context1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-context1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-coroutine-dev:amd64	1.83.0.1ubuntu2
+libboost-coroutine1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-coroutine1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-date-time-dev:amd64	1.83.0.1ubuntu2
+libboost-date-time1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-date-time1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-dev:amd64	1.83.0.1ubuntu2
+libboost-exception-dev:amd64	1.83.0.1ubuntu2
+libboost-exception1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-fiber-dev:amd64	1.83.0.1ubuntu2
+libboost-fiber1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-fiber1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-filesystem-dev:amd64	1.83.0.1ubuntu2
+libboost-filesystem1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-filesystem1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-graph-dev:amd64	1.83.0.1ubuntu2
+libboost-graph-parallel-dev	1.83.0.1ubuntu2
+libboost-graph-parallel1.83-dev	1.83.0-2.1ubuntu3.3
+libboost-graph-parallel1.83.0	1.83.0-2.1ubuntu3.3
+libboost-graph1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-graph1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-iostreams-dev:amd64	1.83.0.1ubuntu2
+libboost-iostreams1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-iostreams1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-json-dev:amd64	1.83.0.1ubuntu2
+libboost-json1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-json1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-locale-dev:amd64	1.83.0.1ubuntu2
+libboost-locale1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-locale1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-log-dev	1.83.0.1ubuntu2
+libboost-log1.83-dev	1.83.0-2.1ubuntu3.3
+libboost-log1.83.0	1.83.0-2.1ubuntu3.3
+libboost-math-dev:amd64	1.83.0.1ubuntu2
+libboost-math1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-math1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-mpi-dev	1.83.0.1ubuntu2
+libboost-mpi-python-dev	1.83.0.1ubuntu2
+libboost-mpi-python1.83-dev	1.83.0-2.1ubuntu3.3
+libboost-mpi-python1.83.0	1.83.0-2.1ubuntu3.3
+libboost-mpi1.83-dev	1.83.0-2.1ubuntu3.3
+libboost-mpi1.83.0	1.83.0-2.1ubuntu3.3
+libboost-nowide-dev	1.83.0.1ubuntu2
+libboost-nowide1.83-dev	1.83.0-2.1ubuntu3.3
+libboost-nowide1.83.0	1.83.0-2.1ubuntu3.3
+libboost-numpy-dev	1.83.0.1ubuntu2
+libboost-numpy1.83-dev	1.83.0-2.1ubuntu3.3
+libboost-numpy1.83.0	1.83.0-2.1ubuntu3.3
+libboost-program-options-dev:amd64	1.83.0.1ubuntu2
+libboost-program-options1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-program-options1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-python-dev	1.83.0.1ubuntu2
+libboost-python1.83-dev	1.83.0-2.1ubuntu3.3
+libboost-python1.83.0	1.83.0-2.1ubuntu3.3
+libboost-random-dev:amd64	1.83.0.1ubuntu2
+libboost-random1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-random1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-regex-dev:amd64	1.83.0.1ubuntu2
+libboost-regex1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-regex1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-serialization-dev:amd64	1.83.0.1ubuntu2
+libboost-serialization1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-serialization1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-stacktrace-dev:amd64	1.83.0.1ubuntu2
+libboost-stacktrace1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-stacktrace1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-system-dev:amd64	1.83.0.1ubuntu2
+libboost-system1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-system1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-test-dev:amd64	1.83.0.1ubuntu2
+libboost-test1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-test1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-thread-dev:amd64	1.83.0.1ubuntu2
+libboost-thread1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-thread1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-timer-dev:amd64	1.83.0.1ubuntu2
+libboost-timer1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-timer1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-tools-dev	1.83.0.1ubuntu2
+libboost-type-erasure-dev:amd64	1.83.0.1ubuntu2
+libboost-type-erasure1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-type-erasure1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-url-dev:amd64	1.83.0.1ubuntu2
+libboost-url1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-url1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost-wave-dev:amd64	1.83.0.1ubuntu2
+libboost-wave1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost-wave1.83.0:amd64	1.83.0-2.1ubuntu3.3
+libboost1.83-dev:amd64	1.83.0-2.1ubuntu3.3
+libboost1.83-tools-dev	1.83.0-2.1ubuntu3.3
+libbrotli-dev:amd64	1.1.0-2ubuntu0.1
+libbrotli1:amd64	1.1.0-2ubuntu0.1
+libbsd0:amd64	0.12.1-1build1.1
+libbullet-dev:amd64	3.24+dfsg-2.1build1
+libbullet3.24t64:amd64	3.24+dfsg-2.1build1
+libbz2-1.0:amd64	1.0.8-5.1ubuntu0.1
+libbz2-dev:amd64	1.0.8-5.1ubuntu0.1
+libc-bin	2.39-0ubuntu8.12
+libc-dev-bin	2.39-0ubuntu8.12
+libc6:amd64	2.39-0ubuntu8.12
+libc6-dev:amd64	2.39-0ubuntu8.12
+libcairo-gobject2:amd64	1.18.0-3build1
+libcairo2:amd64	1.18.0-3build1
+libcap-ng0:amd64	0.8.4-2build2
+libcap2:amd64	1:2.66-5ubuntu2.4
+libcap2-bin	1:2.66-5ubuntu2.4
+libcbor0.10:amd64	0.10.2-1.2ubuntu2
+libcc1-0:amd64	14.2.0-4ubuntu2~24.04.1
+libcdt5:amd64	2.42.2-9ubuntu0.1
+libcfitsio-dev:amd64	4.3.1-1.1build2
+libcfitsio10t64:amd64	4.3.1-1.1build2
+libcgraph6:amd64	2.42.2-9ubuntu0.1
+libcharls2:amd64	2.4.2-2build2
+libchromaprint1:amd64	1.5.1-5
+libcjson1:amd64	1.7.17-1
+libclang1-15t64	1:15.0.7-14build3
+libclang1-18	1:18.1.3-1ubuntu1
+libcodec2-1.2:amd64	1.2.0-2build1
+libcolord2:amd64	1.4.7-1build2
+libcom-err2:amd64	1.47.0-2.4~exp1ubuntu4.1
+libconsole-bridge-dev:amd64	1.0.1+dfsg2-3build1
+libconsole-bridge1.0:amd64	1.0.1+dfsg2-3build1
+libcrypt-dev:amd64	1:4.4.36-4build1
+libcrypt1:amd64	1:4.4.36-4build1
+libcryptsetup12:amd64	2:2.7.0-1ubuntu4.2
+libctf-nobfd0:amd64	2.42-4ubuntu2.11
+libctf0:amd64	2.42-4ubuntu2.11
+libcups2t64:amd64	2.4.7-1.2ubuntu7.14
+libcurl3t64-gnutls:amd64	8.5.0-2ubuntu10.16
+libcurl4-openssl-dev:amd64	8.5.0-2ubuntu10.16
+libcurl4t64:amd64	8.5.0-2ubuntu10.16
+libdatrie1:amd64	0.2.13-3build1
+libdav1d-dev:amd64	1.4.1-1build1
+libdav1d7:amd64	1.4.1-1build1
+libdb5.3t64:amd64	5.3.28+dfsg2-7
+libdbus-1-3:amd64	1.14.10-4ubuntu4.1
+libdbus-1-dev:amd64	1.14.10-4ubuntu4.1
+libdc1394-25:amd64	2.2.6-4build1
+libdc1394-dev:amd64	2.2.6-4build1
+libdconf1:amd64	0.40.0-4ubuntu0.1
+libde265-0:amd64	1.0.15-1ubuntu0.2
+libde265-dev:amd64	1.0.15-1ubuntu0.2
+libdebconfclient0:amd64	0.271ubuntu3
+libdecor-0-0:amd64	0.2.2-1build2
+libdecor-0-dev:amd64	0.2.2-1build2
+libdeflate-dev:amd64	1.19-1build1.1
+libdeflate0:amd64	1.19-1build1.1
+libdevmapper1.02.1:amd64	2:1.02.185-3ubuntu3.2
+libdouble-conversion-dev:amd64	3.3.0-1build1
+libdouble-conversion3:amd64	3.3.0-1build1
+libdpkg-perl	1.22.6ubuntu6.6
+libdraco8:amd64	1.5.6+dfsg-3build1
+libdrm-amdgpu1:amd64	2.4.125-1ubuntu0.1~24.04.2
+libdrm-common	2.4.125-1ubuntu0.1~24.04.2
+libdrm-dev:amd64	2.4.125-1ubuntu0.1~24.04.2
+libdrm-intel1:amd64	2.4.125-1ubuntu0.1~24.04.2
+libdrm-nouveau2:amd64	2.4.125-1ubuntu0.1~24.04.2
+libdrm-radeon1:amd64	2.4.125-1ubuntu0.1~24.04.2
+libdrm2:amd64	2.4.125-1ubuntu0.1~24.04.2
+libduktape207:amd64	2.7.0+tests-0ubuntu3
+libdw1t64:amd64	0.190-1.1ubuntu0.2
+libedit2:amd64	3.1-20230828-1build1
+libegl-dev:amd64	1.7.0-1build1
+libegl-mesa0:amd64	25.2.8-0ubuntu0.24.04.5
+libegl1:amd64	1.7.0-1build1
+libeigen3-dev	3.4.0-4build0.1
+libelf1t64:amd64	0.190-1.1ubuntu0.2
+libepoxy0:amd64	1.5.10-1build1
+liberror-perl	0.17029-2
+libevdev2:amd64	1.13.1+dfsg-1build1
+libevent-2.1-7t64:amd64	2.1.12-stable-9ubuntu2.3
+libevent-core-2.1-7t64:amd64	2.1.12-stable-9ubuntu2.3
+libevent-dev	2.1.12-stable-9ubuntu2.3
+libevent-extra-2.1-7t64:amd64	2.1.12-stable-9ubuntu2.3
+libevent-openssl-2.1-7t64:amd64	2.1.12-stable-9ubuntu2.3
+libevent-pthreads-2.1-7t64:amd64	2.1.12-stable-9ubuntu2.3
+libexif-dev:amd64	0.6.24-1ubuntu0.24.04.1
+libexif12:amd64	0.6.24-1ubuntu0.24.04.1
+libexpat1:amd64	2.6.1-2ubuntu0.8
+libexpat1-dev:amd64	2.6.1-2ubuntu0.8
+libext2fs2t64:amd64	1.47.0-2.4~exp1ubuntu4.1
+libfabric1:amd64	1.17.0-3build2
+libfdisk1:amd64	2.39.3-9ubuntu6.7
+libffi-dev:amd64	3.4.6-1build1
+libffi8:amd64	3.4.6-1build1
+libfido2-1:amd64	1.14.0-1build3
+libflac12t64:amd64	1.4.3+ds-2.1ubuntu2
+libflann-dev:amd64	1.9.2+dfsg-2build1
+libflann1.9:amd64	1.9.2+dfsg-2build1
+libfmt-dev:amd64	9.1.0+ds1-2
+libfmt9:amd64	9.1.0+ds1-2
+libfontconfig-dev:amd64	2.15.0-1.1ubuntu2
+libfontconfig1:amd64	2.15.0-1.1ubuntu2
+libfontconfig1-dev:amd64	2.15.0-1.1ubuntu2
+libfontenc1:amd64	1:1.1.8-1build1
+libfreetype-dev:amd64	2.13.2+dfsg-1ubuntu0.2
+libfreetype6:amd64	2.13.2+dfsg-1ubuntu0.2
+libfreexl-dev:amd64	2.0.0-1build2
+libfreexl1:amd64	2.0.0-1build2
+libfribidi0:amd64	1.0.13-3build1
+libfyba-dev:amd64	4.1.1-11build1
+libfyba0t64:amd64	4.1.1-11build1
+libgbm-dev:amd64	25.2.8-0ubuntu0.24.04.5
+libgbm1:amd64	25.2.8-0ubuntu0.24.04.5
+libgcc-13-dev:amd64	13.3.0-6ubuntu2~24.04.1
+libgcc-14-dev:amd64	14.2.0-4ubuntu2~24.04.1
+libgcc-s1:amd64	14.2.0-4ubuntu2~24.04.1
+libgccjit0:amd64	14.2.0-4ubuntu2~24.04.1
+libgcrypt20:amd64	1.10.3-2build1
+libgd3:amd64	2.3.3-9ubuntu5
+libgdal-dev	3.8.4+dfsg-3ubuntu3
+libgdal34t64:amd64	3.8.4+dfsg-3ubuntu3
+libgdbm-compat4t64:amd64	1.23-5.1build1
+libgdbm6t64:amd64	1.23-5.1build1
+libgdcm-dev	3.0.22-2.1ubuntu1
+libgdcm3.0t64:amd64	3.0.22-2.1ubuntu1
+libgdk-pixbuf-2.0-0:amd64	2.42.10+dfsg-3ubuntu3.3
+libgdk-pixbuf2.0-common	2.42.10+dfsg-3ubuntu3.3
+libgeographiclib-dev	2.3-1build1
+libgeographiclib26:amd64	2.3-1build1
+libgeos-c1t64:amd64	3.12.1-3build1
+libgeos-dev	3.12.1-3build1
+libgeos3.12.1t64:amd64	3.12.1-3build1
+libgeotiff-dev:amd64	1.7.1-5build1
+libgeotiff5:amd64	1.7.1-5build1
+libgfortran-13-dev:amd64	13.3.0-6ubuntu2~24.04.1
+libgfortran5:amd64	14.2.0-4ubuntu2~24.04.1
+libgif-dev:amd64	5.2.2-1ubuntu1.2
+libgif7:amd64	5.2.2-1ubuntu1.2
+libgirepository-1.0-1:amd64	1.80.1-1
+libgirepository-2.0-0:amd64	2.80.0-6ubuntu3.10
+libgl-dev:amd64	1.7.0-1build1
+libgl1:amd64	1.7.0-1build1
+libgl1-mesa-dev:amd64	25.2.8-0ubuntu0.24.04.5
+libgl1-mesa-dri:amd64	25.2.8-0ubuntu0.24.04.5
+libgl2ps-dev	1.4.2+dfsg1-2build1
+libgl2ps1.4	1.4.2+dfsg1-2build1
+libgles-dev:amd64	1.7.0-1build1
+libgles1:amd64	1.7.0-1build1
+libgles2:amd64	1.7.0-1build1
+libglew-dev:amd64	2.2.0-4build1
+libglew2.2:amd64	2.2.0-4build1
+libglfw3:amd64	3.3.10-1build1
+libglfw3-dev:amd64	3.3.10-1build1
+libglib2.0-0t64:amd64	2.80.0-6ubuntu3.10
+libglib2.0-bin	2.80.0-6ubuntu3.10
+libglib2.0-data	2.80.0-6ubuntu3.10
+libglib2.0-dev:amd64	2.80.0-6ubuntu3.10
+libglib2.0-dev-bin	2.80.0-6ubuntu3.10
+libglm-dev	0.9.9.8+ds-7
+libglu1-mesa:amd64	9.0.2-1.1build1
+libglu1-mesa-dev:amd64	9.0.2-1.1build1
+libglvnd-core-dev:amd64	1.7.0-1build1
+libglvnd-dev:amd64	1.7.0-1build1
+libglvnd0:amd64	1.7.0-1build1
+libglx-dev:amd64	1.7.0-1build1
+libglx-mesa0:amd64	25.2.8-0ubuntu0.24.04.5
+libglx0:amd64	1.7.0-1build1
+libgme0:amd64	0.6.3-7build1
+libgmp10:amd64	2:6.3.0+dfsg-2ubuntu6.1
+libgnutls30t64:amd64	3.8.3-1.1ubuntu3.4
+libgomp1:amd64	14.2.0-4ubuntu2~24.04.1
+libgpg-error0:amd64	1.47-3build2.1
+libgphoto2-6t64:amd64	2.5.31-2.1ubuntu1.2
+libgphoto2-dev:amd64	2.5.31-2.1ubuntu1.2
+libgphoto2-port12t64:amd64	2.5.31-2.1ubuntu1.2
+libgpm2:amd64	1.20.7-11
+libgprofng0:amd64	2.42-4ubuntu2.11
+libgraphite2-3:amd64	1.3.14-2ubuntu0.24.04.1
+libgsm1:amd64	1.0.22-1build1
+libgssapi-krb5-2:amd64	1.20.1-6ubuntu2.12
+libgstreamer-plugins-base1.0-0:amd64	1.24.2-1ubuntu0.7
+libgstreamer1.0-0:amd64	1.24.2-1ubuntu0.2
+libgtest-dev:amd64	1.14.0-1
+libgtk-3-0t64:amd64	3.24.41-4ubuntu1.3
+libgtk-3-common	3.24.41-4ubuntu1.3
+libgts-0.7-5t64:amd64	0.7.6+darcs121130-5.2build1
+libgudev-1.0-0:amd64	1:238-5ubuntu1
+libgvc6	2.42.2-9ubuntu0.1
+libgvpr2:amd64	2.42.2-9ubuntu0.1
+libharfbuzz0b:amd64	8.3.0-2build2
+libhdf4-0-alt:amd64	4.2.16-4build1
+libhdf4-alt-dev	4.2.16-4build1
+libhdf5-103-1t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-cpp-103-1t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-dev	1.10.10+repack-3.1ubuntu4
+libhdf5-fortran-102t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-hl-100t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-hl-cpp-100t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-hl-fortran-100t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-mpi-dev	1.10.10+repack-3.1ubuntu4
+libhdf5-openmpi-103-1t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-openmpi-cpp-103-1t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-openmpi-dev	1.10.10+repack-3.1ubuntu4
+libhdf5-openmpi-fortran-102t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-openmpi-hl-100t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-openmpi-hl-cpp-100t64:amd64	1.10.10+repack-3.1ubuntu4
+libhdf5-openmpi-hl-fortran-100t64:amd64	1.10.10+repack-3.1ubuntu4
+libheif-dev:amd64	1.17.6-1ubuntu4.10
+libheif-plugin-aomdec:amd64	1.17.6-1ubuntu4.10
+libheif1:amd64	1.17.6-1ubuntu4.10
+libhogweed6t64:amd64	3.9.1-2.2build1.1
+libhsa-runtime64-1	5.7.1-2build1
+libhsakmt1:amd64	5.7.0-1build1
+libhwasan0:amd64	14.2.0-4ubuntu2~24.04.1
+libhwloc-dev:amd64	2.10.0-1build1
+libhwloc-plugins:amd64	2.10.0-1build1
+libhwloc15:amd64	2.10.0-1build1
+libhwy1t64:amd64	1.0.7-8.1build1
+libhyphen0:amd64	2.8.8-7build3
+libibus-1.0-5:amd64	1.5.29-2
+libibus-1.0-dev:amd64	1.5.29-2
+libibverbs-dev:amd64	50.0-2ubuntu0.2
+libibverbs1:amd64	50.0-2ubuntu0.2
+libice-dev:amd64	2:1.0.10-1build3
+libice6:amd64	2:1.0.10-1build3
+libicu-dev:amd64	74.2-1ubuntu3.2
+libicu74:amd64	74.2-1ubuntu3.2
+libidn2-0:amd64	2.3.7-2build1.1
+libimagequant0:amd64	2.18.0-1build1
+libimath-3-1-29t64:amd64	3.1.9-3.1ubuntu2
+libimath-dev:amd64	3.1.9-3.1ubuntu2
+libinput-bin	1.25.0-1ubuntu3.7
+libinput10:amd64	1.25.0-1ubuntu3.7
+libisl23:amd64	0.26-3build1.1
+libitm1:amd64	14.2.0-4ubuntu2~24.04.1
+libjansson4:amd64	2.14-2build2
+libjbig-dev:amd64	2.1-6.1ubuntu2
+libjbig0:amd64	2.1-6.1ubuntu2
+libjpeg-dev:amd64	8c-2ubuntu11
+libjpeg-turbo8:amd64	2.1.5-2ubuntu2
+libjpeg-turbo8-dev:amd64	2.1.5-2ubuntu2
+libjpeg8:amd64	8c-2ubuntu11
+libjpeg8-dev:amd64	8c-2ubuntu11
+libjq1:amd64	1.7.1-3ubuntu0.24.04.3
+libjs-jquery	3.6.1+dfsg+~3.5.14-1
+libjs-jquery-ui	1.13.2+dfsg-1
+libjs-sphinxdoc	7.2.6-6
+libjs-underscore	1.13.4~dfsg+~1.11.4-3
+libjson-c-dev:amd64	0.17-1build1
+libjson-c5:amd64	0.17-1build1
+libjsoncpp-dev:amd64	1.9.5-6build1
+libjsoncpp25:amd64	1.9.5-6build1
+libjxl0.7:amd64	0.7.0-10.2ubuntu6.1
+libk5crypto3:amd64	1.20.1-6ubuntu2.12
+libkeyutils1:amd64	1.6.3-3build1
+libkml-dev:amd64	1.3.0-12build1
+libkmlbase1t64:amd64	1.3.0-12build1
+libkmlconvenience1t64:amd64	1.3.0-12build1
+libkmldom1t64:amd64	1.3.0-12build1
+libkmlengine1t64:amd64	1.3.0-12build1
+libkmlregionator1t64:amd64	1.3.0-12build1
+libkmlxsd1t64:amd64	1.3.0-12build1
+libkmod2:amd64	31+20240202-2ubuntu7.2
+libkrb5-3:amd64	1.20.1-6ubuntu2.12
+libkrb5support0:amd64	1.20.1-6ubuntu2.12
+libksba8:amd64	1.6.6-1build1
+liblab-gamut1:amd64	2.42.2-9ubuntu0.1
+liblapack-dev:amd64	3.12.0-3build1.1
+liblapack3:amd64	3.12.0-3build1.1
+liblbfgsb0:amd64	3.0+dfsg.4-1build1
+liblcms2-2:amd64	2.14-2ubuntu0.1
+libldap2:amd64	2.6.7+dfsg-1~exp1ubuntu8.2
+liblept5:amd64	1.82.0-3build4
+liblerc-dev:amd64	4.0.0+ds-4ubuntu2
+liblerc4:amd64	4.0.0+ds-4ubuntu2
+libllvm15t64:amd64	1:15.0.7-14build3
+libllvm17t64:amd64	1:17.0.6-9ubuntu1
+libllvm18:amd64	1:18.1.3-1ubuntu1
+libllvm20:amd64	1:20.1.2-0ubuntu1~24.04.3
+liblmdb0:amd64	0.9.31-1build1
+liblog4cplus-2.0.5t64:amd64	2.0.8-1.1ubuntu3
+liblsan0:amd64	14.2.0-4ubuntu2~24.04.1
+libltdl-dev:amd64	2.4.7-7build1
+libltdl7:amd64	2.4.7-7build1
+liblttng-ctl0t64:amd64	2.13.11-2.1build4
+liblttng-ust-common1t64:amd64	2.13.7-1.1ubuntu2
+liblttng-ust-ctl5t64:amd64	2.13.7-1.1ubuntu2
+liblttng-ust-dev:amd64	2.13.7-1.1ubuntu2
+liblttng-ust-python-agent1t64:amd64	2.13.7-1.1ubuntu2
+liblttng-ust1t64:amd64	2.13.7-1.1ubuntu2
+liblz4-1:amd64	1.9.4-1build1.1
+liblz4-dev:amd64	1.9.4-1build1.1
+liblzma-dev:amd64	5.6.1+really5.4.5-1ubuntu0.4
+liblzma5:amd64	5.6.1+really5.4.5-1ubuntu0.4
+libm17n-0:amd64	1.8.4-1build2
+libmaxminddb0:amd64	1.9.1-1build1
+libmbedcrypto7t64:amd64	2.28.8-1
+libmd0:amd64	1.1.0-2build1.1
+libmd4c0:amd64	0.4.8-1build1
+libminizip-dev:amd64	1:1.3.dfsg-3.1ubuntu2.3
+libminizip1t64:amd64	1:1.3.dfsg-3.1ubuntu2.3
+libmount-dev:amd64	2.39.3-9ubuntu6.7
+libmount1:amd64	2.39.3-9ubuntu6.7
+libmp3lame0:amd64	3.100-6build1
+libmpc3:amd64	1.3.1-1build1.1
+libmpfr6:amd64	4.2.1-1build1.1
+libmpg123-0t64:amd64	1.32.5-1ubuntu1.1
+libmtdev1t64:amd64	1.1.6-1.1build1
+libmunge2:amd64	0.5.15-4ubuntu0.1
+libmysqlclient-dev	8.0.46-0ubuntu0.24.04.5
+libmysqlclient21:amd64	8.0.46-0ubuntu0.24.04.5
+libncursesw6:amd64	6.4+20240113-1ubuntu2
+libnetcdf-dev	1:4.9.2-5ubuntu4
+libnetcdf19t64:amd64	1:4.9.2-5ubuntu4
+libnettle8t64:amd64	3.9.1-2.2build1.1
+libnghttp2-14:amd64	1.59.0-1ubuntu0.5
+libnl-3-200:amd64	3.7.0-0.3build1.1
+libnl-3-dev:amd64	3.7.0-0.3build1.1
+libnl-genl-3-200:amd64	3.7.0-0.3build1.1
+libnl-route-3-200:amd64	3.7.0-0.3build1.1
+libnl-route-3-dev:amd64	3.7.0-0.3build1.1
+libnorm1t64:amd64	1.5.9+dfsg-3.1build1
+libnotify4:amd64	0.8.3-1build2
+libnpth0t64:amd64	1.6-3.1build1
+libnspr4:amd64	2:4.35-1.1build1
+libnss3:amd64	2:3.98-1ubuntu0.3
+libnuma-dev:amd64	2.0.18-1ubuntu0.24.04.1
+libnuma1:amd64	2.0.18-1ubuntu0.24.04.1
+liboctomap-dev:amd64	1.9.7+dfsg-3.1build3
+liboctomap1.9t64:amd64	1.9.7+dfsg-3.1build3
+libodbc2:amd64	2.3.12-1ubuntu0.24.04.1
+libodbccr2:amd64	2.3.12-1ubuntu0.24.04.1
+libodbcinst2:amd64	2.3.12-1ubuntu0.24.04.1
+libogdi-dev	4.1.1+ds-3build1
+libogdi4.1:amd64	4.1.1+ds-3build1
+libogg-dev:amd64	1.3.5-3build1
+libogg0:amd64	1.3.5-3build1
+libonig5:amd64	6.9.9-1build1
+libopencv-calib3d-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-calib3d406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-contrib-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-contrib406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-core-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-core406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-dev	4.6.0+dfsg-13.1ubuntu1
+libopencv-dnn-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-dnn406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-features2d-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-features2d406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-flann-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-flann406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-highgui-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-highgui406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-imgcodecs-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-imgcodecs406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-imgproc-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-imgproc406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-ml-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-ml406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-objdetect-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-objdetect406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-photo-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-photo406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-shape-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-shape406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-stitching-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-stitching406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-superres-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-superres406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-video-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-video406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-videoio-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-videoio406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-videostab-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-videostab406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-viz-dev:amd64	4.6.0+dfsg-13.1ubuntu1
+libopencv-viz406t64:amd64	4.6.0+dfsg-13.1ubuntu1
+libopenexr-3-1-30:amd64	3.1.5-5.1build3
+libopenexr-dev	3.1.5-5.1build3
+libopengl-dev:amd64	1.7.0-1build1
+libopengl0:amd64	1.7.0-1build1
+libopenjp2-7:amd64	2.5.0-2ubuntu0.5
+libopenjp2-7-dev:amd64	2.5.0-2ubuntu0.5
+libopenmpi-dev:amd64	4.1.6-7ubuntu2
+libopenmpi3t64:amd64	4.1.6-7ubuntu2
+libopenmpt0t64:amd64	0.7.3-1.1build3
+libopenni-dev:amd64	1.5.4.0+dfsg-7.1build1
+libopenni0t64	1.5.4.0+dfsg-7.1build1
+libopenni2-0:amd64	2.2.0.33+dfsg-18
+libopenni2-dev:amd64	2.2.0.33+dfsg-18
+libopenvdb-dev	10.0.1-2.1build5
+libopenvdb10.0t64:amd64	10.0.1-2.1build5
+libopus0:amd64	1.4-1build1
+liborc-0.4-0t64:amd64	1:0.4.38-1ubuntu0.1
+liborocos-kdl-dev:amd64	1.5.1-4build1
+liborocos-kdl1.5:amd64	1.5.1-4build1
+libotf1:amd64	0.9.16-4build2
+libp11-kit0:amd64	0.25.3-4ubuntu2.1
+libpackagekit-glib2-18:amd64	1.2.8-2ubuntu1.5
+libpam-modules:amd64	1.5.3-5ubuntu5.5
+libpam-modules-bin	1.5.3-5ubuntu5.5
+libpam-runtime	1.5.3-5ubuntu5.5
+libpam-systemd:amd64	255.4-1ubuntu8.19
+libpam0g:amd64	1.5.3-5ubuntu5.5
+libpango-1.0-0:amd64	1.52.1+ds-1build1
+libpangocairo-1.0-0:amd64	1.52.1+ds-1build1
+libpangoft2-1.0-0:amd64	1.52.1+ds-1build1
+libpathplan4:amd64	2.42.2-9ubuntu0.1
+libpcap0.8t64:amd64	1.10.4-4.1ubuntu3.2
+libpciaccess-dev:amd64	0.17-3ubuntu0.24.04.3
+libpciaccess0:amd64	0.17-3ubuntu0.24.04.3
+libpcl-apps1.14:amd64	1.14.0+dfsg-1
+libpcl-common1.14:amd64	1.14.0+dfsg-1
+libpcl-dev	1.14.0+dfsg-1
+libpcl-features1.14:amd64	1.14.0+dfsg-1
+libpcl-filters1.14:amd64	1.14.0+dfsg-1
+libpcl-io1.14:amd64	1.14.0+dfsg-1
+libpcl-kdtree1.14:amd64	1.14.0+dfsg-1
+libpcl-keypoints1.14:amd64	1.14.0+dfsg-1
+libpcl-ml1.14:amd64	1.14.0+dfsg-1
+libpcl-octree1.14:amd64	1.14.0+dfsg-1
+libpcl-outofcore1.14:amd64	1.14.0+dfsg-1
+libpcl-people1.14:amd64	1.14.0+dfsg-1
+libpcl-recognition1.14:amd64	1.14.0+dfsg-1
+libpcl-registration1.14:amd64	1.14.0+dfsg-1
+libpcl-sample-consensus1.14:amd64	1.14.0+dfsg-1
+libpcl-search1.14:amd64	1.14.0+dfsg-1
+libpcl-segmentation1.14:amd64	1.14.0+dfsg-1
+libpcl-stereo1.14:amd64	1.14.0+dfsg-1
+libpcl-surface1.14:amd64	1.14.0+dfsg-1
+libpcl-tracking1.14:amd64	1.14.0+dfsg-1
+libpcl-visualization1.14:amd64	1.14.0+dfsg-1
+libpcre2-16-0:amd64	10.42-4ubuntu2.2
+libpcre2-32-0:amd64	10.42-4ubuntu2.2
+libpcre2-8-0:amd64	10.42-4ubuntu2.2
+libpcre2-dev:amd64	10.42-4ubuntu2.2
+libpcre2-posix3:amd64	10.42-4ubuntu2.2
+libpcsclite1:amd64	2.0.3-1build1
+libperl5.38t64:amd64	5.38.2-3.2ubuntu0.7
+libpgm-5.3-0t64:amd64	5.3.128~dfsg-2.1build1
+libpixman-1-0:amd64	0.42.2-1build1
+libpkgconf3:amd64	1.8.1-2build1
+libpmix-dev:amd64	5.0.1-4.1build1
+libpmix2t64:amd64	5.0.1-4.1build1
+libpng-dev:amd64	1.6.43-5ubuntu0.7
+libpng16-16t64:amd64	1.6.43-5ubuntu0.7
+libpolkit-agent-1-0:amd64	124-2ubuntu1.24.04.4
+libpolkit-gobject-1-0:amd64	124-2ubuntu1.24.04.4
+libpoppler-dev:amd64	24.02.0-1ubuntu9.11
+libpoppler-private-dev:amd64	24.02.0-1ubuntu9.11
+libpoppler134:amd64	24.02.0-1ubuntu9.11
+libpopt0:amd64	1.19+dfsg-1build1
+libpq-dev	16.15-0ubuntu0.24.04.1
+libpq5:amd64	16.15-0ubuntu0.24.04.1
+libproc2-0:amd64	2:4.0.4-4ubuntu3.2
+libproj-dev:amd64	9.4.0-1build2
+libproj25:amd64	9.4.0-1build2
+libprotobuf32t64:amd64	3.21.12-8.2ubuntu0.4
+libpsl5t64:amd64	0.21.2-1.1build1
+libpsm-infinipath1	3.3+20.604758e7-6.3build1
+libpsm2-2	11.2.185-2build1
+libpthread-stubs0-dev:amd64	0.4-1build3
+libpugixml-dev:amd64	1.14-0.1build1
+libpugixml1v5:amd64	1.14-0.1build1
+libpulse-dev:amd64	1:16.1+dfsg1-2ubuntu10.1
+libpulse-mainloop-glib0:amd64	1:16.1+dfsg1-2ubuntu10.1
+libpulse0:amd64	1:16.1+dfsg1-2ubuntu10.1
+libpyside2-dev	5.15.13-1
+libpyside2-py3-5.15t64	5.15.13-1
+libpython3-dev:amd64	3.12.3-0ubuntu2.1
+libpython3-stdlib:amd64	3.12.3-0ubuntu2.1
+libpython3.12-dev:amd64	3.12.3-1ubuntu0.18
+libpython3.12-minimal:amd64	3.12.3-1ubuntu0.18
+libpython3.12-stdlib:amd64	3.12.3-1ubuntu0.18
+libpython3.12t64:amd64	3.12.3-1ubuntu0.18
+libqhull-dev:amd64	2020.2-6build1
+libqhull-r8.0:amd64	2020.2-6build1
+libqhull8.0:amd64	2020.2-6build1
+libqhullcpp8.0:amd64	2020.2-6build1
+libqt5concurrent5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5core5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5dbus5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5designer5:amd64	5.15.13-1
+libqt5designercomponents5:amd64	5.15.13-1
+libqt5gui5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5help5:amd64	5.15.13-1
+libqt5network5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5opengl5-dev:amd64	5.15.13+dfsg-1ubuntu1
+libqt5opengl5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5positioning5:amd64	5.15.13+dfsg-1
+libqt5printsupport5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5qml5:amd64	5.15.13+dfsg-1ubuntu0.1
+libqt5qmlmodels5:amd64	5.15.13+dfsg-1ubuntu0.1
+libqt5qmlworkerscript5:amd64	5.15.13+dfsg-1ubuntu0.1
+libqt5quick5:amd64	5.15.13+dfsg-1ubuntu0.1
+libqt5quickparticles5:amd64	5.15.13+dfsg-1ubuntu0.1
+libqt5quickshapes5:amd64	5.15.13+dfsg-1ubuntu0.1
+libqt5quicktest5:amd64	5.15.13+dfsg-1ubuntu0.1
+libqt5quickwidgets5:amd64	5.15.13+dfsg-1ubuntu0.1
+libqt5sensors5:amd64	5.15.13-1
+libqt5sql5-sqlite:amd64	5.15.13+dfsg-1ubuntu1
+libqt5sql5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5svg5:amd64	5.15.13-1
+libqt5test5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5webchannel5:amd64	5.15.13-1
+libqt5webkit5:amd64	5.212.0~alpha4-36
+libqt5webkit5-dev:amd64	5.212.0~alpha4-36
+libqt5widgets5t64:amd64	5.15.13+dfsg-1ubuntu1
+libqt5xml5t64:amd64	5.15.13+dfsg-1ubuntu1
+libquadmath0:amd64	14.2.0-4ubuntu2~24.04.1
+librabbitmq4:amd64	0.11.0-1ubuntu0.2
+libraqm0:amd64	0.10.1-1build1
+librav1e0:amd64	0.7.1-2
+libraw1394-11:amd64	2.1.2-2build3
+libraw1394-dev:amd64	2.1.2-2build3
+librdmacm1t64:amd64	50.0-2ubuntu0.2
+libreadline8t64:amd64	8.2-4build1
+librhash0:amd64	1.4.3-3build1
+librist4:amd64	0.2.10+dfsg-2
+librsvg2-2:amd64	2.58.0+dfsg-1ubuntu0.1
+librtmp1:amd64	2.4+20151223.gitfa8646d.1-2build7
+librttopo-dev:amd64	1.1.0-3build2
+librttopo1:amd64	1.1.0-3build2
+libsamplerate0:amd64	0.2.2-4build1
+libsamplerate0-dev:amd64	0.2.2-4build1
+libsasl2-2:amd64	2.1.28+dfsg1-5ubuntu3.1
+libsasl2-modules-db:amd64	2.1.28+dfsg1-5ubuntu3.1
+libsdl2-2.0-0:amd64	2.30.0+dfsg-1ubuntu3.1
+libsdl2-dev:amd64	2.30.0+dfsg-1ubuntu3.1
+libseccomp2:amd64	2.5.5-1ubuntu3.1
+libselinux1:amd64	3.5-2ubuntu2.1
+libselinux1-dev:amd64	3.5-2ubuntu2.1
+libsemanage-common	3.5-1build5
+libsemanage2:amd64	3.5-1build5
+libsensors-config	1:3.6.0-9build1
+libsensors5:amd64	1:3.6.0-9build1
+libsepol-dev:amd64	3.5-2build1
+libsepol2:amd64	3.5-2build1
+libserf-1-1:amd64	1.3.10-1ubuntu0.24.04.1
+libsframe1:amd64	2.42-4ubuntu2.11
+libsharpyuv-dev:amd64	1.3.2-0.4build3
+libsharpyuv0:amd64	1.3.2-0.4build3
+libshiboken2-dev	5.15.13-1
+libshiboken2-py3-5.15t64	5.15.13-1
+libshine3:amd64	3.1.1-2build1
+libsm-dev:amd64	2:1.2.3-1build3
+libsm6:amd64	2:1.2.3-1build3
+libsmartcols1:amd64	2.39.3-9ubuntu6.7
+libsnappy1v5:amd64	1.1.10-1build1
+libsndfile1:amd64	1.2.2-1ubuntu5.24.04.2
+libsndio-dev:amd64	1.9.0-0.3build3
+libsndio7.0:amd64	1.9.0-0.3build3
+libsocket++1:amd64	1.12.13+git20131030.5d039ba-1build1
+libsodium23:amd64	1.0.18-1ubuntu0.24.04.1
+libsoxr0:amd64	0.1.3-4build3
+libspatialite-dev:amd64	5.1.0-3build1
+libspatialite8t64:amd64	5.1.0-3build1
+libspdlog-dev:amd64	1:1.12.0+ds-2build1
+libspdlog1.12:amd64	1:1.12.0+ds-2build1
+libspeex1:amd64	1.2.1-2ubuntu2.24.04.2
+libsqlite3-0:amd64	3.45.1-1ubuntu2.12
+libsqlite3-dev:amd64	3.45.1-1ubuntu2.12
+libsrt1.5-gnutls:amd64	1.5.3-1build2
+libss2:amd64	1.47.0-2.4~exp1ubuntu4.1
+libssh-4:amd64	0.10.6-2ubuntu0.6
+libssh-gcrypt-4:amd64	0.10.6-2ubuntu0.6
+libssl-dev:amd64	3.0.13-0ubuntu3.18
+libssl3t64:amd64	3.0.13-0ubuntu3.18
+libstdc++-13-dev:amd64	13.3.0-6ubuntu2~24.04.1
+libstdc++6:amd64	14.2.0-4ubuntu2~24.04.1
+libstemmer0d:amd64	2.2.0-4build1
+libsuperlu-dev:amd64	6.0.1+dfsg1-1build1
+libsuperlu6:amd64	6.0.1+dfsg1-1build1
+libsvn1:amd64	1.14.3-1build4
+libsvtav1enc1d1:amd64	1.7.0+dfsg-2build1
+libswresample-dev:amd64	7:6.1.1-3ubuntu5
+libswresample4:amd64	7:6.1.1-3ubuntu5
+libswscale-dev:amd64	7:6.1.1-3ubuntu5
+libswscale7:amd64	7:6.1.1-3ubuntu5
+libsystemd-shared:amd64	255.4-1ubuntu8.19
+libsystemd0:amd64	255.4-1ubuntu8.19
+libsz2:amd64	1.1.2-1build1
+libtasn1-6:amd64	4.19.0-3ubuntu0.24.04.1
+libtbb-dev:amd64	2021.11.0-2ubuntu2
+libtbb12:amd64	2021.11.0-2ubuntu2
+libtbbbind-2-5:amd64	2021.11.0-2ubuntu2
+libtbbmalloc2:amd64	2021.11.0-2ubuntu2
+libtcl8.6:amd64	8.6.14+dfsg-1build1
+libtesseract5:amd64	5.3.4-1build5
+libthai-data	0.1.29-2build1
+libthai0:amd64	0.1.29-2build1
+libtheora-dev:amd64	1.1.1+dfsg.1-16.1build3
+libtheora0:amd64	1.1.1+dfsg.1-16.1build3
+libtiff-dev:amd64	4.5.1+git230720-4ubuntu2.7
+libtiff6:amd64	4.5.1+git230720-4ubuntu2.7
+libtiffxx6:amd64	4.5.1+git230720-4ubuntu2.7
+libtinfo6:amd64	6.4+20240113-1ubuntu2
+libtinyxml2-10:amd64	10.0.0+dfsg-2
+libtinyxml2-dev:amd64	10.0.0+dfsg-2
+libtinyxml2.6.2v5:amd64	2.6.2-6.1
+libtirpc-common	1.3.4+ds-1.1build1
+libtirpc-dev:amd64	1.3.4+ds-1.1build1
+libtirpc3t64:amd64	1.3.4+ds-1.1build1
+libtk8.6:amd64	8.6.14-1build1
+libtree-sitter0:amd64	0.20.8-2
+libtsan2:amd64	14.2.0-4ubuntu2~24.04.1
+libtwolame0:amd64	0.4.0-2build3
+libubsan1:amd64	14.2.0-4ubuntu2~24.04.1
+libucx0:amd64	1.16.0+ds-5ubuntu1
+libudev-dev:amd64	255.4-1ubuntu8.19
+libudev1:amd64	255.4-1ubuntu8.19
+libudfread0:amd64	1.1.2-1build1
+libunistring5:amd64	1.1-2build1.1
+libunwind8:amd64	1.6.2-3build1.1
+liburcu-dev:amd64	0.14.0-3.1build1
+liburcu8t64:amd64	0.14.0-3.1build1
+liburiparser-dev	0.9.7+dfsg-2build1
+liburiparser1:amd64	0.9.7+dfsg-2build1
+libusb-1.0-0:amd64	2:1.0.27-1
+libusb-1.0-0-dev:amd64	2:1.0.27-1
+libutempter0:amd64	1.2.1-3build1
+libutf8proc3:amd64	2.9.0-1build1
+libutfcpp-dev	3.2.5+really3.2.4-1
+libuuid1:amd64	2.39.3-9ubuntu6.7
+libuv1t64:amd64	1.48.0-1.1build1
+libva-drm2:amd64	2.20.0-2ubuntu0.2
+libva-x11-2:amd64	2.20.0-2ubuntu0.2
+libva2:amd64	2.20.0-2ubuntu0.2
+libvdpau1:amd64	1.5-2build1
+libvorbis0a:amd64	1.3.7-1build3
+libvorbisenc2:amd64	1.3.7-1build3
+libvorbisfile3:amd64	1.3.7-1build3
+libvpl2	2023.3.0-1build1
+libvpx9:amd64	1.14.0-1ubuntu2.3
+libvtk9-dev	9.1.0+really9.1.0+dfsg2-7.1build3
+libvtk9-java	9.1.0+really9.1.0+dfsg2-7.1build3
+libvtk9-qt-dev:amd64	9.1.0+really9.1.0+dfsg2-7.1build3
+libvtk9.1t64:amd64	9.1.0+really9.1.0+dfsg2-7.1build3
+libvtk9.1t64-qt:amd64	9.1.0+really9.1.0+dfsg2-7.1build3
+libvulkan-dev:amd64	1.3.275.0-1build1
+libvulkan1:amd64	1.3.275.0-1build1
+libwacom-common	2.10.0-2
+libwacom9:amd64	2.10.0-2
+libwayland-bin	1.22.0-2.1build1
+libwayland-client0:amd64	1.22.0-2.1build1
+libwayland-cursor0:amd64	1.22.0-2.1build1
+libwayland-dev:amd64	1.22.0-2.1build1
+libwayland-egl1:amd64	1.22.0-2.1build1
+libwayland-server0:amd64	1.22.0-2.1build1
+libwebp-dev:amd64	1.3.2-0.4build3
+libwebp7:amd64	1.3.2-0.4build3
+libwebpdecoder3:amd64	1.3.2-0.4build3
+libwebpdemux2:amd64	1.3.2-0.4build3
+libwebpmux3:amd64	1.3.2-0.4build3
+libwoff1:amd64	1.0.2-2build1
+libwrap0:amd64	7.6.q-33
+libx11-6:amd64	2:1.8.7-1ubuntu0.1
+libx11-data	2:1.8.7-1ubuntu0.1
+libx11-dev:amd64	2:1.8.7-1ubuntu0.1
+libx11-xcb1:amd64	2:1.8.7-1ubuntu0.1
+libx264-164:amd64	2:0.164.3108+git31e19f9-1
+libx265-199:amd64	3.5-2build1
+libx265-dev:amd64	3.5-2build1
+libxau-dev:amd64	1:1.0.9-1build6
+libxau6:amd64	1:1.0.9-1build6
+libxaw7:amd64	2:1.0.14-1build2
+libxaw7-dev:amd64	2:1.0.14-1build2
+libxcb-dri3-0:amd64	1.15-1ubuntu2
+libxcb-glx0:amd64	1.15-1ubuntu2
+libxcb-icccm4:amd64	0.4.1-1.1build3
+libxcb-image0:amd64	0.4.0-2build1
+libxcb-keysyms1:amd64	0.4.0-1build4
+libxcb-present0:amd64	1.15-1ubuntu2
+libxcb-randr0:amd64	1.15-1ubuntu2
+libxcb-render-util0:amd64	0.3.9-1build4
+libxcb-render0:amd64	1.15-1ubuntu2
+libxcb-shape0:amd64	1.15-1ubuntu2
+libxcb-shm0:amd64	1.15-1ubuntu2
+libxcb-sync1:amd64	1.15-1ubuntu2
+libxcb-util1:amd64	0.4.0-1build3
+libxcb-xfixes0:amd64	1.15-1ubuntu2
+libxcb-xinerama0:amd64	1.15-1ubuntu2
+libxcb-xinput0:amd64	1.15-1ubuntu2
+libxcb-xkb1:amd64	1.15-1ubuntu2
+libxcb1:amd64	1.15-1ubuntu2
+libxcb1-dev:amd64	1.15-1ubuntu2
+libxcomposite1:amd64	1:0.4.5-1build3
+libxcursor-dev:amd64	1:1.2.1-1build1
+libxcursor1:amd64	1:1.2.1-1build1
+libxdamage1:amd64	1:1.1.6-1build1
+libxdmcp-dev:amd64	1:1.1.3-0ubuntu6
+libxdmcp6:amd64	1:1.1.3-0ubuntu6
+libxerces-c-dev:amd64	3.2.4+debian-1.2ubuntu2
+libxerces-c3.2t64:amd64	3.2.4+debian-1.2ubuntu2
+libxext-dev:amd64	2:1.3.4-1build2
+libxext6:amd64	2:1.3.4-1build2
+libxfixes-dev:amd64	1:6.0.0-2build1
+libxfixes3:amd64	1:6.0.0-2build1
+libxfont2:amd64	1:2.0.6-1+deb13u1build0.24.04.2
+libxft-dev:amd64	2.3.6-1build1
+libxft2:amd64	2.3.6-1build1
+libxi-dev:amd64	2:1.8.1-1ubuntu0.1
+libxi6:amd64	2:1.8.1-1ubuntu0.1
+libxinerama-dev:amd64	2:1.1.4-3build1
+libxinerama1:amd64	2:1.1.4-3build1
+libxkbcommon-dev:amd64	1.6.0-1build1
+libxkbcommon-x11-0:amd64	1.6.0-1build1
+libxkbcommon0:amd64	1.6.0-1build1
+libxkbfile1:amd64	1:1.1.0-1build4
+libxml2:amd64	2.9.14+dfsg-1.3ubuntu3.10
+libxml2-dev:amd64	2.9.14+dfsg-1.3ubuntu3.10
+libxml2-utils	2.9.14+dfsg-1.3ubuntu3.10
+libxmlb2:amd64	0.3.24-1~ubuntu0.24.04.1
+libxmu-dev:amd64	2:1.1.3-3build2
+libxmu-headers	2:1.1.3-3build2
+libxmu6:amd64	2:1.1.3-3build2
+libxmuu1:amd64	2:1.1.3-3build2
+libxnvctrl0:amd64	620.70.10-1ubuntu1
+libxpm-dev:amd64	1:3.5.17-1ubuntu0.24.04.2
+libxpm4:amd64	1:3.5.17-1ubuntu0.24.04.2
+libxrandr-dev:amd64	2:1.5.2-2build1
+libxrandr2:amd64	2:1.5.2-2build1
+libxrender-dev:amd64	1:0.9.10-1.1ubuntu0.1
+libxrender1:amd64	1:0.9.10-1.1ubuntu0.1
+libxshmfence1:amd64	1.3-1build5
+libxslt1.1:amd64	1.1.39-0exp1ubuntu0.24.04.3
+libxss-dev:amd64	1:1.2.3-1build3
+libxss1:amd64	1:1.2.3-1build3
+libxt-dev:amd64	1:1.2.1-1.2build1
+libxt6t64:amd64	1:1.2.1-1.2build1
+libxtst6:amd64	2:1.2.3-1.1ubuntu0.1
+libxv-dev:amd64	2:1.0.11-1.1build1
+libxv1:amd64	2:1.0.11-1.1build1
+libxvidcore4:amd64	2:1.3.7-1build1
+libxxf86vm-dev:amd64	1:1.1.4-1build4
+libxxf86vm1:amd64	1:1.1.4-1build4
+libxxhash0:amd64	0.8.2-2build1
+libyaml-0-2:amd64	0.2.5-1build1
+libyaml-cpp-dev:amd64	0.8.0+dfsg-6build1
+libyaml-cpp0.8:amd64	0.8.0+dfsg-6build1
+libyaml-dev:amd64	0.2.5-1build1
+libzmq5:amd64	4.3.5-1build2
+libzstd-dev:amd64	1.5.5+dfsg2-2build1.1
+libzstd1:amd64	1.5.5+dfsg2-2build1.1
+libzvbi-common	0.2.42-2
+libzvbi0t64:amd64	0.2.42-2
+linux-libc-dev:amd64	6.8.0-155.155
+locales	2.39-0ubuntu8.12
+login	1:4.13+dfsg1-4ubuntu3.2
+logsave	1.47.0-2.4~exp1ubuntu4.1
+lsb-release	12.0-2
+lto-disabled-list	47
+lttng-tools	2.13.11-2.1build4
+m17n-db	1.8.5-1
+m4	1.4.19-4build1
+make	4.3-4.1build2
+mawk	1.3.4.20240123-1build1
+media-types	10.1.0
+mercurial	6.7.2-1ubuntu2.2
+mercurial-common	6.7.2-1ubuntu2.2
+mesa-libgallium:amd64	25.2.8-0ubuntu0.24.04.5
+mount	2.39.3-9ubuntu6.7
+mpi-default-bin	1.15build1
+mpi-default-dev	1.15build1
+mysql-common	5.8+1.1.0build1
+nano	7.2-2ubuntu0.2
+ncurses-base	6.4+20240113-1ubuntu2
+ncurses-bin	6.4+20240113-1ubuntu2
+net-tools	2.10-0.1ubuntu4.4
+netbase	6.4
+ocl-icd-libopencl1:amd64	2.3.2-1build1
+openjdk-21-jdk:amd64	21.0.13.1+2-1~24.04.1
+openjdk-21-jdk-headless:amd64	21.0.13.1+2-1~24.04.1
+openjdk-21-jre:amd64	21.0.13.1+2-1~24.04.1
+openjdk-21-jre-headless:amd64	21.0.13.1+2-1~24.04.1
+openmpi-bin	4.1.6-7ubuntu2
+openmpi-common	4.1.6-7ubuntu2
+openssh-client	1:9.6p1-3ubuntu13.20
+openssh-server	1:9.6p1-3ubuntu13.20
+openssh-sftp-server	1:9.6p1-3ubuntu13.20
+openssl	3.0.13-0ubuntu3.18
+packagekit	1.2.8-2ubuntu1.5
+passwd	1:4.13+dfsg1-4ubuntu3.2
+patch	2.7.6-7build3
+perl	5.38.2-3.2ubuntu0.7
+perl-base	5.38.2-3.2ubuntu0.7
+perl-modules-5.38	5.38.2-3.2ubuntu0.7
+pinentry-curses	1.2.1-3ubuntu5
+pkg-config:amd64	1.8.1-2build1
+pkgconf:amd64	1.8.1-2build1
+pkgconf-bin	1.8.1-2build1
+polkitd	124-2ubuntu1.24.04.4
+procps	2:4.0.4-4ubuntu3.2
+proj-data	9.4.0-1build2
+pybind11-dev	2.11.1-2
+pydocstyle	6.3.0-1.1
+pyqt5-dev	5.15.10+dfsg-1build6
+python-apt-common	2.7.7ubuntu5.3
+python-matplotlib-data	3.6.3-1ubuntu5
+python3	3.12.3-0ubuntu2.1
+python3-appdirs	1.4.4-4
+python3-apt	2.7.7ubuntu5.3
+python3-argcomplete	3.1.4-1ubuntu0.1
+python3-attr	23.2.0-2
+python3-blinker	1.7.0-1
+python3-bloom	0.14.4+upstream-1
+python3-breezy	3.3.5-6build2
+python3-brotli	1.1.0-2ubuntu0.1
+python3-cairo	1.25.1-2build2
+python3-catkin-pkg	1.1.1-100
+python3-catkin-pkg-modules	1.1.1-1
+python3-cffi-backend:amd64	1.16.0-2build1
+python3-click	8.1.6-2
+python3-colcon-argcomplete	0.3.3+upstream-1
+python3-colcon-bash	0.5.0-100
+python3-colcon-cd	0.2.1-100
+python3-colcon-cmake	0.2.30+upstream-1
+python3-colcon-common-extensions	0.3.0-100
+python3-colcon-core	0.21.3+upstream-1
+python3-colcon-defaults	0.2.9+upstream-1
+python3-colcon-devtools	0.3.0-100
+python3-colcon-library-path	0.2.1-100
+python3-colcon-metadata	0.3.1+upstream-1
+python3-colcon-mixin	0.3.2+upstream-1
+python3-colcon-notification	0.3.3+upstream-1
+python3-colcon-output	0.2.15+upstream-1
+python3-colcon-package-information	0.4.1+upstream-1
+python3-colcon-package-selection	0.2.10-100
+python3-colcon-parallel-executor	0.3.0-100
+python3-colcon-pkg-config	0.1.0-100
+python3-colcon-powershell	0.5.0+upstream-1
+python3-colcon-python-setup-py	0.2.9-100
+python3-colcon-recursive-crawl	0.2.3-100
+python3-colcon-ros	0.5.0+upstream-1
+python3-colcon-test-result	0.3.8-100
+python3-colcon-zsh	0.5.0-100
+python3-colorama	0.4.6-4
+python3-configobj	5.0.8-3
+python3-contourpy	1.0.7-2build1
+python3-cryptography	41.0.7-4ubuntu0.4
+python3-cycler	0.11.0-2
+python3-dateutil	2.8.2-3ubuntu1
+python3-dbus	1.3.2-5build3
+python3-decorator	5.1.1-5
+python3-deprecated	1.2.14-1
+python3-dev	3.12.3-0ubuntu2.1
+python3-distlib	0.3.8-1
+python3-distro	1.9.0-1
+python3-docutils	0.20.1+dfsg-3
+python3-dulwich	0.21.6-1build2
+python3-empy	3.3.4-2
+python3-fastbencode	0.2-1build2
+python3-flake8	7.0.0-1
+python3-flake8-builtins	2.1.0-1
+python3-flake8-comprehensions	3.14.0-1
+python3-flake8-docstrings	1.6.0-2
+python3-flake8-import-order	0.18.2-2
+python3-flake8-quotes	3.4.0-1
+python3-fonttools	4.46.0-1build2
+python3-fs	2.4.16-3
+python3-gi	3.48.2-1
+python3-httplib2	0.20.4-3ubuntu0.1
+python3-importlib-metadata	4.12.0-1
+python3-iniconfig	1.1.1-2
+python3-jwt	2.7.0-1ubuntu0.6
+python3-kiwisolver	1.4.4-2build1
+python3-lark	1.1.9-1
+python3-launchpadlib	1.11.0-6
+python3-lazr.restfulclient	0.14.6-1
+python3-lazr.uri	1.0.6-3
+python3-lxml:amd64	5.2.1-1ubuntu0.2
+python3-lz4	4.0.2+dfsg-1build4
+python3-matplotlib	3.6.3-1ubuntu5
+python3-mccabe	0.7.0-1
+python3-merge3	0.0.8-1
+python3-minimal	3.12.3-0ubuntu2.1
+python3-more-itertools	10.2.0-1
+python3-mpi4py	3.1.5-5ubuntu2
+python3-mpmath	1.2.1-3
+python3-notify2	0.3-5
+python3-numpy	1:1.26.4+ds-6ubuntu1
+python3-oauthlib	3.2.2-1ubuntu0.1
+python3-opencv:amd64	4.6.0+dfsg-13.1ubuntu1
+python3-packaging	24.0-1
+python3-patiencediff	0.2.13-1build2
+python3-pil:amd64	10.2.0-1ubuntu1.5
+python3-pil.imagetk:amd64	10.2.0-1ubuntu1.5
+python3-pip	24.0+dfsg-1ubuntu1.3
+python3-pkg-resources	68.1.2-2ubuntu1.2
+python3-pluggy	1.4.0-1
+python3-psutil	5.9.8-2build2
+python3-pycodestyle	2.11.1-1
+python3-pydocstyle	6.3.0-1.1
+python3-pydot	1.4.2-2
+python3-pyflakes	3.2.0-1
+python3-pygments	2.17.2+dfsg-1
+python3-pykdl:amd64	1.5.1-4build1
+python3-pyparsing	3.1.1-1
+python3-pyqt5	5.15.10+dfsg-1build6
+python3-pyqt5.qtsvg	5.15.10+dfsg-1build6
+python3-pyqt5.sip	12.13.0-1build3
+python3-pyside2.qtcore	5.15.13-1
+python3-pyside2.qtgui	5.15.13-1
+python3-pyside2.qtsvg	5.15.13-1
+python3-pyside2.qtwidgets	5.15.13-1
+python3-pytest	7.4.4-1
+python3-roman	3.3-3
+python3-rosdep	0.27.0-1
+python3-rosdep-modules	0.27.0-1
+python3-rosdistro	1.1.0-100
+python3-rosdistro-modules	1.1.0-1
+python3-rospkg-modules	1.6.3-1
+python3-scipy	1.11.4-6build1
+python3-setuptools	68.1.2-2ubuntu1.2
+python3-sip	4.19.25+dfsg-5build3
+python3-sip-dev	4.19.25+dfsg-5build3
+python3-six	1.16.0-4
+python3-snowballstemmer	2.2.0-4build1
+python3-software-properties	0.99.49.4
+python3-sympy	1.12-7
+python3-tk:amd64	3.12.3-0ubuntu1
+python3-tomli-w	1.0.0-2
+python3-tz	2024.1-2
+python3-tzlocal	5.2-1.1
+python3-ufolib2	0.16.0+dfsg1-1
+python3-unicodedata2	15.1.0+ds-1build1
+python3-urllib3	2.0.7-1ubuntu0.8
+python3-vcstool	0.3.0-1
+python3-vcstools	0.1.42-1
+python3-vtk9	9.1.0+really9.1.0+dfsg2-7.1build3
+python3-wadllib	1.3.6-5
+python3-wheel	0.42.0-2
+python3-wrapt	1.15.0-2build3
+python3-yaml	6.0.1-2build2
+python3-zipp	1.0.0-6ubuntu0.1
+python3.12	3.12.3-1ubuntu0.18
+python3.12-dev	3.12.3-1ubuntu0.18
+python3.12-minimal	3.12.3-1ubuntu0.18
+qdoc-qt5	5.15.13-1
+qhelpgenerator-qt5	5.15.13-1
+qt5-assistant	5.15.13-1
+qt5-qmake:amd64	5.15.13+dfsg-1ubuntu1
+qt5-qmake-bin	5.15.13+dfsg-1ubuntu1
+qt5-qmltooling-plugins:amd64	5.15.13+dfsg-1ubuntu0.1
+qtattributionsscanner-qt5	5.15.13-1
+qtbase5-dev:amd64	5.15.13+dfsg-1ubuntu1
+qtbase5-dev-tools	5.15.13+dfsg-1ubuntu1
+qtchooser	66-2build2
+qtdeclarative5-dev:amd64	5.15.13+dfsg-1ubuntu0.1
+qtdeclarative5-dev-tools	5.15.13+dfsg-1ubuntu0.1
+qttools5-dev:amd64	5.15.13-1
+qttools5-dev-tools	5.15.13-1
+qttools5-private-dev:amd64	5.15.13-1
+readline-common	8.2-4build1
+ros-build-essential	1.0.3
+ros-dev-tools	1.0.3
+ros-jazzy-action-msgs	2.0.4-1noble.20261105.051812
+ros-jazzy-action-tutorials-cpp	0.33.11-1noble.20261105.103212
+ros-jazzy-action-tutorials-interfaces	0.33.11-1noble.20261105.052829
+ros-jazzy-action-tutorials-py	0.33.11-1noble.20261105.085619
+ros-jazzy-actionlib-msgs	5.3.8-1noble.20261105.054427
+ros-jazzy-ament-cmake	2.5.7-1noble.20261025.225914
+ros-jazzy-ament-cmake-auto	2.5.7-1noble.20261031.120940
+ros-jazzy-ament-cmake-copyright	0.17.5-1noble.20261025.230424
+ros-jazzy-ament-cmake-core	2.5.7-1noble.20261024.193249
+ros-jazzy-ament-cmake-cppcheck	0.17.5-1noble.20261025.230313
+ros-jazzy-ament-cmake-cpplint	0.17.5-1noble.20261025.230429
+ros-jazzy-ament-cmake-export-definitions	2.5.7-1noble.20261025.200000
+ros-jazzy-ament-cmake-export-dependencies	2.5.7-1noble.20261025.201752
+ros-jazzy-ament-cmake-export-include-directories	2.5.7-1noble.20261025.195958
+ros-jazzy-ament-cmake-export-interfaces	2.5.7-1noble.20261025.201729
+ros-jazzy-ament-cmake-export-libraries	2.5.7-1noble.20261025.200044
+ros-jazzy-ament-cmake-export-link-flags	2.5.7-1noble.20261025.200049
+ros-jazzy-ament-cmake-export-targets	2.5.7-1noble.20261025.201824
+ros-jazzy-ament-cmake-flake8	0.17.5-1noble.20261025.225921
+ros-jazzy-ament-cmake-gen-version-h	2.5.7-1noble.20261025.200052
+ros-jazzy-ament-cmake-gmock	2.5.7-1noble.20261025.230715
+ros-jazzy-ament-cmake-gtest	2.5.7-1noble.20261025.230436
+ros-jazzy-ament-cmake-include-directories	2.5.7-1noble.20261025.200108
+ros-jazzy-ament-cmake-libraries	2.5.7-1noble.20261025.200118
+ros-jazzy-ament-cmake-lint-cmake	0.17.5-1noble.20261025.225930
+ros-jazzy-ament-cmake-pep257	0.17.5-1noble.20261025.225946
+ros-jazzy-ament-cmake-pytest	2.5.7-1noble.20261025.230611
+ros-jazzy-ament-cmake-python	2.5.7-1noble.20261025.200156
+ros-jazzy-ament-cmake-ros	0.12.2-1noble.20261031.121514
+ros-jazzy-ament-cmake-target-dependencies	2.5.7-1noble.20261025.201826
+ros-jazzy-ament-cmake-test	2.5.7-1noble.20261025.201953
+ros-jazzy-ament-cmake-uncrustify	0.17.5-1noble.20261031.121002
+ros-jazzy-ament-cmake-version	2.5.7-1noble.20261025.200158
+ros-jazzy-ament-cmake-xmllint	0.17.5-1noble.20261025.225643
+ros-jazzy-ament-copyright	0.17.5-1noble.20260410.105859
+ros-jazzy-ament-cppcheck	0.17.5-1noble.20260410.080408
+ros-jazzy-ament-cpplint	0.17.5-1noble.20260410.080348
+ros-jazzy-ament-flake8	0.17.5-1noble.20260410.113507
+ros-jazzy-ament-index-cpp	1.8.4-1noble.20261025.230122
+ros-jazzy-ament-index-python	1.8.4-1noble.20260519.010916
+ros-jazzy-ament-lint	0.17.5-1noble.20260410.080358
+ros-jazzy-ament-lint-auto	0.17.5-1noble.20261025.225944
+ros-jazzy-ament-lint-cmake	0.17.5-1noble.20260410.080405
+ros-jazzy-ament-lint-common	0.17.5-1noble.20261031.121345
+ros-jazzy-ament-package	0.16.5-1noble.20260121.174946
+ros-jazzy-ament-pep257	0.17.5-1noble.20260410.113520
+ros-jazzy-ament-uncrustify	0.17.5-1noble.20260410.080359
+ros-jazzy-ament-xmllint	0.17.5-1noble.20260410.113521
+ros-jazzy-angles	1.16.1-1noble.20261025.230138
+ros-jazzy-bond	4.2.0-1noble.20261105.054459
+ros-jazzy-bondcpp	4.2.0-1noble.20261105.091739
+ros-jazzy-builtin-interfaces	2.0.4-1noble.20261104.171803
+ros-jazzy-camera-calibration-parsers	5.1.8-1noble.20261105.092005
+ros-jazzy-class-loader	2.7.1-1noble.20261031.122417
+ros-jazzy-common-interfaces	5.3.8-1noble.20261105.063420
+ros-jazzy-composition	0.33.11-1noble.20261105.092656
+ros-jazzy-composition-interfaces	2.0.4-1noble.20261105.054016
+ros-jazzy-console-bridge-vendor	1.7.2-1noble.20260603.150411
+ros-jazzy-cv-bridge	4.1.0-1noble.20261105.092050
+ros-jazzy-demo-nodes-cpp	0.33.11-1noble.20261105.092654
+ros-jazzy-demo-nodes-cpp-native	0.33.11-1noble.20261105.093346
+ros-jazzy-demo-nodes-py	0.33.11-1noble.20261105.085713
+ros-jazzy-depthimage-to-laserscan	2.5.1-3noble.20261105.094045
+ros-jazzy-desktop	0.11.0-1noble.20261105.164848
+ros-jazzy-diagnostic-msgs	5.3.8-1noble.20261105.060146
+ros-jazzy-diagnostic-updater	4.2.7-1noble.20261105.090716
+ros-jazzy-domain-bridge	0.5.0-5noble.20261105.103907
+ros-jazzy-domain-coordinator	0.12.2-1noble.20260911.044440
+ros-jazzy-dummy-map-server	0.33.11-1noble.20261105.092251
+ros-jazzy-dummy-robot-bringup	0.33.11-1noble.20261105.114431
+ros-jazzy-dummy-sensors	0.33.11-1noble.20261105.092021
+ros-jazzy-eigen-stl-containers	1.1.0-1noble.20260225.233822
+ros-jazzy-eigen3-cmake-module	0.3.1-1noble.20260603.150413
+ros-jazzy-example-interfaces	0.12.1-1noble.20261105.053151
+ros-jazzy-examples-rclcpp-minimal-action-client	0.19.7-1noble.20261105.103254
+ros-jazzy-examples-rclcpp-minimal-action-server	0.19.7-1noble.20261105.103320
+ros-jazzy-examples-rclcpp-minimal-client	0.19.7-1noble.20261105.090139
+ros-jazzy-examples-rclcpp-minimal-composition	0.19.7-1noble.20261105.093416
+ros-jazzy-examples-rclcpp-minimal-publisher	0.19.7-1noble.20261105.090726
+ros-jazzy-examples-rclcpp-minimal-service	0.19.7-1noble.20261105.090206
+ros-jazzy-examples-rclcpp-minimal-subscriber	0.19.7-1noble.20261105.093417
+ros-jazzy-examples-rclcpp-minimal-timer	0.19.7-1noble.20261105.102704
+ros-jazzy-examples-rclcpp-multithreaded-executor	0.19.7-1noble.20261105.090728
+ros-jazzy-examples-rclpy-executors	0.19.7-1noble.20261105.091122
+ros-jazzy-examples-rclpy-minimal-action-client	0.19.7-1noble.20261105.101610
+ros-jazzy-examples-rclpy-minimal-action-server	0.19.7-1noble.20261105.085732
+ros-jazzy-examples-rclpy-minimal-client	0.19.7-1noble.20261105.085742
+ros-jazzy-examples-rclpy-minimal-publisher	0.19.7-1noble.20261105.091149
+ros-jazzy-examples-rclpy-minimal-service	0.19.7-1noble.20261105.090227
+ros-jazzy-examples-rclpy-minimal-subscriber	0.19.7-1noble.20261105.091150
+ros-jazzy-fastcdr	2.2.8-1noble.20260901.205404
+ros-jazzy-fastrtps	2.14.7-1noble.20260911.035053
+ros-jazzy-fastrtps-cmake-module	3.6.4-1noble.20260603.150331
+ros-jazzy-filters	2.2.2-1noble.20261105.102704
+ros-jazzy-foonathan-memory-vendor	1.3.1-3noble.20260225.055155
+ros-jazzy-geographic-msgs	1.0.6-2noble.20261105.060458
+ros-jazzy-geometry-msgs	5.3.8-1noble.20261105.055127
+ros-jazzy-geometry2	0.36.23-1noble.20261105.112046
+ros-jazzy-gmock-vendor	1.14.9000-2noble.20260225.143751
+ros-jazzy-grid-map	2.2.2-2noble.20261105.175120
+ros-jazzy-grid-map-cmake-helpers	2.2.2-2noble.20261025.200159
+ros-jazzy-grid-map-core	2.2.2-2noble.20261025.230136
+ros-jazzy-grid-map-costmap-2d	2.2.2-2noble.20261105.142425
+ros-jazzy-grid-map-cv	2.2.2-2noble.20261105.103105
+ros-jazzy-grid-map-demos	2.2.2-2noble.20261105.171528
+ros-jazzy-grid-map-filters	2.2.2-2noble.20261105.165017
+ros-jazzy-grid-map-loader	2.2.2-2noble.20261105.150836
+ros-jazzy-grid-map-msgs	2.2.2-2noble.20261105.085856
+ros-jazzy-grid-map-octomap	2.2.2-2noble.20261025.230516
+ros-jazzy-grid-map-pcl	2.2.2-2noble.20261105.150509
+ros-jazzy-grid-map-ros	2.2.2-2noble.20261105.141014
+ros-jazzy-grid-map-rviz-plugin	2.2.2-2noble.20261105.150510
+ros-jazzy-grid-map-sdf	2.2.2-2noble.20261025.230515
+ros-jazzy-grid-map-visualization	2.2.2-2noble.20261105.143322
+ros-jazzy-gtest-vendor	1.14.9000-2noble.20260225.055309
+ros-jazzy-gz-cmake-vendor	0.0.12-1noble.20261025.230435
+ros-jazzy-gz-math-vendor	0.0.11-1noble.20261025.231053
+ros-jazzy-gz-utils-vendor	0.0.5-1noble.20261025.230754
+ros-jazzy-image-geometry	4.1.0-1noble.20261105.070217
+ros-jazzy-image-proc	5.0.13-1noble.20261105.110452
+ros-jazzy-image-tools	0.33.11-1noble.20261105.093415
+ros-jazzy-image-transport	5.1.8-1noble.20261105.094051
+ros-jazzy-image-view	5.0.13-1noble.20261105.094648
+ros-jazzy-interactive-markers	2.5.5-1noble.20261105.105736
+ros-jazzy-intra-process-demo	0.33.11-1noble.20261105.090756
+ros-jazzy-joy	3.3.0-3noble.20261105.094108
+ros-jazzy-kdl-parser	2.11.0-3noble.20261031.123449
+ros-jazzy-keyboard-handler	0.3.2-1noble.20260225.235108
+ros-jazzy-laser-geometry	2.7.2-1noble.20261105.092219
+ros-jazzy-launch	3.4.13-1noble.20261025.200209
+ros-jazzy-launch-ros	0.26.13-1noble.20261105.085658
+ros-jazzy-launch-testing	3.4.13-1noble.20261025.202303
+ros-jazzy-launch-testing-ament-cmake	3.4.13-1noble.20261031.121005
+ros-jazzy-launch-testing-ros	0.26.13-1noble.20261105.101710
+ros-jazzy-launch-xml	3.4.13-1noble.20261025.201942
+ros-jazzy-launch-yaml	3.4.13-1noble.20261025.202007
+ros-jazzy-libcurl-vendor	3.4.4-1noble.20260225.235243
+ros-jazzy-liblz4-vendor	0.26.11-1noble.20260603.150356
+ros-jazzy-libmavconn	2.16.0-1noble.20260927.163522
+ros-jazzy-libstatistics-collector	1.7.4-1noble.20261105.084333
+ros-jazzy-libyaml-vendor	1.6.4-2noble.20260603.150356
+ros-jazzy-lifecycle	0.33.11-1noble.20261105.090304
+ros-jazzy-lifecycle-msgs	2.0.4-1noble.20261105.053320
+ros-jazzy-logging-demo	0.33.11-1noble.20261105.092348
+ros-jazzy-map-msgs	2.4.1-2noble.20261105.061819
+ros-jazzy-mavlink	2026.9.9-1noble.20260912.185643
+ros-jazzy-mavros	2.16.0-1noble.20261105.153218
+ros-jazzy-mavros-extras	2.16.0-1noble.20261105.160349
+ros-jazzy-mavros-msgs	2.16.0-1noble.20261105.061508
+ros-jazzy-mcap-vendor	0.26.11-1noble.20260603.151024
+ros-jazzy-message-filters	4.11.18-1noble.20261105.090818
+ros-jazzy-nav-msgs	5.3.8-1noble.20261105.060954
+ros-jazzy-nav2-common	1.3.14-1noble.20261105.101726
+ros-jazzy-nav2-costmap-2d	1.3.14-1noble.20261105.140901
+ros-jazzy-nav2-msgs	1.3.14-1noble.20261105.125517
+ros-jazzy-nav2-util	1.3.14-1noble.20261105.140119
+ros-jazzy-nav2-voxel-grid	1.3.14-1noble.20261105.102752
+ros-jazzy-octomap	1.10.0-4noble.20260225.055711
+ros-jazzy-octomap-msgs	2.0.1-1noble.20261105.060509
+ros-jazzy-octomap-ros	0.4.4-1noble.20261105.084332
+ros-jazzy-octomap-rviz-plugins	2.1.0-1noble.20261105.115313
+ros-jazzy-octomap-server	2.3.1-1noble.20261105.113005
+ros-jazzy-orocos-kdl-vendor	0.5.2-1noble.20260603.150813
+ros-jazzy-osrf-pycommon	2.1.7-1noble.20260225.055811
+ros-jazzy-pcl-conversions	2.6.5-1noble.20261105.091206
+ros-jazzy-pcl-msgs	1.0.0-9noble.20261105.061709
+ros-jazzy-pcl-ros	2.6.5-1noble.20261105.110956
+ros-jazzy-pendulum-control	0.33.11-1noble.20261105.091401
+ros-jazzy-pendulum-msgs	0.33.11-1noble.20261105.053359
+ros-jazzy-pluginlib	5.4.6-1noble.20261031.122708
+ros-jazzy-point-cloud-transport	4.0.10-1noble.20261105.094227
+ros-jazzy-pybind11-vendor	3.1.3-1noble.20260226.000033
+ros-jazzy-python-cmake-module	0.11.1-2noble.20260226.000327
+ros-jazzy-python-orocos-kdl-vendor	0.5.2-1noble.20260603.151028
+ros-jazzy-python-qt-binding	2.2.2-1noble.20260226.000339
+ros-jazzy-qt-dotgraph	2.7.6-1noble.20260330.190755
+ros-jazzy-qt-gui	2.7.6-1noble.20260519.011141
+ros-jazzy-qt-gui-cpp	2.7.6-1noble.20261031.123115
+ros-jazzy-qt-gui-py-common	2.7.6-1noble.20260519.011126
+ros-jazzy-quality-of-service-demo-cpp	0.33.11-1noble.20261105.092650
+ros-jazzy-quality-of-service-demo-py	0.33.11-1noble.20261105.091310
+ros-jazzy-rcl	9.2.11-1noble.20261105.083913
+ros-jazzy-rcl-action	9.2.11-1noble.20261105.084244
+ros-jazzy-rcl-interfaces	2.0.4-1noble.20261105.053447
+ros-jazzy-rcl-lifecycle	9.2.11-1noble.20261105.084252
+ros-jazzy-rcl-logging-interface	3.1.1-1noble.20261031.122133
+ros-jazzy-rcl-logging-spdlog	3.1.1-1noble.20261031.122410
+ros-jazzy-rcl-yaml-param-parser	9.2.11-1noble.20261104.170930
+ros-jazzy-rclcpp	28.1.23-1noble.20261105.084818
+ros-jazzy-rclcpp-action	28.1.23-1noble.20261105.102757
+ros-jazzy-rclcpp-components	28.1.23-1noble.20261105.091748
+ros-jazzy-rclcpp-lifecycle	28.1.23-1noble.20261105.085939
+ros-jazzy-rclpy	7.1.13-1noble.20261105.084753
+ros-jazzy-rcpputils	2.11.4-1noble.20261031.122131
+ros-jazzy-rcutils	6.7.7-1noble.20261031.121858
+ros-jazzy-resource-retriever	3.4.4-1noble.20261031.121912
+ros-jazzy-rmw	7.3.4-1noble.20261104.092047
+ros-jazzy-rmw-dds-common	3.1.1-1noble.20261105.053553
+ros-jazzy-rmw-fastrtps-cpp	8.4.5-1noble.20261105.065411
+ros-jazzy-rmw-fastrtps-shared-cpp	8.4.5-1noble.20261105.063410
+ros-jazzy-rmw-implementation	2.15.7-1noble.20261105.083506
+ros-jazzy-rmw-implementation-cmake	7.3.4-1noble.20261031.121243
+ros-jazzy-robot-state-publisher	3.3.4-1noble.20261105.103958
+ros-jazzy-ros-base	0.11.0-1noble.20261105.164630
+ros-jazzy-ros-core	0.11.0-1noble.20261105.150350
+ros-jazzy-ros-environment	4.2.1-1noble.20260225.043405
+ros-jazzy-ros-workspace	1.0.3-7noble.20260224.191628
+ros-jazzy-ros2action	0.32.14-1noble.20261105.102221
+ros-jazzy-ros2bag	0.26.11-1noble.20261105.163929
+ros-jazzy-ros2cli	0.32.14-1noble.20261105.101733
+ros-jazzy-ros2cli-common-extensions	0.3.1-1noble.20261105.150105
+ros-jazzy-ros2component	0.32.14-1noble.20261105.125612
+ros-jazzy-ros2doctor	0.32.14-1noble.20261105.101947
+ros-jazzy-ros2interface	0.32.14-1noble.20261105.102042
+ros-jazzy-ros2launch	0.26.13-1noble.20261105.125738
+ros-jazzy-ros2lifecycle	0.32.14-1noble.20261105.102617
+ros-jazzy-ros2multicast	0.32.14-1noble.20261105.125423
+ros-jazzy-ros2node	0.32.14-1noble.20261105.102417
+ros-jazzy-ros2param	0.32.14-1noble.20261105.102627
+ros-jazzy-ros2pkg	0.32.14-1noble.20261105.125438
+ros-jazzy-ros2plugin	5.4.6-1noble.20261105.125802
+ros-jazzy-ros2run	0.32.14-1noble.20261105.125759
+ros-jazzy-ros2service	0.32.14-1noble.20261105.102404
+ros-jazzy-ros2topic	0.32.14-1noble.20261105.102241
+ros-jazzy-rosbag2	0.26.11-1noble.20261105.164454
+ros-jazzy-rosbag2-compression	0.26.11-1noble.20261105.125924
+ros-jazzy-rosbag2-compression-zstd	0.26.11-1noble.20261105.162045
+ros-jazzy-rosbag2-cpp	0.26.11-1noble.20261105.103444
+ros-jazzy-rosbag2-interfaces	0.26.11-1noble.20261105.053651
+ros-jazzy-rosbag2-py	0.26.11-1noble.20261105.145218
+ros-jazzy-rosbag2-storage	0.26.11-1noble.20261105.103038
+ros-jazzy-rosbag2-storage-default-plugins	0.26.11-1noble.20261105.162013
+ros-jazzy-rosbag2-storage-mcap	0.26.11-1noble.20261105.125916
+ros-jazzy-rosbag2-storage-sqlite3	0.26.11-1noble.20261105.125937
+ros-jazzy-rosbag2-transport	0.26.11-1noble.20261105.140846
+ros-jazzy-rosgraph-msgs	2.0.4-1noble.20261105.054006
+ros-jazzy-rosidl-adapter	4.6.10-1noble.20261103.144927
+ros-jazzy-rosidl-cli	4.6.10-1noble.20261103.144109
+ros-jazzy-rosidl-cmake	4.6.10-1noble.20261103.204039
+ros-jazzy-rosidl-core-generators	0.2.1-1noble.20261104.171153
+ros-jazzy-rosidl-core-runtime	0.2.1-1noble.20261104.171211
+ros-jazzy-rosidl-default-generators	1.6.1-1noble.20261105.052201
+ros-jazzy-rosidl-default-runtime	1.6.1-1noble.20261105.052217
+ros-jazzy-rosidl-dynamic-typesupport	0.1.2-3noble.20261104.091531
+ros-jazzy-rosidl-dynamic-typesupport-fastrtps	0.1.0-3noble.20261104.091828
+ros-jazzy-rosidl-generator-c	4.6.10-1noble.20261104.081142
+ros-jazzy-rosidl-generator-cpp	4.6.10-1noble.20261104.091921
+ros-jazzy-rosidl-generator-py	0.22.2-1noble.20261104.170349
+ros-jazzy-rosidl-generator-rs	0.5.0-1noble.20261104.092037
+ros-jazzy-rosidl-generator-type-description	4.6.10-1noble.20261103.162049
+ros-jazzy-rosidl-parser	4.6.10-1noble.20261103.145923
+ros-jazzy-rosidl-pycommon	4.6.10-1noble.20261103.161734
+ros-jazzy-rosidl-runtime-c	4.6.10-1noble.20261104.081319
+ros-jazzy-rosidl-runtime-cpp	4.6.10-1noble.20261104.091418
+ros-jazzy-rosidl-runtime-py	0.13.3-1noble.20261103.162053
+ros-jazzy-rosidl-typesupport-c	3.2.3-1noble.20261104.091547
+ros-jazzy-rosidl-typesupport-cpp	3.2.3-1noble.20261104.170227
+ros-jazzy-rosidl-typesupport-fastrtps-c	3.6.4-1noble.20261104.170915
+ros-jazzy-rosidl-typesupport-fastrtps-cpp	3.6.4-1noble.20261104.170319
+ros-jazzy-rosidl-typesupport-interface	4.6.10-1noble.20261104.080519
+ros-jazzy-rosidl-typesupport-introspection-c	4.6.10-1noble.20261104.091111
+ros-jazzy-rosidl-typesupport-introspection-cpp	4.6.10-1noble.20261104.092402
+ros-jazzy-rpyutils	0.4.2-1noble.20260225.142204
+ros-jazzy-rqt-action	2.2.1-1noble.20261105.151031
+ros-jazzy-rqt-bag	1.5.6-1noble.20261105.145912
+ros-jazzy-rqt-bag-plugins	1.5.6-1noble.20261105.164632
+ros-jazzy-rqt-common-plugins	1.2.0-4noble.20261105.164757
+ros-jazzy-rqt-console	2.2.2-1noble.20261105.140530
+ros-jazzy-rqt-graph	1.5.6-1noble.20261105.151049
+ros-jazzy-rqt-gui	1.6.4-1noble.20261105.101724
+ros-jazzy-rqt-gui-cpp	1.6.4-1noble.20261105.103039
+ros-jazzy-rqt-gui-py	1.6.4-1noble.20261105.125541
+ros-jazzy-rqt-image-view	1.3.0-2noble.20261105.103701
+ros-jazzy-rqt-msg	1.5.3-1noble.20261105.145319
+ros-jazzy-rqt-plot	1.4.5-1noble.20261105.141055
+ros-jazzy-rqt-publisher	1.7.3-1noble.20261105.145422
+ros-jazzy-rqt-py-common	1.6.4-1noble.20261105.101733
+ros-jazzy-rqt-py-console	1.2.3-1noble.20261105.145451
+ros-jazzy-rqt-reconfigure	1.6.4-1noble.20261105.145406
+ros-jazzy-rqt-service-caller	1.2.2-1noble.20261105.152429
+ros-jazzy-rqt-shell	1.2.3-1noble.20261105.152407
+ros-jazzy-rqt-srv	1.2.3-1noble.20261105.151046
+ros-jazzy-rqt-topic	1.7.5-1noble.20261105.145229
+ros-jazzy-rttest	0.17.1-3noble.20260225.225641
+ros-jazzy-rviz-assimp-vendor	14.1.24-1noble.20260911.033744
+ros-jazzy-rviz-common	14.1.24-1noble.20261105.104010
+ros-jazzy-rviz-default-plugins	14.1.24-1noble.20261105.110836
+ros-jazzy-rviz-ogre-vendor	14.1.24-1noble.20260911.033743
+ros-jazzy-rviz-rendering	14.1.24-1noble.20261031.122134
+ros-jazzy-rviz2	14.1.24-1noble.20261105.153247
+ros-jazzy-sdl2-vendor	3.3.0-3noble.20260225.225708
+ros-jazzy-sensor-msgs	5.3.8-1noble.20261105.060814
+ros-jazzy-sensor-msgs-py	5.3.8-1noble.20261105.063444
+ros-jazzy-service-msgs	2.0.4-1noble.20261104.172346
+ros-jazzy-shape-msgs	5.3.8-1noble.20261105.060831
+ros-jazzy-smclib	4.2.0-1noble.20261025.230251
+ros-jazzy-spdlog-vendor	1.6.2-1noble.20260603.150612
+ros-jazzy-sqlite3-vendor	0.26.11-1noble.20260603.150654
+ros-jazzy-sros2	0.13.6-1noble.20261105.102428
+ros-jazzy-sros2-cmake	0.13.6-1noble.20261105.125454
+ros-jazzy-statistics-msgs	2.0.4-1noble.20261105.053737
+ros-jazzy-std-msgs	5.3.8-1noble.20261105.053803
+ros-jazzy-std-srvs	5.3.8-1noble.20261105.053807
+ros-jazzy-stereo-image-proc	5.0.13-1noble.20261105.112125
+ros-jazzy-stereo-msgs	5.3.8-1noble.20261105.061719
+ros-jazzy-tango-icons-vendor	0.3.1-1noble.20260225.230515
+ros-jazzy-teleop-twist-joy	2.6.5-1noble.20261105.115428
+ros-jazzy-teleop-twist-keyboard	2.4.1-1noble.20261105.090256
+ros-jazzy-tf2	0.36.23-1noble.20261105.065623
+ros-jazzy-tf2-2d	1.4.1-1noble.20261105.113323
+ros-jazzy-tf2-bullet	0.36.23-1noble.20261105.105004
+ros-jazzy-tf2-dbgsym	0.36.23-1noble.20261105.065623
+ros-jazzy-tf2-eigen	0.36.23-1noble.20261105.104956
+ros-jazzy-tf2-eigen-kdl	0.36.23-1noble.20261105.083803
+ros-jazzy-tf2-eigen-kdl-dbgsym	0.36.23-1noble.20261105.083803
+ros-jazzy-tf2-geometry-msgs	0.36.23-1noble.20261105.105021
+ros-jazzy-tf2-kdl	0.36.23-1noble.20261105.105217
+ros-jazzy-tf2-msgs	0.36.23-1noble.20261105.060904
+ros-jazzy-tf2-msgs-dbgsym	0.36.23-1noble.20261105.060904
+ros-jazzy-tf2-py	0.36.23-1noble.20261105.091749
+ros-jazzy-tf2-py-dbgsym	0.36.23-1noble.20261105.091749
+ros-jazzy-tf2-ros	0.36.23-1noble.20261105.103321
+ros-jazzy-tf2-ros-dbgsym	0.36.23-1noble.20261105.103321
+ros-jazzy-tf2-ros-py	0.36.23-1noble.20261105.092016
+ros-jazzy-tf2-sensor-msgs	0.36.23-1noble.20261105.104423
+ros-jazzy-tf2-tools	0.36.23-1noble.20261105.092155
+ros-jazzy-tf2-web-republisher	1.0.0-1noble.20261105.105207
+ros-jazzy-tf2-web-republisher-dbgsym	1.0.0-1noble.20261105.105207
+ros-jazzy-tf2-web-republisher-interfaces	1.0.0-1noble.20261105.055731
+ros-jazzy-tf2-web-republisher-interfaces-dbgsym	1.0.0-1noble.20261105.055731
+ros-jazzy-tinyxml2-vendor	0.9.2-1noble.20260225.230621
+ros-jazzy-tlsf	0.9.1-2noble.20261031.120940
+ros-jazzy-tlsf-cpp	0.17.1-3noble.20261105.091056
+ros-jazzy-topic-monitor	0.33.11-1noble.20261105.091249
+ros-jazzy-topic-tools	1.3.4-1noble.20261105.101901
+ros-jazzy-topic-tools-interfaces	1.3.4-1noble.20261105.053919
+ros-jazzy-tracetools	8.2.6-1noble.20261031.121956
+ros-jazzy-tracetools-image-pipeline	5.0.13-1noble.20261031.122020
+ros-jazzy-trajectory-msgs	5.3.8-1noble.20261105.060952
+ros-jazzy-turtlesim	1.8.4-1noble.20261105.103213
+ros-jazzy-type-description-interfaces	2.0.4-1noble.20261105.051836
+ros-jazzy-uncrustify-vendor	3.0.1-1noble.20260225.230730
+ros-jazzy-unique-identifier-msgs	2.5.1-1noble.20261104.171806
+ros-jazzy-urdf	2.10.1-2noble.20261031.123217
+ros-jazzy-urdf-parser-plugin	2.10.1-2noble.20261031.122018
+ros-jazzy-urdfdom	4.0.2-1noble.20260603.151654
+ros-jazzy-urdfdom-headers	1.1.3-1noble.20260603.150728
+ros-jazzy-visualization-msgs	5.3.8-1noble.20261105.062110
+ros-jazzy-xacro	2.1.1-1noble.20261025.230251
+ros-jazzy-yaml-cpp-vendor	9.0.1-1noble.20260225.230938
+ros-jazzy-zstd-vendor	0.26.11-1noble.20260603.150731
+rpcsvc-proto	1.4.2-0ubuntu7
+sed	4.9-2build1
+sensible-utils	0.0.22
+sgml-base	1.31
+shared-mime-info	2.4-4
+shiboken2	5.15.13-1
+sip-dev	4.19.25+dfsg-5build3
+software-properties-common	0.99.49.4
+subversion	1.14.3-1build4
+sudo	1.9.15p5-3ubuntu5.24.04.4
+systemd	255.4-1ubuntu8.19
+systemd-dev	255.4-1ubuntu8.19
+systemd-sysv	255.4-1ubuntu8.19
+sysvinit-utils	3.08-6ubuntu3
+tango-icon-theme	0.8.90-11
+tar	1.35+dfsg-3build1
+tcl	8.6.14build1
+tcl-dev:amd64	8.6.14build1
+tcl8.6	8.6.14+dfsg-1build1
+tcl8.6-dev:amd64	8.6.14+dfsg-1build1
+tk	8.6.14build1
+tk-dev:amd64	8.6.14build1
+tk8.6	8.6.14-1build1
+tk8.6-blt2.5	2.5.3+dfsg-7build1
+tk8.6-dev:amd64	8.6.14-1build1
+tmux	3.4-1ubuntu0.2
+tree	2.1.1-2ubuntu3.24.04.2
+tzdata	2026f-0ubuntu0.24.04.1
+ubuntu-keyring	2023.11.28.1
+ubuntu-mono	24.04-0ubuntu1
+ucf	3.0043+nmu1
+uncrustify	0.78.1+dfsg1-1
+unicode-data	15.1.0-1
+unixodbc-common	2.3.12-1ubuntu0.24.04.1
+unixodbc-dev:amd64	2.3.12-1ubuntu0.24.04.1
+unminimize	0.2.1
+util-linux	2.39.3-9ubuntu6.7
+uuid-dev:amd64	2.39.3-9ubuntu6.7
+vim	2:9.1.0016-1ubuntu7.20
+vim-common	2:9.1.0016-1ubuntu7.20
+vim-runtime	2:9.1.0016-1ubuntu7.20
+vtk9	9.1.0+really9.1.0+dfsg2-7.1build3
+wget	1.21.4-1ubuntu4.5
+x11-common	1:7.7+23ubuntu3
+x11-xkb-utils	7.7+8build2
+x11proto-dev	2023.2-1
+xauth	1:1.1.2-1build1
+xdg-utils	1.1.3-4.1ubuntu3
+xkb-data	2.41-2ubuntu1.1
+xml-core	0.19
+xorg-sgml-doctools	1:1.11-1.1
+xserver-common	2:21.1.12-1ubuntu1.9
+xtrans-dev	1.4.0-1
+xvfb	2:21.1.12-1ubuntu1.9
+xz-utils	5.6.1+really5.4.5-1ubuntu0.4
+zlib1g:amd64	1:1.3.dfsg-3.1ubuntu2.3
+zlib1g-dev:amd64	1:1.3.dfsg-3.1ubuntu2.3
+
+Python packages
+action-msgs==2.0.4
+action-tutorials-interfaces==0.33.11
+action-tutorials-py==0.33.11
+actionlib-msgs==5.3.8
+ament-cmake-test==2.5.7
+ament-copyright==0.17.5
+ament-cppcheck==0.17.5
+ament-cpplint==0.17.5
+ament-flake8==0.17.5
+ament-index-python==1.8.4
+ament-lint==0.17.5
+ament-lint-cmake==0.17.5
+ament-package==0.16.5
+ament-pep257==0.17.5
+ament-uncrustify==0.17.5
+ament-xmllint==0.17.5
+angles==1.16.1
+appdirs==1.4.4
+argcomplete==3.1.4
+attrs==23.2.0
+blinker==1.7.0
+bloom==0.14.4
+bond==4.2.0
+breezy==3.3.5
+Brotli==1.1.0
+builtin-interfaces==2.0.4
+catkin-pkg==1.1.1
+catkin-pkg-modules==1.1.1
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.1.6
+colcon-argcomplete==0.3.3
+colcon-bash==0.5.0
+colcon-cd==0.2.1
+colcon-cmake==0.2.30
+colcon-common-extensions==0.3.0
+colcon-core==0.21.3
+colcon-defaults==0.2.9
+colcon-devtools==0.3.0
+colcon-library-path==0.2.1
+colcon-metadata==0.3.1
+colcon-mixin==0.3.2
+colcon-notification==0.3.3
+colcon-output==0.2.15
+colcon-package-information==0.4.1
+colcon-package-selection==0.2.10
+colcon-parallel-executor==0.3.0
+colcon-pkg-config==0.1.0
+colcon-powershell==0.5.0
+colcon-python-setup-py==0.2.9
+colcon-recursive-crawl==0.2.3
+colcon-ros==0.5.0
+colcon-test-result==0.3.8
+colcon-zsh==0.5.0
+colorama==0.4.6
+composition-interfaces==2.0.4
+configobj==5.0.8
+contourpy==1.3.3
+cryptography==41.0.7
+cv-bridge==4.1.0
+cycler==0.12.1
+dbus-python==1.3.2
+decorator==5.1.1
+demo-nodes-py==0.33.11
+Deprecated==1.2.14
+diagnostic-msgs==5.3.8
+diagnostic-updater==4.2.7
+distlib==0.3.8
+distro==1.9.0
+docutils==0.20.1
+domain-bridge==0.5.0
+domain-coordinator==0.12.2
+dulwich==0.21.6
+empy==3.3.4
+example-interfaces==0.12.1
+examples-rclpy-executors==0.19.7
+examples-rclpy-minimal-action-client==0.19.7
+examples-rclpy-minimal-action-server==0.19.7
+examples-rclpy-minimal-client==0.19.7
+examples-rclpy-minimal-publisher==0.19.7
+examples-rclpy-minimal-service==0.19.7
+examples-rclpy-minimal-subscriber==0.19.7
+fastbencode==0.2
+flake8==7.0.0
+flake8-builtins==2.1.0
+flake8-comprehensions==3.14.0
+flake8-docstrings==1.6.0
+flake8-import-order==0.18.2
+flake8-quotes==3.4.0
+fonttools==4.69.1
+fs==2.4.16
+future==1.0.0
+geographic-msgs==1.0.6
+geometry-msgs==5.3.8
+grid-map-msgs==2.2.2
+httplib2==0.20.4
+idna==3.21
+image-geometry==4.1.0
+importlib-metadata==4.12.0
+iniconfig==2.3.1
+interactive-markers==2.5.5
+kiwisolver==1.5.1
+lark==1.1.9
+laser-geometry==2.7.2
+launch==3.4.13
+launch-ros==0.26.13
+launch-testing==3.4.13
+launch-testing-ros==0.26.13
+launch-xml==3.4.13
+launch-yaml==3.4.13
+launchpadlib==1.11.0
+lazr.restfulclient==0.14.6
+lazr.uri==1.0.6
+lifecycle-msgs==2.0.4
+logging-demo==0.33.11
+lxml==5.2.1
+lz4==4.0.2+dfsg
+map-msgs==2.4.1
+matplotlib==3.8.4
+mavros==2.16.0
+mavros-extras==2.16.0
+mavros-msgs==2.16.0
+mccabe==0.7.0
+mercurial==6.7.2
+merge3==0.0.8
+message-filters==4.11.18
+more-itertools==10.2.0
+mpi4py==3.1.5
+mpmath==0.0.0
+nav-msgs==5.3.8
+nav2-common==1.3.14
+nav2-msgs==1.3.14
+notify2==0.3
+numpy==1.26.4
+oauthlib==3.2.2
+octomap-msgs==2.0.1
+osrf-pycommon==2.1.7
+packaging==26.4
+patiencediff==0.2.13
+pcl-msgs==1.0.0
+pendulum-msgs==0.33.11
+pillow==13.0.0
+pip==24.0
+pluggy==1.7.0
+psutil==5.9.8
+pycairo==1.25.1
+pycodestyle==2.11.1
+pydocstyle==6.3.0
+pydot==1.4.2
+pyflakes==3.2.0
+Pygments==2.17.2
+PyGObject==3.48.2
+PyJWT==2.7.0
+pyparsing==3.3.3
+PyQt5==5.15.10
+PyQt5-sip==12.13.0
+pytest==7.4.4
+python-apt==2.7.7+ubuntu5.3
+python-dateutil==4.0.0
+python-qt-binding==2.2.2
+pytz==2024.1
+PyYAML==6.0.4
+qt-dotgraph==2.7.6
+qt-gui==2.7.6
+qt-gui-cpp==2.7.6
+qt-gui-py-common==2.7.6
+quality-of-service-demo-py==0.33.11
+rcl-interfaces==2.0.4
+rclpy==7.1.13
+rcutils==6.7.7
+requests==2.34.2
+resource-retriever==3.4.4
+rmw-dds-common==3.1.1
+roman==3.3
+ros2action==0.32.14
+ros2bag==0.26.11
+ros2bag-mcap-cli==0.26.11
+ros2bag-sqlite3-cli==0.26.11
+ros2cli==0.32.14
+ros2component==0.32.14
+ros2doctor==0.32.14
+ros2interface==0.32.14
+ros2launch==0.26.13
+ros2lifecycle==0.32.14
+ros2multicast==0.32.14
+ros2node==0.32.14
+ros2param==0.32.14
+ros2pkg==0.32.14
+ros2plugin==5.4.6
+ros2run==0.32.14
+ros2service==0.32.14
+ros2topic==0.32.14
+rosbag2-interfaces==0.26.11
+rosbag2-py==0.26.11
+rosdep==0.27.0
+rosdep-modules==0.27.0
+rosdistro==1.1.0
+rosdistro-modules==1.1.0
+rosgraph-msgs==2.0.4
+rosidl-adapter==4.6.10
+rosidl-cli==4.6.10
+rosidl-cmake==4.6.10
+rosidl-generator-c==4.6.10
+rosidl-generator-cpp==4.6.10
+rosidl-generator-py==0.22.2
+rosidl-generator-rs==0.5.0
+rosidl-generator-type-description==4.6.10
+rosidl-parser==4.6.10
+rosidl-pycommon==4.6.10
+rosidl-runtime-py==0.13.3
+rosidl-typesupport-c==3.2.3
+rosidl-typesupport-cpp==3.2.3
+rosidl-typesupport-fastrtps-c==3.6.4
+rosidl-typesupport-fastrtps-cpp==3.6.4
+rosidl-typesupport-introspection-c==4.6.10
+rosidl-typesupport-introspection-cpp==4.6.10
+rospkg-modules==1.6.3
+rpyutils==0.4.2
+rqt-action==2.2.1
+rqt-bag==1.5.6
+rqt-bag-plugins==1.5.6
+rqt-console==2.2.2
+rqt-graph==1.5.6
+rqt-gui==1.6.4
+rqt-gui-py==1.6.4
+rqt-msg==1.5.3
+rqt-plot==1.4.5
+rqt-publisher==1.7.3
+rqt-py-common==1.6.4
+rqt-py-console==1.2.3
+rqt-reconfigure==1.6.4
+rqt-service-caller==1.2.2
+rqt-shell==1.2.3
+rqt-srv==1.2.3
+rqt-topic==1.7.5
+scipy==1.17.1
+sensor-msgs==5.3.8
+sensor-msgs-py==5.3.8
+service-msgs==2.0.4
+setuptools==79.0.1
+shape-msgs==5.3.8
+six==1.16.0
+smclib==4.2.0
+snowballstemmer==2.2.0
+sros2==0.13.6
+statistics-msgs==2.0.4
+std-msgs==5.3.8
+std-srvs==5.3.8
+stereo-msgs==5.3.8
+sympy==1.12
+teleop-twist-keyboard==2.4.1
+tf2-geometry-msgs==0.36.23
+tf2-kdl==0.36.23
+tf2-msgs==0.36.23
+tf2-py==0.36.23
+tf2-ros-py==0.36.23
+tf2-sensor-msgs==0.36.23
+tf2-tools==0.36.23
+tf2-web-republisher-interfaces==1.0.0
+tomli_w==1.0.0
+topic-monitor==0.33.11
+topic-tools==1.3.4
+topic-tools-interfaces==1.3.4
+trajectory-msgs==5.3.8
+turtlesim==1.8.4
+type-description-interfaces==2.0.4
+tzdata==2026.6
+tzlocal==5.2
+ufoLib2==0.16.0
+unicodedata2==15.1.0
+unique-identifier-msgs==2.5.1
+urllib3==2.8.0
+vcstool==0.3.0
+vcstools==0.1.42
+visualization-msgs==5.3.8
+wadllib==1.3.6
+wheel==0.48.0
+wrapt==1.15.0
+xacro==2.1.1
+zipp==1.0.0
+
+TPM commit
+e261deb1b47614eed3400089ce7197dc68acc4eb
+
+GeographicLib payload SHA-256
+c4b25a03ec5845cec4778a54b580aeda676363f2205a89137e8677b2337af3ec  /usr/share/GeographicLib/geoids/egm96-5.pgm
+b434797ece859f8af9c37e1f11bc150ea6fc6e5115c1c6281e1acf5b4219d90c  /usr/share/GeographicLib/geoids/egm96-5.pgm.aux.xml
+0b4f5fa8fc8edc9bbfc18c67d2b2de1bd884542cbccec9b5c6f57cb7bd2895be  /usr/share/GeographicLib/geoids/egm96-5.wld
+cdf0896bb34c1f8ad7ea1c4126cf949fe5069ad9df17c2a66cf3d81da096970e  /usr/share/GeographicLib/gravity/egm96.egm
+fd427a88a944e2df46d3a3e1aefdb17a68e892e3decdf1382f3ca14de9b6f2ae  /usr/share/GeographicLib/gravity/egm96.egm.cof
+590e2c81734e1232b3ef5ca94da3727de86b9f3ea55714960114a3439e996992  /usr/share/GeographicLib/magnetic/emm2015.wmm
+1e49167561e5b25bf290b89bd95671ef2b4ee788d2e864fdcc695c4a8b11ff30  /usr/share/GeographicLib/magnetic/emm2015.wmm.cof
+
+Stereo overlay provenance
+{
+  "architecture": "x86_64",
+  "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "dependency_versions": [
+    "libopencv-dev=4.6.0+dfsg-13.1ubuntu1",
+    "libstdc++6=14.2.0-4ubuntu2~24.04.1",
+    "ros-jazzy-cv-bridge=4.1.0-1noble.20261105.092050",
+    "ros-jazzy-image-geometry=4.1.0-1noble.20261105.070217",
+    "ros-jazzy-image-proc=5.0.13-1noble.20261105.110452",
+    "ros-jazzy-image-transport=5.1.8-1noble.20261105.094051",
+    "ros-jazzy-rclcpp=28.1.23-1noble.20261105.084818"
+  ],
+  "executable_sha256": "7ed555eb51e7d6a641aa8999aae0be6b86d75bc6d91d510572e0e32381c6659e",
+  "library_sha256": "eeea22ebfa2286a61adbb541f143bf3f77d5c1dcf1c09a3266a8ae029756ceb7",
+  "patch_sha256": "9d7ad8da0b52586228605c486794e110ec38c951cdaece978a073e7f2969f87d",
+  "patched_disparity_source_sha256": "2af96134ba015f4db86278f11c341fd15d6b0c1af4e35a3db8706b1a14f9ca41",
+  "ros_distro": "jazzy",
+  "schema_version": "airstack-stereo-overlay/v1",
+  "upstream_archive_sha256": "313d097f361918c0e0c7a547c95b83b8a8deba8cb1a3b4f5909ed55a3a9d2582",
+  "upstream_commit": "6c3df3099bc7b1ec92215719215c8eefd0d3aa69",
+  "upstream_repository": "https://github.com/ros-perception/image_pipeline",
+  "upstream_version": "5.0.13"
+}
+
+Inventory exit: 0
