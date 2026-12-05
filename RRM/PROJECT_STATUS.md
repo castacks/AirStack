@@ -1,3 +1,7 @@
+# M02-SIL-R66 current checkpoint
+
+2026-12-05: **EXTERNAL ARTIFACT REQUIRED.** R63 consistently records the same local image ID. Existing provenance supplies no matching transferable image or immutable manifest. Recovery requires an exact export or matching immutable manifest and the original compatible installed robot underlay. The workspace remains held and operational safety admission is pending. [R66 handoff](handoffs/F00_SIL_M02_R66_HANDOFF.md)
+
 # M02-SIL-R65 current checkpoint
 
 2026-12-05: **BLOCKED — IMAGE ACCESS.** The configured AirLab versioned robot tag returned artifact not found, and the current and historically recorded cache manifests resolve to image IDs different from R63. No registry manifest or retained archive was identified for the exact R63 image. The original mounted underlay remains absent. Bringup remains held and target-specific safety admission remains open. [R65 handoff](handoffs/F00_SIL_M02_R65_HANDOFF.md)
