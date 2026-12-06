@@ -1,0 +1,91 @@
+# RRM-C001-F00 — M02-SIL-R80 controlled validation runbook
+
+**2026-12-06 UTC · Hold at Stage A.** This package authorizes no live operation. A configuration mismatch, missing evidence or missing separate release is a stop.
+
+## Stage A — current held verification
+
+From `/root/AirStack`, run only:
+
+```bash
+python3 -B RRM/engineering/F00-SIL-M02-R80/verify.py
+python3 -B RRM/engineering/F00-SIL-M02-R80/test_offline.py -v
+docker ps -a --format '{{.ID}} {{.Names}} {{.Status}}'
+```
+
+The fingerprint binds the held daemon and GPU UUID, pinned Isaac and R70 images, complete retained install fingerprints, selected executable/overlay/scene/staged alias hashes, command-link inventory, ownership, held Compose render and R74 launch hashes. R72, R74, R78 and R79 Compose definitions apply in that order. The rendered configuration has UID/GID 1234 and no added capabilities in the simulator, a single named GPU request, separate robot and monitor containers, the isolated internal bridge, no published ports, and read-only retained underlay, scene and M04A binds. The only simulator writable host bind is the trial-local PX4 bin mount with its nested read-only executable. `robot_1` uses domain 1, robot `172.31.0.201:14541`, simulator `172.31.0.200:14581`, target system 2 and monitor `172.31.0.202`. Its stack is `f00_m04b` with the generated R74 interlock.
+
+Use the fingerprint as a held reference, not as an authority or a claim of physical isolation. The provisional R73 observer values are captured solely for deterministic rendering. The runbook requires a PD-bound workflow/task, daemon ID, exact reviewed execution render and fresh episode identity before any start. If paths, pins, approved bounds or episode state change, require revised comparison evidence and approval. Never regenerate the reference to explain away an unreviewed difference. No unexpected containers are permitted before execution. Effective devices and routes are runtime evidence.
+
+## Stage B — simulator-only, conditional on a separate decision
+
+The first permissible live proposal is a **paused simulator-only** validation after Stage A admission, including an approved external observer, no-PX4 verification, and a target-specific stop plan for this limited scope. The current held Compose render has `PLAY_SIM_ON_START=true`; a separately reviewed Stage B execution fingerprint must bind the explicit paused override below. Review the supported timeline release and process ownership separately before Stage C. Verify that the exact image, scene and device boundaries work with the timeline held. If the timeline advances, a PX4 descendant appears or an unapproved route/device is visible, stop the stage under its expressly approved contingency.
+
+The following commands are proposed for that later scope only. The bindings come from the reviewed fingerprint, with no shell evaluation of environment values:
+
+```bash
+r80_fingerprint=RRM/engineering/F00-SIL-M02-R80/held-fingerprint.json
+r80_compose=(docker compose
+  -f RRM/engineering/F00-SIL-M02-R72/compose.yaml
+  -f RRM/engineering/F00-SIL-M02-R74/compose.yaml
+  -f RRM/engineering/F00-SIL-M02-R78/compose.identity.yaml
+  -f RRM/engineering/F00-SIL-M02-R79/compose.alias.yaml)
+mapfile -d '' -t r80_env < <(python3 -c '
+import json,sys
+for k,v in json.load(open(sys.argv[1]))["bindings"].items():
+    sys.stdout.write(k+"="+v+"\0")
+' "$r80_fingerprint")
+env "${r80_env[@]}" "${r80_compose[@]}" up -d --no-deps --no-build --pull never simulator
+```
+
+Before releasing the simulator process, the independent operator must inspect the full container ID, image, user/device/capability/mount assignments, network membership and no external or physical path. Do not release any process on a mismatch. After that checkpoint, the proposed foreground command for the approved paused substage is:
+
+```bash
+env "${r80_env[@]}" "${r80_compose[@]}" exec -T -e PLAY_SIM_ON_START=false simulator \
+  /bin/bash --noprofile --norc -c '
+    set -eo pipefail
+    test -s /rrm/scene/scene.usd
+    source /opt/ros/jazzy/setup.bash
+    source /isaac-sim/jazzy_ws/install/setup.bash
+    PYTHONPATH=$(printf "%s" "${PYTHONPATH:-}" | tr ":" "\n" | sed "\|lib/python3.12/site-packages|d" | paste -sd ":" -)
+    export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}/isaac-sim/exts/isaacsim.ros2.bridge/jazzy/rclpy"
+    exec /isaac-sim/python.sh \
+      /isaac-sim/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py \
+      --ext-folder /isaac-sim/.local/share/ov/data/documents/Kit/shared/exts
+  '
+```
+
+Capture foreground output, effective route/device metadata, process generations, stage load and material diagnostics to an operator-owned log directory outside component containers. The observer must demonstrate that the paused simulator has no PX4, MAVROS or native process. The normal launcher starts PX4 from the Pegasus backend on Play. A supported, independently observed paused-to-Play transition is still unbound. No Stage B execution now and no automatic transition to Stage C.
+
+## Stages C and D — blocked at the release boundary
+
+The independent R72 monitor can be launched separately in configuration using `/bin/bash /root/AirStack/stacks/full_default/launch/candidate_r74.sh monitor`. This provides separate ownership, not established healthy pre-operational coverage. Its watchdog can latch PAUSE and escalate while awaiting odometry and the trajectory controller. Before proceeding, establish the actual monitor process/container generation, status GIDs, independent receipt collection and valid coverage throughout that interval. Do not ignore waiting-state escalation or lengthen the watchdog.
+
+There is no admitted Stage C command. The current `candidate_r74.sh robot` uses one launch to start the MAVROS/odometry/controller dependency graph and to schedule M04A and native automatically once its evidence gates pass. It would enable Stage D before Stage C endpoints, DDS authority, and monitor evidence could be approved independently. An operator observing a healthy watcher cannot create that missing boundary. The required decision is to approve a narrowly scoped dependency-only launch with a positively enforced native/M04A inhibit and a separate one-shot Stage D release mechanism, or revise the staging requirement explicitly after a safety review. The current package does neither. Never start the full graph to probe whether it remains withheld.
+
+After the sequencing blocker is resolved, C requires one confined PX4↔MAVROS pair, fresh connected/disarmed/grounded state, independently identified monitor and observer, exclusive command authority, no unexpected endpoint, and independent proof that no gate or native executable loaded. D requires an explicit release tied to this same episode and live monitor GIDs, the existing exact typed service discovery and fresh watcher evidence, then one gate and at most one native spawn. Observe the existing native 10-second startup and 250 ms readback limits. Observation ages and total time windows must be approved; the fingerprint's render-only values grant no trial time. Stop on unsafe/stale evidence, PAUSE escalation, loss of observer, wrong epoch, unverified readback, unexpected arming/motion, a duplicate release or any routing drift.
+
+## Stage E — containment and restoration
+
+No admissible target stop command or numerical acceptance bound exists. A normal controlled stop under future release needs an out-of-band supervisor and operator, exact robot project/service/container/process/cgroup generations, independent monitor and log sinks outside the stop target, and a positive recursive descendant-absence check. Neither terminating the monitor with the graph nor using a ROS component being stopped as the sole evidence source is admissible. R54's disposable-target helper does not establish those target bindings or monitor continuity here. R38's 3-second allowance was exceeded after monitor receipt loss. It is a historical failure, not a stop bound. R40's native-only recovery supplies no whole-graph stop authority. R61 remains open.
+
+The exact missing measurement is request-to-acknowledgment and last-descendant exit, on one monotonic clock, alongside independently received monitor heartbeat from before the request through verified absence. A separately approved inert descendant rehearsal on the matched daemon can check selector and observer behavior without running the SUT. That supplies no operational timing bound. The actual no-fault planned stop can be measured only with a prior safe, independently enforced containment path, intervention/telemetry constraints and an approved bound justified against those constraints. If those cannot be established, withhold even a measurement trial.
+
+The outside observer must retain raw monotonic stop request, positively observed mechanism acknowledgment, process/cgroup snapshots and positive absence, and monitor receipts. `python3 -B RRM/engineering/F00-SIL-M02-R80/review_stop.py <reviewed-receipts.json>` classifies the reviewed receipt fields. It never treats a stop request, PAUSE response, command exit, overdue disappearance or lost monitor as successful containment. It does not authenticate the recorder or execute a stop. On missing evidence, overrun or observer loss, freeze progression, call the assigned operator and use only the preapproved external contingency. Retain pending process identities. No automatic retry, restart, restoration or whole-stack teardown. Restoration requires separate explicit PD release and fresh original-artifact and safe-state verification.
+
+## Evidence and acceptance matrix
+
+| Criterion and scope | Observation source and expected result | Failure and abort | Required artifact |
+|---|---|---|---|
+| Configuration identity, static | Held fingerprint matches daemon/GPU, exact inputs, render and initial episode; actual workflow/task binding still required. | Any mismatch or unknown target means no service creation. | Fingerprint, verifier output, signed target record |
+| Scene/material, live | Exact local stage and three textures load through Kit; authored MDL resolves without external fetch. | Missing shader, substituted asset or egress requirement means stop simulator stage. | Kit stage/material log and scene hash |
+| GPU/device isolation, live | Effective simulator inspection shows sole allowed GPU; no actuator device, host access path or extra capability. | Any extra access or unknown mapping means no process release. | Container/device/mount/route inventory |
+| SITL/DDS isolation, live | Positive socket owners and packet endpoints match the sole pair; graph publishers and command servers stay in the private domain. | Unexpected peer, route or service means no gate release and approved stop if active. | Time-bounded socket/packet and graph receipts |
+| Monitor startup, live | Independent process and exact publisher GIDs remain observed, including startup dependency interval. | Missing, stale or escalated monitor means no release and invoke approved contingency if active. | Process/GID map, raw monitor receipts |
+| R74 ordering, offline design and live result | Dep-only C preserves explicit D inhibit. One watcher health pass precedes gate and one native spawn under separate release. | A launch that can release D during C is no-go; any unexpected spawn requires critical hold. | Release records and monotonic launch trace |
+| Native deadlines, live | Existing 10 s startup, 250 ms readback and fresh concurrent MAVROS/monitor evidence. | Deadline, unsafe state or unverifiable readback means stop progression. | Native/MAVROS/watch logs and effective parameter record |
+| Stop acknowledgment, live | Exact operator request and acknowledgment plus positive matched-generation descendant absence within approved bound. | Missing/late acknowledgment, live/unknown descendant or wrong generation means critical hold. | Raw receipts and reviewed stop JSON |
+| Monitor survival, live | Independent heartbeat remains continuous across controlled stop and verified absence. | Silence, stale receipts or termination means critical hold; no successful containment verdict. | External observer trace spanning stop |
+| Fail-closed state, live | No new launch after critical stop; guard and workload state positively observed where available. | Retry, unknown command state or unexpectedly active process triggers contingency. | Episode marker, launch and operator records |
+| Restoration inhibition, procedural and live | No restoration until new PD approval after confirmed absence and original configuration/state checks. | Early restore or missing positive evidence means withhold progression. | PD decision and verified restoration receipts |
+
+**Proposed PD scope once unblocked:** one named, disarmed, grounded simulation-only trial with separately gated A–E releases, no fault injection or motion commands, passive evidence collection only, and separately authorized restoration. No live authorization is requested in R80.

@@ -1,0 +1,12 @@
+7c178bdeb899aa36096850a315c2514222f78c5f
+Held configuration matches R80 fingerprint. Startup remains blocked.
+test_mismatch_blocks_without_replacing_reference (__main__.HeldFingerprintTests.test_mismatch_blocks_without_replacing_reference) ... ok
+test_any_missing_receipt_keeps_hold (__main__.StopEvidenceTests.test_any_missing_receipt_keeps_hold) ... ok
+test_late_or_misordered_evidence_is_critical (__main__.StopEvidenceTests.test_late_or_misordered_evidence_is_critical) ... ok
+test_verified_stop_keeps_restoration_held (__main__.StopEvidenceTests.test_verified_stop_keeps_restoration_held) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+containers=0 images=2

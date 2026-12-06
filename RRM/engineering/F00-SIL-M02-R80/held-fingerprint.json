@@ -1,0 +1,91 @@
+{
+  "bindings": {
+    "RRM_R72_CANDIDATE": "/root/rrm-r70-candidate",
+    "RRM_R72_GPU_ID": "GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c",
+    "RRM_R72_SCENE_DIR": "/root/rrm-r78-token-scene.WUqWOfaf",
+    "RRM_R72_SIM_IMAGE": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d",
+    "RRM_R72_STACK": "/root/rrm-r80-held/launch",
+    "RRM_R74_DURATION_S": "15",
+    "RRM_R74_EPISODE_DIR": "/root/rrm-r80-held/episode",
+    "RRM_R74_FRESHNESS_S": "1",
+    "RRM_R74_MONITOR_GIDS": "",
+    "RRM_R74_STARTUP_S": "2.5",
+    "RRM_R79_PX4_STAGE": "/root/rrm-r79-px4-isu7z11p"
+  },
+  "container_images": [
+    {
+      "id": "sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625",
+      "platform": "linux/amd64",
+      "repo_digests": []
+    },
+    {
+      "id": "sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf",
+      "platform": "linux/amd64",
+      "repo_digests": [
+        "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d"
+      ]
+    }
+  ],
+  "daemon_id": "b950a25a-a149-4cf5-bbfa-74e8413a4255",
+  "file_sha256": {
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R72/compose.yaml": "bc9b34cadba04324a4813be1cef2265c02b6f3b22dfd9a1f79ca56e30b41823a",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R72/monitor.launch.xml": "aa78bee3a0ff3c351d4e3f40efa829433518938ddda0c81f0f36e3392a70227d",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R73/startup_watch.py": "6f5040738a5336e65e5c78f0a8ec3ea34629bc39fd5f212cf5148310d3dd7400",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R74/compose.yaml": "cda6ebe12f2cc352dc129ce4adbbf0841d17d259dcb34241ca0887f29e374bb2",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R74/interlock.py": "033b859aee12d0f88a47d2633d3c1ea76cef0d5474ec83d53e308bdea82afe8a",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R78/compose.identity.yaml": "4fe1752f0405712c307f5b50f555dc1ccc2244ef9f32e672cbd4fbfbf29b380b",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R79/compose.alias.yaml": "5ee59b1b29de1c2dcb259c45ac0c7d5882fdec9b3ec78e4455b4cdd85aa905a6",
+    "/root/AirStack/common/fastdds.xml": "70561d8b76dad39595298057dff5febdf8fd4ea703f3565561ebcc78f2fc941c",
+    "/root/AirStack/simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/logic/backends/tools/px4_launch_tool.py": "725a19fe93f03949cbd7de01d5f9cff28d97804af38690ccaf711c8f0e306cdd",
+    "/root/AirStack/simulation/isaac-sim/launch_scripts/example_one_px4_pegasus_launch_script.py": "6170c2737bf5ea3008a4c709aefa3b5e4ce4107fb3a7af1fef021de2e3bd43d5",
+    "/root/AirStack/simulation/isaac-sim/launch_scripts/pegasus_app.py": "49a1fec5008c2082086604307c38aa55943573f7b63c001c122cd6679afd8d35",
+    "/root/rrm-r70-candidate/m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py": "bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6",
+    "/root/rrm-r70-candidate/m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py": "d981e3e6f917c5be7a578081feca3f3da4a4e697ed3162ec262a7b815520f5fc",
+    "/root/rrm-r70-candidate/robot/ros_ws/build/robot_interface/robot_interface_node": "5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab",
+    "/root/rrm-r70-candidate/robot/ros_ws/install/local_setup.bash": "0e10d666bbf43cf559467b11b75cf6d26cf8d210e7f94e79dfe5a7dddb2fe91c",
+    "/root/rrm-r70-candidate/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so": "5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b",
+    "/root/rrm-r78-token-scene.WUqWOfaf/Materials/Textures/WireframeBlur_basecolor.png": "deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9",
+    "/root/rrm-r78-token-scene.WUqWOfaf/Materials/Textures/WireframeBlur_blue.png": "44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b",
+    "/root/rrm-r78-token-scene.WUqWOfaf/Materials/Textures/Wireframe_blue.png": "940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e",
+    "/root/rrm-r78-token-scene.WUqWOfaf/scene.usd": "8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a",
+    "/root/rrm-r79-px4-isu7z11p/bin/px4": "8382c08cd06e2917e11c3d9bf22f1cd037b3ef8592f7e8caa6355f3e7a41504f",
+    "/root/rrm-r79-px4-isu7z11p/bin/px4-alias.sh": "6d300e9c1d1574eb9ca1aaf76847cc415c44ad2c0ee7f6c23562d3f364c77f0b",
+    "/root/rrm-r80-held/launch/candidate_r74.sh": "a955570f3fac2cb02987e6eebb63f47123ddf91a2f2b8147af56557c7a3c9bbd",
+    "/root/rrm-r80-held/launch/f00_m04b.launch.xml": "3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe",
+    "/root/rrm-r80-held/launch/interface_r74.launch.py": "5967182a8407d73e58bc531c9a5a6972919ceffdf9ea3e70f415d0404fca242e",
+    "/root/rrm-r80-held/launch/stack.launch.xml": "fb9c14e4fa262a306c44bd812bbfdfb5dc1fa7fae7fb12a453e4a5dcb3a795a8"
+  },
+  "gpu": "GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c",
+  "held": true,
+  "install_fingerprints": {
+    "/root/AirStack/robot/ros_ws/install": {
+      "entries": 4185,
+      "sha256": "3ff9b4426e42e155fecb9b3b00a083dae79660fb2d0f8eafbb9539ddc4c20c4c",
+      "unresolved_symlinks": []
+    },
+    "/rrm-m04a/install": {
+      "entries": 57,
+      "sha256": "e7b5955f30756af056062dcfbfaa61c57cc36a4fa0bff247f326bf82c089d21b",
+      "unresolved_symlinks": []
+    }
+  },
+  "px4_links_sha256": "74a3bb17953ce2f8ffabc934b958e4d3b0e027ece976d2ceb9ed3c0511d9e83e",
+  "px4_ownership": {
+    "bin": [
+      0,
+      0,
+      "0o1777"
+    ],
+    "px4": [
+      0,
+      0,
+      "0o755"
+    ],
+    "px4-alias.sh": [
+      1234,
+      1234,
+      "0o644"
+    ]
+  },
+  "render_sha256": "0e10aee8ba2667d36f84f7ee428e56650839c6c8c465bf75fbfbe9568f31b2f7"
+}

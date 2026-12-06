@@ -1,3 +1,7 @@
+# M02-SIL-R80 current checkpoint
+
+2026-12-06: **BLOCKED — VALIDATION SEQUENCING.** The held configuration matches the R80 fingerprint. The current R74 robot entry combines Stage C dependencies with automatic one-shot M04A/native admission, so it cannot preserve a separate Stage D release. Startup-phase monitor coverage and a target-bound stop/acceptance basis remain independently unresolved. No live release requested or executed. [R80 handoff](handoffs/F00_SIL_M02_R80_HANDOFF.md)
+
 # M02-SIL-R79 current checkpoint
 
 2026-12-06: **CONFIGURATION RECONCILED — LIVE SAFETY VALIDATION REQUIRED.** A scoped trial-local PX4 bin mount allows Pegasus's existing alias write as UID/GID 1234. Executable and command-link identities were preserved in offline fixtures. The recovered stage's Kit material files and imports are present in the pinned image. Actual Kit resolution, simulator operation, isolation, monitor coverage and bounded containment remain live-only. Bringup held. [R79 handoff](handoffs/F00_SIL_M02_R79_HANDOFF.md)
