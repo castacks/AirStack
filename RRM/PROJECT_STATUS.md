@@ -1,3 +1,7 @@
+# M02-SIL-R77 current checkpoint
+
+2026-12-06: **BLOCKED — SCENE ASSET ACCESS.** The exact AirStack Isaac Sim image was pulled and verified as Linux/amd64. The bundled Nucleus client returned `ERROR_CONNECTION` for one bounded read of the original scene. No scene bytes or dependency closure were verified. The current capability-dropped root simulator configuration also cannot traverse `/isaac-sim`. Bringup held. [R77 handoff](handoffs/F00_SIL_M02_R77_HANDOFF.md)
+
 # M02-SIL-R76 current checkpoint
 
 2026-12-06: **BLOCKED — SIMULATOR ARTIFACT.** The existing AirStack Isaac Sim manifest reference resolves from configuration but is absent from the held daemon. The default Nucleus-derived scene and its local dependency closure remain unverified. R72/R74 preserve the retained R70 underlay and interlocked launch in the structural render. Effective GPU/isolation, monitor readiness and bounded stop/restoration remain open. Startup withheld. [R76 handoff](handoffs/F00_SIL_M02_R76_HANDOFF.md)

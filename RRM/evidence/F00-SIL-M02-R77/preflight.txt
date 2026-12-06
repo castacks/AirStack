@@ -1,0 +1,19 @@
+RRM-C001-F00 — M02-SIL-R77
+2026-12-06 UTC
+0f222c97d205cfc3b4b5ddb33d8a5ee82333b9a4
+Only service selected: isaac-sim-livestream; immutable manifest 3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d
+Registry manifest inspect returned config dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf; 11660937942 compressed layer bytes.
+containers=0 images=1 arch=x86_64 root=/osmo/run/docker
+GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c, NVIDIA RTX PRO 5000 Blackwell, 580.126.20, 48935 MiB
+Configured Nucleus source: omniverse://airlab-nucleus.andrew.cmu.edu/NVIDIA/Assets/Isaac/5.1/Isaac/Environments/Grid/default_environment.usd
+Configured Nucleus username/password entries present; values omitted.
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: C = US, ST = Pennsylvania, O = Carnegie Mellon University, CN = airlab-storage.andrew.cmu.edu
+Hash used: SHA256
+Signature type: RSA-PSS
+Verification: OK
+Verified peername: airlab-nucleus.andrew.cmu.edu
+Server Temp Key: X25519, 253 bits
+DONE

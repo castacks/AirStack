@@ -1,0 +1,15 @@
+Local scene staging inventory (only file names):
+/root/rrm-r77-scene.u8SUgch6
+Image default user=root workdir=/isaac-sim
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /tmp/tmp.KjSXHDUMTF/launch/f00_m04b.launch.xml
+fb9c14e4fa262a306c44bd812bbfdfb5dc1fa7fae7fb12a453e4a5dcb3a795a8  /tmp/tmp.KjSXHDUMTF/launch/stack.launch.xml
+5967182a8407d73e58bc531c9a5a6972919ceffdf9ea3e70f415d0404fca242e  /tmp/tmp.KjSXHDUMTF/launch/interface_r74.launch.py
+/tmp/tmp.KjSXHDUMTF/launch/interface_r74.launch.py:117:        from interlock import Interlock
+/tmp/tmp.KjSXHDUMTF/launch/interface_r74.launch.py:118:        actions.extend(Interlock(dependency_gate, robot_interface_node).actions())
+/tmp/tmp.KjSXHDUMTF/launch/stack.launch.xml:2:  <include file="/root/AirStack/stacks/full_default/launch/interface_r74.launch.py" />
+
+Target render with verified local image and observed GPU, no unverified scene:
+error while interpolating services.simulator.volumes.[].source: required variable RRM_R72_SCENE_DIR is missing a value: Set approved complete local scene directory
+Render exit=1
+PID1 hold=false
+Final containers=0 running=0 images=2

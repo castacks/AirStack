@@ -1,0 +1,4 @@
+Nucleus root stage read: Result.ERROR_CONNECTION
+There was an error running python
+
+R77 scene read container exit: 1

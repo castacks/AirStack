@@ -1,0 +1,9 @@
+find: ‘/isaac-sim’: Permission denied
+find: Failed to restore initial working directory: /isaac-sim: Permission denied
+
+Inspecting the packaged client as image directory owner UID/GID 1234 with no capabilities.
+drwxr-x--- 1 1234 1234 4096 Oct  3 23:59 /isaac-sim
+-rwxr-xr-x 1 1234 1234 2345 Oct 17  2025 /isaac-sim/python.sh
+/isaac-sim/kit/extscore/omni.client.lib/omni/client/__init__.py
+/isaac-sim/kit/extscore/omni.client.lib/bin/libomniclient.so
+/isaac-sim/extscache/omni.usd.libs-1.0.1+69cbf6ad.lx64.r.cp311/pxr/UsdUtils/__init__.py

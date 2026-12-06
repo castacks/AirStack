@@ -1,0 +1,25 @@
+# RRM-C001-F00 — M02-SIL-R77
+
+**2026-12-06 UTC · BLOCKED — SCENE ASSET ACCESS**
+
+Predecessor RRM-C001-F00 — M02-SIL-R76 at `0f222c97d205cfc3b4b5ddb33d8a5ee82333b9a4`, verified on clean `ore_proj`.
+
+## Exact simulator image recovered
+
+AirStack Compose resolved `isaac-sim-livestream` to `airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d`. The configured AirLab registry returned that manifest and config digest `sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf`, describing 11,660,937,942 compressed layer bytes. Local storage had 4.0 TiB free and the host exposed the previously identified RTX PRO 5000 Blackwell GPU. This is a resource observation. GPU compatibility and workflow quota remain distinct from host inventory.
+
+One bounded pull from `/root/AirStack` used `ISAAC_SIM_IMAGE=<exact manifest reference> ./airstack.sh images pull isaac-sim-livestream`. It selected only that service, exited 0, and local inspection confirmed the full repo manifest digest, expected config ID and `linux/amd64`. No image was substituted or rebuilt. [Preflight](../evidence/F00-SIL-M02-R77/preflight.txt) · [Pull log](../evidence/F00-SIL-M02-R77/image-pull.log) · [Local image identity](../evidence/F00-SIL-M02-R77/image-identity.txt)
+
+## Original scene and access failure
+
+The existing AirStack Nucleus configuration supplies asset root `omniverse://airlab-nucleus.andrew.cmu.edu/NVIDIA/Assets/Isaac/5.1`. Pegasus resolves `Default Environment` as the original stage `Isaac/Environments/Grid/default_environment.usd` beneath that root. Verified TLS reached the configured Nucleus host without testing asset authorization. The exact image contains the bundled `omni.client` library. Its standalone read ran through the packaged Python interpreter with the production entrypoint bypassed, no GPU, no capabilities, and the existing Nucleus credential inputs supplied without logging them. No Kit, simulator or ROS process was started. The client read the exact original URL once and returned `Result.ERROR_CONNECTION` before providing bytes or version. This result does not locate the cause in DNS, authentication, server state or the Nucleus protocol. [Client library API](https://docs.omniverse.nvidia.com/kit/docs/client_library/latest/docs/python.html) · [R76 scene identity](F00_SIL_M02_R76_HANDOFF.md) · [Scene read evidence](../evidence/F00-SIL-M02-R77/scene-retrieval.txt)
+
+The staging directory is empty. No root checksum, version, asset graph, or local closure was verified. The concrete prerequisite is a verified byte-preserving delivery of that same original stage and its referenced USD layers, materials, textures and other assets, with source/version provenance, available checksums and a locally resolvable relative layout. Verify the complete delivery at the expected read-only `/rrm/scene/scene.usd` binding. Preserve original asset bytes and keep egress closed. The repository's scene collector depends on an active Kit app and was outside R77 authorization. No other scene or unrelated source was queried. [AirStack scene collector](../../simulation/isaac-sim/utils/scene_prep.py)
+
+## Held configuration and remaining admission
+
+R74 regenerated the launch directory from the retained R70 mounts and produced the recorded `f00_m04b`, stack and interlocked interface hashes. R76's structural render supplies the read-only underlay/M04A wiring. The R77 target render with the verified local simulator reference and observed GPU still refused the missing `RRM_R72_SCENE_DIR`. PID 1 retained `OSMO_AIRSTACK_UP=false`; the daemon ended at zero containers and two images. [R77 configuration checks](../evidence/F00-SIL-M02-R77/config-checks.txt) · [R76 structural render](../evidence/F00-SIL-M02-R76/reconciliation.txt)
+
+A secondary configuration issue was verified independently of the scene. The image defaults to root, while `/isaac-sim` is mode 0750, owned by UID/GID 1234. The capability-dropped root probe could not traverse it. The same read-only probe as UID/GID 1234 could read the interpreter and client. A reviewed RRM-only simulator user or mount-permission adjustment is required before launcher validation. This does not establish that UID 1234 can run unprivileged Isaac, write required state, or access only the approved GPU. No privilege or protected configuration was changed. [Read-only image inspection](../evidence/F00-SIL-M02-R77/client-inventory.txt)
+
+Startup remains withheld. After scene and configuration closure, separately bind the actual OSMO workflow and daemon, prove effective GPU/device and exclusive SITL/DDS routes with no physical path, establish independent monitor and observer coverage before native activation and through dependency loss, and prevalidate bounded containment and restoration. No automatic recovery. Restoration requires separate PD approval. F00 mappings, M01-SF01, historical evidence, protected files and RRM-transfer were preserved. [R76 validation sequence](F00_SIL_M02_R76_HANDOFF.md)
