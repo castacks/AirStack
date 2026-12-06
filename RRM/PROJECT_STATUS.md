@@ -1,3 +1,7 @@
+# M02-SIL-R75 current checkpoint
+
+2026-12-06: **BLOCKED — TARGET ISOLATION.** The existing daemon has no running containers and retains the R70 robot candidate. The normal render remains privileged and selects the stock stack. The R74 target render is blocked on an approved local simulator image, GPU binding and scene directory. Workflow binding, independent live monitor coverage and bounded containment/restoration remain open. No startup release. [R75 handoff](handoffs/F00_SIL_M02_R75_HANDOFF.md)
+
 # M02-SIL-R74 current checkpoint
 
 2026-12-06: **PRE-START INTEGRATION VERIFIED — EXTERNAL TARGET EVIDENCE REQUIRED.** The R74 derived launch consumes a one-shot watcher interlock before M04A and rechecks fresh evidence before native release. Offline launch and ROS adapter fixtures passed. The intended simulator, asset and isolation identities, independent monitor provenance and startup feasibility, and target-specific stop/restoration remain unverified. Bringup held. [R74 handoff](handoffs/F00_SIL_M02_R74_HANDOFF.md)

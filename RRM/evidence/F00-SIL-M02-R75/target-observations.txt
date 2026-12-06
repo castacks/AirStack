@@ -1,0 +1,38 @@
+RRM-C001-F00 — M02-SIL-R75
+2026-12-06 UTC
+1020f438a1f1c6083392a719f5891395e874c385
+containers=0 running=0 images=1 cpus=48 memory=232195321856 runtime=nvidia
+bridge bridge
+host host
+none null
+445a1f62e4e0 airlab-docker.andrew.cmu.edu/airstack/airstack:cache_robot-x86-64_dev
+445a1f62e4e0 airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev
+GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c, NVIDIA RTX PRO 5000 Blackwell
+terminal {'OSMO_AIRSTACK_UP': '<unset>', 'OSMO_WORKFLOW_ID': '<unset>', 'OSMO_TASK_NAME': '<unset>', 'AUTOLAUNCH': '<unset>', 'ISAAC_SIM_LIVESTREAM': '<unset>', 'NUM_ROBOTS': '<unset>', 'AIRSTACK_BRANCH': '<unset>'}
+PID1 {'OSMO_AIRSTACK_UP': 'false', 'OSMO_WORKFLOW_ID': '<unset>', 'OSMO_TASK_NAME': '<unset>', 'AUTOLAUNCH': 'true', 'ISAAC_SIM_LIVESTREAM': 'true', 'NUM_ROBOTS': '1', 'AIRSTACK_BRANCH': 'ore_proj'}
+/dev/bus/usb present
+/root/docker/isaac-sim absent
+5badb2bb1c660e64012d88e09f695181e8ec7132fee91b9bdd9e85a7d34e52ab  /root/rrm-r70-candidate/robot/ros_ws/build/robot_interface/robot_interface_node
+MAVROS plugin is installed as a regular file; hash it directly.
+5173ece556bed1d09911c17c690f3702d42d4bcb1b95c9322a8d8d01e45e667b  /root/rrm-r70-candidate/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /root/rrm-r70-candidate/m04a/stacks/full_default/launch/f00_m04b.launch.xml
+d981e3e6f917c5be7a578081feca3f3da4a4e697ed3162ec262a7b815520f5fc  /root/rrm-r70-candidate/m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py
+/tmp/tmp.qFjQyiujYH/launch/interface_r74.launch.py:117:        from interlock import Interlock
+/tmp/tmp.qFjQyiujYH/launch/interface_r74.launch.py:118:        actions.extend(Interlock(dependency_gate, robot_interface_node).actions())
+/tmp/tmp.qFjQyiujYH/launch/stack.launch.xml:2:  <include file="/root/AirStack/stacks/full_default/launch/interface_r74.launch.py" />
+
+Normal target render (filtered)
+time="2026-12-06T02:43:55Z" level=warning msg="The \"DISPLAY\" variable is not set. Defaulting to a blank string."
+time="2026-12-06T02:43:55Z" level=warning msg="The \"DISPLAY\" variable is not set. Defaulting to a blank string."
+time="2026-12-06T02:43:55Z" level=warning msg="The \"DISPLAY\" variable is not set. Defaulting to a blank string."
+{'airstack_network': {'name': 'airstack_airstack_network', 'driver': 'bridge', 'ipam': {'driver': 'default', 'config': [{'subnet': '172.31.0.0/24'}]}}}
+isaac-sim-livestream {'image': 'airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d', 'privileged': True, 'ipc': 'host', 'networks': {'airstack_network': {'ipv4_address': '172.31.0.200'}}, 'ports': [{'mode': 'ingress', 'target': 49100, 'published': '49100', 'protocol': 'tcp'}, {'mode': 'ingress', 'target': 49099, 'published': '49099', 'protocol': 'udp'}]} {'AUTOLAUNCH': 'true', 'ISAAC_SIM_LIVESTREAM': 'true', 'AIRSTACK_STACK_ENTRY': None, 'SIM_IP': None, 'OFFBOARD_BASE_PORT': None, 'ONBOARD_BASE_PORT': None}
+robot-desktop {'image': 'airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev', 'privileged': True, 'ipc': None, 'networks': {'airstack_network': None}, 'ports': [{'mode': 'ingress', 'target': 22, 'published': '2223-2243', 'protocol': 'tcp'}]} {'AUTOLAUNCH': 'true', 'ISAAC_SIM_LIVESTREAM': None, 'AIRSTACK_STACK_ENTRY': 'stack', 'SIM_IP': '172.31.0.200', 'OFFBOARD_BASE_PORT': '14540', 'ONBOARD_BASE_PORT': '14580'}
+
+Actual target R72/R74 render with no synthesized simulator identity
+error while interpolating services.simulator.deploy.resources.reservations.devices.[].device_ids.[]: required variable RRM_R72_GPU_ID is missing a value: Set the approved NVIDIA GPU UUID
+error while interpolating services.simulator.environment.NVIDIA_VISIBLE_DEVICES: required variable RRM_R72_GPU_ID is missing a value: Set the approved NVIDIA GPU UUID
+error while interpolating services.simulator.image: required variable RRM_R72_SIM_IMAGE is missing a value: Set separately approved immutable local simulator reference
+error while interpolating services.simulator.volumes.[].source: required variable RRM_R72_SCENE_DIR is missing a value: Set approved complete local scene directory
+Candidate render exit=1
+Final containers=0 running=0
