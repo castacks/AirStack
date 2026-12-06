@@ -1,0 +1,7 @@
+# Apply after R72, R74, R78, R79 and R81. This file grants no startup authority.
+services:
+  simulator:
+    environment:
+      PLAY_SIM_ON_START: "false"
+  robot:
+    profiles: [stage-c]

@@ -1,3 +1,7 @@
+# M02-SIL-R84 current checkpoint
+
+2026-12-06: **BLOCKED — EXTERNAL RECORDER.** The matched held daemon and paused R84 render preserve the simulator scope and the opt-in R81 Stage C robot profile. External recorder qualification, submitted target binding, effective isolation, independent monitor readiness, scoped stop authority and contingency, and a supported paused-to-Play operation remain open. **STOP BOUND UNVERIFIED.** Operational startup remains held and Stage D remains prohibited. [R84 handoff](handoffs/F00_SIL_M02_R84_HANDOFF.md)
+
 # M02-SIL-R83 current checkpoint
 
 2026-12-06: **TARGET INSTRUMENTATION QUALIFIED — OPERATIONAL STOP BOUND PENDING.** The held OSMO daemon supported scoped inert stop trials and independent PID, cgroup and post-absence monitor receipts. **STOP BOUND UNVERIFIED.** Live target binding, startup monitor health, independent capture outside OSMO, an approved contingency and a stage hazard-based operational limit remain open. Stage A remains held. [R83 handoff](handoffs/F00_SIL_M02_R83_HANDOFF.md)

@@ -1,0 +1,46 @@
+RRM-C001-F00 — M02-SIL-R84
+2026-12-06 UTC
+Predecessor 15033d777eb5099d7fe1262d8823e0aab4c7df92
+
+Held R80 reference verification (non-operational install hash probe only)
+Held configuration matches R80 fingerprint. Startup remains blocked.
+
+R84 static render with Compose config only
+387dc823e8384362a1f4798cf47b6e8e38e33222fc0b5f40198d8613824c9c36  RRM/evidence/F00-SIL-M02-R84/static-render.json
+
+Static render refusal with isolated mutated overlay
+PASS: HOLD: R84 profile render differs beyond the two intended settings
+
+Existing R81 offline release and inhibit policy tests
+test_abort_after_release (__main__.ReleaseTests.test_abort_after_release) ... ok
+test_abort_before_release (__main__.ReleaseTests.test_abort_before_release) ... ok
+test_authorization_predating_stage_c_readiness (__main__.ReleaseTests.test_authorization_predating_stage_c_readiness) ... ok
+test_bad_signature_or_malformed_payload (__main__.ReleaseTests.test_bad_signature_or_malformed_payload) ... ok
+test_concurrent_attempts_consume_at_most_once (__main__.ReleaseTests.test_concurrent_attempts_consume_at_most_once) ... ok
+test_consumption_persistence_failure_latches (__main__.ReleaseTests.test_consumption_persistence_failure_latches) ... ok
+test_default_held_and_ready_do_not_release (__main__.ReleaseTests.test_default_held_and_ready_do_not_release) ... ok
+test_dependency_loss_before_consumption (__main__.ReleaseTests.test_dependency_loss_before_consumption) ... ok
+test_drift_after_offer_denies_consumption (__main__.ReleaseTests.test_drift_after_offer_denies_consumption) ... ok
+test_elapsed_expiry_after_release (__main__.ReleaseTests.test_elapsed_expiry_after_release) ... ok
+test_expiry_latches_and_cannot_revive (__main__.ReleaseTests.test_expiry_latches_and_cannot_revive) ... ok
+test_restart_refuses_existing_episode (__main__.ReleaseTests.test_restart_refuses_existing_episode) ... ok
+test_unsigned_envelope (__main__.ReleaseTests.test_unsigned_envelope) ... ok
+test_valid_one_shot_and_duplicate (__main__.ReleaseTests.test_valid_one_shot_and_duplicate) ... ok
+test_wrong_episode (__main__.ReleaseTests.test_wrong_episode) ... ok
+test_wrong_fingerprint (__main__.ReleaseTests.test_wrong_fingerprint) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.593s
+
+OK
+
+Held runtime metadata and final state
+Daemon b950a25a-a149-4cf5-bbfa-74e8413a4255; server 29.8.2; cgroup 2 (cgroupfs)
+bridge bridge
+host host
+none null
+Docker containers: 0
+PID 1 hold: OSMO_AIRSTACK_UP=false
+PID 1 identity-related OSMO keys: []
+External recorder resource: no named outside host, scoped observation transport, persistent sink or qualification record in R75 and R80–R83 records.
+No operational service, artifact retrieval, R83 containment repetition, or workflow change.

@@ -1,0 +1,39 @@
+{
+  "approved_execution_fingerprint": null,
+  "compose_input_sha256": {
+    "F00-SIL-M02-R72/compose.yaml": "bc9b34cadba04324a4813be1cef2265c02b6f3b22dfd9a1f79ca56e30b41823a",
+    "F00-SIL-M02-R74/compose.yaml": "cda6ebe12f2cc352dc129ce4adbbf0841d17d259dcb34241ca0887f29e374bb2",
+    "F00-SIL-M02-R78/compose.identity.yaml": "4fe1752f0405712c307f5b50f555dc1ccc2244ef9f32e672cbd4fbfbf29b380b",
+    "F00-SIL-M02-R79/compose.alias.yaml": "5ee59b1b29de1c2dcb259c45ac0c7d5882fdec9b3ec78e4455b4cdd85aa905a6",
+    "F00-SIL-M02-R81/compose.stage.yaml": "5d0b65baeff51be44d9bf72db43528e6297bdf020abf4559b3235c5622609b3e",
+    "F00-SIL-M02-R84/compose.paused.yaml": "92f2e252021158a96eeb855d37ca7250e140ded928bfa26b29839608931572b0"
+  },
+  "daemon": "b950a25a-a149-4cf5-bbfa-74e8413a4255",
+  "generated_r81_sha256": {
+    "candidate_r81.sh": "2d866f138737062037d760e872c9ba61351bc3fe21aad41e76ece5e302bf4b5a",
+    "f00_m04b.launch.xml": "fc2e50a0a89e7fe5b174558f5f0076b78e56b51cd189b7994ca93f335784db89",
+    "gate_ticket.launch.py": "6285040a31bd109e45ebad53667900c5e52af79e7795ba0ba67fe37eed88485b",
+    "interface_r81.launch.py": "377daf51a22b04f0888e98589e038daa3ab1b8f4a60eacb79f5108ae2e8fbe55",
+    "m04a_release.launch.xml": "3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe",
+    "stack.launch.xml": "8fdf6009ca2fbdadef633ce71b11ac2cd3a05a881a68b92912c2472d1bac4e46"
+  },
+  "hold": "OSMO_AIRSTACK_UP=false",
+  "normalized_review_only_render_sha256": {
+    "stage_b": "dbe523a0d4ff8a970ec0bcf28bb66f0854cbba368997ea4ad11d476fc91d640a",
+    "stage_c_profile": "d29f011dda8fe542f8f77d62327c12f2af82a6673c0e46bb3c334524c5306398"
+  },
+  "overlay_differences": [
+    "PLAY_SIM_ON_START=false",
+    "robot opt-in stage-c profile"
+  ],
+  "stage_b_services": [
+    "monitor",
+    "simulator"
+  ],
+  "stage_c_profile_services": [
+    "monitor",
+    "robot",
+    "simulator"
+  ],
+  "task": "RRM-C001-F00 \u2014 M02-SIL-R84"
+}
