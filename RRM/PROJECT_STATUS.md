@@ -1,3 +1,7 @@
+# M02-SIL-R83 current checkpoint
+
+2026-12-06: **TARGET INSTRUMENTATION QUALIFIED — OPERATIONAL STOP BOUND PENDING.** The held OSMO daemon supported scoped inert stop trials and independent PID, cgroup and post-absence monitor receipts. **STOP BOUND UNVERIFIED.** Live target binding, startup monitor health, independent capture outside OSMO, an approved contingency and a stage hazard-based operational limit remain open. Stage A remains held. [R83 handoff](handoffs/F00_SIL_M02_R83_HANDOFF.md)
+
 # M02-SIL-R82 current checkpoint
 
 2026-12-06: **BLOCKED — STOP BOUND.** The held R81 render preserves separate monitor ownership, isolation design and signed release. R82 tested exact stop-scope selection, the existing R81 veto, and independently observed containment receipts using offline fixtures. **STOP BOUND UNVERIFIED.** Independent live monitor coverage, target-bound stop operation and external recorder remain unverified. No operational release. [R82 handoff](handoffs/F00_SIL_M02_R82_HANDOFF.md)

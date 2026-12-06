@@ -1,0 +1,3091 @@
+{
+  "results": [
+    {
+      "abort": {
+        "epoch": "6c556029afa74270836aaa1545d87d9c",
+        "restoration": false
+      },
+      "accepted": true,
+      "case": "normal",
+      "controller": [
+        {
+          "cgroup": "/sys/fs/cgroup/docker/612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "id": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148725476963323,
+          "pid": 202861,
+          "pid_namespace": "pid:[4026534845]",
+          "role": "monitor",
+          "start": "214872533",
+          "time_namespace": "time:[4026535109]"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "id": "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148726529656288,
+          "pid": 202981,
+          "pid_namespace": "pid:[4026535113]",
+          "role": "target",
+          "start": "214872630",
+          "time_namespace": "time:[4026535180]"
+        },
+        {
+          "kind": "recorder_preflight",
+          "monitor_excluded": true,
+          "monotonic_ns": 2148726584275748,
+          "recorder_uid": 65534
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "stop_requested",
+          "monotonic_ns": 2148726624838751,
+          "targets": [
+            "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2"
+          ]
+        },
+        {
+          "container": "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "kind": "command_dispatched",
+          "monitor_fixture_loss": false,
+          "monotonic_ns": 2148726696272405,
+          "signal": "KILL"
+        },
+        {
+          "container": "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "error": "",
+          "kind": "command_reported",
+          "monotonic_ns": 2148727326251948,
+          "returned_id": "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "signal": "KILL",
+          "status": 0
+        },
+        {
+          "kind": "duplicate_refused",
+          "monotonic_ns": 2148727368803802,
+          "persistent_hold": false
+        },
+        {
+          "error": "",
+          "kind": "recorder_exit",
+          "monotonic_ns": 2148727389895185,
+          "status": 0
+        },
+        {
+          "container": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148727815819778
+        },
+        {
+          "container": "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148727888329234
+        }
+      ],
+      "controller_wait_ns": 750000000,
+      "critical_hold": null,
+      "epoch": "6c556029afa74270836aaa1545d87d9c",
+      "independent": [
+        {
+          "cgroup": "/sys/fs/cgroup/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+          "docker_socket_write": false,
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "groups": [],
+          "kind": "observer_started",
+          "monotonic_ns": 2148725525834024,
+          "pid_namespace": "pid:[4026534763]",
+          "time_namespace": "time:[4026531834]",
+          "uid": 65534
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148725537234504,
+          "reply": "-",
+          "sequence": 3
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148725576248603,
+          "reply": "-",
+          "sequence": 4
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148725613832866,
+          "reply": "-",
+          "sequence": 5
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148725792577502,
+          "reply": "-",
+          "sequence": 8
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726002377404,
+          "reply": "-",
+          "sequence": 14
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726034354421,
+          "reply": "-",
+          "sequence": 15
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726103781049,
+          "reply": "-",
+          "sequence": 17
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726161984012,
+          "reply": "-",
+          "sequence": 18
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726190301962,
+          "reply": "-",
+          "sequence": 19
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726215878058,
+          "reply": "-",
+          "sequence": 20
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726256341992,
+          "reply": "-",
+          "sequence": 21
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726283075594,
+          "reply": "-",
+          "sequence": 22
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726323769765,
+          "reply": "-",
+          "sequence": 23
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726419980279,
+          "reply": "-",
+          "sequence": 25
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726445442433,
+          "reply": "-",
+          "sequence": 26
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726474545407,
+          "reply": "-",
+          "sequence": 27
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726516868595,
+          "reply": "-",
+          "sequence": 28
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726538433543,
+          "reply": "-",
+          "sequence": 29
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "container": "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "target_bound",
+          "members": {
+            "202981": "214872630",
+            "202994": "214872645",
+            "202995": "214872647",
+            "202996": "214872647"
+          },
+          "monotonic_ns": 2148726558199037,
+          "start": "214872630"
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "observer_armed",
+          "monotonic_ns": 2148726575196968,
+          "target_count": 1
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726599134493,
+          "reply": "-",
+          "sequence": 31
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726642215063,
+          "reply": "-",
+          "sequence": 32
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "stop_request_received",
+          "monotonic_ns": 2148726658237132,
+          "request_ns": 2148726624838751,
+          "targets": [
+            "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2"
+          ]
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726689351670,
+          "reply": "-",
+          "sequence": 33
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726722582617,
+          "reply": "-",
+          "sequence": 34
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726745489959,
+          "reply": "-",
+          "sequence": 35
+        },
+        {
+          "container": "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "init_exit_observed",
+          "monotonic_ns": 2148726763840450
+        },
+        {
+          "cgroup": "removed",
+          "container": "adb60b8c07cbb06c9d93cfbaeba07108acdea09f0381a409b320499e10dc6dc2",
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "descendants_absent",
+          "last_nonempty_ns": 2148726722374834,
+          "monotonic_ns": 2148726775912412,
+          "observed_ns": 2148726775904140
+        },
+        {
+          "challenge": "d21f2e6021212b809175af09a9bd34aa",
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "post_absence_challenge",
+          "monotonic_ns": 2148726788276216
+        },
+        {
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "monitor_heartbeat",
+          "monitor": "612400fe9597087dc4141c25b8c644361e70992dddcff9f2d18621dcca664b50",
+          "monotonic_ns": 2148726811326883,
+          "reply": "d21f2e6021212b809175af09a9bd34aa",
+          "sequence": 37
+        },
+        {
+          "all_targets_absent_ns": 2148726788033219,
+          "epoch": "6c556029afa74270836aaa1545d87d9c",
+          "kind": "verified_after_monitor_receipt",
+          "monotonic_ns": 2148726831040148,
+          "observed_sample_gap_ns": 209814755
+        }
+      ],
+      "monitor_still_running": true,
+      "targets_still_running": []
+    },
+    {
+      "abort": {
+        "epoch": "2615e19369cc4f16adab61921cecd0a0",
+        "restoration": false
+      },
+      "accepted": true,
+      "case": "delay",
+      "controller": [
+        {
+          "cgroup": "/sys/fs/cgroup/docker/c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "id": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148728403137143,
+          "pid": 203326,
+          "pid_namespace": "pid:[4026534845]",
+          "role": "monitor",
+          "start": "214872829",
+          "time_namespace": "time:[4026535109]"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "id": "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148729216723003,
+          "pid": 203448,
+          "pid_namespace": "pid:[4026535113]",
+          "role": "delay",
+          "start": "214872908",
+          "time_namespace": "time:[4026535180]"
+        },
+        {
+          "kind": "recorder_preflight",
+          "monitor_excluded": true,
+          "monotonic_ns": 2148729258111252,
+          "recorder_uid": 65534
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "stop_requested",
+          "monotonic_ns": 2148729275901538,
+          "targets": [
+            "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5"
+          ]
+        },
+        {
+          "container": "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "kind": "command_dispatched",
+          "monitor_fixture_loss": false,
+          "monotonic_ns": 2148729340118438,
+          "signal": "TERM"
+        },
+        {
+          "container": "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "error": "",
+          "kind": "command_reported",
+          "monotonic_ns": 2148729398572781,
+          "returned_id": "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "signal": "TERM",
+          "status": 0
+        },
+        {
+          "kind": "duplicate_refused",
+          "monotonic_ns": 2148730078082841,
+          "persistent_hold": false
+        },
+        {
+          "error": "",
+          "kind": "recorder_exit",
+          "monotonic_ns": 2148730127374718,
+          "status": 0
+        },
+        {
+          "container": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148730470972792
+        },
+        {
+          "container": "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148730552817695
+        }
+      ],
+      "controller_wait_ns": 750000000,
+      "critical_hold": null,
+      "epoch": "2615e19369cc4f16adab61921cecd0a0",
+      "independent": [
+        {
+          "cgroup": "/sys/fs/cgroup/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+          "docker_socket_write": false,
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "groups": [],
+          "kind": "observer_started",
+          "monotonic_ns": 2148728445858421,
+          "pid_namespace": "pid:[4026534763]",
+          "time_namespace": "time:[4026531834]",
+          "uid": 65534
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148728454949139,
+          "reply": "-",
+          "sequence": 2
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148728475077851,
+          "reply": "-",
+          "sequence": 3
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148728502909407,
+          "reply": "-",
+          "sequence": 4
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148728539661776,
+          "reply": "-",
+          "sequence": 5
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148728847185534,
+          "reply": "-",
+          "sequence": 9
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148728879978462,
+          "reply": "-",
+          "sequence": 10
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148728964919714,
+          "reply": "-",
+          "sequence": 13
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148728998841564,
+          "reply": "-",
+          "sequence": 14
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729028922262,
+          "reply": "-",
+          "sequence": 15
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729073902086,
+          "reply": "-",
+          "sequence": 16
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729104337058,
+          "reply": "-",
+          "sequence": 17
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729145104841,
+          "reply": "-",
+          "sequence": 18
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729180246121,
+          "reply": "-",
+          "sequence": 19
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729209100149,
+          "reply": "-",
+          "sequence": 20
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "container": "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "target_bound",
+          "members": {
+            "203448": "214872908",
+            "203464": "214872916",
+            "203483": "214872921",
+            "203484": "214872921"
+          },
+          "monotonic_ns": 2148729238568623,
+          "start": "214872908"
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "observer_armed",
+          "monotonic_ns": 2148729248801322,
+          "target_count": 1
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729267669764,
+          "reply": "-",
+          "sequence": 21
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729291465234,
+          "reply": "-",
+          "sequence": 22
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "stop_request_received",
+          "monotonic_ns": 2148729309256392,
+          "request_ns": 2148729275901538,
+          "targets": [
+            "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5"
+          ]
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729329084541,
+          "reply": "-",
+          "sequence": 23
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729349081633,
+          "reply": "-",
+          "sequence": 24
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729392052699,
+          "reply": "-",
+          "sequence": 25
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729422550586,
+          "reply": "-",
+          "sequence": 26
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729464622095,
+          "reply": "-",
+          "sequence": 27
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729494775253,
+          "reply": "-",
+          "sequence": 28
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729537402179,
+          "reply": "-",
+          "sequence": 29
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729567756810,
+          "reply": "-",
+          "sequence": 30
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729601741825,
+          "reply": "-",
+          "sequence": 31
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729644966823,
+          "reply": "-",
+          "sequence": 32
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729674975163,
+          "reply": "-",
+          "sequence": 33
+        },
+        {
+          "container": "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "init_exit_observed",
+          "monotonic_ns": 2148729683991337
+        },
+        {
+          "cgroup": "removed",
+          "container": "94a9dc4af6e043ba65ea49ff10e83f115f8c75191e1a4831fbcf57322b93a6e5",
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "descendants_absent",
+          "last_nonempty_ns": 2148729664015616,
+          "monotonic_ns": 2148729693190059,
+          "observed_ns": 2148729693176007
+        },
+        {
+          "challenge": "b710e43cfab1c2b93fba8c41f8b51d32",
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "post_absence_challenge",
+          "monotonic_ns": 2148729703314895
+        },
+        {
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6a9779065b51ab7a4bd43da171a3eca37e2044616ddcd0ff841db7564c460cc",
+          "monotonic_ns": 2148729728013929,
+          "reply": "b710e43cfab1c2b93fba8c41f8b51d32",
+          "sequence": 34
+        },
+        {
+          "all_targets_absent_ns": 2148729703124468,
+          "epoch": "2615e19369cc4f16adab61921cecd0a0",
+          "kind": "verified_after_monitor_receipt",
+          "monotonic_ns": 2148729881839099,
+          "observed_sample_gap_ns": 307633976
+        }
+      ],
+      "monitor_still_running": true,
+      "targets_still_running": []
+    },
+    {
+      "abort": {
+        "epoch": "fc1205daf69642709acf78738e504dd8",
+        "restoration": false
+      },
+      "accepted": false,
+      "case": "missing_ack",
+      "controller": [
+        {
+          "cgroup": "/sys/fs/cgroup/docker/e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "id": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148731090296889,
+          "pid": 203794,
+          "pid_namespace": "pid:[4026534845]",
+          "role": "monitor",
+          "start": "214873094",
+          "time_namespace": "time:[4026535109]"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/e470c39a6a4c4d3f9dbb723f398efe4af87e568fb89afac6972d254c30253a93",
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "id": "e470c39a6a4c4d3f9dbb723f398efe4af87e568fb89afac6972d254c30253a93",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148731820835543,
+          "pid": 203913,
+          "pid_namespace": "pid:[4026535113]",
+          "role": "target",
+          "start": "214873170",
+          "time_namespace": "time:[4026535180]"
+        },
+        {
+          "kind": "recorder_preflight",
+          "monitor_excluded": true,
+          "monotonic_ns": 2148731891934111,
+          "recorder_uid": 65534
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "stop_requested",
+          "monotonic_ns": 2148731928560149,
+          "targets": [
+            "e470c39a6a4c4d3f9dbb723f398efe4af87e568fb89afac6972d254c30253a93"
+          ]
+        },
+        {
+          "kind": "duplicate_refused",
+          "monotonic_ns": 2148732699125310,
+          "persistent_hold": true
+        },
+        {
+          "error": "",
+          "kind": "recorder_exit",
+          "monotonic_ns": 2148732737773937,
+          "status": 0
+        },
+        {
+          "container": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148734182582857
+        },
+        {
+          "container": "e470c39a6a4c4d3f9dbb723f398efe4af87e568fb89afac6972d254c30253a93",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148734717565888
+        }
+      ],
+      "controller_wait_ns": 750000000,
+      "critical_hold": {
+        "reason": "SYNTHETIC_WAIT_EXPIRED",
+        "restoration": false
+      },
+      "epoch": "fc1205daf69642709acf78738e504dd8",
+      "independent": [
+        {
+          "cgroup": "/sys/fs/cgroup/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+          "docker_socket_write": false,
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "groups": [],
+          "kind": "observer_started",
+          "monotonic_ns": 2148731135675985,
+          "pid_namespace": "pid:[4026534763]",
+          "time_namespace": "time:[4026531834]",
+          "uid": 65534
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731145650585,
+          "reply": "-",
+          "sequence": 2
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731166028031,
+          "reply": "-",
+          "sequence": 3
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731186681425,
+          "reply": "-",
+          "sequence": 4
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731220985602,
+          "reply": "-",
+          "sequence": 5
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731460306619,
+          "reply": "-",
+          "sequence": 10
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731494472898,
+          "reply": "-",
+          "sequence": 11
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731584012694,
+          "reply": "-",
+          "sequence": 14
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731626077091,
+          "reply": "-",
+          "sequence": 15
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731655295839,
+          "reply": "-",
+          "sequence": 16
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731695646684,
+          "reply": "-",
+          "sequence": 17
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731725150092,
+          "reply": "-",
+          "sequence": 18
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731766868108,
+          "reply": "-",
+          "sequence": 19
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731801514089,
+          "reply": "-",
+          "sequence": 20
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731839694431,
+          "reply": "-",
+          "sequence": 21
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/e470c39a6a4c4d3f9dbb723f398efe4af87e568fb89afac6972d254c30253a93",
+          "container": "e470c39a6a4c4d3f9dbb723f398efe4af87e568fb89afac6972d254c30253a93",
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "target_bound",
+          "members": {
+            "203913": "214873170",
+            "203926": "214873177",
+            "203928": "214873180",
+            "203929": "214873180"
+          },
+          "monotonic_ns": 2148731860111507,
+          "start": "214873170"
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "observer_armed",
+          "monotonic_ns": 2148731885794485,
+          "target_count": 1
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731904671839,
+          "reply": "-",
+          "sequence": 23
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731945430409,
+          "reply": "-",
+          "sequence": 24
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "stop_request_received",
+          "monotonic_ns": 2148731956568994,
+          "request_ns": 2148731928560149,
+          "targets": [
+            "e470c39a6a4c4d3f9dbb723f398efe4af87e568fb89afac6972d254c30253a93"
+          ]
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148731979136562,
+          "reply": "-",
+          "sequence": 25
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732008760983,
+          "reply": "-",
+          "sequence": 26
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732050643587,
+          "reply": "-",
+          "sequence": 27
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732084390023,
+          "reply": "-",
+          "sequence": 28
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732115698652,
+          "reply": "-",
+          "sequence": 29
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732155166074,
+          "reply": "-",
+          "sequence": 30
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732186645011,
+          "reply": "-",
+          "sequence": 31
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732226037300,
+          "reply": "-",
+          "sequence": 32
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732256524731,
+          "reply": "-",
+          "sequence": 33
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732298676802,
+          "reply": "-",
+          "sequence": 34
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732329303853,
+          "reply": "-",
+          "sequence": 35
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732371027007,
+          "reply": "-",
+          "sequence": 36
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732402804934,
+          "reply": "-",
+          "sequence": 37
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732434101646,
+          "reply": "-",
+          "sequence": 38
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732473588327,
+          "reply": "-",
+          "sequence": 39
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732503705530,
+          "reply": "-",
+          "sequence": 40
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732546447500,
+          "reply": "-",
+          "sequence": 41
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732576232032,
+          "reply": "-",
+          "sequence": 42
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732616100328,
+          "reply": "-",
+          "sequence": 43
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732646834201,
+          "reply": "-",
+          "sequence": 44
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732680938747,
+          "reply": "-",
+          "sequence": 45
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "monitor_heartbeat",
+          "monitor": "e8dbedcc5cc79e44b2f7e443225790d47da8cc400be99105f0e20c452881bf29",
+          "monotonic_ns": 2148732714285579,
+          "reply": "-",
+          "sequence": 46
+        },
+        {
+          "epoch": "fc1205daf69642709acf78738e504dd8",
+          "kind": "observation_ended",
+          "monotonic_ns": 2148732722834301,
+          "observed_sample_gap_ns": 239254898,
+          "pending": [
+            "e470c39a6a4c4d3f9dbb723f398efe4af87e568fb89afac6972d254c30253a93"
+          ]
+        }
+      ],
+      "monitor_still_running": true,
+      "targets_still_running": [
+        "e470c39a6a4c4d3f9dbb723f398efe4af87e568fb89afac6972d254c30253a93"
+      ]
+    },
+    {
+      "abort": {
+        "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+        "restoration": false
+      },
+      "accepted": false,
+      "case": "partial",
+      "controller": [
+        {
+          "cgroup": "/sys/fs/cgroup/docker/6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "id": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148735388321759,
+          "pid": 204227,
+          "pid_namespace": "pid:[4026534845]",
+          "role": "monitor",
+          "start": "214873525",
+          "time_namespace": "time:[4026535109]"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "id": "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148736123852792,
+          "pid": 204348,
+          "pid_namespace": "pid:[4026535113]",
+          "role": "target",
+          "start": "214873600",
+          "time_namespace": "time:[4026535180]"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/fb81cbf2f320195f36eebd6bda1b36754391de092ff57b1ee564cddd27ac3046",
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "id": "fb81cbf2f320195f36eebd6bda1b36754391de092ff57b1ee564cddd27ac3046",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148736755538969,
+          "pid": 204472,
+          "pid_namespace": "pid:[4026535184]",
+          "role": "target",
+          "start": "214873663",
+          "time_namespace": "time:[4026535251]"
+        },
+        {
+          "kind": "recorder_preflight",
+          "monitor_excluded": true,
+          "monotonic_ns": 2148736803952000,
+          "recorder_uid": 65534
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "stop_requested",
+          "monotonic_ns": 2148736829809800,
+          "targets": [
+            "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+            "fb81cbf2f320195f36eebd6bda1b36754391de092ff57b1ee564cddd27ac3046"
+          ]
+        },
+        {
+          "container": "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "kind": "command_dispatched",
+          "monitor_fixture_loss": false,
+          "monotonic_ns": 2148736896341533,
+          "signal": "KILL"
+        },
+        {
+          "container": "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "error": "",
+          "kind": "command_reported",
+          "monotonic_ns": 2148737291419453,
+          "returned_id": "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "signal": "KILL",
+          "status": 0
+        },
+        {
+          "kind": "duplicate_refused",
+          "monotonic_ns": 2148737596236381,
+          "persistent_hold": true
+        },
+        {
+          "error": "",
+          "kind": "recorder_exit",
+          "monotonic_ns": 2148737654566716,
+          "status": 0
+        },
+        {
+          "container": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148738140738135
+        },
+        {
+          "container": "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148738224339125
+        },
+        {
+          "container": "fb81cbf2f320195f36eebd6bda1b36754391de092ff57b1ee564cddd27ac3046",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148738553232167
+        }
+      ],
+      "controller_wait_ns": 750000000,
+      "critical_hold": {
+        "reason": "SYNTHETIC_WAIT_EXPIRED",
+        "restoration": false
+      },
+      "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+      "independent": [
+        {
+          "cgroup": "/sys/fs/cgroup/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+          "docker_socket_write": false,
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "groups": [],
+          "kind": "observer_started",
+          "monotonic_ns": 2148735437317979,
+          "pid_namespace": "pid:[4026534763]",
+          "time_namespace": "time:[4026531834]",
+          "uid": 65534
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148735449018291,
+          "reply": "-",
+          "sequence": 3
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148735477203721,
+          "reply": "-",
+          "sequence": 4
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148735515538325,
+          "reply": "-",
+          "sequence": 5
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148735546559151,
+          "reply": "-",
+          "sequence": 6
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148735790215335,
+          "reply": "-",
+          "sequence": 11
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148735817830466,
+          "reply": "-",
+          "sequence": 12
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148735889705546,
+          "reply": "-",
+          "sequence": 14
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148735932607646,
+          "reply": "-",
+          "sequence": 15
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148735961601826,
+          "reply": "-",
+          "sequence": 16
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736005239886,
+          "reply": "-",
+          "sequence": 17
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736032277276,
+          "reply": "-",
+          "sequence": 18
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736071164253,
+          "reply": "-",
+          "sequence": 19
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736104638218,
+          "reply": "-",
+          "sequence": 20
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736143189739,
+          "reply": "-",
+          "sequence": 21
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736181415650,
+          "reply": "-",
+          "sequence": 22
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736414979306,
+          "reply": "-",
+          "sequence": 27
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736503275776,
+          "reply": "-",
+          "sequence": 29
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736533707504,
+          "reply": "-",
+          "sequence": 30
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736553983177,
+          "reply": "-",
+          "sequence": 31
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736582236640,
+          "reply": "-",
+          "sequence": 32
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736614686861,
+          "reply": "-",
+          "sequence": 33
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736654465894,
+          "reply": "-",
+          "sequence": 34
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736684139146,
+          "reply": "-",
+          "sequence": 35
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736719744876,
+          "reply": "-",
+          "sequence": 36
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736755418017,
+          "reply": "-",
+          "sequence": 37
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "container": "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "target_bound",
+          "members": {
+            "204348": "214873600",
+            "204361": "214873608",
+            "204368": "214873610",
+            "204369": "214873610"
+          },
+          "monotonic_ns": 2148736777709960,
+          "start": "214873600"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/fb81cbf2f320195f36eebd6bda1b36754391de092ff57b1ee564cddd27ac3046",
+          "container": "fb81cbf2f320195f36eebd6bda1b36754391de092ff57b1ee564cddd27ac3046",
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "target_bound",
+          "members": {
+            "204472": "214873663",
+            "204485": "214873671",
+            "204497": "214873674",
+            "204503": "214873674"
+          },
+          "monotonic_ns": 2148736787656018,
+          "start": "214873663"
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "observer_armed",
+          "monotonic_ns": 2148736796262996,
+          "target_count": 2
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736815922320,
+          "reply": "-",
+          "sequence": 38
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736846577234,
+          "reply": "-",
+          "sequence": 39
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "stop_request_received",
+          "monotonic_ns": 2148736862686895,
+          "request_ns": 2148736829809800,
+          "targets": [
+            "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+            "fb81cbf2f320195f36eebd6bda1b36754391de092ff57b1ee564cddd27ac3046"
+          ]
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736884545475,
+          "reply": "-",
+          "sequence": 40
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736906807154,
+          "reply": "-",
+          "sequence": 41
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736936222589,
+          "reply": "-",
+          "sequence": 42
+        },
+        {
+          "container": "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "init_exit_observed",
+          "monotonic_ns": 2148736951592554
+        },
+        {
+          "cgroup": "removed",
+          "container": "b6de1d33e4012cd7fe54df5a62efa076a1d96db4970c7a0508ef59dfaee873ec",
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "descendants_absent",
+          "last_nonempty_ns": 2148736924824362,
+          "monotonic_ns": 2148736971964273,
+          "observed_ns": 2148736971946125
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148736996573651,
+          "reply": "-",
+          "sequence": 43
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737022090388,
+          "reply": "-",
+          "sequence": 44
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737286564552,
+          "reply": "-",
+          "sequence": 50
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737321815627,
+          "reply": "-",
+          "sequence": 51
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737358016353,
+          "reply": "-",
+          "sequence": 52
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737389072352,
+          "reply": "-",
+          "sequence": 53
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737429797791,
+          "reply": "-",
+          "sequence": 54
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737461542478,
+          "reply": "-",
+          "sequence": 55
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737492495703,
+          "reply": "-",
+          "sequence": 56
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737533312790,
+          "reply": "-",
+          "sequence": 57
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737564476530,
+          "reply": "-",
+          "sequence": 58
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "monitor_heartbeat",
+          "monitor": "6f0aa8f5580d3958961fd3e6b2dfb66be342dac6aaaf24d07148a8a341b0c675",
+          "monotonic_ns": 2148737605923227,
+          "reply": "-",
+          "sequence": 59
+        },
+        {
+          "epoch": "d879ebbd60624748a8517b16b0c0dfb6",
+          "kind": "observation_ended",
+          "monotonic_ns": 2148737631267875,
+          "observed_sample_gap_ns": 264454886,
+          "pending": [
+            "fb81cbf2f320195f36eebd6bda1b36754391de092ff57b1ee564cddd27ac3046"
+          ]
+        }
+      ],
+      "monitor_still_running": true,
+      "targets_still_running": [
+        "fb81cbf2f320195f36eebd6bda1b36754391de092ff57b1ee564cddd27ac3046"
+      ]
+    },
+    {
+      "abort": {
+        "epoch": "938f10d259854aa59584ad918caef98c",
+        "restoration": false
+      },
+      "accepted": false,
+      "case": "monitor_loss",
+      "controller": [
+        {
+          "cgroup": "/sys/fs/cgroup/docker/7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "id": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148739038875650,
+          "pid": 204900,
+          "pid_namespace": "pid:[4026534845]",
+          "role": "monitor",
+          "start": "214873892",
+          "time_namespace": "time:[4026535109]"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/e5d3c4d3c403698d18041a42a162eb7e5b458258c7612d009554177111f952a3",
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "id": "e5d3c4d3c403698d18041a42a162eb7e5b458258c7612d009554177111f952a3",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148740165889874,
+          "pid": 205027,
+          "pid_namespace": "pid:[4026535113]",
+          "role": "target",
+          "start": "214874004",
+          "time_namespace": "time:[4026535180]"
+        },
+        {
+          "kind": "recorder_preflight",
+          "monitor_excluded": true,
+          "monotonic_ns": 2148740202055407,
+          "recorder_uid": 65534
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "stop_requested",
+          "monotonic_ns": 2148740226827932,
+          "targets": [
+            "e5d3c4d3c403698d18041a42a162eb7e5b458258c7612d009554177111f952a3"
+          ]
+        },
+        {
+          "container": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "kind": "command_dispatched",
+          "monitor_fixture_loss": true,
+          "monotonic_ns": 2148740285203665,
+          "signal": "KILL"
+        },
+        {
+          "container": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "error": "",
+          "kind": "command_reported",
+          "monotonic_ns": 2148740578444497,
+          "returned_id": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "signal": "KILL",
+          "status": 0
+        },
+        {
+          "kind": "duplicate_refused",
+          "monotonic_ns": 2148740611120799,
+          "persistent_hold": true
+        },
+        {
+          "error": "",
+          "kind": "recorder_exit",
+          "monotonic_ns": 2148740629103355,
+          "status": 0
+        },
+        {
+          "container": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148740755914270
+        },
+        {
+          "container": "e5d3c4d3c403698d18041a42a162eb7e5b458258c7612d009554177111f952a3",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148741120462726
+        }
+      ],
+      "controller_wait_ns": 750000000,
+      "critical_hold": {
+        "reason": "MONITOR_LOST",
+        "restoration": false
+      },
+      "epoch": "938f10d259854aa59584ad918caef98c",
+      "independent": [
+        {
+          "cgroup": "/sys/fs/cgroup/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+          "docker_socket_write": false,
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "groups": [],
+          "kind": "observer_started",
+          "monotonic_ns": 2148739086972935,
+          "pid_namespace": "pid:[4026534763]",
+          "time_namespace": "time:[4026531834]",
+          "uid": 65534
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148739095894016,
+          "reply": "-",
+          "sequence": 3
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148739130071393,
+          "reply": "-",
+          "sequence": 4
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148739174641889,
+          "reply": "-",
+          "sequence": 5
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148739538762310,
+          "reply": "-",
+          "sequence": 14
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148739593792088,
+          "reply": "-",
+          "sequence": 15
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148739928828353,
+          "reply": "-",
+          "sequence": 25
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148739960251646,
+          "reply": "-",
+          "sequence": 26
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740001176576,
+          "reply": "-",
+          "sequence": 27
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740032737005,
+          "reply": "-",
+          "sequence": 28
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740069610246,
+          "reply": "-",
+          "sequence": 29
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740101108301,
+          "reply": "-",
+          "sequence": 30
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740142448176,
+          "reply": "-",
+          "sequence": 31
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740170723933,
+          "reply": "-",
+          "sequence": 32
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/e5d3c4d3c403698d18041a42a162eb7e5b458258c7612d009554177111f952a3",
+          "container": "e5d3c4d3c403698d18041a42a162eb7e5b458258c7612d009554177111f952a3",
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "target_bound",
+          "members": {
+            "205027": "214874004",
+            "205041": "214874012",
+            "205048": "214874014",
+            "205049": "214874014"
+          },
+          "monotonic_ns": 2148740188212033,
+          "start": "214874004"
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "observer_armed",
+          "monotonic_ns": 2148740197266485,
+          "target_count": 1
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740217223609,
+          "reply": "-",
+          "sequence": 33
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740241840148,
+          "reply": "-",
+          "sequence": 34
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "stop_request_received",
+          "monotonic_ns": 2148740250215958,
+          "request_ns": 2148740226827932,
+          "targets": [
+            "e5d3c4d3c403698d18041a42a162eb7e5b458258c7612d009554177111f952a3"
+          ]
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740278284251,
+          "reply": "-",
+          "sequence": 35
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_heartbeat",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740319311314,
+          "reply": "-",
+          "sequence": 36
+        },
+        {
+          "epoch": "938f10d259854aa59584ad918caef98c",
+          "kind": "monitor_lost",
+          "monitor": "7bf64394f2c1381791e9696f29a9d278553f20fd1e07b0d93f069e45ee7209c5",
+          "monotonic_ns": 2148740338180847,
+          "reason": "pidfd ready"
+        }
+      ],
+      "monitor_still_running": false,
+      "targets_still_running": [
+        "e5d3c4d3c403698d18041a42a162eb7e5b458258c7612d009554177111f952a3"
+      ]
+    },
+    {
+      "abort": {
+        "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+        "restoration": false
+      },
+      "accepted": false,
+      "case": "recorder_loss",
+      "controller": [
+        {
+          "cgroup": "/sys/fs/cgroup/docker/37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "id": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148741592414083,
+          "pid": 205368,
+          "pid_namespace": "pid:[4026534845]",
+          "role": "monitor",
+          "start": "214874148",
+          "time_namespace": "time:[4026535109]"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/b149d127740e5b02036c82c434f1678ebc80ee22d79a7dbba4c3d4b4511df9c7",
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "id": "b149d127740e5b02036c82c434f1678ebc80ee22d79a7dbba4c3d4b4511df9c7",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148742287931612,
+          "pid": 205488,
+          "pid_namespace": "pid:[4026535113]",
+          "role": "target",
+          "start": "214874217",
+          "time_namespace": "time:[4026535180]"
+        },
+        {
+          "kind": "recorder_preflight",
+          "monitor_excluded": true,
+          "monotonic_ns": 2148742329777079,
+          "recorder_uid": 65534
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "stop_requested",
+          "monotonic_ns": 2148742346498944,
+          "targets": [
+            "b149d127740e5b02036c82c434f1678ebc80ee22d79a7dbba4c3d4b4511df9c7"
+          ]
+        },
+        {
+          "kind": "duplicate_refused",
+          "monotonic_ns": 2148742400212798,
+          "persistent_hold": true
+        },
+        {
+          "error": "Traceback (most recent call last):\n  File \"<scratch>/observer.py\", line 189, in <module>\n    run(Path(sys.argv[1]))\n  File \"<scratch>/observer.py\", line 154, in run\n    emit(\"stop_request_received\", targets=sorted(targets), request_ns=request[\"monotonic_ns\"])\n  File \"<scratch>/observer.py\", line 85, in emit\n    publish(root / \"receipts\" / f\"{seq:04d}.json\",\n  File \"<scratch>/observer.py\", line 16, in publish\n    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=\".pending-\") as record:\n  File \"/usr/lib/python3.12/tempfile.py\", line 657, in __exit__\n    self._closer.cleanup()\n  File \"/usr/lib/python3.12/tempfile.py\", line 597, in cleanup\n    unlink(self.name)\nPermissionError: [Errno 13] Permission denied: '<scratch>/receipts/.pending-45pi06ml'",
+          "kind": "recorder_exit",
+          "monotonic_ns": 2148742418488356,
+          "status": 1
+        },
+        {
+          "container": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148742863686050
+        },
+        {
+          "container": "b149d127740e5b02036c82c434f1678ebc80ee22d79a7dbba4c3d4b4511df9c7",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148743127265268
+        }
+      ],
+      "controller_wait_ns": 750000000,
+      "critical_hold": {
+        "reason": "RECORDER_LOST",
+        "restoration": false
+      },
+      "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+      "independent": [
+        {
+          "cgroup": "/sys/fs/cgroup/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+          "docker_socket_write": false,
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "groups": [],
+          "kind": "observer_started",
+          "monotonic_ns": 2148741637464124,
+          "pid_namespace": "pid:[4026534763]",
+          "time_namespace": "time:[4026531834]",
+          "uid": 65534
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148741645202882,
+          "reply": "-",
+          "sequence": 2
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148741662285340,
+          "reply": "-",
+          "sequence": 3
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148741719875490,
+          "reply": "-",
+          "sequence": 4
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148741744313749,
+          "reply": "-",
+          "sequence": 5
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148741908330568,
+          "reply": "-",
+          "sequence": 7
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148741983137378,
+          "reply": "-",
+          "sequence": 9
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742037152145,
+          "reply": "-",
+          "sequence": 11
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742069215843,
+          "reply": "-",
+          "sequence": 12
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742109897216,
+          "reply": "-",
+          "sequence": 13
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742143501177,
+          "reply": "-",
+          "sequence": 14
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742177531561,
+          "reply": "-",
+          "sequence": 15
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742215477379,
+          "reply": "-",
+          "sequence": 16
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742244527914,
+          "reply": "-",
+          "sequence": 17
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742281186530,
+          "reply": "-",
+          "sequence": 18
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/b149d127740e5b02036c82c434f1678ebc80ee22d79a7dbba4c3d4b4511df9c7",
+          "container": "b149d127740e5b02036c82c434f1678ebc80ee22d79a7dbba4c3d4b4511df9c7",
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "target_bound",
+          "members": {
+            "205488": "214874217",
+            "205502": "214874224",
+            "205509": "214874227",
+            "205510": "214874227"
+          },
+          "monotonic_ns": 2148742314357368,
+          "start": "214874217"
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "observer_armed",
+          "monotonic_ns": 2148742321393037,
+          "target_count": 1
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742339271455,
+          "reply": "-",
+          "sequence": 19
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "monitor_heartbeat",
+          "monitor": "37ff63ce8d6903770ed2f70262190ff42af806de1e4f047215e5faeeff1a1479",
+          "monotonic_ns": 2148742360965138,
+          "reply": "-",
+          "sequence": 20
+        },
+        {
+          "epoch": "5dc69861d64c47fc9d6500043f7fb44f",
+          "kind": "stop_request_received",
+          "monotonic_ns": 2148742368765589,
+          "request_ns": 2148742346498944,
+          "targets": [
+            "b149d127740e5b02036c82c434f1678ebc80ee22d79a7dbba4c3d4b4511df9c7"
+          ]
+        }
+      ],
+      "monitor_still_running": true,
+      "targets_still_running": [
+        "b149d127740e5b02036c82c434f1678ebc80ee22d79a7dbba4c3d4b4511df9c7"
+      ]
+    },
+    {
+      "abort": {
+        "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+        "restoration": false
+      },
+      "accepted": false,
+      "case": "identity_mismatch",
+      "controller": [
+        {
+          "cgroup": "/sys/fs/cgroup/docker/c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "id": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148743621621177,
+          "pid": 205795,
+          "pid_namespace": "pid:[4026534845]",
+          "role": "monitor",
+          "start": "214874350",
+          "time_namespace": "time:[4026535109]"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/d513d359f317b7384d99c7c6c643c36d2020f8ff0ba16fe3f21811b68c8cfbe6",
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "id": "d513d359f317b7384d99c7c6c643c36d2020f8ff0ba16fe3f21811b68c8cfbe6",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148744192992178,
+          "pid": 205916,
+          "pid_namespace": "pid:[4026535113]",
+          "role": "target",
+          "start": "214874407",
+          "time_namespace": "time:[4026535180]"
+        },
+        {
+          "kind": "recorder_preflight",
+          "monitor_excluded": true,
+          "monotonic_ns": 2148744225128075,
+          "recorder_uid": 65534
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "stop_requested",
+          "monotonic_ns": 2148744241520041,
+          "targets": [
+            "d513d359f317b7384d99c7c6c643c36d2020f8ff0ba16fe3f21811b68c8cfbe6"
+          ]
+        },
+        {
+          "kind": "dispatch_refused",
+          "monotonic_ns": 2148744305063728,
+          "reason": "stop generation mismatch"
+        },
+        {
+          "kind": "duplicate_refused",
+          "monotonic_ns": 2148745009610922,
+          "persistent_hold": true
+        },
+        {
+          "error": "",
+          "kind": "recorder_exit",
+          "monotonic_ns": 2148745048263345,
+          "status": 0
+        },
+        {
+          "container": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148745861595644
+        },
+        {
+          "container": "d513d359f317b7384d99c7c6c643c36d2020f8ff0ba16fe3f21811b68c8cfbe6",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148746114178099
+        }
+      ],
+      "controller_wait_ns": 750000000,
+      "critical_hold": {
+        "reason": "TARGET_BINDING_MISMATCH",
+        "restoration": false
+      },
+      "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+      "independent": [
+        {
+          "cgroup": "/sys/fs/cgroup/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+          "docker_socket_write": false,
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "groups": [],
+          "kind": "observer_started",
+          "monotonic_ns": 2148743664790101,
+          "pid_namespace": "pid:[4026534763]",
+          "time_namespace": "time:[4026531834]",
+          "uid": 65534
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148743673098970,
+          "reply": "-",
+          "sequence": 2
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148743690520318,
+          "reply": "-",
+          "sequence": 3
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148743717084986,
+          "reply": "-",
+          "sequence": 4
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148743840067778,
+          "reply": "-",
+          "sequence": 7
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148743868399259,
+          "reply": "-",
+          "sequence": 8
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148743929755568,
+          "reply": "-",
+          "sequence": 10
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148743965884595,
+          "reply": "-",
+          "sequence": 11
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744006581913,
+          "reply": "-",
+          "sequence": 12
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744037814869,
+          "reply": "-",
+          "sequence": 13
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744078338142,
+          "reply": "-",
+          "sequence": 14
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744105606940,
+          "reply": "-",
+          "sequence": 15
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744146797871,
+          "reply": "-",
+          "sequence": 16
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744185316022,
+          "reply": "-",
+          "sequence": 17
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/d513d359f317b7384d99c7c6c643c36d2020f8ff0ba16fe3f21811b68c8cfbe6",
+          "container": "d513d359f317b7384d99c7c6c643c36d2020f8ff0ba16fe3f21811b68c8cfbe6",
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "target_bound",
+          "members": {
+            "205916": "214874407",
+            "205929": "214874415",
+            "205936": "214874417",
+            "205937": "214874417"
+          },
+          "monotonic_ns": 2148744206146743,
+          "start": "214874407"
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "observer_armed",
+          "monotonic_ns": 2148744217229565,
+          "target_count": 1
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744237130082,
+          "reply": "-",
+          "sequence": 18
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744263117748,
+          "reply": "-",
+          "sequence": 19
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "stop_request_received",
+          "monotonic_ns": 2148744272374616,
+          "request_ns": 2148744241520041,
+          "targets": [
+            "d513d359f317b7384d99c7c6c643c36d2020f8ff0ba16fe3f21811b68c8cfbe6"
+          ]
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744292399761,
+          "reply": "-",
+          "sequence": 20
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744322080106,
+          "reply": "-",
+          "sequence": 21
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744362234985,
+          "reply": "-",
+          "sequence": 22
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744391702118,
+          "reply": "-",
+          "sequence": 23
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744430046657,
+          "reply": "-",
+          "sequence": 24
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744470147364,
+          "reply": "-",
+          "sequence": 25
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744499779096,
+          "reply": "-",
+          "sequence": 26
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744539943368,
+          "reply": "-",
+          "sequence": 27
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744569211741,
+          "reply": "-",
+          "sequence": 28
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744607870525,
+          "reply": "-",
+          "sequence": 29
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744636105120,
+          "reply": "-",
+          "sequence": 30
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744675116083,
+          "reply": "-",
+          "sequence": 31
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744715022777,
+          "reply": "-",
+          "sequence": 32
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744742305747,
+          "reply": "-",
+          "sequence": 33
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744783247413,
+          "reply": "-",
+          "sequence": 34
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744823599108,
+          "reply": "-",
+          "sequence": 35
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744851242591,
+          "reply": "-",
+          "sequence": 36
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744892174221,
+          "reply": "-",
+          "sequence": 37
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744919442959,
+          "reply": "-",
+          "sequence": 38
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744959465649,
+          "reply": "-",
+          "sequence": 39
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148744999992568,
+          "reply": "-",
+          "sequence": 40
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "monitor_heartbeat",
+          "monitor": "c6e843819a828af13e8e74c452873cb75ed4df7bcce7abaf61a5e713f7245617",
+          "monotonic_ns": 2148745025063062,
+          "reply": "-",
+          "sequence": 41
+        },
+        {
+          "epoch": "2e148917e3d7492c9626bd4c707c7fb3",
+          "kind": "observation_ended",
+          "monotonic_ns": 2148745037475528,
+          "observed_sample_gap_ns": 122905117,
+          "pending": [
+            "d513d359f317b7384d99c7c6c643c36d2020f8ff0ba16fe3f21811b68c8cfbe6"
+          ]
+        }
+      ],
+      "monitor_still_running": true,
+      "targets_still_running": [
+        "d513d359f317b7384d99c7c6c643c36d2020f8ff0ba16fe3f21811b68c8cfbe6"
+      ]
+    },
+    {
+      "abort": {
+        "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+        "restoration": false
+      },
+      "accepted": false,
+      "case": "timeout",
+      "controller": [
+        {
+          "cgroup": "/sys/fs/cgroup/docker/d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "id": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148746588113527,
+          "pid": 206240,
+          "pid_namespace": "pid:[4026534845]",
+          "role": "monitor",
+          "start": "214874647",
+          "time_namespace": "time:[4026535109]"
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "id": "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "kind": "fixture_started",
+          "monotonic_ns": 2148747220109342,
+          "pid": 206406,
+          "pid_namespace": "pid:[4026535113]",
+          "role": "delay",
+          "start": "214874705",
+          "time_namespace": "time:[4026535180]"
+        },
+        {
+          "kind": "recorder_preflight",
+          "monitor_excluded": true,
+          "monotonic_ns": 2148747260115607,
+          "recorder_uid": 65534
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "stop_requested",
+          "monotonic_ns": 2148747281297216,
+          "targets": [
+            "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9"
+          ]
+        },
+        {
+          "container": "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "kind": "command_dispatched",
+          "monitor_fixture_loss": false,
+          "monotonic_ns": 2148747340834072,
+          "signal": "TERM"
+        },
+        {
+          "container": "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "error": "",
+          "kind": "command_reported",
+          "monotonic_ns": 2148747384728098,
+          "returned_id": "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "signal": "TERM",
+          "status": 0
+        },
+        {
+          "kind": "duplicate_refused",
+          "monotonic_ns": 2148748092466845,
+          "persistent_hold": true
+        },
+        {
+          "error": "",
+          "kind": "recorder_exit",
+          "monotonic_ns": 2148748112287081,
+          "status": 0
+        },
+        {
+          "container": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148748442524541
+        },
+        {
+          "container": "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "kind": "fixture_removed_after_trial",
+          "monotonic_ns": 2148748511588531
+        }
+      ],
+      "controller_wait_ns": 100000000,
+      "critical_hold": {
+        "reason": "SYNTHETIC_WAIT_EXPIRED",
+        "restoration": false
+      },
+      "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+      "independent": [
+        {
+          "cgroup": "/sys/fs/cgroup/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+          "docker_socket_write": false,
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "groups": [],
+          "kind": "observer_started",
+          "monotonic_ns": 2148746626445358,
+          "pid_namespace": "pid:[4026534763]",
+          "time_namespace": "time:[4026531834]",
+          "uid": 65534
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148746633700226,
+          "reply": "-",
+          "sequence": 2
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148746650279185,
+          "reply": "-",
+          "sequence": 3
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148746687375052,
+          "reply": "-",
+          "sequence": 4
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148746733424018,
+          "reply": "-",
+          "sequence": 5
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148746830609523,
+          "reply": "-",
+          "sequence": 8
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148746860739635,
+          "reply": "-",
+          "sequence": 9
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148746920435580,
+          "reply": "-",
+          "sequence": 10
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148746943966562,
+          "reply": "-",
+          "sequence": 11
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148746966225206,
+          "reply": "-",
+          "sequence": 12
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747003758261,
+          "reply": "-",
+          "sequence": 13
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747036129362,
+          "reply": "-",
+          "sequence": 14
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747076785878,
+          "reply": "-",
+          "sequence": 15
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747107829497,
+          "reply": "-",
+          "sequence": 16
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747139421234,
+          "reply": "-",
+          "sequence": 17
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747207213928,
+          "reply": "-",
+          "sequence": 18
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747226107927,
+          "reply": "-",
+          "sequence": 19
+        },
+        {
+          "cgroup": "/sys/fs/cgroup/docker/a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "container": "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "target_bound",
+          "members": {
+            "206406": "214874705",
+            "206420": "214874713",
+            "206421": "214874715",
+            "206422": "214874715"
+          },
+          "monotonic_ns": 2148747240166917,
+          "start": "214874705"
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "observer_armed",
+          "monotonic_ns": 2148747252927579,
+          "target_count": 1
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747274466938,
+          "reply": "-",
+          "sequence": 20
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747297086475,
+          "reply": "-",
+          "sequence": 21
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "stop_request_received",
+          "monotonic_ns": 2148747309733625,
+          "request_ns": 2148747281297216,
+          "targets": [
+            "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9"
+          ]
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747328205329,
+          "reply": "-",
+          "sequence": 22
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747356236377,
+          "reply": "-",
+          "sequence": 23
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747395728326,
+          "reply": "-",
+          "sequence": 24
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747430538735,
+          "reply": "-",
+          "sequence": 25
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747459507606,
+          "reply": "-",
+          "sequence": 26
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747498339071,
+          "reply": "-",
+          "sequence": 27
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747537051173,
+          "reply": "-",
+          "sequence": 28
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747575616064,
+          "reply": "-",
+          "sequence": 29
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747604354238,
+          "reply": "-",
+          "sequence": 30
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747642159825,
+          "reply": "-",
+          "sequence": 31
+        },
+        {
+          "container": "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "init_exit_observed",
+          "monotonic_ns": 2148747670510474
+        },
+        {
+          "cgroup": "removed",
+          "container": "a14d23e1415f61e49cc41c8cec97c464b7aa905c4c647fee3b6d5e0786b8ecf9",
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "descendants_absent",
+          "last_nonempty_ns": 2148747659691131,
+          "monotonic_ns": 2148747679027007,
+          "observed_ns": 2148747679019095
+        },
+        {
+          "challenge": "853885665f3493040e684742d87d0f9f",
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "post_absence_challenge",
+          "monotonic_ns": 2148747693434461
+        },
+        {
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "monitor_heartbeat",
+          "monitor": "d6391b56dca70abe1712a8f45e7d4fb1936f396206459d0259072d03728bef82",
+          "monotonic_ns": 2148747728326564,
+          "reply": "853885665f3493040e684742d87d0f9f",
+          "sequence": 33
+        },
+        {
+          "all_targets_absent_ns": 2148747693232727,
+          "epoch": "4a0dfe2224914df4bd0d3a18abbdb4f5",
+          "kind": "verified_after_monitor_receipt",
+          "monotonic_ns": 2148747960503549,
+          "observed_sample_gap_ns": 97143532
+        }
+      ],
+      "monitor_still_running": true,
+      "targets_still_running": []
+    }
+  ],
+  "synthetic_cli_timeout_seconds": 2,
+  "target_after": {
+    "OSMO_AIRSTACK_UP": "false",
+    "carrier_image": "sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625",
+    "carrier_platform": "linux/amd64",
+    "cgroup_driver": "cgroupfs",
+    "cgroup_version": "2",
+    "containers": 0,
+    "controller_cgroup": "0::/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+    "controller_pid_namespace": "pid:[4026534763]",
+    "controller_time_namespace": "time:[4026531834]",
+    "daemon": "b950a25a-a149-4cf5-bbfa-74e8413a4255",
+    "docker_server": "29.8.2",
+    "socket_gid": 999,
+    "socket_mode": "0o660"
+  },
+  "target_before": {
+    "OSMO_AIRSTACK_UP": "false",
+    "carrier_image": "sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625",
+    "carrier_platform": "linux/amd64",
+    "cgroup_driver": "cgroupfs",
+    "cgroup_version": "2",
+    "containers": 0,
+    "controller_cgroup": "0::/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d",
+    "controller_pid_namespace": "pid:[4026534763]",
+    "controller_time_namespace": "time:[4026531834]",
+    "daemon": "b950a25a-a149-4cf5-bbfa-74e8413a4255",
+    "docker_server": "29.8.2",
+    "socket_gid": 999,
+    "socket_mode": "0o660"
+  },
+  "task": "RRM-C001-F00 \u2014 M02-SIL-R83"
+}
