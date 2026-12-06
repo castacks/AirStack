@@ -1,0 +1,8 @@
+RRM-C001-F00 — M02-SIL-R86
+2026-12-06 UTC; predecessor ca805133d; ore_proj
+PASS: R72 separate idle simulator/robot/monitor roles, existing headless autoplay value, retained isolation settings
+PASS: R84 paused override, held robot opt-in, six matching Compose file digests and null execution approval
+PASS: R81 selector, read-only D inbox, R74 single-use startup marker and R81 independent admission checks
+PASS: simulation/isaac-sim/launch_scripts/pegasus_app.py:712 selects initial mode; R85 same-instance boundary still applies
+Decision evidence: source supports distinct startup modes and separated robot startup; operational stop, isolation and monitor continuity remain unverified.
+Scope: direct reads of YAML, Python source and retained evidence only. No simulator imports, operational start/stop, new renderer, synthetic processes, workflow mutation or control-plane request.

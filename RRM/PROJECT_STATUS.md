@@ -1,3 +1,7 @@
+# M02-SIL-R86 current checkpoint
+
+2026-12-06: **ARCHITECTURE RECOMMENDED — PD DECISION REQUIRED.** Option B retains paused Stage B inspection, then requires independently verified containment and a fresh, separately authorized Stage C startup through the existing headless launcher and R81 dependency entry. The target binding, qualified external recorder, independent stop authority, approved contingency, hazard-based stop limit, effective isolation and monitor coverage remain open. **STOP BOUND UNVERIFIED.** Stage B/C startup and Stage D release remain prohibited. [R86 handoff](handoffs/F00_SIL_M02_R86_HANDOFF.md)
+
 # M02-SIL-R85 current checkpoint
 
 2026-12-06: **BLOCKED — OSMO TARGET IDENTITY.** The local held daemon and pod boundary were verified. The exact own-pod metadata read returned HTTP 403, leaving the active workflow/task attempt and outer image unbound. Offline source review found no supported same-instance headless paused-to-Play release. The outside recorder and independent stop/contingency decision are specified and pending, as are live monitor readiness and effective isolation. **STOP BOUND UNVERIFIED.** Stage B/C startup and Stage D release remain prohibited. [R85 handoff](handoffs/F00_SIL_M02_R85_HANDOFF.md)

@@ -1,0 +1,11 @@
+# RRM-C001-F00 — M02-SIL-R86 handoff
+
+**2026-12-06 UTC · ARCHITECTURE RECOMMENDED — PD DECISION REQUIRED.** Predecessor [M02-SIL-R85](F00_SIL_M02_R85_HANDOFF.md), commit `ca805133d`. Stage B/C startup and Stage D release remain prohibited.
+
+Recommend Option B. Preserve R84's paused Stage B inspection, close it with independently observed scoped shutdown, then admit a fresh C startup only under a new PD decision, configuration fingerprint and trial episode. Use the existing headless launcher with a C-only autoplay setting and keep robot dependencies behind the explicit Stage C profile and R81 entry. Simulator Play can start PX4 before the robot. The separate C authorization must cover initial Kit/PX4 as well as the bounded dependency launch. No Stage D grant, M04A or native admission is in scope. [Comparison and recommended sequencing](../engineering/F00-SIL-M02-R86/ARCHITECTURE_DECISION.md)
+
+The reviewed integration lacks an accessible same-instance paused-to-Play interface. Starting one playing simulator while leaving the robot held is technically supported, but Play begins SITL activity and cannot serve as paused/no-PX4 B inspection. A clean B stop, preserved recording, and independent monitor coverage across the stop and restart gap are explicit conditions for the recommended design. Late or unconfirmed B containment, escalation, lost evidence or any other critical hold prevents C. [Offline source verification](../evidence/F00-SIL-M02-R86/source-review.txt)
+
+Before any implementation decision, review the two actual phase configurations and their authorization/expiry, fresh C paths and episode, stop scopes for B, early C and full C, and evidence for the restart boundary. The owner-issued OSMO binding, external recorder, independent stop authority, approved fallback, hazard-based stop limit and effective isolation verification remain open. Monitor readiness across the gap and into C remains live-dependent. **STOP BOUND UNVERIFIED.** [Evidence and external dependency register](../engineering/F00-SIL-M02-R86/ARCHITECTURE_DECISION.md#external-admission-dependency-register)
+
+R86 made local documentation and evidence changes only. No launcher or workload configuration was changed. No operational service was started or stopped, and no control-plane request was made.
