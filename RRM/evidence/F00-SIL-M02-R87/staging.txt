@@ -1,0 +1,21 @@
+Task: RRM-C001-F00 — M02-SIL-R87
+sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf linux/amd64 ["airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d"]
+R79 verified staging path:
+/root/rrm-r79-px4-uy49pz9p
+Scene staging path: /root/rrm-r87-scene.mlrFPUR9
+[Error] [omni.structuredlog.plugin] failed to create the directory '/isaac-sim/.nvidia-omniverse/logs' {errno = 30/Read-only file system}
+
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a default_environment.usd
+deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9 Materials/Textures/WireframeBlur_basecolor.png
+44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b Materials/Textures/WireframeBlur_blue.png
+940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e Materials/Textures/Wireframe_blue.png
+Warning: in _EnqueueDependency at line 116 of /builds/omniverse/usd-ci/USD/pxr/usd/usdUtils/assetLocalization.cpp -- Failed to resolve reference @OmniPBR.mdl@ with computed asset path @OmniPBR.mdl@ found in layer @/rrm/scene/scene.usd@.
+['/rrm/scene/scene.usd'] ['/rrm/scene/Materials/Textures/WireframeBlur_basecolor.png', '/rrm/scene/Materials/Textures/WireframeBlur_blue.png', '/rrm/scene/Materials/Textures/Wireframe_blue.png'] ['OmniPBR.mdl']
+Packaged OmniPBR.mdl hash matches R78
+748288139 /root/rrm-r87-scene.mlrFPUR9/default_environment.usd
+748288139 /root/rrm-r87-scene.mlrFPUR9/scene.usd
+1777 0:0 /root/rrm-r79-px4-uy49pz9p/bin
+644 1234:1234 /root/rrm-r79-px4-uy49pz9p/bin/px4-alias.sh
+Final Docker container inventory:
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+Final operational process matches:

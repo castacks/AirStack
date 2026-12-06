@@ -1,0 +1,12 @@
+Task: RRM-C001-F00 — M02-SIL-R87
+Baseline: 323bc6577b866926b0d7cfee4f47cd43e68f2ea2
+
+python3 -B RRM/engineering/F00-SIL-M02-R81/test_release.py
+16 tests passed.
+
+PYTHONPATH=RRM/engineering/F00-SIL-M02-R81 python3 -B RRM/engineering/F00-SIL-M02-R82/test_offline.py
+22 tests passed.
+
+R74 test_launch.py and test_watcher.py could not run in the workspace Python
+because ROS launch and rclpy were unavailable. The retained R70 image and
+underlay were unavailable for running them in the previously verified context.

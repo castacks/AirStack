@@ -1,0 +1,12 @@
+All simulator bind sources exist, including staged scene and R79 trial-local bin.
+profiles: none services: monitor, simulator
+simulator: {'image': 'airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d', 'user': '1234:1234', 'entrypoint': ['/bin/sleep'], 'command': ['infinity'], 'cap_drop': ['ALL'], 'security_opt': ['no-new-privileges:true']}
+paused: false gpu: [{'capabilities': ['gpu'], 'driver': 'nvidia', 'device_ids': ['GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c']}] network internal: True
+simulator bind targets: [('/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts', True), ('/isaac-sim/AirStack/simulation/isaac-sim/utils', True), ('/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts/pegasus.simulator', True), ('/rrm/fastdds.xml', True), ('/rrm/scene', True), ('/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin', False), ('/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4', True)]
+Static assertions passed. Simulator paths are staged. Robot, episode and authorization paths are review placeholders.
+All simulator bind sources exist, including staged scene and R79 trial-local bin.
+profiles: stage-c services: monitor, robot, simulator
+simulator: {'image': 'airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d', 'user': '1234:1234', 'entrypoint': ['/bin/sleep'], 'command': ['infinity'], 'cap_drop': ['ALL'], 'security_opt': ['no-new-privileges:true']}
+paused: false gpu: [{'capabilities': ['gpu'], 'driver': 'nvidia', 'device_ids': ['GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c']}] network internal: True
+simulator bind targets: [('/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts', True), ('/isaac-sim/AirStack/simulation/isaac-sim/utils', True), ('/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts/pegasus.simulator', True), ('/rrm/fastdds.xml', True), ('/rrm/scene', True), ('/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin', False), ('/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4', True)]
+Static assertions passed. Simulator paths are staged. Robot, episode and authorization paths are review placeholders.

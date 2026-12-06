@@ -1,3 +1,7 @@
+# M02-SIL-R87 current checkpoint
+
+2026-12-06: **BLOCKED — REQUIRED ARTIFACT.** The replacement OSMO workspace was held with `OSMO_AIRSTACK_UP=false`. The exact R70 development image and retained underlay/M04A install are unavailable. The pinned Isaac Sim image, original scene and textures, and R79 correction were restored. The R84 paused configuration passed static review. Workflow/task binding, log export, effective isolation and experiment-specific stop/observation approval remain open. **STOP BOUND UNVERIFIED.** F00-SIL-EXP-001 remains held. [R87 handoff](handoffs/F00_SIL_M02_R87_HANDOFF.md)
+
 # M02-SIL-R86 current checkpoint
 
 2026-12-06: **ARCHITECTURE RECOMMENDED — PD DECISION REQUIRED.** Option B retains paused Stage B inspection, then requires independently verified containment and a fresh, separately authorized Stage C startup through the existing headless launcher and R81 dependency entry. The target binding, qualified external recorder, independent stop authority, approved contingency, hazard-based stop limit, effective isolation and monitor coverage remain open. **STOP BOUND UNVERIFIED.** Stage B/C startup and Stage D release remain prohibited. [R86 handoff](handoffs/F00_SIL_M02_R86_HANDOFF.md)
