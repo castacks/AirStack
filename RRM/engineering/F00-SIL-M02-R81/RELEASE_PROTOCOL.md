@@ -1,0 +1,45 @@
+# RRM-C001-F00 — M02-SIL-R81 Stage C/D release protocol
+
+**Offline qualified. All operational release remains prohibited.** This protocol specifies the release boundary and the external authority operation for a future, separately approved trial. A real PD key, review record and release envelope were never created or used in R81.
+
+## Effective launch boundary
+
+Generate a new launch directory with:
+
+```bash
+python3 -B RRM/engineering/F00-SIL-M02-R81/prepare_r81.py /root/rrm-r70-candidate <new-launch-directory>
+```
+
+In the held configuration, use that directory as `RRM_R72_STACK` and append `RRM/engineering/F00-SIL-M02-R81/compose.stage.yaml` after the R72, R74, R78 and R79 files. The generated candidate script verifies the R70 binaries, sealed M04A install, and the new selector, interface, Stage D shim and sealed wrapper hashes before any robot release. `AIRSTACK_STACK_ENTRY=f00_m04b` stays explicit; it now selects the R81 Stage C entry. Only the retained MAVROS and odometry-conversion actions and the trajectory-controller service dependency enter the Stage C graph, along with the standard outer robot namespace, simulated clock and state-publisher setup. Separate R72 monitor ownership remains. The original M04A wrapper, native interface, direct position-setpoint publisher, planners, task executors, PID, cross-domain bridges and recorder are outside Stage C. MAVROS and the trajectory controller still expose interfaces on the isolated graph. Verify exclusive authority and absence of command traffic separately.
+
+The original `f00_m04b` wrapper bytes are copied unchanged to the Stage D path `m04a_release.launch.xml`. Only the consumed Stage D release schedules that wrapper. It includes the D-only `stack.launch.xml` and in-process gate ticket, which refuses a direct or premature call. The watcher and durable release are checked again before the gate and before the R74 native exit callback. No additional process can generate approval through ROS. The sealed helper, 180 s wrapper input, native 10 s startup and 250 ms readback bounds are unchanged. The original deadlines and observer bounds can safely prevent admission if the separately witnessed sequence takes too long.
+
+## States and durable records
+
+| Transition | Condition and evidence |
+|---|---|
+| Start → **HELD** | R74 exclusively creates `startup-consumed` in the host-bound episode directory. R81 verifies the reviewed configuration, generates a fresh random episode identifier and writes `stage-c-episode.json` durably. Earlier markers are never recycled. |
+| **HELD → STAGE_C_READY** | The R74 watcher observes fresh required dependencies. The launch records `stage-c-ready.json` including the episode, fingerprint and monotonic policy's wall-time readiness boundary. An absent authorization leaves the gate and native withheld. |
+| **STAGE_C_READY → STAGE_D_RELEASED** | A separate PD signer has published a bounded Ed25519 envelope. The launch verifies its signature, matching episode and reviewed fingerprint, and that the signed issue time is at or after the recorded Stage C readiness. It records the payload and envelope digest in `stage-d-released.json` before consumption. |
+| **STAGE_D_RELEASED → CONSUMED** | Fresh health, live expiry, configuration and absence of abort are rechecked. An exclusive `stage-d-consumed.json` record must acknowledge file and directory persistence. Only then can the one wrapper action be returned. Attempt failure, collision or uncertain persistence withholds execution. |
+| **DENIED / EXPIRED / ABORTED** | Invalid/mismatched input or drift, elapsed/wall expiry, missing fresh evidence, abort or launch shutdown latches a stop. A post-gate failure cannot release native on a delayed success callback. A post-native stop is an operator alert and cannot substitute for target containment. |
+
+An existing R74 marker refuses a new launch in that directory. If a separately authorized new episode uses a fresh directory, its new identifier makes an earlier signed authorization unusable. Clock rollback, elapsed/wall expiry, duplicate calls and process restart do not reopen admission. The episode directory must be durable for the duration of the trial. Store release and receipt records with the external observer.
+
+## External authority and threat model
+
+The robot receives only the reader/interlock code, a read-only review directory and a read-only PD-owned inbox. It has no private signing key or publishing tool. The future operator retains the private key off-target. The mounted public verification key is itself hashed into the approved fingerprint. A separately trusted PD operator verifies Stage C and issues the one Stage D decision. The watcher observes health and cannot grant authority by itself.
+
+The review directory contains `pd-public.pem`, `target-record.json`, and `fingerprint.json`. The target record binds the verified workflow, daemon, device/route constraints and effective R81 Compose digest, after normalizing only the self-referential `RRM_R81_CONFIG_SHA256` field to a documented placeholder. Its `robot_environment` is the exact `release.ENVIRONMENT` map, including the real independent monitor GIDs and approved watcher bounds. The fingerprint is a JSON map of SHA-256 values for the exact paths in `release.FILES` as seen at the approved robot mount layout. The trusted operator can observe those paths non-operationally from the R70 image, using `python3 -B -c 'import json,release; print(json.dumps({str(p): release.file_digest(p) for p in sorted(release.FILES)}, sort_keys=True))'` with the read-only mounts. Compare to the signed-off deployment record before binding its byte digest as `RRM_R81_CONFIG_SHA256`. A held render with placeholder bounds/digest or empty review files conveys no release. The verifier rechecks the local files and environment at application boundaries.
+
+After a future PD approval, and only while that episode's C evidence is independently admitted, the exact permitted release operation is:
+
+1. Read the externally collected `stage-c-episode.json` and `stage-c-ready.json`. Require the exact named trial, live coverage, independently captured prerequisites and a current verified configuration. Choose a PD-approved finite validity interval that fits the existing observation budget. Build a canonical `payload.json` on the PD-controlled host using `release.encoded(payload)` with exactly `decision="RRM-C001-F00/M02-SIL-R81/STAGE-D"`, the recorded `episode`, the `configuration` SHA-256, and integer `issued_unix_ns` and `expires_unix_ns`. The issue time must follow the recorded ready boundary and clocks must agree. No auto-signer watches the ready marker.
+2. Sign the canonical bytes outside the workspace with `openssl pkeyutl -sign -rawin -inkey <PD-private.pem> -in payload.json -out signature.bin`. No private file is mounted on the robot. Compose an envelope with exactly `payload` and a base64-encoded `signature`. On the trusted host, write the envelope to a fresh temporary regular file in the inbox, flush and fsync it, then atomically publish it using `ln -- "$temporary_envelope" "$RRM_R81_INBOX_DIR/stage-d.json"` and fsync the inbox directory. An existing destination is a refusal. Do not overwrite or reuse it. Retain the signed envelope and external decision/evidence reference.
+3. Compare the robot's `stage-d-released.json` and `stage-d-consumed.json` with the external envelope digest and independently observe the launch outcome. If the operator needs to withhold release or detects a failure, publish the inbox veto `abort` as a persistent file. The next interlock check inhibits further admission. Never use the inbox veto as proof that an already-running graph stopped.
+
+The trust boundary includes the actual PD key, trusted OSMO/docker operator and immutable reviewed mount binding. This model addresses missing, malformed, stale, mismatched, duplicate and replayed grants, readiness loss and interrupted consumption. It cannot protect against an operator with daemon/filesystem authority changing mounts, replacing the trusted key and setting new approval environment values, or substituting a different launch path. It does not authenticate the physical FCU, DDS network, or independent monitor, and it supplies no stop-time guarantee. Inspect actual isolation and signed target evidence separately.
+
+## Admission prerequisites that remain open
+
+Before any real Stage D authorization require verified independent monitor coverage across startup and loss, exclusive Stage C isolation and command authority, and an approved target-specific stop/contingency operation with a technically justified stop-time bound. An external recorder must capture fresh monitor receipts and positive stop acknowledgment/descendant absence independently of the graph. Keep restoration inhibited pending a separate explicit PD decision. The monitor can still report `waiting_for_state` and escalate during Stage C; R81 does not mask it. The paused Isaac transition and actual held target workflow identity also remain unverified. [Updated R80 runbook](../F00-SIL-M02-R80/VALIDATION_RUNBOOK.md)

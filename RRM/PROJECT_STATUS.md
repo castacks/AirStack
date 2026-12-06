@@ -1,3 +1,7 @@
+# M02-SIL-R81 current checkpoint
+
+2026-12-06: **STAGE C/D RELEASE CONTROL VERIFIED — LIVE VALIDATION PENDING.** The generated dependency-only Stage C path withholds the sealed M04A wrapper and native action. An external, episode/fingerprint-bound PD signature and durable one-shot consumption are required for D. Synthetic state and launch fixtures passed. Independent live monitor coverage, target isolation and bounded containment remain open. Bringup held. [R81 handoff](handoffs/F00_SIL_M02_R81_HANDOFF.md)
+
 # M02-SIL-R80 current checkpoint
 
 2026-12-06: **BLOCKED — VALIDATION SEQUENCING.** The held configuration matches the R80 fingerprint. The current R74 robot entry combines Stage C dependencies with automatic one-shot M04A/native admission, so it cannot preserve a separate Stage D release. Startup-phase monitor coverage and a target-bound stop/acceptance basis remain independently unresolved. No live release requested or executed. [R80 handoff](handoffs/F00_SIL_M02_R80_HANDOFF.md)

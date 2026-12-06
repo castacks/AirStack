@@ -1,0 +1,35 @@
+8bdc5f6239ab67c0ceac4b029ee5f3a3f1335662
+2d866f138737062037d760e872c9ba61351bc3fe21aad41e76ece5e302bf4b5a  /tmp/tmp.jdl9JOcaI0/launch/candidate_r81.sh
+fc2e50a0a89e7fe5b174558f5f0076b78e56b51cd189b7994ca93f335784db89  /tmp/tmp.jdl9JOcaI0/launch/f00_m04b.launch.xml
+6285040a31bd109e45ebad53667900c5e52af79e7795ba0ba67fe37eed88485b  /tmp/tmp.jdl9JOcaI0/launch/gate_ticket.launch.py
+377daf51a22b04f0888e98589e038daa3ab1b8f4a60eacb79f5108ae2e8fbe55  /tmp/tmp.jdl9JOcaI0/launch/interface_r81.launch.py
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /tmp/tmp.jdl9JOcaI0/launch/m04a_release.launch.xml
+8fdf6009ca2fbdadef633ce71b11ac2cd3a05a881a68b92912c2472d1bac4e46  /tmp/tmp.jdl9JOcaI0/launch/stack.launch.xml
+R81 Stage C selector:
+<launch>
+  <include file="/root/AirStack/stacks/full_default/launch/interface_r81.launch.py">
+    <arg name="interface_defer_until_mavros_ready" value="true" />
+    <arg name="interface_startup_dependency_timeout_s" value="180.0" />
+  </include>
+  <include file="$(find-pkg-share trajectory_controller)/launch/trajectory_controller.launch.xml" />
+</launch>
+/rrm/r81-inbox /tmp/tmp.jdl9JOcaI0/inbox read-only
+/rrm/r81-review /tmp/tmp.jdl9JOcaI0/review read-only
+/rrm/r81/release.py /root/AirStack/RRM/engineering/F00-SIL-M02-R81/release.py read-only
+/rrm/r81/stage_interlock.py /root/AirStack/RRM/engineering/F00-SIL-M02-R81/stage_interlock.py read-only
+/rrm-m04a/install /root/rrm-r70-candidate/m04a/install read-only
+/root/AirStack/robot/ros_ws /root/rrm-r70-candidate/robot/ros_ws read-only
+Held R81 render passed; fingerprint and inbox are empty syntax fixtures, no authority
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: OK
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: OK
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: OK
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: OK
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/m04a_release.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/interface_r81.launch.py: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/gate_ticket.launch.py: OK
+R72 robot candidate paths verified
+PID1 hold=false
+Final containers=0 images=2

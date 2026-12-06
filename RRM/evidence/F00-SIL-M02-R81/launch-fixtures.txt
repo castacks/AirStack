@@ -1,0 +1,58 @@
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-05-48-02-059608-a823b811e23e-15
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rrm.r74]: R81 HELD episode=ac6b827ad7404ca98a9a9554f628926e configuration=d6ab7dab7eb8c9d24546afa2ee6dcbf829f25e604b144fae842780c12ec4db61
+[INFO] [python3-1]: process started with pid [22]
+[INFO] [python3-2]: process started with pid [23]
+[INFO] [python3-1]: process has finished cleanly [pid 22]
+[INFO] [python3-2]: process has finished cleanly [pid 23]
+[INFO] [rrm.r74]: R81 STAGE_C_READY; M04A and native remain inhibited
+[ERROR] [rrm.r74]: STOP_REQUIRED launch shutting down; no restart or native release
+held ['watcher', 'mavros', 'odometry', 'healthy', 'closed'] result 0
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-05-48-03-649015-a823b811e23e-25
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rrm.r74]: R81 HELD episode=acec985bde0a4f8683bddd51f4e7219f configuration=7e0a8ed6e98217bbe02b0a6d80162a89ecd3438133d6b717be3d20546c705e42
+[INFO] [python3-1]: process started with pid [31]
+[INFO] [python3-2]: process started with pid [32]
+[INFO] [python3-2]: process has finished cleanly [pid 32]
+[INFO] [python3-1]: process has finished cleanly [pid 31]
+[INFO] [rrm.r74]: R81 STAGE_C_READY; M04A and native remain inhibited
+[INFO] [rrm.r74]: R81 STAGE_D_RELEASED authorization_sha256=5615e8f9a5930698aeb060e08b138e5488e09216e78713226c94bbf6cf0cbb41
+[INFO] [rrm.r74]: R81 CONSUMED; admitting sealed M04A wrapper once
+[INFO] [rrm.r74]: R81 sealed wrapper and fresh evidence verified; starting M04A gate once
+[INFO] [python3-3]: process started with pid [35]
+[INFO] [python3-3]: process has finished cleanly [pid 35]
+[INFO] [rrm.r74]: M04A passed and watcher fresh; releasing native once
+[INFO] [python3-4]: process started with pid [36]
+[INFO] [python3-4]: process has finished cleanly [pid 36]
+[ERROR] [rrm.r74]: STOP_REQUIRED native exited; no restart or native release
+signed ['watcher', 'odometry', 'mavros', 'healthy', 'synthetic-pd', 'm04a', 'native', 'closed'] result 0
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-05-48-05-161825-a823b811e23e-38
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rrm.r74]: R81 HELD episode=8523d3e81d10488689559a2fe79b277c configuration=a1631860ac51b6ecbb00ca8268e82897d22bb3f2bfb50d9942fd1d54faff2395
+[INFO] [python3-1]: process started with pid [44]
+[INFO] [python3-2]: process started with pid [45]
+[INFO] [python3-2]: process has finished cleanly [pid 45]
+[INFO] [python3-1]: process has finished cleanly [pid 44]
+[INFO] [rrm.r74]: R81 STAGE_C_READY; M04A and native remain inhibited
+[INFO] [rrm.r74]: R81 STAGE_D_RELEASED authorization_sha256=ec13b491a3d25cdcc57c381acc0ba442a0ecb892cc70338b59a99032699fe34a
+[INFO] [rrm.r74]: R81 CONSUMED; admitting sealed M04A wrapper once
+[INFO] [rrm.r74]: R81 sealed wrapper and fresh evidence verified; starting M04A gate once
+[INFO] [python3-3]: process started with pid [48]
+[ERROR] [rrm.r74]: STOP_REQUIRED synthetic_dependency_loss; no restart or native release
+[INFO] [python3-3]: process has finished cleanly [pid 48]
+loss ['watcher', 'odometry', 'mavros', 'healthy', 'synthetic-pd', 'm04a', 'closed'] result 0
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-05-48-06-656734-a823b811e23e-50
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): R81 denies direct or premature M04A wrapper execution
+direct [] result 1
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-05-48-06-941036-a823b811e23e-56
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rrm.r74]: R81 HELD episode=dbb95cb075294c76b235f44ce8dddf9e configuration=49069c18996b11a901a461dcc1041ae9870e1caf1941cc3be661ddfa75825a92
+[INFO] [python3-1]: process started with pid [61]
+[INFO] [python3-2]: process started with pid [62]
+[INFO] [python3-2]: process has finished cleanly [pid 62]
+[INFO] [python3-1]: process has finished cleanly [pid 61]
+[INFO] [rrm.r74]: R81 STAGE_C_READY; M04A and native remain inhibited
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): R81 denies direct or premature M04A wrapper execution
+[ERROR] [rrm.r74]: STOP_REQUIRED launch shutting down; no restart or native release
+early ['watcher', 'odometry', 'mavros', 'healthy', 'closed'] result 1

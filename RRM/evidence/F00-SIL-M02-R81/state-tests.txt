@@ -1,0 +1,21 @@
+test_abort_after_release (__main__.ReleaseTests.test_abort_after_release) ... ok
+test_abort_before_release (__main__.ReleaseTests.test_abort_before_release) ... ok
+test_authorization_predating_stage_c_readiness (__main__.ReleaseTests.test_authorization_predating_stage_c_readiness) ... ok
+test_bad_signature_or_malformed_payload (__main__.ReleaseTests.test_bad_signature_or_malformed_payload) ... ok
+test_concurrent_attempts_consume_at_most_once (__main__.ReleaseTests.test_concurrent_attempts_consume_at_most_once) ... ok
+test_consumption_persistence_failure_latches (__main__.ReleaseTests.test_consumption_persistence_failure_latches) ... ok
+test_default_held_and_ready_do_not_release (__main__.ReleaseTests.test_default_held_and_ready_do_not_release) ... ok
+test_dependency_loss_before_consumption (__main__.ReleaseTests.test_dependency_loss_before_consumption) ... ok
+test_drift_after_offer_denies_consumption (__main__.ReleaseTests.test_drift_after_offer_denies_consumption) ... ok
+test_elapsed_expiry_after_release (__main__.ReleaseTests.test_elapsed_expiry_after_release) ... ok
+test_expiry_latches_and_cannot_revive (__main__.ReleaseTests.test_expiry_latches_and_cannot_revive) ... ok
+test_restart_refuses_existing_episode (__main__.ReleaseTests.test_restart_refuses_existing_episode) ... ok
+test_unsigned_envelope (__main__.ReleaseTests.test_unsigned_envelope) ... ok
+test_valid_one_shot_and_duplicate (__main__.ReleaseTests.test_valid_one_shot_and_duplicate) ... ok
+test_wrong_episode (__main__.ReleaseTests.test_wrong_episode) ... ok
+test_wrong_fingerprint (__main__.ReleaseTests.test_wrong_fingerprint) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.299s
+
+OK

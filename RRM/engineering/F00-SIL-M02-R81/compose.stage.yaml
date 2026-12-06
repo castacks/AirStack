@@ -1,0 +1,30 @@
+# Apply last, after R72, R74, R78 and R79, with RRM_R72_STACK set to R81 output.
+services:
+  robot:
+    entrypoint: [/bin/bash, --noprofile, --norc, /root/AirStack/stacks/full_default/launch/candidate_r81.sh]
+    environment:
+      PYTHONPATH: /rrm/r81:/rrm/r74:/rrm/r73
+      RRM_R81_CONFIG_SHA256: ${RRM_R81_CONFIG_SHA256:?Set exact PD-reviewed R81 fingerprint SHA-256}
+    volumes:
+      - type: bind
+        source: ../F00-SIL-M02-R81/release.py
+        target: /rrm/r81/release.py
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../F00-SIL-M02-R81/stage_interlock.py
+        target: /rrm/r81/stage_interlock.py
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${RRM_R81_REVIEW_DIR:?Set PD-reviewed static inputs directory}
+        target: /rrm/r81-review
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${RRM_R81_INBOX_DIR:?Set PD-owned Stage D inbox directory}
+        target: /rrm/r81-inbox
+        read_only: true
+        bind: {create_host_path: false}
+  monitor:
+    entrypoint: [/bin/bash, --noprofile, --norc, /root/AirStack/stacks/full_default/launch/candidate_r81.sh]
