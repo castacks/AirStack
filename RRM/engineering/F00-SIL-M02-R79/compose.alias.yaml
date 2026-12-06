@@ -1,0 +1,13 @@
+# Apply after standalone R72, R74 and R78. Use only a fresh R79 staged bin.
+services:
+  simulator:
+    volumes:
+      - type: bind
+        source: ${RRM_R79_PX4_STAGE:?Set the verified trial-local PX4 staging root}/bin
+        target: /isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${RRM_R79_PX4_STAGE:?Set the verified trial-local PX4 staging root}/bin/px4
+        target: /isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4
+        read_only: true
+        bind: {create_host_path: false}

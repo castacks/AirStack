@@ -1,3 +1,7 @@
+# M02-SIL-R79 current checkpoint
+
+2026-12-06: **CONFIGURATION RECONCILED — LIVE SAFETY VALIDATION REQUIRED.** A scoped trial-local PX4 bin mount allows Pegasus's existing alias write as UID/GID 1234. Executable and command-link identities were preserved in offline fixtures. The recovered stage's Kit material files and imports are present in the pinned image. Actual Kit resolution, simulator operation, isolation, monitor coverage and bounded containment remain live-only. Bringup held. [R79 handoff](handoffs/F00_SIL_M02_R79_HANDOFF.md)
+
 # M02-SIL-R78 current checkpoint
 
 2026-12-06: **BLOCKED — CONFIGURATION COMPATIBILITY.** Correctly decoded Nucleus API-token authentication recovered the original Default Environment and three referenced textures unchanged. The held R72/R74/R78 render selects image owner UID/GID 1234 without privileges and reads the exact scene bind. Pegasus still attempts a write to a root-owned PX4 alias directory, and Kit MDL resolution remains unverified. Startup held. [R78 handoff](handoffs/F00_SIL_M02_R78_HANDOFF.md)

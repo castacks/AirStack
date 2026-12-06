@@ -1,0 +1,18 @@
+Fresh verified PX4 stage: /root/rrm-r79-px4-isu7z11p
+8382c08cd06e2917e11c3d9bf22f1cd037b3ef8592f7e8caa6355f3e7a41504f  /root/rrm-r79-px4-isu7z11p/bin/px4
+6d300e9c1d1574eb9ca1aaf76847cc415c44ad2c0ee7f6c23562d3f364c77f0b  /root/rrm-r79-px4-isu7z11p/bin/px4-alias.sh
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /tmp/tmp.OIJIKdbgHp/launch/f00_m04b.launch.xml
+fb9c14e4fa262a306c44bd812bbfdfb5dc1fa7fae7fb12a453e4a5dcb3a795a8  /tmp/tmp.OIJIKdbgHp/launch/stack.launch.xml
+5967182a8407d73e58bc531c9a5a6972919ceffdf9ea3e70f415d0404fca242e  /tmp/tmp.OIJIKdbgHp/launch/interface_r74.launch.py
+{'type': 'bind', 'source': '/root/rrm-r70-candidate/robot/ros_ws', 'target': '/root/AirStack/robot/ros_ws', 'read_only': True, 'bind': {'create_host_path': False}}
+{'type': 'bind', 'source': '/root/rrm-r70-candidate/m04a/install', 'target': '/rrm-m04a/install', 'read_only': True, 'bind': {'create_host_path': False}}
+Held simulator 1234:1234 airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d ['/bin/sleep'] ['infinity']
+{'type': 'bind', 'source': '/root/rrm-r79-px4-isu7z11p/bin', 'target': '/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin', 'bind': {'create_host_path': False}}
+{'type': 'bind', 'source': '/root/rrm-r79-px4-isu7z11p/bin/px4', 'target': '/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4', 'read_only': True, 'bind': {'create_host_path': False}}
+{'type': 'bind', 'source': '/root/rrm-r78-token-scene.WUqWOfaf', 'target': '/rrm/scene', 'read_only': True, 'bind': {'create_host_path': False}}
+GPU request: [{'capabilities': ['gpu'], 'driver': 'nvidia', 'device_ids': ['GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c']}]
+9:# (px4-alias.sh is expected to be in the PATH)
+11:. px4-alias.sh
+14:PATH="$PATH:${R}etc/init.d-posix"
+PID1 hold=false
+Final containers=0 images=2

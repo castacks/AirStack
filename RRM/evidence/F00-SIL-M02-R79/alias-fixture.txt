@@ -1,0 +1,17 @@
+b01933839988405c0fa6b8d5c3708fddc88c4a50
+Root, alias and executable before fixture
+/root/rrm-r79-px4-hm8zgh6n/bin mode=1777 owner=0:0
+/root/rrm-r79-px4-hm8zgh6n/bin/px4 mode=755 owner=0:0
+/root/rrm-r79-px4-hm8zgh6n/bin/px4-alias.sh mode=644 owner=1234:1234
+8382c08cd06e2917e11c3d9bf22f1cd037b3ef8592f7e8caa6355f3e7a41504f  /root/rrm-r79-px4-hm8zgh6n/bin/px4
+6d300e9c1d1574eb9ca1aaf76847cc415c44ad2c0ee7f6c23562d3f364c77f0b  /root/rrm-r79-px4-hm8zgh6n/bin/px4-alias.sh
+uid=1234(isaac-sim) gid=1234(isaac-sim) groups=1234(isaac-sim)
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+ln: failed to create symbolic link './px4': Operation not permitted
+ln: failed to create symbolic link './px4-msp_osd': Operation not permitted
+px4_instance=${px4_instance:-0}
+PASS: existing sed operation, idempotent alias content, executable and symlink identity; no launch executable invoked.
+Underlying image remains unchanged after scratch writes
+8382c08cd06e2917e11c3d9bf22f1cd037b3ef8592f7e8caa6355f3e7a41504f  /isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4
+6d300e9c1d1574eb9ca1aaf76847cc415c44ad2c0ee7f6c23562d3f364c77f0b  /isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4-alias.sh
