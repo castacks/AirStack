@@ -1,0 +1,12 @@
+87b838246ece1510a36925e83a7086b8bf0d07d8
+containers=0 images=2 daemon=b950a25a-a149-4cf5-bbfa-74e8413a4255 cgroups=2 driver=cgroupfs
+visible cgroup filesystem=cgroup2fs
+sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 linux/amd64 []
+sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf linux/amd64 ["airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d"]
+robot sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 ['hold'] {'sitl': {'ipv4_address': '172.31.0.201'}} no ['ALL']
+simulator airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d ['infinity'] {'sitl': {'ipv4_address': '172.31.0.200'}} no ['ALL']
+monitor sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 ['hold'] {'sitl': {'ipv4_address': '172.31.0.202'}} no ['ALL']
+R81 selector, R72 closed bridge, named GPU request, read-only scene and R79 PX4 alias bind verified in render
+Empty R81 review/inbox and placeholder digest are syntax fixtures only
+PID1 hold=false
+Final containers=0 running=0

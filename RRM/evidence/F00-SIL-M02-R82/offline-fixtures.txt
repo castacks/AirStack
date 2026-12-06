@@ -1,0 +1,27 @@
+test_before_stage_d_veto_and_exact_stop_targets (__main__.PlanTests.test_before_stage_d_veto_and_exact_stop_targets) ... ok
+test_configuration_mismatch_is_refused (__main__.PlanTests.test_configuration_mismatch_is_refused) ... ok
+test_dependency_loss_prevents_release (__main__.PlanTests.test_dependency_loss_prevents_release) ... ok
+test_duplicate_request_refused (__main__.PlanTests.test_duplicate_request_refused) ... ok
+test_inert_child_fixture_only (__main__.PlanTests.test_inert_child_fixture_only) ... ok
+test_monitor_before_dependencies (__main__.PlanTests.test_monitor_before_dependencies) ... ok
+test_monitor_failure_prevents_release (__main__.PlanTests.test_monitor_failure_prevents_release) ... ok
+test_monitor_loss_during_containment (__main__.PlanTests.test_monitor_loss_during_containment) ... ok
+test_monitor_observed_after_existing_graph_is_not_prestart (__main__.PlanTests.test_monitor_observed_after_existing_graph_is_not_prestart) ... ok
+test_monitor_survives_both_verified_stops (__main__.PlanTests.test_monitor_survives_both_verified_stops) ... ok
+test_no_bound_no_stop_plan (__main__.PlanTests.test_no_bound_no_stop_plan) ... ok
+test_partial_shutdown_and_surviving_descendant (__main__.PlanTests.test_partial_shutdown_and_surviving_descendant) ... ok
+test_recorder_failure_preserves_veto (__main__.PlanTests.test_recorder_failure_preserves_veto) ... ok
+test_reported_stop_is_not_acknowledgment_or_absence (__main__.PlanTests.test_reported_stop_is_not_acknowledgment_or_absence) ... ok
+test_restart_without_restoration_uses_existing_inhibit (__main__.PlanTests.test_restart_without_restoration_uses_existing_inhibit) ... ok
+test_same_process_tree_cannot_be_qualified_as_independent (__main__.PlanTests.test_same_process_tree_cannot_be_qualified_as_independent) ... ok
+test_simulator_only_scope_excludes_monitor (__main__.PlanTests.test_simulator_only_scope_excludes_monitor) ... ok
+test_stop_timeout_and_missing_acknowledgment (__main__.PlanTests.test_stop_timeout_and_missing_acknowledgment) ... ok
+test_wrong_acknowledgment_generation_is_refused (__main__.PlanTests.test_wrong_acknowledgment_generation_is_refused) ... ok
+test_abort_before_signed_authority_is_observed (__main__.R81IntegrationTests.test_abort_before_signed_authority_is_observed) ... ok
+test_consumed_authority_cannot_reopen_after_containment (__main__.R81IntegrationTests.test_consumed_authority_cannot_reopen_after_containment) ... ok
+test_containment_after_release_invalidates_and_prevents_replay (__main__.R81IntegrationTests.test_containment_after_release_invalidates_and_prevents_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.286s
+
+OK

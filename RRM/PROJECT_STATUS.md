@@ -1,3 +1,7 @@
+# M02-SIL-R82 current checkpoint
+
+2026-12-06: **BLOCKED — STOP BOUND.** The held R81 render preserves separate monitor ownership, isolation design and signed release. R82 tested exact stop-scope selection, the existing R81 veto, and independently observed containment receipts using offline fixtures. **STOP BOUND UNVERIFIED.** Independent live monitor coverage, target-bound stop operation and external recorder remain unverified. No operational release. [R82 handoff](handoffs/F00_SIL_M02_R82_HANDOFF.md)
+
 # M02-SIL-R81 current checkpoint
 
 2026-12-06: **STAGE C/D RELEASE CONTROL VERIFIED — LIVE VALIDATION PENDING.** The generated dependency-only Stage C path withholds the sealed M04A wrapper and native action. An external, episode/fingerprint-bound PD signature and durable one-shot consumption are required for D. Synthetic state and launch fixtures passed. Independent live monitor coverage, target isolation and bounded containment remain open. Bringup held. [R81 handoff](handoffs/F00_SIL_M02_R81_HANDOFF.md)
