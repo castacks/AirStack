@@ -1,0 +1,12 @@
+RRM-C001-F00 — M02-SIL-R85
+2026-12-06 UTC; predecessor ca726d55a
+PASS: 26 R80 retained path digests match (direct filesystem reads)
+PASS: six R84 Compose inputs match; preserved R84 static profile evidence; execution fingerprint remains null
+PASS: simulation/isaac-sim/launch_scripts/pegasus_app.py:712: startup-only Play branch; false selects timeline stop
+PASS: simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/extension.py:243: extension Play only restores an earlier playing state
+PASS: simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/ogn/api/spawn_multirotor.py:9: OnPlaybackTick drives the configured PX4 node, with px4Autolaunch enabled by default
+PASS: simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/ogn/python/nodes/OgnPegasusMultirotorNodeBase.py:247: paused compute returns before backend construction
+PASS: simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/logic/vehicles/vehicle.py:276: playing vehicle owns sensor/backend start, with PX4 launcher Popen reached only in the configured backend path
+PASS: RRM/engineering/F00-SIL-M02-R81/stage_interlock.py:35: separate signed-and-consumed R81 gate; no timeline release authority
+Result: no supported separately admitted headless same-instance Play path identified in this pinned launcher, mounted sources and overlays.
+Scope: AST/file reads only. No simulator imports, execution or R79–R84 qualification reruns.

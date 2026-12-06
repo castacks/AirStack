@@ -1,3 +1,7 @@
+# M02-SIL-R85 current checkpoint
+
+2026-12-06: **BLOCKED — OSMO TARGET IDENTITY.** The local held daemon and pod boundary were verified. The exact own-pod metadata read returned HTTP 403, leaving the active workflow/task attempt and outer image unbound. Offline source review found no supported same-instance headless paused-to-Play release. The outside recorder and independent stop/contingency decision are specified and pending, as are live monitor readiness and effective isolation. **STOP BOUND UNVERIFIED.** Stage B/C startup and Stage D release remain prohibited. [R85 handoff](handoffs/F00_SIL_M02_R85_HANDOFF.md)
+
 # M02-SIL-R84 current checkpoint
 
 2026-12-06: **BLOCKED — EXTERNAL RECORDER.** The matched held daemon and paused R84 render preserve the simulator scope and the opt-in R81 Stage C robot profile. External recorder qualification, submitted target binding, effective isolation, independent monitor readiness, scoped stop authority and contingency, and a supported paused-to-Play operation remain open. **STOP BOUND UNVERIFIED.** Operational startup remains held and Stage D remains prohibited. [R84 handoff](handoffs/F00_SIL_M02_R84_HANDOFF.md)

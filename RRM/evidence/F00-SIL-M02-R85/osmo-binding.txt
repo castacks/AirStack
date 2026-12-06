@@ -1,0 +1,38 @@
+RRM-C001-F00 — M02-SIL-R85
+2026-12-06 UTC
+Predecessor ca726d55a
+
+Observation scope: current local workspace, exact Docker Unix endpoint, approved PID 1 identity fields, and one GET for this pod through the existing projected service account and cluster CA.
+
+Workspace hostname and queried pod name: 2e572bd06f8d42fb-4b540aee72ae4e97
+Projected Kubernetes namespace: osmo-workflows
+PID 1 and current process PID namespace: pid:[4026534763]
+Mount namespace: mnt:[4026534762]
+Network namespace: net:[4026534593]
+Cgroup namespace: cgroup:[4026531835]
+Time namespace: time:[4026531834]
+Workspace cgroup: 0::/kubepods/burstable/podc5c37fb7-d46c-4db4-8339-fed81cf29a43/b171c7a2d571c62a7871a23dece75f45ec37045e85385a77e55257706e89e73d
+Local Docker socket: unix:///var/run/docker.sock
+SO_PEERCRED at inspection: PID 84 UID 0 GID 0, /usr/bin/dockerd, same workspace PID namespace and cgroup.
+Docker daemon: b950a25a-a149-4cf5-bbfa-74e8413a4255, server 29.8.2, cgroupfs v2
+Visible GPU: GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c
+Docker containers: 0
+PID 1: OSMO_AIRSTACK_UP=false; AIRSTACK_BRANCH=ore_proj; AUTOLAUNCH=true; ISAAC_SIM_LIVESTREAM=true; NUM_ROBOTS=1.
+PID 1 and terminal did not expose OSMO_WORKFLOW_ID, OSMO_WORKFLOW_UUID, OSMO_TASK_NAME, OSMO_TASK_ID, OSMO_TASK_UUID, OSMO_EXECUTION_ID, OSMO_POOL, or OSMO_WORKER_ID.
+R80 retained episode path: /root/rrm-r80-held/episode, empty at inspection.
+OSMO CLI absent from PATH.
+
+Exact Kubernetes GET /api/v1/namespaces/osmo-workflows/pods/2e572bd06f8d42fb-4b540aee72ae4e97
+Result: HTTP 403 Forbidden. No pod metadata, imageID, or workflow binding was returned.
+No service-account material, endpoint response body or credentials retained.
+
+Nested local images from Docker image inspect:
+sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 linux/amd64 []
+sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf linux/amd64 ["airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d"]
+The outer OSMO workspace image digest, workflow UUID, task ID and active execution/attempt ID remain unavailable.
+
+Local SHA-256:
+7914a0968594f49e053c0693b439bc334e3c078df77255a62c321870016cdba1  osmo/workflows/airstack-live-replan-ore-proj.yaml
+874eaf5d02e8876c1cceb9ad15a7517607b819b4d79bff2ef5e65196e72397dd  RRM/engineering/F00-SIL-M02-R80/held-fingerprint.json
+92f2e252021158a96eeb855d37ca7250e140ded928bfa26b29839608931572b0  RRM/engineering/F00-SIL-M02-R84/compose.paused.yaml
+See offline-control-check.txt for direct retained path and Compose file comparisons. No Compose render or qualification suite was repeated, and no execution fingerprint was generated.
