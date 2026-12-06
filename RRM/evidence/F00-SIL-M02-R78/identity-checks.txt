@@ -1,0 +1,13 @@
+id=sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf arch=linux/amd64 user=root workdir=/isaac-sim
+uid=1234(isaac-sim) gid=1234(isaac-sim) groups=1234(isaac-sim)
+isaac-sim:x:1234:1234::/isaac-sim:/bin/bash
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+/isaac-sim mode=750 owner=1234:1234
+/isaac-sim/python.sh mode=755 owner=1234:1234
+/isaac-sim/kit/kit mode=755 owner=1234:1234
+/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4 mode=755 owner=0:0
+Executable permission checks and existing read-only asset mounts passed; no launch executable invoked.
+/isaac-sim/.local/share/ov mode=755 owner=0:0
+/isaac-sim/PX4-Autopilot/build/px4_sitl_default mode=755 owner=0:0

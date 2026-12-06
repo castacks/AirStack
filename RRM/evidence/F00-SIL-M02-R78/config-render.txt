@@ -1,0 +1,31 @@
+332ab1fa630729aff4369ad2412fd78743e40f9a
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /tmp/tmp.otZCMWJQyw/launch/f00_m04b.launch.xml
+fb9c14e4fa262a306c44bd812bbfdfb5dc1fa7fae7fb12a453e4a5dcb3a795a8  /tmp/tmp.otZCMWJQyw/launch/stack.launch.xml
+5967182a8407d73e58bc531c9a5a6972919ceffdf9ea3e70f415d0404fca242e  /tmp/tmp.otZCMWJQyw/launch/interface_r74.launch.py
+Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+KeyError: 'privileged'
+
+Corrected render check treats omitted privileged field as false.
+sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 None ['/bin/bash', '--noprofile', '--norc', '/root/AirStack/stacks/full_default/launch/candidate_r74.sh'] ['hold']
+{'type': 'bind', 'source': '/root/rrm-r70-candidate/robot/ros_ws', 'target': '/root/AirStack/robot/ros_ws', 'read_only': True, 'bind': {'create_host_path': False}}
+{'type': 'bind', 'source': '/root/rrm-r70-candidate/m04a/install', 'target': '/rrm-m04a/install', 'read_only': True, 'bind': {'create_host_path': False}}
+airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d 1234:1234 ['/bin/sleep'] ['infinity']
+{'type': 'bind', 'source': '/root/rrm-r78-token-scene.WUqWOfaf', 'target': '/rrm/scene', 'read_only': True, 'bind': {'create_host_path': False}}
+GPU request: [{'capabilities': ['gpu'], 'driver': 'nvidia', 'device_ids': ['GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c']}]
+Held render passed; bounds and episode directory were render-only inputs
+/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin mode=755 owner=0:0
+/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4-alias.sh mode=644 owner=0:0
+import ::df::*;
+import ::state::*;
+import ::math::*;
+import ::base::*;
+import ::state::*;
+import ::tex::*;
+import ::anno::*;
+import ::debug::*;
+import ::nvidia::core_definitions::file_texture;
+import ::nvidia::core_definitions::normalmap_texture;
+import OmniPBR_ClearCoat::*;
+PID1 hold=false
+Final containers=0 images=2

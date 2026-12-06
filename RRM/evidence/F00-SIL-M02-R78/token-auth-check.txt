@@ -1,0 +1,5 @@
+Corrected sentinel; root read: OK status sequence: ['CONNECTING', 'CONNECTED'] authorized callback requests: 1 other: 0
+Root version:  bytes: 13622 SHA-256: 8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a
+Exit=0
+Staging directory: /root/rrm-r78-token-scene.WUqWOfaf
+default_environment.usd 13622 bytes

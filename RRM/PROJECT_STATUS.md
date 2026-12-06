@@ -1,3 +1,7 @@
+# M02-SIL-R78 current checkpoint
+
+2026-12-06: **BLOCKED — CONFIGURATION COMPATIBILITY.** Correctly decoded Nucleus API-token authentication recovered the original Default Environment and three referenced textures unchanged. The held R72/R74/R78 render selects image owner UID/GID 1234 without privileges and reads the exact scene bind. Pegasus still attempts a write to a root-owned PX4 alias directory, and Kit MDL resolution remains unverified. Startup held. [R78 handoff](handoffs/F00_SIL_M02_R78_HANDOFF.md)
+
 # M02-SIL-R77 current checkpoint
 
 2026-12-06: **BLOCKED — SCENE ASSET ACCESS.** The exact AirStack Isaac Sim image was pulled and verified as Linux/amd64. The bundled Nucleus client returned `ERROR_CONNECTION` for one bounded read of the original scene. No scene bytes or dependency closure were verified. The current capability-dropped root simulator configuration also cannot traverse `/isaac-sim`. Bringup held. [R77 handoff](handoffs/F00_SIL_M02_R77_HANDOFF.md)

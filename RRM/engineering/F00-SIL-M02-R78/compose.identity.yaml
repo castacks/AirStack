@@ -1,0 +1,8 @@
+# Apply after the standalone R72 file and the R74 interlock override.
+# Select the existing image owner without expanding the device or capability set.
+services:
+  simulator:
+    user: "1234:1234"
+    working_dir: /isaac-sim
+    environment:
+      HOME: /isaac-sim

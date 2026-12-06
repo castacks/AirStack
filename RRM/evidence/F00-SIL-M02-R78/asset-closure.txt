@@ -1,0 +1,19 @@
+Materials/Textures/WireframeBlur_basecolor.png OK
+version:  bytes: 436257 SHA-256: deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9
+Materials/Textures/WireframeBlur_blue.png OK
+version:  bytes: 1474958 SHA-256: 44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b
+Materials/Textures/Wireframe_blue.png OK
+version:  bytes: 111895 SHA-256: 940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e
+Texture retrieval exit=0
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r78-token-scene.WUqWOfaf/default_environment.usd
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r78-token-scene.WUqWOfaf/scene.usd
+deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9  /root/rrm-r78-token-scene.WUqWOfaf/Materials/Textures/WireframeBlur_basecolor.png
+44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b  /root/rrm-r78-token-scene.WUqWOfaf/Materials/Textures/WireframeBlur_blue.png
+940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e  /root/rrm-r78-token-scene.WUqWOfaf/Materials/Textures/Wireframe_blue.png
+19:px4_instance=0
+20:[ -n "$1" ] && px4_instance=$1
+685a82c18b381f1cd29831490e4c356e61dbeac2d86803babc115cd6a4a845db  /isaac-sim/kit/mdl/core/Base/OmniPBR.mdl
+Warning: in _EnqueueDependency at line 116 of /builds/omniverse/usd-ci/USD/pxr/usd/usdUtils/assetLocalization.cpp -- Failed to resolve reference @OmniPBR.mdl@ with computed asset path @OmniPBR.mdl@ found in layer @/rrm/scene/scene.usd@.
+USD layers: ['/rrm/scene/scene.usd']
+Resolved assets: ['/rrm/scene/Materials/Textures/WireframeBlur_basecolor.png', '/rrm/scene/Materials/Textures/WireframeBlur_blue.png', '/rrm/scene/Materials/Textures/Wireframe_blue.png']
+USD resolver unresolved: ['OmniPBR.mdl']

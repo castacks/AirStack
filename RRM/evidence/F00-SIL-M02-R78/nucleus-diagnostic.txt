@@ -1,0 +1,6 @@
+Container DNS addresses: ['128.237.74.100']
+Container hostname-verified TLS: TLSv1.3
+Nucleus result: ERROR_CONNECTION status sequence: ['CONNECTING', 'AUTH_FAILED'] authorized credential callback requests: 1 other callback requests: 0 diagnostic categories: ['authentication_failed', 'missing_file']
+There was an error running python
+Diagnostic exit=1
+Inspect stage directory /root/rrm-r78-scene.HtT4lCuk

@@ -1,0 +1,11 @@
+Authored USD references (sublayers, references, payloads): ([], ['./Materials/Textures/WireframeBlur_basecolor.png', './Materials/Textures/WireframeBlur_blue.png', './Materials/Textures/Wireframe_blue.png', 'OmniPBR.mdl'], [])
+Layer external references: []
+Layer contains .mdl: True
+/isaac-sim/kit/mdl/core/Base/OmniPBR.mdl mode=644 owner=1234:1234
+/isaac-sim/kit/mdl/core/Base/OmniPBR.mdl
+/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4-alias.sh mode=644 owner=0:0
+/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4-alias.sh
+/isaac-sim/extscache/omni.kit.material.library-2.0.7+69cbf6ad/data/tests/mtl/OmniPBR.mdl mode=644 owner=1234:1234
+/isaac-sim/extscache/omni.kit.material.library-2.0.7+69cbf6ad/data/tests/mtl/OmniPBR.mdl
+/isaac-sim/extscache/omni.kit.thumbnails.mdl-1.0.27+107.3.0/data/tests/template/SubUSDs/materials/OmniPBR.mdl mode=644 owner=1234:1234
+/isaac-sim/extscache/omni.kit.thumbnails.mdl-1.0.27+107.3.0/data/tests/template/SubUSDs/materials/OmniPBR.mdl
