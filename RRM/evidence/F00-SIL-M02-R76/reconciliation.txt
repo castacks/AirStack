@@ -1,0 +1,44 @@
+309fee4262180999477c00bc0f962931a8b5e504
+Before: containers=0 images=1 runtime=nvidia
+GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c, NVIDIA RTX PRO 5000 Blackwell
+PID1 hold false: True
+ISAAC_SIM_SCENE unset
+RRM_R72_SCENE_DIR unset
+RRM_R72_SIM_IMAGE unset
+time="2026-12-06T03:41:38Z" level=warning msg="The \"DISPLAY\" variable is not set. Defaulting to a blank string."
+time="2026-12-06T03:41:39Z" level=warning msg="The \"DISPLAY\" variable is not set. Defaulting to a blank string."
+time="2026-12-06T03:41:39Z" level=warning msg="The \"DISPLAY\" variable is not set. Defaulting to a blank string."
+Configured simulator reference: airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d
+
+Error response from daemon: No such image: airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d
+Local image inspection exit: 1
+/isaac-sim absent
+/root/docker/isaac-sim absent
+09f8390b45a6a9d7588418030907c16bdc141d3372af12101ceb0526d670985b  simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator/pegasus/simulator/assets/Robots/Iris/iris.usd
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /tmp/tmp.o7dTtUqczm/launch/f00_m04b.launch.xml
+fb9c14e4fa262a306c44bd812bbfdfb5dc1fa7fae7fb12a453e4a5dcb3a795a8  /tmp/tmp.o7dTtUqczm/launch/stack.launch.xml
+5967182a8407d73e58bc531c9a5a6972919ceffdf9ea3e70f415d0404fca242e  /tmp/tmp.o7dTtUqczm/launch/interface_r74.launch.py
+/tmp/tmp.o7dTtUqczm/launch/interface_r74.launch.py:117:        from interlock import Interlock
+/tmp/tmp.o7dTtUqczm/launch/interface_r74.launch.py:118:        actions.extend(Interlock(dependency_gate, robot_interface_node).actions())
+/tmp/tmp.o7dTtUqczm/launch/stack.launch.xml:2:  <include file="/root/AirStack/stacks/full_default/launch/interface_r74.launch.py" />
+
+Held candidate structural render (no interpolation)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AttributeError: 'list' object has no attribute 'get'
+{'sitl': {'driver': 'bridge', 'driver_opts': {'com.docker.network.bridge.gateway_mode_ipv4': 'isolated'}, 'enable_ipv6': False, 'internal': True, 'ipam': {'config': [{'subnet': '172.31.0.0/24'}]}, 'name': 'rrm-r72_sitl'}}
+monitor {'image': 'sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625', 'privileged': False, 'runtime': 'runc', 'entrypoint': ['/bin/bash', '--noprofile', '--norc', '/root/AirStack/stacks/full_default/launch/candidate_r74.sh'], 'command': ['hold'], 'networks': {'sitl': {'ipv4_address': '172.31.0.202'}}, 'ports': None, 'pull_policy': 'never'} {'AUTOLAUNCH': 'false', 'AIRSTACK_STACK_ENTRY': None, 'ISAAC_SIM_SCENE': None, 'ROS_DOMAIN_ID': '1', 'FCU_URL': None, 'NVIDIA_VISIBLE_DEVICES': None} [{'bind': {'create_host_path': False}, 'read_only': True, 'source': '/root/AirStack/RRM/engineering/F00-SIL-M02-R72/${RRM_R72_CANDIDATE:?Set retained R70 directory}/robot/ros_ws', 'target': '/root/AirStack/robot/ros_ws', 'type': 'bind'}, {'bind': {'create_host_path': False}, 'read_only': True, 'source': '/root/AirStack/RRM/engineering/F00-SIL-M02-R72/${RRM_R72_CANDIDATE:?Set retained R70 directory}/m04a/install', 'target': '/rrm-m04a/install', 'type': 'bind'}]
+
+Corrected filtered structural render (accepts list and mapping environment forms)
+{'sitl': {'driver': 'bridge', 'driver_opts': {'com.docker.network.bridge.gateway_mode_ipv4': 'isolated'}, 'enable_ipv6': False, 'internal': True, 'ipam': {'config': [{'subnet': '172.31.0.0/24'}]}, 'name': 'rrm-r72_sitl'}}
+monitor {'privileged': False, 'runtime': 'runc', 'entrypoint': ['/bin/bash', '--noprofile', '--norc', '/root/AirStack/stacks/full_default/launch/candidate_r74.sh'], 'command': ['hold'], 'ports': None, 'pull_policy': 'never', 'deploy': None} {'AUTOLAUNCH': 'false', 'AIRSTACK_STACK_ENTRY': None, 'ISAAC_SIM_SCENE': None, 'ROS_DOMAIN_ID': '1', 'FCU_URL': None, 'NVIDIA_VISIBLE_DEVICES': None}
+[('/root/AirStack/robot/ros_ws', True, False), ('/rrm-m04a/install', True, False)]
+robot {'privileged': False, 'runtime': 'runc', 'entrypoint': ['/bin/bash', '--noprofile', '--norc', '/root/AirStack/stacks/full_default/launch/candidate_r74.sh'], 'command': ['hold'], 'ports': None, 'pull_policy': 'never', 'deploy': None} {'AUTOLAUNCH': 'false', 'AIRSTACK_STACK_ENTRY': 'f00_m04b', 'ISAAC_SIM_SCENE': None, 'ROS_DOMAIN_ID': '1', 'FCU_URL': 'udp://172.31.0.201:14541@172.31.0.200:14581', 'NVIDIA_VISIBLE_DEVICES': None}
+[('/root/AirStack/robot/ros_ws', True, False), ('/rrm-m04a/install', True, False)]
+simulator {'privileged': False, 'runtime': None, 'entrypoint': ['/bin/sleep'], 'command': ['infinity'], 'ports': None, 'pull_policy': 'never', 'deploy': {'resources': {'reservations': {'devices': [{'capabilities': ['gpu'], 'device_ids': ['${RRM_R72_GPU_ID:?Set the approved NVIDIA GPU UUID}'], 'driver': 'nvidia'}]}}}} {'AUTOLAUNCH': 'false', 'AIRSTACK_STACK_ENTRY': None, 'ISAAC_SIM_SCENE': '/rrm/scene/scene.usd', 'ROS_DOMAIN_ID': '1', 'FCU_URL': None, 'NVIDIA_VISIBLE_DEVICES': '${RRM_R72_GPU_ID:?Set the approved NVIDIA GPU UUID}'}
+[('/rrm/scene', True, False)]
+
+Target binding probe with configured simulator and observed host GPU, no invented scene
+error while interpolating services.simulator.volumes.[].source: required variable RRM_R72_SCENE_DIR is missing a value: Set approved complete local scene directory
+Render exit: 1
+After: containers=0 running=0

@@ -1,3 +1,7 @@
+# M02-SIL-R76 current checkpoint
+
+2026-12-06: **BLOCKED — SIMULATOR ARTIFACT.** The existing AirStack Isaac Sim manifest reference resolves from configuration but is absent from the held daemon. The default Nucleus-derived scene and its local dependency closure remain unverified. R72/R74 preserve the retained R70 underlay and interlocked launch in the structural render. Effective GPU/isolation, monitor readiness and bounded stop/restoration remain open. Startup withheld. [R76 handoff](handoffs/F00_SIL_M02_R76_HANDOFF.md)
+
 # M02-SIL-R75 current checkpoint
 
 2026-12-06: **BLOCKED — TARGET ISOLATION.** The existing daemon has no running containers and retains the R70 robot candidate. The normal render remains privileged and selects the stock stack. The R74 target render is blocked on an approved local simulator image, GPU binding and scene directory. Workflow binding, independent live monitor coverage and bounded containment/restoration remain open. No startup release. [R75 handoff](handoffs/F00_SIL_M02_R75_HANDOFF.md)
