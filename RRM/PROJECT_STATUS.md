@@ -1,3 +1,7 @@
+# M02-SIL-R74 current checkpoint
+
+2026-12-06: **PRE-START INTEGRATION VERIFIED — EXTERNAL TARGET EVIDENCE REQUIRED.** The R74 derived launch consumes a one-shot watcher interlock before M04A and rechecks fresh evidence before native release. Offline launch and ROS adapter fixtures passed. The intended simulator, asset and isolation identities, independent monitor provenance and startup feasibility, and target-specific stop/restoration remain unverified. Bringup held. [R74 handoff](handoffs/F00_SIL_M02_R74_HANDOFF.md)
+
 # M02-SIL-R73 current checkpoint
 
 2026-12-05: **BLOCKED — TARGET ISOLATION.** Held workspace contains the retained R70 image and underlay, and the host GPU is visible. No intended workflow, simulator image, approved local scene or live isolation boundary is bound. Passive pre-operational health and R72 containment evidence fixtures passed. Startup sequencing before native activation and target-specific stop/restoration remain open. [R73 handoff](handoffs/F00_SIL_M02_R73_HANDOFF.md)

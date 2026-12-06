@@ -1,0 +1,47 @@
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-01-43-14-244652-f00e0866ecb2-15
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rrm.r74]: fresh watcher evidence; releasing M04A once
+[INFO] [python3-1]: process started with pid [20]
+[INFO] [python3-1]: process has finished cleanly [pid 20]
+[INFO] [rrm.r74]: M04A passed and watcher fresh; releasing native once
+[INFO] [python3-2]: process started with pid [21]
+[INFO] [python3-2]: process has finished cleanly [pid 21]
+[ERROR] [rrm.r74]: STOP_REQUIRED native exited; no restart or native release
+delayed ['watcher', 'health', 'm04a', 'native', 'closed'] replay refused
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-01-43-15-387741-f00e0866ecb2-23
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [rrm.r74]: STOP_REQUIRED synthetic_loss; no restart or native release
+missing ['watcher', 'closed'] replay refused
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-01-43-16-520275-f00e0866ecb2-27
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [rrm.r74]: STOP_REQUIRED synthetic_loss; no restart or native release
+missing_monitor ['watcher', 'closed'] replay refused
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-01-43-17-723069-f00e0866ecb2-31
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [rrm.r74]: STOP_REQUIRED synthetic_loss; no restart or native release
+stale ['watcher', 'closed'] replay refused
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-01-43-18-857458-f00e0866ecb2-35
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [rrm.r74]: STOP_REQUIRED synthetic_loss; no restart or native release
+unsafe ['watcher', 'closed'] replay refused
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-01-43-20-003667-f00e0866ecb2-39
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [rrm.r74]: STOP_REQUIRED watcher_failed: watcher terminated; no restart or native release
+terminated ['watcher', 'closed'] replay refused
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-01-43-21-163054-f00e0866ecb2-43
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rrm.r74]: fresh watcher evidence; releasing M04A once
+[INFO] [python3-1]: process started with pid [46]
+[ERROR] [rrm.r74]: STOP_REQUIRED synthetic_loss; no restart or native release
+[INFO] [python3-1]: process has finished cleanly [pid 46]
+loss_during_gate ['watcher', 'health', 'm04a', 'closed'] replay refused
+[INFO] [launch]: All log files can be found below /tmp/ros/log/2026-12-06-01-43-22-308909-f00e0866ecb2-48
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rrm.r74]: fresh watcher evidence; releasing M04A once
+[INFO] [python3-1]: process started with pid [51]
+[INFO] [python3-1]: process has finished cleanly [pid 51]
+[INFO] [rrm.r74]: M04A passed and watcher fresh; releasing native once
+[INFO] [python3-2]: process started with pid [52]
+[ERROR] [rrm.r74]: STOP_REQUIRED synthetic_loss; no restart or native release
+[INFO] [python3-2]: process has finished cleanly [pid 52]
+loss_after_native ['watcher', 'health', 'm04a', 'native', 'closed'] replay refused

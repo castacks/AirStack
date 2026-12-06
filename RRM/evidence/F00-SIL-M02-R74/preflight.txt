@@ -1,0 +1,72 @@
+4b65aa1e57bdc4ffa29cc174fec3c379fabc96d2
+Preflight containers=0 images=1
+bridge bridge
+host host
+none null
+OSMO_AIRSTACK_UP b'false'
+OSMO_WORKFLOW_ID absent
+OSMO_TASK_NAME absent
+RRM_R72_SIM_IMAGE absent
+RRM_R72_SCENE_DIR absent
+a955570f3fac2cb02987e6eebb63f47123ddf91a2f2b8147af56557c7a3c9bbd  /tmp/tmp.q84LuXXjuy/launch/candidate_r74.sh
+3fa1070b37d7fb684142457ad5429b6953418a76a3015350845945e7b7176efe  /tmp/tmp.q84LuXXjuy/launch/f00_m04b.launch.xml
+5967182a8407d73e58bc531c9a5a6972919ceffdf9ea3e70f415d0404fca242e  /tmp/tmp.q84LuXXjuy/launch/interface_r74.launch.py
+fb9c14e4fa262a306c44bd812bbfdfb5dc1fa7fae7fb12a453e4a5dcb3a795a8  /tmp/tmp.q84LuXXjuy/launch/stack.launch.xml
+['/bin/bash', '--noprofile', '--norc', '/root/AirStack/stacks/full_default/launch/candidate_r74.sh']
+('/root/rrm-r70-candidate/robot/ros_ws', '/root/AirStack/robot/ros_ws', True)
+('/root/rrm-r70-candidate/common/ros_packages', '/root/AirStack/robot/ros_ws/src/common', True)
+('/root/rrm-r70-candidate/m04a/install', '/rrm-m04a/install', True)
+('/tmp/tmp.q84LuXXjuy/launch', '/root/AirStack/stacks/full_default/launch', True)
+('/root/AirStack/RRM/engineering/F00-SIL-M02-R72', '/rrm/r72', True)
+('/root/AirStack/common/fastdds.xml', '/rrm/fastdds.xml', True)
+('/root/AirStack/RRM/engineering/F00-SIL-M02-R74', '/rrm/r74', True)
+('/root/AirStack/RRM/engineering/F00-SIL-M02-R73', '/rrm/r73', True)
+('/tmp/tmp.q84LuXXjuy/episode', '/rrm/episode', False)
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: OK
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: OK
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: OK
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: OK
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/interface_r74.launch.py: OK
+R72 robot candidate paths verified
+valid exit=0
+sha256sum: /root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: No such file or directory
+sha256sum: /root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: No such file or directory
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: FAILED open or read
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: FAILED open or read
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: OK
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: OK
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+sha256sum: WARNING: 2 listed files could not be read
+/root/AirStack/stacks/full_default/launch/interface_r74.launch.py: OK
+missing_underlay exit=1
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: FAILED
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: FAILED open or read
+sha256sum: /root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: No such file or directory
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: OK
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: OK
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+sha256sum: WARNING: 1 listed file could not be read
+sha256sum: WARNING: 1 computed checksum did NOT match
+/root/AirStack/stacks/full_default/launch/interface_r74.launch.py: OK
+incorrect_underlay exit=1
+/root/AirStack/robot/ros_ws/install/robot_interface/lib/robot_interface/robot_interface_node: OK
+/root/AirStack/robot/ros_ws/install/mavros_interface/lib/libmavros_interface.so: OK
+/opt/ros/jazzy/lib/mavros/mavros_node: OK
+/rrm-m04a/install/interface_bringup/lib/interface_bringup/wait_for_mavros.py: OK
+/rrm-m04a/install/interface_bringup/share/interface_bringup/launch/interface.launch.py: OK
+/root/AirStack/stacks/full_default/launch/f00_m04b.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/stack.launch.xml: OK
+/root/AirStack/stacks/full_default/launch/interface_r74.launch.py: OK
+wrong_entry exit=1
+Final containers=0 images=1
+
+Final render before monitor identity exists (syntax fixtures only)
+held robot and monitor render with unbound monitor pins
+Final: containers=0 images=1

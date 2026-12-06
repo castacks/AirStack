@@ -1,0 +1,30 @@
+# Apply after the standalone R72 Compose file, with RRM_R72_STACK set to R74 output.
+services:
+  robot:
+    entrypoint: [/bin/bash, --noprofile, --norc, /root/AirStack/stacks/full_default/launch/candidate_r74.sh]
+    environment:
+      PYTHONPATH: /rrm/r74:/rrm/r73
+      RRM_R74_STARTUP_S: ${RRM_R74_STARTUP_S:?Set PD-reviewed observer startup bound}
+      RRM_R74_FRESHNESS_S: ${RRM_R74_FRESHNESS_S:?Set PD-reviewed observer freshness bound}
+      RRM_R74_DURATION_S: ${RRM_R74_DURATION_S:?Set PD-reviewed observation cap}
+      # The separate monitor must start before its GIDs are available.
+      # Empty or invalid pins prevent the robot launch from admitting anything.
+      RRM_R74_MONITOR_GIDS: ${RRM_R74_MONITOR_GIDS:-}
+      RRM_R74_EPISODE_DIR: /rrm/episode
+    volumes:
+      - type: bind
+        source: ../F00-SIL-M02-R74
+        target: /rrm/r74
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../F00-SIL-M02-R73
+        target: /rrm/r73
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${RRM_R74_EPISODE_DIR:?Set the dedicated persistent episode directory}
+        target: /rrm/episode
+        bind: {create_host_path: false}
+  monitor:
+    entrypoint: [/bin/bash, --noprofile, --norc, /root/AirStack/stacks/full_default/launch/candidate_r74.sh]
