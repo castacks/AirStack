@@ -1,0 +1,87 @@
+# Simulator projection of R84. Lifecycle operations need separate PD authorization.
+name: rrm-f00-sil-exp-001
+services:
+  simulator:
+    image: airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d
+    platform: linux/amd64
+    user: "1234:1234"
+    working_dir: /isaac-sim
+    entrypoint: [/bin/sleep]
+    command: [infinity]
+    init: true
+    privileged: false
+    pull_policy: never
+    restart: "no"
+    healthcheck: {disable: true}
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      AUTOLAUNCH: "false"
+      HOME: /isaac-sim
+      ISAAC_SIM_HEADLESS: "true"
+      ISAAC_SIM_LIVESTREAM: "false"
+      ISAAC_SIM_SCENE: /rrm/scene/scene.usd
+      NUM_ROBOTS: "1"
+      PLAY_SIM_ON_START: "false"
+      NVIDIA_DRIVER_CAPABILITIES: graphics,compute,utility
+      NVIDIA_VISIBLE_DEVICES: GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c
+      ROBOT_NAME: robot_1
+      ROS_DOMAIN_ID: "1"
+      ROS_HOME: /tmp/rrm-ros
+      ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+      FASTRTPS_DEFAULT_PROFILES_FILE: /rrm/fastdds.xml
+      FASTDDS_DEFAULT_PROFILES_FILE: /rrm/fastdds.xml
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: [GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c]
+              capabilities: [gpu]
+    networks:
+      sitl: {ipv4_address: 172.31.0.200}
+    volumes:
+      - type: bind
+        source: ../../../simulation/isaac-sim/launch_scripts
+        target: /isaac-sim/AirStack/simulation/isaac-sim/launch_scripts
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../../simulation/isaac-sim/utils
+        target: /isaac-sim/AirStack/simulation/isaac-sim/utils
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../../simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator
+        target: /isaac-sim/.local/share/ov/data/documents/Kit/shared/exts/pegasus.simulator
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../../common/fastdds.xml
+        target: /rrm/fastdds.xml
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${EXP001_SCENE:?Set verified scene path}
+        target: /rrm/scene
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${EXP001_PX4_STAGE:?Set verified R79 staging path}/bin
+        target: /isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${EXP001_PX4_STAGE:?Set verified R79 staging path}/bin/px4
+        target: /isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4
+        read_only: true
+        bind: {create_host_path: false}
+networks:
+  sitl:
+    driver: bridge
+    internal: true
+    enable_ipv6: false
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config: [{subnet: 172.31.0.0/24}]

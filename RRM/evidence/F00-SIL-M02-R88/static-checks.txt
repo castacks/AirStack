@@ -1,0 +1,22 @@
+Task: RRM-C001-F00 — M02-SIL-R88
+1790b897e3af5f4daca3975efa41227409921fe5
+ 19c970b3e625d20866f23aa6d97e7920c58f4732 simulation/isaac-sim/extensions/PegasusSimulator (remotes/origin/ore_proj)
+1b9e448c51d846f9-89f244f57bd24a25
+f9258f7e-68d7-41df-88f7-80b9872afa4d nvidia
+OSMO_AIRSTACK_UP=false
+GPU 0: NVIDIA RTX PRO 5000 Blackwell (UUID: GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c)
+sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf linux/amd64 ["airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d"]
+Only simulator service. Exact normalized R84 simulator and network match apart from project network name. All seven bind sources exist.
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r87-scene.mlrFPUR9/default_environment.usd
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r87-scene.mlrFPUR9/scene.usd
+deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_basecolor.png
+44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_blue.png
+940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/Wireframe_blue.png
+8382c08cd06e2917e11c3d9bf22f1cd037b3ef8592f7e8caa6355f3e7a41504f  /root/rrm-r79-px4-uy49pz9p/bin/px4
+6d300e9c1d1574eb9ca1aaf76847cc415c44ad2c0ee7f6c23562d3f364c77f0b  /root/rrm-r79-px4-uy49pz9p/bin/px4-alias.sh
+d4e583758864e7c928118f3d8925f94239a265988a36de822dd756b0213f401f  -
+88
+Local Pegasus Iris asset present.
+Image-local launcher and Jazzy setup checks passed
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+Operational process matches:

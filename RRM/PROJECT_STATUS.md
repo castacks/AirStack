@@ -1,3 +1,7 @@
+# M02-SIL-R88 current checkpoint
+
+2026-12-06: **BLOCKED — EXPERIMENT SAFETY.** EXP-001 is prepared as a one-service paused simulator projection. R70, its underlay and M04A are deferred for this experiment. The pinned simulator dependencies passed static and nonoperational checks. A target-bound independent observation and stop arrangement, reachable fallback and accepted stop bound remain open. Stage C/D are held. [R88 handoff](handoffs/F00_SIL_M02_R88_HANDOFF.md)
+
 # M02-SIL-R87 current checkpoint
 
 2026-12-06: **BLOCKED — REQUIRED ARTIFACT.** The replacement OSMO workspace was held with `OSMO_AIRSTACK_UP=false`. The exact R70 development image and retained underlay/M04A install are unavailable. The pinned Isaac Sim image, original scene and textures, and R79 correction were restored. The R84 paused configuration passed static review. Workflow/task binding, log export, effective isolation and experiment-specific stop/observation approval remain open. **STOP BOUND UNVERIFIED.** F00-SIL-EXP-001 remains held. [R87 handoff](handoffs/F00_SIL_M02_R87_HANDOFF.md)
