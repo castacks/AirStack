@@ -1,3 +1,7 @@
+# M02-SIL-R89 current checkpoint
+
+2026-12-06: **NO-GO — EXPERIMENT SAFETY.** The paused simulator configuration remains held. The replacement workspace's local identity matches R88. The active OSMO attempt, named operator assignments, positive pause evidence, fallback approval and validated stop budget remain open. Stage C/D remain held. [R89 PD decision](engineering/F00-SIL-M02-R89/PD_DECISION.md)
+
 # M02-SIL-R88 current checkpoint
 
 2026-12-06: **BLOCKED — EXPERIMENT SAFETY.** EXP-001 is prepared as a one-service paused simulator projection. R70, its underlay and M04A are deferred for this experiment. The pinned simulator dependencies passed static and nonoperational checks. A target-bound independent observation and stop arrangement, reachable fallback and accepted stop bound remain open. Stage C/D are held. [R88 handoff](handoffs/F00_SIL_M02_R88_HANDOFF.md)
