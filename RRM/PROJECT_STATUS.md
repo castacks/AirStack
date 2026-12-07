@@ -1,3 +1,7 @@
+# M02-SIL-R97 current checkpoint
+
+2026-12-07: **EXP-001 SCENE-ONLY RETRY PASSED.** Kit composed the original scene and resolved its three textures and OmniPBR. Eleven samples across 10.017725490 s showed stopped timeline, physics time zero and step zero. Effective isolation and scoped live Kit process absence passed. Orderly application close was unobserved. Stage C/D remain held and no frozen F00 row was closed. [R97 result](engineering/F00-SIL-M02-R97/EXECUTION_RESULT.md)
+
 # M02-SIL-R94 current checkpoint
 
 2026-12-07: **KIT STARTUP PASSED — SCENE LOAD FAILED.** The one paused EXP-001 attempt initialized Kit and the approved GPU. Pegasus failed its remote asset-root lookup before opening the local scene. Initial stopped state was observed, but material resolution and the initialized physics-time window remain unverified. Scoped stop and positive process/cgroup absence passed after Kit exited. Stage C/D remain held. [R94 result](engineering/F00-SIL-M02-R94/EXECUTION_RESULT.md)

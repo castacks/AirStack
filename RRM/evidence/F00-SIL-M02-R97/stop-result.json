@@ -1,0 +1,47 @@
+{
+  "target": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968",
+  "members": [
+    {
+      "pid": 146481,
+      "start_ticks": 224128136,
+      "command": "/sbin/docker-init -- /bin/sleep 120"
+    },
+    {
+      "pid": 146561,
+      "start_ticks": 224128162,
+      "command": "/bin/sleep 120"
+    },
+    {
+      "pid": 146683,
+      "start_ticks": 224128181,
+      "command": "/bin/bash /isaac-sim/python.sh -u - --ext-folder /isaac-sim/.local/share/ov/data/documents/Kit/shared/exts"
+    },
+    {
+      "pid": 146717,
+      "start_ticks": 224128232,
+      "command": "/isaac-sim/kit/python/bin/python3 -u - --ext-folder /isaac-sim/.local/share/ov/data/documents/Kit/shared/exts"
+    }
+  ],
+  "requested": {
+    "utc": "2026-12-07T18:17:38.780183+00:00",
+    "monotonic_ns": 2241321357866452
+  },
+  "absence": {
+    "utc": "2026-12-07T18:17:39.647296+00:00",
+    "monotonic_ns": 2241322224991376,
+    "pidfd_exits": {
+      "146481": true,
+      "146561": true,
+      "146683": true,
+      "146717": true
+    },
+    "cgroup_removed": false,
+    "cgroup_events": "populated 0\nfrozen 0\n"
+  },
+  "mechanism": {
+    "utc": "2026-12-07T18:17:40.067804+00:00",
+    "monotonic_ns": 2241322645505781,
+    "status": 0,
+    "output": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968"
+  }
+}
