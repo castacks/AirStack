@@ -1,0 +1,171 @@
+{
+  "Id": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968",
+  "Name": "/rrm-f00-sil-exp-001-simulator-1",
+  "Path": "/bin/sleep",
+  "Args": [
+    "120"
+  ],
+  "Image": "sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf",
+  "Created": "2026-12-07T15:37:40.983691444Z",
+  "State": {
+    "Status": "created",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "Mounts": [
+    {
+      "Type": "bind",
+      "Source": "/root/AirStack/common/fastdds.xml",
+      "Destination": "/rrm/fastdds.xml",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/rrm-r87-scene.mlrFPUR9",
+      "Destination": "/rrm/scene",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/AirStack/simulation/isaac-sim/launch_scripts",
+      "Destination": "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/AirStack/simulation/isaac-sim/utils",
+      "Destination": "/isaac-sim/AirStack/simulation/isaac-sim/utils",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/rrm-r79-px4-uy49pz9p/bin",
+      "Destination": "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/rrm-r79-px4-uy49pz9p/bin/px4",
+      "Destination": "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/AirStack/simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator",
+      "Destination": "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts/pegasus.simulator",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    }
+  ],
+  "NetworkSettings": {
+    "SandboxID": "",
+    "SandboxKey": "",
+    "Ports": {},
+    "Networks": {
+      "rrm-f00-sil-exp-001_sitl": {
+        "IPAMConfig": {
+          "IPv4Address": "172.31.0.200"
+        },
+        "Links": null,
+        "Aliases": [
+          "rrm-f00-sil-exp-001-simulator-1",
+          "simulator"
+        ],
+        "DriverOpts": null,
+        "GwPriority": 0,
+        "NetworkID": "",
+        "EndpointID": "",
+        "Gateway": "",
+        "IPAddress": "172.31.0.200",
+        "MacAddress": "",
+        "IPPrefixLen": 0,
+        "IPv6Gateway": "",
+        "GlobalIPv6Address": "",
+        "GlobalIPv6PrefixLen": 0,
+        "DNSNames": null
+      }
+    }
+  },
+  "Config": {
+    "User": "1234:1234",
+    "Labels": {
+      "com.docker.compose.config-hash": "de946acc344fffbe5428e5429017766b79f0ee8048995ea3551f76e8ae0d5645",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "rrm-f00-sil-exp-001",
+      "com.docker.compose.project.config_files": "/root/AirStack/RRM/engineering/F00-SIL-M02-R88/compose.exp001.yaml,/osmo/data/output/rrm-r93-idle.ZpF5ozzb/bounded.yaml",
+      "com.docker.compose.project.environment_file": "/dev/null",
+      "com.docker.compose.project.working_dir": "/root/AirStack/RRM/engineering/F00-SIL-M02-R88",
+      "com.docker.compose.service": "simulator",
+      "com.docker.compose.version": "5.6.0",
+      "org.opencontainers.image.ref.name": "ubuntu",
+      "org.opencontainers.image.version": "24.04"
+    },
+    "Healthcheck": {
+      "Test": [
+        "NONE"
+      ]
+    },
+    "Pause": [
+      "PLAY_SIM_ON_START=false"
+    ]
+  },
+  "HostConfig": {
+    "Runtime": "nvidia",
+    "Privileged": false,
+    "CapAdd": null,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "RestartPolicy": {
+      "Name": "no",
+      "MaximumRetryCount": 0
+    },
+    "Devices": null,
+    "DeviceRequests": [
+      {
+        "Driver": "nvidia",
+        "Count": 0,
+        "DeviceIDs": [
+          "GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c"
+        ],
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": null
+      }
+    ],
+    "DeviceCgroupRules": null,
+    "NetworkMode": "rrm-f00-sil-exp-001_sitl",
+    "PortBindings": {},
+    "Init": true
+  }
+}

@@ -1,0 +1,179 @@
+RRM-C001-F00 — M02-SIL-R93 runtime inspection, 2026-12-07 UTC
+
+running-state.json
+{"Status":"running","Running":true,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":125402,"ExitCode":0,"Error":"","StartedAt":"2026-12-07T15:37:44.134456327Z","FinishedAt":"0001-01-01T00:00:00Z"}
+
+namespaces.txt
+net workspace=net:[4026534593] simulator=net:[4026535046]
+pid workspace=pid:[4026534763] simulator=pid:[4026535044]
+mnt workspace=mnt:[4026534762] simulator=mnt:[4026535041]
+
+processes-before.txt
+PID                 PPID                COMMAND             COMMAND
+125402              125372              docker-init         /sbin/docker-init -- /bin/sleep 120
+125486              125402              sleep               /bin/sleep 120
+
+processes-before-stop.txt
+PID                 PPID                COMMAND             COMMAND
+125402              125372              docker-init         /sbin/docker-init -- /bin/sleep 120
+125486              125402              sleep               /bin/sleep 120
+
+cgroup-before.txt
+populated 1
+frozen 0
+
+inspection-exit.txt
+0
+
+final-inventory.txt
+075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968 rrm-f00-sil-exp-001-simulator-1 Exited (143) Less than a second ago
+
+final-operational-processes.txt
+GPU
+GPU 0: NVIDIA RTX PRO 5000 Blackwell (UUID: GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c)
+IDENTITY AND CAPABILITIES
+uid=1234(isaac-sim) gid=1234(isaac-sim) groups=1234(isaac-sim)
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+DEVICES
+c /dev/full
+c /dev/null
+c /dev/nvidia-modeset
+c /dev/nvidia-uvm
+c /dev/nvidia-uvm-tools
+c /dev/nvidia2
+c /dev/nvidiactl
+c /dev/random
+c /dev/tty
+c /dev/urandom
+c /dev/zero
+d /dev
+d /dev/mqueue
+d /dev/pts
+d /dev/shm
+l /dev/core
+l /dev/fd
+l /dev/ptmx
+l /dev/stderr
+l /dev/stdin
+l /dev/stdout
+DEVICE NODES
+/dev/nvidiactl 666 c3:ff
+/dev/nvidia-uvm-tools 666 1fe:1
+/dev/nvidia-uvm 666 1fe:0
+/dev/nvidia-modeset 666 c3:fe
+/dev/nvidia2 666 c3:2
+/dev/urandom 666 1:9
+/dev/zero 666 1:5
+/dev/tty 666 5:0
+/dev/full 666 1:7
+/dev/random 666 1:8
+/dev/null 666 1:3
+INTERFACES AND ROUTES
+eth0
+lo
+tunl0
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:     290       3    0    0    0     0          0         0       42       1    0    0    0     0       0          0
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT
+eth0	00001FAC	00000000	0001	0	0	0	00FFFFFF	0	0	0
+00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo
+00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000004 00000000 80200001       lo
+00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo
+
+Mount namespace summary (target, options, filesystem)
+/ rw,relatime overlay
+/proc rw,nosuid,nodev,noexec,relatime proc
+/dev rw,nosuid tmpfs
+/sys ro,nosuid,nodev,noexec,relatime sysfs
+/dev/pts rw,nosuid,noexec,relatime devpts
+/dev/mqueue rw,nosuid,nodev,noexec,relatime mqueue
+/dev/shm rw,nosuid,nodev,noexec,relatime tmpfs
+/usr/sbin/docker-init ro,relatime overlay
+/etc/hostname rw,relatime ext4
+/etc/hosts rw,relatime ext4
+/etc/resolv.conf rw,relatime ext4
+/rrm/fastdds.xml ro,relatime overlay
+/rrm/scene ro,relatime overlay
+/sys/fs/cgroup ro,nosuid,nodev,noexec,relatime cgroup2
+/run/nvidia-persistenced/socket rw,nosuid,nodev,noexec,relatime overlay
+/usr/bin/nvidia-cuda-mps-control ro,nosuid,nodev,relatime overlay
+/usr/bin/nvidia-cuda-mps-server ro,nosuid,nodev,relatime overlay
+/usr/bin/nvidia-debugdump ro,nosuid,nodev,relatime overlay
+/usr/bin/nvidia-imex ro,nosuid,nodev,relatime overlay
+/usr/bin/nvidia-imex-ctl ro,nosuid,nodev,relatime overlay
+/usr/bin/nvidia-persistenced ro,nosuid,nodev,relatime overlay
+/usr/bin/nvidia-smi ro,nosuid,nodev,relatime overlay
+/etc/vulkan/icd.d/nvidia_icd.json ro,nosuid,nodev,relatime overlay
+/etc/vulkan/implicit_layer.d/nvidia_layers.json ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libEGL_nvidia.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libGLESv1_CM_nvidia.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libGLESv2_nvidia.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libcuda.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libcudadebugger.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvcuvid.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-egl-gbm.so.1.1.3 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-egl-wayland.so.1.1.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-eglcore.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-encode.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-fbc.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-glcore.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-glsi.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-glvkspirv.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-gtk2.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-gtk3.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-ngx.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-nscq.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-nvvm.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-opencl.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-opticalflow.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-pkcs11-openssl3.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-pkcs11.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-present.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-rtcore.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-sandboxutils.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-tls.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-vksc-core.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvidia-wayland-client.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/lib/x86_64-linux-gnu/libnvoptix.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/share/nvidia/nvoptix.bin ro,nosuid,nodev,relatime overlay
+/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts ro,relatime overlay
+/isaac-sim/AirStack/simulation/isaac-sim/utils ro,relatime overlay
+/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin rw,relatime overlay
+/usr/lib/firmware/nvidia/580.126.20/gsp_ga10x.bin ro,nosuid,nodev,relatime tmpfs
+/usr/lib/firmware/nvidia/580.126.20/gsp_tu10x.bin ro,nosuid,nodev,relatime tmpfs
+/usr/lib/x86_64-linux-gnu/vdpau/libvdpau_nvidia.so.580.126.20 ro,nosuid,nodev,relatime overlay
+/usr/share/egl/egl_external_platform.d/10_nvidia_wayland.json ro,nosuid,nodev,relatime overlay
+/usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json ro,nosuid,nodev,relatime overlay
+/usr/share/glvnd/egl_vendor.d/10_nvidia.json ro,nosuid,nodev,relatime overlay
+/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4 ro,relatime overlay
+/run/nvidia/driver/lib/firmware/nvidia/580.126.20/gsp_ga10x.bin ro,nosuid,nodev,relatime tmpfs
+/run/nvidia/driver/lib/firmware/nvidia/580.126.20/gsp_tu10x.bin ro,nosuid,nodev,relatime tmpfs
+/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts/pegasus.simulator ro,relatime overlay
+/proc/bus ro,nosuid,nodev,noexec,relatime proc
+/proc/fs ro,nosuid,nodev,noexec,relatime proc
+/proc/irq ro,nosuid,nodev,noexec,relatime proc
+/proc/sys ro,nosuid,nodev,noexec,relatime proc
+/proc/sysrq-trigger ro,nosuid,nodev,noexec,relatime proc
+/proc/acpi ro,relatime tmpfs
+/proc/interrupts rw,nosuid tmpfs
+/proc/kcore rw,nosuid tmpfs
+/proc/keys rw,nosuid tmpfs
+/proc/latency_stats rw,nosuid tmpfs
+/proc/scsi ro,relatime tmpfs
+/proc/timer_list rw,nosuid tmpfs
+/sys/firmware ro,relatime tmpfs

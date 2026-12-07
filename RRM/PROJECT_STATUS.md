@@ -1,3 +1,7 @@
+# M02-SIL-R93 current checkpoint
+
+2026-12-07: **IDLE ISOLATION AND SCOPED TEARDOWN PASSED.** One sleep-only simulator container was inspected and stopped. One approved GPU, zero capabilities, scoped mounts and isolated routes were observed. Bound init and sleep processes exited and their cgroup was removed. Paused Kit and Stage C/D remain held. [R93 runtime result](engineering/F00-SIL-M02-R93/EXECUTION_RESULT.md)
+
 # M02-SIL-R89 current checkpoint
 
 2026-12-06: **NO-GO — EXPERIMENT SAFETY.** The paused simulator configuration remains held. The replacement workspace's local identity matches R88. The active OSMO attempt, named operator assignments, positive pause evidence, fallback approval and validated stop budget remain open. Stage C/D remain held. [R89 PD decision](engineering/F00-SIL-M02-R89/PD_DECISION.md)

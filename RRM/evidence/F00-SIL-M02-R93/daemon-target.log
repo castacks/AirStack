@@ -1,0 +1,5 @@
+time="2026-12-07T15:37:44.145562000Z" level=info msg="connecting to shim 075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968" address="unix:///run/containerd/s/bca975503d212c50bbcafe8c0cc59ff145554b9ffa44802a5c5160d221ad9abe" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T15:37:46.332975394Z" level=info msg="received task-delete event from containerd" container=075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T15:37:46.333020412Z" level=info msg="shim disconnected" id=075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968 namespace=moby
+time="2026-12-07T15:37:46.333068084Z" level=info msg="cleaning up after shim disconnected" id=075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968 namespace=moby
+time="2026-12-07T15:37:46.333077668Z" level=info msg="cleaning up dead shim" id=075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968 namespace=moby

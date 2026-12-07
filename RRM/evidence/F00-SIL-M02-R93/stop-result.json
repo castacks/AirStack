@@ -1,0 +1,28 @@
+{
+  "container": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968",
+  "cgroup": "/sys/fs/cgroup/docker/075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968",
+  "members": {
+    "125402": 223172686,
+    "125486": 223172842
+  },
+  "requested": {
+    "utc": "2026-12-07T15:37:46.272553+00:00",
+    "monotonic_ns": 2231728850247618
+  },
+  "absence": {
+    "utc": "2026-12-07T15:37:46.333417+00:00",
+    "monotonic_ns": 2231728911112126,
+    "pidfd_exits": {
+      "125402": true,
+      "125486": true
+    },
+    "cgroup_events": "unavailable: [Errno 19] No such device",
+    "cgroup_removed": true
+  },
+  "mechanism": {
+    "utc": "2026-12-07T15:37:46.847760+00:00",
+    "monotonic_ns": 2231729425461015,
+    "status": 0,
+    "output": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968"
+  }
+}
