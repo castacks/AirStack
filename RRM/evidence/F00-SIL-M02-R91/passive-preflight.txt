@@ -1,0 +1,22 @@
+RRM-C001-F00 — M02-SIL-R91 passive preflight, 2026-12-07 UTC
+f98f31b95bbe3c507c9db56d9b4beca28769da18
+6ed504be03067310e9a89bd8726f4f5fd3730a1d297e658e232f5a0cccf9b483
+Render identical to R89 snapshot.
+{"image":"airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:3e08f31c208fb5fd4435d782761f105289903d30debc8bdfaca92349ddb4a49d","user":"1234:1234","entrypoint":["/bin/sleep"],"command":["infinity"],"cap_drop":["ALL"],"security_opt":["no-new-privileges:true"],"devices":null,"privileged":null,"networks":{"sitl":{"ipv4_address":"172.31.0.200"}}}
+sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf linux/amd64
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r87-scene.mlrFPUR9/default_environment.usd
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r87-scene.mlrFPUR9/scene.usd
+deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_basecolor.png
+44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_blue.png
+940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/Wireframe_blue.png
+8382c08cd06e2917e11c3d9bf22f1cd037b3ef8592f7e8caa6355f3e7a41504f  /root/rrm-r79-px4-uy49pz9p/bin/px4
+6d300e9c1d1574eb9ca1aaf76847cc415c44ad2c0ee7f6c23562d3f364c77f0b  /root/rrm-r79-px4-uy49pz9p/bin/px4-alias.sh
+d4e583758864e7c928118f3d8925f94239a265988a36de822dd756b0213f401f  -
+0::/kubepods/burstable/podbedae0dc-8136-4052-a2bf-32cfed5c8f24/590d5b22e1cff118cee6f9f54d13665c6d7f994dcff3625e24a696f0a5816e07
+OSMO_AIRSTACK_UP=false
+f9258f7e-68d7-41df-88f7-80b9872afa4d 2 nvidia
+GPU 0: NVIDIA RTX PRO 5000 Blackwell (UUID: GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c)
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+Workspace USB bus directory exists. Effective idle-container device access remains a pre-Kit gate.
+  -s, --signal string   Signal to send to the container
+  -t, --timeout int     Seconds to wait before killing the container
