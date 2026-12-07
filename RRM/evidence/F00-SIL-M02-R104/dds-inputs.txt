@@ -1,0 +1,11 @@
+foonathan_memory_vendor https://github.com/eProsima/foonathan_memory_vendor.git v1.3.1 e91681a25711c1811b2eaf2ba1e6996e0d9ecc84
+fastcdr https://github.com/eProsima/Fast-CDR.git v2.3.4 dd535f7b5fe4bc5ff95a2e57e041317ba0a7027d
+fastdds https://github.com/eProsima/Fast-DDS.git v3.4.1 f4eaa03986ab228f56042160761836995974e671
+dev-utils https://github.com/eProsima/dev-utils.git v1.4.0 14b77dc4eec936cd45e21ab1507113bedf9e8e60
+ddspipe https://github.com/eProsima/DDS-Pipe.git v1.4.0 0449e158eea866bed9a9487ac4ccaa77694d79d3
+ddsrouter https://github.com/eProsima/DDS-Router.git v3.4.0 01ff585bf34193294a6e474d3aeefa250c18c58f
+Fast-DDS gitlink thirdparty/android-ifaddrs https://github.com/michalsrb/android-ifaddrs.git 7b1ce82817226e481d3cda0a5d06b66ebcc211f8; nested gitlinks=0
+Fast-DDS gitlink thirdparty/asio https://github.com/chriskohlhoff/asio.git ed6aa8a13d51dfc6c00ae453fc9fb7df5d6ea963; nested gitlinks=0
+Fast-DDS gitlink thirdparty/fastcdr https://github.com/eProsima/Fast-CDR.git dd535f7b5fe4bc5ff95a2e57e041317ba0a7027d; nested gitlinks=0
+Fast-DDS gitlink thirdparty/tinyxml2 https://github.com/leethomason/tinyxml2.git 8c8293ba8969a46947606a93ff0cb5a083aab47a; nested gitlinks=0
+Fast-DDS gitlink thirdparty/dds-types-test https://github.com/eProsima/dds-types-test 2d2cfd15e36b323a12889454ffb09f9dc9d3ebe9; nested gitlinks=0

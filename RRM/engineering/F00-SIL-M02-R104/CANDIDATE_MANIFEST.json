@@ -1,0 +1,20 @@
+{
+  "task": "RRM-C001-F00 \u2014 M02-SIL-R104",
+  "candidate": "RRM-C001-STAGEC-CANDIDATE-001",
+  "status": "blocked_before_build",
+  "historical_source_revision": "2ff8b9c407715d6350e0ebe553e20efd49b66930",
+  "architecture": "linux/amd64",
+  "ros_distribution": "jazzy",
+  "base_reference": "docker.io/nvidia/cuda@sha256:605fb0c8acf8674e164d822da8a8521f3a655056e569f0899e72ae940e1fe7dc",
+  "base_config": "sha256:c04d5b77a27ff92cdd123bb52bf4b4a5fb4ce7a3d4279c1c5acca425967b2766",
+  "build_recipe": "RRM/engineering/F00-SIL-M02-R69/Dockerfile.robot.patch",
+  "build_override": "RRM/engineering/F00-SIL-M02-R69/build.compose.yaml",
+  "sealed_m04a": "RRM/evidence/F00-SIL-M02-R102/SEALED_SHA256SUMS",
+  "acquired_input_checksums": "RRM/evidence/F00-SIL-M02-R104/ACQUIRED_SHA256SUMS",
+  "verified_complete_bundle": null,
+  "resolved_candidate_ros_packages": null,
+  "candidate_robot_image": null,
+  "candidate_underlay": null,
+  "candidate_overlay": null,
+  "r81_runtime_bindings": null
+}

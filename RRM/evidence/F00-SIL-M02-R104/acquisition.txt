@@ -1,0 +1,21 @@
+Independent staged inputs: /osmo/data/output/stagec-candidate-001-inputs.O3q9e90A
+/osmo/data/output/stagec-candidate-001-inputs.O3q9e90A/stereo.tar.gz: OK
+313d097f361918c0e0c7a547c95b83b8a8deba8cb1a3b4f5909ed55a3a9d2582  /osmo/data/output/stagec-candidate-001-inputs.O3q9e90A/stereo.tar.gz
+f0650fdcd95e36f4f9e25160e98932daa647a2dc7d91a7f7d4c997b38d259282  /osmo/data/output/stagec-candidate-001-inputs.O3q9e90A/tpm.tar.gz
+10ea5a0b5556fb3f402b823744515466abb94c005a5d6c57fe1aa1aac8750cb4  /osmo/data/output/stagec-candidate-001-inputs.O3q9e90A/ddsrouter.repos
+DDS source fetched foonathan_memory_vendor e91681a25711c1811b2eaf2ba1e6996e0d9ecc84; gitlinks=0
+DDS source fetched fastcdr dd535f7b5fe4bc5ff95a2e57e041317ba0a7027d; gitlinks=0
+DDS source fetched fastdds f4eaa03986ab228f56042160761836995974e671; gitlinks=5
+DDS source fetched dev-utils 14b77dc4eec936cd45e21ab1507113bedf9e8e60; gitlinks=0
+DDS source fetched ddspipe 0449e158eea866bed9a9487ac4ccaa77694d79d3; gitlinks=0
+DDS source fetched ddsrouter 01ff585bf34193294a6e474d3aeefa250c18c58f; gitlinks=0
+Nested foonathan/memory v0.7-3 0f0775770fd1c506fa9c5ad566bd6ba59659db66
+f2b7c250c1fbdd458a175e9ee62a736e618309fb9c129725c17da7464674022f  /osmo/data/output/stagec-candidate-001-inputs.O3q9e90A/foonathan-memory.tar.gz
+061429ffd1c7e0e4130bc0a9cb6ca4a3e28f86963b7269b514445fb249533919  /osmo/data/output/stagec-candidate-001-inputs.O3q9e90A/dds-router.tar.gz
+Foxglove exact release fetched from versioned vendor URL.
+Package: foxglove-studio
+Version: 3.7.0
+Architecture: amd64
+Depends: libgtk-3-0, libnotify4, libnss3, libxtst6, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0
+83f27b2c3e4f911935293fc0573fb0784c4bd338a616b9391046d183e254d2be  /osmo/data/output/stagec-candidate-001-inputs.O3q9e90A/foxglove.deb
+6337966aac1fc9260c98ae278c516808a307fd77fb2a03fa091f6b6f3231e55e  /osmo/data/output/stagec-candidate-001-inputs.O3q9e90A/dds-router-with-gitlinks.tar.gz
