@@ -1,0 +1,7 @@
+Observer regex: (^|[ /])(?:px4(?![-_])|mavros(?:_node)?|ros2|roslaunch|component_container\w*|.*native_guard)(?: |$)
+Only matching process at abort: {"pid": 154107, "start_ticks": 224400831, "command": "/usr/bin/python3 /usr/bin/register-python-argcomplete ros2"}
+Proposed narrow exception still rejects: /opt/ros/jazzy/bin/ros2 launch example robot.launch.py
+Proposed narrow exception still rejects: /usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch example robot.launch.py
+Proposed narrow exception still rejects: /usr/bin/mavros_node
+Proposed narrow exception still rejects: /opt/px4/bin/px4
+Fixture tests only. No observer change was deployed and no additional run occurred.

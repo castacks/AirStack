@@ -1,3 +1,7 @@
+# M02-SIL-R99 current checkpoint
+
+2026-12-07: **EXP-002 INCOMPLETE — OBSERVER FALSE POSITIVE.** The one authorized dispatch was stopped during Jazzy setup after the observer misclassified an autocomplete helper. Scoped containment and positive process/cgroup absence passed. Kit orderly close was unobserved. Stage C/D remain held. [R99 result](engineering/F00-SIL-M02-R99/EXECUTION_RESULT.md)
+
 # M02-SIL-R97 current checkpoint
 
 2026-12-07: **EXP-001 SCENE-ONLY RETRY PASSED.** Kit composed the original scene and resolved its three textures and OmniPBR. Eleven samples across 10.017725490 s showed stopped timeline, physics time zero and step zero. Effective isolation and scoped live Kit process absence passed. Orderly application close was unobserved. Stage C/D remain held and no frozen F00 row was closed. [R97 result](engineering/F00-SIL-M02-R97/EXECUTION_RESULT.md)

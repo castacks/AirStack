@@ -1,0 +1,53 @@
+{
+  "Name": "rrm-f00-sil-exp-001_sitl",
+  "Id": "007eae11d50704c27f19e66c876288f36ec8104dea9a1a86e4f28c67aa1e0d9f",
+  "Created": "2026-12-07T15:37:40.940605749Z",
+  "Scope": "local",
+  "Driver": "bridge",
+  "EnableIPv4": true,
+  "EnableIPv6": false,
+  "IPAM": {
+    "Driver": "default",
+    "Options": null,
+    "Config": [
+      {
+        "Subnet": "172.31.0.0/24"
+      }
+    ]
+  },
+  "Internal": true,
+  "Attachable": false,
+  "Ingress": false,
+  "ConfigFrom": {
+    "Network": ""
+  },
+  "ConfigOnly": false,
+  "Options": {
+    "com.docker.network.bridge.gateway_mode_ipv4": "isolated"
+  },
+  "Labels": {
+    "com.docker.compose.config-hash": "f773750776b45d94647b71d640c48794c9a61b56ea12adfd8077e1f4cba7ddd1",
+    "com.docker.compose.network": "sitl",
+    "com.docker.compose.project": "rrm-f00-sil-exp-001",
+    "com.docker.compose.version": "5.6.0"
+  },
+  "Containers": {
+    "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968": {
+      "Name": "rrm-f00-sil-exp-001-simulator-1",
+      "EndpointID": "29318aa21b7df198af13c0f7212aaa984c1b38d92d42f5dbe053d15142c490d8",
+      "MacAddress": "86:8e:2d:a8:64:0f",
+      "IPv4Address": "172.31.0.200/24",
+      "IPv6Address": ""
+    }
+  },
+  "Status": {
+    "IPAM": {
+      "Subnets": {
+        "172.31.0.0/24": {
+          "IPsInUse": 3,
+          "DynamicIPsAvailable": 253
+        }
+      }
+    }
+  }
+}

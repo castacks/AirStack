@@ -1,0 +1,6 @@
+{
+  "utc": "2026-12-07T19:02:25.744471+00:00",
+  "monotonic_ns": 2244008322151869,
+  "reason": "RuntimeError: Unexpected operational process",
+  "pause_window_complete": false
+}
