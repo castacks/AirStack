@@ -1,0 +1,3 @@
+EXP002 close_accepted monotonic_ns=2241965086474688
+Offline fixture: no stop before request; request observed after existing sample; normal-loop exit flag set; fast shutdown disabled.
+Exact proposed stdin sequence parsed. Kit was not started.
