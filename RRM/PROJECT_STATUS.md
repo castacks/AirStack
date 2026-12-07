@@ -1,3 +1,7 @@
+# M02-SIL-R94 current checkpoint
+
+2026-12-07: **KIT STARTUP PASSED — SCENE LOAD FAILED.** The one paused EXP-001 attempt initialized Kit and the approved GPU. Pegasus failed its remote asset-root lookup before opening the local scene. Initial stopped state was observed, but material resolution and the initialized physics-time window remain unverified. Scoped stop and positive process/cgroup absence passed after Kit exited. Stage C/D remain held. [R94 result](engineering/F00-SIL-M02-R94/EXECUTION_RESULT.md)
+
 # M02-SIL-R93 current checkpoint
 
 2026-12-07: **IDLE ISOLATION AND SCOPED TEARDOWN PASSED.** One sleep-only simulator container was inspected and stopped. One approved GPU, zero capabilities, scoped mounts and isolated routes were observed. Bound init and sleep processes exited and their cgroup was removed. Paused Kit and Stage C/D remain held. [R93 runtime result](engineering/F00-SIL-M02-R93/EXECUTION_RESULT.md)
