@@ -1,0 +1,35 @@
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/CMakeLists.txt: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/LICENSE: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/config/px4_config.yaml: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/README.md: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/mavros_px4.launch.xml: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/package.xml: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/scripts/wait_for_mavros.py: OK
+RRM/engineering/F00-STARTUP-M04B-0/proposal/stacks/full_default/launch/f00_m04b.launch.xml: OK
+Historical M04A install archive checksum matched its own record.
+R80-style fingerprint of archived metadata and bytes: {'sha256': '8469081e56b362ea3d3e04c74fcb0bdddc17d2e3275cba46006b551e19956e64', 'entries': 59, 'unresolved_symlinks': []}
+Required R70 overlay: {'sha256': 'e7b5955f30756af056062dcfbfaa61c57cc36a4fa0bff247f326bf82c089d21b', 'entries': 57, 'unresolved_symlinks': []}
+interface_bringup/lib/interface_bringup/wait_for_mavros.py bafc67746caaa7e549f6af3d739851965118d12d29fec377ecef9c0154c60ff6
+interface_bringup/share/interface_bringup/launch/interface.launch.py d981e3e6f917c5be7a578081feca3f3da4a4e697ed3162ec262a7b815520f5fc
+Static only: default robot absent; explicit stage-c profile selects R81 robot in hold. Isolated bridge, no privileged mode, no explicit physical device bindings, all caps dropped, no published ports, read-only Stage D inbox. Missing artifact and review bindings were placeholders.
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          1         1         23.96GB   0B (0%)
+Containers      1         0         9.987GB   9.987GB (100%)
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+075d11670789 rrm-f00-sil-exp-001-simulator-1 Exited (143) 4 minutes ago
+:v0.20.8_robot-x86-64_dev unknown: artifact airstack/airstack:v0.20.8_robot-x86-64_dev not found
+:cache_robot-x86-64_dev amd64 manifest sha256:c0e4386956d6b49954bc3cc456ad1a967713aa5026ea98fad8b7ac6c242617da config sha256:83d9c8b94e95975eb56abbc930055bc1d4712f56798849e7466f226409c9c421
+@sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 unknown: artifact airstack/airstack@sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 not found
+
+Sealed source-only staging path: /root/rrm-r102-sealed.I98XMKos
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/CMakeLists.txt: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/LICENSE: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/config/px4_config.yaml: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/README.md: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/mavros_px4.launch.xml: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/package.xml: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/scripts/wait_for_mavros.py: OK
+RRM/engineering/F00-STARTUP-M04B-0/proposal/stacks/full_default/launch/f00_m04b.launch.xml: OK
