@@ -252,6 +252,11 @@ docker exec airstack-robot-desktop-1 bash -c "tail -100 ~/.ros/log/latest/<node>
 docker stats --no-stream airstack-robot-desktop-1
 ```
 
+For saved OSMO trials, `oom_dmesg.log` can contain older kernel events from the
+shared worker. Match event timestamps to the trial before attributing a failure
+to OOM; check the trial's `resources.log` cgroup `oom_kill` counters as well.
+The presence of an OOM message alone does not establish that this trial was killed.
+
 ## Other Useful Subcommands
 
 ### Documentation

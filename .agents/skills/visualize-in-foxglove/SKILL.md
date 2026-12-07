@@ -148,6 +148,33 @@ if plan is not None and boot is not None:
 
 ---
 
+## Recorded GCS bags
+
+Inspect the MCAP channel summary before assuming a visualization stream was recorded.
+`/gcs/sim_ground` is a flat, colored TRIANGLE_LIST at z=-0.01, generated from the
+simulator overhead image by `_build_sim_ground_marker`; it is not environment mesh
+geometry. Each image cell has six vertices and six copies of its color. Image row
+zero maps to positive world Y. A replay can recover the raster from every sixth
+color and the world bounds from the vertices without launching Isaac Sim.
+`/gcs/annotations/bboxes` contains target annotations, not all building geometry.
+Keep these distinctions visible when presenting a reconstructed 3D playback.
+
+RGB voxels may be in `bags/robot_N/robot_N_0.mcap` even when absent from the GCS
+bag. `/robot_N/rayfronts/voxel_rgb` already uses FLU coordinates, so do not apply
+RDF-to-FLU rotation again. For a ground-relative annotation/trajectory view, add
+spawn X/Y once and retain local Z, matching `RavenNav._local_to_world` in
+`raven_nav_node.py`. This differs from the GCS ENU view's full GPS translation:
+boot ENU Z includes the scene-versus-datum altitude gap and would lift this cloud
+above the ground-relative GT and paths.
+
+Recorded GCS payload markers can carry wall-clock header stamps while robot
+odometry headers carry simulation time. Convert marker arrival times by
+interpolating between the odometry messages' MCAP log times and header stamps.
+For multi-robot interaction clips, preserve one common absolute simulation
+timeline: subtracting each robot's distinct mission start independently can
+misorder completion and revisit events. Per-robot search-window normalization
+is appropriate for scoring, but is not a shared interaction clock.
+
 ## Step 3 — Verify
 
 ```bash

@@ -532,6 +532,12 @@ Four reusable helpers that cover the most common environment setup tasks. Import
 
 Set `SAVE_SCENE_TO = None` in your script to skip saving entirely.
 
+### Preparing a Nucleus Stage for Unreal
+
+- List the requested `omniverse://` directory with `omni.client.list()` inside the Isaac Sim container. An HTTP response from the Navigator URL can contain only the web application shell. For token-based AirLab Nucleus access, use the container's configured `OMNI_PASS` in an authentication callback that returns `("$omni-api-token", token)` only for the AirLab Nucleus host.
+- Check the stage's authored units and prims before applying a scale or removing a vehicle. The original RayFronts-Planner `ConstructionSite.scene.usd` is already in meters and contains `/World/TEMPLATE_spirit_uav_robot`. The later `/Library/Stages/ConstructionSite/ConstructionSite.stage.usd` is in centimeters and has different composition.
+- Deactivate the placed robot in a USD session layer and flatten to a local copy. Reopen the copy to verify the robot is absent and check that material paths resolve. Flattening the original ConstructionSite yields stale MDL and texture paths under `/Projects/Library/Stages/ConstructionSite/`. Copy the corresponding files from `/Library/Stages/ConstructionSite/Materials/`, rewrite links relative to the local stage, and check textures referenced inside MDLs as well.
+
 ---
 
 ### Multi-Robot Scenarios
@@ -613,6 +619,13 @@ def _add_dynamic_obstacle(self):
 - ❌ **Incorrect sensor placement (inside vehicle mesh)**
   - ✅ Position sensors outside vehicle collision geometry
   - ✅ Typical camera position: forward of vehicle center
+
+### Static Environment Photography
+
+- Use the benchmark mission's exact `ENV_URL` and `STAGE_SCALE`. Reference the default prim under `/World/stage`, and use `reference_root_prims_under_world()` to retain sibling sky and lighting prims; preserve the launch script's scene-specific sky handling.
+- A photogrammetry scene can consist of only a few large meshes (Fire Academy has four in the benchmark asset). Do not reject a loaded scene just because its mesh count is below an arbitrary threshold; inspect rendered content and bounds.
+- For clean perspective images, author a `UsdGeom.Camera` with a look-at transform (`Gf.Matrix4d().SetLookAt(eye, target, up).GetInverse()`) and capture RGB through a Replicator render product. Save camera coordinates and source asset URLs with the PNGs.
+- Inspect every contact sheet before delivering. A camera can lie inside a building even when its XY location is within the search area; move and recapture blank/occluded views. Keep original PNGs free of labels and put selection numbers on separate contact sheets.
 
 ### Missing Colliders on Environment Meshes
 - ❌ Loading a Nucleus environment without calling `add_colliders()`
