@@ -1,0 +1,36 @@
+RRM-C001-F00 — M02-SIL-R103 source and custody review, 2026-12-07 UTC
+c7565dbf2e0588948f16c884b117c32ab943572d 2026-12-05T21:14:09+00:00 RRM M02-SIL-R70: qualify development candidate offline
+11585:#43 writing image sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 done
+sha256:445a1f62e4e098552651ed86ca4d6db233b12053d69fb1648211de3136e2b625 linux/amd64 tags=["airlab-docker.andrew.cmu.edu/airstack/airstack:cache_robot-x86-64_dev","airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev"] digests=[]
+{
+  "/root/AirStack/robot/ros_ws/install": {
+    "sha256": "3ff9b4426e42e155fecb9b3b00a083dae79660fb2d0f8eafbb9539ddc4c20c4c",
+    "entries": 4185,
+    "unresolved_symlinks": []
+  },
+  "/rrm-m04a/install": {
+    "sha256": "e7b5955f30756af056062dcfbfaa61c57cc36a4fa0bff247f326bf82c089d21b",
+    "entries": 57,
+    "unresolved_symlinks": []
+  }
+}
+
+Workspace hostname and queried pod name: 2e572bd06f8d42fb-4b540aee72ae4e97
+Projected Kubernetes namespace: osmo-workflows
+SO_PEERCRED at inspection: PID 84 UID 0 GID 0, /usr/bin/dockerd, same workspace PID namespace and cgroup.
+Docker daemon: b950a25a-a149-4cf5-bbfa-74e8413a4255, server 29.8.2, cgroupfs v2
+Exact Kubernetes GET /api/v1/namespaces/osmo-workflows/pods/2e572bd06f8d42fb-4b540aee72ae4e97
+Result: HTTP 403 Forbidden. No pod metadata, imageID, or workflow binding was returned.
+Current hostname: 1b9e448c51d846f9-89f244f57bd24a25
+Current Docker daemon: f9258f7e-68d7-41df-88f7-80b9872afa4d
+OSMO CLI unavailable. Previous denied endpoint was not retried.
+No local operator workflow-state file.
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/CMakeLists.txt: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/LICENSE: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/config/px4_config.yaml: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/README.md: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/launch/mavros_px4.launch.xml: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/package.xml: OK
+RRM/engineering/F00-STARTUP-M04A/development/robot/ros_ws/src/interface/interface_bringup/scripts/wait_for_mavros.py: OK
+RRM/engineering/F00-STARTUP-M04B-0/proposal/stacks/full_default/launch/f00_m04b.launch.xml: OK
