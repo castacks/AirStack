@@ -1,0 +1,13 @@
+{"event": "timeline_attached", "monotonic_ns": 2244807985169092, "playing": false}
+{"event": "scene", "monotonic_ns": 2244810096420262, "requested": "/rrm/scene/scene.usd", "root_layer": "anon:0x77a0674b58f0:World0.usd", "stage_prim_present": true}
+{"event": "sample", "monotonic_ns": 2244810108986867, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244811110603663, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244812111322485, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244813112080525, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244814113339271, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244815114119083, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244816114558071, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244817116234637, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244818116479012, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244819117072523, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}
+{"event": "sample", "monotonic_ns": 2244820120285365, "playing": false, "timeline_s": 0.0, "physics_s": 0.0, "physics_step": 0, "same_world": true, "play_count": 0}

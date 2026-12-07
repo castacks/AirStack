@@ -1,0 +1,47 @@
+{
+  "target": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968",
+  "members": [
+    {
+      "pid": 157740,
+      "start_ticks": 224479805,
+      "command": "/sbin/docker-init -- /bin/sleep 120",
+      "executable": "/usr/sbin/docker-init",
+      "argv": [
+        "/sbin/docker-init",
+        "--",
+        "/bin/sleep",
+        "120"
+      ]
+    },
+    {
+      "pid": 157821,
+      "start_ticks": 224479837,
+      "command": "/bin/sleep 120",
+      "executable": "/usr/bin/sleep",
+      "argv": [
+        "/bin/sleep",
+        "120"
+      ]
+    }
+  ],
+  "requested": {
+    "utc": "2026-12-07T19:16:46.438150+00:00",
+    "monotonic_ns": 2244869015830416
+  },
+  "absence": {
+    "utc": "2026-12-07T19:16:46.499666+00:00",
+    "monotonic_ns": 2244869077360804,
+    "pidfd_exits": {
+      "157740": true,
+      "157821": true
+    },
+    "cgroup_removed": false,
+    "cgroup_events": "populated 0\nfrozen 0\n"
+  },
+  "mechanism": {
+    "utc": "2026-12-07T19:16:46.821573+00:00",
+    "monotonic_ns": 2244869399275921,
+    "status": 0,
+    "output": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968"
+  }
+}

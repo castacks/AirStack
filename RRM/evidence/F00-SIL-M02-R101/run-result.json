@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-07T19:16:46.437798+00:00",
+  "monotonic_ns": 2244869015479636,
+  "reason": "Close incomplete: foreground exit 1, ack=True",
+  "pause_window_complete": true,
+  "scene_observed": true,
+  "materials_observed": true,
+  "orderly_candidate": false
+}

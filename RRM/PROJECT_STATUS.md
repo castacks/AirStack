@@ -1,3 +1,7 @@
+# M02-SIL-R101 current checkpoint
+
+2026-12-07: **EXP-002 ORDERLY CLOSE FAILED — KIT SEGMENTATION FAULT.** Kit acknowledged closure and progressed through extension teardown, then crashed during Python garbage collection in the ImGui editor-menu destructor. Foreground exit was 1. Kit absence was verified before the scoped idle stop. Final process and cgroup absence passed. Stage C/D remain held. [R101 result](engineering/F00-SIL-M02-R101/EXECUTION_RESULT.md)
+
 # M02-SIL-R100 current checkpoint
 
 2026-12-07: **EXP-002 ORDERLY CLOSE FAILED THE CUTOFF.** Corrected process identities passed offline and in the live retry. Kit acknowledged close and progressed through extension teardown, then exceeded the 15 s trial window. Scoped containment and positive process/cgroup absence passed. Stage C/D remain held. [R100 result](engineering/F00-SIL-M02-R100/EXECUTION_RESULT.md)

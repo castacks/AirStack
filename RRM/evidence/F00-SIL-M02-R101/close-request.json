@@ -1,0 +1,42 @@
+{
+  "requested": {
+    "utc": "2026-12-07T19:15:57.585024+00:00",
+    "monotonic_ns": 2244820162718678
+  },
+  "dispatch_s": 2244820.162718678,
+  "deadline_s": 2244880.162718678,
+  "bound": [
+    {
+      "pid": 157946,
+      "start_ticks": 224479855,
+      "command": "/bin/bash /isaac-sim/python.sh -u - --ext-folder /isaac-sim/.local/share/ov/data/documents/Kit/shared/exts",
+      "executable": "/usr/bin/bash",
+      "argv": [
+        "/bin/bash",
+        "/isaac-sim/python.sh",
+        "-u",
+        "-",
+        "--ext-folder",
+        "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts"
+      ]
+    },
+    {
+      "pid": 157976,
+      "start_ticks": 224479891,
+      "command": "/isaac-sim/kit/python/bin/python3 -u - --ext-folder /isaac-sim/.local/share/ov/data/documents/Kit/shared/exts",
+      "executable": "/isaac-sim/kit/python/bin/python3.11",
+      "argv": [
+        "/isaac-sim/kit/python/bin/python3",
+        "-u",
+        "-",
+        "--ext-folder",
+        "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts"
+      ]
+    }
+  ],
+  "dispatch_output": "",
+  "dispatch_return": {
+    "utc": "2026-12-07T19:15:57.648818+00:00",
+    "monotonic_ns": 2244820226514986
+  }
+}

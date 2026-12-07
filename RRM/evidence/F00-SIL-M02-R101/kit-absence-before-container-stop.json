@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-07T19:16:46.437545+00:00",
+  "monotonic_ns": 2244869015224911,
+  "exec_exit": 1,
+  "pidfd_exits": {
+    "157946": true,
+    "157976": true
+  },
+  "residual": [
+    {
+      "pid": 157740,
+      "start_ticks": 224479805,
+      "command": "/sbin/docker-init -- /bin/sleep 120",
+      "executable": "/usr/sbin/docker-init",
+      "argv": [
+        "/sbin/docker-init",
+        "--",
+        "/bin/sleep",
+        "120"
+      ]
+    },
+    {
+      "pid": 157821,
+      "start_ticks": 224479837,
+      "command": "/bin/sleep 120",
+      "executable": "/usr/bin/sleep",
+      "argv": [
+        "/bin/sleep",
+        "120"
+      ]
+    }
+  ],
+  "cgroup": "/sys/fs/cgroup/docker/075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968",
+  "recursive_members": [
+    157740,
+    157821
+  ]
+}

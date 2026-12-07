@@ -1,0 +1,123 @@
+{
+  "utc": "2026-12-07T19:15:35.291628+00:00",
+  "monotonic_ns": 2244797869327537,
+  "image": "sha256:dfe91c2ed7680c5bfc7ccfc1f4bc424fe96fd65790353cf07595f12baae849cf",
+  "target": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968",
+  "daemon": "f9258f7e-68d7-41df-88f7-80b9872afa4d",
+  "pod": "bedae0dc-8136-4052-a2bf-32cfed5c8f24",
+  "mounts": [
+    {
+      "Type": "bind",
+      "Source": "/root/AirStack/common/fastdds.xml",
+      "Destination": "/rrm/fastdds.xml",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/rrm-r87-scene.mlrFPUR9",
+      "Destination": "/rrm/scene",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/AirStack/simulation/isaac-sim/launch_scripts",
+      "Destination": "/isaac-sim/AirStack/simulation/isaac-sim/launch_scripts",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/AirStack/simulation/isaac-sim/utils",
+      "Destination": "/isaac-sim/AirStack/simulation/isaac-sim/utils",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/rrm-r79-px4-uy49pz9p/bin",
+      "Destination": "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/rrm-r79-px4-uy49pz9p/bin/px4",
+      "Destination": "/isaac-sim/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/AirStack/simulation/isaac-sim/extensions/PegasusSimulator/extensions/pegasus.simulator",
+      "Destination": "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts/pegasus.simulator",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    }
+  ],
+  "host_config": {
+    "Runtime": "nvidia",
+    "Privileged": false,
+    "CapAdd": null,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "RestartPolicy": {
+      "Name": "no",
+      "MaximumRetryCount": 0
+    },
+    "Devices": null,
+    "DeviceRequests": [
+      {
+        "Driver": "nvidia",
+        "Count": 0,
+        "DeviceIDs": [
+          "GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c"
+        ],
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": null
+      }
+    ],
+    "DeviceCgroupRules": null,
+    "NetworkMode": "rrm-f00-sil-exp-001_sitl",
+    "PortBindings": {},
+    "Init": true
+  },
+  "hashes": {
+    "/root/rrm-r87-scene.mlrFPUR9/scene.usd": "8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a",
+    "/root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_basecolor.png": "deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9",
+    "/root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_blue.png": "44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b",
+    "/root/rrm-r87-scene.mlrFPUR9/Materials/Textures/Wireframe_blue.png": "940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e",
+    "/root/rrm-r79-px4-uy49pz9p/bin/px4": "8382c08cd06e2917e11c3d9bf22f1cd037b3ef8592f7e8caa6355f3e7a41504f",
+    "/root/rrm-r79-px4-uy49pz9p/bin/px4-alias.sh": "6d300e9c1d1574eb9ca1aaf76847cc415c44ad2c0ee7f6c23562d3f364c77f0b",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R91/pause_probe.py": "224833308fc1dc9e8723000260baf09bd1011a11d5cb83bc73db6dc718722e40",
+    "/root/rrm-r87-scene.mlrFPUR9/isaac-5.1/Isaac/Environments/Grid/Materials/Textures/WireframeBlur_basecolor.png": "deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9",
+    "/root/rrm-r87-scene.mlrFPUR9/isaac-5.1/Isaac/Environments/Grid/Materials/Textures/WireframeBlur_blue.png": "44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b",
+    "/root/rrm-r87-scene.mlrFPUR9/isaac-5.1/Isaac/Environments/Grid/Materials/Textures/Wireframe_blue.png": "940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e",
+    "/root/rrm-r87-scene.mlrFPUR9/isaac-5.1/Isaac/Environments/Grid/default_environment.usd": "8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a",
+    "/root/rrm-r87-scene.mlrFPUR9/isaac-5.1/NVIDIA/Materials/Base/Metals/Chrome.mdl": "024a55f79b307dd8691c9ba2b3ecfb0c2de5d0b2343f0b6a705328c264a72676",
+    "/root/rrm-r87-scene.mlrFPUR9/isaac-5.1/NVIDIA/Materials/Base/Metals/Chrome/Chrome_BaseColor.png": "827f80497e8d33b9b305ef1ec6129c0f3298f5392f6e437677c4d179e93bab5b",
+    "/root/rrm-r87-scene.mlrFPUR9/isaac-5.1/NVIDIA/Materials/Base/Metals/Chrome/Chrome_N.png": "a70377c089f19b3a3a369b2d7491b27c939f6111f223ca74a45ee067eef3ab6d",
+    "/root/rrm-r87-scene.mlrFPUR9/isaac-5.1/NVIDIA/Materials/Base/Metals/Chrome/Chrome_ORM.png": "f8b224a5e0c5732b7efe69b8a4e22c34b327bd130bed6ed53c672a2ee5b03441",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R95/local_asset_root.py": "06d8814f3db3e416766aa2fb3007862c196a40534ef24e06761495ec121ab8e5",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R96/scene_only.py": "894778063c90e49b413019e43f00aea91fe7c13cfe12fdbbc8d723ff7baa6169",
+    "/root/AirStack/RRM/evidence/F00-SIL-M02-R97/material-diagnostic.py": "eaa31cc0d080f1cc719c67478f76a9439edc15733d6328864199932756461e5e",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R98/orderly_close.py": "8ab02d679abd8e41f916a8ec77e7af8e4db64373b17f1e73f6d716ac2cbcae08",
+    "/root/AirStack/RRM/engineering/F00-SIL-M02-R100/process_identity.py": "dc12218583092a6a40889853d66491489f31eb0b06280d981ea090d951736a8d"
+  }
+}
