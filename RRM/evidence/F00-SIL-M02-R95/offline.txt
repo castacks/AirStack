@@ -1,0 +1,21 @@
+[Error] [omni.structuredlog.plugin] failed to create the directory '/isaac-sim/.nvidia-omniverse/logs' {errno = 30/Read-only file system}
+
+Incomplete root correctly rejected: R95 missing readable populated namespace: /rrm/scene/Isaac
+R95 local Isaac asset root: /rrm/scene/synthetic
+Installed resolver checked only fixture-local paths: ['Check /persistent/isaac/asset_root/default setting', 'Checking path: /rrm/scene/synthetic/Isaac', 'Success: /rrm/scene/synthetic/Isaac', 'Checking path: /rrm/scene/synthetic/NVIDIA', 'Success: /rrm/scene/synthetic/NVIDIA', 'Assets root found at /rrm/scene/synthetic']
+
+Actual R94 scene bind and pinned image inventory
+[Error] [omni.structuredlog.plugin] failed to create the directory '/isaac-sim/.nvidia-omniverse/logs' {errno = 30/Read-only file system}
+
+[('/rrm/scene', 'Result.OK'), ('/rrm/scene/scene.usd', 'Result.OK'), ('/rrm/scene/Isaac', 'Result.ERROR_NOT_FOUND'), ('/rrm/scene/NVIDIA', 'Result.ERROR_NOT_FOUND')]
+/isaac-sim/extscache/omni.metropolis.utils-0.1.20+107.3.3.lx64.cp311/data/ui_icons/Isaac
+/isaac-sim/exts/isaacsim.sensors.rtx/data/lidar_configs/NVIDIA
+/isaac-sim/kit/mdl/core/Base/OmniPBR.mdl
+/isaac-sim/extscache/omni.kit.material.library-2.0.7+69cbf6ad/data/tests/mtl/OmniPBR.mdl
+/isaac-sim/extscache/omni.kit.thumbnails.mdl-1.0.27+107.3.0/data/tests/template/SubUSDs/materials/OmniPBR.mdl
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r87-scene.mlrFPUR9/scene.usd
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r87-scene.mlrFPUR9/default_environment.usd
+deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_basecolor.png
+44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_blue.png
+940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/Wireframe_blue.png
+075d11670789 rrm-f00-sil-exp-001-simulator-1 Exited (143) 47 minutes ago
