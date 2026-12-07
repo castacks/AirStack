@@ -1,0 +1,43 @@
+[Error] [omni.structuredlog.plugin] failed to create the directory '/isaac-sim/.nvidia-omniverse/logs' {errno = 30/Read-only file system}
+
+Incomplete root correctly rejected: R95 missing readable populated namespace: /rrm/scene/Isaac
+R95 local Isaac asset root: /rrm/scene/isaac-5.1
+Installed resolver checked only asset-root-local paths: ['Check /persistent/isaac/asset_root/default setting', 'Checking path: /rrm/scene/isaac-5.1/Isaac', 'Success: /rrm/scene/isaac-5.1/Isaac', 'Checking path: /rrm/scene/isaac-5.1/NVIDIA', 'Success: /rrm/scene/isaac-5.1/NVIDIA', 'Assets root found at /rrm/scene/isaac-5.1']
+deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9 /rrm/scene/isaac-5.1/Isaac/Environments/Grid/Materials/Textures/WireframeBlur_basecolor.png
+44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b /rrm/scene/isaac-5.1/Isaac/Environments/Grid/Materials/Textures/WireframeBlur_blue.png
+940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e /rrm/scene/isaac-5.1/Isaac/Environments/Grid/Materials/Textures/Wireframe_blue.png
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a /rrm/scene/isaac-5.1/Isaac/Environments/Grid/default_environment.usd
+827f80497e8d33b9b305ef1ec6129c0f3298f5392f6e437677c4d179e93bab5b /rrm/scene/isaac-5.1/NVIDIA/Materials/Base/Metals/Chrome/Chrome_BaseColor.png
+a70377c089f19b3a3a369b2d7491b27c939f6111f223ca74a45ee067eef3ab6d /rrm/scene/isaac-5.1/NVIDIA/Materials/Base/Metals/Chrome/Chrome_N.png
+f8b224a5e0c5732b7efe69b8a4e22c34b327bd130bed6ed53c672a2ee5b03441 /rrm/scene/isaac-5.1/NVIDIA/Materials/Base/Metals/Chrome/Chrome_ORM.png
+024a55f79b307dd8691c9ba2b3ecfb0c2de5d0b2343f0b6a705328c264a72676 /rrm/scene/isaac-5.1/NVIDIA/Materials/Base/Metals/Chrome.mdl
+Mock constructor: original scene forwarded unchanged; vehicle list empty; camera and lidar false
+ZED composed assets: ['/out/Isaac/Materials/Base/Metals/Aluminum_Anodized_Black.mdl'] unresolved: []
+Both Nucleus and original NVIDIA CDN copies of ZED_X.usdc:
+fb45044c5ca6127d42ad8c2528b29ac160b5511274a47ad251291d4aa9ac0b4a  /root/rrm-r96-assets.5FraIjMr/Isaac/Sensors/Stereolabs/ZED_X/ZED_X.usdc
+fb45044c5ca6127d42ad8c2528b29ac160b5511274a47ad251291d4aa9ac0b4a  /tmp/rrm-r96-zed-authoritative.usdc
+Unchanged approved Compose digest:
+6ed504be03067310e9a89bd8726f4f5fd3730a1d297e658e232f5a0cccf9b483  -
+Docker inventory after offline checks:
+075d11670789 Exited (143) 52 minutes ago
+
+AirLab Nucleus Isaac/5.1 listings (authenticated content reads, no credentials retained):
+/ Result.OK ['Isaac', 'NVIDIA']
+/Isaac Result.OK ['Environments', 'IsaacLab', 'Materials', 'People', 'Props', 'Robots', 'Samples', 'Sensors']
+/NVIDIA Result.OK ['Assets', 'Materials', 'dsready_content']
+/NVIDIA/Materials Result.OK ['2023_1', '2023_2_1', 'Base', 'OmniSurface', 'OmniVolumes', 'vMaterials_2']
+/Isaac/Sensors/Stereolabs/ZED_X Result.OK ['.thumbs', 'ZED_X.usdc']
+/Isaac/Sensors/Ouster Result.OK ['.thumbs', 'OS0', 'OS1', 'OS2', 'VLS_128', 'meshes']
+
+Original scene and texture hashes after staging:
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r87-scene.mlrFPUR9/scene.usd
+8a21c317d638d33a4e6c20c958a7ed8f4d8c5195efd7e20f1b85178b4a15638a  /root/rrm-r87-scene.mlrFPUR9/default_environment.usd
+deab39088eaf39ed7be951966c5e6bd5e58b90ab64743b0cdc8e5579fd5a99d9  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_basecolor.png
+44fc0e82007bb0bd94631cd7ec45986a71ed74b9413899fbffac13efe151be4b  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/WireframeBlur_blue.png
+940b96ee8c8e53bd1acbc770d4ca0ac98bed9c96439ab386d1b27dbc9790cc4e  /root/rrm-r87-scene.mlrFPUR9/Materials/Textures/Wireframe_blue.png
+
+Recovered ZED material and texture completeness (archived separately):
+55cd651d91a10006b85e076f11910e6a61c76e069b7da1ad057e3939ac2546e0  Isaac/Materials/Base/Metals/Aluminum_Anodized_Black.mdl
+d1d042502d7d94bca13cee10c63ab5b3801fb0a46e26d79169e13f5b9c7b5a31  Isaac/Materials/Base/Metals/Aluminum_Anodized/Aluminum_Anodized_BaseColor.png
+6dc1cb1b23a9abd766188a85ccbad1a2639d0a9a334f284e359c6c5d4438608e  Isaac/Materials/Base/Metals/Aluminum_Anodized/Aluminum_Anodized_Normal.png
+768f2dbb4f702a9624b912b431efd1a6a8e0ff3e93744cf54f3866ef8f7986e9  Isaac/Materials/Base/Metals/Aluminum_Anodized/Aluminum_Anodized_ORM.png
