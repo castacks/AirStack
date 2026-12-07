@@ -1,0 +1,76 @@
+{
+  "target": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968",
+  "members": [
+    {
+      "pid": 155209,
+      "start_ticks": 224421488,
+      "command": "/sbin/docker-init -- /bin/sleep 120",
+      "executable": "/usr/sbin/docker-init",
+      "argv": [
+        "/sbin/docker-init",
+        "--",
+        "/bin/sleep",
+        "120"
+      ]
+    },
+    {
+      "pid": 155292,
+      "start_ticks": 224421514,
+      "command": "/bin/sleep 120",
+      "executable": "/usr/bin/sleep",
+      "argv": [
+        "/bin/sleep",
+        "120"
+      ]
+    },
+    {
+      "pid": 155416,
+      "start_ticks": 224421532,
+      "command": "/bin/bash /isaac-sim/python.sh -u - --ext-folder /isaac-sim/.local/share/ov/data/documents/Kit/shared/exts",
+      "executable": "/usr/bin/bash",
+      "argv": [
+        "/bin/bash",
+        "/isaac-sim/python.sh",
+        "-u",
+        "-",
+        "--ext-folder",
+        "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts"
+      ]
+    },
+    {
+      "pid": 155446,
+      "start_ticks": 224421568,
+      "command": "/isaac-sim/kit/python/bin/python3 -u - --ext-folder /isaac-sim/.local/share/ov/data/documents/Kit/shared/exts",
+      "executable": "/isaac-sim/kit/python/bin/python3.11",
+      "argv": [
+        "/isaac-sim/kit/python/bin/python3",
+        "-u",
+        "-",
+        "--ext-folder",
+        "/isaac-sim/.local/share/ov/data/documents/Kit/shared/exts"
+      ]
+    }
+  ],
+  "requested": {
+    "utc": "2026-12-07T19:06:29.322027+00:00",
+    "monotonic_ns": 2244251899711432
+  },
+  "absence": {
+    "utc": "2026-12-07T19:06:30.373939+00:00",
+    "monotonic_ns": 2244252951634696,
+    "pidfd_exits": {
+      "155209": true,
+      "155292": true,
+      "155416": true,
+      "155446": true
+    },
+    "cgroup_removed": false,
+    "cgroup_events": "populated 0\nfrozen 0\n"
+  },
+  "mechanism": {
+    "utc": "2026-12-07T19:06:30.736096+00:00",
+    "monotonic_ns": 2244253313797520,
+    "status": 0,
+    "output": "075d116707895fa755e04818a1080f39152d5d6fe8bc2da6e32b6d115470a968"
+  }
+}

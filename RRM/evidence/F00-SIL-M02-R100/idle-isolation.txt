@@ -1,0 +1,37 @@
+GPU 0: NVIDIA RTX PRO 5000 Blackwell (UUID: GPU-71edb8ba-b842-8a6d-0d22-b0a134970d1c)
+uid=1234(isaac-sim) gid=1234(isaac-sim) groups=1234(isaac-sim)
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+DEVICES
+c /dev/full
+c /dev/null
+c /dev/nvidia-modeset
+c /dev/nvidia-uvm
+c /dev/nvidia-uvm-tools
+c /dev/nvidia2
+c /dev/nvidiactl
+c /dev/random
+c /dev/tty
+c /dev/urandom
+c /dev/zero
+d /dev
+d /dev/mqueue
+d /dev/pts
+d /dev/shm
+l /dev/core
+l /dev/fd
+l /dev/ptmx
+l /dev/stderr
+l /dev/stdin
+l /dev/stdout
+ROUTES
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT
+eth0	00001FAC	00000000	0001	0	0	0	00FFFFFF	0	0	0
+00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo
+00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000004 00000000 80200001       lo
+00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo

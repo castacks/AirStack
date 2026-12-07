@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-07T19:06:29.320925+00:00",
+  "monotonic_ns": 2244251898626636,
+  "reason": "application close cutoff exceeded",
+  "pause_window_complete": true,
+  "scene_observed": true,
+  "materials_observed": true,
+  "orderly_candidate": false
+}

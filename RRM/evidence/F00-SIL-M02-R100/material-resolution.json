@@ -1,0 +1,26 @@
+{
+  "layers": [
+    "/rrm/scene/scene.usd",
+    "anon:0x733189fd2c60:World0.usd",
+    "anon:0x733189fd3880:World0-session.usda"
+  ],
+  "assets": [
+    [
+      "./Materials/Textures/WireframeBlur_basecolor.png",
+      "/rrm/scene/Materials/Textures/WireframeBlur_basecolor.png"
+    ],
+    [
+      "./Materials/Textures/WireframeBlur_blue.png",
+      "/rrm/scene/Materials/Textures/WireframeBlur_blue.png"
+    ],
+    [
+      "./Materials/Textures/Wireframe_blue.png",
+      "/rrm/scene/Materials/Textures/Wireframe_blue.png"
+    ],
+    [
+      "OmniPBR.mdl",
+      "/isaac-sim/kit/mdl/core/Base/OmniPBR.mdl"
+    ]
+  ],
+  "omnipbr_module_valid": true
+}

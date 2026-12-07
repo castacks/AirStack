@@ -1,3 +1,7 @@
+# M02-SIL-R100 current checkpoint
+
+2026-12-07: **EXP-002 ORDERLY CLOSE FAILED THE CUTOFF.** Corrected process identities passed offline and in the live retry. Kit acknowledged close and progressed through extension teardown, then exceeded the 15 s trial window. Scoped containment and positive process/cgroup absence passed. Stage C/D remain held. [R100 result](engineering/F00-SIL-M02-R100/EXECUTION_RESULT.md)
+
 # M02-SIL-R99 current checkpoint
 
 2026-12-07: **EXP-002 INCOMPLETE — OBSERVER FALSE POSITIVE.** The one authorized dispatch was stopped during Jazzy setup after the observer misclassified an autocomplete helper. Scoped containment and positive process/cgroup absence passed. Kit orderly close was unobserved. Stage C/D remain held. [R99 result](engineering/F00-SIL-M02-R99/EXECUTION_RESULT.md)
