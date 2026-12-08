@@ -3564,10 +3564,16 @@
           "date": "2026-12-08",
           "source_note": "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
           "inspection": "Read PLIF acquisition and normalization methods, verified both publisher dictionaries, and inspected two complete v2 matched-run CSVs. Full PLIF images and code were not inspected."
+        },
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/plif-observation-qualification/T51_PLIF_OBSERVATION_QUALIFICATION.md",
+          "inspection": "Checked the descriptor acquisition and calibration chain against the v2 dictionary and audited the original r56 and r59 native frame rosters. The retained CSV does not qualify the head-specific A/B contrast operator."
         }
       ],
       "decision_notes": [
-        "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md"
+        "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
+        "ore-ms-research/physics-sil/plif-observation-qualification/T51_PLIF_OBSERVATION_QUALIFICATION.md"
       ],
       "updated": "2026-12-08"
     },
