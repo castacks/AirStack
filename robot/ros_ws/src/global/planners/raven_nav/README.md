@@ -677,3 +677,15 @@ In semantic-map experiments, `confirmed_targets` still carries visited/completed
 targets for revisit avoidance. Unvisited BB geometry is removed from both this
 payload and the auction table; its byte counter is completed-target coordination,
 not an alternative path for sharing unvisited detections.
+
+### Raw-ray transport recovery (December 2026)
+
+The raw-ray ablation retains every input ray and similarity column. Wide clouds
+previously constructed Python objects for every field on every peer update.
+Peer decoding now uses the equivalent NumPy PointCloud2 reader for homogeneous
+fields, with a generic fallback for mixed types. Gossip identity-frame translation
+uses strided coordinate views while preserving all other payload bytes. Neither
+change alters local filtering, source timestamps, starts, or freshness gates.
+A 40,000-row / 50-score deployment-image replay verified exact decoded arrays
+and translated payload bytes against the previous implementation. Freshness
+still needs to pass in the new complete simulation trials.

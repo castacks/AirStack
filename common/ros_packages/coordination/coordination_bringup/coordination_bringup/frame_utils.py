@@ -4,6 +4,8 @@ import copy
 import math
 import struct
 
+import numpy as np
+
 # Default world origin — Lisbon (matches gcs_utils.py and gps_utils.py)
 DEFAULT_ORIGIN_LAT = 38.736832
 DEFAULT_ORIGIN_LON = -9.137977
@@ -174,6 +176,18 @@ def transform_point_cloud2(cloud, bx, by, bz, q=(0.0, 0.0, 0.0, 1.0)):
     new_cloud.header = copy.copy(cloud.header)
     new_cloud.header.frame_id = 'map'
     data = bytearray(cloud.data)
+    if (n_points > 0 and q == (0.0, 0.0, 0.0, 1.0) and not cloud.is_bigendian
+            and cloud.row_step == cloud.width * ps
+            and all(f.datatype == 7 and f.count == 1 for f in cloud.fields
+                    if f.name in ('x', 'y', 'z'))):
+        # Normal gossip clouds need translation only. Strided views preserve
+        # every direction/score byte and avoid a Python loop on each heartbeat.
+        for offset, shift in ((ox, bx), (oy, by), (oz, bz)):
+            values = np.ndarray((n_points,), dtype='<f4', buffer=data,
+                                offset=offset, strides=(ps,))
+            values[:] = values.astype(np.float64) + shift
+        new_cloud.data = bytes(data)
+        return new_cloud
     for i in range(n_points):
         base = i * ps
         x, = struct.unpack_from('<f', data, base + ox)

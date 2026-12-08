@@ -354,14 +354,23 @@ class PeerState:
         sim_fields = sorted([f for f in names if f.startswith('sim_')],
                             key=lambda s: int(s.split('_', 1)[1]))
         fields = ('x', 'y', 'z', 'dx', 'dy', 'dz') + tuple(sim_fields)
-        pts = list(point_cloud2.read_points(
-            msg, field_names=fields, skip_nans=True))
-        if not pts:
+        # Ray clouds contain homogeneous float32 fields. Decode in NumPy:
+        # constructing Python objects for every score dominates large raw clouds.
+        # Keep the generic decoder for other PointCloud2 field layouts.
+        selected = [f for name in fields for f in msg.fields if f.name == name]
+        if selected and all(f.datatype == selected[0].datatype for f in selected):
+            arr = point_cloud2.read_points_numpy(
+                msg, field_names=fields, skip_nans=True).reshape(-1, len(fields))
+        else:
+            pts = list(point_cloud2.read_points(
+                msg, field_names=fields, skip_nans=True))
+            arr = np.array([list(p) for p in pts], dtype=np.float64).reshape(-1, len(fields))
+        if not len(arr):
             return PeerRays(
                 origins=np.zeros((0, 3), dtype=np.float64),
                 dirs=np.zeros((0, 3), dtype=np.float32),
                 scores=np.zeros((0, len(sim_fields)), dtype=np.float32))
-        arr = np.array([list(p) for p in pts], dtype=np.float64)
+        arr = arr.astype(np.float64, copy=False)
         origins_global = arr[:, :3]
         dirs = arr[:, 3:6].astype(np.float32)
         scores = arr[:, 6:].astype(np.float32)
