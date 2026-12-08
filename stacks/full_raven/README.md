@@ -35,7 +35,7 @@ airstack module sync            # pulls asm_raven (+ its RayFronts submodule) pe
 # first run only: build the sidecar image (~15 min on a 32-core host, ~10 GB); also happens
 # implicitly on the first `airstack up`
 docker compose -f docker-compose.yaml -f .airstack/generated/docker-compose.modules.yaml build raven
-airstack up --stack full_raven --sim isaac --scene retro-neighborhood
+airstack up --stack full_raven --sim isaac --scene pittsburgh-fire-academy
 airstack ready
 ```
 
@@ -49,9 +49,8 @@ ros2 service call /robot_1/raven/clear_prompt std_srvs/srv/Trigger
 Notes:
 
 
-- RAVEN's scenes are the AirLab Nucleus stages already in
-  `simulation/scenes.yaml`: `retro-neighborhood`, `construction-site`,
-  `abandoned-factory` (spawn pose via `ISAAC_SIM_SPAWN_XY`).
+- The RAVEN benchmark uses the packaged Project AirSim environments.
+  [RAVEN benchmark setup](https://github.com/castacks/RAVEN#setup)
 - Single robot (`robot_1`, DDS domain 1) by default: the sidecar's
   `RAVEN_ROBOT_NAME` / `RAVEN_ROS_DOMAIN_ID` select another; RAVEN's
   visualization topics are global (`/filtered_voxel_bbox`, `/mode_text`, ...).
