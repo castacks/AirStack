@@ -3415,7 +3415,7 @@
       "url": "https://doi.org/10.1017/jfm.2024.861",
       "data": "https://doi.org/10.11582/2024.00142",
       "inspection": "Read methods §2, reported downwind spectral trends and Appendix C. Qualified original PALM NetCDF ranges and a full ancillary profile. No PALM code or simulation execution.",
-      "local_status": "T29 measured a scoped structural discrepancy in D6. T31 found no qualifying independent replication pair in the published archive. T33 qualified D12 sample access for a separate proposed width-conditioned covariance benchmark. T47 requires six new matched D12 histories for a fixed-point rank-tail symmetry test.",
+      "local_status": "T29 measured a scoped structural discrepancy in D6. T31 found no qualifying independent replication pair in the published archive. T33 qualified D12 sample access for a separate proposed width-conditioned covariance benchmark. T47 requires six new matched D12 histories for a fixed-point rank-tail symmetry test. T48 verified approximately 90 s of consecutive D12 instantaneous output and found no eligible independent histories.",
       "reading_history": [
         {
           "date": "2026-12-03",
@@ -3436,13 +3436,19 @@
           "date": "2026-12-08",
           "source_note": "ore-ms-research/physics-sil/independent-tail-persistence/README.md",
           "inspection": "Reviewed the published LES setup, concentration-threshold sensitivity and Appendix C. Used prior D6 and D12 provenance records and no new raw values or code execution."
+        },
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/palm-reference-acquisition/README.md",
+          "inspection": "Checked the publication appendix, provider inventories and original NetCDF headers and native time coordinates at both edges of D12 sections .06\u2013.11. No scalar series extracted."
         }
       ],
       "decision_notes": [
         "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
         "ore-ms-research/physics-sil/palm-replication-qualification/README.md",
         "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
-        "ore-ms-research/physics-sil/independent-tail-persistence/README.md"
+        "ore-ms-research/physics-sil/independent-tail-persistence/README.md",
+        "ore-ms-research/physics-sil/palm-reference-acquisition/README.md"
       ],
       "updated": "2026-12-08"
     },
@@ -3478,13 +3484,39 @@
           "date": "2026-12-04",
           "source_note": "ore-ms-research/physics-sil/palm-replication-qualification/README.md",
           "inspection": "Reviewed the related resolution study for a geometry-matched independently forced D6 production. Its source is the larger 12.5 mm case."
+        },
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/palm-reference-acquisition/README.md",
+          "inspection": "Checked the convergence methods and compared the source case with the provider inventory of other-resolution groups. No author code or field values inspected."
         }
       ],
-      "local_status": "Related resolution study. No verified independent geometry-matched D6 replication pair.",
+      "local_status": "Related resolution study. No verified independent geometry-matched D6 replication pair. T48 found no alternate matching raw D12 accession.",
       "decision_notes": [
-        "ore-ms-research/physics-sil/palm-replication-qualification/README.md"
+        "ore-ms-research/physics-sil/palm-replication-qualification/README.md",
+        "ore-ms-research/physics-sil/palm-reference-acquisition/README.md"
       ],
-      "updated": "2026-12-04"
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "kylling-uv-tracer-les",
+      "title": "Can statistics of turbulent tracer dispersion be inferred from camera observations of SO₂ in the ultraviolet? A modelling study",
+      "venue_or_version": "Atmospheric Measurement Techniques 13 (2020)",
+      "url": "https://amt.copernicus.org/articles/13/3303/2020/",
+      "data": "https://doi.org/10.5281/zenodo.3898174",
+      "inspection": "Reviewed data availability, Zenodo record and MD5-verified depositor README. Did not download the LES archive or inspect code.",
+      "local_status": "T48 excluded camera-case snapshots as a source of qualifying D12 histories.",
+      "reading_history": [
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/palm-reference-acquisition/README.md",
+          "inspection": "Verified Zenodo accession and README fixity. The released case/figure snapshots provide no matched independent D12 run ledger."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/palm-reference-acquisition/README.md"
+      ],
+      "updated": "2026-12-08"
     },
     {
       "id": "fackrell-robins-plume",
