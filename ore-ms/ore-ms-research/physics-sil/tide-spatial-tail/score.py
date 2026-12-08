@@ -267,7 +267,7 @@ def block_residuals(a, b, reference, counts):
     xa, ya = np.zeros(nx, np.int8), np.zeros(ny, np.int8)
     tails(np.bincount(x), a.size, xa)
     tails(np.bincount(y), b.size, ya)
-    low, high = counts[4:6] / a.size
+    low, high = np.asarray(counts[4:6], dtype=float) / a.size
     alo, ahi = xa[x] == -1, xa[x] == 1
     residual = 0.5 * (
         ((alo & (ya[y] == -1)) - reference * alo) / low
@@ -421,6 +421,14 @@ def run_controls(out):
     blocks = np.arange(a.size) // 50
     weights = np.array([[0, 2, 3, 1], [3, 0, 1, 0]], dtype=np.int16)
     report["weighted_fixture"] = tally(prepare(a, b), blocks, weights).tolist()
+    a, b = pairs(coord)
+    counts = counts_once(a, b)
+    reference = endpoints(counts)[0, 2]
+    residual, correlations = block_residuals(a, b, reference, counts[0].tolist())
+    np.testing.assert_allclose(residual.mean(), endpoints(counts)[0, 3] / 100, atol=1e-12)
+    if any(r is None or not np.isfinite(r) for r in correlations):
+        raise ValueError("dependence regression failed")
+    report["diagnostic_fixture"] = {"shape": list(residual.shape), "mean": float(residual.mean())}
     report["status"] = "PASS"
     write_json(out / "scorer-controls.json", report)
 
