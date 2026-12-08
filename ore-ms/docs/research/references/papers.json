@@ -3399,14 +3399,20 @@
           "date": "2026-12-03",
           "source_note": "ore-ms-research/physics-sil/turb-smoke-qualification/README.md",
           "inspection": "Rechecked publication and author preprint methods, data records, usage notes and dataset reference. Live portal returned expired TLS and HTTP 502. No author member or notebook could be verified. Inspected the linked SmartTURB GitHub tree for release availability only."
+        },
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
+          "inspection": "Checked the published reference and fetched the anonymous Smart-TURB landing page. No original concentration member or run ledger inspected."
         }
       ],
-      "local_status": "T27 data access blocked. Candidate for offline structural discrepancy on source-0 counts once original field bytes and metadata are verified. No local data or code execution.",
+      "local_status": "T27 data access blocked. Candidate for offline structural discrepancy on source-0 counts once original field bytes and metadata are verified. No local data or code execution. T49 verified landing-page access without qualifying a payload.",
       "decision_notes": [
         "ore-ms-research/physics-sil/stochastic-qualification/README.md",
-        "ore-ms-research/physics-sil/turb-smoke-qualification/README.md"
+        "ore-ms-research/physics-sil/turb-smoke-qualification/README.md",
+        "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md"
       ],
-      "updated": "2026-12-03"
+      "updated": "2026-12-08"
     },
     {
       "id": "cassiani-les-plume",
@@ -3460,18 +3466,24 @@
       "data": "https://doi.org/10.5281/zenodo.18299926",
       "code": "https://github.com/DLR-KN/red-vapor/tree/a267df617df665a7d7bcb9c28c942a2ece0a751c",
       "inspection": "Reviewed author sensor response and original CSV header specification, checked pinned preprocessing and voxel averaging, and inspected a CRC-verified raw fixed monitor and run metadata. Author code was not executed.",
-      "local_status": "Accessible secondary candidate. Dynamic sensor response and moving-raster timing limit spatial and temporal comparison.",
+      "local_status": "Accessible secondary candidate. Dynamic sensor response and moving-raster timing limit spatial and temporal comparison. T49 confirmed finite raw PID voltage, native timestamps and documented gaps in two records. Their concentration transfer remains unqualified.",
       "reading_history": [
         {
           "date": "2026-12-03",
           "source_note": "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
           "inspection": "Reviewed author sensor response and original CSV header specification, checked pinned preprocessing and voxel averaging, and inspected a CRC-verified raw fixed monitor and run metadata. Author code was not executed."
+        },
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
+          "inspection": "Reviewed acquisition and sensor semantics. Verified publisher overview and CSV dictionary and CRC-verified native upstream monitor records from setup-C Runs 4 and 8."
         }
       ],
       "decision_notes": [
-        "ore-ms-research/physics-sil/passive-scalar-qualification/README.md"
+        "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
+        "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md"
       ],
-      "updated": "2026-12-03"
+      "updated": "2026-12-08"
     },
     {
       "id": "ardeshiri-les-plume-convergence",
@@ -3515,6 +3527,67 @@
       ],
       "decision_notes": [
         "ore-ms-research/physics-sil/palm-reference-acquisition/README.md"
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "dai-tide-scalar",
+      "title": "TIDE: A Physically Diverse 3D Turbulence Benchmark Dataset for Advancing Scientific Machine Learning",
+      "venue_or_version": "arXiv:2608.04222 v3 (2026)",
+      "url": "https://arxiv.org/abs/2608.04222",
+      "data": "https://doi.org/10.5281/zenodo.21589490",
+      "code": "https://zenodo.org/api/records/21589490/files/TIDE-code-v1.0.zip/content",
+      "inspection": "Read the released datasheet and pinned Zarr metadata, decoded all native seed/time entries and eight original scalar chunks. Inspected the MD5-verified solver config and seed wiring as text. No solver execution.",
+      "local_status": "T49 qualified the first retained snapshot of each released scalar seed for a same-time Gaussian dependence comparison.",
+      "reading_history": [
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
+          "inspection": "Read the released datasheet and pinned Zarr metadata, decoded all native seed/time entries and eight original scalar chunks. Inspected the MD5-verified solver config and seed wiring as text. No solver execution."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md"
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "dennler-eth-plif",
+      "title": "Odour sensing in turbulent plumes with high-speed electronic nose and non-invasive ground truth",
+      "venue_or_version": "arXiv:2604.19626 v1 (2026); ETH dataset CSV v2",
+      "url": "https://arxiv.org/abs/2604.19626",
+      "data": "https://doi.org/10.3929/ethz-c-000782611",
+      "inspection": "Read PLIF acquisition and normalization methods, verified both publisher dictionaries, and inspected two complete v2 matched-run CSVs. Full PLIF images and code were not inspected.",
+      "local_status": "T49 acquired two true 20 Hz native-flagged PLIF traces with complete observations. Finite ROI and source normalization remain operator considerations.",
+      "reading_history": [
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
+          "inspection": "Read PLIF acquisition and normalization methods, verified both publisher dictionaries, and inspected two complete v2 matched-run CSVs. Full PLIF images and code were not inspected."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md"
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "biswas-crossvent-scalar",
+      "title": "Passive scalar transport in a cross-ventilating flow with upstream source: wind and water tunnel measurements",
+      "venue_or_version": "Experiments in Fluids 66, 220 (2025)",
+      "url": "https://link.springer.com/article/10.1007/s00348-025-04118-6",
+      "data": "https://doi.org/10.5258/SOTON/D3672",
+      "inspection": "Read the wind-tunnel sampler and data availability sections. Verified DataCite record; repository file access returned HTTP 403 on checked routes. No raw file or code inspection.",
+      "local_status": "T49 publication-level candidate only.",
+      "reading_history": [
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
+          "inspection": "Read the wind-tunnel sampler and data availability sections. Verified DataCite record; repository file access returned HTTP 403 on checked routes. No raw file or code inspection."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md"
       ],
       "updated": "2026-12-08"
     },

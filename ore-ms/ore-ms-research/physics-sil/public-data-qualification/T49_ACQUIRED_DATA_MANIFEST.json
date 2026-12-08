@@ -1,0 +1,571 @@
+{
+  "verified_utc": "2026-12-08T20:12:49.208501+00:00",
+  "raw_evidence_root": "/root/ore-ms-artifacts/t49",
+  "purpose": "T49 provenance and data-quality inspection. No scientific endpoint was scored.",
+  "sources": {
+    "tide": {
+      "doi": "10.5281/zenodo.21589490",
+      "repository_revision": "d6ce3abda4c5e688d0ee9ae187385cf769408122",
+      "native_units": {
+        "theta": "nondimensional scalar perturbation",
+        "t": "solver time units",
+        "spacing": "2 pi / 256 nondimensional length"
+      },
+      "lineage": "The depositor documents separate ICs and OU forcing seeds. The archive arrays and distinct cube hashes corroborate separate IDs.",
+      "source_metadata": [
+        {
+          "local_path": "tide-.zattrs",
+          "bytes": 2169,
+          "sha256": "8f855b8e93daf84ea7fe4d33afebf8b1e72b91a8aa81f58b9b74f72e7c11c6a9",
+          "acquired_file_mtime_utc": "2026-12-08T20:05:14.946081+00:00",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/.zattrs"
+        },
+        {
+          "local_path": "tide-theta-.zarray",
+          "bytes": 393,
+          "sha256": "8b90a3dc2434be77b791e4454e436c7425c82aedad4fdd687e904cca9b69fa57",
+          "acquired_file_mtime_utc": "2026-12-08T20:06:10.023514+00:00",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/theta/.zarray"
+        },
+        {
+          "local_path": "tide-t-.zarray",
+          "bytes": 317,
+          "sha256": "a05127140f3beb6181b7f5a169a45930ed4a236adaeedcb85539f7509f28020f",
+          "acquired_file_mtime_utc": "2026-12-08T20:06:10.125515+00:00",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/t/.zarray"
+        },
+        {
+          "local_path": "tide-t-0",
+          "bytes": 6354,
+          "sha256": "ffeb1453e1e4447d8486f39bd402c969ce15a11a932df1562cd84e95a07fabc3",
+          "acquired_file_mtime_utc": "2026-12-08T20:06:53.905858+00:00",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/t/0"
+        },
+        {
+          "local_path": "tide-seed-.zarray",
+          "bytes": 315,
+          "sha256": "565b1e40c8e40f1b10f24c3b6a60dacdcf9ca485cb0bd187950bfc8badbfa8c6",
+          "acquired_file_mtime_utc": "2026-12-08T20:06:10.206515+00:00",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/seed/.zarray"
+        },
+        {
+          "local_path": "tide-seed-0",
+          "bytes": 203,
+          "sha256": "c44ad9627650569c8511ba2cc4a4c277e87e4295c70e2dbcf3298d044f84a134",
+          "acquired_file_mtime_utc": "2026-12-08T20:06:53.971858+00:00",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/seed/0"
+        },
+        {
+          "local_path": "tide-k_max_eta-0",
+          "bytes": 6818,
+          "sha256": "94cd45df0e3ccb3fc4ec998ef7448033e45719b0de1c35ea4d28450fb26cbf4e",
+          "acquired_file_mtime_utc": "2026-12-08T20:06:54.036859+00:00",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/k_max_eta/0"
+        },
+        {
+          "local_path": "tide-README.md",
+          "bytes": 1559,
+          "sha256": "e3920bdee8089f02788c40d0a93837aaed4941a2551a54e65cb731d879cf48eb",
+          "acquired_file_mtime_utc": "2026-12-08T20:05:14.858081+00:00",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/README.md"
+        },
+        {
+          "local_path": "tide-doi-DATASHEET.md",
+          "bytes": 16831,
+          "sha256": "8fdfb85da62663be0b1a2300d3987d6eae9a925d7e14252c5deca128e761b1d4",
+          "acquired_file_mtime_utc": "2026-12-08T20:11:13.553886+00:00",
+          "source_url": "https://zenodo.org/api/records/21589490/files/DATASHEET.md/content",
+          "verified_publisher_md5": "62cddb4b9d95550f46b0edc406827f87"
+        },
+        {
+          "local_path": "TIDE-code-v1.0.zip",
+          "bytes": 1041527,
+          "sha256": "68b663f7f976ffe4f8d9ce7b5fcc4ee5e08ab07d8163f6dab553fe45069cda80",
+          "acquired_file_mtime_utc": "2026-12-08T20:11:29.575011+00:00",
+          "source_url": "https://zenodo.org/api/records/21589490/files/TIDE-code-v1.0.zip/content",
+          "verified_publisher_md5": "85dacfc0711723edf1f00544da5ad8ad"
+        }
+      ],
+      "seed_roster": [
+        {
+          "seed": 0,
+          "frame_count": 150,
+          "first_time": 30.001025951318443,
+          "last_time": 45.413203186110565,
+          "within_seed_delta_time_min_median_max": [
+            0.10107204581594686,
+            0.10337931041247828,
+            0.10567279575768396
+          ]
+        },
+        {
+          "seed": 1,
+          "frame_count": 150,
+          "first_time": 30.000644228911014,
+          "last_time": 45.411972042638,
+          "within_seed_delta_time_min_median_max": [
+            0.10142239735092318,
+            0.10341839998344682,
+            0.1055651690167494
+          ]
+        },
+        {
+          "seed": 2,
+          "frame_count": 140,
+          "first_time": 30.001114467877667,
+          "last_time": 49.34220017540467,
+          "within_seed_delta_time_min_median_max": [
+            0.10160393397877954,
+            0.10343684518073815,
+            5.06904600353478
+          ]
+        },
+        {
+          "seed": 3,
+          "frame_count": 143,
+          "first_time": 30.000524166563995,
+          "last_time": 49.34193778375225,
+          "within_seed_delta_time_min_median_max": [
+            0.1016943235677985,
+            0.10334839793525674,
+            4.759448542041866
+          ]
+        },
+        {
+          "seed": 4,
+          "frame_count": 150,
+          "first_time": 30.00023319184588,
+          "last_time": 49.13639987990166,
+          "within_seed_delta_time_min_median_max": [
+            0.10124742894731042,
+            0.10342360092329272,
+            3.8271105084439654
+          ]
+        },
+        {
+          "seed": 5,
+          "frame_count": 102,
+          "first_time": 30.00159955116724,
+          "last_time": 49.342784615065845,
+          "within_seed_delta_time_min_median_max": [
+            0.10164406950619309,
+            0.10334649995257195,
+            9.000370375242625
+          ]
+        },
+        {
+          "seed": 7,
+          "frame_count": 104,
+          "first_time": 30.00121425987736,
+          "last_time": 49.34208765659348,
+          "within_seed_delta_time_min_median_max": [
+            0.10144793720790801,
+            0.1034431606547983,
+            7.034479756361215
+          ]
+        },
+        {
+          "seed": 8,
+          "frame_count": 150,
+          "first_time": 31.345255157651003,
+          "last_time": 46.757925508787814,
+          "within_seed_delta_time_min_median_max": [
+            0.10171445939627688,
+            0.10344681246527898,
+            0.10529163592244828
+          ]
+        }
+      ],
+      "acquired_cubes": [
+        {
+          "local_path": "tide-theta-0.0.0.0",
+          "bytes": 53299210,
+          "sha256": "6c373661722f560ccce6b31aaee406190237fd6d6b35492819136205d36be1ba",
+          "acquired_file_mtime_utc": "2026-12-08T20:08:45.617732+00:00",
+          "archive_path": "theta/0.0.0.0",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/theta/0.0.0.0",
+          "lfs_object_sha256_verified": "6c373661722f560ccce6b31aaee406190237fd6d6b35492819136205d36be1ba",
+          "seed": 0,
+          "frame_index": 0,
+          "native_time": 30.001025951318443,
+          "resolution_kmax_eta": 1.6317207290811622,
+          "values": 16777216,
+          "nonfinite_values": 0,
+          "native_float32_range": [
+            -6.623779773712158,
+            7.221097469329834
+          ]
+        },
+        {
+          "local_path": "tide-theta-150.0.0.0",
+          "bytes": 53193333,
+          "sha256": "df996fecaca764b24b237f508a80d993d487ccacf9830062f4d5a583feafa6a3",
+          "acquired_file_mtime_utc": "2026-12-08T20:08:47.209744+00:00",
+          "archive_path": "theta/150.0.0.0",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/theta/150.0.0.0",
+          "lfs_object_sha256_verified": "df996fecaca764b24b237f508a80d993d487ccacf9830062f4d5a583feafa6a3",
+          "seed": 1,
+          "frame_index": 150,
+          "native_time": 30.000644228911014,
+          "resolution_kmax_eta": 1.7163165507304479,
+          "values": 16777216,
+          "nonfinite_values": 0,
+          "native_float32_range": [
+            -5.264625072479248,
+            4.8719635009765625
+          ]
+        },
+        {
+          "local_path": "tide-theta-300.0.0.0",
+          "bytes": 52998674,
+          "sha256": "d93420c9e1858e9df85df365e1ce08489a745487e2974a5378a882f3b46aed0f",
+          "acquired_file_mtime_utc": "2026-12-08T20:09:34.567114+00:00",
+          "archive_path": "theta/300.0.0.0",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/theta/300.0.0.0",
+          "lfs_object_sha256_verified": "d93420c9e1858e9df85df365e1ce08489a745487e2974a5378a882f3b46aed0f",
+          "seed": 2,
+          "frame_index": 300,
+          "native_time": 30.001114467877667,
+          "resolution_kmax_eta": 1.7201937976343176,
+          "values": 16777216,
+          "nonfinite_values": 0,
+          "native_float32_range": [
+            -6.186641693115234,
+            6.1737871170043945
+          ]
+        },
+        {
+          "local_path": "tide-theta-440.0.0.0",
+          "bytes": 53171815,
+          "sha256": "94d45fe4331c4c893d64212e5bb9bcc02c67e0c21e98d5c0cae9d6f5d0616920",
+          "acquired_file_mtime_utc": "2026-12-08T20:09:35.493121+00:00",
+          "archive_path": "theta/440.0.0.0",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/theta/440.0.0.0",
+          "lfs_object_sha256_verified": "94d45fe4331c4c893d64212e5bb9bcc02c67e0c21e98d5c0cae9d6f5d0616920",
+          "seed": 3,
+          "frame_index": 440,
+          "native_time": 30.000524166563995,
+          "resolution_kmax_eta": 1.5830746694149211,
+          "values": 16777216,
+          "nonfinite_values": 0,
+          "native_float32_range": [
+            -5.523285865783691,
+            5.128983497619629
+          ]
+        },
+        {
+          "local_path": "tide-theta-583.0.0.0",
+          "bytes": 53094885,
+          "sha256": "f4a46b52ac9605d63bca1059f17e5f63a3854f5e1e3b69a6cf7b656119b8ee26",
+          "acquired_file_mtime_utc": "2026-12-08T20:09:34.563114+00:00",
+          "archive_path": "theta/583.0.0.0",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/theta/583.0.0.0",
+          "lfs_object_sha256_verified": "f4a46b52ac9605d63bca1059f17e5f63a3854f5e1e3b69a6cf7b656119b8ee26",
+          "seed": 4,
+          "frame_index": 583,
+          "native_time": 30.00023319184588,
+          "resolution_kmax_eta": 1.5465208123807757,
+          "values": 16777216,
+          "nonfinite_values": 0,
+          "native_float32_range": [
+            -6.441171169281006,
+            6.192132472991943
+          ]
+        },
+        {
+          "local_path": "tide-theta-733.0.0.0",
+          "bytes": 53277668,
+          "sha256": "c1ba1713b41640f34c14ff0c9b4471bec47bc9f8a9f6278510d3413bb46e9a69",
+          "acquired_file_mtime_utc": "2026-12-08T20:09:36.068126+00:00",
+          "archive_path": "theta/733.0.0.0",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/theta/733.0.0.0",
+          "lfs_object_sha256_verified": "c1ba1713b41640f34c14ff0c9b4471bec47bc9f8a9f6278510d3413bb46e9a69",
+          "seed": 5,
+          "frame_index": 733,
+          "native_time": 30.00159955116724,
+          "resolution_kmax_eta": 1.5144381170403176,
+          "values": 16777216,
+          "nonfinite_values": 0,
+          "native_float32_range": [
+            -5.121708869934082,
+            5.414859771728516
+          ]
+        },
+        {
+          "local_path": "tide-theta-835.0.0.0",
+          "bytes": 53024297,
+          "sha256": "7c67322ab52af5b09f8a79ebac5315286489cb53eb4d8ac18a370607a1fc5b86",
+          "acquired_file_mtime_utc": "2026-12-08T20:09:35.899124+00:00",
+          "archive_path": "theta/835.0.0.0",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/theta/835.0.0.0",
+          "lfs_object_sha256_verified": "7c67322ab52af5b09f8a79ebac5315286489cb53eb4d8ac18a370607a1fc5b86",
+          "seed": 7,
+          "frame_index": 835,
+          "native_time": 30.00121425987736,
+          "resolution_kmax_eta": 1.649008329809028,
+          "values": 16777216,
+          "nonfinite_values": 0,
+          "native_float32_range": [
+            -5.627350807189941,
+            7.078758239746094
+          ]
+        },
+        {
+          "local_path": "tide-theta-939.0.0.0",
+          "bytes": 53268734,
+          "sha256": "cdee41fe65e6c41cdd6613f90275ee0e8539e00faf88573cefbf95765630970a",
+          "acquired_file_mtime_utc": "2026-12-08T20:09:36.501129+00:00",
+          "archive_path": "theta/939.0.0.0",
+          "source_url": "https://huggingface.co/datasets/ydai17/TIDE-scalar_sc1_256_fp64/resolve/d6ce3abda4c5e688d0ee9ae187385cf769408122/theta/939.0.0.0",
+          "lfs_object_sha256_verified": "cdee41fe65e6c41cdd6613f90275ee0e8539e00faf88573cefbf95765630970a",
+          "seed": 8,
+          "frame_index": 939,
+          "native_time": 31.345255157651003,
+          "resolution_kmax_eta": 1.5020415613413955,
+          "values": 16777216,
+          "nonfinite_values": 0,
+          "native_float32_range": [
+            -5.134816646575928,
+            5.94114875793457
+          ]
+        }
+      ]
+    },
+    "eth_plif": {
+      "doi": "10.3929/ethz-c-000782611",
+      "share": "https://libdrive.ethz.ch/index.php/s/SyT3JCL9tZzcbFX",
+      "run_records": [
+        {
+          "local_path": "plif/enose_plif_r56.csv",
+          "bytes": 102368654,
+          "sha256": "ffe128c0df646d263218ed1be41d4f9562143c274cc6d83ec7e9f08ce0ec0571",
+          "acquired_file_mtime_utc": "2026-12-08T20:11:19.463932+00:00",
+          "source_url": "https://libdrive.ethz.ch/public.php/webdav/Data/enose-plif-combined-v2/enose_plif_r56.csv",
+          "source_object_etag": "\"9a6dec53f01e65758ad0b7c9e2957396\"",
+          "publisher_file_md5_not_provided": true,
+          "run": "r56",
+          "condition": "C, nominal wind 10 cm/s",
+          "csv_rows": 274965,
+          "native_plif_frames": 5500,
+          "native_timestamps_first_last": [
+            "0 days 01:12:00.345447",
+            "0 days 01:16:35.299121"
+          ],
+          "native_elapsed_s_first_last": [
+            0.0,
+            274.95367399999986
+          ],
+          "measured_elapsed_timing": {
+            "duration_s": 274.95367399999986,
+            "step_min_median_max_s": [
+              0.048968999999488005,
+              0.04999800000041432,
+              0.051015000000006694
+            ],
+            "nonadvancing_steps": 0,
+            "gaps_above_1p5_median": 0
+          },
+          "combined_elapsed_timing": {
+            "duration_s": 274.95367399999986,
+            "step_min_median_max_s": [
+              0.0009520000003249152,
+              0.0010000000002037268,
+              0.0010499999998501153
+            ],
+            "nonadvancing_steps": 0,
+            "gaps_above_1p5_median": 0
+          },
+          "measured_missing_nonfinite_values": 0,
+          "measured_exact_zeros_across_four_rois": 2,
+          "nonflag_measured_values": 0
+        },
+        {
+          "local_path": "plif/enose_plif_r59.csv",
+          "bytes": 102283558,
+          "sha256": "1528e31c4824e2750c107f903b451fffbab4afb57fe2812438f46b3a1056972f",
+          "acquired_file_mtime_utc": "2026-12-08T20:11:26.055983+00:00",
+          "source_url": "https://libdrive.ethz.ch/public.php/webdav/Data/enose-plif-combined-v2/enose_plif_r59.csv",
+          "source_object_etag": "\"eaa2db45391ff2d6afdcadd56243609f\"",
+          "publisher_file_md5_not_provided": true,
+          "run": "r59",
+          "condition": "C, nominal wind 10 cm/s",
+          "csv_rows": 274965,
+          "native_plif_frames": 5500,
+          "native_timestamps_first_last": [
+            "0 days 01:53:18.882351",
+            "0 days 01:57:53.836024"
+          ],
+          "native_elapsed_s_first_last": [
+            0.0,
+            274.953673
+          ],
+          "measured_elapsed_timing": {
+            "duration_s": 274.953673,
+            "step_min_median_max_s": [
+              0.04897400000027119,
+              0.04999800000041432,
+              0.05102399999941554
+            ],
+            "nonadvancing_steps": 0,
+            "gaps_above_1p5_median": 0
+          },
+          "combined_elapsed_timing": {
+            "duration_s": 274.953673,
+            "step_min_median_max_s": [
+              0.000954000000092492,
+              0.0010000000002037268,
+              0.0010499999998501153
+            ],
+            "nonadvancing_steps": 0,
+            "gaps_above_1p5_median": 0
+          },
+          "measured_missing_nonfinite_values": 0,
+          "measured_exact_zeros_across_four_rois": 1,
+          "nonflag_measured_values": 0
+        }
+      ],
+      "metadata": [
+        {
+          "local_path": "plif-README.md",
+          "bytes": 6044,
+          "sha256": "1053817aeb797911e64de4e07f7f0364647ec8f9a546cc5967467db2cc842828",
+          "acquired_file_mtime_utc": "2026-12-08T20:07:27.901124+00:00",
+          "source_url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/078cce40-a671-441d-8773-ce82e44bc21a/content",
+          "verified_publisher_md5": "b2434a3ca7871755dbb4900993f2523b"
+        },
+        {
+          "local_path": "plif-README_dataset.md",
+          "bytes": 9617,
+          "sha256": "15fa6485e1c736b64080fed3dddd6266db267e8f3d3657031e807f0daa09933e",
+          "acquired_file_mtime_utc": "2026-12-08T20:07:28.315127+00:00",
+          "source_url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/565746f1-a7c1-4f49-9fba-ef9a59036673/content",
+          "verified_publisher_md5": "2dd078cdbd8b147f70d3b34e9b02e5a3"
+        }
+      ],
+      "units": "time_s in seconds; PLIF is dimensionless source-normalized acetone fluorescence-derived concentration for ROI support; MOx columns are separate."
+    },
+    "red_vapor": {
+      "url": "https://zenodo.org/api/records/18299926/files/data_records_csv.zip/content",
+      "acquired_utc": "2026-12-08T20:08:50.927209+00:00",
+      "archive_size": 840893319,
+      "archive_publisher_md5_unverified": "md5:df95335ba6b5d2452386eb18a2aeecec",
+      "ranges": {
+        "840893297-840893318": "77264199277940934f536ca9c1f8994ac29e93ac373a982a1bf99c8c5c3904b9",
+        "840893277-840893296": "93bbeece7c179688429c4565b7707b567bb7ae45e1948f576b7f6e413223effd",
+        "840806861-840893296": "362ab730ddf646e00efed54d791f81cfdca794cc9001db6f0808f6d848937dc3",
+        "414122226-414122255": "5867531861a0c280439cebcb6e074fd3eded0627fcfe6241665e9a503ba5b9ba",
+        "414122256-414122298": "140e96020a92ba8cf01723007e763479c0636cc05c28796ab1ab2b811203abb7",
+        "414122299-414122525": "c7a5910a2911a584795e37ae140247af524e59ba3388e0d5f80f0e23d57d4ed4",
+        "491997977-491998006": "0a4119395be66fd71de84e14fe1bf2108be316f3b95614e93880ec7c451efd31",
+        "491998007-491998065": "a559c7393ddb4fe3489e89d83a7ca13f2e1fddd5bd61fa89057a8b16e6bd679d",
+        "491998066-493568604": "8b35771acc2c06587ca12d1f7f7059bde016674606fafa4593a4ad3929db39a1",
+        "757889107-757889136": "de642db59e10f60d752fc47e92cbc33435e19f72b05a97c9e8d7a2d21088bd7d",
+        "757889137-757889179": "d8c7db7bef6996b3403b44936756c0f31ad2f2c9c1d0aab5a4ba49e48a68fba9",
+        "757889180-757889405": "07907f4e879b67d4e99134fe675acd47d24589375bf39b4e1479d1443c5e6918",
+        "836382937-836382966": "d11dd8e07cbc51d96ef9d0d73c80aa40a54d9887b899f9be381bcd67e3c72392",
+        "836382967-836383025": "fbc38c4c8e525a830b92e5759cf76b82c254a0b77c8ce696b8e057ffcd96623e",
+        "836383026-838024275": "8ff9edaee25910ff5378aaecffc359675ddd027a60bf546f79f680bbdf2fbdf6"
+      },
+      "transfer_bytes": 3299044,
+      "members": {
+        "Sampling_Experiments/Experiment_4/info.yaml": {
+          "crc32": "2788b99a",
+          "sha256": "f6144312b910024372c53276f57bc0f543c41e9e1a06dda18586fbdf4050afb8",
+          "bytes": 403
+        },
+        "Sampling_Experiments/Experiment_4/raw/upstream-sensor_1.csv": {
+          "crc32": "091b617f",
+          "sha256": "4cca0ca96d1e2c43a4fcdf37d3cbb0b94a5614777a63fe2fa0815ee2bbbca9a8",
+          "bytes": 9619136
+        },
+        "Sampling_Experiments/Experiment_8/info.yaml": {
+          "crc32": "163d3b02",
+          "sha256": "bda4dae9ab6eb014ebfffcca22a4cf7d05a539cc13c90bddcbaf31558d980246",
+          "bytes": 403
+        },
+        "Sampling_Experiments/Experiment_8/raw/upstream-sensor_1.csv": {
+          "crc32": "04c3f9d4",
+          "sha256": "9faab54a0a7b8a180c09202ab2db6ba0191e6c99c680308f6ef678d186ce5a61",
+          "bytes": 9692082
+        }
+      },
+      "doi": "10.5281/zenodo.18299926",
+      "runs": [
+        {
+          "run": 4,
+          "local_path": "red-vapor/Sampling_Experiments/Experiment_4/raw/upstream-sensor_1.csv",
+          "native_timestamps_first_last": [
+            "2023-03-08 08:48:37.213306",
+            "2023-03-08 10:49:13.491125"
+          ],
+          "rows": 71104,
+          "timing": {
+            "duration_s": 7236.277819,
+            "step_min_median_max_s": [
+              0.07711199999994278,
+              0.10094200000003184,
+              5.269643000000087
+            ],
+            "nonadvancing_steps": 0,
+            "gaps_above_1p5_median": 10
+          },
+          "coordinate_m": [
+            [
+              7.5,
+              0.5,
+              0.0
+            ]
+          ],
+          "nonfinite_pid": 0,
+          "pid_units": "V; not a calibrated concentration in these records"
+        },
+        {
+          "run": 8,
+          "local_path": "red-vapor/Sampling_Experiments/Experiment_8/raw/upstream-sensor_1.csv",
+          "native_timestamps_first_last": [
+            "2023-03-10 08:22:20.353945",
+            "2023-03-10 10:22:56.116552"
+          ],
+          "rows": 71531,
+          "timing": {
+            "duration_s": 7235.762607,
+            "step_min_median_max_s": [
+              0.07979499999999007,
+              0.10093899999992573,
+              3.9427669999995487
+            ],
+            "nonadvancing_steps": 0,
+            "gaps_above_1p5_median": 1
+          },
+          "coordinate_m": [
+            [
+              7.5,
+              0.5,
+              0.0
+            ]
+          ],
+          "nonfinite_pid": 0,
+          "pid_units": "V; not a calibrated concentration in these records"
+        }
+      ],
+      "source_metadata": [
+        {
+          "local_path": "csv_header_specification.pdf",
+          "bytes": 82918,
+          "sha256": "8999e1ab4799a5070830ae9a76b266be442dcf1fed7ad544548c6373f1a964a6",
+          "acquired_file_mtime_utc": "2026-12-08T20:05:14.773080+00:00",
+          "verified_publisher_md5": "a4b3896d11446d55e0ac809f636666dc",
+          "source_url": "https://zenodo.org/api/records/18299926/files/csv_header_specification.pdf/content"
+        },
+        {
+          "local_path": "overview_table.csv",
+          "bytes": 3852,
+          "sha256": "04a2400300d99b24a8d0a13380b0be26fc22508d36d2a586e516337932b34935",
+          "acquired_file_mtime_utc": "2026-12-08T20:05:14.110075+00:00",
+          "verified_publisher_md5": "a522dd3f5f286ea8fd20e209525ab5fd",
+          "source_url": "https://zenodo.org/api/records/18299926/files/overview_table.csv/content"
+        }
+      ]
+    }
+  }
+}
