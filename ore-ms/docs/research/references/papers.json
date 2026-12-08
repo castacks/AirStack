@@ -3415,7 +3415,7 @@
       "url": "https://doi.org/10.1017/jfm.2024.861",
       "data": "https://doi.org/10.11582/2024.00142",
       "inspection": "Read methods §2, reported downwind spectral trends and Appendix C. Qualified original PALM NetCDF ranges and a full ancillary profile. No PALM code or simulation execution.",
-      "local_status": "T29 measured a scoped structural discrepancy in D6. T31 found no qualifying independent replication pair in the published archive. T33 qualified D12 sample access for a separate proposed width-conditioned covariance benchmark.",
+      "local_status": "T29 measured a scoped structural discrepancy in D6. T31 found no qualifying independent replication pair in the published archive. T33 qualified D12 sample access for a separate proposed width-conditioned covariance benchmark. T47 requires six new matched D12 histories for a fixed-point rank-tail symmetry test.",
       "reading_history": [
         {
           "date": "2026-12-03",
@@ -3431,14 +3431,20 @@
           "date": "2026-12-04",
           "source_note": "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
           "inspection": "Rechecked methods, concentration spectra and Appendix C. Inspected original D12 time, scalar and three staggered velocity arrays under a bounded range budget. No fit or solver execution."
+        },
+        {
+          "date": "2026-12-08",
+          "source_note": "ore-ms-research/physics-sil/independent-tail-persistence/README.md",
+          "inspection": "Reviewed the published LES setup, concentration-threshold sensitivity and Appendix C. Used prior D6 and D12 provenance records and no new raw values or code execution."
         }
       ],
       "decision_notes": [
         "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
         "ore-ms-research/physics-sil/palm-replication-qualification/README.md",
-        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
+        "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md",
+        "ore-ms-research/physics-sil/independent-tail-persistence/README.md"
       ],
-      "updated": "2026-12-04"
+      "updated": "2026-12-08"
     },
     {
       "id": "hinsen-red-vapor",
