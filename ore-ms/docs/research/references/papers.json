@@ -3569,13 +3569,19 @@
           "date": "2026-12-08",
           "source_note": "ore-ms-research/physics-sil/plif-observation-qualification/T51_PLIF_OBSERVATION_QUALIFICATION.md",
           "inspection": "Checked the descriptor acquisition and calibration chain against the v2 dictionary and audited the original r56 and r59 native frame rosters. The retained CSV does not qualify the head-specific A/B contrast operator."
+        },
+        {
+          "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/plif-observation-qualification/T52_EVIDENCE_AND_CALIBRATION.md",
+          "inspection": "Verified both ETH dictionaries and matched CSV checksums. Checked the descriptor calibration methods, public HDF5 inventory and bounded file ranges. No independent paired A/B calibration bound was established."
         }
       ],
       "decision_notes": [
         "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
-        "ore-ms-research/physics-sil/plif-observation-qualification/T51_PLIF_OBSERVATION_QUALIFICATION.md"
+        "ore-ms-research/physics-sil/plif-observation-qualification/T51_PLIF_OBSERVATION_QUALIFICATION.md",
+        "ore-ms-research/physics-sil/plif-observation-qualification/T52_EVIDENCE_AND_CALIBRATION.md"
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-09"
     },
     {
       "id": "biswas-crossvent-scalar",
