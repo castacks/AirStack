@@ -87,3 +87,29 @@ scenes:
   # landscape-mountains above are shared with the MS AirSim entries.
   city-environ:
     projectairsim: cityenviron
+
+  # ── AirStack public Project AirSim packages ───────────────────────────────
+  abandoned-city:
+    projectairsim: abandoned-city
+  abandoned-factory:
+    projectairsim: abandoned-factory
+  construction-site:
+    projectairsim: construction-site
+  downtown-west:
+    projectairsim: downtown-west
+  fire-academy:
+    projectairsim: fire-academy
+  military-base:
+    projectairsim: military-base
+  modern-city-downtown:
+    projectairsim: modern-city-downtown
+  retro-neighborhood:
+    projectairsim: retro-neighborhood
+  shipyard:
+    projectairsim: shipyard
+  snowy-village:
+    projectairsim: snowy-village
+  warehouse-day:
+    projectairsim: warehouse-day
+  warehouse-night:
+    projectairsim: warehouse-night

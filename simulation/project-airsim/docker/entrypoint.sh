@@ -2,7 +2,7 @@
 # Project AirSim container entrypoint.
 #
 # Order matters (and is why this is one script, not independent services):
-#   1. generate the scene (+ airstack_meta.json) from env / fleet
+#   1. resolve the environment and generate the scene (+ airstack_meta.json)
 #   2. build the ROS workspace (pas_ros_bridge: C++ bridge + scene loader)
 #   3. launch the packaged UE5 environment (tmux window `pas`)
 #   4. wait for its services port, then load the scene (window `loader`)
@@ -25,18 +25,13 @@ PROJECT_AIRSIM_TOPICS_PORT="${PROJECT_AIRSIM_TOPICS_PORT:-8989}"
 PROJECT_AIRSIM_SERVICES_PORT="${PROJECT_AIRSIM_SERVICES_PORT:-8990}"
 PROJECT_AIRSIM_STARTUP_TIMEOUT="${PROJECT_AIRSIM_STARTUP_TIMEOUT:-1800}"
 ENV_MOUNT=/project-airsim-env
+FETCH_ENV=/root/AirStack/simulation/project-airsim/assets/envs/fetch_env.sh
 CONFIG_DIR=/root/project-airsim/config
 GEN_DIR=/root/project-airsim/generated
 PX4_ROOT=/root/PX4-Autopilot
 SESSION=project-airsim
 
 log() { echo "[project-airsim] $*"; }
-
-# 1. Scene generation (fails fast on bad physics names / numbers / fleets).
-#    Clear load markers first: a restarted container keeps its filesystem.
-rm -f "$GEN_DIR/.scene_loaded" "$GEN_DIR/.scene_failed"
-python3 "$CONFIG_DIR/generate_scene.py" --out "$GEN_DIR" --airstack-root /root/AirStack
-NUM_ROBOTS="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["robots"]))' "$GEN_DIR/airstack_meta.json")"
 
 # The tmux session is created right before Unreal launches (or idle, without
 # autolaunch): an empty `pas` pane during the bridge build reads as a crashed
@@ -47,26 +42,38 @@ new_session() {
     tmux set-option -t "$SESSION" status-right ''
 }
 
-# Environment resolution. An explicit PROJECT_AIRSIM_BINARY_PATH wins (and must
-# exist). Otherwise PROJECT_AIRSIM_ENV (a fetch_env.sh key, set by `airstack
-# up --scene <shortname>`; default blocks) picks the packaged environment and
-# the `pas` window auto-fetches it so the download is visible.
+# An explicit launcher bypasses the catalog. The release-scene fetch runs in
+# tmux. AirLab packages are resolved first so scene generation can use their
+# spawn metadata and a download failure can stop startup immediately.
 FETCH_PREFIX=""
 if [ -z "${PROJECT_AIRSIM_BINARY_PATH:-}" ]; then
     PROJECT_AIRSIM_ENV="${PROJECT_AIRSIM_ENV:-blocks}"
-    ENV_NAME="$(bash "$ENV_MOUNT/fetch_env.sh" --name "$PROJECT_AIRSIM_ENV")" || {
-        echo "ERROR: unknown PROJECT_AIRSIM_ENV='$PROJECT_AIRSIM_ENV' ($(bash "$ENV_MOUNT/fetch_env.sh" --list))." >&2
-        exit 1
-    }
-    # The launcher name is only known after the fetch (it differs per
-    # environment), so the `pas` window resolves it after fetching.
-    PROJECT_AIRSIM_BINARY_PATH='$(ENVS_DIR='"$ENV_MOUNT"' bash '"$ENV_MOUNT"'/fetch_env.sh --launcher '"$PROJECT_AIRSIM_ENV"')'
-    FETCH_PREFIX="ENVS_DIR=$ENV_MOUNT bash $ENV_MOUNT/fetch_env.sh $PROJECT_AIRSIM_ENV && "
+    ENV_NAME="$(bash "$FETCH_ENV" --name "$PROJECT_AIRSIM_ENV")" || exit 1
+    if [[ "$ENV_NAME" == airlab/* ]]; then
+        PROJECT_AIRSIM_BINARY_PATH="$(ENVS_DIR="$ENV_MOUNT" bash "$FETCH_ENV" --launcher "$PROJECT_AIRSIM_ENV")"
+        if [ "$AUTOLAUNCH" = true ]; then
+            ENVS_DIR="$ENV_MOUNT" bash "$FETCH_ENV" "$PROJECT_AIRSIM_ENV"
+            if [ -z "${PROJECT_AIRSIM_SPAWN_ORIGIN:-}" ]; then
+                PROJECT_AIRSIM_SPAWN_ORIGIN="$(ENVS_DIR="$ENV_MOUNT" bash "$FETCH_ENV" --origin "$PROJECT_AIRSIM_ENV")"
+                export PROJECT_AIRSIM_SPAWN_ORIGIN
+            fi
+        fi
+    else
+        # The launcher file name is only known after extracting a release zip.
+        PROJECT_AIRSIM_BINARY_PATH='$(ENVS_DIR='"$ENV_MOUNT"' bash '"$FETCH_ENV"' --launcher '"$PROJECT_AIRSIM_ENV"')'
+        FETCH_PREFIX="ENVS_DIR=$ENV_MOUNT bash $FETCH_ENV $PROJECT_AIRSIM_ENV && "
+    fi
 elif [ ! -f "$PROJECT_AIRSIM_BINARY_PATH" ]; then
     echo "ERROR: PROJECT_AIRSIM_BINARY_PATH=$PROJECT_AIRSIM_BINARY_PATH does not exist." >&2
     echo "Extract the environment into the mounted volume, or unset PROJECT_AIRSIM_BINARY_PATH to auto-fetch one (PROJECT_AIRSIM_ENV, default blocks)." >&2
     exit 1
 fi
+
+# 1. Scene generation (fails fast on bad physics names / numbers / fleets).
+#    Clear load markers first: a restarted container keeps its filesystem.
+rm -f "$GEN_DIR/.scene_loaded" "$GEN_DIR/.scene_failed"
+python3 "$CONFIG_DIR/generate_scene.py" --out "$GEN_DIR" --airstack-root /root/AirStack
+NUM_ROBOTS="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["robots"]))' "$GEN_DIR/airstack_meta.json")"
 
 if [ "$AUTOLAUNCH" != "true" ]; then
     log "AUTOLAUNCH=$AUTOLAUNCH — environment resolved to $PROJECT_AIRSIM_BINARY_PATH; nothing started."

@@ -7,8 +7,7 @@
 #        fetch_env.sh --name <env>     # print the env's directory name and exit
 #        fetch_env.sh --launcher <env> # print the env's launcher path and exit
 #        fetch_env.sh --list           # print the catalog keys and exit
-#   env (default: blocks) — one of: blocks, landscapemountains, neighborhood,
-#   cityenviron
+#   env (default: blocks) — see --list for release and AirLab package keys.
 #
 # Environments come from the Project AirSim GitHub release named by
 # PROJECT_AIRSIM_RELEASE (default v1.1.0). Large environments are published
@@ -24,9 +23,29 @@ set -euo pipefail
 RELEASE="${PROJECT_AIRSIM_RELEASE:-v1.1.0}"
 VERSION="${RELEASE#v}"
 REPO="iamaisim/ProjectAirSim"
-ENVS_DIR="${ENVS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ENVS_DIR="${ENVS_DIR:-$SCRIPT_DIR}"
+
+declare -A NUCLEUS_PACKAGES=(
+    [abandoned-city]=AbandonedCity
+    [abandoned-factory]=AbandonedFactory
+    [construction-site]=ConstructionSite
+    [downtown-west]=DowntownWest
+    [fire-academy]=FireAcademy
+    [military-base]=MilitaryBase
+    [modern-city-downtown]=ModernCityDowntown
+    [retro-neighborhood]=Neighborhood
+    [shipyard]=Shipyard
+    [snowy-village]=SnowyVillage
+    [warehouse-day]=warehouse-day
+    [warehouse-night]=warehouse-night
+)
 
 catalog() {
+    if [[ -n "${NUCLEUS_PACKAGES[$1]:-}" ]]; then
+        echo "airlab/${NUCLEUS_PACKAGES[$1]} nucleus"
+        return
+    fi
     # key → directory name / asset base name / number of split parts (0 = single zip)
     case "$1" in
         blocks)             echo "Blocks 0" ;;
@@ -59,16 +78,21 @@ api_digest() {
 }
 
 if [ "${1:-}" = "--list" ]; then
-    echo "blocks landscapemountains neighborhood cityenviron"
+    mapfile -t keys < <(printf '%s\n' "${!NUCLEUS_PACKAGES[@]}" | sort)
+    echo blocks landscapemountains neighborhood cityenviron "${keys[@]}"
     exit 0
 fi
 NAME_ONLY=""
 LAUNCHER_ONLY=""
+ORIGIN_ONLY=""
 if [ "${1:-}" = "--name" ]; then
     NAME_ONLY=1
     shift
 elif [ "${1:-}" = "--launcher" ]; then
     LAUNCHER_ONLY=1
+    shift
+elif [ "${1:-}" = "--origin" ]; then
+    ORIGIN_ONLY=1
     shift
 fi
 ENV_KEY="${1:-blocks}"
@@ -82,6 +106,22 @@ if [ -n "$NAME_ONLY" ]; then
 fi
 
 DEST="$ENVS_DIR/$NAME"
+
+if [ "$PARTS" = nucleus ]; then
+    if [ -n "$LAUNCHER_ONLY" ]; then
+        echo "$DEST/AirStackScenes.sh"
+    elif [ -n "$ORIGIN_ONLY" ]; then
+        python3 "$SCRIPT_DIR/fetch_nucleus.py" --origin "$DEST"
+    else
+        python3 "$SCRIPT_DIR/fetch_nucleus.py" "$DEST" \
+            --cache "${AIRSTACK_NUCLEUS_CLIENT_DIR:-$ENVS_DIR/.cache/nucleus-client/2.72.1}"
+    fi
+    exit
+fi
+if [ -n "$ORIGIN_ONLY" ]; then
+    echo "No package spawn metadata for $ENV_KEY" >&2
+    exit 2
+fi
 
 # Packaged environments do not share one layout (Blocks: Blocks.sh at the
 # zip root; Neighborhood: a Neighborhood-Linux-<ver>/ wrapper holding
