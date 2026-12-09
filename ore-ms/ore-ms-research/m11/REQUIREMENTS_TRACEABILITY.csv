@@ -9,3 +9,4 @@ WP06,M07-R01 M07-R03 M07-R04 M08-R01 M08-R04 M08-R05 M08-R06 M09-R01 M09-R04 M09
 WP07,ML-20 ML-21 ML-22 ML-23 INT-16,V05 V09 V10,FUSION_GENERALIZATION.md,Conditional fixture-specific effect and inconclusive pooled gain
 Discrepancy accounting,MATH-23 and M03-R06 M05-R06 M08-R05 M09-R05,V10,UNCERTAINTY_BUDGET.md,Pass within declared synthetic budgets
 Compute and Isaac assessment,INT-17 and M06-R01 M06-R02 M06-R05,V11 V12,COMPUTE_AND_TELEMETRY.md and ISAAC_SIM_READINESS.md,CPU qualified and Isaac runtime untested
+T61 dependence sensitivity,M05-R01 M05-R02 M05-R03 M05-R06 M07-R01 M08-R01 M08-R04 M08-R05 M08-R06 MATH-11 MATH-12 MATH-13 MATH-21 MATH-23,WP04 V02 V06 WP06 V08 V10,../physics-sil/dependence-sensitivity/README.md,No material sensitivity resolved at locked +6 s under synthetic laws
