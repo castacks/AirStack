@@ -55,3 +55,10 @@ class BandwidthRecorder:
             source_stamp_ns=0, source_kind=0, relay_hops=0, transport='tcp_map',
             cdr_bytes=payload_bytes, payload_bytes={'semantic_voxel_map': payload_bytes},
             stream_bytes=stream_bytes, complete=complete))
+
+    def record_bulk(self, direction, peer, topic, transport, payload_bytes, stream_bytes, complete, sim_ns, ros_ns):
+        self._write(dict(direction=direction, robot=self.robot, source=(self.robot if direction == 'tx' else peer),
+            peer=peer, wall_ns=time.time_ns(), sim_ns=sim_ns, ros_ns=ros_ns,
+            source_stamp_ns=0, source_kind=0, relay_hops=0, transport=transport,
+            cdr_bytes=payload_bytes, payload_bytes={topic: payload_bytes},
+            stream_bytes=stream_bytes, complete=complete))

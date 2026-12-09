@@ -74,7 +74,7 @@ def summarize(run, duration=300):
             counts.update(e['payload_bytes'])
         fleet[direction] = dict(messages=sum(e['messages'] for e in entries),
             cdr_bytes=sum(e['cdr_bytes'] for e in entries), payload_bytes=counts)
-    return dict(measurement='serialized ROS application bytes; excludes DDS/transport overhead',
+    return dict(measurement='application payload bytes (ROS CDR or bulk delta packet); excludes DDS/transport overhead',
                 duration_sim_s=duration, robots=robots, fleet=fleet)
 
 

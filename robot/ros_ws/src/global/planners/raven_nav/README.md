@@ -689,3 +689,25 @@ change alters local filtering, source timestamps, starts, or freshness gates.
 A 40,000-row / 50-score deployment-image replay verified exact decoded arrays
 and translated payload bytes against the previous implementation. Freshness
 still needs to pass in the new complete simulation trials.
+
+### Acknowledged raw-ray deltas
+
+Set `RAVEN_SHARE_RAW_RAYS=true` and `RAVEN_RAW_RAY_DELTA=true` to send an
+initial full raw-ray snapshot and subsequent lossless additions, changed rows
+and removals. Geometry plus duplicate occurrence identifies a ray; an explicit
+row order preserves the original cloud even when the producer reorders rows.
+All coordinates, directions and similarity values remain unchanged. A cloud
+with zero rays removes the previous cloud rather than leaving stale rows.
+
+Only endpoint discovery uses range-filtered gossip. Bulk data uses an independent
+acknowledged stream; it never enters the best-effort PeerProfile payload. The
+receiver verifies the reconstructed data checksum and the planner applies the
+complete cloud before acknowledging its source revision. Failed acknowledgements
+or receiver restart trigger a full resynchronization. Local snapshot files and
+local ROS messages are not counted as inter-robot traffic; actual transmitted
+and received application bytes are recorded under `shared_rays`, transport
+`tcp_ray_delta`, including initial snapshots and resynchronizations.
+
+This changes transport only: each robot still merges complete own/peer raw
+clouds before applying the existing local ray filter. All original starts,
+mission duration and freshness checks remain in force.

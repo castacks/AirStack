@@ -135,6 +135,21 @@ class GossipNode(Node):
             self._map_stream = MapStream(self._receive_stream_map, self._record_map_bytes,
                 self._map_peer_allowed, port=int(os.getenv('RAVEN_MAP_STREAM_PORT', '17877')), encode=encode_delta)
             self._map_poll_timer = self.create_timer(.5, self._poll_map_snapshot, clock=ROSClock())
+        self._ray_stream = None
+        self._ray_file_revision = None
+        self._ray_fusion_acks = {}
+        self._ray_ack_condition = threading.Condition()
+        if os.getenv('RAVEN_RAW_RAY_DELTA', 'false').lower() == 'true':
+            if os.getenv('RAVEN_SHARE_RAW_RAYS', 'false').lower() != 'true':
+                raise ValueError('raw ray delta requires raw ray sharing')
+            from coordination_bringup.ray_delta import RayDeltaReceiver, encode_delta as encode_ray_delta
+            self._ray_receiver = RayDeltaReceiver(self._map_peer_allowed, self._apply_stream_rays)
+            self._ray_ack_sub = self.create_subscription(String,
+                f'/{self._robot_name}/coordination/raw_ray_ack', self._on_ray_fusion_ack, 10)
+            self._ray_stream = MapStream(self._ray_receiver, self._record_ray_bytes,
+                self._map_peer_allowed, port=int(os.getenv('RAVEN_RAY_STREAM_PORT', '17878')),
+                interval=.2, encode=encode_ray_delta, protocol='raven-raw-ray-delta-v1')
+            self._ray_poll_timer = self.create_timer(.2, self._poll_ray_snapshot, clock=ROSClock())
         if self._bandwidth:
             self._clock_sub = self.create_subscription(Clock, '/clock', self._on_sim_clock, SENSOR_QOS)
 
@@ -231,6 +246,8 @@ class GossipNode(Node):
             # required when the segment is ambiguous (e.g. '.../voxels_sim/all').
             self._payload_names[topic] = (
                 entry.get("name") or topic_template.rstrip("/").split("/")[-1])
+            if self._payload_names[topic] == 'shared_rays' and getattr(self, '_ray_stream', None):
+                continue  # atomic local handoff; raw rows never enter gossip
             if self._payload_names[topic] == 'semantic_voxel_map' and self._map_stream:
                 continue  # read atomic local file; never subscribe to the full map over DDS
             if self._payload_names[topic] == "explored_area_coverage":
@@ -310,6 +327,14 @@ class GossipNode(Node):
                     self._map_stream.peer(msg.robot_name, json.loads(endpoint.data))
                 except (ValueError, TypeError, KeyError):
                     self.get_logger().warn('invalid semantic map endpoint', throttle_duration_sec=10)
+
+        if getattr(self, '_ray_stream', None):
+            endpoint = PeerProfile.from_ros_msg(msg).get_payload_by_name('raw_ray_endpoint')
+            if endpoint is not None:
+                try:
+                    self._ray_stream.peer(msg.robot_name, json.loads(endpoint.data))
+                except (ValueError, TypeError, KeyError):
+                    self.get_logger().warn('invalid raw ray endpoint', throttle_duration_sec=10)
 
         with self._peer_inbox_lock:
             self._peer_inbox[msg.robot_name] = msg
@@ -425,6 +450,8 @@ class GossipNode(Node):
 
     def _publish_own(self) -> None:
         self._profile.clear_payloads()
+        if getattr(self, '_ray_stream', None):
+            self._profile.add_payload(String(data=json.dumps(self._ray_stream.endpoint())), name='raw_ray_endpoint')
         if self._map_stream:
             self._profile.add_payload(String(data=json.dumps(self._map_stream.endpoint())),
                                       name='semantic_map_endpoint')
@@ -469,6 +496,47 @@ class GossipNode(Node):
 
     def _map_peer_allowed(self, name):
         return time.monotonic() - getattr(self, '_peer_last_rx', {}).get(name, float('-inf')) < 15
+
+    def _poll_ray_snapshot(self):
+        if self._boot_pos is None:
+            return
+        from coordination_bringup.map_snapshot import read_ray_snapshot
+        from coordination_bringup.ray_delta import snapshot
+        try:
+            data, version = read_ray_snapshot(self._robot_name, self._ray_file_revision)
+            if data is not None:
+                cloud = deserialize_message(data, PointCloud2)
+                cloud = transform_point_cloud2(cloud, *self._boot_pos)
+                self._ray_stream.snapshot(snapshot(self._robot_name, cloud))
+                self._ray_file_revision = version
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError) as exc:
+            self.get_logger().error(f'raw ray snapshot failed: {exc}', throttle_duration_sec=10)
+
+    def _apply_stream_rays(self, source, cloud):
+        from coordination_bringup.map_snapshot import write_received_rays
+        revision = cloud.header.stamp.sec*1_000_000_000 + cloud.header.stamp.nanosec
+        write_received_rays(self._robot_name, source, serialize_message(cloud))
+        with self._ray_ack_condition:
+            if not self._ray_ack_condition.wait_for(
+                    lambda: self._ray_fusion_acks.get(source, -1) >= revision, timeout=20):
+                raise ValueError('planner did not acknowledge reconstructed raw rays')
+
+    def _on_ray_fusion_ack(self, msg):
+        try:
+            ack = json.loads(msg.data)
+            with self._ray_ack_condition:
+                source, revision = str(ack['source_robot']), int(ack['revision'])
+                self._ray_fusion_acks[source] = max(revision, self._ray_fusion_acks.get(source, -1))
+                self._ray_ack_condition.notify_all()
+        except (ValueError, TypeError, KeyError):
+            self.get_logger().warn('invalid raw ray acknowledgement', throttle_duration_sec=10)
+
+    def _record_ray_bytes(self, direction, peer, payload_bytes, stream_bytes, complete):
+        if self._bandwidth:
+            self._bandwidth.record_bulk(direction, peer, 'shared_rays', 'tcp_ray_delta',
+                payload_bytes, stream_bytes, complete, self._sim_ns, self.get_clock().now().nanoseconds)
 
     def _poll_map_snapshot(self):
         try:
@@ -525,6 +593,8 @@ class GossipNode(Node):
     def destroy_node(self):
         if self._stall_dump_timeout > 0:
             faulthandler.cancel_dump_traceback_later()
+        if getattr(self, '_ray_stream', None):
+            self._ray_stream.close()
         if self._map_stream:
             self._map_stream.close()
         return super().destroy_node()

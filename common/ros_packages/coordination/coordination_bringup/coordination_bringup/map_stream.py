@@ -13,8 +13,9 @@ import uuid
 
 
 class MapStream:
-    def __init__(self, receive, measure, allowed, host=None, port=17877, interval=1.0, encode=None):
+    def __init__(self, receive, measure, allowed, host=None, port=17877, interval=1.0, encode=None, protocol="raven-map-cdr-v1"):
         self.receive, self.measure, self.allowed = receive, measure, allowed
+        self.protocol = protocol
         self.host = host or socket.gethostbyname(socket.gethostname())
         self.interval = interval
         self.encode = encode or (lambda data, state: (data, None))
@@ -34,7 +35,7 @@ class MapStream:
         threading.Thread(target=self._listen, daemon=True).start()
 
     def endpoint(self):
-        return {'host': self.host, 'port': self.port, 'protocol': 'raven-map-cdr-v1', 'session': self.session}
+        return {'host': self.host, 'port': self.port, 'protocol': self.protocol, 'session': self.session}
 
     def snapshot(self, data):
         with self._condition:
@@ -43,7 +44,7 @@ class MapStream:
             self._condition.notify_all()
 
     def peer(self, name, endpoint):
-        if endpoint.get('protocol') != 'raven-map-cdr-v1':
+        if endpoint.get('protocol') != self.protocol:
             return
         address = str(endpoint['host']), int(endpoint['port']), str(endpoint['session'])
         with self._condition:

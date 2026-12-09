@@ -67,3 +67,30 @@ def native_received_snapshots(robot, previous):
         data, version = _read(path, previous.get(source))
         if data is not None:
             yield source, data, version
+
+
+def ray_snapshot_path(robot):
+    return snapshot_path(robot).with_name(f'raven_ray_snapshot_{robot}.cdr')
+
+
+def write_ray_snapshot(robot, data):
+    _write(ray_snapshot_path(robot), data)
+
+
+def read_ray_snapshot(robot, previous):
+    return _read(ray_snapshot_path(robot), previous)
+
+
+def write_received_rays(robot, source, data):
+    if not source.replace('_', '').isalnum():
+        raise ValueError('invalid ray source name')
+    _write(ray_snapshot_path(robot).with_name(f'raven_received_rays_{robot}_from_{source}.cdr'), data)
+
+
+def received_ray_snapshots(robot, previous):
+    prefix = f'raven_received_rays_{robot}_from_'
+    for path in ray_snapshot_path(robot).parent.glob(prefix+'*.cdr'):
+        source = path.name[len(prefix):-4]
+        data, version = _read(path, previous.get(source))
+        if data is not None:
+            yield source, data, version

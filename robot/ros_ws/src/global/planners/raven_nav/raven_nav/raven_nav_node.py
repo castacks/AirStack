@@ -521,6 +521,13 @@ class RavenNavNode(Node):
             'debug_auction', True).value)
         self._share_rays = bool(self.declare_parameter('share_rays', True).value)
         self._share_raw_rays = bool(self.declare_parameter('share_raw_rays', False).value)
+        self._raw_ray_delta = os.getenv('RAVEN_RAW_RAY_DELTA', 'false').lower() == 'true'
+        if self._raw_ray_delta and not self._share_raw_rays:
+            raise ValueError('raw ray delta requires share_raw_rays')
+        self._ray_received_files = {}
+        if self._raw_ray_delta:
+            self._ray_ack_pub = self.create_publisher(String, f'{self._prefix}/coordination/raw_ray_ack', 10)
+            self._ray_receive_timer = self.create_timer(.2, self._poll_received_raw_rays, clock=ROSClock())
         self._ray_share_stats = {'source_rows': 0, 'wire_rows': 0, 'snapshots': 0}
         self._share_bbs = bool(self.declare_parameter('share_bbs', True).value)
         self._semantic_map_sharing = bool(self.declare_parameter(
@@ -765,13 +772,16 @@ class RavenNavNode(Node):
             self._ray_scores = None
             return
         fields = ('x', 'y', 'z', 'theta', 'phi') + tuple(sim_fields)
-        pts = list(point_cloud2.read_points(msg, field_names=fields, skip_nans=True))
-        if not pts:
+        arr = point_cloud2.read_points_numpy(msg, field_names=fields, skip_nans=True).reshape(-1, len(fields))
+        if not len(arr):
             self._ray_origins = None
             self._ray_dirs = None
             self._ray_scores = None
+            if getattr(self, '_raw_ray_delta', False):
+                self._publish_shared_rays(np.zeros((0,3),np.float32), np.zeros((0,3),np.float32),
+                    np.zeros((0,len(sim_fields)),np.float32), sim_fields, msg.header.stamp)
             return
-        arr = np.array([list(p) for p in pts], dtype=np.float32)
+        arr = arr.astype(np.float32, copy=False)
         rdf_orig = arr[:, :3]
         theta = np.deg2rad(arr[:, 3])
         phi = np.deg2rad(arr[:, 4])
@@ -827,7 +837,7 @@ class RavenNavNode(Node):
             stats['snapshots'] += 1
             stats['last_source_rows'] = source_rows
             stats['last_wire_rows'] = n
-        if n == 0:
+        if n == 0 and not getattr(self, '_raw_ray_delta', False):
             return
         K = scores.shape[1]
         out = PointCloud2()
@@ -854,7 +864,34 @@ class RavenNavNode(Node):
         flat[:, 3:6] = dirs.astype(np.float32)
         flat[:, 6:6 + K] = scores.astype(np.float32)
         out.data = flat.tobytes()
+        if getattr(self, '_raw_ray_delta', False):
+            from coordination_bringup.map_snapshot import write_ray_snapshot
+            write_ray_snapshot(self._robot_name, serialize_message(out))
         self._shared_rays_pub.publish(out)
+
+    def _poll_received_raw_rays(self):
+        if self._boot_enu is None:
+            return
+        from coordination_bringup.map_snapshot import received_ray_snapshots
+        for source, data, version in received_ray_snapshots(self._robot_name, self._ray_received_files):
+            # Stream discovery and admission use accepted, range-filtered gossip;
+            # require planner peer liveness too, before consuming or ACKing.
+            if time.monotonic() - self._peer_state.peer_last_seen.get(source, float('-inf')) > self._PEER_TTL_S:
+                continue
+            try:
+                cloud = deserialize_message(data, PointCloud2)
+                parsed = self._peer_state._parse_shared_rays(cloud, self._boot_enu, self._alt_ground)
+                stamp = cloud.header.stamp.sec + cloud.header.stamp.nanosec*1e-9
+                self._peer_state.peer_rays[source] = parsed
+                if stamp > self._peer_state.peer_ray_stamps.get(source, -1):
+                    self._peer_state.peer_ray_stamps[source] = stamp
+                    self._peer_state.peer_ray_received_at[source] = time.monotonic()
+                    self._peer_state.peer_ray_updates[source] = self._peer_state.peer_ray_updates.get(source, 0)+1
+                self._ray_received_files[source] = version
+                revision = cloud.header.stamp.sec*1_000_000_000 + cloud.header.stamp.nanosec
+                self._ray_ack_pub.publish(String(data=json.dumps({'source_robot':source,'revision':revision})))
+            except (ValueError, RuntimeError) as exc:
+                self.get_logger().error(f'raw ray ingestion failed: {exc}', throttle_duration_sec=10)
 
     def _xy_to_cells(self, xys: np.ndarray) -> np.ndarray:
         """(N,2) float XYs -> (N,2) int32 cell indices."""
@@ -3291,6 +3328,7 @@ class RavenNavNode(Node):
             dbg.setdefault('params', {}).update(
                 share_rays=self._share_rays, share_bbs=self._share_bbs,
                 share_raw_rays=self._share_raw_rays,
+                raw_ray_delta=self._raw_ray_delta,
                 ray_share_stats=dict(self._ray_share_stats),
                 own_ray_rows=(len(self._ray_origins) if self._ray_origins is not None else 0),
                 peer_ray_updates=dict(self._peer_state.peer_ray_updates),
