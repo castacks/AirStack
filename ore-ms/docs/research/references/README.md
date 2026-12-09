@@ -1,3 +1,5 @@
+T56 checked the official SmokeRoom release and recovered two original RGB/LWIR samples per camera, native export timestamp lists and calibration. The recovered reference ZIP provides integrated odometry and IMU data. [T56 SmokeRoom recovery](../../../ore-ms-research/physics-sil/fusion-propagation/T56_SMOKEROOM_EPISODE_RECOVERY.md)
+
 T55 screened the published KAIST, LLVIP and Seeing Through Fog observation and annotation interfaces. The inspected records did not establish a registered RGB/LWIR task-reference and exposure join for A01. [T55 qualification](../../../ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md)
 
 T52 verified both ETH dictionaries and the matched CSV checksums, then checked the public HDF5 inventory and bounded file ranges. The inspected material leaves the independent head-specific A/B response unqualified. [T52 calibration check](../../../ore-ms-research/physics-sil/plif-observation-qualification/T52_EVIDENCE_AND_CALIBRATION.md)

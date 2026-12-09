@@ -2771,6 +2771,11 @@
           "date": "2026-11-19",
           "source_note": "docs/research/smokeroom-stateful-recovery-intake-2026-11-19.md",
           "inspection": "Rechecked dataset paper reference construction, supplement Figure 7, current public inventories and IMU-pose convention. Reacquired public reference ZIP, timestamp lists and fixed RGB context; no estimator replay."
+        },
+        {
+          "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/fusion-propagation/T56_SMOKEROOM_EPISODE_RECOVERY.md",
+          "inspection": "Checked the official SmokeRoom release documentation, then recovered and independently audited four original image members, both timestamp lists, calibration and the IMU/odometry reference ZIP. The release does not establish the target labels or per-exposure registration needed here. No full-paper reread or perception execution."
         }
       ],
       "decision_notes": [
@@ -2779,9 +2784,10 @@
         "docs/research/deployment-spatial-support-findings-2026-11-16.md",
         "docs/research/smoke-reference-pose-findings-2026-11-16.md",
         "docs/research/flashlight-qualification-findings-2026-11-16.md",
-        "docs/research/flashlight-transfer-findings-2026-11-16.md"
+        "docs/research/flashlight-transfer-findings-2026-11-16.md",
+        "ore-ms-research/physics-sil/fusion-propagation/T56_SMOKEROOM_EPISODE_RECOVERY.md"
       ],
-      "updated": "2026-11-16"
+      "updated": "2026-12-09"
     },
     {
       "id": "ngclab-multispectral-2021",

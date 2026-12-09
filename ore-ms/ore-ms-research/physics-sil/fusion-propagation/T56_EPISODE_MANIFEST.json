@@ -1,0 +1,174 @@
+{
+  "source": "SubT-MRS SmokeRoom RC7 extracted export",
+  "export_size": 9248440073,
+  "export_archive_sha256_checked": false,
+  "member_count": 22807,
+  "original_timestamp_lists": {
+    "cam_0": {
+      "member": "SmokeRoom_Folder/cam_0/timestamps.txt",
+      "file": "members/SmokeRoom_Folder/cam_0/timestamps.txt",
+      "bytes": 205800,
+      "sha256": "e1f1f07d9e0f7933441a9291cc91ef2a68ff26066c11fb59bf10bbae64313cb5",
+      "crc32": "f023e40e",
+      "local_header_offset": 164,
+      "rows": 10290
+    },
+    "thermal": {
+      "member": "SmokeRoom_Folder/thermal/timestamps.txt",
+      "file": "members/SmokeRoom_Folder/thermal/timestamps.txt",
+      "bytes": 250200,
+      "sha256": "c47cc5da130447208fb11d9898289bbfd133a6d77be68fa168a4bb7abe986256",
+      "crc32": "4ecce823",
+      "local_header_offset": 5055826616,
+      "rows": 12510
+    }
+  },
+  "sampled_opportunities_unlabeled": [
+    {
+      "anchor_offset_ns": 245000000000,
+      "anchor_ns": 1676768019054630249,
+      "images": {
+        "cam_0": {
+          "member": "SmokeRoom_Folder/cam_0/6013.png",
+          "file": "members/SmokeRoom_Folder/cam_0/6013.png",
+          "bytes": 427436,
+          "sha256": "1a5fcc42349b610026e30aa9b6d285c657b19924873e41a0f26049d768270256",
+          "crc32": "9ad7cff2",
+          "local_header_offset": 3398225433,
+          "ordinal": 6013,
+          "timestamp_ns": 1676768019055762539,
+          "offset_from_anchor_ns": 1132290,
+          "width": 640,
+          "height": 480,
+          "bit_depth": 8,
+          "color_type": 2
+        },
+        "thermal": {
+          "member": "SmokeRoom_Folder/thermal/7313.png",
+          "file": "members/SmokeRoom_Folder/thermal/7313.png",
+          "bytes": 323581,
+          "sha256": "8a81993c818114aeffcebad3137e64619c3c72a993c73a2158f799ac38a4f31b",
+          "crc32": "c4dbc1bb",
+          "local_header_offset": 7533372368,
+          "ordinal": 7313,
+          "timestamp_ns": 1676768019066666668,
+          "offset_from_anchor_ns": 12036419,
+          "width": 640,
+          "height": 512,
+          "bit_depth": 16,
+          "color_type": 0
+        }
+      },
+      "thermal_minus_rgb_ns": 10904129
+    },
+    {
+      "anchor_offset_ns": 245100000000,
+      "anchor_ns": 1676768019154630249,
+      "images": {
+        "cam_0": {
+          "member": "SmokeRoom_Folder/cam_0/6015.png",
+          "file": "members/SmokeRoom_Folder/cam_0/6015.png",
+          "bytes": 427559,
+          "sha256": "06d80d3f26c2e0986945a8ad95c0a0de5858abcd7c0e69a2ef07155e59ac912b",
+          "crc32": "426df16e",
+          "local_header_offset": 3399066014,
+          "ordinal": 6015,
+          "timestamp_ns": 1676768019137238539,
+          "offset_from_anchor_ns": -17391710,
+          "width": 640,
+          "height": 480,
+          "bit_depth": 8,
+          "color_type": 2
+        },
+        "thermal": {
+          "member": "SmokeRoom_Folder/thermal/7316.png",
+          "file": "members/SmokeRoom_Folder/thermal/7316.png",
+          "bytes": 323479,
+          "sha256": "2fb5080c5808b10c1e9059d6d7524f57b67d716b82523a81b57f4fd882ae1969",
+          "crc32": "405737a0",
+          "local_header_offset": 7534329007,
+          "ordinal": 7316,
+          "timestamp_ns": 1676768019166666670,
+          "offset_from_anchor_ns": 12036421,
+          "width": 640,
+          "height": 512,
+          "bit_depth": 16,
+          "color_type": 0
+        }
+      },
+      "thermal_minus_rgb_ns": 29428131
+    }
+  ],
+  "export_range_bytes": 4319086,
+  "episode_id": "SubT-MRS/RC7/SmokeRoom",
+  "export_source": "https://drive.google.com/file/d/140UJgOCa-2itHUZQfwOK1zISD8XRGw51/view",
+  "historically_reported_full_export_sha256": "e931d4e975ab706763568824ebbd30a93343c8a8f20e715a512c68c89382ead4",
+  "fixed_recovery_selection": "First two anchors of the pre-existing 245 s / 10 Hz window, relative to first RGB export stamp. Nearest native sample per stream; ties select earlier ordinal.",
+  "original_metadata": [
+    {
+      "file": "intrinsics.yaml",
+      "source": "https://drive.google.com/file/d/1Q0JiqiIgGZ-7DZKZDNJ68F7rpC2rrLtT/view",
+      "size_bytes": 808,
+      "sha256": "51a268a1d175eb29a28ba055f027f6f18c5e5f86619d3da85a04ffe9cc11f4a9"
+    },
+    {
+      "file": "extrinsics.yaml",
+      "source": "https://drive.google.com/file/d/1HjWlRVQQvgrFGlgRxcczRt92Xy_P-5Ij/view",
+      "size_bytes": 577,
+      "sha256": "63bdd50713231085a99249e09e5483cce2921542d0bdbd4bfc5a17efdde5779f"
+    },
+    {
+      "file": "reference.zip",
+      "source": "https://drive.google.com/file/d/1YFm6F-c5NI84zKNqyCWA-_c-KABSKF4y/view",
+      "size_bytes": 13225074,
+      "sha256": "eef753c1028f69be7496256f464bb3e238349c4dfe1b390ba30192b19e9ff148"
+    }
+  ],
+  "range_receipt_sha256": "b4dd9cd1db0ed35255e4295183cbb9016268a1edb7ca6616559be38791fb7ab0",
+  "independent_audit": {
+    "integrity_pass": true,
+    "source_episode": "SmokeRoom RC7",
+    "export_members": 22807,
+    "payload_members_recovered": 6,
+    "verified_nominal_skews_ns": [
+      10904129,
+      29428131
+    ],
+    "reference_csv_headers": {
+      "SubT_MRS_Smoke_Room/imu/imu_data.csv": "timestamp, q_x, q_y, q_z, q_w, ang_vel_x, ang_vel_y, ang_vel_z, lin_acc_x, lin_acc_y, lin_acc_z",
+      "SubT_MRS_Smoke_Room/integrated_odom/odometry_data.csv": "timestamp, x, y, z, q_x, q_y, q_z, q_w"
+    },
+    "export_member_roster": [
+      {
+        "directory": "SmokeRoom_Folder/cam_0",
+        "suffix": ".png",
+        "count": 10290
+      },
+      {
+        "directory": "SmokeRoom_Folder/cam_0",
+        "suffix": ".txt",
+        "count": 1
+      },
+      {
+        "directory": "SmokeRoom_Folder/imu",
+        "suffix": ".csv",
+        "count": 1
+      },
+      {
+        "directory": "SmokeRoom_Folder/thermal",
+        "suffix": ".png",
+        "count": 12510
+      },
+      {
+        "directory": "SmokeRoom_Folder/thermal",
+        "suffix": ".txt",
+        "count": 1
+      }
+    ],
+    "verified_range_count": 20,
+    "directly_verified_exposure_relationship": false,
+    "qualified_m10_opportunities": 0
+  },
+  "qualified_integration_opportunities": 0,
+  "a01_t54_execution": "Not executed; qualification gates unmet."
+}
