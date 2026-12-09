@@ -49,8 +49,8 @@ ros2 service call /robot_1/raven/clear_prompt std_srvs/srv/Trigger
 Notes:
 
 
-- The RAVEN benchmark uses the packaged Project AirSim environments.
-  [RAVEN benchmark setup](https://github.com/castacks/RAVEN#setup)
+- See the [public AirStack environments](../../docs/simulation/scenes.md)
+  for more simulation scenes.
 - Single robot (`robot_1`, DDS domain 1) by default: the sidecar's
   `RAVEN_ROBOT_NAME` / `RAVEN_ROS_DOMAIN_ID` select another; RAVEN's
   visualization topics are global (`/filtered_voxel_bbox`, `/mode_text`, ...).

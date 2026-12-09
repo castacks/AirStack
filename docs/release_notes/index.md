@@ -20,9 +20,8 @@ its own notes. -->
 ## 0.21.0 (Unreleased)
 
 - **AirLab scene catalog.** Pittsburgh Fire Academy is the public AirLab
-  stage for Isaac Sim. The [scene guide](../simulation/scenes.md) lists the
-  packaged RAVEN and warehouse environments and explains how to launch them
-  in Project AirSim.
+  stage for Isaac Sim. The [scene guide](../simulation/scenes.md) lists
+  AirStack's public Project AirSim packages and explains how to launch them.
 
 - **Project AirSim simulator backend (`airstack up --sim projectairsim`).**
   [Project AirSim](https://github.com/iamaisim/ProjectAirSim), the

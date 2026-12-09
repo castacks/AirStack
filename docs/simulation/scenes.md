@@ -181,8 +181,8 @@ environment's launcher) always wins over `--scene`.
 
 ### Project AirSim — AirLab Nucleus environments
 
-AirLab hosts packaged Linux UE5 environments for Project AirSim, including
-the ten RAVEN benchmark maps and the warehouse variants. Browse the
+AirStack's public Project AirSim scenes are packaged Linux UE5 environments
+hosted on AirLab Nucleus. Browse the
 [AirLab Nucleus Navigator](https://airlab-nucleus.andrew.cmu.edu/omni/web3/)
 using username `guest` and password `guest`.
 
@@ -226,8 +226,6 @@ PROJECT_AIRSIM_BINARY_PATH=/project-airsim-env/ConstructionSite/AirStackScenes.s
 For other packages, read `spawn_xyz_m` from `raven-scene.json` and use
 `x,-y,-z` as the package's
 [Project AirSim spawn origin](project-airsim/index.md#spawn-origins).
-For the annotated benchmark and its installer, follow the
-[RAVEN setup guide](https://github.com/castacks/RAVEN#setup).
 
 ## Using a Stage Directly in a Launch Script
 
