@@ -3506,6 +3506,11 @@
       "reading_history": [
         {
           "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/d6-replication-gate/README.md",
+          "inspection": "Checked Appendix C and the unchanged official inventory against the retained D6 section headers and native grid metadata. No independent D6 history or new scalar score."
+        },
+        {
+          "date": "2026-12-09",
           "source_note": "ore-ms-research/physics-sil/model-discrepancy/README.md",
           "inspection": "Rechecked the published PALM methods and reconciled D6 versus D12 support and run lineage from the retained audits. The one-history crosswind results do not estimate a longitudinal or optical correction."
         },

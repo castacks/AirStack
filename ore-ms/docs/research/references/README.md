@@ -1,3 +1,5 @@
+T60 rechecked the known PALM manifest and Appendix C against retained native metadata. The five D6 sections establish one source-case history. [T60 replication gate](../../../ore-ms-research/physics-sil/d6-replication-gate/README.md)
+
 T59 reviewed the PALM, TIDE and ETH PLIF support and observation operators alongside the frozen M05–M08 laws. It verified analytic implications and reconciled retained results without a new empirical score. [T59 discrepancy analysis](../../../ore-ms-research/physics-sil/model-discrepancy/README.md)
 
 T58 checked the Isaac Sim 5.1 camera annotation and Replicator writer interfaces, then executed and audited two real USD render conditions. [T58 scene verification](../../../ore-ms-research/physics-sil/target-scene-validation/README.md)

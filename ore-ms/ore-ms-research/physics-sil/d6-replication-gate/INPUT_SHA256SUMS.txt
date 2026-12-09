@@ -1,0 +1,6 @@
+50e488fc11874a1968707bfa5a6891548cb0bad98497410b15a656da08aed657  audit.py
+1c59d40c659e56e03a3bd2ee6493b864114c71101613387aac1704456dd3986c  independent-audit.json
+c568dfa08cb854c755d70f72e9b6e64fe8518d45323685d3b1a653e0074a474c  ../palm-replication-qualification/evidence.json
+2e02e0ca60a6622d2680c2cf7d2e3ba09fda62a4eb9ebdfef839c360b621f6ee  ../passive-scalar-qualification/evidence.json
+6943ed068051023fe121c0592c1d52473e2952cdcfab11c96d6c7f4c16b14a0f  ../les-stochastic-discrepancy/receipts.json
+501a70a664765cb4ea636475b93bfd2434eb84cba6def881cb4ff2944f9e4c92  ../les-stochastic-discrepancy/results.json

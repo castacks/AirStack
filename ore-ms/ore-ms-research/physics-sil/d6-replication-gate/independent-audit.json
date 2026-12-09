@@ -1,0 +1,120 @@
+{
+  "D6": {
+    "continuous_source_case_history": true,
+    "independent_replicate_ledger_identified": false,
+    "instantaneous_members": 375,
+    "joins_s": [
+      0.0007699999999886131,
+      0.0007620000000088112,
+      0.0007640000000037617,
+      0.0007449999999948886
+    ],
+    "profile_or_average_members": 10,
+    "sampled_native_step_range_s": [
+      0.0007160000000112632,
+      0.0011829999999974916
+    ],
+    "sections": [
+      {
+        "first_s": 123.0006825000107,
+        "instantaneous_files": 75,
+        "last_s": 153.00017649999216,
+        "section": 4
+      },
+      {
+        "first_s": 153.00094649999215,
+        "instantaneous_files": 75,
+        "last_s": 183.00018049999773,
+        "section": 5
+      },
+      {
+        "first_s": 183.00094249999773,
+        "instantaneous_files": 75,
+        "last_s": 213.0000994999612,
+        "section": 6
+      },
+      {
+        "first_s": 213.0008634999612,
+        "instantaneous_files": 75,
+        "last_s": 242.99997749992343,
+        "section": 7
+      },
+      {
+        "first_s": 243.00072249992343,
+        "instantaneous_files": 75,
+        "last_s": 272.999833499943,
+        "section": 8
+      }
+    ]
+  },
+  "T29": {
+    "first_last_parent_indices": [
+      4001,
+      12000
+    ],
+    "first_last_selected_time_s": [
+      186.2006754999835,
+      192.5974695000092
+    ],
+    "historical_97_5_percent_intervals": [
+      [
+        -1.016386533744405,
+        -0.829398028008779
+      ],
+      [
+        -1.0375705180037493,
+        -0.8282891948749891
+      ]
+    ],
+    "near_far_r": [
+      0.02576832066582409,
+      0.9627915838828511
+    ],
+    "near_minus_far": -0.937023263217027,
+    "pairs_each_station": 512,
+    "uncertainty_scope": "stored within-history intervals; not recomputed"
+  },
+  "archive_members": 2567,
+  "geometry": {
+    "field": "s_yz",
+    "flanks_y_indices": [
+      253,
+      257
+    ],
+    "flanks_y_m": [
+      0.39609375,
+      0.40234375
+    ],
+    "header_units": "kg/m3",
+    "near_far_x_m": [
+      0.322265625,
+      3.1980468749999997
+    ],
+    "separation_m": 0.006249999999999978,
+    "z_m": 0.15234374999999972
+  },
+  "groups": {
+    "AMT_radiation": 3,
+    "higres_fnl_12mm": 466,
+    "higres_fnl_12mm_ground": 385,
+    "higres_fnl_12mm_middle": 385,
+    "higres_fnl_6mm": 385,
+    "higres_fnl_6mm_ground": 237,
+    "higres_fnl_6mm_ground_Xie": 231,
+    "higres_fnl_6mm_middle": 385,
+    "intres_fnl_12mm": 65,
+    "lowres_fnl_12mm": 22,
+    "minres_fnl_12mm": 3
+  },
+  "metadata_sha256": {
+    "groups.csv": "1d05e94fcc3865111fd0f21368fbf16bd7892726cb1584fa83def21a9dd5f136",
+    "metadata.json": "bcb86ee02c114c190e96ddf4c8a6d26e7a718408d779c61507a72a2206dc39ea",
+    "toc.csv": "fde1c64816ff462782593d967978b6d735c82eabf1b04441185b6092dcf9c4c8"
+  },
+  "replication": {
+    "disposition": "REPLICATION BLOCKED \u2014 INDEPENDENT HISTORY UNAVAILABLE",
+    "eligible": 0,
+    "new_scores": 0,
+    "scalar_payloads_opened": 0
+  }
+}
