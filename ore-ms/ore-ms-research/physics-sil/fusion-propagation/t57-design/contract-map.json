@@ -1,0 +1,116 @@
+{
+  "schema": "m11-sil-t57.design.v1",
+  "status": "DESIGN READY — ACQUISITION PENDING",
+  "representations": {
+    "id": "Opaque ASCII T08 token (1 to 128 characters from [A-Za-z0-9_.-]). Generated independently of assignment or truth.",
+    "numeric_id": "Zero-based decimal string indexing the sealed M10 input roster. Also used as the T08 candidate_id for that opportunity. External episode and reset retain independent IDs.",
+    "sha256": "Lower-case hex of 32 digest bytes. Byte digest except when the frozen T08 canonical JSON or T54 candidate identity encoding is specified.",
+    "ns": "Integer 0 through 2^63-1 on a witnessed epoch after any calibrated clock mapping. Each mapped event carries an expanded uncertainty bound and native record digest.",
+    "native_event": "clock_id, native_counter, event_ns, expanded_uncertainty_ns, witness_sha256. Native counter is an opaque integer read from the recorder.",
+    "band": "RGB or LWIR, mapped to T08 550 or 11000 nm.",
+    "xy_px": "Two finite real coordinates on the zero-based 33 by 25 M10 grid. Pixel centers use +x right, +y down.",
+    "xyz_m": "Three finite real coordinates in the declared metric surveyed world frame.",
+    "null": "Explicitly unavailable. Record status and reason. Never make a substitute observation or receipt."
+  },
+  "capture_records": {
+    "rig": {
+      "rig_id": "id", "world_frame": "id", "sensor_serial_modes_sha256": "sha256", "calibrations_sha256": "sha256",
+      "mount_and_path_survey_sha256": "sha256", "registration_and_code_transfer_sha256": "sha256",
+      "independent_reference_setup_sha256": "sha256"
+    },
+    "epoch": {
+      "clock_id": "id", "rig_id": "id", "counter_source_sha256": "sha256", "tick_ns": "positive integer",
+      "clock_map_sha256": "sha256", "pre_post_uncertainty_sha256": "sha256"
+    },
+    "roster_slot": {
+      "episode_id": "id", "slot_id": "id", "reset_id": "id", "id": "numeric_id or null", "clock_id": "id",
+      "reset_readback_sha256": "sha256 or null",
+      "disposition": "recorded, technical_missing or reference_unqualified", "reason": "text or null"
+    },
+    "exposure_witness": {
+      "id": "id", "reset_id": "id", "band": "band", "optical_frame": "id", "purpose": "issue or target",
+      "start": "native_event", "end": "native_event", "delivered": "native_event",
+      "payload_sha256": "sha256", "detector_mode_sha256": "sha256", "calibration_sha256": "sha256"
+    },
+    "path_witness": {
+      "path_id": "id", "band": "band", "world_frame": "id", "origin_m": "xyz_m", "end_m": "xyz_m",
+      "transform_sha256": "sha256", "survey_sha256": "sha256", "physical_tube_bound_sha256": "sha256",
+      "nominal_path_sha256": "sha256", "registered": "native_event"
+    },
+    "issue_product": {
+      "issue_id": "id", "reset_id": "id", "cutoff": "native_event",
+      "issue_exposure_ids": "two id values ordered RGB, LWIR",
+      "known_nuisance_and_code_derivation_sha256": "sha256", "issue_feature_bytes_sha256": "sha256",
+      "source_forecast_row_sha256": "sha256 or null", "producer_and_config_sha256": "sha256",
+      "spectral_receipts_sha256": "per-band sha256 or null"
+    },
+    "forecast_delivery": {
+      "issue_id": "id", "band": "band", "path_id": "id", "emitted": "native_event", "received": "native_event",
+      "forecast_bytes_sha256": "sha256"
+    },
+    "candidate_join": {
+      "id": "numeric_id", "episode_id": "id", "reset_id": "id", "band": "band", "exposure_id": "id",
+      "path_id": "id", "m10_frame_and_input_seal_sha256": "sha256",
+      "frontend_row_sha256": "sha256", "candidate_xy_px": "xy_px or null",
+      "path_association_evidence_sha256": "sha256 or null", "bound": "native_event or null",
+      "decision": "native_event"
+    },
+    "decision_seal": {
+      "id": "numeric_id", "input_seal_sha256": "sha256", "baseline_csv_sha256": "sha256",
+      "policy_sha256": "sha256 or null", "t08_admission_sha256": "per-band sha256 or null",
+      "t54_binding_sha256": "per-band sha256 or null", "c0_csv_sha256": "sha256",
+      "c1_csv_sha256": "sha256 or null", "audit_sha256": "sha256", "sealed": "native_event"
+    },
+    "scorer_only_reference": {
+      "id": "numeric_id or null", "slot_id": "id", "episode_id": "id", "reset_id": "id", "reference_start": "native_event", "reference_end": "native_event",
+      "reference_instrument_and_transform_sha256": "sha256", "independent_evidence_sha256": "sha256",
+      "class": "feasible_target, explicit_absent or reference_unqualified",
+      "centroid_xy_px": "xy_px only for feasible_target, otherwise null",
+      "centroid_expanded_uncertainty_px": "nonnegative finite Euclidean radius or null",
+      "condition": "clear or attenuated", "reason": "text or null"
+    }
+  },
+  "interfaces": {
+    "m08": {
+      "issue_csv": ["case", "realization", "split", "R_code", "G_code", "B_code", "lwir_code"],
+      "forecast_csv": ["case", "realization", "split", "method", "horizon_s", "status", "flags", "ess", "burden_samples"],
+      "horizon_s": 2, "length_m": 10, "samples": 128, "min_ess": 24, "bank_size": 2048
+    },
+    "t08": {
+      "schema": "m11-sil-t08.v1",
+      "policy": "clock_id world_frame sensor_frames path_digests model_sha256 config_sha256 max_issue_age_ns max_observation_age_ns max_issue_input_age_ns",
+      "sensor_frames": "RGB LWIR",
+      "path_digests": "RGB LWIR",
+      "decision": "clock_id decision_ns candidate_id observation path association issue arrival",
+      "observation": "id realization_id clock_id modality frame_id start_ns end_ns available_ns payload_sha256",
+      "arrival": "received_ns forecast_sha256",
+      "path": "id modality world_frame transform_sha256 origin_m end_m",
+      "association": "candidate_id observation_sha256 path_sha256 registered_ns bound_ns evidence_sha256",
+      "issue": "id time_ns inputs",
+      "issue_input": "observation path_sha256 bound_ns association_sha256",
+      "forecast": "clock_id realization_id modality path_sha256 issue_id issue_ns emitted_ns horizon_ns target_ns model_sha256 config_sha256 input_sha256 method source_row_sha256 source_flags status distribution ess",
+      "distribution": "quantity unit band_nm representation scope samples",
+      "admission": "status reason context forecast_sha256",
+      "horizon_ns": 2000000000,
+      "bands_nm": {"RGB": 550, "LWIR": 11000},
+      "scope": "conditional_state_process_fixed_parameters"
+    },
+    "m10": {
+      "frames_csv": ["id", "split", "rgb_ms", "lwir_ms", "registration_valid", "range_m", "material_qualified"],
+      "candidates_csv": ["id", "arm", "available_rgb", "available_lwir", "x", "y", "support", "score", "reason"],
+      "decision_csv": ["id", "arm", "status", "x", "y", "p_correct", "reason"],
+      "codes_npy": {"shape": ["N", 25, 33, 4], "dtype": "uint16", "bands": ["R", "G", "B", "LWIR"]},
+      "masks_npy": {"shape": ["N", 25, 33, 4], "dtype": "uint8", "values": {"0": "unavailable", "1": "valid", "2": "rail"}},
+      "decision_ms": 2000,
+      "max_age_ms": 20
+    },
+    "t54": {
+      "schema": "m11-sil-t54.binding.v1",
+      "binding": "schema baseline_sha256 policy_sha256 candidate_identity_sha256",
+      "candidate_identity": ["candidate_id", "clock_id", "decision_ns", "observation", "path", "association"],
+      "default_enabled": false,
+      "test_only_rule": "t54-test-only-half-below-half",
+      "production_task_rule_qualified": false
+    }
+  }
+}
