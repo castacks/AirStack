@@ -1,0 +1,2 @@
+id,arm,status,x,y,p_correct,reason
+102,A01,issue,19.0,12.0,0.9340827797649464,adaptive
