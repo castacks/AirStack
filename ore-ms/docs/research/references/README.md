@@ -1,3 +1,5 @@
+T55 screened the published KAIST, LLVIP and Seeing Through Fog observation and annotation interfaces. The inspected records did not establish a registered RGB/LWIR task-reference and exposure join for A01. [T55 qualification](../../../ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md)
+
 T52 verified both ETH dictionaries and the matched CSV checksums, then checked the public HDF5 inventory and bounded file ranges. The inspected material leaves the independent head-specific A/B response unqualified. [T52 calibration check](../../../ore-ms-research/physics-sil/plif-observation-qualification/T52_EVIDENCE_AND_CALIBRATION.md)
 
 T51 reviewed the original acetone PLIF descriptor and the corrected v2 data dictionary, and independently checked the two matched native frame rosters. A same-frame ROI order test remains gated on relative A/B response by laser head. [T51 qualification](../../../ore-ms-research/physics-sil/plif-observation-qualification/T51_PLIF_OBSERVATION_QUALIFICATION.md) · [ETH PLIF dataset](https://doi.org/10.3929/ethz-c-000782611)

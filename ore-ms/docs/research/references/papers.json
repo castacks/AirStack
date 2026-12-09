@@ -1,7 +1,64 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-09",
   "scope": "Living working references. Citation presence is not evidence of reading or reproduction. Unresolved historical links remain in citation-index.json; promote to reviewed entries only after checking metadata and relevance.",
   "papers": [
+    {
+      "id": "hwang-kaist-multispectral",
+      "title": "Multispectral Pedestrian Detection: Benchmark Dataset and Baseline",
+      "venue_or_version": "CVPR 2015",
+      "url": "https://soonminhwang.github.io/rgbt-ped-detection/misc/CVPR15_Pedestrian_Benchmark_ext.pdf",
+      "data": "https://soonminhwang.github.io/rgbt-ped-detection/",
+      "inspection": "Checked the official collection and annotation description. Nominal cadence and manual boxes do not establish the required exposure or target reference binding. No raw files acquired.",
+      "reading_history": [
+        {
+          "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md",
+          "inspection": "Checked the official collection and annotation description. Nominal cadence and manual boxes do not establish the required exposure or target reference binding. No raw files acquired."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md"
+      ],
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "jia-llvip",
+      "title": "LLVIP: A Visible-Infrared Paired Dataset for Low-Light Vision",
+      "venue_or_version": "ICCV Workshops 2021",
+      "url": "https://openaccess.thecvf.com/content/ICCV2021W/RLQ/papers/Jia_LLVIP_A_Visible-Infrared_Paired_Dataset_for_Low-Light_Vision_ICCVW_2021_paper.pdf",
+      "data": "https://bupt-ai-cz.github.io/LLVIP/",
+      "inspection": "Checked released alignment, sensor band, pedestrian selection and annotation methods. Exact exposure and target-absence qualification were not established. No raw files acquired.",
+      "reading_history": [
+        {
+          "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md",
+          "inspection": "Checked released alignment, sensor band, pedestrian selection and annotation methods. Exact exposure and target-absence qualification were not established. No raw files acquired."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md"
+      ],
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bijelic-seeing-through-fog",
+      "title": "Seeing Through Fog Without Seeing Fog: Deep Multimodal Sensor Fusion in Unseen Adverse Weather",
+      "venue_or_version": "CVPR 2020",
+      "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Bijelic_Seeing_Through_Fog_Without_Seeing_Fog_Deep_Multimodal_Sensor_Fusion_CVPR_2020_paper.pdf",
+      "data": "https://www.cs.princeton.edu/~fheide/AdverseWeatherFusion/",
+      "inspection": "Checked the synchronization and annotations in the paper/supplement and the published devkit roster. The controlled 2D labels are RGB and gated NIR. No qualified RGB/FIR task reference or witnessed forecast link established. No raw files acquired.",
+      "reading_history": [
+        {
+          "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md",
+          "inspection": "Checked the synchronization and annotations in the paper/supplement and the published devkit roster. The controlled 2D labels are RGB and gated NIR. No qualified RGB/FIR task reference or witnessed forecast link established. No raw files acquired."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md"
+      ],
+      "updated": "2026-12-09"
+    },
     {
       "id": "pnec",
       "title": "The Probabilistic Normal Epipolar Constraint for Frame-To-Frame Rotation Optimization under Uncertain Feature Positions",
