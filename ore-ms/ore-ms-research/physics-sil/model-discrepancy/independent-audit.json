@@ -1,0 +1,15 @@
+{
+  "analytic_max_absolute_error": {
+    "kernel_or_transition": 1.942890293094024e-16,
+    "moments": 1.0722395193951684e-12,
+    "tails": 6.4925842480079154e-12
+  },
+  "historical_dispositions_recomputed": [
+    "T29",
+    "T34",
+    "T50"
+  ],
+  "new_scientific_scores": 0,
+  "status": "verified",
+  "t32_plus6_delta_checked": true
+}

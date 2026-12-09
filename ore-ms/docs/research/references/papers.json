@@ -3505,6 +3505,11 @@
       "local_status": "T29 measured a scoped structural discrepancy in D6. T31 found no qualifying independent replication pair in the published archive. T33 qualified D12 sample access for a separate proposed width-conditioned covariance benchmark. T47 requires six new matched D12 histories for a fixed-point rank-tail symmetry test. T48 verified approximately 90 s of consecutive D12 instantaneous output and found no eligible independent histories.",
       "reading_history": [
         {
+          "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/model-discrepancy/README.md",
+          "inspection": "Rechecked the published PALM methods and reconciled D6 versus D12 support and run lineage from the retained audits. The one-history crosswind results do not estimate a longitudinal or optical correction."
+        },
+        {
           "date": "2026-12-03",
           "source_note": "ore-ms-research/physics-sil/passive-scalar-qualification/README.md",
           "inspection": "Read methods §2, reported downwind spectral trends and Appendix C. Qualified original PALM NetCDF ranges and a full ancillary profile. No PALM code or simulation execution."
@@ -3622,6 +3627,11 @@
       "local_status": "T49 qualified the first retained snapshot of each released scalar seed for a same-time Gaussian dependence comparison.",
       "reading_history": [
         {
+          "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/model-discrepancy/README.md",
+          "inspection": "Rechecked the TIDE release and reconciled the existing eight-seed T50 outer envelope and dependence failures without reopening DNS scalar cubes or rerunning scoring."
+        },
+        {
           "date": "2026-12-08",
           "source_note": "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
           "inspection": "Read the released datasheet and pinned Zarr metadata, decoded all native seed/time entries and eight original scalar chunks. Inspected the MD5-verified solver config and seed wiring as text. No solver execution."
@@ -3641,6 +3651,11 @@
       "inspection": "Read PLIF acquisition and normalization methods, verified both publisher dictionaries, and inspected two complete v2 matched-run CSVs. Full PLIF images and code were not inspected.",
       "local_status": "T49 acquired two true 20 Hz native-flagged PLIF traces with complete observations. Finite ROI and source normalization remain operator considerations.",
       "reading_history": [
+        {
+          "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/model-discrepancy/README.md",
+          "inspection": "Rechecked the published PLIF correction, filtering and ROI operator. Verified local CSV and dictionary checksums without accessing tracer values for a scientific endpoint."
+        },
         {
           "date": "2026-12-08",
           "source_note": "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",

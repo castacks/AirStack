@@ -1,3 +1,5 @@
+T59 reviewed the PALM, TIDE and ETH PLIF support and observation operators alongside the frozen M05–M08 laws. It verified analytic implications and reconciled retained results without a new empirical score. [T59 discrepancy analysis](../../../ore-ms-research/physics-sil/model-discrepancy/README.md)
+
 T58 checked the Isaac Sim 5.1 camera annotation and Replicator writer interfaces, then executed and audited two real USD render conditions. [T58 scene verification](../../../ore-ms-research/physics-sil/target-scene-validation/README.md)
 
 T56 checked the official SmokeRoom release and recovered two original RGB/LWIR samples per camera, native export timestamp lists and calibration. The recovered reference ZIP provides integrated odometry and IMU data. [T56 SmokeRoom recovery](../../../ore-ms-research/physics-sil/fusion-propagation/T56_SMOKEROOM_EPISODE_RECOVERY.md)
