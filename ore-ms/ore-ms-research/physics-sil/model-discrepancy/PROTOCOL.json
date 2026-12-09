@@ -1,0 +1,31 @@
+{
+  "study": "M11-SIL-T59 model discrepancy",
+  "predecessor": "2135532db",
+  "scope": "Exploratory mathematical diagnostics and exposed-evidence reconciliation. No new empirical endpoint, no model fitting, no forecast or simulator campaign.",
+  "spatial_offsets_m": [0, 0.00625, 10, 16, 24, 32, 64],
+  "lag_s": [0.025, 0.05, 2, 6, 18, 48],
+  "tail_probabilities": [0.05, 0.1],
+  "fixed_initial_point_latent": 1.0,
+  "fixed_initial_coefficient_pattern": "only the constant basis coefficient nonzero, normalized to give latent +1 everywhere",
+  "point_burden_exceedance_threshold": 0.8,
+  "horizons_s": [2, 6, 18, 48],
+  "tau_modes": ["tau_s", "slow_tau_s"],
+  "calculations": {
+    "kernel": "Evaluate the normalized frozen longitudinal stationary kernel and the material-following and fixed-world correlations. Metre probes illustrate the model only. Do not fit or convert PALM transverse distances into a longitudinal kernel.",
+    "rank_persistence": "Use normalized stationary bivariate Gaussian point marginals and conditional Gaussian quadrature of lower and upper tail probabilities. Keep the mean of the conditional probabilities and upper minus lower. No inference about path-average tail ranks.",
+    "forecast": "Exact latent conditional mean and variance for each horizon and tau; project the same constant initial field through the logistic point map and the 16 midpoint 10 m path. Integrate conditional path mean and variance by summing midpoint-pair moments. Also evaluate exact point probability above 0.8. Diagnostic excludes M07 issue uncertainty and the M08 empirical bank. No path exceedance score.",
+    "retained": "Reconcile reported T29/T34 near-minus-far and T34 paired score deltas, T50 outer interval and residual flags, M11 variance components and T32 matched/misspecified horizons. Preserve all reported intervals and independence units. No resampling, threshold substitution, new empirical score, or pooling across domains.",
+    "original_data": "Stream hash the four locally available T49 ETH artifacts against the committed acquisition manifest. Do not parse tracer observations or attempt to repair the T51/T52 operator gate."
+  },
+  "numerical_checks": {
+    "tail_primary_simpson_panels": 8192,
+    "tail_primary_bound": 10.0,
+    "tail_audit_plackett_panels": 4096,
+    "moment_primary_gauss_hermite_nodes": 32,
+    "moment_audit_simpson_panels": 96,
+    "moment_audit_normal_bound": 8.0,
+    "absolute_model_reconciliation_tolerance": 1e-10,
+    "absolute_quadrature_audit_tolerance": 2e-7
+  },
+  "stop": "One fixed grid and one local replay. Report missing raw evidence, numerical failures and scopes. Do not download or rerun T50, T47 or any frozen benchmark."
+}
