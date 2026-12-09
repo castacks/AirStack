@@ -3,6 +3,24 @@
   "scope": "Living working references. Citation presence is not evidence of reading or reproduction. Unresolved historical links remain in citation-index.json; promote to reviewed entries only after checking metadata and relevance.",
   "papers": [
     {
+      "id": "isaac-sim-5-1-native-camera",
+      "title": "Isaac Sim Camera Simulation and Replicator Writers",
+      "venue_or_version": "NVIDIA Isaac Sim 5.1.0 API documentation",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/py/source/extensions/isaacsim.sensors.camera/docs/index.html",
+      "inspection": "Read depth-to-image-plane and instance-ID annotation semantics and checked the writers documentation. T58 exercised native RGB, depth and instance-ID capture and did not qualify an LWIR renderer.",
+      "reading_history": [
+        {
+          "date": "2026-12-09",
+          "source_note": "ore-ms-research/physics-sil/target-scene-validation/README.md",
+          "inspection": "Checked version-specific annotation and writer contracts against native evidence."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/target-scene-validation/README.md"
+      ],
+      "updated": "2026-12-09"
+    },
+    {
       "id": "hwang-kaist-multispectral",
       "title": "Multispectral Pedestrian Detection: Benchmark Dataset and Baseline",
       "venue_or_version": "CVPR 2015",

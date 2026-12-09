@@ -1,3 +1,5 @@
+T58 checked the Isaac Sim 5.1 camera annotation and Replicator writer interfaces, then executed and audited two real USD render conditions. [T58 scene verification](../../../ore-ms-research/physics-sil/target-scene-validation/README.md)
+
 T56 checked the official SmokeRoom release and recovered two original RGB/LWIR samples per camera, native export timestamp lists and calibration. The recovered reference ZIP provides integrated odometry and IMU data. [T56 SmokeRoom recovery](../../../ore-ms-research/physics-sil/fusion-propagation/T56_SMOKEROOM_EPISODE_RECOVERY.md)
 
 T55 screened the published KAIST, LLVIP and Seeing Through Fog observation and annotation interfaces. The inspected records did not establish a registered RGB/LWIR task-reference and exposure join for A01. [T55 qualification](../../../ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md)

@@ -1,0 +1,51 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+def Xform "World"
+{
+    def Camera "ReceiptCamera" (
+        prepend references = @../fresh-geometry/stage.usda@</World/ReceiptCamera>
+    )
+    {
+        float2 clippingRange = (0.1, 25)
+    }
+    def Scope "Looks"
+    {
+        def Material "Target"
+        {
+            token outputs:surface.connect = </World/Looks/Target/Emission.outputs:surface>
+            def Shader "Emission"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0, 0, 0)
+                color3f inputs:emissiveColor = (0.85, 0.15, 0.05)
+                token outputs:surface
+            }
+        }
+        def Material "Screen"
+        {
+            token outputs:surface.connect = </World/Looks/Screen/Emission.outputs:surface>
+            def Shader "Emission"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0, 0, 0)
+                color3f inputs:emissiveColor = (0.12, 0.12, 0.12)
+                token outputs:surface
+            }
+        }
+    }
+    def Mesh "Screen" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform bool doubleSided = false
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-20, 20, -20), (20, 20, -20), (20, 20, 20), (-20, 20, 20)]
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </World/Looks/Screen>
+    }
+}

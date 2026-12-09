@@ -1,0 +1,35 @@
+{
+  "comparison": {
+    "absent": {
+      "distance_to_image_plane": {
+        "byte_identical": 5,
+        "frames_compared": 5
+      },
+      "instance_id_segmentation": {
+        "byte_identical": 5,
+        "frames_compared": 5
+      },
+      "rgb": {
+        "byte_identical": 5,
+        "frames_compared": 5
+      }
+    },
+    "present": {
+      "distance_to_image_plane": {
+        "byte_identical": 5,
+        "frames_compared": 5
+      },
+      "instance_id_segmentation": {
+        "byte_identical": 5,
+        "frames_compared": 5
+      },
+      "rgb": {
+        "byte_identical": 3,
+        "frames_compared": 5
+      }
+    }
+  },
+  "first_capture": "/root/ore-ms-artifacts/t58.1ddwGv",
+  "fresh_execution": "/root/ore-ms-artifacts/t58.ueuWE3",
+  "initial_pre_kit_import_log_sha256": "d90e6f55a2c6b9a243bad2ff7d9c2fe651c09619afbc80c0e89adf7bef4860ae"
+}

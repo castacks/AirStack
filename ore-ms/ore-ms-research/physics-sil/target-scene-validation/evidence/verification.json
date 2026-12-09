@@ -1,0 +1,137 @@
+{
+  "conditions": {
+    "absent": {
+      "center_rgb": [
+        112,
+        112,
+        112
+      ],
+      "condition": "absent",
+      "depth_max_error_m": 1.9073486399179274e-06,
+      "distinct_array_hash_counts": {
+        "distance_to_image_plane": 1,
+        "instance_id_segmentation": 1,
+        "rgb": 1
+      },
+      "frames_verified": 5,
+      "instance_geometry_agreement_per_frame": 825,
+      "isaac_version": "5.1.0-rc.19+release.26219.9c81211b.gl",
+      "native_product_handle": 204033,
+      "reference_times": [
+        [
+          84,
+          30
+        ],
+        [
+          87,
+          30
+        ],
+        [
+          89,
+          30
+        ],
+        [
+          91,
+          30
+        ],
+        [
+          93,
+          30
+        ]
+      ],
+      "target_center_world_m": null,
+      "target_centroid_xy": null,
+      "target_pixels": 0,
+      "target_present": false,
+      "usd_version": [
+        0,
+        24,
+        5
+      ]
+    },
+    "present": {
+      "center_rgb": [
+        227,
+        129,
+        59
+      ],
+      "condition": "present",
+      "depth_max_error_m": 1.9073486399179274e-06,
+      "distinct_array_hash_counts": {
+        "distance_to_image_plane": 1,
+        "instance_id_segmentation": 1,
+        "rgb": 3
+      },
+      "frames_verified": 5,
+      "instance_geometry_agreement_per_frame": 825,
+      "isaac_version": "5.1.0-rc.19+release.26219.9c81211b.gl",
+      "native_product_handle": 204289,
+      "reference_times": [
+        [
+          62,
+          30
+        ],
+        [
+          64,
+          30
+        ],
+        [
+          67,
+          30
+        ],
+        [
+          70,
+          30
+        ],
+        [
+          72,
+          30
+        ]
+      ],
+      "target_center_world_m": [
+        0.0,
+        15.0,
+        1.0
+      ],
+      "target_centroid_xy": [
+        16.0,
+        12.0
+      ],
+      "target_pixels": 25,
+      "target_present": true,
+      "usd_version": [
+        0,
+        24,
+        5
+      ]
+    }
+  },
+  "m10": {
+    "a01_executed": false,
+    "native_outputs": {
+      "absent": [
+        "distance_to_image_plane",
+        "instance_id_segmentation",
+        "rgb"
+      ],
+      "present": [
+        "distance_to_image_plane",
+        "instance_id_segmentation",
+        "rgb"
+      ]
+    },
+    "reasons": [
+      "lwir_unqualified",
+      "rgb_lwir_registration_unqualified",
+      "frozen_detector_transfer_unqualified"
+    ],
+    "status": "REFUSED",
+    "t54_executed": false
+  },
+  "provenance_negative_controls": {
+    "cross_scene_product": "writer product mismatch",
+    "stale_packet": "non-increasing native reference",
+    "wrong_render_bracket": "missing or duplicate matched native render completion"
+  },
+  "result": "SCENE VALIDATION PASS \u2014 SENSOR GAP"
+}

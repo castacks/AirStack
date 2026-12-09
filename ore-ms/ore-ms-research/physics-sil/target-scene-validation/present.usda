@@ -1,0 +1,17 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@common.usda@]
+)
+over "World"
+{
+    def Mesh "ReceiptTarget" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        prepend references = @../fresh-geometry/stage.usda@</World/ReceiptTarget>
+    )
+    {
+        rel material:binding = </World/Looks/Target>
+    }
+}
