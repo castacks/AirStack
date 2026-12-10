@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "publisher_cuda_passed": 23,
+  "verified_gpu_steps": 24,
+  "independent_restart_replay_exact": true,
+  "native_cpu_gpu_relative_K_eps_t": {
+    "K": 4.174911115995686e-06,
+    "eps": 1.394310256595566e-06,
+    "t": 0.0
+  },
+  "native_cpu_gpu_absolute_injection_difference": 0.0011050374914321705,
+  "cuda_s_p10_p50_p90_p95_max": [
+    0.3248130157470703,
+    0.3267388916015625,
+    0.3318011444091797,
+    0.3319032363891602,
+    0.33196484375
+  ],
+  "sampled_device_utilization_percent_min_median_max": [
+    12,
+    23.0,
+    100
+  ],
+  "device_utilization_samples": 92,
+  "scalar_output_mean_square": 0.0019827921150854396,
+  "verified_runtime_wheel_hashes": 33,
+  "science_histories": 0,
+  "disposition": "GPU PARTIALLY QUALIFIED"
+}
