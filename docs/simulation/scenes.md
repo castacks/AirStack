@@ -1,19 +1,15 @@
 # Simulation Scenes
 
-Every simulator names its environments differently — Isaac Sim loads Pegasus
-catalog entries or USD stages from an Omniverse Nucleus server, while
-Microsoft AirSim (legacy) and Project AirSim run pre-built Unreal Engine
-binaries. So that
-developers don't have to know each simulator's addressing scheme, AirStack
-keeps one simulator-agnostic **scene catalog** and a single launch flag:
-`airstack up --scene <shortname>` maps the shortname to whatever the selected
-simulator understands.
+AirStack uses one scene catalog for Isaac Sim, Microsoft AirSim (legacy),
+and Project AirSim. Use `airstack up --scene <shortname>` to select a
+catalog entry for the active simulator. The catalog includes
+[AirLab Nucleus scenes](#project-airsim-airlab-public-scenes) for Project AirSim.
 
 ## Quick Example
 
 ```bash
-# Isaac Sim: fly in the construction site stage from the AirLab Nucleus server
-airstack up --sim isaac --scene construction-site
+# Isaac Sim: Pittsburgh Fire Academy from AirLab Nucleus
+airstack up --sim isaac --scene pittsburgh-fire-academy
 
 # Isaac Sim: an NVIDIA warehouse from the Pegasus catalog
 airstack up --sim isaac --scene warehouse
@@ -32,7 +28,6 @@ prints a table of every available scene per simulator:
 airstack up --sim isaac --scene blocks
 # ERROR: scene 'blocks' is not available for Isaac (only: MS AirSim, Project AirSim). Available scenes:
 # SCENE                      ISAAC                                  MS AIRSIM           PROJECT AIRSIM
-# abandoned-factory          nucleus:AbandonedFactory.stage.usd     -                   -
 # blocks                     -                                      blocks              blocks
 # ...
 ```
@@ -52,9 +47,9 @@ simulator selected by `--sim` (or the active compose profile):
 
 ```yaml
 scenes:
-  construction-site:
+  pittsburgh-fire-academy:
     isaac:
-      ref: omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/ConstructionSite/ConstructionSite.stage.usd
+      ref: omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/isaac-sim/pittsburgh_fire_academy.scene.usd
       stage_scale: 0.01      # this stage is authored in centimeters
   warehouse:
     isaac: Warehouse         # bare string = Pegasus catalog key (or a USD URL)
@@ -69,7 +64,7 @@ simulator containers do the final loading:
 
 ```mermaid
 flowchart LR
-    A["airstack up --sim isaac --scene construction-site"] --> B["resolve_scene.py<br/>reads simulation/scenes.yaml"]
+    A["airstack up --sim isaac --scene pittsburgh-fire-academy"] --> B["resolve_scene.py<br/>reads simulation/scenes.yaml"]
     B -->|Isaac| C["ISAAC_SIM_SCENE<br/>ISAAC_SIM_STAGE_SCALE"]
     B -->|MS AirSim| D["MS_AIRSIM_SCENE"]
     B -->|Project AirSim| G["PROJECT_AIRSIM_ENV"]
@@ -92,7 +87,7 @@ ISAAC_SIM_SCENE="omniverse://my-server/My/Stage.usd" airstack up --sim isaac
 | `ISAAC_SIM_SCENE` | Isaac | A Pegasus `SIMULATION_ENVIRONMENTS` key (e.g. `Warehouse`) or a USD reference (`omniverse://`/`https://` URL or `*.usd` path). Empty = the launch script's default (`Default Environment`). |
 | `ISAAC_SIM_STAGE_SCALE` | Isaac | Scale applied to the loaded `/World/stage` prim. `0.01` converts centimeter-authored stages to meters; default `1.0`. |
 | `MS_AIRSIM_SCENE` | MS AirSim | A `fetch_scene.sh` catalog key (e.g. `blocks`, `airsimnh`). Empty = `blocks`. Ignored when `MS_AIRSIM_BINARY_PATH` is set. |
-| `PROJECT_AIRSIM_ENV` | Project AirSim | A `fetch_env.sh` catalog key (`blocks`, `neighborhood`, `landscapemountains`, `cityenviron`). Empty = `blocks`. Ignored when `PROJECT_AIRSIM_BINARY_PATH` is set. |
+| `PROJECT_AIRSIM_ENV` | Project AirSim | A `fetch_env.sh` catalog key such as `blocks`, `neighborhood`, or `construction-site`. Empty = `blocks`. Ignored when `PROJECT_AIRSIM_BINARY_PATH` is set. |
 
 Fleets can pin a scene in their fleet file (`sim.scene`); a `--scene` flag on
 the command line overrides it, with a log line noting the override.
@@ -119,7 +114,7 @@ Full environments exported from Unreal Engine, hosted on the AirLab Nucleus
 server under a **publicly readable** folder:
 
 ```
-omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/
+omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/isaac-sim/
 ```
 
 Anyone can browse and load these with the guest account (username `guest`,
@@ -129,12 +124,7 @@ from a web browser.
 
 | Shortname | Stage USD | Size | Units |
 |-----------|-----------|------|-------|
-| `abandoned-factory` | `AbandonedFactory/AbandonedFactory.stage.usd` | 38 MB | m |
-| `abandoned-warehouse-night` | `AbandonedWarehouse/Warehouse_01_night.stage.usd` | 7 MB | cm |
-| `abandoned-warehouse-day` | `AbandonedWarehouse/Warehouse_02_day.stage.usd` | 4 MB | cm |
-| `chemical-plant` | `ChemicalPlant/Map_ChemicalPlant_2.stage.usd` | 549 MB | m |
-| `construction-site` | `ConstructionSite/ConstructionSite.stage.usd` | 44 MB | cm |
-| `retro-neighborhood` | `RetroNeighborhood/RetroNeighborhood.stage.usd` | 193 KB (+props) | cm |
+| `pittsburgh-fire-academy` | `pittsburgh_fire_academy.scene.usd` | 338 MB | cm |
 
 !!! note "Units and `stage_scale`"
     Each catalog entry's `stage_scale` mirrors the stage's authored
@@ -142,13 +132,6 @@ from a web browser.
     meter-authored ones), so scenes load at real-world scale without manual
     tuning. When loading a stage by raw URL instead of shortname, set
     `ISAAC_SIM_STAGE_SCALE` yourself.
-
-!!! note "Internet access for skies"
-    These stages reference dome-light skies on NVIDIA's public S3 bucket
-    (`omniverse-content-production.s3.us-west-2.amazonaws.com`). All geometry
-    and materials are self-contained on the AirLab server; only the sky needs
-    general internet access. On an air-gapped machine the stage still loads,
-    minus the sky.
 
 ### Microsoft AirSim (legacy) — pre-built UE4 scenes
 
@@ -206,6 +189,38 @@ for the release asset. To pre-fetch manually:
 An explicit `PROJECT_AIRSIM_BINARY_PATH` (pointing at any packaged
 environment's launcher) always wins over `--scene`.
 
+### Project AirSim — AirLab public scenes
+
+AirStack's packaged Linux UE5 environments are hosted in a publicly
+readable folder on AirLab Nucleus.
+
+```text
+omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/airsim/
+```
+
+Sign in to [AirLab Nucleus Navigator](https://airlab-nucleus.andrew.cmu.edu/omni/web3/)
+with username `guest` and password `guest` to browse the folder.
+
+| Shortname | Environment |
+|-----------|-------------|
+| `abandoned-city` | Abandoned City |
+| `abandoned-factory` | Abandoned Factory |
+| `chemical-plant` | Chemical Plant |
+| `construction-site` | Construction Site |
+| `downtown-west` | Downtown West |
+| `fire-academy` | Fire Academy |
+| `military-base` | Military Base |
+| `modern-city-downtown` | Modern City Downtown |
+| `retro-neighborhood` | Retro Neighborhood |
+| `shipyard` | Shipyard |
+| `snowy-village` | Snowy Village |
+| `warehouse-day` | Abandoned Warehouse, day |
+| `warehouse-night` | Abandoned Warehouse, night |
+
+```bash
+airstack up --sim projectairsim --scene construction-site
+```
+
 ## Using a Stage Directly in a Launch Script
 
 The example Pegasus launch scripts resolve their scene from the environment,
@@ -222,7 +237,7 @@ env_url, stage_scale = resolve_scene_from_env(
 
 # ...or hardcode a public stage by URL:
 PegasusApp(
-    env_url="omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/ConstructionSite/ConstructionSite.stage.usd",
+    env_url="omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/isaac-sim/pittsburgh_fire_academy.scene.usd",
     stage_scale=0.01,   # match the stage's metersPerUnit
     ...
 )

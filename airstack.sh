@@ -1559,6 +1559,8 @@ function ensure_projectairsim_env {
         log_error "fetch_env.sh does not know environment key '$env_key' (simulation/scenes.yaml out of sync?)"
         return 1
     }
+    # AirLab packages are installed automatically by the simulator container.
+    [[ "$name" == airlab/* ]] && return 0
     [[ -f "$(ENVS_DIR="$env_dir" bash "$fetch_sh" --launcher "$env_key")" ]] && return 0
     log_warn "Project AirSim environment '$name' is not present locally under $env_dir."
     if [[ -t 0 && -t 1 && "${AIRSTACK_ASSUME_YES:-}" != "1" ]]; then

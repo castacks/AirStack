@@ -89,6 +89,7 @@ simulation/ms-airsim/assets/scenes/*
 # Project AirSim packaged UE5 environments (fetched on first launch, 0.9-3.3 GB each)
 simulation/project-airsim/assets/envs/*
 !simulation/project-airsim/assets/envs/fetch_env.sh
+!simulation/project-airsim/assets/envs/fetch_nucleus.py
 
 # Test results
 tests/results/

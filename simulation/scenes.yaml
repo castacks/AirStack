@@ -56,33 +56,10 @@ scenes:
   exhibition-hall:
     isaac: Exhibition Hall
 
-  # ── AirLab Nucleus public stages (guest-readable) ─────────────────────────
-  # omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/
-  # stage_scale mirrors each root layer's metersPerUnit (verified 2026-08-24):
-  # cm-authored stages get 0.01, meter-authored stages 1.0.
-  abandoned-factory:
+  # ── AirLab Nucleus public Isaac Sim stage (guest-readable) ───────────────
+  pittsburgh-fire-academy:
     isaac:
-      ref: omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/AbandonedFactory/AbandonedFactory.stage.usd
-      stage_scale: 1.0
-  abandoned-warehouse-night:
-    isaac:
-      ref: omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/AbandonedWarehouse/Warehouse_01_night.stage.usd
-      stage_scale: 0.01
-  abandoned-warehouse-day:
-    isaac:
-      ref: omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/AbandonedWarehouse/Warehouse_02_day.stage.usd
-      stage_scale: 0.01
-  chemical-plant:
-    isaac:
-      ref: omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/ChemicalPlant/Map_ChemicalPlant_2.stage.usd
-      stage_scale: 1.0
-  construction-site:
-    isaac:
-      ref: omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/ConstructionSite/ConstructionSite.stage.usd
-      stage_scale: 0.01
-  retro-neighborhood:
-    isaac:
-      ref: omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/RetroNeighborhood/RetroNeighborhood.stage.usd
+      ref: omniverse://airlab-nucleus.andrew.cmu.edu:443/Public/AirStack/Stages/isaac-sim/pittsburgh_fire_academy.scene.usd
       stage_scale: 0.01
 
   # ── MS AirSim pre-built UE4 scenes (fetch_scene.sh) ───────────────────────
@@ -110,3 +87,31 @@ scenes:
   # landscape-mountains above are shared with the MS AirSim entries.
   city-environ:
     projectairsim: cityenviron
+
+  # ── AirStack public Project AirSim packages ───────────────────────────────
+  abandoned-city:
+    projectairsim: abandoned-city
+  abandoned-factory:
+    projectairsim: abandoned-factory
+  chemical-plant:
+    projectairsim: chemical-plant
+  construction-site:
+    projectairsim: construction-site
+  downtown-west:
+    projectairsim: downtown-west
+  fire-academy:
+    projectairsim: fire-academy
+  military-base:
+    projectairsim: military-base
+  modern-city-downtown:
+    projectairsim: modern-city-downtown
+  retro-neighborhood:
+    projectairsim: retro-neighborhood
+  shipyard:
+    projectairsim: shipyard
+  snowy-village:
+    projectairsim: snowy-village
+  warehouse-day:
+    projectairsim: warehouse-day
+  warehouse-night:
+    projectairsim: warehouse-night

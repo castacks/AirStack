@@ -25,7 +25,7 @@ RUN cd PX4-Autopilot && make px4_sitl_default
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     cmake ninja-build g++ libeigen3-dev \
-    python3-jinja2 python3-yaml \
+    python3-jinja2 python3-yaml p7zip-full \
     vulkan-tools netcat-openbsd iproute2 sudo \
     && rm -rf /var/lib/apt/lists/*
 

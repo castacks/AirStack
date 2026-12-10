@@ -385,6 +385,16 @@ def test_projectairsim_scene_maps_to_env_key():
     assert code != 0 and "not available for Project AirSim" in out
 
 
+def test_public_projectairsim_scene_maps_to_packaged_environment():
+    _, _, cfg = run_up_dry("--sim", "projectairsim", "--scene", "retro-neighborhood")
+    assert cfg["PROJECT_AIRSIM_ENV"] == "retro-neighborhood"
+    fetch = REPO / "simulation/project-airsim/assets/envs/fetch_env.sh"
+    assert subprocess.check_output(["bash", fetch, "--name", "retro-neighborhood"],
+                                   text=True).strip() == "airlab/Neighborhood"
+    assert subprocess.check_output(["bash", fetch, "--name", "neighborhood"],
+                                   text=True).strip() == "Neighborhood"
+
+
 def test_projectairsim_env_file_override():
     _, _, cfg = run_up_dry("--env-file", "overrides/project-airsim.env")
     assert "project-airsim" in cfg["COMPOSE_PROFILES"].split(",")
