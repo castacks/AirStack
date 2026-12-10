@@ -1,0 +1,22 @@
+{
+  "predecessor":"141392999",
+  "torch":"2.7.1+cu128",
+  "cuda":"12.8",
+  "native_N":256,
+  "native_steps":24,
+  "initialization_steps":4,
+  "checkpoint_step":16,
+  "frame_stride_steps":4,
+  "sandbox_seed":919001,
+  "minimum_free_gib":18,
+  "allocator_cap_fraction":0.55,
+  "wall_timeout_seconds":900,
+  "deterministic_algorithms":"warn_only, assert exact same-device restart",
+  "divergence_max":2e-12,
+  "fft_precision_max":2e-12,
+  "matched_comparison":{"N":32,"dt":0.005,"steps":8,"max_relative_field_error":2e-11},
+  "native_matched_seed_step3":{"relative_tolerance_K_eps":0.005,"relative_tolerance_time":0.005,"absolute_injection_difference":0.003},
+  "publisher_tests":["tests/test_grids.py::test_parseval_kinetic_energy","tests/test_grids.py::test_dissipation_exact_vs_definition","tests/test_operators.py","tests/test_timestepping.py","tests/test_stochastic_ou_forcing.py","tests/test_pressure.py","tests/test_physics_ext.py::test_passive_scalar_variance_conserved","tests/test_physics_ext.py::test_scalar_diffusion_decays_variance","tests/test_physics_ext.py::test_batchelor_resolution_gate","tests/test_convergence_ext.py::test_scalar_strang_is_second_order"],
+  "protocol":"Measure native startup separately. Time each coupled step with CUDA events and synchronized host timing, exclude diagnostics and I/O. Report every step. Checkpoint at step 16 and branch for eight steps. Use an explicitly non-production output cursor every four steps with publisher resolution cutoff. Persist only the two terminal output payloads and the checkpoint. Production cadence and stationarity are outside this test. No confirmatory scalar analysis or new science histories.",
+  "gates":"Require compatible CUDA and architecture, all selected publisher tests, both numerical comparisons, native grid diagnostics, full-state continuation with matching output and provenance, and a realistic bounded allocation. A bounded verification pass does not itself grant any exclusive or production allocation."
+}
