@@ -20,7 +20,7 @@ its own notes. -->
 ## 0.21.0 (Unreleased)
 
 - **AirLab scene catalog.** The [scene guide](../simulation/scenes.md) lists
-  launch flags for Pittsburgh Fire Academy in Isaac Sim and twelve public
+  launch flags for Pittsburgh Fire Academy in Isaac Sim and thirteen public
   AirStack scenes in Project AirSim.
 
 - **Project AirSim simulator backend (`airstack up --sim projectairsim`).**

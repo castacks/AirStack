@@ -93,6 +93,8 @@ scenes:
     projectairsim: abandoned-city
   abandoned-factory:
     projectairsim: abandoned-factory
+  chemical-plant:
+    projectairsim: chemical-plant
   construction-site:
     projectairsim: construction-site
   downtown-west:

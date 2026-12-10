@@ -29,6 +29,7 @@ ENVS_DIR="${ENVS_DIR:-$SCRIPT_DIR}"
 declare -A NUCLEUS_PACKAGES=(
     [abandoned-city]=AbandonedCity
     [abandoned-factory]=AbandonedFactory
+    [chemical-plant]=ChemicalPlant
     [construction-site]=ConstructionSite
     [downtown-west]=DowntownWest
     [fire-academy]=FireAcademy

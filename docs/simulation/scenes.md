@@ -205,6 +205,7 @@ with username `guest` and password `guest` to browse the folder.
 |-----------|-------------|
 | `abandoned-city` | Abandoned City |
 | `abandoned-factory` | Abandoned Factory |
+| `chemical-plant` | Chemical Plant |
 | `construction-site` | Construction Site |
 | `downtown-west` | Downtown West |
 | `fire-academy` | Fire Academy |
