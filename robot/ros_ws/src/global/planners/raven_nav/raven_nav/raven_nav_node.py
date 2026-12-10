@@ -873,10 +873,14 @@ class RavenNavNode(Node):
         if self._boot_enu is None:
             return
         from coordination_bringup.map_snapshot import received_ray_snapshots
+        # peer_last_seen is written by _on_peer_profile using the ROS clock.
+        # Keep this admission check in that domain; cloud freshness below
+        # intentionally remains monotonic wall time.
+        now_sec = self.get_clock().now().nanoseconds * 1e-9
         for source, data, version in received_ray_snapshots(self._robot_name, self._ray_received_files):
             # Stream discovery and admission use accepted, range-filtered gossip;
             # require planner peer liveness too, before consuming or ACKing.
-            if time.monotonic() - self._peer_state.peer_last_seen.get(source, float('-inf')) > self._PEER_TTL_S:
+            if now_sec - self._peer_state.peer_last_seen.get(source, float('-inf')) > self._PEER_TTL_S:
                 continue
             try:
                 cloud = deserialize_message(data, PointCloud2)

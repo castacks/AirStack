@@ -77,12 +77,13 @@ def test_local_file_ingestion_waits_for_live_peer_then_acks(monkeypatch,tmp_path
     monkeypatch.setenv('RAVEN_MAP_SNAPSHOT_DIR',str(tmp_path))
     peer=PeerState();acks=[]
     node=S(_boot_enu=np.zeros(3),_alt_ground=0.,_robot_name='robot_2',_ray_received_files={},
-        _peer_state=peer,_PEER_TTL_S=8.,_ray_ack_pub=S(publish=lambda m:acks.append(json.loads(m.data))))
+        _peer_state=peer,_PEER_TTL_S=8.,_ray_ack_pub=S(publish=lambda m:acks.append(json.loads(m.data))),
+        get_clock=lambda:S(now=lambda:S(nanoseconds=120_000_000_000)))
     a=np.random.default_rng(4).normal(size=(100,56)).astype('float32');m=cloud(a,5)
     write_received_rays('robot_2','robot_1',serialize_message(m))
     RavenNavNode._poll_received_raw_rays(node)
     assert not acks and 'robot_1' not in peer.peer_rays
-    peer.peer_last_seen['robot_1']=time.monotonic()
+    peer.peer_last_seen['robot_1']=119.0  # Same simulated clock as _on_peer_profile, not wall time.
     RavenNavNode._poll_received_raw_rays(node)
     assert acks[-1]=={'source_robot':'robot_1','revision':5_000_000_000}
     np.testing.assert_array_equal(peer.peer_rays['robot_1'].scores,a[:,6:])
@@ -97,3 +98,16 @@ def test_local_file_ingestion_waits_for_live_peer_then_acks(monkeypatch,tmp_path
     write_received_rays('robot_2','robot_1',serialize_message(cloud(a[:0],6)))
     RavenNavNode._poll_received_raw_rays(node)
     assert len(peer.peer_rays['robot_1'].scores)==0
+
+
+def test_received_raw_rays_reject_stale_sim_time_peer(monkeypatch,tmp_path):
+    from coordination_bringup.map_snapshot import write_received_rays
+    from raven_nav.raven_nav_node import RavenNavNode
+    monkeypatch.setenv('RAVEN_MAP_SNAPSHOT_DIR',str(tmp_path))
+    peer=PeerState();peer.peer_last_seen['robot_1']=100.;acks=[]
+    node=S(_boot_enu=np.zeros(3),_alt_ground=0.,_robot_name='robot_2',_ray_received_files={},
+        _peer_state=peer,_PEER_TTL_S=8.,_ray_ack_pub=S(publish=acks.append),
+        get_clock=lambda:S(now=lambda:S(nanoseconds=120_000_000_000)))
+    write_received_rays('robot_2','robot_1',serialize_message(cloud(np.ones((2,8),np.float32),5)))
+    RavenNavNode._poll_received_raw_rays(node)
+    assert not acks and not peer.peer_rays
