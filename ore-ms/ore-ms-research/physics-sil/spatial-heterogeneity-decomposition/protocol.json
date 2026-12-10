@@ -1,0 +1,38 @@
+{
+  "task":"M11-SIL-T65",
+  "predecessor":"b477a6b9e",
+  "source":"Pinned T64 original TIDE DNS snapshots and rejected-axis audit lineage",
+  "native_axes":["z","y","x"],
+  "native_shape":[256,256,256],
+  "anchor_stride_cells":8,
+  "physical_x_offset_cells":32,
+  "seed_order":[0,1,2,3,4,5,7,8],
+  "partitions":[
+    {"id":"64_origin0","cells":64,"origin_zyx":[0,0,0]},
+    {"id":"64_origin32","cells":64,"origin_zyx":[32,32,32]},
+    {"id":"128_origin0","cells":128,"origin_zyx":[0,0,0]},
+    {"id":"32_origin0","cells":32,"origin_zyx":[0,0,0]}
+  ],
+  "primary":"64_origin0",
+  "gate_partitions":["64_origin0","64_origin32","128_origin0"],
+  "transforms":["global_rank","raw_affine","local_rank"],
+  "t_critical":{"7":2.3646242510102993,"6":2.4469118511449692},
+  "quantiles":[0.025,0.975],
+  "equivalence_margin":0.04,
+  "thresholds":{"audit":2e-10,"quadrature":2e-12,"finite_split_control":0.01,"rank_invariance":2e-12},
+  "bootstrap":{
+    "scales_cells":[32,64],
+    "origins_zyx":[[16,16,16],[16,16,16]],
+    "draws":1024,
+    "base_seed":651000,
+    "modes":["global_rank","local_rank"]
+  },
+  "finite_control":{"seed":652001,"panel_repeats":128,"groups":32,"sizes":[64,512,4096],"rho":0.35},
+  "dependent_control":{"seed":652002,"panels":16,"periodic_lattice":[32,32,32],"shift_lattice_nodes":4,"filter_weights":[1,0.45,0.35,0.25]},
+  "support_lock":"Use original T64 eight cubes in physical x stored axis 2 and the same periodic stride-eight anchor and +32-cell partner. Reproduce all eight physical-x rank-normal and raw-affine T64 effects and correlations and the T64 independent audit before applying new partitions. Preserve the rejected-axis original output.",
+  "region_lock":"Use complete equal-weight cubic anchor regions on the native periodic domain, with toroidal translations as listed. Each point pair belongs to its anchor region even if its partner is across a boundary. Pairs can share field support within and between regions. No metres or inferred flow coordinates.",
+  "moment_lock":"Globally center and scale the two full-lattice margins independently under pooled global-rank and raw-affine modes. Local-rank mode independently midranks each margin per anchor region and normalizes it to mean zero, variance one within that region. Use the full Gaussian regional predictor from empirical local means, variances and covariance. Report pooled fourth residual, 2 Var(local correlation), Gaussian predictor minus that contribution, third-moment interactions, weighted within-region fourth cumulant, local-standardized mean residual, and the raw/local-rank sensitivities. Use population-denominator empirical moments. The full identity is a plug-in description, subject to a finite-window check.",
+  "finite_window_lock":"Split all periodic anchor lattice pairs by the parity of the sum of their C-order 16-cell tile indices. The +32 physical-x shift preserves parity. Compare H=2 weighted Var(rho) to the cross-half covariance Hsplit=2 weighted Cov(rho_even,rho_odd) using both halves' own correlation means. This tests finite-window sensitivity without asserting independence between spatial halves or producing a de-biased estimate. Retain negative split estimates. Use 16-node controlled quadrature for exact polynomial-moment checks and forty-node marginal rank inversion checks via exact ranks. Random panels only characterize finite-window behavior.",
+  "uncertainty_lock":"Use each velocity/forcing seed once as the independent unit, conditional on the common scalar initial condition and release filtering. Report across-seed t intervals, same-signed counts and seven-seed t interval sensitivity without the later time. For each resampling draw all pairs within a toroidal dependence block receive the same mean-one exponential multiplier. Coordinates are anchored and both endpoints travel together. Draw from PCG64(651000 + 10*seed + scale_index). Use identical draws across partitions and rank modes and retain both pairs across seams and the fixed complete rank roster while recomputing weighted moments. Report fixed-eight-seed 95% percentile means at both block scales and periodic neighbor diagnostics for the local rho and D. Multipliers are a spatial-dependence sensitivity, not extra histories or a proof of spatial independence.",
+  "decision_lock":"After independent verification, declare HETEROGENEITY EXPLAINS OBSERVED EXCESS — EXPLORATORY only if every gated partition has positive lower bounds for the pooled global-rank D and its full Gaussian regional predictor; complete equivalence inside ±0.04 for both the global-rank unexplained residual and local-rank weighted local D; and the across-seed interval for plug-in H minus cross-half H lies inside ±0.04. For the residual gate require lower bounds above +0.04 for both residual views on every gated partition, and the same finite-window guard. Apply the t interval and both fixed-seed spatial intervals to the positivity/equivalence/residual requirements; the split guard uses the t interval. Otherwise declare MECHANISMS NOT IDENTIFIABLE. Any required numerical, provenance or audit failure gives VERIFICATION FAIL. The 32-cell partition and raw-affine view are descriptive. No T64 disposition or threshold changes."
+}
