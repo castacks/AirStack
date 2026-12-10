@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "resolved_disposition": "PHYSICAL TEST INCONCLUSIVE",
+  "checks": {
+    "original pair correlation": 1.1435297153639112e-14,
+    "direct Gaussian fourth contrast": 4.374278717023117e-14,
+    "direct standardized oracle": 1.7763568394002505e-15,
+    "seed block intervals": 1.970645868709653e-14,
+    "influence block neighbor dependence": 2.3425705819590803e-14,
+    "across-seed interval": 2.7755575615628914e-17,
+    "across-seed statistics": 1.3877787807814457e-17,
+    "exact sign probability": 0,
+    "fixed-seed spatial resampling": 7.618905506490137e-15,
+    "later first-frame sensitivity": 2.7755575615628914e-17,
+    "physical-axis reconciliation": 0,
+    "influence axis reconciliation": 0
+  },
+  "reference_lineage": {
+    "T60_metadata_audit_byte_match": true,
+    "T60_audit_source_sha256": "50e488fc11874a1968707bfa5a6891548cb0bad98497410b15a656da08aed657",
+    "T50_existing_status": "INCONCLUSIVE",
+    "T50_rescored": false,
+    "T50_storage_axis_0_is_physical_z": true,
+    "T50_scorer_sha256": "5a1b4b26643e045c3e2a3a23f4d7c912e1c8f8a0b184fee897ce2b73c2b46aee",
+    "T50_auditor_sha256": "8b7e9e53010af6f3e9512175f0daf4674b04881a4f9a643101c63da7b682db1b"
+  },
+  "byte_identical_repeat": true,
+  "verified_source_files": 18,
+  "verified_scalar_snapshots": 8,
+  "result_sha256": "6a42d49e848e20d8bb27c19d2223d7273392fe7d95157af085b8121f265b2f1d",
+  "input_sha256": {
+    "restoration.json": "2f14115bda41ec7e31fa617234f97ab0100290f44a65775ebf68e27364cca4e9",
+    "TIDE-code-v1.0.zip": "68b663f7f976ffe4f8d9ce7b5fcc4ee5e08ab07d8163f6dab553fe45069cda80",
+    "axis-label-mismatch.json": "397b47a00f6378e6bcd487be9eefdaa451d22cfe94b4040b51aa0c05577a6a3a"
+  }
+}
