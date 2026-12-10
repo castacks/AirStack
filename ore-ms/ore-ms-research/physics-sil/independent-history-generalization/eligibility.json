@@ -1,0 +1,18 @@
+{
+  "predecessor": "4d32ead8d",
+  "release_doi": "10.5281/zenodo.21589490",
+  "revision": "d6ce3abda4c5e688d0ee9ae187385cf769408122",
+  "case": "scalar_sc1_256_fp64",
+  "release_frames": 1089,
+  "histories": [[0,150],[1,150],[2,140],[3,143],[4,150],[5,102],[7,104],[8,150]],
+  "exposed_seeds": [0,1,2,3,4,5,7,8],
+  "matching_axis_order": ["z","y","x"],
+  "physical_x_array_axis": 2,
+  "shift_native_cells": 32,
+  "candidate_holdout_seeds": [],
+  "publisher_benchmark_val_test_already_exposed": [7,8],
+  "other_frames_in_exposed_histories": 1081,
+  "disposition": "INDEPENDENT GENERALIZATION BLOCKED — NO UNEXPOSED HISTORIES",
+  "holdout_protocol_frozen": false,
+  "holdout_scored": false
+}

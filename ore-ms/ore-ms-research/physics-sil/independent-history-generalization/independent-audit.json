@@ -1,0 +1,45 @@
+{
+  "result": "PASS",
+  "released_configs": 15,
+  "native_roster": [
+    [
+      0,
+      150
+    ],
+    [
+      1,
+      150
+    ],
+    [
+      2,
+      140
+    ],
+    [
+      3,
+      143
+    ],
+    [
+      4,
+      150
+    ],
+    [
+      5,
+      102
+    ],
+    [
+      7,
+      104
+    ],
+    [
+      8,
+      150
+    ]
+  ],
+  "independent_unexposed_seed_ids": [],
+  "publisher_val_test_already_exposed": [
+    7,
+    8
+  ],
+  "scalar_values_opened": 0,
+  "disposition": "INDEPENDENT GENERALIZATION BLOCKED \u2014 NO UNEXPOSED HISTORIES"
+}
