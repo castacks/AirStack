@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "disposition": "MECHANISMS NOT IDENTIFIABLE",
+  "checks": {
+    "decomposition identities": 3.566591466608315e-15,
+    "T64 frozen physical-x baseline": 2.55351295663786e-15,
+    "T65 reproduced T64 baseline row": 2.55351295663786e-15,
+    "homogeneous quadrature control": 2.220446049250313e-16,
+    "different Gaussian correlations control": 2.7755575615628914e-16,
+    "matched covariance fourth dependence control": 1.1102230246251565e-15,
+    "Gaussian location and scale control": 7.771561172376096e-16,
+    "independent rank-score fixture": 1.7763568394002505e-15,
+    "independent monotone ranks": 0,
+    "finite IID window control": 4.9873299934333204e-18,
+    "dependent Gaussian filter correlation": 0,
+    "spatially dependent Gaussian control": 4.440892098500626e-16,
+    "dependent Gaussian summary": 5.551115123125783e-17,
+    "all original-data mechanism moments": 4.052314039881821e-15,
+    "local physical correlations": 2.3626933742804113e-14,
+    "local mixed fourth residuals": 1.5531465002993627e-12,
+    "local-rho neighbor dependence": 7.008282842946301e-15,
+    "local-fourth neighbor dependence": 6.444150768558643e-14,
+    "cross-half finite-window sensitivity": 2.3245294578089215e-16,
+    "within-seed spatial uncertainty": 1.301736496372996e-14,
+    "across-seed mechanism summaries": 9.575673587391975e-16,
+    "across-seed mechanism summaries uncertainty": 1.8318679906315083e-15,
+    "earlier seed sensitivity": 1.186550857568136e-15,
+    "earlier seed sensitivity uncertainty": 2.1649348980190553e-15,
+    "split across seed summaries": 6.938893903907228e-17,
+    "split across seed summaries uncertainty": 1.214306433183765e-16,
+    "fixed-seed mean spatial uncertainty": 1.3600232051658168e-15
+  },
+  "byte_identical_repeat": true,
+  "verified_seed_count": 8,
+  "verified_partitions": [
+    "64_origin0",
+    "64_origin32",
+    "128_origin0",
+    "32_origin0"
+  ],
+  "verified_T64_audit_and_rejected_axis_record": true,
+  "result_sha256": "7113b6c33e4db849797c88dce56dc58c096ae8676090fd27bc1da2d275f593bc"
+}
