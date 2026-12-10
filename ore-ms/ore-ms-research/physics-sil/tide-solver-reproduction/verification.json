@@ -1,0 +1,23 @@
+{
+  "predecessor":"278db3047",
+  "archive_sha256":"68b663f7f976ffe4f8d9ce7b5fcc4ee5e08ab07d8163f6dab553fe45069cda80",
+  "verification_only":true,
+  "torch":"2.7.1+cpu",
+  "threads":4,
+  "published_tests":[
+    "tests/test_grids.py::test_parseval_kinetic_energy",
+    "tests/test_grids.py::test_dissipation_exact_vs_definition",
+    "tests/test_operators.py",
+    "tests/test_timestepping.py",
+    "tests/test_stochastic_ou_forcing.py",
+    "tests/test_physics_ext.py::test_passive_scalar_variance_conserved",
+    "tests/test_physics_ext.py::test_scalar_diffusion_decays_variance",
+    "tests/test_physics_ext.py::test_batchelor_resolution_gate",
+    "tests/test_convergence_ext.py::test_scalar_strang_is_second_order"
+  ],
+  "cli":{"N":32,"device":"cpu","seed":919001,"spinup":0,"sample":0.05,"checkpoint_every":0.025,"log_every_steps":1,"spectrum_every_steps":2,"frame_every_TL":0.01,"T_L":1},
+  "convergence":{"N":24,"minimum_order":1.7},
+  "timing":{"N":256,"device":"cpu","seed":919001,"steps":3,"wall_timeout_s":180,"emitted_scientific_frames":0},
+  "manufactured":{"N":16,"error_budget":2e-12,"forced_dt":0.005,"restart_steps":6,"test_seed":919001},
+  "forbidden":"No accepted science histories, no GPU execution, no production run, no change to original solver files."
+}

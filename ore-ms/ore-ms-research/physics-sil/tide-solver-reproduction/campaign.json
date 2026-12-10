@@ -1,0 +1,18 @@
+{
+  "state":"DESIGN_ONLY_PD_AUTHORIZATION_REQUIRED",
+  "development_initial_velocity_seeds":[670001,670002,670003,670004,670005,670006,670007,670008,670009,670010,670011,670012],
+  "holdout_velocity_seed_first":671001,
+  "holdout_count":null,
+  "excluded_publisher_velocity_seeds":[0,1,2,3,4,5,7,8],
+  "excluded_fixture_velocity_seeds":[919001,919002],
+  "forcing_seed_base":1234,
+  "shared_scalar_init_seed":7,
+  "native_axes":["z","y","x"],
+  "primary_shift":{"axis":"x","array_axis":2,"cells":32,"anchor_stride_cells":8},
+  "partitions_cells":[64,64,128,32],
+  "origins_zyx":[[0,0,0],[32,32,32],[0,0,0],[0,0,0]],
+  "minimum_kmax_eta":1.5,
+  "minimum_kmax_eta_b":1.5,
+  "objective_A":{"family_error":0.025,"margin":0.04,"state":"NOT_EXECUTED"},
+  "objective_B":{"family_error":0.025,"interval_count":12,"margin":0.04,"state":"NOT_EXECUTED"}
+}

@@ -3632,6 +3632,11 @@
       "local_status": "T49 qualified the first retained snapshot of each released scalar seed for a same-time Gaussian dependence comparison.",
       "reading_history": [
         {
+          "date": "2026-12-10",
+          "source_note": "ore-ms-research/physics-sil/tide-solver-reproduction/README.md",
+          "inspection": "Verified the DOI solver v1.0 archive and its scalar case source. Ran bounded CPU numerical verification and three original-grid steps. CUDA, stationary acceptance and production restart remain unqualified."
+        },
+        {
           "date": "2026-12-09",
           "source_note": "ore-ms-research/physics-sil/model-discrepancy/README.md",
           "inspection": "Rechecked the TIDE release and reconciled the existing eight-seed T50 outer envelope and dependence failures without reopening DNS scalar cubes or rerunning scoring."
@@ -3645,7 +3650,7 @@
       "decision_notes": [
         "ore-ms-research/physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md"
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-10"
     },
     {
       "id": "dennler-eth-plif",

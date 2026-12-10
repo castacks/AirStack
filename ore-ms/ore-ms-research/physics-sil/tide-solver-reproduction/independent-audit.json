@@ -1,0 +1,20 @@
+{
+  "audit": "PASS",
+  "source_archive_files": 569,
+  "publisher_passed": 16,
+  "publisher_cuda_skipped": 4,
+  "independent_vertical_source_error": 5.637851296924623e-18,
+  "independent_checkpoint_relative_divergence": 3.6675008031385307e-16,
+  "manufactured_repeat_identical": true,
+  "cli_resolution_rejections": 6,
+  "built_in_checkpoint_fields": [
+    "n_steps",
+    "t",
+    "u_hat"
+  ],
+  "full_grid_steps": 3,
+  "confirmatory_histories": 0,
+  "prospective_protocol_sha256": "0569112e4f9188031557116b876e7dc43aac99bf0da8edcaeb4c814d26437adc",
+  "campaign_lock_sha256": "91558cd5dbc7408a8589000b11f4d889eb08e05d98e3dc1e5300982d9119c825",
+  "disposition": "DNS REPRODUCTION PARTIALLY VERIFIED"
+}
