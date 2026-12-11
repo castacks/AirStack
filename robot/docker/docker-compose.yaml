@@ -210,18 +210,22 @@ services:
             - driver: nvidia
               count: 1
               capabilities: [gpu]
-    environment: !override
+    # Jetson's NVIDIA runtime rejects the device request above on its own ("use the NVIDIA Container Runtime")
+    runtime: nvidia
+    # Merged with robot_base's environment (no !override), so URDF_FILE, the MAVLink base ports, the DDS transports,
+    # ROBOT_NAME_MAP_CONFIG_FILE and the RAVEN_* switches reach the Jetson too. Only Jetson-specific keys are set here.
+    environment:
       - ROBOT_NAME_SOURCE=hostname # see .bashrc
       - AUTOLAUNCH=${AUTOLAUNCH:-true}
       - LAUNCH_PACKAGE=autonomy_bringup
       - AUTONOMY_ROLE=full  # l4t profile: Jetson runs everything onboard
-      # mavros mavlink settings
-      - FCU_URL="/dev/ttyTHS4:115200"
-      - TGT_SYSTEM=1
+      # mavros mavlink settings (no quotes: in list form they become part of the value)
+      - FCU_URL=${FCU_URL:-/dev/ttyTHS4:115200}
+      - TGT_SYSTEM=${TGT_SYSTEM:-1}
     # assumes network isolation via a physical router, so uses network_mode=host
     network_mode: host
     volumes:
-      - /media/airlab/Storage/airstack_collection:/bags:rw
+      - ${BAG_STORAGE_PATH:-/media/airlab/Storage/airstack_collection}:/bags:rw
 
   # -----------------------
   # Jetson in lite mode: only local/perception/interface modules run onboard.
