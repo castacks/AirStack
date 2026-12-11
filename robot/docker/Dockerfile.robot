@@ -14,6 +14,8 @@ ARG UPDATE_FLAGS="-o Acquire::AllowInsecureRepositories=true -o Acquire::AllowDo
 ARG INSTALL_FLAGS="-o APT::Get::AllowUnauthenticated=true"
 ARG SKIP_MACVO=false
 ARG SKIP_TENSORRT=false
+# aarch64 on Jetson (robot-l4t); used for the ROS lib path
+ARG TARGET_ARCH=x86_64
 ARG SKIP_RAYFRONTS
 
 # from https://github.com/athackst/dockerfiles/blob/main/ros2/jazzy.Dockerfile
@@ -63,7 +65,7 @@ RUN sudo add-apt-repository universe \
 ENV ROS_DISTRO=jazzy
 ENV AMENT_PREFIX_PATH=/opt/ros/jazzy
 ENV COLCON_PREFIX_PATH=/opt/ros/jazzy
-ENV LD_LIBRARY_PATH=/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/lib
+ENV LD_LIBRARY_PATH=/opt/ros/jazzy/lib/${TARGET_ARCH}-linux-gnu:/opt/ros/jazzy/lib
 ENV PATH=/opt/ros/jazzy/bin:$PATH
 ENV PYTHONPATH=/opt/ros/jazzy/local/lib/python3.12/dist-packages:/opt/ros/jazzy/lib/python3.12/site-packages
 ENV ROS_PYTHON_VERSION=3
@@ -256,6 +258,8 @@ ARG UPDATE_FLAGS="-o Acquire::AllowInsecureRepositories=true -o Acquire::AllowDo
 ARG INSTALL_FLAGS="-o APT::Get::AllowUnauthenticated=true"
 ARG SKIP_MACVO=false
 ARG SKIP_TENSORRT=false
+# aarch64 on Jetson (robot-l4t); used for the ROS lib path
+ARG TARGET_ARCH=x86_64
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -304,7 +308,7 @@ RUN sudo add-apt-repository universe \
 ENV ROS_DISTRO=jazzy
 ENV AMENT_PREFIX_PATH=/opt/ros/jazzy
 ENV COLCON_PREFIX_PATH=/opt/ros/jazzy
-ENV LD_LIBRARY_PATH=/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/lib
+ENV LD_LIBRARY_PATH=/opt/ros/jazzy/lib/${TARGET_ARCH}-linux-gnu:/opt/ros/jazzy/lib
 ENV PATH=/opt/ros/jazzy/bin:$PATH
 ENV PYTHONPATH=/opt/ros/jazzy/local/lib/python3.12/dist-packages:/opt/ros/jazzy/lib/python3.12/site-packages
 ENV ROS_PYTHON_VERSION=3
@@ -368,12 +372,14 @@ RUN if echo "$BASE_IMAGE" | grep -qE "(nvidia|l4t)" && [ "${SKIP_TENSORRT}" != "
   && rm -rf /var/lib/apt/lists/*; \
   fi
 
-# Install Foxglove Studio desktop app
-RUN wget -q https://get.foxglove.dev/desktop/latest/foxglove-studio-latest-linux-amd64.deb -O /tmp/foxglove-studio.deb \
+# Install Foxglove Studio desktop app (amd64 only: no arm64 .deb, so Jetson images skip it)
+RUN if [ "$(dpkg --print-architecture)" = "amd64" ]; then \
+  wget -q https://get.foxglove.dev/desktop/latest/foxglove-studio-latest-linux-amd64.deb -O /tmp/foxglove-studio.deb \
   && apt-get ${UPDATE_FLAGS} update \
   && apt-get ${INSTALL_FLAGS} install -y --no-install-recommends /tmp/foxglove-studio.deb \
   && rm /tmp/foxglove-studio.deb \
-  && rm -rf /var/lib/apt/lists/*
+  && rm -rf /var/lib/apt/lists/*; \
+  fi
 
 # Add ability to SSH (libglfw3-dev and libglm-dev kept per spec)
 RUN apt-get ${UPDATE_FLAGS} update && apt-get ${INSTALL_FLAGS} install -y --no-install-recommends \
