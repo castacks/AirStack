@@ -54,6 +54,11 @@ NUM_ROBOTS = int(os.environ.get("NUM_ROBOTS", "1"))
 GRID_COLS = int(os.environ.get("GRID_COLS", "5"))
 GRID_SPACING = float(os.environ.get("GRID_SPACING", "3.0"))
 ENABLE_LIDAR = os.environ.get("ENABLE_LIDAR", "false").lower() == "true"
+
+# Optional camera resolution override (default = Pegasus ZED default 480x300).
+# Lower it for HITL over a slow link, e.g. ISAAC_CAMERA_WIDTH=128 ISAAC_CAMERA_HEIGHT=80.
+CAMERA_WIDTH = int(os.environ.get("ISAAC_CAMERA_WIDTH", "480"))
+CAMERA_HEIGHT = int(os.environ.get("ISAAC_CAMERA_HEIGHT", "300"))
 # ---------------------------------------------------------
 
 
@@ -114,6 +119,8 @@ def spawn_drone(index: int):
 
     add_zed_stereo_camera_subgraph(
         parent_graph_handle=graph_handle,
+        frame_width=CAMERA_WIDTH,
+        frame_height=CAMERA_HEIGHT,
         drone_prim=drone_prim,
         robot_name=robot_name,
         camera_name="ZEDCamera",

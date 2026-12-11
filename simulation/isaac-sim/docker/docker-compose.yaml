@@ -62,6 +62,9 @@ services:
       - PLAY_SIM_ON_START=${PLAY_SIM_ON_START}
       - NUM_ROBOTS=${NUM_ROBOTS:-1}
       - ENABLE_LIDAR=${ENABLE_LIDAR:-false}
+      # Optional camera resolution for the px4 launch scripts (unset = 480x300); e.g. 128x80 for HITL over Wi-Fi
+      - ISAAC_CAMERA_WIDTH
+      - ISAAC_CAMERA_HEIGHT
       - ISAAC_SIM_HEADLESS=${ISAAC_SIM_HEADLESS:-false}
       # Per-environment scene + spawn-area overrides (set by the mission runner
       # per iteration; read by example_multi_drone_scene_import.py / spawn_utils.py).

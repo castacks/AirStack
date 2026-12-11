@@ -20,6 +20,11 @@ from isaacsim import SimulationApp
 
 _LIVESTREAM = os.environ.get("ISAAC_SIM_LIVESTREAM", "").lower() == "true"
 
+# Optional camera resolution override (default = Pegasus ZED default 480x300).
+# Lower it for HITL over a slow link, e.g. ISAAC_CAMERA_WIDTH=128 ISAAC_CAMERA_HEIGHT=80.
+CAMERA_WIDTH = int(os.environ.get("ISAAC_CAMERA_WIDTH", "480"))
+CAMERA_HEIGHT = int(os.environ.get("ISAAC_CAMERA_HEIGHT", "300"))
+
 # Must be created before any omni imports.
 #
 # When livestreaming, mirror the NVIDIA reference config from
@@ -225,6 +230,8 @@ class PegasusApp:
         # Add a ZED stereo camera subgraph to the drone
         add_zed_stereo_camera_subgraph(
             parent_graph_handle=graph_handle,
+            frame_width=CAMERA_WIDTH,
+            frame_height=CAMERA_HEIGHT,
             drone_prim="/World/base_link",
             robot_name="robot_1",
             camera_name="ZEDCamera",
