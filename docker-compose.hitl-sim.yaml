@@ -1,0 +1,17 @@
+# HITL across machines, simulator host side (opt-in). The robot runs on a Jetson (docker-compose.hitl-l4t.yaml).
+#   NUM_ROBOTS=2 ISAAC_SIM_SCRIPT_NAME=example_multi_px4_pegasus_launch_script.py \
+#     ./airstack.sh up -f docker-compose.hitl-sim.yaml isaac-sim
+#   AUTOLAUNCH=true NUM_ROBOTS=2 ./airstack.sh up gcs-real
+# - host networking: on the default Docker bridge (172.31.0.200) the Jetsons on the LAN cannot reach the sim.
+# - PX4_PARAM_MAV_1_BROADCAST=1: PX4's offboard MAVLink link (UDP 14580+N <-> 14540+N) is localhost-only by
+#   default; with it PX4 accepts the Jetson's MAVROS and streams to it (each drone has its own port pair).
+# - fastdds_nonblocking.xml (as the multi-raven missions use): with the default profile, robot nodes on the Jetson
+#   aborted or stalled at start-up across the network.
+services:
+  isaac-sim:
+    network_mode: host
+    networks: !reset {}
+    volumes:
+      - ./simulation/isaac-sim/docker/fastdds_nonblocking.xml:/isaac-sim/.ros/fastdds.xml:rw
+    environment:
+      - PX4_PARAM_MAV_1_BROADCAST=1

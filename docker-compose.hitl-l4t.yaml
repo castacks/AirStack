@@ -1,0 +1,15 @@
+# HITL across machines, Jetson side (opt-in): robot-l4t flies a drone simulated on another machine.
+#   SIM_IP=<sim host LAN IP> ./airstack.sh up -f docker-compose.hitl-l4t.yaml robot-l4t
+# Robot name/domain come from the hostname (robot/docker/robot_name_map/); robot N talks to PX4 instance N.
+# - ROBOT_SIM=true: sim:=true, nodes use the simulator's /clock.
+# - FCU_URL / TGT_SYSTEM empty: interface.launch.py builds udp://:<14540+N>@$SIM_IP:<14580+N> and TGT_SYSTEM=1+N.
+# - fastdds_nonblocking.xml, matching docker-compose.hitl-sim.yaml.
+services:
+  robot-l4t:
+    volumes:
+      - ./common/fastdds_nonblocking.xml:/root/AirStack/robot/ros_ws/src/fastdds.xml
+    environment:
+      - ROBOT_SIM=true
+      - FCU_URL=
+      - TGT_SYSTEM=
+      - SIM_IP=${SIM_IP:?set SIM_IP to the simulator host LAN IP}
