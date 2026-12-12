@@ -1,0 +1,15 @@
+{
+  "schema": "T69-G10-export-v1",
+  "status": "frozen candidate pending native qualification",
+  "source_hashes": "source.sha256",
+  "solver": {"N":256,"precision":"FP64","velocity_seed":670001,"forcing_seed":671235,"scalar_seed":7,"nu":0.0022,"kappa":0.0022,"dt_max":0.005},
+  "spin_up":30,
+  "sample_until":50,
+  "turnover_reference":"Publisher shell spectrum and spectral_summary evaluated at first integrated state at or after spin-up boundary. L_int/u_rms fixed for remaining trajectory. The reference spectrum, first-crossing time and inputs are retained in native.jsonl.",
+  "cadence":"0.05 * fixed T_L; targets 30 + index*cadence; actual first integrated state at or after target, publisher timing tolerance 1e-9 for frames",
+  "frame_acceptance":"Instantaneous k_max_eta and k_max_eta_B >= 1.5; Sc=1; report rejected targets without allocating files",
+  "cursors":"One diagnostic per integration step; separate schedule index increments on each opportunity including rejects; accepted file index increments only on admission; terminal checkpoint records all counters, next target and last diagnostic step",
+  "output":{"ledger":"native.jsonl","native_frame_path":"frames/frameNNN.pt","axis_order":"z,y,x; velocity component axis first u,v,w","frames":"FP32 velocity, pressure, scalar","terminal":"FP64/complex128 coupled state and RNGs; evidence only, resume disabled"},
+  "limits":{"attempt_seconds":21600,"overall_seconds":28800,"min_free_vram_gib":18,"allocator_fraction":0.55,"min_private_scratch_bytes":80000000000},
+  "native_qualification":{"seed":919001,"spin_up":0.03,"sample_until":0.38,"precision":"FP64","N":256,"not_pilot_history":true}
+}

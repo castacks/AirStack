@@ -14,3 +14,7 @@
 T68 proved numerical behavior and bounded throughput on the available device. Before T69, the project still needs a reserved execution window and a native-time export dry run. Full-history stationarity, resolution and closure are pilot outcomes. Physical forecast relevance still requires its own independently measured evidence.
 
 [T67 replication and statistical design](../tide-solver-reproduction/REPLICATION_PROTOCOL.md) · [T68 bounded evidence and budget](README.md)
+
+[T69-G5 lifecycle and single-GPU handoff](T69_G5_LIFECYCLE.md)
+
+[T69-G10 production export, implementation and pilot disposition](t69-production/README.md)
