@@ -1,8 +1,7 @@
 # ORE-MS Engineering Dashboard
 
 Open [index.html](index.html) from this checkout in a browser. It works over
-`file://` with embedded styles and JavaScript. Repository evidence links open
-local files. Box and OSMO links require connectivity and the usual permissions.
+`file://` with embedded styles and JavaScript. Repository evidence links open GitHub files on the ore-ms-orb-development branch. GitHub, Box and OSMO links require connectivity and the usual permissions.
 
 The sidebar opens a view and stays visible on desktop. The document catalog groups the indexed sources by research purpose. Search opens matching collapsed groups and restores their default state when cleared. The DNS and stochastic group is ordered by the latest Git change date at the source revision. Search, milestone and qualification filters combine
 across views. Clear restores the selected view. The timeline shows selected
@@ -38,13 +37,13 @@ The source revision is the committed Git history cutoff. The HTML also
 fingerprints the referenced local evidence, including same-commit updates.
 The verification command checks that fingerprint, complete output,
 milestone references, WBS IDs, curated Git references, archive digest pins and
-local link targets. It also checks the retained T69–T73 dispositions, T71
+GitHub source paths against the local checkout and local navigation targets. It also checks the retained T69–T73 dispositions, T71
 stationarity values and T73 comparison data against their evidence. Review scientific scope against the linked records and
 use authorized CLI access to verify external evidence as needed.
 
 For a browser check, open the local file with networking disabled. Visit each
-sidebar view, search for `T71`, filter M11 by FAIL, clear the filters, follow a
-local source link and repeat at a narrow viewport. Verify that the page
+sidebar view, search for `T71`, filter M11 by FAIL, clear the filters, inspect a
+GitHub source link and repeat at a narrow viewport. Verify that the page
 identifies observations as dated snapshots.
 
 ## Update after every completed task

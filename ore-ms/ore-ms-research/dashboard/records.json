@@ -4,7 +4,7 @@
   "through": "T73",
   "phase": "IV",
   "infrastructure_observed": "13 December 2026 UTC",
-  "source_revision": "4926ed44c03db686776d90d3852b0f03a7a2adef",
+  "source_revision": "03fc0587050fc19e53605ac88f4e95fe00ef4dcb",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -374,6 +374,18 @@
     }
   ],
   "decisions": [
+    {
+      "id": "T74-DASH-github-links",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "GitHub source references",
+      "detail": "The generated dashboard links repository evidence and indexed documents to the ore-ms-orb-development branch on GitHub. Generation checks those source paths against the checkout.",
+      "sources": [
+        "dashboard/README.md"
+      ]
+    },
     {
       "id": "T74-DASH-v1.1",
       "milestones": [

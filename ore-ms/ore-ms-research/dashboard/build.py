@@ -34,6 +34,7 @@ WBS = "14_WORK_BREAKDOWN_STRUCTURE.csv"
 DEPENDENCIES = "17_TASK_DEPENDENCIES.csv"
 CATALOG_ROOTS = ("ore-ms/ore-ms-research", "ore-ms/docs/research/INDEX.md",
                  "ore-ms/MS_RESEARCH_HANDOFF.md")
+GITHUB_PREFIX = "https://github.com/castacks/AirStack/blob/ore-ms-orb-development/"
 EXTERNAL_HOSTS = {"app.box.com", "airlab-share-01.andrew.cmu.edu"}
 
 
@@ -60,6 +61,11 @@ def label(name):
     return str(Path(*parts[-2:])) if len(parts) > 1 else name
 
 
+def github_link(name):
+    path = local_path(name).relative_to(ROOT).as_posix()
+    return GITHUB_PREFIX + quote(path)
+
+
 def links(sources):
     rendered = []
     for name in dict.fromkeys(sources):
@@ -70,7 +76,7 @@ def links(sources):
             )) and not (url.query or url.fragment), f"Unexpected external link: {name}")
             href = name
         else:
-            href = quote(os.path.relpath(local_path(name), HERE))
+            href = github_link(name)
         rendered.append(f'<a href="{escape(href, quote=True)}">{escape(label(name))}</a>')
     return '<div class="sources">' + " ".join(rendered) + "</div>" if rendered else ""
 
@@ -265,7 +271,7 @@ def render(records, timestamp):
     for index, (name, documents) in enumerate(zip(document_names, document_groups)):
         rows = []
         for doc in documents:
-            href = quote(os.path.relpath(local_path(doc["sources"][0]), HERE))
+            href = github_link(doc["sources"][0])
             mids = " ".join(doc["milestones"])
             rows.append(f'<a class="document-row" data-record data-status="" data-milestones="{mids}" href="{escape(href, quote=True)}"><strong>{escape(doc["title"])}</strong><span>{escape(doc["detail"])}</span></a>')
         opened = " open" if index in (0, 1, 2, 5) else ""
@@ -366,7 +372,11 @@ class LinkCheck(HTMLParser):
     def validate(self):
         for link in self.links:
             url = urlsplit(link)
-            if url.scheme:
+            if link.startswith(GITHUB_PREFIX):
+                path = (ROOT / unquote(link[len(GITHUB_PREFIX):])).resolve()
+                require(path.is_relative_to(ROOT) and path.is_file() and
+                        not (url.query or url.fragment), f"Invalid GitHub source link: {link}")
+            elif url.scheme:
                 require(url.scheme == "https" and url.netloc in EXTERNAL_HOSTS, f"Unsafe link: {link}")
             elif url.path:
                 require((HERE / unquote(url.path)).resolve().is_file(), f"Broken link: {link}")
