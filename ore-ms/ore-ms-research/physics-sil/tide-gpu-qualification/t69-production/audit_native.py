@@ -14,6 +14,7 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 out = Path(sys.argv[1])
+nu = json.loads((out / "config_snapshot.json").read_text())["solver"]["nu"]
 start, end = map(float, sys.argv[2:])
 events = [json.loads(line) for line in (out / "native.jsonl").read_text().splitlines()]
 steps = [r for r in events if r["kind"] == "step"]
@@ -51,7 +52,7 @@ for idx, (op, target) in enumerate(zip(opportunities, targets, strict=True)):
     assert op["target"] == target and op["step"] == j + 1 and op["opportunity"] == idx
     assert op["t"] == times[j] and op["previous_t"] == steps[j]["previous_t"]
     assert op["next_target"] == start + (idx + 1) * cadence
-    kval = 85 * (.0022**3 / steps[j]["eps"])**.25
+    kval = 85 * (nu**3 / steps[j]["eps"])**.25
     assert math.isclose(op["k_eta"], kval) and math.isclose(op["k_eta_b"], kval)
     assert op["accepted"] == (kval >= 1.5)
     if op["accepted"]:

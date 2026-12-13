@@ -7,10 +7,12 @@ import sys
 import numpy as np
 
 out = Path(sys.argv[1])
+start, end = map(float, sys.argv[2:]) if len(sys.argv) > 2 else (30., 50.)
 rows = [json.loads(line) for line in (out/"native.jsonl").read_text().splitlines()]
 rows = [r for r in rows if r["kind"] == "step"]
 t = np.array([r["t"] for r in rows])
-assert t[0] < 30 and abs(t[-1]-50) <= 1e-12
+assert t[0] < start and abs(t[-1]-end) <= 1e-12
+block_width = (end-start)/4
 
 def val(field):
     return np.array([r[field] for r in rows])
@@ -24,8 +26,9 @@ def integral(values, lo, hi):
 verdict = {}
 for name in ("K","scalar_variance"):
     vals = val(name)
-    mean = integral(vals,30,50) / 20
-    blocks = [integral(vals,a,a+5)/5 for a in (30,35,40,45)]
+    mean = integral(vals,start,end) / (end-start)
+    blocks = [integral(vals,a,a+block_width)/block_width
+              for a in (start+i*block_width for i in range(4))]
     deviations = [abs(b-mean)/abs(mean) for b in blocks]
     verdict[name] = {"window_mean":mean,"block_means":blocks,"relative_deviations":deviations,
                      "pass":max(deviations)<=.10}
@@ -33,9 +36,9 @@ for name, field, source, sink, factor in (
         ("energy_balance","K","eps_inj","eps",1),
         ("scalar_half_variance_balance","scalar_variance","scalar_production","scalar_diffusion",.5)):
     values = val(field)
-    change = float(factor*(np.interp(50,t,values)-np.interp(30,t,values)))
-    produced = integral(val(source),30,50)
-    dissipated = integral(val(sink),30,50)
+    change = float(factor*(np.interp(end,t,values)-np.interp(start,t,values)))
+    produced = integral(val(source),start,end)
+    dissipated = integral(val(sink),start,end)
     denom = abs(produced)+abs(dissipated)
     relative = abs(change-produced+dissipated)/denom if denom else None
     verdict[name] = {"change":change,"integrated_source":produced,"integrated_sink":dissipated,
@@ -55,7 +58,7 @@ if fit.sum()>=3:
         tail = -np.exp(b + a*85*eta)/(a*eta)
         a2 = float(100*resolved/(resolved+tail))
 upticks = int((np.diff(E[(k*eta>=.5)&shell])>0).sum())
-resolution = 85*(metrics["nu"]**3/val("eps")[t>=30])**.25
+resolution = 85*(metrics["nu"]**3/val("eps")[t>=start])**.25
 fraction = float(np.mean(resolution>=1.5))
 verdict.update(A2={"percent":a2,"pass":a2 is not None and a2>=99.5},
                A4={"upticks":upticks,"pass":upticks==0},
