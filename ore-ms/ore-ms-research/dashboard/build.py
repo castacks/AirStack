@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""Build or verify the offline ORE-MS engineering dashboard."""
+import argparse
+import csv
+from collections import defaultdict
+from datetime import datetime, timezone
+from hashlib import sha256
+from html import escape
+from html.parser import HTMLParser
+import json
+from math import isfinite
+import os
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import quote, unquote, urlsplit
+
+HERE = Path(__file__).resolve().parent
+RESEARCH = HERE.parent
+ROOT = RESEARCH.parents[1]
+INDEX = HERE / "index.html"
+STATUSES = {
+    "PASS": "The stated check met its criteria within the stated scope.",
+    "FAIL": "The stated check missed a required criterion.",
+    "INCONCLUSIVE": "The evidence does not resolve the claim.",
+    "BLOCKED": "A dependency or authorization is outstanding.",
+    "DEVELOPMENT ONLY": "Exploratory or engineering evidence with a limited claim.",
+    "NOT EVALUATED": "The stated check has no result in this snapshot.",
+}
+PHASES = ["I", "I", "I", "I", "II", "II", "III", "III", "III", "III", "IV", "IV", "V"]
+MANDATE = "RESEARCH_ROADMAP_MANDATE.md"
+WBS = "14_WORK_BREAKDOWN_STRUCTURE.csv"
+DEPENDENCIES = "17_TASK_DEPENDENCIES.csv"
+CATALOG_ROOTS = ("ore-ms/ore-ms-research", "ore-ms/docs/research/INDEX.md",
+                 "ore-ms/MS_RESEARCH_HANDOFF.md")
+EXTERNAL_HOSTS = {"app.box.com", "airlab-share-01.andrew.cmu.edu"}
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def local_path(name):
+    path = (RESEARCH / name).resolve()
+    require(path.is_relative_to(ROOT) and path.is_file(), f"Missing or invalid source: {name}")
+    return path
+
+
+def label(name):
+    if name.startswith("https://"):
+        url = urlsplit(name)
+        return ("Box folder " if url.hostname == "app.box.com" else "OSMO workflow ") + url.path.split("/")[-1]
+    parts = Path(name).parts
+    return str(Path(*parts[-2:])) if len(parts) > 1 else name
+
+
+def links(sources):
+    rendered = []
+    for name in dict.fromkeys(sources):
+        if name.startswith("https://"):
+            url = urlsplit(name)
+            require(url.netloc in EXTERNAL_HOSTS and bool(re.fullmatch(
+                r"/(?:folder/\d+|workflows/[\w-]+)", url.path
+            )) and not (url.query or url.fragment), f"Unexpected external link: {name}")
+            href = name
+        else:
+            href = quote(os.path.relpath(local_path(name), HERE))
+        rendered.append(f'<a href="{escape(href, quote=True)}">{escape(label(name))}</a>')
+    return '<div class="sources">' + " ".join(rendered) + "</div>" if rendered else ""
+
+
+def read_csv(name):
+    with local_path(name).open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def slug(status):
+    return status.lower().replace(" ", "-")
+
+
+def badge(status):
+    return f'<span class="badge {slug(status)}">{escape(status)}</span>' if status else ""
+
+
+def comparison(table):
+    if not table:
+        return ""
+    columns, rows = table["columns"], table["rows"]
+    header = "".join(f'<th scope="col">{escape(col)}</th>' for col in [*columns, "Unit"])
+    body = []
+    for name, *values, unit in rows:
+        require(len(values) == len(columns) - 1 and all(
+            type(value) in (int, float) and isfinite(value) for value in values
+        ), f"Invalid comparison row: {name}")
+        cells = "".join(f"<td>{value}</td>" for value in values)
+        body.append(f'<tr><th scope="row">{escape(name)}</th>{cells}<td>{escape(unit)}</td></tr>')
+    return (f'<div class="table-scroll" tabindex="0" role="region" aria-label="Quantitative comparison">'
+            f"<table><thead><tr>{header}</tr></thead><tbody>{''.join(body)}</tbody></table></div>")
+
+
+def card(record):
+    status = record.get("status", "")
+    milestones = " ".join(record.get("milestones", []))
+    require(not status or status in STATUSES, f"Invalid qualification: {status}")
+    tags = " · ".join(filter(None, [record.get("id"), milestones, record.get("meta")]))
+    digest = record.get("sha256")
+    if digest:
+        require(bool(re.fullmatch(r"[a-f0-9]{64}", digest)), "Malformed SHA-256")
+        require(any(digest in local_path(source).read_text() for source in record["sources"]
+                    if not source.startswith("https://")), f"Missing provenance for {digest}")
+    lines = f'''<article class="record" data-record data-status="{status}" data-milestones="{milestones}">
+    <div class="record-head"><p class="record-meta">{escape(tags)}</p>{badge(status)}</div>
+    <h3>{escape(record["title"])}</h3><p>{escape(record.get("detail", ""))}</p>
+    {comparison(record.get("comparison"))}
+    {f'<p class="digest">Index SHA-256 <code>{digest}</code></p>' if digest else ""}
+    {links(record.get("sources", []))}
+    </article>'''
+    return "\n".join(line for line in lines.splitlines() if line.strip())
+
+
+def source_model(records):
+    revision = records["source_revision"]
+    require(bool(re.fullmatch(r"[a-f0-9]{40}", revision)), "Expected a full Git revision")
+    git("merge-base", "--is-ancestor", revision, "HEAD")
+    mandate = local_path(MANDATE).read_text()
+    titles = dict(re.findall(r"^\| (M\d\d) \| ([^|]+?) \|", mandate.split(
+        "### 3. Research execution phases", 1
+    )[0], re.M))
+    ids = [f"M{number:02}" for number in range(1, 14)]
+    require(list(titles) == ids == [row[0] for row in records["milestones"]],
+            "Milestone sequence differs from the mandate")
+    parsed = {"roadmap": [], "timeline": [], "work": [], "documents": []}
+    for phase, (mid, status, decision, detail, report) in zip(PHASES, records["milestones"]):
+        parsed["roadmap"].append(dict(milestones=[mid], status=status, title=titles[mid],
+                                      meta=f"Phase {phase} · {decision}", detail=detail,
+                                      sources=[report, MANDATE]))
+    task_keys = set()
+    for tid, mid, status, title, detail, commit, report in records["tasks"]:
+        require(tid not in task_keys, f"Duplicate task {tid}")
+        task_keys.add(tid)
+        resolved = git("rev-parse", "--verify", f"{commit}^{{commit}}").strip()
+        git("merge-base", "--is-ancestor", resolved, revision)
+        git("cat-file", "-e", f"{resolved}:{local_path(report).relative_to(ROOT)}")
+        stamp = git("show", "-s", "--format=%cI", resolved).strip()
+        parsed["timeline"].append(dict(id=tid, milestones=[mid], status=status, title=title,
+                                        detail=detail, meta=f"{stamp[:10]} · {commit}", sources=[report]))
+    require(records["through"] in task_keys, "Latest task lacks a timeline entry")
+    parsed["timeline"].reverse()
+    wbs = read_csv(WBS)
+    work_ids = {row["ID"] for row in wbs}
+    require(len(work_ids) == len(wbs), "Duplicate WBS IDs")
+    predecessors = defaultdict(list)
+    for edge in read_csv(DEPENDENCIES):
+        task, predecessor = edge["Task"], edge["Depends on"]
+        require({task, predecessor} <= work_ids, f"Invalid WBS dependency: {edge}")
+        predecessors[task].append(predecessor)
+    for row in wbs:
+        task = row["ID"]
+        detail = (f'{row["Verification methodology"]}. {row["Acceptance evidence"]}. '
+                  f'Predecessors: {", ".join(predecessors[task]) or "none listed"}.')
+        parsed["work"].append(dict(id=task, milestones=[row["Milestone"]], title=row["Task"],
+                                   meta=f'Planning register · {row["Disposition"]}', detail=detail,
+                                   sources=[WBS, DEPENDENCIES]))
+    for path in git("ls-files", "-z", "--", *CATALOG_ROOTS).strip("\0").split("\0"):
+        file = ROOT / path
+        if file.suffix != ".md" or file.is_relative_to(HERE):
+            continue
+        title = next((line[2:].strip() for line in file.read_text(encoding="utf-8").splitlines()
+                      if line.startswith("# ")), file.name)
+        mid = re.fullmatch(r"m(\d\d)(?:-.*)?", file.parent.name, re.I)
+        parsed["documents"].append(dict(title=title, detail=path, milestones=[mid[0][:3].upper()]
+                                        if mid else [], sources=[os.path.relpath(file, RESEARCH)]))
+    log = git("log", "--format=%H%x09%cI%x09%s", revision, "--",
+              "ore-ms/ore-ms-research", ":(exclude)ore-ms/ore-ms-research/dashboard")
+    for line in log.splitlines():
+        commit, timestamp, title = line.split("\t", 2)
+        parsed["timeline"].append(dict(id=commit[:9], meta=timestamp, title=title,
+                                        detail=commit, milestones=re.findall(r"\bM(?:0[1-9]|1[0-3])\b", title)))
+    parsed.update({key: records[key] for key in ("findings", "decisions", "infrastructure", "archives")})
+    pinned = {MANDATE, WBS, DEPENDENCIES}
+    for group in parsed.values():
+        for row in group:
+            require(set(row.get("milestones", [])) <= set(ids), f"Invalid milestone: {row}")
+            pinned.update(src for src in row.get("sources", []) if not src.startswith("https://"))
+    for key in ("findings", "decisions", "infrastructure", "archives"):
+        require(all(row.get("sources") for row in parsed[key]), f"Missing evidence in {key}")
+    source_hash = sha256()
+    for path in sorted(pinned):
+        source_hash.update(path.encode() + b"\0" + sha256(local_path(path).read_bytes()).digest())
+    return parsed, source_hash.hexdigest()
+
+
+def render(records, timestamp):
+    model, digest = source_model(records)
+    status_options = "".join(f"<option>{status}</option>" for status in STATUSES)
+    milestone_options = "".join(f"<option>{row[0]}</option>" for row in records["milestones"])
+    legend = "".join(f"<li>{badge(status)} {meaning}</li>" for status, meaning in STATUSES.items())
+    groups = [
+        ("roadmap", "Milestone roadmap", "M01–M13 · Five research phases"),
+        ("timeline", "Task and commit history", "Selected task dispositions followed by the research Git history"),
+        ("findings", "Scientific findings", "Quantitative comparisons and the limits of each claim"),
+        ("decisions", "Work and decision gates", "Proposed scope, prerequisites and unresolved decisions"),
+        ("infrastructure", "Infrastructure", "Dated OSMO, NVIDIA and Docker observations · " + escape(records["infrastructure_observed"])),
+        ("archives", "Evidence archives", "Preservation receipts, protocols, figures and source files"),
+        ("work", "Work breakdown", "Source register dispositions and predecessors"),
+        ("documents", "Source documents", "Research document inventory from tracked files"),
+    ]
+    navigation = ['<a href="#overview">Overview</a>']
+    sections = []
+    for key, title, description in groups:
+        navigation.append(f'<a href="#{key}">{title}</a>')
+        sections.append(f'''<section id="{key}" data-view aria-labelledby="{key}-title">
+        <div class="section-head"><p>{description}</p><h2 id="{key}-title">{title}</h2></div>
+        <div class="records">{''.join(card(record) for record in model[key])}</div></section>''')
+    revision = records["source_revision"]
+    critical = [model["findings"][0], model["findings"][2], model["decisions"][0]]
+    resources = links([MANDATE, "18_RESEARCH_ROADMAP.md", "M11_SCIENTIFIC_STATUS.md",
+                       "ACCEPTANCE_CONDITIONS_REGISTER.md", "dashboard/RECONCILIATION.md",
+                       "dashboard/README.md"])
+    css = (HERE / "style.css").read_text()
+    script = (HERE / "dashboard.js").read_text()
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dashboard-generated" content="{timestamp}">
+<meta name="source-revision" content="{revision}">
+<meta name="source-digest" content="{digest}">
+<title>ORE-MS Research | Engineering Dashboard</title>
+<style>{css}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="masthead">
+  <div class="brand"><span class="mark" aria-hidden="true">◈</span>
+    <div><strong>ORE-MS Research</strong><small>Engineering dashboard</small></div>
+  </div>
+  <div class="snapshot"><strong>Static snapshot · Through {escape(records["through"])}</strong>
+    <small>Generated <time datetime="{timestamp}">{timestamp.replace("T", " ").replace("Z", " UTC")}</time></small>
+  </div>
+</header>
+<div class="layout">
+<aside><nav aria-label="Dashboard views">{''.join(navigation)}</nav>
+  <div class="revision"><strong>Source revision</strong><code title="{revision}">{revision[:12]}</code>
+  <small>{escape(records["branch"])}</small></div></aside>
+<main id="main" tabindex="-1">
+  <div class="filters" hidden>
+    <label>Search records<input type="search" id="search" placeholder="Task, finding or source"></label>
+    <label>Milestone<select id="milestone"><option value="">All milestones</option>{milestone_options}</select></label>
+    <label>Qualification<select id="qualification"><option value="">All qualifications</option>{status_options}</select></label>
+    <button type="button" id="clear">Clear</button>
+  </div>
+  <p class="result" id="result" role="status" hidden></p>
+  <section id="overview" data-view aria-labelledby="overview-title">
+    <div class="hero"><p class="eyebrow">{escape(records["program"])} · Phase {escape(records["phase"])}</p>
+    <h1 id="overview-title">Predictive multispectral<br>perception</h1>
+    <p>{escape(records["goal"])}</p></div>
+    <div class="section-head"><h2>Research at {escape(records["through"])}</h2></div>
+    <div class="records">{''.join(card(record) for record in critical)}</div>
+    <div class="overview-bottom"><h2>Qualification guide</h2><ul class="legend">{legend}</ul>
+    <h2>Program sources</h2>{resources}</div>
+  </section>
+  {''.join(sections)}
+</main>
+</div>
+<script>{script}</script>
+</body>
+</html>
+'''
+
+
+class LinkCheck(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.targets = set()
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if "id" in values:
+            require(values["id"] not in self.targets, f'Duplicate HTML id: {values["id"]}')
+            self.targets.add(values["id"])
+        if tag == "a":
+            require("href" in values, "Anchor missing link")
+            self.links.add(values["href"])
+        require("src" not in values, "Dashboard assets must be embedded")
+
+    def validate(self):
+        for link in self.links:
+            url = urlsplit(link)
+            if url.scheme:
+                require(url.scheme == "https" and url.netloc in EXTERNAL_HOSTS, f"Unsafe link: {link}")
+            elif url.path:
+                require((HERE / unquote(url.path)).resolve().is_file(), f"Broken link: {link}")
+            else:
+                require(url.fragment in self.targets, f"Broken navigation: {link}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--check", action="store_true", help="Verify the committed HTML against its inputs")
+    group.add_argument("--at", help="Generate with the given UTC timestamp for byte-identical reproduction")
+    args = parser.parse_args()
+    previous = INDEX.read_text() if args.check else ""
+    timestamp = args.at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if args.check:
+        match = re.search(r'<meta name="dashboard-generated" content="([^"]+)">', previous)
+        require(match, "Dashboard generation timestamp is missing")
+        timestamp = match[1]
+    datetime.strptime(timestamp, "%Y-%m-%dT%H:%M:%SZ")
+    records = json.loads((HERE / "records.json").read_text())
+    verify_science(records)
+    output = render(records, timestamp)
+    checker = LinkCheck()
+    checker.feed(output)
+    checker.close()
+    checker.validate()
+    if args.check:
+        require(previous == output, "Dashboard differs from its inputs. Regenerate index.html.")
+    else:
+        INDEX.write_text(output, encoding="utf-8")
+    print(f'{len(records["milestones"])} milestones, {len(checker.links)} unique links, '
+          f'{len(records["findings"])} scientific findings · through {records["through"]}')
+
+
+def verify_science(records):
+    """Check the retained T71 dispositions and T73 values against their receipts."""
+    findings = {record["id"]: record for record in records["findings"]}
+    statuses = {task[0]: task[2] for task in records["tasks"]}
+    for tid, expected in (("T69", "FAIL"), ("T71", "FAIL"),
+                          ("T72", "DEVELOPMENT ONLY"), ("T73", "DEVELOPMENT ONLY")):
+        require(statuses.get(tid) == expected, f"Changed historical qualification for {tid}")
+
+    t71 = local_path("physics-sil/tide-t71/README.md").read_text()
+    require("NUMERICALLY INVALID UNDER THE LOCKED T71 CRITERIA" in t71 and
+            findings["T71-stationarity"]["status"] == "FAIL", "T71 disposition mismatch")
+    for name, observed, limit, unit in findings["T71-stationarity"]["comparison"]["rows"]:
+        line = next(line for line in t71.splitlines() if line.startswith(f"| {name} stationarity |"))
+        deviations = re.findall(r"([+−][0-9.]+)%", line)
+        worst = max(abs(float(value.replace("−", "-"))) for value in deviations)
+        require(line.split("|")[2].strip().startswith("Fail.") and observed == worst and
+                f"The limit is {limit}{unit}" in line, f"T71 stationarity value mismatch: {name}")
+
+    receipt = json.loads(local_path("physics-sil/tide-t73/results.json").read_text())
+    require(receipt["input_ledger_sha256"] in t71, "T73 input ledger differs from T71 receipt")
+    spatial = receipt["spatial"]["chronological_holdout"]
+    temporal = {row["lag"]: row for row in receipt["temporal"]["chronological_holdout"]["lags"]}
+    expected_space = [
+        [round(100 * spatial["forbidden_x_energy_fraction"], 1), 0],
+        [round(spatial["segment_variance_ratio"], 3),
+         round(receipt["segment_to_point_variance_m05"], 3)],
+        [round(spatial["spatial_corr_x_y_z"][0][1], 3), round(receipt["spatial_m05"][1], 3)],
+        [round(temporal[5][key], 4) for key in ("delta_dns", "delta_m05")],
+    ]
+    expected_scores = [
+        [round(score, 4) for score in observable["crps_m05_persistence_single"]]
+        for lag in (5, 40) for observable in temporal[lag]["observables"]
+    ]
+    for key, expected in (("T73-space", expected_space), ("T73-crps", expected_scores)):
+        finding = findings[key]
+        require(finding["status"] == "DEVELOPMENT ONLY" and
+                [row[1:-1] for row in finding["comparison"]["rows"]] == expected,
+                f"T73 display differs from numerical receipt: {key}")
+
+
+if __name__ == "__main__":
+    main()

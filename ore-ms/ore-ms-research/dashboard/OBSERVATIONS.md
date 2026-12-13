@@ -1,0 +1,20 @@
+# T74-DASH infrastructure and preservation receipts
+
+## Read-only runtime observation · 13 December 2026 UTC
+
+| Check | Observation | Evidence boundary |
+|---|---|---|
+| OSMO workflow | `airstack-dev-370`, UUID `e5f8122f472249898990b3c78687e713`, pool `airstack`, single `workspace` task reported RUNNING. The query's pod name matched the Kubernetes service-account pod claim and workspace hostname. | OSMO workflow list and verbose JSON query. |
+| Submitted resources | 10 CPUs, one `rtxpro5000` GPU, 48 GiB memory and 500 GiB storage. These fields and the one-day execution timeout matched the previous `airstack-dev-368` specification. | OSMO workflow spec for both IDs. Workspace GPU visibility was checked independently. Kubernetes denied the pod GET with HTTP 403, leaving scheduler UUID binding unverified. |
+| Scheduled execution deadline | Start `2026-12-13T17:56:52.115032Z` plus `86400` seconds gives `2026-12-14T17:56:52.115032Z`. | Derived from the OSMO query and spec. The observed running workflow had no recorded end time. Earlier termination is possible. |
+| GPU and contention | At 18:27–18:29 UTC, one NVIDIA RTX PRO 5000 Blackwell was visible, UUID `GPU-17194e29-090d-757c-9af0-2b3687c5fee8`. NVIDIA reported 2,600 / 48,935 MiB in use, 3–4% utilization and Kit PID 3725 as the sole visible consumer. Compute and graphics rows shared the same PID. | `nvidia-smi` and Docker process inventory. Other tasks and future contention are outside the observation. |
+| Isaac and PX4 | `isaac-sim-livestream` running since `2026-12-13T18:05:48Z` with restart count zero, Kit PID 3725 and PX4 PID 31723. Robot desktop and GCS containers were running. | Docker state and process inventory. Fresh frames, functional ROS/DDS delivery and client playback were not exercised. |
+
+The observations use OSMO CLI `workflow query` and `workflow spec`, `nvidia-smi`, and Docker `ps`, `inspect` and `top`. The table retains the relevant fields from those responses. The [OSMO workflow record](https://airlab-share-01.andrew.cmu.edu/workflows/airstack-dev-370) requires the normal service access.
+
+## Separate evidence-preservation check · 13 December 2026 UTC
+
+- Read back the T69 and T71 Box checksum indexes and matched their SHA-256 values against the dated evidence. T69 was `446003724e9e2e79a138ec287d19bb93c89d831435e970325fd615fef56499a8`. T71 was `d2bfd03b29dc4d917a9f73604778021275529bc194e6a80b6c85d336431f981e`. The historical member-by-member checks are documented in the [T70 diagnosis](../physics-sil/tide-diagnosis/README.md) and [T71 verification](../physics-sil/tide-t71/README.md).
+- Read back the three T70 diagnostic files and matched their SHA-256 values to the separate Box `T70-SHA256SUMS` index. Listed the T71 verification receipts.
+- Observed an open PX4 ULog descriptor in the replacement workflow. The recording remains in progress and its durable preservation has not been verified. Preserve any authorized live copy as a provisional snapshot. Use the project's [lifecycle evidence procedure](../physics-sil/tide-gpu-qualification/T69_G5_LIFECYCLE.md) for any separately authorized finalization. No logger, workflow or simulator state was changed during T74-DASH.
+- Checked dashboard freshness against the T73 evidence and the replacement-workflow snapshot. Recheck workflow identity, deadline and any new evidence before relying on this snapshot near expiration.
