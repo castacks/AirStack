@@ -4,7 +4,7 @@ Open [index.html](index.html) from this checkout in a browser. It works over
 `file://` with embedded styles and JavaScript. Repository evidence links open
 local files. Box and OSMO links require connectivity and the usual permissions.
 
-The sidebar opens a view. Search, milestone and qualification filters combine
+The sidebar opens a view and stays visible on desktop. The document catalog groups the indexed sources by research purpose. Search opens matching collapsed groups and restores their default state when cleared. The DNS and stochastic group is ordered by the latest Git change date at the source revision. Search, milestone and qualification filters combine
 across views. Clear restores the selected view. The timeline shows selected
 task dispositions followed by Git history up to the stated source revision.
 The work breakdown preserves the dispositions from the WBS and shows direct

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build or verify the offline ORE-MS engineering dashboard."""
 import argparse
+import base64
 import csv
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -97,7 +98,8 @@ def comparison(table):
         require(len(values) == len(columns) - 1 and all(
             type(value) in (int, float) and isfinite(value) for value in values
         ), f"Invalid comparison row: {name}")
-        cells = "".join(f"<td>{value}</td>" for value in values)
+        precision = max(len(str(value).partition(".")[2]) for value in values)
+        cells = "".join(f'<td class="numeric">{value:.{precision}f}</td>' for value in values)
         body.append(f'<tr><th scope="row">{escape(name)}</th>{cells}<td>{escape(unit)}</td></tr>')
     return (f'<div class="table-scroll" tabindex="0" role="region" aria-label="Quantitative comparison">'
             f"<table><thead><tr>{header}</tr></thead><tbody>{''.join(body)}</tbody></table></div>")
@@ -113,10 +115,18 @@ def card(record):
         require(bool(re.fullmatch(r"[a-f0-9]{64}", digest)), "Malformed SHA-256")
         require(any(digest in local_path(source).read_text() for source in record["sources"]
                     if not source.startswith("https://")), f"Missing provenance for {digest}")
+    secondary = "".join(f'<li>{escape(name)} {badge(value)}</li>' for name, value in record.get("checks", []))
+    figure = ""
+    if record.get("figure"):
+        image_path = local_path(record["figure"])
+        encoded = base64.b64encode(image_path.read_bytes()).decode()
+        figure = f'<details class="figure"><summary>Preview T73 comparison figure</summary><img src="data:image/png;base64,{encoded}" alt="T73 spatial and temporal comparison"></details>'
     lines = f'''<article class="record" data-record data-status="{status}" data-milestones="{milestones}">
     <div class="record-head"><p class="record-meta">{escape(tags)}</p>{badge(status)}</div>
     <h3>{escape(record["title"])}</h3><p>{escape(record.get("detail", ""))}</p>
+    {f'<ul class="checks">{secondary}</ul>' if secondary else ""}
     {comparison(record.get("comparison"))}
+    {figure}
     {f'<p class="digest">Index SHA-256 <code>{digest}</code></p>' if digest else ""}
     {links(record.get("sources", []))}
     </article>'''
@@ -148,7 +158,8 @@ def source_model(records):
         git("cat-file", "-e", f"{resolved}:{local_path(report).relative_to(ROOT)}")
         stamp = git("show", "-s", "--format=%cI", resolved).strip()
         parsed["timeline"].append(dict(id=tid, milestones=[mid], status=status, title=title,
-                                        detail=detail, meta=f"{stamp[:10]} · {commit}", sources=[report]))
+                                        detail=detail, meta=f"{stamp[:10]} · {commit}", sources=[report],
+                                        checks=records.get("task_checks", {}).get(tid, [])))
     require(records["through"] in task_keys, "Latest task lacks a timeline entry")
     parsed["timeline"].reverse()
     wbs = read_csv(WBS)
@@ -175,6 +186,11 @@ def source_model(records):
         mid = re.fullmatch(r"m(\d\d)(?:-.*)?", file.parent.name, re.I)
         parsed["documents"].append(dict(title=title, detail=path, milestones=[mid[0][:3].upper()]
                                         if mid else [], sources=[os.path.relpath(file, RESEARCH)]))
+    for finding in records["findings"]:
+        if finding["id"] == "T71-stationarity":
+            finding["checks"] = records.get("task_checks", {}).get("T71", [])
+        if finding["id"] == "T73-space":
+            finding["figure"] = "physics-sil/tide-t73/comparison.png"
     log = git("log", "--format=%H%x09%cI%x09%s", revision, "--",
               "ore-ms/ore-ms-research", ":(exclude)ore-ms/ore-ms-research/dashboard")
     for line in log.splitlines():
@@ -212,13 +228,63 @@ def render(records, timestamp):
     ]
     navigation = ['<a href="#overview">Overview</a>']
     sections = []
+    def document_group(path):
+        if path.startswith("ore-ms/docs/") or path.endswith("MS_RESEARCH_HANDOFF.md"):
+            return 5
+        relative = path.removeprefix("ore-ms/ore-ms-research/")
+        name = Path(relative).name.upper()
+        if relative.startswith("physics-sil/") and not any(word in relative for word in
+            ("geometry", "kit-", "isaac", "render-", "witness", "acquisition", "dual-product")):
+            return 1
+        if re.match(r"m(?:0[1-9]|1[01])(?:/|-review/)", relative) and any(
+            word in name for word in ("ACCEPTANCE", "VERIFICATION", "REVIEW")):
+            return 2
+        if name == "M01_ACCEPTANCE_REPORT.MD":
+            return 2
+        if relative.startswith(("isaac-readiness/", "static-isaac-", "physics-sil/")) or "ISAAC" in name or "GEOMETRY" in name:
+            return 4
+        if re.match(r"(?:m(?:0[2-9]|10)/|\d\d_)", relative):
+            return 3
+        return 0
+
+    document_groups = [[] for _ in range(6)]
+    for document in model["documents"]:
+        document_groups[document_group(document["detail"])].append(document)
+    # Git's latest change date at the selected source revision gives a stable ordering.
+    dates = {}
+    for line in git("log", "--format=%cI", "--name-only", records["source_revision"], "--", "ore-ms/ore-ms-research/physics-sil").splitlines():
+        if re.match(r"^\d{4}-\d\d-\d\dT", line):
+            current_date = line
+        elif line and line not in dates:
+            dates[line] = current_date
+    document_groups[1].sort(key=lambda row: (dates.get(row["detail"], ""), row["detail"]), reverse=True)
+    document_names = ["Active Program Governance & Status", "Active Physics / DNS & Stochastic Track",
+                      "Milestone Acceptance & Review Reports", "Frozen Baseline Specifications",
+                      "Isaac Sim & Geometry Diagnostics", "Pre-Pivot Origin"]
+    catalog = []
+    for index, (name, documents) in enumerate(zip(document_names, document_groups)):
+        rows = []
+        for doc in documents:
+            href = quote(os.path.relpath(local_path(doc["sources"][0]), HERE))
+            mids = " ".join(doc["milestones"])
+            rows.append(f'<a class="document-row" data-record data-status="" data-milestones="{mids}" href="{escape(href, quote=True)}"><strong>{escape(doc["title"])}</strong><span>{escape(doc["detail"])}</span></a>')
+        opened = " open" if index in (0, 1, 2, 5) else ""
+        pre = ' <span class="pre-pivot">PRE-PIVOT</span>' if index == 5 else ""
+        catalog.append(f'<details class="document-group"{opened}><summary>{escape(name)}{pre} <span class="group-count">{len(documents)} documents</span></summary><div>{"".join(rows)}</div></details>')
+    findings_sections = []
+    for heading, findings in (("DNS & Stochastic Discrepancy", model["findings"][:3]),
+                              ("M11 Verification & Isaac Sim", model["findings"][3:])):
+        findings_sections.append(f'<h3 class="findings-heading">{escape(heading)}</h3><div class="records">{"".join(card(row) for row in findings)}</div>')
     for key, title, description in groups:
         navigation.append(f'<a href="#{key}">{title}</a>')
+        content = ("".join(catalog) if key == "documents" else
+                   "".join(findings_sections) if key == "findings" else
+                   '<div class="records">' + "".join(card(record) for record in model[key]) + '</div>')
         sections.append(f'''<section id="{key}" data-view aria-labelledby="{key}-title">
         <div class="section-head"><p>{description}</p><h2 id="{key}-title">{title}</h2></div>
-        <div class="records">{''.join(card(record) for record in model[key])}</div></section>''')
+        {content}</section>''')
     revision = records["source_revision"]
-    critical = [model["findings"][0], model["findings"][2], model["decisions"][0]]
+
     resources = links([MANDATE, "18_RESEARCH_ROADMAP.md", "M11_SCIENTIFIC_STATUS.md",
                        "ACCEPTANCE_CONDITIONS_REGISTER.md", "dashboard/RECONCILIATION.md",
                        "dashboard/README.md"])
@@ -259,10 +325,14 @@ def render(records, timestamp):
   <p class="result" id="result" role="status" hidden></p>
   <section id="overview" data-view aria-labelledby="overview-title">
     <div class="hero"><p class="eyebrow">{escape(records["program"])} · Phase {escape(records["phase"])}</p>
-    <h1 id="overview-title">Predictive multispectral<br>perception</h1>
+    <h1 id="overview-title">Predictive multispectral perception</h1>
     <p>{escape(records["goal"])}</p></div>
-    <div class="section-head"><h2>Research at {escape(records["through"])}</h2></div>
-    <div class="records">{''.join(card(record) for record in critical)}</div>
+    <div class="summary-tiles">
+      <a href="#roadmap"><span>Current research phase</span><strong>Phase {escape(records["phase"])}</strong><small>Verification and physical validation</small></a>
+      <a href="#findings"><span>Latest completed scientific result</span><strong>T73</strong><small>Exploratory covariance comparison</small></a>
+      <a href="#decisions"><span>Next proposed scientific decision</span><strong>T74</strong><small>Phase-aligned band comparison</small></a>
+      <a href="#infrastructure"><span>Last observed runtime</span><strong>airstack-dev-370</strong><small>13 December 2026 · 18:27 UTC</small></a>
+    </div>
     <div class="overview-bottom"><h2>Qualification guide</h2><ul class="legend">{legend}</ul>
     <h2>Program sources</h2>{resources}</div>
   </section>
@@ -289,7 +359,9 @@ class LinkCheck(HTMLParser):
         if tag == "a":
             require("href" in values, "Anchor missing link")
             self.links.add(values["href"])
-        require("src" not in values, "Dashboard assets must be embedded")
+        if "src" in values:
+            require(tag == "img" and values["src"].startswith("data:image/png;base64,"),
+                    "Dashboard assets must be embedded")
 
     def validate(self):
         for link in self.links:

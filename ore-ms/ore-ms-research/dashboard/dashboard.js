@@ -15,6 +15,10 @@ function clearFilters() {
   qualification.value = "";
 }
 
+const documentGroups = [...document.querySelectorAll(".document-group")];
+const initialGroupState = new Map(documentGroups.map(group => [group, group.open]));
+let wasFiltering = false;
+
 function render() {
   const selected = views.find(view => "#" + view.id === location.hash) || views[0];
   const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -29,6 +33,17 @@ function render() {
     record.hidden = filtering && !matches;
     if (filtering && matches) count++;
   }
+
+  for (const group of documentGroups) {
+    const visible = group.querySelectorAll("[data-record]:not([hidden])").length;
+    group.hidden = filtering && !visible;
+    if (filtering) group.open = true;
+    else if (wasFiltering) group.open = initialGroupState.get(group);
+    group.querySelector(".group-count").textContent = filtering
+      ? `${visible} matching`
+      : `${group.querySelectorAll("[data-record]").length} documents`;
+  }
+  wasFiltering = filtering;
 
   views.forEach((view, index) => {
     view.hidden = filtering

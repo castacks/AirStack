@@ -4,61 +4,613 @@
   "through": "T73",
   "phase": "IV",
   "infrastructure_observed": "13 December 2026 UTC",
-  "source_revision": "1c8e44564fad59d9e00c38989a9fd140907b8217",
+  "source_revision": "4926ed44c03db686776d90d3852b0f03a7a2adef",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
-    ["M01", "PASS", "Conditionally accepted", "G0–G6 passed for deterministic synthetic baselines. Physical validation and organizational assurance remain open.", "M01_ACCEPTANCE_REPORT.md"],
-    ["M02", "PASS", "Conditionally accepted", "V01–V06 passed for synthetic visible-light degradation. Physical spectral response and multiple-scattering validity remain open.", "m02/ACCEPTANCE_REPORT.md"],
-    ["M03", "PASS", "Conditionally accepted", "V01–V07 passed for synthetic LWIR transport and detector controls. Physical response and atmospheric coefficients remain open.", "m03/ACCEPTANCE_REPORT.md"],
-    ["M04", "PASS", "Conditionally accepted", "V01–V08 passed for the declared planar primitives and binary visibility. Complex geometry and physical registration remain open.", "m04/ACCEPTANCE_REPORT.md"],
-    ["M05", "PASS", "Conditionally accepted", "V01–V09 passed for the prescribed synthetic stochastic model. T73 identifies a structural discrepancy under its mapped DNS comparison. Independent simulator and physical evolution claims remain open.", "m05/ACCEPTANCE_REPORT.md"],
-    ["M06", "PASS", "Conditionally accepted", "V01–V10 passed for the frozen paired synthetic data and coupling. Native, whole-sequence and physical coupling remain open.", "m06/ACCEPTANCE_REPORT.md"],
-    ["M07", "PASS", "Conditionally accepted", "V01–V07 and V09–V10 passed with range and other nuisances constrained. V08 was not tested. Joint unknown range/extinction and latent-driver identification remain open under AC10.", "m07/ACCEPTANCE_REPORT.md"],
-    ["M08", "PASS", "Conditionally accepted", "V01–V10 passed for the declared fixed-path conditional model. Mismatch and nuisance robustness remain open under AC17/AC19.", "m08/ACCEPTANCE_REPORT.md"],
-    ["M09", "PASS", "Accepted with conditions", "V01–V10 passed for the synthetic learning comparison. Unseen mechanism and nuisance robustness remain open under AC21.", "m09/ACCEPTANCE_REPORT.md"],
-    ["M10", "PASS", "R1 accepted with conditions", "The controlled synthetic comparison supports the scoped acceptance. Broader fusion transfer is inconclusive. The frozen path lacks an M08 consumer. T54 supplies a separate candidate contract.", "m10/experiment/ACCEPTANCE_REPORT.md"],
-    ["M11", "INCONCLUSIVE", "R1 accepted with conditions", "Matched numerical and synthetic checks support the scoped acceptance. V09 and V11 remain inconclusive. R4 exact cadence failed and the affected INT-17 scope is held. Whole-simulator agreement remains open.", "m11-review/README.md"],
-    ["M12", "BLOCKED", "Offline design authorized", "Physical execution requires a qualified bench, traceable references, calibration and timing, task-specific predecessors and execution authorization.", "M12_BENCH_READINESS_R1.md"],
-    ["M13", "BLOCKED", "Authorization pending", "Integration awaits qualified upstream evidence and Director authorization. AC01 applies to formal acceptance.", "RESEARCH_ROADMAP_MANDATE.md"]
+    [
+      "M01",
+      "PASS",
+      "Conditionally accepted",
+      "G0–G6 passed for deterministic synthetic baselines. Physical validation and organizational assurance remain open.",
+      "M01_ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M02",
+      "PASS",
+      "Conditionally accepted",
+      "V01–V06 passed for synthetic visible-light degradation. Physical spectral response and multiple-scattering validity remain open.",
+      "m02/ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M03",
+      "PASS",
+      "Conditionally accepted",
+      "V01–V07 passed for synthetic LWIR transport and detector controls. Physical response and atmospheric coefficients remain open.",
+      "m03/ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M04",
+      "PASS",
+      "Conditionally accepted",
+      "V01–V08 passed for the declared planar primitives and binary visibility. Complex geometry and physical registration remain open.",
+      "m04/ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M05",
+      "PASS",
+      "Conditionally accepted",
+      "V01–V09 passed for the prescribed synthetic stochastic model. T73 identifies a structural discrepancy under its mapped DNS comparison. Independent simulator and physical evolution claims remain open.",
+      "m05/ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M06",
+      "PASS",
+      "Conditionally accepted",
+      "V01–V10 passed for the frozen paired synthetic data and coupling. Native, whole-sequence and physical coupling remain open.",
+      "m06/ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M07",
+      "PASS",
+      "Conditionally accepted",
+      "V01–V07 and V09–V10 passed with range and other nuisances constrained. V08 was not tested. Joint unknown range/extinction and latent-driver identification remain open under AC10.",
+      "m07/ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M08",
+      "PASS",
+      "Conditionally accepted",
+      "V01–V10 passed for the declared fixed-path conditional model. Mismatch and nuisance robustness remain open under AC17/AC19.",
+      "m08/ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M09",
+      "PASS",
+      "Accepted with conditions",
+      "V01–V10 passed for the synthetic learning comparison. Unseen mechanism and nuisance robustness remain open under AC21.",
+      "m09/ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M10",
+      "PASS",
+      "R1 accepted with conditions",
+      "The controlled synthetic comparison supports the scoped acceptance. Broader fusion transfer is inconclusive. The frozen path lacks an M08 consumer. T54 supplies a separate candidate contract.",
+      "m10/experiment/ACCEPTANCE_REPORT.md"
+    ],
+    [
+      "M11",
+      "INCONCLUSIVE",
+      "R1 accepted with conditions",
+      "Matched numerical and synthetic checks support the scoped acceptance. V09 and V11 remain inconclusive. R4 exact cadence failed and the affected INT-17 scope is held. Whole-simulator agreement remains open.",
+      "m11-review/README.md"
+    ],
+    [
+      "M12",
+      "BLOCKED",
+      "Offline design authorized",
+      "Physical execution requires a qualified bench, traceable references, calibration and timing, task-specific predecessors and execution authorization.",
+      "M12_BENCH_READINESS_R1.md"
+    ],
+    [
+      "M13",
+      "BLOCKED",
+      "Authorization pending",
+      "Integration awaits qualified upstream evidence and Director authorization. AC01 applies to formal acceptance.",
+      "RESEARCH_ROADMAP_MANDATE.md"
+    ]
   ],
   "tasks": [
-    ["M11-SIL-T58", "M11", "PASS", "Isaac target scene and independent reference", "Scene validation passed in the exercised runtime. The LWIR sensor path remains unqualified.", "2135532db", "physics-sil/target-scene-validation/README.md"],
-    ["M11-SIL-T66", "M11", "BLOCKED", "Independent-history generalization", "Available histories are exposed or unsuitable for an independent holdout.", "278db3047", "physics-sil/independent-history-generalization/README.md"],
-    ["T67", "M11", "PASS", "Bounded CPU reproduction", "Verified a bounded TIDE solver reproduction and designed independent-history replication.", "141392999", "physics-sil/tide-solver-reproduction/README.md"],
-    ["T68", "M11", "PASS", "Bounded CUDA and restart qualification", "23 selected CUDA tests passed and full-state restart was exact in the bounded fixture. Production admission had separate gates.", "01844fa63", "physics-sil/tide-gpu-qualification/README.md"],
-    ["T69", "M11", "FAIL", "Production export and development pilot", "Execution and export integrity passed. Stationarity and instantaneous resolution persistence failed.", "3c652657a", "physics-sil/tide-gpu-qualification/t69-production/README.md"],
-    ["T70", "M11", "DEVELOPMENT ONLY", "T69 resolution diagnosis", "Preserved and audited T69, diagnosed resolution failure and proposed a bounded T71 pilot.", "bdf0cd076", "physics-sil/tide-diagnosis/README.md"],
-    ["T71", "M11", "FAIL", "Resolved pilot and stationarity gate", "Reached solver time 60 with gap-free export. K and scalar half-variance both failed the locked stationarity gate.", "28e6c2238", "physics-sil/tide-t71/README.md"],
-    ["T72", "M11", "DEVELOPMENT ONLY", "Scalar variability and forecast structure", "Audited the late scalar surge and evaluated exploratory forecast diagnostics within T71.", "7f653de39", "physics-sil/tide-t72/README.md"],
-    ["T73", "M11", "DEVELOPMENT ONLY", "Frozen M05 covariance comparison", "Found a structural discrepancy in the mapped latent-field comparison using one nonstationary development history.", "1c8e44564", "physics-sil/tide-t73/README.md"]
+    [
+      "M11-SIL-T58",
+      "M11",
+      "PASS",
+      "Isaac target scene and independent reference",
+      "Scene validation passed in the exercised runtime. The LWIR sensor path remains unqualified.",
+      "2135532db",
+      "physics-sil/target-scene-validation/README.md"
+    ],
+    [
+      "M11-SIL-T66",
+      "M11",
+      "BLOCKED",
+      "Independent-history generalization",
+      "Available histories are exposed or unsuitable for an independent holdout.",
+      "278db3047",
+      "physics-sil/independent-history-generalization/README.md"
+    ],
+    [
+      "T67",
+      "M11",
+      "PASS",
+      "Bounded CPU reproduction",
+      "Verified a bounded TIDE solver reproduction and designed independent-history replication.",
+      "141392999",
+      "physics-sil/tide-solver-reproduction/README.md"
+    ],
+    [
+      "T68",
+      "M11",
+      "PASS",
+      "Bounded CUDA and restart qualification",
+      "23 selected CUDA tests passed and full-state restart was exact in the bounded fixture. Production admission had separate gates.",
+      "01844fa63",
+      "physics-sil/tide-gpu-qualification/README.md"
+    ],
+    [
+      "T69",
+      "M11",
+      "FAIL",
+      "Production export and development pilot",
+      "Execution and export integrity passed. Stationarity and instantaneous resolution persistence failed.",
+      "3c652657a",
+      "physics-sil/tide-gpu-qualification/t69-production/README.md"
+    ],
+    [
+      "T70",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "T69 resolution diagnosis",
+      "Preserved and audited T69, diagnosed resolution failure and proposed a bounded T71 pilot.",
+      "bdf0cd076",
+      "physics-sil/tide-diagnosis/README.md"
+    ],
+    [
+      "T71",
+      "M11",
+      "FAIL",
+      "Resolved pilot and stationarity gate",
+      "Reached solver time 60 with gap-free export. K and scalar half-variance both failed the locked stationarity gate.",
+      "28e6c2238",
+      "physics-sil/tide-t71/README.md"
+    ],
+    [
+      "T72",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Scalar variability and forecast structure",
+      "Audited the late scalar surge and evaluated exploratory forecast diagnostics within T71.",
+      "7f653de39",
+      "physics-sil/tide-t72/README.md"
+    ],
+    [
+      "T73",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Frozen M05 covariance comparison",
+      "Found a structural discrepancy in the mapped latent-field comparison using one nonstationary development history.",
+      "1c8e44564",
+      "physics-sil/tide-t73/README.md"
+    ]
   ],
   "findings": [
-    {"id":"T73-space","milestones":["M05","M11"],"status":"DEVELOPMENT ONLY","title":"Frozen M05 misses longitudinal spectral support","detail":"Primary time holdout 45–60. The period-matched M05 kernel has zero energy at harmonics n ≥ 3. The DNS estimate comes from one failed development history. Segment length was 16 grid cells.","sources":["physics-sil/tide-t73/README.md","physics-sil/tide-t73/protocol.md","physics-sil/tide-t73/results.json","physics-sil/tide-t73/comparison.png"],"comparison":{"columns":["Quantity","DNS","Frozen M05"],"rows":[["Longitudinal energy, n ≥ 3",25.4,0,"%"],["Segment / point variance",0.916,0.979,"ratio"],["Longitudinal correlation at 16 cells",0.643,0.874,"ρ"],["Segment minus point autocorrelation at lag 0.550",0.0677,0.0002,"Δρ"]]}},
-    {"id":"T73-crps","milestones":["M05","M08","M11"],"status":"DEVELOPMENT ONLY","title":"Forecast scores on the T71 time holdout","detail":"CRPS uses calibration point-SD units and matched cases. Lower is better. Overlapping residuals and one nonstationary history limit inference. The direct latent conditioning differs from the M08 observation likelihood and physical clock.","sources":["physics-sil/tide-t73/README.md","physics-sil/tide-t73/results.json"],"comparison":{"columns":["Lag and endpoint","Frozen M05","Persistence","Single exponential"],"rows":[["0.550 · Point",0.3882,0.5483,0.3884,"CRPS"],["0.550 · Segment",0.3351,0.4662,0.3343,"CRPS"],["4.403 · Point",0.6036,0.9504,0.5968,"CRPS"],["4.403 · Segment",0.5798,0.9023,0.5691,"CRPS"]]}},
-    {"id":"T71-stationarity","milestones":["M11"],"status":"FAIL","title":"Both locked stationarity criteria failed","detail":"Maximum absolute deviations of fixed five-unit block means across solver times 40–60. Resolution, integrated balances and gap-free export passed independently.","sources":["physics-sil/tide-t71/README.md"],"comparison":{"columns":["Criterion","Observed","Limit"],"rows":[["K",10.50,10,"%"],["Scalar half-variance",53.30,10,"%"]]}},
-    {"id":"M11-V09","milestones":["M10","M11"],"status":"INCONCLUSIVE","title":"Pooled fusion transfer","detail":"The review reproduced the pooled difference of −0.572 percentage points. The submitted interval crosses zero and the missing decision data limit its independent reproduction. Large-offset recovery is fixture-specific.","sources":["m11-review/README.md","m11/VERIFICATION_REPORT.md"]},
-    {"id":"M11-V05","milestones":["M04","M11"],"status":"PASS","title":"Matched planar geometry","detail":"Zero first-hit ID discrepancies across 3,300 pixel-center rays. Maximum range error was 3.55 × 10⁻¹⁵ m. Independent native scene geometry remains open.","sources":["m11/GEOMETRY_COMPARISON.md","18_RESEARCH_ROADMAP.md"]},
-    {"id":"R4-cadence","milestones":["M11"],"status":"FAIL","title":"Exact native cadence","detail":"Tick 10 to 11 advanced 100,000,001 ns against the required 100,000,000 ns. Option A preserved the failure and held the affected INT-17 gate. Native writer association and historical Robot 1 restoration passed separately.","sources":["18_RESEARCH_ROADMAP.md","STATIC_ISAAC_CLOCK_PRECISION_R4.md"]},
-    {"id":"R4-sealed","milestones":["M11"],"status":"NOT EVALUATED","title":"Sealed native geometry receipt","detail":"The cadence stop precluded the locked endpoint capture and exact-time TF checks. The issue-only offline geometry adapter has a separate scope.","sources":["18_RESEARCH_ROADMAP.md","OFFLINE_GEOMETRY_M08_ADAPTER_R1.md"]}
+    {
+      "id": "T73-space",
+      "milestones": [
+        "M05",
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Frozen M05 misses longitudinal spectral support",
+      "detail": "Primary time holdout 45–60. The period-matched M05 kernel has zero energy at harmonics n ≥ 3. The DNS estimate comes from one failed development history. Segment length was 16 grid cells.",
+      "sources": [
+        "physics-sil/tide-t73/README.md",
+        "physics-sil/tide-t73/protocol.md",
+        "physics-sil/tide-t73/results.json",
+        "physics-sil/tide-t73/comparison.png"
+      ],
+      "comparison": {
+        "columns": [
+          "Quantity",
+          "DNS",
+          "Frozen M05"
+        ],
+        "rows": [
+          [
+            "Longitudinal energy, n ≥ 3",
+            25.4,
+            0,
+            "%"
+          ],
+          [
+            "Segment / point variance",
+            0.916,
+            0.979,
+            "ratio"
+          ],
+          [
+            "Longitudinal correlation at 16 cells",
+            0.643,
+            0.874,
+            "ρ"
+          ],
+          [
+            "Segment minus point autocorrelation at lag 0.550",
+            0.0677,
+            0.0002,
+            "Δρ"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T73-crps",
+      "milestones": [
+        "M05",
+        "M08",
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Forecast scores on the T71 time holdout",
+      "detail": "CRPS uses calibration point-SD units and matched cases. Lower is better. Overlapping residuals and one nonstationary history limit inference. The direct latent conditioning differs from the M08 observation likelihood and physical clock.",
+      "sources": [
+        "physics-sil/tide-t73/README.md",
+        "physics-sil/tide-t73/results.json"
+      ],
+      "comparison": {
+        "columns": [
+          "Lag and endpoint",
+          "Frozen M05",
+          "Persistence",
+          "Single exponential"
+        ],
+        "rows": [
+          [
+            "0.550 · Point",
+            0.3882,
+            0.5483,
+            0.3884,
+            "CRPS"
+          ],
+          [
+            "0.550 · Segment",
+            0.3351,
+            0.4662,
+            0.3343,
+            "CRPS"
+          ],
+          [
+            "4.403 · Point",
+            0.6036,
+            0.9504,
+            0.5968,
+            "CRPS"
+          ],
+          [
+            "4.403 · Segment",
+            0.5798,
+            0.9023,
+            0.5691,
+            "CRPS"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "T71-stationarity",
+      "milestones": [
+        "M11"
+      ],
+      "status": "FAIL",
+      "title": "Both locked stationarity criteria failed",
+      "detail": "Maximum absolute deviations of fixed five-unit block means across solver times 40–60. Resolution, integrated balances and gap-free export passed independently.",
+      "sources": [
+        "physics-sil/tide-t71/README.md"
+      ],
+      "comparison": {
+        "columns": [
+          "Criterion",
+          "Observed",
+          "Limit"
+        ],
+        "rows": [
+          [
+            "K",
+            10.5,
+            10,
+            "%"
+          ],
+          [
+            "Scalar half-variance",
+            53.3,
+            10,
+            "%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M11-V09",
+      "milestones": [
+        "M10",
+        "M11"
+      ],
+      "status": "INCONCLUSIVE",
+      "title": "Pooled fusion transfer",
+      "detail": "The review reproduced the pooled difference of −0.572 percentage points. The submitted interval crosses zero and the missing decision data limit its independent reproduction. Large-offset recovery is fixture-specific.",
+      "sources": [
+        "m11-review/README.md",
+        "m11/VERIFICATION_REPORT.md"
+      ]
+    },
+    {
+      "id": "M11-V05",
+      "milestones": [
+        "M04",
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Matched planar geometry",
+      "detail": "Zero first-hit ID discrepancies across 3,300 pixel-center rays. Maximum range error was 3.55 × 10⁻¹⁵ m. Independent native scene geometry remains open.",
+      "sources": [
+        "m11/GEOMETRY_COMPARISON.md",
+        "18_RESEARCH_ROADMAP.md"
+      ]
+    },
+    {
+      "id": "R4-cadence",
+      "milestones": [
+        "M11"
+      ],
+      "status": "FAIL",
+      "title": "Exact native cadence",
+      "detail": "Tick 10 to 11 advanced 100,000,001 ns against the required 100,000,000 ns. Option A preserved the failure and held the affected INT-17 gate. Native writer association and historical Robot 1 restoration passed separately.",
+      "sources": [
+        "18_RESEARCH_ROADMAP.md",
+        "STATIC_ISAAC_CLOCK_PRECISION_R4.md"
+      ]
+    },
+    {
+      "id": "R4-sealed",
+      "milestones": [
+        "M11"
+      ],
+      "status": "NOT EVALUATED",
+      "title": "Sealed native geometry receipt",
+      "detail": "The cadence stop precluded the locked endpoint capture and exact-time TF checks. The issue-only offline geometry adapter has a separate scope.",
+      "sources": [
+        "18_RESEARCH_ROADMAP.md",
+        "OFFLINE_GEOMETRY_M08_ADAPTER_R1.md"
+      ]
+    }
   ],
   "decisions": [
-    {"id":"T74-DASH","milestones":["M11"],"status":"PASS","title":"Offline dashboard delivery","detail":"The engineering snapshot covers scientific work through T73. The local build checks evidence, links and historical dispositions. Offline Chromium verified navigation, combined filters and responsive layout at desktop and mobile widths.", "sources":["dashboard/README.md","dashboard/RECONCILIATION.md","dashboard/OBSERVATIONS.md"]},
-    {"id":"T74-science","milestones":["M05","M11"],"status":"NOT EVALUATED","title":"Proposed T74 phase-aligned band comparison","detail":"Director decision pending on the proposed offline science task. Freeze low and additional Fourier bands, phase alignment and uncertainty method. Compare shared versus band-dependent relaxation with fixed slab/time splits. T74-DASH is the engineering assignment.", "sources":["physics-sil/tide-t73/README.md"]},
-    {"id":"independent-roster","milestones":["M05","M06","M08","M11"],"status":"BLOCKED","title":"Independent stochastic and forecast validation","detail":"Require a qualified observable and independent, unexposed histories with prospective equilibration and stationary sampling criteria. A diagnostics-only continuation of T71 would address relaxation within that history and requires separate authorization.", "sources":["physics-sil/independent-history-generalization/README.md","physics-sil/tide-t72/README.md","18_RESEARCH_ROADMAP.md"]},
-    {"id":"paired-perception","milestones":["M08","M10","M11"],"status":"BLOCKED","title":"Paired forecast-to-perception evaluation","detail":"Qualify the matched decision-time forecast, native paired RGB/LWIR acquisition, exposure witnesses and independent reference before scoring. The T58 scene check leaves an LWIR gap.", "sources":["physics-sil/fusion-propagation/t57-design/README.md","physics-sil/target-scene-validation/README.md","m10/forecast-consumer/README.md"]},
-    {"id":"int17","milestones":["M11","M12","M13"],"status":"BLOCKED","title":"INT-17 closure by downstream use","detail":"Keep the R4 route held under Option A. Resolve task-specific evidence for MATH-24 and INT-18 separately from bench work without an INT-17 predecessor path. Full independent replay and renderer/transport qualification remain incomplete.", "sources":["18_RESEARCH_ROADMAP.md","17_TASK_DEPENDENCIES.csv","m11-review/README.md"]},
-    {"id":"bench","milestones":["M12","M13"],"status":"BLOCKED","title":"Physical bench and world-model integration","detail":"Secure a bench owner, traceable reference instruments, calibrated synchronized sensors and authorization for M12 physical work. M13 adds upstream evidence, interface, fault, compute and replay checks plus formal AC01 assurance.", "sources":["M12_BENCH_READINESS_R1.md","M12_STATIONARY_FORECAST_PROTOCOL.md","ACCEPTANCE_CONDITIONS_REGISTER.md","RESEARCH_ROADMAP_MANDATE.md"]}
+    {
+      "id": "T74-DASH-v1.1",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Dashboard visual and navigation refinement",
+      "detail": "Grouped the research catalog, added scoped T71 checks, improved navigation and verified offline desktop and mobile behavior. Scientific evidence remains through T73.",
+      "sources": [
+        "dashboard/README.md",
+        "dashboard/RECONCILIATION.md"
+      ]
+    },
+    {
+      "id": "T74-DASH",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Offline dashboard delivery",
+      "detail": "The engineering snapshot covers scientific work through T73. The local build checks evidence, links and historical dispositions. Offline Chromium verified navigation, combined filters and responsive layout at desktop and mobile widths.",
+      "sources": [
+        "dashboard/README.md",
+        "dashboard/RECONCILIATION.md",
+        "dashboard/OBSERVATIONS.md"
+      ]
+    },
+    {
+      "id": "T74-science",
+      "milestones": [
+        "M05",
+        "M11"
+      ],
+      "status": "NOT EVALUATED",
+      "title": "Proposed T74 phase-aligned band comparison",
+      "detail": "Director decision pending on the proposed offline science task. Freeze low and additional Fourier bands, phase alignment and uncertainty method. Compare shared versus band-dependent relaxation with fixed slab/time splits. T74-DASH is the engineering assignment.",
+      "sources": [
+        "physics-sil/tide-t73/README.md"
+      ]
+    },
+    {
+      "id": "independent-roster",
+      "milestones": [
+        "M05",
+        "M06",
+        "M08",
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "Independent stochastic and forecast validation",
+      "detail": "Require a qualified observable and independent, unexposed histories with prospective equilibration and stationary sampling criteria. A diagnostics-only continuation of T71 would address relaxation within that history and requires separate authorization.",
+      "sources": [
+        "physics-sil/independent-history-generalization/README.md",
+        "physics-sil/tide-t72/README.md",
+        "18_RESEARCH_ROADMAP.md"
+      ]
+    },
+    {
+      "id": "paired-perception",
+      "milestones": [
+        "M08",
+        "M10",
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "Paired forecast-to-perception evaluation",
+      "detail": "Qualify the matched decision-time forecast, native paired RGB/LWIR acquisition, exposure witnesses and independent reference before scoring. The T58 scene check leaves an LWIR gap.",
+      "sources": [
+        "physics-sil/fusion-propagation/t57-design/README.md",
+        "physics-sil/target-scene-validation/README.md",
+        "m10/forecast-consumer/README.md"
+      ]
+    },
+    {
+      "id": "int17",
+      "milestones": [
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "status": "BLOCKED",
+      "title": "INT-17 closure by downstream use",
+      "detail": "Keep the R4 route held under Option A. Resolve task-specific evidence for MATH-24 and INT-18 separately from bench work without an INT-17 predecessor path. Full independent replay and renderer/transport qualification remain incomplete.",
+      "sources": [
+        "18_RESEARCH_ROADMAP.md",
+        "17_TASK_DEPENDENCIES.csv",
+        "m11-review/README.md"
+      ]
+    },
+    {
+      "id": "bench",
+      "milestones": [
+        "M12",
+        "M13"
+      ],
+      "status": "BLOCKED",
+      "title": "Physical bench and world-model integration",
+      "detail": "Secure a bench owner, traceable reference instruments, calibrated synchronized sensors and authorization for M12 physical work. M13 adds upstream evidence, interface, fault, compute and replay checks plus formal AC01 assurance.",
+      "sources": [
+        "M12_BENCH_READINESS_R1.md",
+        "M12_STATIONARY_FORECAST_PROTOCOL.md",
+        "ACCEPTANCE_CONDITIONS_REGISTER.md",
+        "RESEARCH_ROADMAP_MANDATE.md"
+      ]
+    }
   ],
   "infrastructure": [
-    {"id":"osmo370","milestones":["M11"],"status":"PASS","title":"Replacement workflow identity and submitted allocation","detail":"OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier.", "sources":["dashboard/OBSERVATIONS.md","https://airlab-share-01.andrew.cmu.edu/workflows/airstack-dev-370"]},
-    {"id":"gpu370","milestones":["M11"],"status":"PASS","title":"Workspace GPU visibility and observed use","detail":"One NVIDIA RTX PRO 5000 Blackwell (GPU-17194e29-090d-757c-9af0-2b3687c5fee8) visible to the workspace. At 18:27 UTC it used 2,600 of 48,935 MiB. Kit PID 3725 was the sole visible GPU consumer. Scheduler-to-device UUID binding and cross-task isolation remain unverified.", "sources":["dashboard/OBSERVATIONS.md","physics-sil/palm-replay-live/T43_GPU_ISOLATION_REMEDIATION.md"]},
-    {"id":"isaac370","milestones":["M11"],"status":"PASS","title":"Isaac and PX4 process presence","detail":"Docker showed isaac-sim-livestream running since 18:05:48 UTC, with Kit and PX4 present. Robot desktop and GCS containers were running. These process observations establish presence at inspection time.", "sources":["dashboard/OBSERVATIONS.md","physics-sil/tide-gpu-qualification/T69_G5_LIFECYCLE.md"]},
-    {"id":"live-functional","milestones":["M11"],"status":"NOT EVALUATED","title":"Replacement workflow functional readiness","detail":"Fresh livestream frames, sensor and ROS/DDS delivery, transport capacity and scheduler device isolation have no functional qualification in this snapshot.", "sources":["dashboard/OBSERVATIONS.md","isaac-readiness/OSMO_WORKFLOW_AUDIT.md"]}
+    {
+      "id": "osmo370",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Replacement workflow identity and submitted allocation",
+      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier.",
+      "sources": [
+        "dashboard/OBSERVATIONS.md",
+        "https://airlab-share-01.andrew.cmu.edu/workflows/airstack-dev-370"
+      ]
+    },
+    {
+      "id": "gpu370",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Workspace GPU visibility and observed use",
+      "detail": "One NVIDIA RTX PRO 5000 Blackwell (GPU-17194e29-090d-757c-9af0-2b3687c5fee8) visible to the workspace. At 18:27 UTC it used 2,600 of 48,935 MiB. Kit PID 3725 was the sole visible GPU consumer. Scheduler-to-device UUID binding and cross-task isolation remain unverified.",
+      "sources": [
+        "dashboard/OBSERVATIONS.md",
+        "physics-sil/palm-replay-live/T43_GPU_ISOLATION_REMEDIATION.md"
+      ]
+    },
+    {
+      "id": "isaac370",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Isaac and PX4 process presence",
+      "detail": "Docker showed isaac-sim-livestream running since 18:05:48 UTC, with Kit and PX4 present. Robot desktop and GCS containers were running. These process observations establish presence at inspection time.",
+      "sources": [
+        "dashboard/OBSERVATIONS.md",
+        "physics-sil/tide-gpu-qualification/T69_G5_LIFECYCLE.md"
+      ]
+    },
+    {
+      "id": "live-functional",
+      "milestones": [
+        "M11"
+      ],
+      "status": "NOT EVALUATED",
+      "title": "Replacement workflow functional readiness",
+      "detail": "Fresh livestream frames, sensor and ROS/DDS delivery, transport capacity and scheduler device isolation have no functional qualification in this snapshot.",
+      "sources": [
+        "dashboard/OBSERVATIONS.md",
+        "isaac-readiness/OSMO_WORKFLOW_AUDIT.md"
+      ]
+    }
   ],
   "archives": [
-    {"id":"box-t69","milestones":["M11"],"status":"PASS","title":"T69 raw evidence archive","detail":"Historical readback verified 220 indexed files. Archive index SHA-256 was rechecked during T74-DASH. T69 scientific qualification remains FAIL.","sha256":"446003724e9e2e79a138ec287d19bb93c89d831435e970325fd615fef56499a8","sources":["physics-sil/tide-diagnosis/README.md","https://app.box.com/folder/446733148180"]},
-    {"id":"box-t70","milestones":["M11"],"status":"DEVELOPMENT ONLY","title":"T70 diagnosis evidence","detail":"Derived per-step CSV, diagnostic JSON and archive receipt. The T74-DASH read-only check matched all three diagnostic file digests to the separate T70 checksum index.","sources":["physics-sil/tide-diagnosis/README.md","https://app.box.com/folder/446734641282"]},
-    {"id":"box-t71","milestones":["M11"],"status":"PASS","title":"T71 raw evidence archive","detail":"Historical readback verified 230 indexed files. Archive index SHA-256 was rechecked during T74-DASH. This receipt supports evidence integrity. T71 scientific qualification remains FAIL.","sha256":"d2bfd03b29dc4d917a9f73604778021275529bc194e6a80b6c85d336431f981e","sources":["physics-sil/tide-t71/README.md","https://app.box.com/folder/446736911841"]},
-    {"id":"t73-receipt","milestones":["M05","M11"],"status":"DEVELOPMENT ONLY","title":"T73 protocol and numerical receipt","detail":"Tracked analytical code and results use the verified T71 archive as input. See the figure for the full set of descriptive contrasts.","sources":["physics-sil/tide-t73/protocol.md","physics-sil/tide-t73/results.json","physics-sil/tide-t73/compare.py","physics-sil/tide-t73/comparison.png"]}
-  ]
+    {
+      "id": "box-t69",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "T69 raw evidence archive",
+      "detail": "Historical readback verified 220 indexed files. Archive index SHA-256 was rechecked during T74-DASH. T69 scientific qualification remains FAIL.",
+      "sha256": "446003724e9e2e79a138ec287d19bb93c89d831435e970325fd615fef56499a8",
+      "sources": [
+        "physics-sil/tide-diagnosis/README.md",
+        "https://app.box.com/folder/446733148180"
+      ]
+    },
+    {
+      "id": "box-t70",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "T70 diagnosis evidence",
+      "detail": "Derived per-step CSV, diagnostic JSON and archive receipt. The T74-DASH read-only check matched all three diagnostic file digests to the separate T70 checksum index.",
+      "sources": [
+        "physics-sil/tide-diagnosis/README.md",
+        "https://app.box.com/folder/446734641282"
+      ]
+    },
+    {
+      "id": "box-t71",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "T71 raw evidence archive",
+      "detail": "Historical readback verified 230 indexed files. Archive index SHA-256 was rechecked during T74-DASH. This receipt supports evidence integrity. T71 scientific qualification remains FAIL.",
+      "sha256": "d2bfd03b29dc4d917a9f73604778021275529bc194e6a80b6c85d336431f981e",
+      "sources": [
+        "physics-sil/tide-t71/README.md",
+        "https://app.box.com/folder/446736911841"
+      ]
+    },
+    {
+      "id": "t73-receipt",
+      "milestones": [
+        "M05",
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "T73 protocol and numerical receipt",
+      "detail": "Tracked analytical code and results use the verified T71 archive as input. See the figure for the full set of descriptive contrasts.",
+      "sources": [
+        "physics-sil/tide-t73/protocol.md",
+        "physics-sil/tide-t73/results.json",
+        "physics-sil/tide-t73/compare.py",
+        "physics-sil/tide-t73/comparison.png"
+      ]
+    }
+  ],
+  "task_checks": {
+    "T71": [
+      [
+        "Resolution",
+        "PASS"
+      ],
+      [
+        "Export",
+        "PASS"
+      ],
+      [
+        "Stationarity",
+        "FAIL"
+      ],
+      [
+        "Overall locked qualification",
+        "FAIL"
+      ]
+    ]
+  }
 }

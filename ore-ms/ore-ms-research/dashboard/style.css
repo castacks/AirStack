@@ -95,3 +95,34 @@ td { white-space: nowrap; }
   .revision { display: flex; flex-wrap: wrap; margin: .4rem 0 0; padding-top: .45rem; gap: .3rem .6rem; }
   .legend { grid-template-columns: 1fr; }
 }
+
+@media (min-width: 621px) {
+  aside { position: sticky; top: 0; height: 100vh; overflow-y: auto; align-self: start; overscroll-behavior: contain; }
+}
+.hero { padding: clamp(1rem, 2vw, 1.7rem); }
+.hero h1 { font-size: clamp(1.8rem, 3.1vw, 3rem); margin: .35rem 0 .55rem; }
+.summary-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+.summary-tiles a { display: flex; flex-direction: column; padding: .85rem; border: 1px solid var(--line); border-radius: .5rem; background: white; color: var(--ink); text-decoration: none; }
+.summary-tiles span, .summary-tiles small { color: var(--muted); font-size: .78rem; }
+.summary-tiles strong { font-size: 1.05rem; margin: .25rem 0; overflow-wrap: anywhere; }
+.summary-tiles a:hover { border-color: var(--teal); }
+.document-group { background: white; border: 1px solid var(--line); border-radius: .45rem; margin: .65rem 0; }
+.document-group summary { cursor: pointer; padding: .8rem 1rem; font-weight: 700; }
+.group-count { color: var(--muted); font-size: .8rem; font-weight: 500; margin-left: .5rem; }
+.document-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; padding: .48rem 1rem; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .87rem; }
+.document-row:hover { background: #edf7f4; }
+.document-row span { color: var(--muted); overflow-wrap: anywhere; font-size: .77rem; }
+.pre-pivot { color: #744c1c; background: #fff1d5; padding: .15rem .35rem; font-size: .7rem; border-radius: .2rem; }
+.checks { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: 0; list-style: none; font-size: .8rem; }
+.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+thead th:not(:first-child):not(:last-child) { text-align: right; }
+th:first-child { min-width: 11rem; overflow-wrap: anywhere; }
+.findings-heading { margin: 1.5rem 0 .6rem; font-size: 1.15rem; }
+.figure { margin-top: .8rem; }
+.figure summary { cursor: pointer; color: var(--teal); font-weight: 650; }
+.figure img { display: block; max-width: 100%; height: auto; margin-top: .75rem; }
+@media (max-width: 900px) { .summary-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .document-row { grid-template-columns: 1fr; gap: .1rem; }
+  .summary-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
