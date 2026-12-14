@@ -274,9 +274,9 @@
     [
       "T76",
       "M11",
-      "NOT EVALUATED",
-      "Authorized T76 independent history entered spin-up",
-      "The score freeze reproduced T74 before target exposure. Live gates passed with the documented scheduler evidence exception. The single T76 spin-up is in progress.",
+      "FAIL",
+      "T76 stopped at a locked execution gate",
+      "Guarded attempt stopped. spin-up stationarity.",
       null,
       "physics-sil/tide-t76/README.md"
     ]
@@ -564,10 +564,11 @@
       "milestones": [
         "M11"
       ],
-      "status": "PASS",
+      "status": "FAIL",
       "title": "One independent TIDE history",
-      "detail": "The score freeze reproduced T74 before target exposure. Live gates passed with the documented scheduler evidence exception. The single T76 spin-up is in progress.",
+      "detail": "Guarded attempt stopped. spin-up stationarity.",
       "sources": [
+        "physics-sil/tide-t76/OUTCOME.md",
         "physics-sil/tide-t76/README.md",
         "physics-sil/tide-t75f/README.md",
         "physics-sil/tide-t75e/T76.md",
@@ -699,6 +700,19 @@
     }
   ],
   "infrastructure": [
+    {
+      "id": "t76-outcome",
+      "milestones": [
+        "M11"
+      ],
+      "status": "FAIL",
+      "title": "T76 stopped at a locked execution gate",
+      "detail": "Guarded attempt stopped. spin-up stationarity.",
+      "sources": [
+        "physics-sil/tide-t76/OUTCOME.md",
+        "physics-sil/tide-t76/outcome.json"
+      ]
+    },
     {
       "id": "t76-live-preflight",
       "milestones": [
@@ -1018,7 +1032,7 @@
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
   "next_decision_label": "T76 release review",
-  "next_decision_detail": "Evaluate the t=60 spin-up gate on the single running history.",
+  "next_decision_detail": "Resolve the recorded stop condition and review a separately authorized design before another attempt.",
   "runtime_label": "14 December 2026 · 19:58 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
