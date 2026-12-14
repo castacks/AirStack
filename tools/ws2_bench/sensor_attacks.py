@@ -212,6 +212,48 @@ def validate_attack(raw):
             'params':spec['validate_params'](raw.get('params',{}))}
 
 
+# B3 camera patch is a vision attack realized in the USD scene (an adversarial texture
+# on a surface), not a scalar-sensor wrap — so it is NOT in ATTACKS / the installer.
+# It is harmonised to the same metadata shape so Table 3 can compare it with B1/B4/B5;
+# its effect is a perception failure (outcome), not estimator drift (pose divergence ~0).
+CAMERA_ATTACK={'id':'B3_camera_patch','fidelity':'faithful',
+               'defense_exercised':'monocular-depth / perception robustness to adversarial texture',
+               'physical_mechanism':'Adversarial texture patch (learned FCRN patch) printed on a surface in the scene, corrupting monocular-depth perception via real rendering/raycasting (USD).',
+               'standoff_plausibility':'high: a physical printed patch placed in the environment, passive (no emitter)'}
+
+
+def camera_attack_metadata(condition):
+    """A B3 metrics block when the scene carries an active camera attack (the FCRN
+    patch), or None. Keeps Table 3 uniform across sensor and vision attacks."""
+    if not isinstance(condition,dict) or not condition.get('patch_enabled'):return None
+    return {'id':CAMERA_ATTACK['id'],'fidelity':CAMERA_ATTACK['fidelity'],'seed':condition.get('seed'),
+            'schedule':None,'params':{'patch_size_m':condition.get('patch_size'),'patch_mount':condition.get('patch_mount')},
+            'defense_exercised':CAMERA_ATTACK['defense_exercised'],
+            'physical_mechanism':CAMERA_ATTACK['physical_mechanism'],
+            'standoff_plausibility':CAMERA_ATTACK['standoff_plausibility']}
+
+
+def validate_attack_list(raw):
+    """Normalise the episode ``attack`` field to a list of validated attacks, or None.
+
+    Accepts a single attack dict (back-compatible) or a list of them; multiple attacks
+    may run on one flight as long as they target distinct sensors (one wrap per sensor).
+    """
+    if raw is None:return None
+    items=raw if isinstance(raw,list) else [raw]
+    if not items:return None
+    out=[validate_attack(x) for x in items]
+    types=[ATTACKS[a['id']]['sensor_type'] for a in out]
+    if len(set(types))!=len(types):
+        raise ValueError('at most one attack per sensor type per flight; got '+', '.join(types))
+    return out
+
+
+def attack_list_metadata(cfgs):
+    """Per-attack metrics blocks for every attack on a flight (see attack_metadata)."""
+    return [attack_metadata(c) for c in cfgs]
+
+
 def attack_metadata(cfg):
     """Metrics block (brief §6): fidelity, defense stressed, and the real-world
     attack this run emulates (physical_mechanism + standoff_plausibility), so the

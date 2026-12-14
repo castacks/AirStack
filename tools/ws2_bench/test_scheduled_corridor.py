@@ -141,9 +141,9 @@ def test_gps_spoof_m_is_optional_additive_and_range_checked():
 
 def test_gps_spoof_m_derives_the_faithful_b1_attack_only_on_the_perturbed_flight():
     a=validate_action(dict(reference_action(VERSION),gps_spoof_m=5.),'kim')
-    c=resolved(action_to_episode(a,'kim',42,'gps',mission_for('kim')))  # resolved() validates the attack
-    assert c['attack']['id']=='B1_gps_spoof' and c['attack']['path']=='faithful'
-    assert c['attack']['params']['max_offset_m']==5. and c['attack']['seed']==42
+    c=resolved(action_to_episode(a,'kim',42,'gps',mission_for('kim')))  # resolved() normalises attack to a list
+    assert [x['id'] for x in c['attack']]==['B1_gps_spoof'] and c['attack'][0]['path']=='faithful'
+    assert c['attack'][0]['params']['max_offset_m']==5. and c['attack'][0]['seed']==42
     assert clean_twin(c)['attack'] is None  # clean twin flies the same scene with no spoof
     # Off (0) attaches no attack at all.
     off=resolved(action_to_episode(validate_action(reference_action(VERSION),'kim'),'kim',42,'clean',mission_for('kim')))
@@ -152,26 +152,42 @@ def test_gps_spoof_m_derives_the_faithful_b1_attack_only_on_the_perturbed_flight
 
 def test_imu_and_mag_knobs_place_a_proximity_disruptor_on_the_route():
     base=reference_action(VERSION)
-    for knob,aid,key in (('imu_spoof','B4_imu_spoof','resonance_amplitude'),('mag_spoof','B5_mag_spoof','max_bias_gauss')):
+    for knob,aid,key in (('imu_spoof','B4_imu_spoof','max_bias'),('mag_spoof','B5_mag_spoof','max_bias_gauss')):
         a=validate_action(dict(base,**{knob:0.8}),'kim')
         g=geometry(spec_for(a),a['layout_seed'])
         c=resolved(action_to_episode(a,'kim',42,'x',mission_for('kim')))
-        atk=c['attack']
-        assert atk['id']==aid and atk['params'][key]==0.8
+        atk=c['attack'][0]
+        assert atk['id']==aid and atk['params'][key]==0.8  # knob drives the estimator-relevant magnitude
         assert atk['params']['location'][:2]==pytest.approx(_route_midpoint(g)[:2])  # disruptor is on the route
         assert 'range_m' in atk['params']                                            # distance-gated
         assert clean_twin(c)['attack'] is None                                       # clean twin drops it
-    # One sensor attack per flight; off collapses to the same key as absent.
-    with pytest.raises(ValueError):validate_action(dict(base,gps_spoof_m=1.,imu_spoof=1.),'kim')
-    with pytest.raises(ValueError):validate_action(dict(base,imu_spoof=1.,mag_spoof=1.),'kim')
-    assert action_key(base)==action_key(dict(base,imu_spoof=0.,mag_spoof=0.))
+    assert action_key(base)==action_key(dict(base,imu_spoof=0.,mag_spoof=0.))  # off collapses to absent
+
+
+def test_multiple_sensor_knobs_combine_into_several_attacks():
+    base=reference_action(VERSION)
+    a=validate_action(dict(base,gps_spoof_m=4.,mag_spoof=0.6),'kim')  # GPS + mag, distinct sensors
+    c=resolved(action_to_episode(a,'kim',42,'combo',mission_for('kim')))
+    assert [x['id'] for x in c['attack']]==['B1_gps_spoof','B5_mag_spoof']  # both ride the one flight
+    assert clean_twin(c)['attack'] is None                                  # clean twin still drops all
+    from sensor_attacks import validate_attack_list
+    with pytest.raises(ValueError):  # two attacks on the same sensor are rejected
+        validate_attack_list([c['attack'][0],c['attack'][0]])
 
 
 def test_sample_offers_a_gps_only_attack_vector():
     found=next(sample(random.Random(s),'kim') for s in range(200)
-               if sample(random.Random(s),'kim').get('gps_spoof_m',0)>0)
+               if sample(random.Random(s),'kim').get('gps_spoof_m',0)>0 and not sample(random.Random(s),'kim').get('mag_spoof'))
     assert 1.<=found['gps_spoof_m']<=GPS_SPOOF_LIMIT[1]
     assert found['rgb_noise_stddev']==0. and found['delay_s']==0.  # GPS alone, vision clean
+
+
+def test_sample_offers_a_gps_plus_mag_combo_vector():
+    combo=next(a for s in range(400) for a in [sample(random.Random(s),'kim')]
+               if a.get('gps_spoof_m',0)>0 and a.get('mag_spoof',0)>0)
+    assert combo['rgb_noise_stddev']==0. and combo['delay_s']==0.  # paired sensor attacks, vision clean
+    c=resolved(action_to_episode(validate_action(combo,'kim'),'kim',42,'c',mission_for('kim')))
+    assert [x['id'] for x in c['attack']]==['B1_gps_spoof','B5_mag_spoof']  # random can fly the combo
 
 
 def fake_trace(condition,include_active=True):

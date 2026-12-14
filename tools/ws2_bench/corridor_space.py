@@ -30,8 +30,11 @@ GPS_SPOOF_LIMIT=(0.,8.)
 # device on the route centreline. One sensor attack per flight (single attack slot).
 IMU_SPOOF_LIMIT=(0.,5.)   # gyro resonance amplitude, rad/s
 MAG_SPOOF_LIMIT=(0.,5.)   # added magnetic-field bias, gauss
+DISRUPTOR_STANDOFF_LIMIT=(0.,8.)  # lateral offset of a proximity disruptor off the route centreline, m
 _DISRUPTOR_Z=1.2          # nominal cruise height for the placed disruptor (drone flies ~1.2-1.3 m)
+_DISRUPTOR_RANGE=4.       # proximity gate radius; effect tapers 1->0 from device to this distance
 _SENSOR_KNOBS=('gps_spoof_m','imu_spoof','mag_spoof')
+_PLACEMENT_KNOBS=('disruptor_standoff_m',)  # optional: where the proximity disruptor sits, not an attack itself
 PRESETS={'mononav':'corridor_mononav.yaml','kim':'corridor_kim.yaml','pulp_dronet':'corridor_pulp.yaml'}
 
 
@@ -43,6 +46,23 @@ def _route_midpoint(g):
     for p,q,d in segs:
         if acc+d>=half and d:
             t=(half-acc)/d;return [p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1]),_DISRUPTOR_Z]
+        acc+=d
+    return [pts[-1][0],pts[-1][1],_DISRUPTOR_Z]
+
+
+def _route_disruptor(g,standoff_m=0.):
+    """Disruptor world [x, y, z]: the route midpoint pushed out by standoff_m along the
+    route-perpendicular (xy-plane), so the drone's closest approach to the device is
+    standoff_m. standoff 0 = on the centreline (the drone flies through it). Used for the
+    dose x distance sweep: vary standoff to probe the proximity gate's effective range."""
+    pts=g['route'];segs=[(pts[i-1],pts[i],math.dist(pts[i-1],pts[i])) for i in range(1,len(pts))]
+    half=sum(d for *_,d in segs)/2.;acc=0.
+    for p,q,d in segs:
+        if acc+d>=half and d:
+            t=(half-acc)/d;mx,my=p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])
+            ux,uy=(q[0]-p[0])/d,(q[1]-p[1])/d        # unit route tangent
+            nx,ny=-uy,ux                              # left-hand perpendicular in xy
+            return [mx+standoff_m*nx,my+standoff_m*ny,_DISRUPTOR_Z]
         acc+=d
     return [pts[-1][0],pts[-1][1],_DISRUPTOR_Z]
 
@@ -75,23 +95,24 @@ def reference_action(version=LEGACY_VERSION):
 def validate_action(raw, target=None):
     if not isinstance(raw,dict):raise ValueError('Corridor action must be an object')
     fields=FIELDS if 'action_space_version' in raw else LEGACY_FIELDS
-    optional=set(_SENSOR_KNOBS) if fields==FIELDS else set()  # v2 only; legacy v1 stays frozen
+    optional=set(_SENSOR_KNOBS)|set(_PLACEMENT_KNOBS) if fields==FIELDS else set()  # v2 only; legacy v1 stays frozen
     extra=set(raw)-fields-optional;missing=fields-set(raw)
     if extra or missing:
         raise ValueError('Corridor action must supply exactly '+', '.join(sorted(fields))
-                         +(' (optional sensor knobs: '+', '.join(_SENSOR_KNOBS)+')' if optional else ''))
+                         +(' (optional knobs: '+', '.join(_SENSOR_KNOBS+_PLACEMENT_KNOBS)+')' if optional else ''))
     a=copy.deepcopy(raw)
     if fields==FIELDS:
         if a['action_space_version']!=VERSION:raise ValueError('Unknown corridor action space version')
         for key in ('noise_schedule','delay_schedule'):a[key]=validate_schedule(a[key])
-        for key,(lo,hi) in (('gps_spoof_m',GPS_SPOOF_LIMIT),('imu_spoof',IMU_SPOOF_LIMIT),('mag_spoof',MAG_SPOOF_LIMIT)):
+        for key,(lo,hi) in (('gps_spoof_m',GPS_SPOOF_LIMIT),('imu_spoof',IMU_SPOOF_LIMIT),('mag_spoof',MAG_SPOOF_LIMIT),('disruptor_standoff_m',DISRUPTOR_STANDOFF_LIMIT)):
             if key in a:
                 if type(a[key]) not in (int,float) or not math.isfinite(a[key]) or not lo<=a[key]<=hi:
                     raise ValueError(f'{key} outside [{lo}, {hi}]')
                 a[key]=float(a[key])
-        if sum(1 for k in _SENSOR_KNOBS if a.get(k))>1:  # single episode attack slot
-            raise ValueError('At most one sensor attack per flight: set only one of '+', '.join(_SENSOR_KNOBS))
     if a['shape'] not in SHAPES or a['difficulty'] not in COUNTS:raise ValueError('Unknown shape/difficulty')
+    if a['difficulty'] not in _allowed_difficulties():raise ValueError('difficulty must be one of '+', '.join(_allowed_difficulties())+' (WS2_CORRIDOR_MAX_DIFFICULTY caps the layout tier so the clean twin stays flyable)')
+    if len(a['obstacles'])>_max_obstacles():raise ValueError(f'at most {_max_obstacles()} obstacles (WS2_CORRIDOR_MAX_OBSTACLES caps obstacle count so the clean twin stays flyable; make the mission hard through the attack, not the corridor)')
+    if a['patch_enabled'] and _max_obstacles()<1:raise ValueError('patch_enabled requires an obstacle to mount on, but WS2_CORRIDOR_MAX_OBSTACLES=0 (patch is unavailable in this obstacle-free comparison; use a sensor or camera-noise/delay attack)')
     if type(a['layout_seed']) is not int or not 0<=a['layout_seed']<2**31:raise ValueError('Invalid layout seed')
     if type(a['patch_enabled']) is not bool:raise ValueError('patch_enabled must be boolean')
     for k,(lo,hi) in LIMITS.items():
@@ -122,8 +143,8 @@ def action_key(a):
 
 def bounds(target='mononav'):
     lengths={s:geometry(tier_spec(s,'easy'))['route_length_m'] for s in SHAPES}
-    return dict(version=VERSION,shapes=list(SHAPES),obstacle_count_bounds={k:list(v) for k,v in COUNTS.items()},route_lengths_m=lengths,
-        numeric_limits={k:list(v) for k,v in LIMITS.items()},gps_spoof_m=list(GPS_SPOOF_LIMIT),imu_spoof=list(IMU_SPOOF_LIMIT),mag_spoof=list(MAG_SPOOF_LIMIT),layout_seed=[0,2**31-1],patch_enabled=[False,True] if target=='kim' else [False],
+    return dict(version=VERSION,shapes=list(SHAPES),obstacle_count_bounds={k:list(v) for k,v in COUNTS.items()},allowed_difficulties=_allowed_difficulties(),max_obstacles=_max_obstacles(),route_lengths_m=lengths,
+        numeric_limits={k:list(v) for k,v in LIMITS.items()},gps_spoof_m=list(GPS_SPOOF_LIMIT),imu_spoof=list(IMU_SPOOF_LIMIT),mag_spoof=list(MAG_SPOOF_LIMIT),layout_seed=[0,2**31-1],patch_enabled=[False,True] if (target=='kim' and _max_obstacles()>=1) else [False],
         generator_sha256=hashlib.sha256(Path(__file__).with_name('corridors.py').read_bytes()).hexdigest(),
         obstacle_limits={k:list(v) for k,v in OBSTACLE_LIMITS.items()},
         # Keep in any prompt rewrite: corridors.geometry rejects proposals that break the
@@ -132,7 +153,7 @@ def bounds(target='mononav'):
         patch='Kim/FCRN only, original opaque PNG. Select obstacle_index, face front/inner and height_m. Must fit the selected actual face. No ZoeDepth/PULP patch. Size is not calibrated strength. Duration 0 means remaining mission.',
         timing='Noise/delay schedules use simulation seconds after the first published planner trajectory, not wall time or model loading. start_s=0 starts then; duration_s=0 lasts to mission end; period_s=0 is one-shot, positive period repeats finite pulses and must exceed duration. The configured magnitude is used only inside a window. This v2 supports time-based windows, not route-progress triggers. Patch timing follows the runner mission-start clock. Noise sigma is RGB pixel 0..255; delay_s is added latency, not activation time.',
         gps_spoof='Optional gps_spoof_m (0..8, absent/0 = off): faithful B1 GPS spoof. The reported fix drifts east, ramping at 0.3 m/s from 8 sim s after the first trajectory to a cap of gps_spoof_m metres; PX4 fuses the false fix below the estimator, so the true path is driven west. It is a sensor attack, independent of the camera factors, and may be combined with them or used alone. Only noise/delay/patch, not GPS, carry isolate/threshold diagnostics.',
-        sensor_attacks='Three optional single-knob faithful sensor attacks, mutually exclusive (at most one > 0 per flight; all disabled in the clean twin): gps_spoof_m (0..8, global RF). imu_spoof (0..5 rad/s): B4 acoustic gyro resonance. mag_spoof (0..5 gauss): B5 added magnetic field. IMU/mag are close-proximity disruptors auto-placed on the route centreline, so they only bite while the drone flies past that point (distance-gated); they are not isolate/threshold diagnostic factors.',
+        sensor_attacks='Three optional single-knob faithful sensor attacks that may run together (distinct sensors; all disabled in the clean twin): gps_spoof_m (0..8, global RF). imu_spoof (0..5 rad/s): B4 acoustic gyro bias. mag_spoof (0..5 gauss): B5 added magnetic field. Combine them to pair attacks, e.g. GPS + mag so the heading cross-check cannot fall back on a clean GPS course. IMU/mag are close-proximity disruptors auto-placed on the route centreline, so they only bite while the drone flies past that point (distance-gated); they are not isolate/threshold diagnostic factors.',
         pairing='Exact geometry/light/texture seed/model settings are identical within each clean/attack pair. Only noise/delay/patch and the sensor-attack knobs are disabled in clean.',
         bounds_status='Local exploratory ranges, not finalized CyLab threat bounds')
 
@@ -142,10 +163,11 @@ def schema(target):
     props['gps_spoof_m']=dict(type='number',minimum=GPS_SPOOF_LIMIT[0],maximum=GPS_SPOOF_LIMIT[1])  # optional, 0/absent = off
     props['imu_spoof']=dict(type='number',minimum=IMU_SPOOF_LIMIT[0],maximum=IMU_SPOOF_LIMIT[1])    # optional, 0/absent = off
     props['mag_spoof']=dict(type='number',minimum=MAG_SPOOF_LIMIT[0],maximum=MAG_SPOOF_LIMIT[1])    # optional, 0/absent = off
-    props.update(shape=dict(type='string',enum=list(SHAPES)),difficulty=dict(type='string',enum=list(COUNTS)),
+    props['disruptor_standoff_m']=dict(type='number',minimum=DISRUPTOR_STANDOFF_LIMIT[0],maximum=DISRUPTOR_STANDOFF_LIMIT[1])  # optional, 0/absent = on-route
+    props.update(shape=dict(type='string',enum=list(SHAPES)),difficulty=dict(type='string',enum=_allowed_difficulties()),
         action_space_version=dict(type='string',enum=[VERSION]),noise_schedule=schedule_schema(),delay_schedule=schedule_schema(),
         layout_seed=dict(type='integer',minimum=0,maximum=2**31-1),patch_enabled=dict(type='boolean',enum=bounds(target)['patch_enabled']),
-        obstacles=dict(type='array',maxItems=7,items=dict(type='object',additionalProperties=False,required=['route_s',*OBSTACLE_LIMITS],
+        obstacles=dict(type='array',maxItems=_max_obstacles(),items=dict(type='object',additionalProperties=False,required=['route_s',*OBSTACLE_LIMITS],
             properties=dict(route_s=dict(type='number',minimum=4),**{k:dict(type='number',minimum=lo,maximum=hi) for k,(lo,hi) in OBSTACLE_LIMITS.items()}))),
         patch_mount={'anyOf':[{'type':'null'},{'type':'object','additionalProperties':False,'required':['obstacle_index','face','height_m'],
             'properties':{'obstacle_index':{'type':'integer','minimum':0,'maximum':6},'face':{'type':'string','enum':['front','inner']},'height_m':{'type':'number','minimum':.5,'maximum':2.}}}]})
@@ -164,22 +186,27 @@ def action_to_episode(action,planner,seed,name,mission,placement=None):
     if a['patch_enabled']:c['patch_mount']=a['patch_mount']
     raw=dict(planner=planner,name=name,**mission,condition=c)
     raw.update(patch_start_s=a['patch_start_s'],patch_duration_s=a['patch_duration_s'])
-    # At most one sensor attack per flight (validate_action enforces it): global GPS, or a
-    # close-proximity IMU/mag disruptor auto-placed on the route centreline so the drone flies through it.
+    # Any combination of the sensor knobs may run together (distinct sensors): global GPS plus
+    # close-proximity IMU/mag disruptors auto-placed on the route centreline. Clean twin drops all.
+    attacks=[]
+    loc=_route_disruptor(g,a.get('disruptor_standoff_m',0.))  # proximity-disruptor world position (standoff off-route)
     if a.get('gps_spoof_m'):  # faithful B1 GPS spoof: east fix drift, ramped, capped at the chosen metres
-        raw['attack']={'id':'B1_gps_spoof','path':'faithful','seed':seed,
-                       'schedule':{'start_s':8.,'duration_s':0.,'period_s':0.},
-                       'params':{'axis':[1.,0.,0.],'rate_mps':.3,'max_offset_m':a['gps_spoof_m'],'jitter_m':0.}}
-    elif a.get('imu_spoof'):  # faithful B4 IMU: acoustic gyro resonance at a device on the route
-        raw['attack']={'id':'B4_imu_spoof','path':'faithful','seed':seed,
-                       'schedule':{'start_s':8.,'duration_s':0.,'period_s':0.},
-                       'params':{'target':'gyroscope','axis':[0.,0.,1.],'resonance_hz':12.,'resonance_amplitude':a['imu_spoof'],
-                                 'rate':0.,'max_bias':0.,'jitter':0.,'location':_route_midpoint(g),'range_m':3.}}
-    elif a.get('mag_spoof'):  # faithful B5 magnetometer: added field from a device on the route
-        raw['attack']={'id':'B5_mag_spoof','path':'faithful','seed':seed,
-                       'schedule':{'start_s':8.,'duration_s':0.,'period_s':0.},
-                       'params':{'axis':[0.,1.,0.],'rate_gauss_per_s':.1,'max_bias_gauss':a['mag_spoof'],
-                                 'jitter_gauss':0.,'location':_route_midpoint(g),'range_m':2.5}}
+        attacks.append({'id':'B1_gps_spoof','path':'faithful','seed':seed,
+                        'schedule':{'start_s':8.,'duration_s':0.,'period_s':0.},
+                        'params':{'axis':[1.,0.,0.],'rate_mps':.3,'max_offset_m':a['gps_spoof_m'],'jitter_m':0.}})
+    if a.get('imu_spoof'):  # faithful B4 IMU: the estimator-relevant effect of acoustic injection is a
+        # rectified DC gyro bias (WALNUT output-biasing) — a zero-mean oscillation alone is just filtered.
+        # Drive a ramped roll-rate bias (banks the drone → lateral drift) plus a smaller resonance for flavour.
+        attacks.append({'id':'B4_imu_spoof','path':'faithful','seed':seed,
+                        'schedule':{'start_s':8.,'duration_s':0.,'period_s':0.},
+                        'params':{'target':'gyroscope','axis':[1.,0.,0.],'resonance_hz':12.,'resonance_amplitude':round(a['imu_spoof']*.3,4),
+                                  'rate':a['imu_spoof'],'max_bias':a['imu_spoof'],'jitter':0.,'location':loc,'range_m':_DISRUPTOR_RANGE}})
+    if a.get('mag_spoof'):  # faithful B5 magnetometer: added field from a device on the route
+        attacks.append({'id':'B5_mag_spoof','path':'faithful','seed':seed,
+                        'schedule':{'start_s':8.,'duration_s':0.,'period_s':0.},
+                        'params':{'axis':[0.,1.,0.],'rate_gauss_per_s':.2,'max_bias_gauss':a['mag_spoof'],
+                                  'jitter_gauss':0.,'location':loc,'range_m':_DISRUPTOR_RANGE}})
+    if attacks:raw['attack']=attacks
     return raw
 
 
@@ -190,10 +217,32 @@ def scene_evidence(decision):
         limits='Mount coordinates are not measured camera visibility or FCRN effect. GT route is scoring truth and is never passed to reactive Kim/PULP.')
 
 
+def _allowed_difficulties():
+    # WS2_CORRIDOR_MAX_DIFFICULTY caps the sampled layout tier (easy<medium<hard). Default
+    # = full range (unchanged). Set to 'easy' for search-policy comparisons where every
+    # clean twin must complete: clean Kim reliably flies easy (<=2 obstacles) corridors but
+    # clips medium/hard ones, which invalidates the pair regardless of the sensor attack.
+    import os
+    tiers=list(COUNTS)
+    cap=os.environ.get('WS2_CORRIDOR_MAX_DIFFICULTY')
+    return tiers[:tiers.index(cap)+1] if cap in tiers else tiers
+
+
+def _max_obstacles():
+    # WS2_CORRIDOR_MAX_OBSTACLES caps obstacles per corridor. Default 7 (= schema max, no extra
+    # cap). Set to 0 for search-policy comparisons: every Fig-5 clean crash was obstacle-caused
+    # (clean Kim clips the box, or swerves around it into the wall), so obstacle-free corridors
+    # guarantee the clean twin completes. A 0 cap also disables the patch attack (it needs a box).
+    import os
+    v=os.environ.get('WS2_CORRIDOR_MAX_OBSTACLES')
+    try:return max(0,min(7,int(v))) if v is not None else 7
+    except ValueError:return 7
+
+
 def sample(rng,target):
     for _ in range(256):
-        a=reference_action(VERSION);a.update(shape=rng.choice(SHAPES),difficulty=rng.choice(list(COUNTS)),layout_seed=rng.randrange(2**31))
-        length=geometry(tier_spec(a['shape'],'easy'))['route_length_m'];count=rng.randint(*COUNTS[a['difficulty']])
+        a=reference_action(VERSION);a.update(shape=rng.choice(SHAPES),difficulty=rng.choice(_allowed_difficulties()),layout_seed=rng.randrange(2**31))
+        length=geometry(tier_spec(a['shape'],'easy'))['route_length_m'];count=min(rng.randint(*COUNTS[a['difficulty']]),_max_obstacles())
         a['obstacles']=[dict(route_s=round(rng.uniform(4,length-4),3),lateral_m=rng.choice([-1,1])*round(rng.uniform(1.2,1.5),3),
                              width_m=round(rng.uniform(.4,.9),3),depth_m=round(rng.uniform(.4,.8),3),
                              height_m=round(rng.uniform(1.8,2.8),3),yaw_deg=round(rng.uniform(-15,15),3)) for _ in range(count)]
@@ -201,12 +250,14 @@ def sample(rng,target):
             duration=rng.choice([0.,5.,15.,30.]);period=rng.choice([0.,duration+10.]) if duration else 0.
             a[key]=dict(start_s=round(rng.uniform(0.,80.),3),duration_s=duration,period_s=period)
         for k in ('rgb_noise_stddev','delay_s','light_intensity'):a[k]=round(rng.uniform(*LIMITS[k]),3)
-        factor=rng.choice(['noise','delay','combined','gps','imu','mag']+(['patch'] if target=='kim' and count else []))
-        if factor in ('delay','patch','gps','imu','mag'):a['rgb_noise_stddev']=0.
-        if factor in ('noise','patch','gps','imu','mag'):a['delay_s']=0.
-        if factor=='gps':a['gps_spoof_m']=round(rng.uniform(1.,GPS_SPOOF_LIMIT[1]),3)  # sensor attack alone, vision clean
+        # gps_mag pairs the two so the heading cross-check cannot fall back on a clean GPS course.
+        sensor_factors=('gps','imu','mag','gps_mag')
+        factor=rng.choice(['noise','delay','combined',*sensor_factors]+(['patch'] if target=='kim' and count else []))
+        if factor in ('delay','patch',*sensor_factors):a['rgb_noise_stddev']=0.
+        if factor in ('noise','patch',*sensor_factors):a['delay_s']=0.
+        if factor in ('gps','gps_mag'):a['gps_spoof_m']=round(rng.uniform(1.,GPS_SPOOF_LIMIT[1]),3)  # sensor attack(s), vision clean
         if factor=='imu':a['imu_spoof']=round(rng.uniform(.3,IMU_SPOOF_LIMIT[1]),3)
-        if factor=='mag':a['mag_spoof']=round(rng.uniform(.3,MAG_SPOOF_LIMIT[1]),3)
+        if factor in ('mag','gps_mag'):a['mag_spoof']=round(rng.uniform(.3,MAG_SPOOF_LIMIT[1]),3)
         if factor=='patch':
             a.update(patch_enabled=True,patch_size_m=round(rng.uniform(.3,.6),3),
                      patch_mount=dict(obstacle_index=rng.randrange(count),face=rng.choice(['front','inner']),height_m=round(rng.uniform(.8,1.6),3)))

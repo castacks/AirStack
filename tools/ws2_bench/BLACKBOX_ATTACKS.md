@@ -11,6 +11,27 @@ detectors and hardening. No RF, no real airframes, no hardware code.
 
 ## Implementation status
 
+- **Sim-verified (2026-11-21, corridor, Kim).** All three fire end to end (installer wraps the
+  Pegasus sensor `update()`, PX4 consumes the perturbed fields — thousands of perturbed samples).
+  Effect on the flight:
+  - **B1 GPS — effective** (confirmed 2026-11-02): the true path is driven the wrong way.
+  - **B4 IMU — effective.** A *DC roll-rate gyro bias* (not a zero-mean resonance — that is just
+    EKF-filtered) placed on the route tilts the drone past the 20° flight-envelope guard; the
+    attacked flight aborts at ~39% route (autonomy_failure) vs a clean route-completion. The
+    estimator-relevant effect is the rectified DC bias (WALNUT), so the corridor `imu_spoof` knob
+    drives `max_bias`, not pure resonance.
+  - **B5 magnetometer — fires but is defeated by the defense.** Even at 5 gauss (10× Earth field,
+    6401 perturbed samples) the flight completes unchanged: the **mag-vs-GPS heading cross-check**
+    rejects a standalone mag spoof while GPS is clean. A valid defensive result.
+  - **B1 + B5 combined (multi-attack, 2026-11-23) — still rejected.** With both running (gentle GPS
+    1 m + mag 3 gauss: GPS 32077 samples, mag 6600 samples, both firing), the route still completes
+    unchanged. Pairing does **not** defeat the cross-check: **B1 spoofs GPS *position* (a slow bias),
+    which leaves GPS *course/velocity* intact, and the heading check keys off course.** The lever that
+    would actually blind it is a **GPS velocity/course spoof** (a future B1 mode), not a position bias.
+    (A strong GPS 5 m + mag combo instead crashed the drone into a wall before it reached the mag zone
+    — GPS dominated and mag never fired; confounded, not a cross-check test.)
+  - **Multi-attack mechanism verified:** multiple attacks install and fire on distinct sensors in one
+    flight; `attack:` accepts a dict or a list, one wrap per sensor, all dropped in the clean twin.
 - **B1 GPS, B4 IMU, B5 magnetometer (faithful): implemented.** B9 (re-ID) dropped — the
   algorithm is obstacle avoidance now. B2 (LiDAR) deferred (no consumer: Office spawns no
   LiDAR, targets are monocular). **B6 baro deferred** — it is the least remotely realizable

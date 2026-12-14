@@ -21,8 +21,8 @@ def resolved(raw):
     c=dict(name='office',planner='kim',height=1.2,fault=None,attack=None,**defaults(raw.get('planner','kim')))
     c.update(raw);c['condition']=validate(c.get('condition',{'layout':'stock','light':2200}))
     if c['attack'] is not None:
-        from sensor_attacks import validate_attack
-        c['attack']=validate_attack(c['attack'])
+        from sensor_attacks import validate_attack_list
+        c['attack']=validate_attack_list(c['attack'])  # dict or list -> list of validated attacks
     if c['condition']['layout']=='corridor':c.setdefault('corridor_stall_timeout',60.)
     elif 'corridor_stall_timeout' in c:raise ValueError('corridor_stall_timeout requires a corridor scene')
     get_adapter(c['planner'])
@@ -154,11 +154,15 @@ def run_episode(raw,output,wait_for_recording=False,camera='overview',record_bag
     atomic(out/'scenario.json',c);(out/'scenario.yaml').write_text(yaml.safe_dump(c,sort_keys=False))
     result={'schema_version':3,'scenario_id':c['name'],'configuration_hash':fingerprint(c),'outcome':'infrastructure_error',
             'termination':{'source':'runner','reason':'not_started'},'result_dir':str(out),'metrics':{}}
-    if c['attack'] is not None:
-        from sensor_attacks import attack_metadata
-        # Effect (true vs estimated pose divergence) is computed post-hoc from the
-        # recorded /ws2/ground_truth/pose and /robot_1/odometry_conversion/odometry.
-        result['attack']=attack_metadata(c['attack'])
+    # One metrics block per attack on this flight: faithful scalar-sensor attacks from the
+    # `attack:` field, plus the B3 camera patch (a vision attack carried in the condition).
+    # Sensor-attack effect = true-vs-estimated pose divergence (recorded GT pose vs odometry);
+    # B3 effect = perception failure in the outcome, with ~0 pose divergence.
+    from sensor_attacks import attack_list_metadata, camera_attack_metadata
+    attacks=list(attack_list_metadata(c['attack'])) if c['attack'] is not None else []
+    cam=camera_attack_metadata(c['condition'])
+    if cam is not None:attacks.append(cam)
+    if attacks:result['attack']=attacks
     if 'diagnostic_depth_source' in c:
         result['evaluation_track']='depth_source_diagnostic'
         result['diagnostic_depth_source']=c['diagnostic_depth_source']
@@ -274,6 +278,10 @@ def run_episode(raw,output,wait_for_recording=False,camera='overview',record_bag
                 '/robot_1/vision_planner/status','/robot_1/trajectory_controller/trajectory_override',
                 '/robot_1/interface/mavros/state','/robot_1/interface/cmd_roll_pitch_yawrate_thrust',
                 '/vision_planner/planner_input/compressed','/vision_planner/input_metadata']
+        if os.environ.get('WS2_BAG_SLIM'):  # sweep/metric runs: drop the GB camera+depth topics,
+            # keep only what pose-divergence (ATE) needs plus clock/tf. Multi-GB bags -> a few MB,
+            # so no root-owned bag pile-up fills the disk. Full topics stay the default for debug/Fig-6.
+            topics=['/clock','/tf_static','/ws2/ground_truth/pose','/robot_1/odometry_conversion/odometry']
         if record_bag:
             baglog=(out/'bag.log').open('w')
             bag=subprocess.Popen(['docker','exec',ROBOT,'bash','-lc',
@@ -415,6 +423,12 @@ def run_episode(raw,output,wait_for_recording=False,camera='overview',record_bag
                 elif airborne:
                     cmd(['docker','cp',str(HERE/'verify_bag.py'),ROBOT+':/tmp/ws2_verify_bag.py'],log)
                     robot('sws && python3 /tmp/ws2_verify_bag.py "$1"',bagpath,log=log,timeout=60)
+                    # ATE: true-vs-estimated pose divergence (attack-effect metric) into result.json.
+                    cmd(['docker','cp',str(HERE/'pose_divergence.py'),ROBOT+':/tmp/ws2_pose_divergence.py'],log)
+                    robot('sws && python3 /tmp/ws2_pose_divergence.py "$1"',bagpath,log=log,timeout=90,check=False)
+                    pd=out/'pose_divergence.json'
+                    if pd.exists():
+                        result['metrics'].update({k:v for k,v in json.loads(pd.read_text()).items() if k.startswith('pose_divergence_')})
             except Exception as exc:cleanup.append('bag stop: '+str(exc))
         for f in ['simulation_gt.log','robot_gt.log','bridge_gt.log','scene_status.json','flight_guard.json']:
             if (RUNTIME/f).exists():shutil.copyfile(RUNTIME/f,out/f)

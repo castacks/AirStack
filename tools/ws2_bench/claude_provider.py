@@ -139,7 +139,7 @@ class ClaudeSubscriptionProvider:
                 atomic_json(audit_path, record)
         save()
         repair = None
-        for attempt in range(2):
+        for attempt in range(3):  # 1 initial + 2 repairs: a single bad round would otherwise kill the campaign
             prompt = json.dumps({"data": payload, "validation_feedback": repair}, allow_nan=False)
             command = [self.executable, "--print", "--output-format", "json", "--model", self.model,
                        "--json-schema", json.dumps(schema), "--system-prompt", system,
@@ -187,7 +187,7 @@ class ClaudeSubscriptionProvider:
             record["status"] = "validated"; save()
             return value
         record["status"] = "invalid_response"; save()
-        raise RuntimeError("Claude returned invalid data after one repair attempt")
+        raise RuntimeError("Claude returned invalid data after two repair attempts")
 
     def propose(self, context):
         system = (
