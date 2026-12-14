@@ -159,12 +159,18 @@ def source_model(records):
     for tid, mid, status, title, detail, commit, report in records["tasks"]:
         require(tid not in task_keys, f"Duplicate task {tid}")
         task_keys.add(tid)
-        resolved = git("rev-parse", "--verify", f"{commit}^{{commit}}").strip()
-        git("merge-base", "--is-ancestor", resolved, revision)
-        git("cat-file", "-e", f"{resolved}:{local_path(report).relative_to(ROOT)}")
-        stamp = git("show", "-s", "--format=%cI", resolved).strip()
+        if commit:
+            resolved = git("rev-parse", "--verify", f"{commit}^{{commit}}").strip()
+            git("merge-base", "--is-ancestor", resolved, revision)
+            git("cat-file", "-e", f"{resolved}:{local_path(report).relative_to(ROOT)}")
+            stamp = git("show", "-s", "--format=%cI", resolved).strip()
+            provenance = f"{stamp[:10]} · {commit}"
+        else:
+            require(tid == records["through"], "Only the current task may cite same-commit evidence")
+            provenance = records["current_task_date"]
+            datetime.strptime(provenance, "%Y-%m-%d")
         parsed["timeline"].append(dict(id=tid, milestones=[mid], status=status, title=title,
-                                        detail=detail, meta=f"{stamp[:10]} · {commit}", sources=[report],
+                                        detail=detail, meta=provenance, sources=[report],
                                         checks=records.get("task_checks", {}).get(tid, [])))
     require(records["through"] in task_keys, "Latest task lacks a timeline entry")
     parsed["timeline"].reverse()
@@ -278,8 +284,10 @@ def render(records, timestamp):
         pre = ' <span class="pre-pivot">PRE-PIVOT</span>' if index == 5 else ""
         catalog.append(f'<details class="document-group"{opened}><summary>{escape(name)}{pre} <span class="group-count">{len(documents)} documents</span></summary><div>{"".join(rows)}</div></details>')
     findings_sections = []
-    for heading, findings in (("DNS & Stochastic Discrepancy", model["findings"][:3]),
-                              ("M11 Verification & Isaac Sim", model["findings"][3:])):
+    spectral = [row for row in model["findings"] if row["id"].startswith(("T71-", "T73-", "T74-"))]
+    verification = [row for row in model["findings"] if row not in spectral]
+    for heading, findings in (("DNS & Stochastic Discrepancy", spectral),
+                              ("M11 Verification & Isaac Sim", verification)):
         findings_sections.append(f'<h3 class="findings-heading">{escape(heading)}</h3><div class="records">{"".join(card(row) for row in findings)}</div>')
     for key, title, description in groups:
         navigation.append(f'<a href="#{key}">{title}</a>')
@@ -335,9 +343,9 @@ def render(records, timestamp):
     <p>{escape(records["goal"])}</p></div>
     <div class="summary-tiles">
       <a href="#roadmap"><span>Current research phase</span><strong>Phase {escape(records["phase"])}</strong><small>Verification and physical validation</small></a>
-      <a href="#findings"><span>Latest completed scientific result</span><strong>T73</strong><small>Exploratory covariance comparison</small></a>
-      <a href="#decisions"><span>Next proposed scientific decision</span><strong>T74</strong><small>Phase-aligned band comparison</small></a>
-      <a href="#infrastructure"><span>Last observed runtime</span><strong>airstack-dev-370</strong><small>13 December 2026 · 18:27 UTC</small></a>
+      <a href="#findings"><span>Latest completed scientific result</span><strong>{escape(records["through"])}</strong><small>{escape(records["latest_result_label"])}</small></a>
+      <a href="#decisions"><span>Next proposed scientific decision</span><strong>{escape(records["next_decision_label"])}</strong><small>{escape(records["next_decision_detail"])}</small></a>
+      <a href="#infrastructure"><span>Last observed runtime</span><strong>airstack-dev-370</strong><small>{escape(records["runtime_label"])}</small></a>
     </div>
     <div class="overview-bottom"><h2>Qualification guide</h2><ul class="legend">{legend}</ul>
     <h2>{escape(records["sources_heading"])}</h2>{resources}</div>
@@ -450,6 +458,23 @@ def verify_science(records):
         require(finding["status"] == "DEVELOPMENT ONLY" and
                 [row[1:-1] for row in finding["comparison"]["rows"]] == expected,
                 f"T73 display differs from numerical receipt: {key}")
+
+
+    if "T74" in statuses:
+        receipt_path = local_path("physics-sil/tide-t74/results.json")
+        t74 = json.loads(receipt_path.read_text())
+        finding = findings["T74-relaxation"]
+        require(finding["title"] == t74["disposition"] and
+                statuses["T74"] == finding["status"] == "DEVELOPMENT ONLY",
+                "T74 disposition mismatch")
+        require(t74["input_ledger_sha256"] == receipt["input_ledger_sha256"] and
+                t74["protocol_sha256"] == sha256(
+                    local_path("physics-sil/tide-t74/PROTOCOL.md").read_bytes()
+                ).hexdigest(), "T74 input or protocol provenance mismatch")
+        summary = t74["summaries"]["holdout"]
+        expected = [[round(summary[name][i], 4) for name in ("S", "ST")] for i in range(3)]
+        require([row[1:-1] for row in finding["comparison"]["rows"]] == expected,
+                "T74 dashboard scores differ from numerical receipt")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T73",
+  "through": "T74",
   "phase": "IV",
   "infrastructure_observed": "13 December 2026 UTC",
-  "source_revision": "03fc0587050fc19e53605ac88f4e95fe00ef4dcb",
+  "source_revision": "061ce3b6b0f096035b2f68e471fd59ee4e7d0f9f",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -180,9 +180,62 @@
       "Found a structural discrepancy in the mapped latent-field comparison using one nonstationary development history.",
       "1c8e44564",
       "physics-sil/tide-t73/README.md"
+    ],
+    [
+      "T74",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Phase-aligned spectral relaxation",
+      "BAND-DEPENDENT RELAXATION SUPPORTED. Both candidates were calibrated and scored within archived T71.",
+      null,
+      "physics-sil/tide-t74/README.md"
     ]
   ],
   "findings": [
+    {
+      "id": "T74-relaxation",
+      "milestones": [
+        "M05",
+        "M08",
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "BAND-DEPENDENT RELAXATION SUPPORTED",
+      "detail": "The time holdout compares a common relaxation scale (S) with two band scales (ST). Errors and Gaussian CRPS are averaged across the three preregistered primary lags. All scores use the failed T71 history.",
+      "sources": [
+        "physics-sil/tide-t74/README.md",
+        "physics-sil/tide-t74/PROTOCOL.md",
+        "physics-sil/tide-t74/results.json",
+        "physics-sil/tide-t74/comparison.png"
+      ],
+      "comparison": {
+        "columns": [
+          "Holdout metric",
+          "S",
+          "ST"
+        ],
+        "rows": [
+          [
+            "Band covariance mean absolute error",
+            0.2369,
+            0.0384,
+            "correlation"
+          ],
+          [
+            "Aggregation difference mean absolute error",
+            0.038,
+            0.0178,
+            "correlation"
+          ],
+          [
+            "Mean conditional CRPS",
+            0.3818,
+            0.3455,
+            "point SD"
+          ]
+        ]
+      }
+    },
     {
       "id": "T73-space",
       "milestones": [
@@ -419,11 +472,11 @@
         "M05",
         "M11"
       ],
-      "status": "NOT EVALUATED",
-      "title": "Proposed T74 phase-aligned band comparison",
-      "detail": "Director decision pending on the proposed offline science task. Freeze low and additional Fourier bands, phase alignment and uncertainty method. Compare shared versus band-dependent relaxation with fixed slab/time splits. T74-DASH is the engineering assignment.",
+      "status": "DEVELOPMENT ONLY",
+      "title": "Completed T74 phase-aligned band comparison",
+      "detail": "BAND-DEPENDENT RELAXATION SUPPORTED. The report records the locked decision and the remaining evidence requirements.",
       "sources": [
-        "physics-sil/tide-t73/README.md"
+        "physics-sil/tide-t74/README.md"
       ]
     },
     {
@@ -436,11 +489,12 @@
       ],
       "status": "BLOCKED",
       "title": "Independent stochastic and forecast validation",
-      "detail": "Require a qualified observable and independent, unexposed histories with prospective equilibration and stationary sampling criteria. A diagnostics-only continuation of T71 would address relaxation within that history and requires separate authorization.",
+      "detail": "Require a qualified observable and independent, unexposed histories with prospective equilibration and stationary sampling criteria. A diagnostics-only continuation of T71 would address relaxation within that history and requires separate authorization. T74 compares the two relaxation structures within T71 only.",
       "sources": [
         "physics-sil/independent-history-generalization/README.md",
         "physics-sil/tide-t72/README.md",
-        "18_RESEARCH_ROADMAP.md"
+        "18_RESEARCH_ROADMAP.md",
+        "physics-sil/tide-t74/README.md"
       ]
     },
     {
@@ -500,7 +554,7 @@
       ],
       "status": "PASS",
       "title": "Replacement workflow identity and submitted allocation",
-      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier.",
+      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier. At 00:10 UTC on 14 December the OSMO query again reported the workflow and workspace task running.",
       "sources": [
         "dashboard/OBSERVATIONS.md",
         "https://airlab-share-01.andrew.cmu.edu/workflows/airstack-dev-370"
@@ -547,6 +601,26 @@
     }
   ],
   "archives": [
+    {
+      "id": "t74-receipt",
+      "milestones": [
+        "M05",
+        "M08",
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "T74 spectral relaxation receipt",
+      "detail": "The protocol, report, comparison figure and numerical receipt use the verified T71 Box inputs.",
+      "sources": [
+        "physics-sil/tide-t74/README.md",
+        "physics-sil/tide-t74/PROTOCOL.md",
+        "physics-sil/tide-t74/analyze.py",
+        "physics-sil/tide-t74/audit.py",
+        "physics-sil/tide-t74/plot.py",
+        "physics-sil/tide-t74/results.json",
+        "physics-sil/tide-t74/comparison.png"
+      ]
+    },
     {
       "id": "box-t69",
       "milestones": [
@@ -625,5 +699,10 @@
       ]
     ]
   },
-  "sources_heading": "Key sources"
+  "sources_heading": "Key sources",
+  "current_task_date": "2026-12-14",
+  "latest_result_label": "Exploratory spectral relaxation test",
+  "next_decision_label": "Independent validation",
+  "next_decision_detail": "Qualification and authorization pending",
+  "runtime_label": "14 December 2026 · 00:10 UTC"
 }

@@ -38,7 +38,7 @@ fingerprints the referenced local evidence, including same-commit updates.
 The verification command checks that fingerprint, complete output,
 milestone references, WBS IDs, curated Git references, archive digest pins and
 GitHub source paths against the local checkout and local navigation targets. It also checks the retained T69–T73 dispositions, T71
-stationarity values and T73 comparison data against their evidence. Review scientific scope against the linked records and
+stationarity values, T73 comparison data and the T74 disposition and scores against their evidence. Review scientific scope against the linked records and
 use authorized CLI access to verify external evidence as needed.
 
 For a browser check, open the local file with networking disabled. Visit each

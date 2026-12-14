@@ -18,3 +18,12 @@ The observations use OSMO CLI `workflow query` and `workflow spec`, `nvidia-smi`
 - Read back the three T70 diagnostic files and matched their SHA-256 values to the separate Box `T70-SHA256SUMS` index. Listed the T71 verification receipts.
 - Observed an open PX4 ULog descriptor in the replacement workflow. The recording remains in progress and its durable preservation has not been verified. Preserve any authorized live copy as a provisional snapshot. Use the project's [lifecycle evidence procedure](../physics-sil/tide-gpu-qualification/T69_G5_LIFECYCLE.md) for any separately authorized finalization. No logger, workflow or simulator state was changed during T74-DASH.
 - Checked dashboard freshness against the T73 evidence and the replacement-workflow snapshot. Recheck workflow identity, deadline and any new evidence before relying on this snapshot near expiration.
+
+## T74 evidence and workspace check · 14 December 2026 UTC
+
+At 00:10 UTC, OSMO reported `airstack-dev-370` and its workspace task
+running. Docker listed `isaac-sim-livestream` up. The previously documented
+execution deadline is 17:56:52 UTC on 14 December. The T74 input is the existing
+T71 Box archive. Its index, native ledger and all 182 analyzed frames matched
+their recorded SHA-256 values. The T74 numerical receipt and plot are tracked
+in the repository. The live PX4 ULog preservation status remains unresolved.
