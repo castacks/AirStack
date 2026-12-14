@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T75A",
+  "through": "OSMO-370-PRESERVATION",
   "phase": "IV",
   "infrastructure_observed": "13 December 2026 UTC",
-  "source_revision": "dcce75c86230e6bc695e3009ae1802996db19836",
+  "source_revision": "e4d8832f257205b456cb030af1b43c9d6d1bae45",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -205,8 +205,17 @@
       "BLOCKED",
       "Live scalar export qualification and T76 release readiness",
       "The bounded CPU fixtures verified restart and scalar parity. T76 needs a fresh exclusive allocation and a target CUDA qualification receipt.",
-      null,
+      "e4d8832f2",
       "physics-sil/tide-t75a/README.md"
+    ],
+    [
+      "OSMO-370-PRESERVATION",
+      "M11",
+      "PASS",
+      "OSMO 370 evidence preservation",
+      "Box verified the live ULog snapshot and the T75A raw fixtures and tracked research evidence. Logger finalization remains open.",
+      null,
+      "dashboard/PRESERVATION_20261214.md"
     ]
   ],
   "findings": [
@@ -475,6 +484,19 @@
   ],
   "decisions": [
     {
+      "id": "osmo370-ulog-finalization",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "Active PX4 ULog finalization",
+      "detail": "The provisional prefix and extension passed Box read-back. Continued data and logger finalization need separate authorized preservation.",
+      "sources": [
+        "dashboard/PRESERVATION_20261214.md",
+        "https://app.box.com/folder/447209269966"
+      ]
+    },
+    {
       "id": "T76-entry",
       "milestones": [
         "M11"
@@ -615,7 +637,7 @@
       ],
       "status": "PASS",
       "title": "Replacement workflow identity and submitted allocation",
-      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier. At 00:10 UTC on 14 December the OSMO query again reported the workflow and workspace task running. On 14 December at 03:16 UTC the workflow was RUNNING with 14 h 40 min until scheduled expiration. Kit occupied the visible GPU. No exclusive T76 capacity was established. At 03:38 UTC on 14 December T75A confirmed the workflow was still RUNNING with about 14 h 18 min remaining and Kit active on the GPU.",
+      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier. At 00:10 UTC on 14 December the OSMO query again reported the workflow and workspace task running. On 14 December at 03:16 UTC the workflow was RUNNING with 14 h 40 min until scheduled expiration. Kit occupied the visible GPU. No exclusive T76 capacity was established. At 03:38 UTC on 14 December T75A confirmed the workflow was still RUNNING with about 14 h 18 min remaining and Kit active on the GPU. The preservation closeout at 2026-12-14 16:16:30 UTC reported RUNNING with 1 h 40 min 21 s remaining.",
       "sources": [
         "dashboard/OBSERVATIONS.md",
         "https://airlab-share-01.andrew.cmu.edu/workflows/airstack-dev-370"
@@ -662,6 +684,20 @@
     }
   ],
   "archives": [
+    {
+      "id": "osmo370-preservation",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Verified workflow 370 preservation receipt",
+      "detail": "The provisional ULog and all identified unique T75A fixtures are in Box with independent SHA-256 verification. The ongoing recording remains open.",
+      "sources": [
+        "dashboard/PRESERVATION_20261214.md",
+        "dashboard/preservation-20261214.json",
+        "https://app.box.com/folder/447206284204"
+      ]
+    },
     {
       "id": "t75a-fixture",
       "milestones": [
@@ -795,6 +831,6 @@
   "latest_result_label": "Exploratory spectral relaxation test",
   "next_decision_label": "T76 release review",
   "next_decision_detail": "Fresh allocation and CUDA fixture pending",
-  "runtime_label": "14 December 2026 · 03:38 UTC",
+  "runtime_label": "14 December 2026 · 16:16 UTC",
   "latest_scientific_result": "T74"
 }

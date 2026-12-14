@@ -1,0 +1,116 @@
+{
+  "workflow": {
+    "observed_utc": "2026-12-14T16:16:30.481370+00:00",
+    "id": "airstack-dev-370",
+    "uuid": "e5f8122f472249898990b3c78687e713",
+    "status": "RUNNING",
+    "start_utc": "2026-12-13T17:56:52.115032+00:00",
+    "exec_timeout_s": 86400.0,
+    "scheduled_deadline_utc": "2026-12-14T17:56:52.115032+00:00",
+    "remaining_seconds": 6021,
+    "recorded_end_time": null,
+    "active_ulog_size_bytes": 18686233310,
+    "isaac_container_status": "running 2026-12-13T18:05:48.123788715Z 0",
+    "processes": [
+      "3725                python3",
+      "31723               px4"
+    ]
+  },
+  "project_box_folder": "447206284204",
+  "px4_box_folder": "447209269966",
+  "evidence_box_folder": "447210052722",
+  "prefix": {
+    "disposition": "PROVISIONAL LIVE PREFIX",
+    "capture_start_utc": "2026-12-14T16:05:38.122900+00:00",
+    "source_verified_utc": "2026-12-14T16:06:59.870332+00:00",
+    "container": "isaac-sim-livestream",
+    "host_pid": 31723,
+    "fd": "9",
+    "source_path": "/tmp/tmpywggpy_1/log/2026-12-13/18_08_56.ulg",
+    "device": 1048746,
+    "inode": 233595842,
+    "prefix_bytes": 18531827849,
+    "source_bytes_at_copy_completion": 18544644483,
+    "sha256": "559481423490dca03c09ec4bb926164e1ec846bbad9091eaf4c124586031666d",
+    "copy_method": "read-only bounded copy of open file, writer remained active"
+  },
+  "prefix_box": {
+    "bytes": 18531827849,
+    "sha256": "559481423490dca03c09ec4bb926164e1ec846bbad9091eaf4c124586031666d",
+    "verified": true
+  },
+  "tail": {
+    "capture_start_utc": "2026-12-14T16:16:00.042221+00:00",
+    "start_offset": 18531827849,
+    "end_offset_exclusive": 18678578619,
+    "bytes": 146750770,
+    "sha256": "27db873ff138197e1c8a1c04397435308ece44f4264ae353cc8ef22daa7cac70",
+    "concatenated_sha256": "aa7773650e98a92dff43c7db35cc48ba9d697af164149184ca6ec1c6fa2652bc",
+    "prefix_sha256": "559481423490dca03c09ec4bb926164e1ec846bbad9091eaf4c124586031666d",
+    "source_bytes_after": 18681097860,
+    "disposition": "PROVISIONAL LIVE PREFIX EXTENSION"
+  },
+  "tail_box": {
+    "bytes": 146750770,
+    "sha256": "27db873ff138197e1c8a1c04397435308ece44f4264ae353cc8ef22daa7cac70",
+    "verified": true
+  },
+  "framing": [
+    {
+      "name": "known-closed.ulg",
+      "size": 403655138,
+      "records": 3652265,
+      "complete_bytes": 403655138,
+      "trailing_incomplete_bytes": 0,
+      "types": "ABDFILMPQS",
+      "check": "header and record framing only"
+    },
+    {
+      "name": "live-prefix.ulg",
+      "size": 18531827849,
+      "records": 167672058,
+      "complete_bytes": 18531827849,
+      "trailing_incomplete_bytes": 0,
+      "types": "ABDFILMOPQS",
+      "check": "header and record framing only"
+    }
+  ],
+  "evidence": {
+    "T74-T75A-tracked-evidence.tar.gz": {
+      "sha256": "bdfb766004f1adcf798e149418b318cff6bc6ee31dbffc02ac05d5d0107b1caf",
+      "bytes": 689073
+    },
+    "T75A-raw-fixtures.tar": {
+      "sha256": "fc0c7a75d5d3fc9b1ef033d0b04dc4797375e2deb22d2217ca70c8e0129c3548",
+      "bytes": 4199075840
+    },
+    "evidence-source-revision.txt": {
+      "sha256": "42ebcafa8a0db602ff0a800ab57ece1a5b6400b8399e9caba87d36df895a6b8b",
+      "bytes": 41
+    },
+    "workspace-inventory.txt": {
+      "sha256": "c72845efc5fc1ea7eef385d3857d4d59db7b3f7c95937ea55e574961352a795b",
+      "bytes": 2158
+    },
+    "operations-snapshot.tar.gz": {
+      "sha256": "77bdaaf32f4a4fd989629a0e0cb8597080d5ca3eb3de8b403a92af925a5e64cf",
+      "bytes": 38741,
+      "folder": "447206284204"
+    }
+  },
+  "existing_archives": {
+    "T69": {
+      "folder": "446733148180",
+      "objects": 220,
+      "index_sha256": "446003724e9e2e79a138ec287d19bb93c89d831435e970325fd615fef56499a8",
+      "terminal_sha256": "de81349731bdd9169234c259078998c06ac5e72e6f4807f99fae72ea5e80b8cc"
+    },
+    "T71": {
+      "folder": "446736911841",
+      "objects": 230,
+      "index_sha256": "d2bfd03b29dc4d917a9f73604778021275529bc194e6a80b6c85d336431f981e",
+      "terminal_sha256": "02b4fbd2fd6486fc33909950310c84313bcf4b0613f8d2c05fe6b953142d69c3"
+    }
+  },
+  "source_revision": "e4d8832f257205b456cb030af1b43c9d6d1bae45"
+}

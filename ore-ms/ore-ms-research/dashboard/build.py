@@ -496,5 +496,22 @@ def verify_science(records):
                 "T75A transport or reservation evidence mismatch")
 
 
+    if "OSMO-370-PRESERVATION" in statuses:
+        preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
+        prefix, tail = preservation["prefix"], preservation["tail"]
+        require(preservation["prefix_box"] == {
+                    "bytes": prefix["prefix_bytes"], "sha256": prefix["sha256"], "verified": True
+                } and preservation["tail_box"] == {
+                    "bytes": tail["bytes"], "sha256": tail["sha256"], "verified": True
+                }, "OSMO 370 ULog Box read-back mismatch")
+        require(prefix["prefix_bytes"] == tail["start_offset"]
+                and tail["end_offset_exclusive"] == tail["start_offset"] + tail["bytes"]
+                and tail["prefix_sha256"] == prefix["sha256"],
+                "OSMO 370 ULog snapshot offsets or provenance mismatch")
+        require(prefix["disposition"] == "PROVISIONAL LIVE PREFIX"
+                and tail["disposition"] == "PROVISIONAL LIVE PREFIX EXTENSION",
+                "OSMO 370 active recording must retain provisional status")
+
+
 if __name__ == "__main__":
     main()

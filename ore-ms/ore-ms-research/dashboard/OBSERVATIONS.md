@@ -52,3 +52,13 @@ respectively. A temporary 110 GB private allocation succeeded and was
 released. The active recording was left undisturbed. The PX4 ULog still
 requires an authorized preservation check and verified durable copy.
 [T75A readiness decision and receipt](../physics-sil/tide-t75a/README.md)
+
+## OSMO 370 expiration preservation · 14 December 2026 UTC
+
+The active PX4 ULog was copied without stopping the logger. The bounded
+prefix and contiguous extension passed independent Box SHA-256 read-back.
+This verified snapshot remains provisional while the logger writes.
+T75A raw fixtures and T74–T75A tracked evidence now have a verified Box copy.
+The current receipt records the exact cutoff, operating state, deadline,
+archived checksums and outstanding logger finalization.
+[Preservation receipt](PRESERVATION_20261214.md)
