@@ -340,7 +340,7 @@ def render(records, timestamp):
       <a href="#infrastructure"><span>Last observed runtime</span><strong>airstack-dev-370</strong><small>13 December 2026 · 18:27 UTC</small></a>
     </div>
     <div class="overview-bottom"><h2>Qualification guide</h2><ul class="legend">{legend}</ul>
-    <h2>Program sources</h2>{resources}</div>
+    <h2>{escape(records["sources_heading"])}</h2>{resources}</div>
   </section>
   {''.join(sections)}
 </main>
