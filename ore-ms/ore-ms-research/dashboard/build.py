@@ -562,6 +562,21 @@ def verify_science(records):
                 and initial["config"]["velocity"]["dtype"] == "fp64",
                 "T76 initial spectral provenance mismatch")
 
+        audit_path = RESEARCH/base/"independent-spinup.json"
+        if audit_path.is_file():
+            audit = json.loads(local_path(base+"independent-spinup.json").read_text())
+            terminal = json.loads(local_path(base+"outcome.json").read_text())
+            monitor = json.loads(local_path(base+"monitor-summary.json").read_text())
+            verified = json.loads(local_path(base+"verification-archive.json").read_text())
+            require(statuses["T76"] == "FAIL" and audit["gate_pass"] == [False,False]
+                    and terminal["stop_diagnostics"]["reason"] == "spin-up stationarity"
+                    and audit["last_committed_step"] == monitor["native_journal_byte_comparison_steps"]
+                    and terminal["verified_archive"]["failure/batch-000/native-journal.tar.gz"]
+                        == monitor["native_journal_sha256"]
+                    and verified["verified"]["independent-spinup.json"] == sha256(audit_path.read_bytes()).hexdigest()
+                    and audit["frames"] == audit["checkpoints"] == 0,
+                    "T76 stationarity stop or preservation evidence mismatch")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

@@ -1,0 +1,10 @@
+{
+  "archive": "ore_ms:ore-ms/ore-ms-research/T76-37220261214A1/verification",
+  "verified": {
+    "archived-overlap.json": "c10c9cde33b82e46dd2ae6cab97b5197e681dc98ae506eed67358cd5b94140e4",
+    "execution.log": "8b80841f7001aefb5db39c79b1b4a5711102a78b209f3b2c09fc275b0f6724bf",
+    "independent-spinup.json": "816d4f4ed2cc41b1f71a87403248a007f35d033ce280e6599085215667f990b5",
+    "monitor-summary.json": "b5d17725f1d162ce1a0fddf2296fe7760418f1f4fdd894d17322e492b0b3cda0",
+    "scoring-freeze.json": "c008d74c3916045cbdd3efce28c940b97b56a2835a6d4bffcf599cabacf5b91d"
+  }
+}

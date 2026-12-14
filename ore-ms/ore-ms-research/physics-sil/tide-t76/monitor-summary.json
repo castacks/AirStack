@@ -1,0 +1,9 @@
+{
+  "samples": 448,
+  "peak_cgroup_charge": 13513183232,
+  "peak_sampled_cgroup_full_psi_avg10": 0.0,
+  "first_committed_utc": "2026-12-14T19:58:50.800638+00:00",
+  "stop_receipt_utc": "2026-12-14T22:27:18.397888+00:00",
+  "native_journal_sha256": "035b89e68e8f2aae93b144384ff30477066930abf7bf4bb484083c8b63771320",
+  "native_journal_byte_comparison_steps": 28068
+}

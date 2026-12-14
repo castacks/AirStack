@@ -12,15 +12,23 @@ Guarded attempt stopped. spin-up stationarity.
 
 ## Spin-up screen
 
-| Fixed interval | K | Scalar half-variance |
-|---|---:|---:|
-| [40,45) | 0.52157401 | 1.5059886 |
-| [45,50) | 0.72777533 | 1.4441578 |
-| [50,55) | 0.60252518 | 1.2684069 |
-| [55,60) | 0.46035658 | 1.7070294 |
+The guarded solver reached the first native crossing of t=60 at step 28,069 and stopped on the locked stationarity rule. The terminal crossing diagnostic is preserved separately from the 28,068 committed native steps. An independent reaggregation of those rows and the crossing diagnostic reproduced the four duration-weighted block means.
+
+| Fixed interval | K | K deviation | Scalar half-variance | Half-variance deviation |
+|---|---:|---:|---:|---:|
+| [40,45) | 0.521574 | -9.77% | 1.505989 | +1.66% |
+| [45,50) | 0.727775 | +25.90% | 1.444158 | -2.51% |
+| [50,55) | 0.602525 | +4.23% | 1.268407 | -14.38% |
+| [55,60) | 0.460357 | -20.36% | 1.707029 | +15.23% |
+
+Window means were 0.578058 for K and 1.481396 for scalar half-variance. Both metrics missed the 10% limit. Maximum relative spectral divergence over the observed spin-up was 1.198e-14, below 1e-12. The published CUDA weighted bincount emitted the known deterministic warn-only message.
+
+The history stopped before the first sampling opportunity. The archive contains zero scalar frames and zero full-state checkpoints. A fresh streamed Box read matched the native-journal tarball SHA-256, and each of its 28,068 entries matched the corresponding local receipt byte-for-byte.
+
+[Independent spin-up reaggregation](independent-spinup.json) · [Monitoring summary](monitor-summary.json) · [Sealed verification artifacts](verification-archive.json)
 
 Both scoring tiers remain ineligible or unevaluated. The attempt carries no independent replication conclusion.
 
 ## Next scientific milestone
 
-Resolve the recorded stop condition and review a separately authorized design before another attempt.
+Compare the preserved kinetic-energy and scalar source/sink balances across the fixed T76 blocks with the archived T71 spin-up. Use that audit to decide whether a separately authorized replication design is warranted.

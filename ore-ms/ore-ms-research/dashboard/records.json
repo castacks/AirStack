@@ -276,7 +276,7 @@
       "M11",
       "FAIL",
       "T76 stopped at a locked execution gate",
-      "Guarded attempt stopped. spin-up stationarity.",
+      "Stopped at the native t=60 crossing. Kinetic energy deviated up to 25.90% and scalar half-variance up to 15.23%, above the locked 10% limit. Box verified the 28,068-step journal.",
       null,
       "physics-sil/tide-t76/README.md"
     ]
@@ -566,7 +566,7 @@
       ],
       "status": "FAIL",
       "title": "One independent TIDE history",
-      "detail": "Guarded attempt stopped. spin-up stationarity.",
+      "detail": "Stopped at the native t=60 crossing. Kinetic energy deviated up to 25.90% and scalar half-variance up to 15.23%, above the locked 10% limit. Box verified the 28,068-step journal.",
       "sources": [
         "physics-sil/tide-t76/OUTCOME.md",
         "physics-sil/tide-t76/README.md",
@@ -707,10 +707,12 @@
       ],
       "status": "FAIL",
       "title": "T76 stopped at a locked execution gate",
-      "detail": "Guarded attempt stopped. spin-up stationarity.",
+      "detail": "Stopped at the native t=60 crossing. Kinetic energy deviated up to 25.90% and scalar half-variance up to 15.23%, above the locked 10% limit. Box verified the 28,068-step journal.",
       "sources": [
         "physics-sil/tide-t76/OUTCOME.md",
-        "physics-sil/tide-t76/outcome.json"
+        "physics-sil/tide-t76/outcome.json",
+        "physics-sil/tide-t76/independent-spinup.json",
+        "physics-sil/tide-t76/verification-archive.json"
       ]
     },
     {
@@ -1032,8 +1034,8 @@
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
   "next_decision_label": "T76 release review",
-  "next_decision_detail": "Resolve the recorded stop condition and review a separately authorized design before another attempt.",
-  "runtime_label": "14 December 2026 · 19:58 UTC",
+  "next_decision_detail": "Audit fixed-window T76 and T71 energy and scalar budgets.",
+  "runtime_label": "14 December 2026 · 22:27 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
 }
