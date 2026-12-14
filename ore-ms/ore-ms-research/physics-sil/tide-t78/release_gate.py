@@ -11,6 +11,15 @@ from guards import is_digest, require, sha, transfer_budget, verify_source_files
 from launch import command, live_gate, utc
 
 MANIFEST_SCHEMA = "T78-release-preparation-v1"
+WORKFLOW_372 = "airstack-dev-372"
+WORKFLOW_372_UUID = "cceca84f4f1b49468db9916bef230210"
+DEVICE_372_UUID = "GPU-17194e29-090d-757c-9af0-2b3687c5fee8"
+LEASE_372 = "2026-12-15T16:30:42.422116+00:00"
+LATEST_ENTRY_372 = "2026-12-15T01:30:42+00:00"
+HTTP_403_RECEIPT = {
+    "path":"../tide-t75c/README.md",
+    "sha256":"67443e0fa6787248240dc6fc1199fa2b95a24e28e159632d953da04b3ca4735f",
+}
 SHARED = ("tide-t75d/guards.py","tide-t75d/native.py","tide-t75d/publication.py",
           "tide-t75e/launch.py","tide-t75e/witness.py","tide-t76/finish_attempt.py")
 
@@ -80,12 +89,27 @@ def authorization(path,digest,manifest_path):
             and proof.get("preparation_sha256")==sha(manifest_path)
             and utc(proof["expires_utc"])>datetime.now(timezone.utc),"invalid or expired T78 PD release")
     scheduler=json.loads(checked(HERE,proof["scheduler"]).read_text())
-    require(scheduler.get("disposition")=="PASS" and scheduler.get("exclusive") is True and
-            scheduler.get("workflow_uuid")==proof["workflow_uuid"] and scheduler.get("uuid")==proof["device_uuid"]
+    require(scheduler.get("workflow_uuid")==proof["workflow_uuid"] and scheduler.get("uuid")==proof["device_uuid"]
             and scheduler.get("device_model")=="RTX PRO 5000 Blackwell" and
             proof["workflow"] and proof["device_uuid"].startswith("GPU-") and
             utc(scheduler["valid_until"]).timestamp()-time.time()>=54_000,
             "scheduler UUID attribution and exclusivity required")
+    if scheduler.get("disposition")=="PD_EXCEPTION":
+        require(scheduler.get("schema")=="T78-scheduler-exception-v1"
+                and scheduler.get("authority")=="Program Director"
+                and scheduler.get("scope")=="T78_scheduler_exclusivity_verification_only"
+                and scheduler.get("exclusive") is False and scheduler.get("api_status")==403
+                and scheduler.get("requires_workflow_gpu_and_no_competitors") is True
+                and (proof["workflow"],proof["workflow_uuid"],proof["device_uuid"])==
+                    (WORKFLOW_372,WORKFLOW_372_UUID,DEVICE_372_UUID)
+                and proof["workflow_deadline_utc"]==scheduler["valid_until"]==LEASE_372
+                and utc(proof["expires_utc"])<=utc(LATEST_ENTRY_372)
+                and scheduler.get("historical_http_403")==HTTP_403_RECEIPT,
+                "T78 scheduler exception absent or out of scope")
+        checked(HERE,HTTP_403_RECEIPT)
+    else:
+        require(scheduler.get("disposition")=="PASS" and scheduler.get("exclusive") is True,
+                "scheduler UUID attribution and exclusivity required")
     return proof,scheduler
 
 
@@ -102,7 +126,8 @@ def no_competing_gpu_processes(device, own_pid=None):
 def preflight(manifest,approval,scheduler,osmo,source):
     bound={k:approval[k] for k in ("workflow","workflow_uuid","device_uuid","workflow_deadline_utc")}
     bound["archive_remote"]=manifest["archive_remote"]
-    deadline,ram=live_gate(osmo,bound,dict(working_set_headroom_bytes=manifest["working_set_headroom_bytes"]))
+    deadline,ram=live_gate(osmo,bound,dict(working_set_headroom_bytes=manifest["working_set_headroom_bytes"]),
+                           scheduler=scheduler)
     require(deadline==utc(bound["workflow_deadline_utc"]).timestamp(),"workflow expiry differs from PD release")
     no_competing_gpu_processes(bound["device_uuid"])
     index=json.loads(checked(HERE,manifest["seed_nonuse"]).read_text())

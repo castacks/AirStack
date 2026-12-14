@@ -1,0 +1,16 @@
+{
+  "schema": "T78-PD-release-v1",
+  "decision": "AUTHORIZE_T78_ONE_ATTEMPT",
+  "authority": "Program Director",
+  "baseline": "8ed5d80c931a45c27ceedec164139bf9f77e3cd9",
+  "workflow": "airstack-dev-372",
+  "workflow_uuid": "cceca84f4f1b49468db9916bef230210",
+  "device_uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+  "workflow_deadline_utc": "2026-12-15T16:30:42.422116+00:00",
+  "expires_utc": "2026-12-15T01:30:42+00:00",
+  "preparation_sha256": "6ced7d7c0ab8ab58b69c9c4bf8f291af5a2581a6e5878c20d51c3f546e1e4eb6",
+  "scheduler": {
+    "path": "scheduler-exception.json",
+    "sha256": "244c761d85b0e7de6e6c0b3072f92e4e94089f41bf29b23496f5bdbfccef3569"
+  }
+}

@@ -157,7 +157,8 @@ def main(argv=None):
                 "pinned source and fresh private attempt path required")
         release,deadline,ram,pins=preflight(manifest,approval,scheduler,args.osmo,args.source)
         release.update(pd_authorization_sha256=args.authorization_sha256,
-                       preparation_sha256=sha(args.preparation),scheduler=approval["scheduler"])
+                       preparation_sha256=sha(args.preparation),scheduler=approval["scheduler"],
+                       scheduler_evidence=scheduler)
         execute(args.attempt,args.source,release,manifest,deadline,ram,pins)
     except (Abort,OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as error:
         parser.exit(2,f"T78 refused or stopped: {error}\n")
