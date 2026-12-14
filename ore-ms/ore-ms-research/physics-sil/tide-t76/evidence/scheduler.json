@@ -1,0 +1,17 @@
+{
+  "gate": "scheduler",
+  "disposition": "PD_EXCEPTION",
+  "authority": "Program Director",
+  "scope": "scheduler_exclusivity_evidence_only",
+  "exclusive": false,
+  "api_status": 403,
+  "requires_workflow_gpu_and_no_competitors": true,
+  "uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+  "workflow_uuid": "cceca84f4f1b49468db9916bef230210",
+  "valid_until": "2026-12-15T16:30:42.422116+00:00",
+  "historical_http_403": {
+    "path": "../tide-t75c/README.md",
+    "sha256": "67443e0fa6787248240dc6fc1199fa2b95a24e28e159632d953da04b3ca4735f"
+  },
+  "authorization": "The PD accepts the residual uncertainty concerning scheduler-side physical GPU UUID attribution, provided that the GPU remains assigned to the current workflow and no competing GPU workload is observed."
+}

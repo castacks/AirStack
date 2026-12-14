@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T75F",
+  "through": "T76",
   "phase": "IV",
   "infrastructure_observed": "14 December 2026 UTC",
-  "source_revision": "97fbc007ca285322b435135e37e465fecf81b2af",
+  "source_revision": "9ed40d2dd43a220a9f4a24285d95d44735fb3c1b",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -268,8 +268,17 @@
       "PASS",
       "T76 ready for PD release review",
       "One bounded CUDA repeat after private page-cache release peaked at 0.18% full PSI avg10 with zero OOM or limit events. Scheduler attribution and the separate scientific release remain open.",
-      null,
+      "9ed40d2dd",
       "physics-sil/tide-t75f/README.md"
+    ],
+    [
+      "T76",
+      "M11",
+      "BLOCKED",
+      "T76 entry held at the scoring gate",
+      "The PD exception covered scheduler exclusivity evidence only. Live resource and source checks passed. Entry refused the unresolved frozen scoring gate before DNS initialization.",
+      null,
+      "physics-sil/tide-t76/README.md"
     ]
   ],
   "findings": [
@@ -557,8 +566,9 @@
       ],
       "status": "BLOCKED",
       "title": "One independent TIDE history",
-      "detail": "T75F passed the memory gate in one bounded CUDA repeat. Obtain scheduler-side physical GPU attribution and exclusivity for the launch window before separate PD authorization.",
+      "detail": "The one-attempt authorization remains unused. Live preflight passed with the PD scheduler-evidence exception. Freeze and validate both T76 scoring tiers before scientific entry.",
       "sources": [
+        "physics-sil/tide-t76/README.md",
         "physics-sil/tide-t75f/README.md",
         "physics-sil/tide-t75e/T76.md",
         "physics-sil/tide-t75d/README.md",
@@ -689,6 +699,23 @@
     }
   ],
   "infrastructure": [
+    {
+      "id": "t76-live-preflight",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "T76 entry held at the scoring gate",
+      "detail": "The PD exception covered scheduler exclusivity evidence only. Live resource and source checks passed. Entry refused the unresolved frozen scoring gate before DNS initialization.",
+      "sources": [
+        "physics-sil/tide-t76/README.md",
+        "physics-sil/tide-t76/release.json",
+        "physics-sil/tide-t76/preflight.json",
+        "physics-sil/tide-t76/evidence/scheduler.json",
+        "physics-sil/tide-t76/evidence/scoring.json",
+        "physics-sil/tide-t76/refusal.txt"
+      ]
+    },
     {
       "id": "t75f-memory",
       "milestones": [
@@ -991,8 +1018,8 @@
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
   "next_decision_label": "T76 release review",
-  "next_decision_detail": "Memory gate passed. Scheduler exclusivity and PD release remain open.",
-  "runtime_label": "14 December 2026 · 19:21 UTC",
+  "next_decision_detail": "Freeze and validate the T76 scoring implementation.",
+  "runtime_label": "14 December 2026 · 19:33 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
 }

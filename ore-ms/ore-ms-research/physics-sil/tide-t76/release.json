@@ -1,0 +1,81 @@
+{
+  "schema": "T76-PD-release-v1",
+  "authority": "Program Director",
+  "decision": "AUTHORIZE_T76_ONE_ATTEMPT",
+  "assembled_utc": "2026-12-14T19:31:48.836350+00:00",
+  "workflow": "airstack-dev-372",
+  "workflow_uuid": "cceca84f4f1b49468db9916bef230210",
+  "device_uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+  "workflow_deadline_utc": "2026-12-15T16:30:42.422116+00:00",
+  "expires_utc": "2026-12-15T16:30:42.422116+00:00",
+  "archive_remote": "ore_ms:ore-ms/ore-ms-research/T76-37220261214A1",
+  "baseline": "9ed40d2dd43a220a9f4a24285d95d44735fb3c1b",
+  "budget_seconds": {
+    "minimum_lease": 54000,
+    "spinup_max": 14400,
+    "compute_max": 43200,
+    "archive_and_readback": 7200,
+    "margin": 3600
+  },
+  "scratch_minimum_bytes": 110000000000,
+  "archive_minimum_bytes": 100000000000,
+  "seeds": {
+    "velocity": 761513,
+    "ou_forcing": 762521,
+    "scalar": 763531
+  },
+  "seed_indexes": {
+    "execution": {
+      "path": "../tide-t75e/execution-seeds.json",
+      "sha256": "3c97178371dd9a6feeb40b01d055eac03c44696b05ba516c80b8782a3bdd6a45"
+    },
+    "archive": {
+      "path": "../tide-t75e/archive-seeds.json",
+      "sha256": "dc37db6b3d472086a3ede5f87f18f73a071694ee923da8dd6de0695210196cef"
+    }
+  },
+  "production_plan": {
+    "path": "../tide-t75e/production-plan.json",
+    "sha256": "5dc57df07d50fa999a32982d073748377fd784c97786064354ebc18b673d991c"
+  },
+  "code": {
+    "tide-t75d/guards.py": "0ef614b6c258ff2cb5d65705fca97d0efef9029f0c9651b3ac0a5770e787b828",
+    "tide-t75d/native.py": "cce808047ab9d92c568795b90c8fc6bf57029a7f980337445ada96a677108d2f",
+    "tide-t75d/publication.py": "cd9c952b65ad7312507dbdf46c01f7874b15b58344e61b78949a8602ea8db42c",
+    "tide-t75e/launch.py": "28cdbb8bef387fa0dd23240601eaddf6ddcde5919e2e1ffc4cec2abf7a51856e",
+    "tide-t75e/fixture.py": "b40741b938b2db32ced22d91b3e6d3e0d01c836b98d19f6d368ab5f11927b78f",
+    "tide-t75e/witness.py": "bf7a15490bc67e6ac121634d73b55174101f9d51599cd0cb85b4ef8e6b1251f6"
+  },
+  "sources": {
+    "tide-t75/PROTOCOL.md": "2d9908e49ca9c34aa548eb734d90f67d9a535ff1a6a960788afa26243424fd85",
+    "tide-t75/solver-design.yaml": "cac7a0c23d7685fb3a411bcafea989bb1ec68d205cd4f18aa90e67eb7d2a5d66",
+    "tide-t75a/live_export.py": "3fa4f4d3b7049abfab551e21344f848f0798fdeee91bb08627c6caf6843ddaa6",
+    "publisher/source.zip": "68b663f7f976ffe4f8d9ce7b5fcc4ee5e08ab07d8163f6dab553fe45069cda80"
+  },
+  "evidence": {
+    "scheduler": {
+      "path": "evidence/scheduler.json",
+      "sha256": "7339a6842afd652988348384df30f68a3f3bdbf477ff6c399892541cb25e133f"
+    },
+    "cuda": {
+      "path": "evidence/cuda.json",
+      "sha256": "d04229c0d368001b776bc5d184b16481f10ef6a446cb1efb7b2a5edb5b8cd857"
+    },
+    "d1_d4": {
+      "path": "evidence/d1_d4.json",
+      "sha256": "0a9921ed33fb433a2554d88554a73ec9cd3b6f78a9bece70d9a8f6c234cfe7ee"
+    },
+    "resources": {
+      "path": "evidence/resources.json",
+      "sha256": "ce807958a19aaf366d6139b4eed614a0b05ffe07b24590770492715bc83a07ad"
+    },
+    "transport": {
+      "path": "evidence/transport.json",
+      "sha256": "b2425cc6ae1aab6fc783f3672b69f78d6852ac20f52e4c1981eaef3991157de7"
+    },
+    "scoring": {
+      "path": "evidence/scoring.json",
+      "sha256": "e7a4abe5f7f39ee52f1b7aeb54f4eea25f026b56379035e61b5bd3f100fe1966"
+    }
+  }
+}

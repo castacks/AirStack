@@ -1,0 +1,10 @@
+{
+  "gate": "cuda",
+  "disposition": "PASS",
+  "uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+  "exact_restart": true,
+  "receipt": {
+    "path": "../tide-t75f/repeat.json",
+    "sha256": "c05549aa9aaa5ec3a0c86790d73c4bd28f35470716c2f6d64e37dc8762d8fed0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "gate": "transport",
+  "disposition": "PASS",
+  "receipt": {
+    "path": "../tide-t75e/archive.json",
+    "sha256": "445d93ec57aa39ed350855cda72eaf19d59d68edca7bfadaa28c1489763536b3"
+  },
+  "upload_bps": 46486535.03475815,
+  "verified_readback_bps": 111192557.33438717,
+  "seconds_per_object": 0.4699086684262033,
+  "retry_seconds": 600,
+  "objects": 1208
+}

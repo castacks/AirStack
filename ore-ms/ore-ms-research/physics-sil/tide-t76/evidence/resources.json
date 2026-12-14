@@ -1,0 +1,9 @@
+{
+  "gate": "resources",
+  "disposition": "PASS",
+  "memory_receipt": {
+    "path": "../tide-t75f/telemetry.json",
+    "sha256": "b8bd29ef54b02dcbd92481ab5c58614fef4b351603271cd03d585255240697fd"
+  },
+  "working_set_headroom_bytes": 8084803584
+}

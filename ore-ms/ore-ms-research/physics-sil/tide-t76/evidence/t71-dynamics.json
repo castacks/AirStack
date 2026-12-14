@@ -1,0 +1,14 @@
+{
+  "case": "/root/t71-gxilPPg9/dynamics-yNtEIjaj",
+  "physics": "scalar_sc1_256_fp64",
+  "D1_div_residual": 3.284668374872238e-30,
+  "D1_pass": true,
+  "D2_residual_h": 8.599068742774547e-05,
+  "D2_residual_h2": 2.1557607148962878e-05,
+  "D2_pass": true,
+  "D3_ratio": 3.988879045505866,
+  "D3_pass": true,
+  "D4_poisson_res": 1.6213317896731812e-16,
+  "D4_gradp_res": 1.8356788885001635e-16,
+  "D4_pass": true
+}

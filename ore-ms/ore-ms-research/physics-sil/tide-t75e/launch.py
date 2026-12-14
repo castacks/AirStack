@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import os
+import re
 from pathlib import Path
 import signal
 import socket
@@ -43,6 +44,28 @@ def artifact(record, base):
     return path
 
 
+def scheduler_gate(evidence, release):
+    """Honor the PD exception only for the named workflow and device."""
+    bound = (evidence.get("uuid") == release["device_uuid"] and
+             evidence.get("workflow_uuid") == release["workflow_uuid"] and
+             bool(evidence.get("valid_until")) and
+             utc(evidence["valid_until"]).timestamp()-time.time() >= 54_000)
+    if evidence.get("disposition") == "PASS":
+        require(bound and evidence.get("exclusive") is True,
+                "scheduler exclusivity evidence absent or stale")
+        return
+    require(evidence.get("disposition") == "PD_EXCEPTION" and bound and
+            evidence.get("exclusive") is False and evidence.get("api_status") == 403 and
+            evidence.get("scope") == "scheduler_exclusivity_evidence_only" and
+            evidence.get("authority") == "Program Director" and
+            evidence.get("requires_workflow_gpu_and_no_competitors") is True and
+            release["workflow"] == "airstack-dev-372" and
+            release["workflow_uuid"] == "cceca84f4f1b49468db9916bef230210" and
+            release["device_uuid"] == "GPU-17194e29-090d-757c-9af0-2b3687c5fee8" and
+            evidence["valid_until"] == release.get("workflow_deadline_utc"),
+            "scheduler exclusivity evidence or PD exception absent, out of scope or stale")
+
+
 def release_gate(path, digest):
     require(path is not None and is_digest(digest), "PD release file and approved digest required")
     require(path.is_file() and sha(path) == digest, "PD release SHA-256 mismatch")
@@ -59,16 +82,15 @@ def release_gate(path, digest):
             "dedicated T76 archive destination required")
     require(set(release.get("evidence", {})) == EVIDENCE, "incomplete release gate evidence")
     proof = {}
-    for key, pin in release["evidence"].items():
+    for key in ("scheduler", "cuda", "d1_d4", "resources", "transport", "scoring"):
+        pin = release["evidence"][key]
         evidence = json.loads(artifact(pin,path.parent).read_text())
-        require(evidence.get("gate") == key and evidence.get("disposition") == "PASS",
-                f"release gate unresolved: {key}")
+        require(evidence.get("gate") == key, f"incorrect release evidence: {key}")
+        if key == "scheduler":
+            scheduler_gate(evidence, release)
+        else:
+            require(evidence.get("disposition") == "PASS", f"release gate unresolved: {key}")
         proof[key] = evidence
-    require(proof["scheduler"].get("exclusive") is True and
-            proof["scheduler"].get("uuid") == release["device_uuid"] and
-            proof["scheduler"].get("workflow_uuid") == release["workflow_uuid"] and
-            utc(proof["scheduler"]["valid_until"]).timestamp()-time.time() >= 54_000,
-            "scheduler exclusivity evidence absent or stale")
     require(proof["cuda"].get("uuid") == release["device_uuid"] and
             proof["cuda"].get("exact_restart") is True, "integrated restart evidence missing")
     require(proof["d1_d4"].get("all_pass") is True and proof["scoring"].get("frozen") is True,
@@ -108,13 +130,32 @@ def gpu(expected, own_pid=None):
     return int(rows[0][1])*2**20
 
 
-def live_gate(osmo, release, resources):
+def live_gate(osmo, release, resources, scheduler=None):
     workflow = json.loads(command(osmo,"workflow","query",release["workflow"],"--format-type","json"))
     require(workflow["status"]=="RUNNING" and workflow["uuid"]==release["workflow_uuid"] and
             any(task.get("pod_name")==socket.gethostname() for group in workflow["groups"]
                 for task in group["tasks"]), "live workflow-to-pod binding")
     deadline = utc(workflow["start_time"]).timestamp()+float(workflow["exec_timeout"])
     require(deadline-time.time()>=54_000,"less than 15 hours remaining")
+    if scheduler and scheduler["disposition"] == "PD_EXCEPTION":
+        import yaml
+
+        require(deadline == utc(release["workflow_deadline_utc"]).timestamp(),
+                "live workflow deadline differs from the approved exception")
+        # The OSMO renderer can mask the first word of a public key and leave
+        # text that is invalid YAML. That field plays no role in resource proof.
+        raw = command(osmo, "workflow", "spec", release["workflow"])
+        raw = re.sub(r"(?m)^( +)SSH_PUB_KEY:.*(?:\n\1 +[^\n]*)*", r'\1SSH_PUB_KEY: "omitted"', raw)
+        try:
+            spec = yaml.safe_load(raw)["workflow"]
+        except yaml.YAMLError:
+            raise Abort("could not parse the live OSMO resource spec") from None
+        tasks = [task for group in spec["groups"] for task in group["tasks"]]
+        require(len(tasks) == 1 and tasks[0]["name"] == "workspace",
+                "workflow GPU task layout changed")
+        request = spec["resources"][tasks[0]["resource"]]
+        require(request.get("gpu") == 1 and request.get("platform") == "rtxpro5000",
+                "approved workspace GPU request changed")
     require(gpu(release["device_uuid"])>=18*GIB,"less than 18 GiB free GPU memory")
     ram = memory()
     need = resources["working_set_headroom_bytes"]
@@ -287,7 +328,7 @@ def main(argv=None):
         release,proof,indexes = release_gate(args.release,args.release_sha256)
         require(args.source is not None and args.attempt is not None,"source and private attempt path required")
         verify_sources(ROOT,args.source,indexes)
-        deadline,ram = live_gate(args.osmo,release,proof["resources"])
+        deadline,ram = live_gate(args.osmo,release,proof["resources"],proof["scheduler"])
         if args.execute:
             execute(args.attempt,args.source,release,proof,indexes,deadline,ram)
         else:

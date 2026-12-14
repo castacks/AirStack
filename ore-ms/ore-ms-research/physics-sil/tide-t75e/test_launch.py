@@ -68,3 +68,58 @@ class EntryTest(unittest.TestCase):
                 launch.live_gate("osmo",dict(workflow="airstack-dev-372",workflow_uuid="workflow-id",
                                              device_uuid="GPU-device"),
                                  dict(working_set_headroom_bytes=8*2**30))
+
+    def test_scheduler_exception_is_bound_to_current_allocation(self):
+        deadline = (datetime.now(timezone.utc)+timedelta(hours=20)).isoformat()
+        release = dict(workflow="airstack-dev-372",
+                       workflow_uuid="cceca84f4f1b49468db9916bef230210",
+                       device_uuid="GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+                       workflow_deadline_utc=deadline)
+        evidence = dict(disposition="PD_EXCEPTION", exclusive=False, api_status=403,
+                        scope="scheduler_exclusivity_evidence_only", authority="Program Director",
+                        requires_workflow_gpu_and_no_competitors=True,
+                        valid_until=deadline, uuid=release["device_uuid"],
+                        workflow_uuid=release["workflow_uuid"])
+        launch.scheduler_gate(evidence, release)
+        for change in (dict(exclusive=True), dict(api_status=200), dict(scope="all_evidence"),
+                       dict(requires_workflow_gpu_and_no_competitors=False),
+                       dict(valid_until=(datetime.now(timezone.utc)+timedelta(hours=14)).isoformat())):
+            with self.subTest(change=change), self.assertRaises(Abort):
+                launch.scheduler_gate(evidence | change, release)
+        with self.assertRaises(Abort):
+            launch.scheduler_gate(evidence, release | dict(workflow="airstack-dev-373"))
+        with self.assertRaises(Abort):
+            launch.scheduler_gate(evidence, release | dict(workflow_deadline_utc="2026-12-15T01:00:00Z"))
+
+    def test_exception_live_guard_requires_requested_gpu(self):
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        deadline = (now+timedelta(hours=24)).isoformat()
+        workflow = dict(status="RUNNING",uuid="workflow-id",exec_timeout=86400,
+                        start_time=now.isoformat(),groups=[
+                            dict(tasks=[dict(pod_name=launch.socket.gethostname())])])
+        release = dict(workflow="airstack-dev-372",workflow_uuid="workflow-id",
+                       device_uuid="GPU-device",workflow_deadline_utc=deadline,
+                       archive_remote="ore_ms:ore-ms/ore-ms-research/T76-test")
+        spec = """
+workflow:
+  groups:
+  - tasks:
+    - name: workspace
+      resource: workspace-gpu
+      environment:
+        SSH_PUB_KEY: [MASKED] unquoted-key-data
+  resources:
+    workspace-gpu:
+      gpu: 1
+      platform: rtxpro5000
+"""
+        sample = dict(limit=48*2**30,current=24*2**30,potentially_clean_cache=0,full_avg10=0.)
+        scheduler = dict(disposition="PD_EXCEPTION")
+        with patch.object(launch,"gpu",return_value=40*2**30), \
+             patch.object(launch,"memory",return_value=sample), \
+             patch.object(launch,"command",side_effect=[json.dumps(workflow),spec,
+                                                        '{"free":200000000000}',""]):
+            launch.live_gate("osmo",release,dict(working_set_headroom_bytes=2**30),scheduler)
+        with patch.object(launch,"command",side_effect=[json.dumps(workflow),spec.replace("gpu: 1","gpu: 2")]):
+            with self.assertRaisesRegex(Abort,"workspace GPU request changed"):
+                launch.live_gate("osmo",release,dict(working_set_headroom_bytes=2**30),scheduler)

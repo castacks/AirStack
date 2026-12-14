@@ -1,0 +1,11 @@
+{
+  "gate": "d1_d4",
+  "disposition": "PASS",
+  "all_pass": true,
+  "source": "Box folder 446736911841, run/dynamics-audit/dynamics_ext.json, verified against run/artifacts.sha256",
+  "qualification": "T71 unchanged publisher integrator",
+  "receipt": {
+    "path": "evidence/t71-dynamics.json",
+    "sha256": "9be04d06387de42032f17a3667858b407dbc257123c9ed501f6b019c8a368ff6"
+  }
+}
