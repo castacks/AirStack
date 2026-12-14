@@ -1,0 +1,63 @@
+{
+  "scope": "archive",
+  "complete": true,
+  "coverage": "Available indexed TIDE local execution records and project Box pilot/fixture provenance. External or unindexed executions are outside this check.",
+  "target": [
+    761513,
+    762521,
+    763531
+  ],
+  "runs": [
+    {
+      "id": "T69 Box config and production manifest",
+      "seeds": [
+        670001,
+        671235,
+        7
+      ],
+      "source": "box:446733148180/production-v1.json",
+      "sha256": "1d15ec7e9f1c0a71d57b33cea095f5f7a2146a79e12572b1bd8d773db38dc022",
+      "config_sha256": "b1447fbeee431f464d3b1bf7b310ed5303ba31bed485edd23422d232d76527f0"
+    },
+    {
+      "id": "T71 Box manifest",
+      "seeds": [
+        670002,
+        671236,
+        7
+      ],
+      "source": "box:446736911841/run/provenance/manifest.json",
+      "sha256": "5a8e2d2629c2345d70b6ab4a77828d2aa54ce55e6997aab6c8dcf61c00619040"
+    },
+    {
+      "id": "T75A Box CPU baseline and verified derived engineering state",
+      "seeds": [
+        919004,
+        919006,
+        919005
+      ],
+      "source": "box:447210052722/T74-T75A-tracked-evidence.tar.gz",
+      "sha256": "bdfb766004f1adcf798e149418b318cff6bc6ee31dbffc02ac05d5d0107b1caf"
+    }
+  ],
+  "additional_archive_folders": [
+    "OSMO-370-preservation-20261214/",
+    "T69-G10-pilot-670001/",
+    "T69-G7-PX4-20261212T180443Z/",
+    "T70-diagnosis/",
+    "T71-pilot-670002/",
+    "evidence/",
+    "isaac-readiness/",
+    "m02/",
+    "m03/",
+    "m04/",
+    "m05/",
+    "m06/",
+    "m07/",
+    "m08/",
+    "m09/",
+    "m10/",
+    "m11/",
+    "m11-sil-t13/"
+  ]
+}

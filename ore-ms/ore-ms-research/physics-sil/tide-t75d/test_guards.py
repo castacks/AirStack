@@ -106,12 +106,16 @@ class GuardsTest(unittest.TestCase):
             def transport(command, **kwargs):
                 action, src, dst = command[1:4]
                 project = "ore_ms:project/attempt-1"
-                if action == "copy":
+                if action == "copy" and "--include" in command:
+                    if not (remote/"SHA256SUMS").exists():
+                        shutil.copyfile(Path(src)/"SHA256SUMS",remote/"SHA256SUMS")
+                elif action == "copy":
                     names = Path(command[5]).read_text().splitlines()
                     from_root, to_root = ((data,remote) if dst == project else (remote,Path(dst)))
                     to_root.mkdir(exist_ok=True)
                     for name in names:
-                        shutil.copyfile(from_root/name,to_root/name)
+                        if "--ignore-existing" not in command or not (to_root/name).exists():
+                            shutil.copyfile(from_root/name,to_root/name)
                         if corrupt and src == project:
                             (to_root/name).write_bytes(b"damaged")
                 elif src.startswith(project):

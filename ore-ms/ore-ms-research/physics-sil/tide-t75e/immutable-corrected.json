@@ -1,0 +1,7 @@
+{
+  "remote": "ore_ms:ore-ms/T75E-372-archive-20261214/immutable-guard",
+  "original_sha256": "635351ab97405ee2b12535fab573db8eebf64b1d0176d804920ee5cccb75d52d",
+  "identical_replay": true,
+  "conflict": "Box read-back mismatch: guard.pt",
+  "original_preserved": true
+}

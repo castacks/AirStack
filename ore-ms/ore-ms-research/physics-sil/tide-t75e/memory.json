@@ -1,0 +1,62 @@
+[
+  {
+    "start_utc": "2026-12-14T18:56:38.795911+00:00",
+    "duration_seconds": 26.082447052001953,
+    "samples": 102,
+    "peak_current_bytes": 51432689664,
+    "inactive_file_at_peak_bytes": 43717476352,
+    "peak_anon_bytes": 3275505664,
+    "peak_current_minus_inactive_file_bytes": 7715213312,
+    "event_deltas": {
+      "low": 0,
+      "high": 0,
+      "max": 43,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "full_pressure_avg10_max_percent": 0.18,
+    "full_pressure_stall_usec": 39882,
+    "condition": "initial serialized run"
+  },
+  {
+    "start_utc": "2026-12-14T18:58:04.089057+00:00",
+    "duration_seconds": 32.09545063972473,
+    "samples": 129,
+    "peak_current_bytes": 48624148480,
+    "inactive_file_at_peak_bytes": 40851496960,
+    "peak_anon_bytes": 3791028224,
+    "peak_current_minus_inactive_file_bytes": 8315359232,
+    "event_deltas": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "full_pressure_avg10_max_percent": 39.27,
+    "full_pressure_stall_usec": 9133505,
+    "condition": "sealed-cursor run overlapping archive upload"
+  },
+  {
+    "start_utc": "2026-12-14T19:11:07.457900+00:00",
+    "duration_seconds": 30.8292818069458,
+    "samples": 124,
+    "peak_current_bytes": 41292419072,
+    "inactive_file_at_peak_bytes": 34808815616,
+    "peak_anon_bytes": 3335446528,
+    "peak_current_minus_inactive_file_bytes": 7995162624,
+    "event_deltas": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "full_pressure_avg10_max_percent": 41.95,
+    "full_pressure_stall_usec": 8244826,
+    "condition": "sealed-cursor isolated repeat"
+  }
+]

@@ -9,7 +9,7 @@ from guards import EXPORTER, require, sha
 class Publication:
     """The solver adapter supplies current fields and complete checkpoint state."""
 
-    def __init__(self, root, scratch, state_at_step, scalar_at_step):
+    def __init__(self, root, scratch, state_at_step, scalar_at_step, guard=None):
         path = Path(__file__).resolve().parents[1]/"tide-t75a"/"live_export.py"
         require(sha(path) == EXPORTER, "unverified T75A publisher")
         spec = spec_from_file_location("t76_frozen_live_export", path)
@@ -21,6 +21,7 @@ class Publication:
         self.scalar_at_step = scalar_at_step
         self.cursor = dict(seen=0, accepted=0, rejected=0)
         self.latest = None
+        self.guard = guard
 
     def persist(self, row, event):
         diagnostic = asdict(row) | {"step": row.number, "previous_t": row.t-row.dt}
@@ -49,6 +50,8 @@ class Publication:
                     "incomplete native checkpoint state")
             state = state | dict(step=row.number, t=row.t, dt=row.dt, cursor=cursor.copy(),
                                  diagnostic_sha256=self.export.ledger_digest(self.root, row.number))
+            if self.guard is not None:
+                state["native_guard"] = self.guard.checkpoint_state(event)
             checkpoint_path = self.export.checkpoint(self.root, state)
             require(checkpoint_path.stat().st_size <= 1_000_000_000, "checkpoint size exceeded")
             checkpoint_digest = sha(checkpoint_path)

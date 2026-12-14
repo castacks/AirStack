@@ -1,5 +1,5 @@
 """Frozen T75 guard logic for a native solver adapter. No launch entry point."""
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from hashlib import file_digest
 import json
 import math
@@ -37,8 +37,7 @@ def sha(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def verify_sources(root, source, seed_indexes):
-    """Indexes map execution/archive to (JSON path, independently pinned SHA-256)."""
+def verify_source_files(root, source):
     files = {
         "tide-t75/PROTOCOL.md": PROTOCOL,
         "tide-t75/solver-design.yaml": DESIGN,
@@ -57,6 +56,12 @@ def verify_sources(root, source, seed_indexes):
         # A shadow module in the source tree would evade member-only verification.
         actual = {p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()}
         require(actual == names | {"source.zip"}, "unexpected publisher files")
+    return files | {"publisher/source.zip": SOURCE}
+
+
+def verify_sources(root, source, seed_indexes):
+    """Indexes map execution/archive to (JSON path, independently pinned SHA-256)."""
+    files = verify_source_files(root, source)
     require(set(seed_indexes) == {"execution", "archive"}, "missing seed indexes")
     for kind, (path, digest) in seed_indexes.items():
         require(sha(path) == digest, f"{kind} seed index digest")
@@ -67,7 +72,7 @@ def verify_sources(root, source, seed_indexes):
             seeds = row["seeds"]
             require(len(seeds) == 3 and all(type(n) is int for n in seeds), "invalid seed record")
             require(set(seeds).isdisjoint(SEEDS), f"seed already used in {kind}: {row['id']}")
-    return files | {"publisher/source.zip": SOURCE}
+    return files
 
 
 @dataclass(frozen=True)
@@ -199,6 +204,29 @@ class NativeGuard:
         self.last_frame_time = self.pending["t"]
         self.next_index += 1
         self.pending = None
+
+    def checkpoint_state(self, event):
+        require(event == self.pending and event["checkpoint"], "guard checkpoint association")
+        return dict(t0=self.t0, turnover=self.turnover, next_index=self.next_index+1,
+                    last_frame_time=event["t"], sample_count=self.sample_count,
+                    resolved_count=self.resolved_count, screen=self.screen,
+                    reference=self.reference, last_budget=self.last_budget)
+
+    @classmethod
+    def restore(cls, root, state):
+        """Restore only after the frozen exporter verifies the complete journal prefix."""
+        guard = cls()
+        for key, value in state["native_guard"].items():
+            require(key in vars(guard) and key not in {"rows", "pending"}, "invalid guard state")
+            setattr(guard, key, value)
+        names = [field.name for field in fields(Step)]
+        for step in range(1,state["step"]+1):
+            record = json.loads((root/f"step{step:04d}.json").read_text())
+            guard.rows.append(Step(**{key:record["diagnostic"][key] for key in names}))
+        require(guard.next_index == state["cursor"]["seen"] == state["cursor"]["accepted"]
+                and guard.last_frame_time == state["t"] == guard.rows[-1].t,
+                "guard, journal and checkpoint cursor mismatch")
+        return guard
 
     def finish(self, spectrum, eta, witness_pass):
         require(self.next_index == 1201 and self.pending is None, "incomplete target roster")
@@ -357,7 +385,7 @@ def archive_batch(root, names, remote, timeout, run=subprocess.run):
             run(["rclone", *map(str, args), "--retries", "1"],
                 check=True, timeout=remaining)
 
-        invoke("copy", root, remote, "--files-from-raw", selection, "--immutable")
+        invoke("copy", root, remote, "--files-from-raw", selection, "--ignore-existing", "--immutable")
         invoke("copy", remote, readback, "--files-from-raw", selection)
         for name, digest in manifest.items():
             require((readback/name).is_file() and sha(readback/name) == digest,
@@ -365,14 +393,14 @@ def archive_batch(root, names, remote, timeout, run=subprocess.run):
             require(time.monotonic() < deadline, "archive verification deadline expired")
         seal = tmp/"SHA256SUMS"
         seal.write_text("".join(f"{digest}  {name}\n" for name, digest in manifest.items()))
-        invoke("copyto", seal, remote.rstrip("/")+"/SHA256SUMS", "--immutable")
+        invoke("copy", tmp, remote, "--include", "/SHA256SUMS", "--ignore-existing", "--immutable")
         restored = tmp/"restored.sha256"
         invoke("copyto", remote.rstrip("/")+"/SHA256SUMS", restored)
         require(sha(restored) == sha(seal), "Box manifest read-back mismatch")
     return manifest
 
 
-def supervise(guard, observations, persist, seal_failure, finish, monitor):
+def supervise(guard, observations, persist, seal_failure, finish, monitor, *, stop=None):
     """Drive a solver adapter's rows. Never continue after failure or extend sampling.
 
     persist(row, event) durably writes the step and the requested frame/checkpoint.
@@ -384,6 +412,8 @@ def supervise(guard, observations, persist, seal_failure, finish, monitor):
     try:
         rows = iter(observations)
         while guard.next_index <= 1200:
+            if stop is not None and stop():
+                return None
             monitor()
             try:
                 row, elapsed, seconds_left, reference = next(rows)

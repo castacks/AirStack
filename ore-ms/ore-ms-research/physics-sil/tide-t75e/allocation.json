@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-12-14T19:03:48.163872+00:00",
+  "memory": {
+    "limit": 51539607552,
+    "current": 40714891264,
+    "inactive_file": 35001032704,
+    "potentially_clean_cache": 35000942592,
+    "anon": 1229705216,
+    "kernel": 2434535424,
+    "oom": 0,
+    "oom_kill": 0,
+    "full_avg10": 0.0
+  },
+  "gpu_free_bytes": 50752126976
+}

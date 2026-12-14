@@ -1,0 +1,67 @@
+{
+  "scope": "execution",
+  "complete": true,
+  "coverage": "Available indexed TIDE local execution records and project Box pilot/fixture provenance. External or unindexed executions are outside this check.",
+  "target": [
+    761513,
+    762521,
+    763531
+  ],
+  "runs": [
+    {
+      "id": "T69 production",
+      "seeds": [
+        670001,
+        671235,
+        7
+      ],
+      "source": "tide-gpu-qualification/t69-production/production-v1.json",
+      "sha256": "1d15ec7e9f1c0a71d57b33cea095f5f7a2146a79e12572b1bd8d773db38dc022"
+    },
+    {
+      "id": "T71 production",
+      "seeds": [
+        670002,
+        671236,
+        7
+      ],
+      "source": "tide-t71/manifest.json",
+      "sha256": "5a8e2d2629c2345d70b6ab4a77828d2aa54ce55e6997aab6c8dcf61c00619040"
+    },
+    {
+      "id": "T75A/T75B/T75E engineering state",
+      "seeds": [
+        919004,
+        919006,
+        919005
+      ],
+      "source": "tide-t75a/fixture.py",
+      "sha256": "1f423ca2a4b84aeaa743cabb66a4d042f3d1a298392e7cfb56467301da4893b9"
+    }
+  ],
+  "additional_archive_folders": [],
+  "excluded_campaign_indices": [
+    670001,
+    670002,
+    670003,
+    670004,
+    670005,
+    670006,
+    670007,
+    670008,
+    670009,
+    670010,
+    670011,
+    670012,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    919001,
+    919002
+  ]
+}

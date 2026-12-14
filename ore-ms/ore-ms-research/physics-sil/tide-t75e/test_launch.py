@@ -1,0 +1,70 @@
+"""Exercise release refusal paths without importing the CUDA solver."""
+from contextlib import redirect_stderr
+from datetime import datetime, timedelta, timezone
+from io import StringIO
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import launch
+from guards import Abort, sha
+
+
+class EntryTest(unittest.TestCase):
+    def test_production_manifest_contract(self):
+        plan = launch.production_plan()
+        self.assertEqual(plan["frame_count"],1201)
+        self.assertEqual(plan["frame_paths"],[f"frame{i:04d}.pt" for i in range(1201)])
+        self.assertEqual(plan["checkpoint_indices"], [0,200,400,600,800,1000,1200])
+        self.assertEqual(plan["target_rule"], "t0 + 0.05*j*T_ref")
+
+    def test_exec_requires_explicit_release(self):
+        with patch.object(launch,"execute") as execute, redirect_stderr(StringIO()) as out:
+            with self.assertRaises(SystemExit) as stop:
+                launch.main(["--execute"])
+            self.assertEqual(stop.exception.code,2)
+            self.assertIn("PD release file and approved digest required",out.getvalue())
+            execute.assert_not_called()
+
+    def test_hash_and_scheduler_refusal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root/"release.json"
+            expires = (datetime.now(timezone.utc)+timedelta(hours=1)).isoformat()
+            record=dict(schema="T76-PD-release-v1",decision="AUTHORIZE_T76_ONE_ATTEMPT",
+                        authority="Program Director",expires_utc=expires,workflow="airstack-dev-372",
+                        workflow_uuid="workflow-id",device_uuid="GPU-device",
+                        archive_remote="ore_ms:ore-ms/ore-ms-research/T76-attempt1",evidence={})
+            path.write_text(json.dumps(record))
+            with self.assertRaisesRegex(Abort,"SHA-256 mismatch"):
+                launch.release_gate(path,"0"*64)
+            with self.assertRaisesRegex(Abort,"incomplete release"):
+                launch.release_gate(path,sha(path))
+            for gate in launch.EVIDENCE:
+                item=root/gate
+                item.write_text(json.dumps(dict(gate=gate,disposition="PASS")))
+                record["evidence"][gate]=dict(path=item.name,sha256=sha(item))
+            path.write_text(json.dumps(record))
+            with self.assertRaisesRegex(Abort,"scheduler exclusivity"):
+                launch.release_gate(path,sha(path))
+
+    def test_compute_binding_refusal(self):
+        with patch.object(launch,"command",side_effect=["GPU-device, 48000\n","123\n"]):
+            with self.assertRaisesRegex(Abort,"unexpected GPU"):
+                launch.gpu("GPU-device",own_pid=456)
+
+    def test_live_preflight_refuses_measured_pressure(self):
+        workflow = dict(status="RUNNING",uuid="workflow-id",exec_timeout=86_400,
+                        start_time=datetime.now(timezone.utc).isoformat(),
+                        groups=[dict(tasks=[dict(pod_name=launch.socket.gethostname())])])
+        evidence = dict(limit=48*2**30,current=38*2**30,potentially_clean_cache=30*2**30,
+                        full_avg10=41.95)
+        with patch.object(launch,"command",return_value=json.dumps(workflow)), \
+             patch.object(launch,"gpu",return_value=40*2**30), \
+             patch.object(launch,"memory",return_value=evidence):
+            with self.assertRaisesRegex(Abort,"cgroup memory budget or pressure"):
+                launch.live_gate("osmo",dict(workflow="airstack-dev-372",workflow_uuid="workflow-id",
+                                             device_uuid="GPU-device"),
+                                 dict(working_set_headroom_bytes=8*2**30))

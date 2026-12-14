@@ -5,12 +5,13 @@ import sys
 
 import numpy as np
 
-from guards import GIB, SEEDS, Step, require, verify_sources
+from guards import GIB, SEEDS, Step, require, verify_source_files, verify_sources
 
 
 class Native:
-    def __init__(self, root, source, seed_indexes, guard):
-        self.pins = verify_sources(root, source, seed_indexes)
+    def __init__(self, root, source, seed_indexes, guard, *, engineering_state=None):
+        self.pins = (verify_sources(root, source, seed_indexes) if engineering_state is None
+                     else verify_source_files(root, source))
         # Require a fresh process so cached imports cannot shadow pinned modules.
         require(not any(name.split(".")[0] in {"physics_ext", "solver"} for name in sys.modules),
                 "publisher modules were already loaded")
@@ -20,7 +21,8 @@ class Native:
         from physics_ext.diagnostics_ext import buoyancy_flux, scalar_dissipation, scalar_variance
         from physics_ext.scalar import ScalarTransport
         from solver.diagnostics import spectral_summary
-        from solver.solver import build_solver
+        from solver.grids import SpectralGrid
+        from solver.solver import PseudoSpectralSolver, build_solver
 
         cfg, _, scalar, _ = load_ext_config(root/"tide-t75"/"solver-design.yaml")
         require((cfg.seed, cfg.solver.forcing.ou_seed, scalar.seed) == SEEDS, "frozen seeds")
@@ -30,14 +32,20 @@ class Native:
                 and torch.cuda.mem_get_info()[0] >= 18*GIB, "pinned CUDA preflight")
         torch.cuda.set_per_process_memory_fraction(.55)
         torch.use_deterministic_algorithms(True, warn_only=True)
-        self.config = {"velocity": dataclasses.asdict(cfg.solver), "scalar": dataclasses.asdict(scalar)}
-        self.solver = build_solver(cfg)
-        self.grid = grid = self.solver.grid
-        torch.manual_seed(scalar.seed)
         self.shape = (256,)*3
-        init = torch.fft.rfftn(torch.randn(self.shape, dtype=grid.rdtype, device=grid.device),
-                               dim=(-3,-2,-1)).unsqueeze(0)
-        init *= scalar.b_rms
+        if engineering_state is None:
+            self.solver = build_solver(cfg)
+            self.grid = grid = self.solver.grid
+            torch.manual_seed(scalar.seed)
+            init = torch.fft.rfftn(torch.randn(self.shape, dtype=grid.rdtype, device=grid.device),
+                                   dim=(-3,-2,-1)).unsqueeze(0)
+            init *= scalar.b_rms
+        else:
+            cfg.solver.forcing.ou_seed, scalar.seed = 919006, 919005
+            self.grid = grid = SpectralGrid(256, "cuda", "fp64")
+            self.solver = PseudoSpectralSolver(cfg.solver, engineering_state["u_hat"].to(grid.device))
+            init = engineering_state["theta_hat"].to(grid.device)
+        self.config = {"velocity": dataclasses.asdict(cfg.solver), "scalar": dataclasses.asdict(scalar)}
         self.scalar = ScalarTransport(grid, scalar, init)
         self.work = torch.empty((3,*self.shape), dtype=grid.rdtype, device=grid.device)
         self.scalar_cfg = scalar
@@ -48,6 +56,29 @@ class Native:
         self.spectrum_stride = cfg.spectrum_every_steps
         self.spectrum = np.zeros(128)
         self.spectrum_count = 0
+        if engineering_state is not None:
+            self.restore_state(engineering_state)
+
+    def restore_state(self, state):
+        require(state["config"] == self.config and state["controller"] == vars(self.solver.cfl),
+                "checkpoint configuration or controller mismatch")
+        s, torch = self.solver, self.torch
+        for target, name in ((s.u_hat, "u_hat"), (self.scalar.theta_hat, "theta_hat"),
+                             (s.forcing.b_hat, "ou_hat")):
+            require(target.shape == state[name].shape and target.dtype == state[name].dtype,
+                    "checkpoint spectral layout")
+            target.copy_(state[name])
+        s.forcing._gen.set_state(state["ou_rng"])
+        s.forcing._freeze = state["ou_freeze"]
+        torch.set_rng_state(state["torch_rng"])
+        torch.cuda.set_rng_state(state["cuda_rng"])
+        algorithm, keys, *tail = state["numpy_rng"]
+        np.random.set_state((algorithm, np.asarray(keys, dtype=np.uint32), *tail))
+        random.setstate(state["python_rng"])
+        s.t, s.n_steps = state["t"], state["step"]
+        s.last_umax, s.last_eps_inj = state["last_umax"], state["last_eps_inj"]
+        self.spectrum = np.asarray(state.get("sampling_spectrum_sum", [0.]*128), dtype=float)
+        self.spectrum_count = state.get("sampling_spectrum_count", 0)
 
     def step(self):
         torch, s, scalar = self.torch, self.solver, self.scalar
@@ -99,7 +130,9 @@ class Native:
                     torch_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state(),
                     numpy_rng=(rng[0],rng[1].tolist(),*rng[2:]), python_rng=random.getstate(),
                     config=self.config, controller=vars(s.cfl), last_umax=s.last_umax,
-                    last_eps_inj=s.last_eps_inj, schedule=self.guard.reference)
+                    last_eps_inj=s.last_eps_inj, schedule=self.guard.reference,
+                    sampling_spectrum_sum=self.spectrum.tolist(),
+                    sampling_spectrum_count=self.spectrum_count)
 
     def terminal_spectrum(self):
         require(self.spectrum_count > 0, "missing production sampling spectrum")

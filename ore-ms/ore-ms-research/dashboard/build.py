@@ -513,6 +513,21 @@ def verify_science(records):
                 and all(pins[k] == v for k, v in cuda["frame_hashes"].items()),
                 "T75B Box manifest mismatch")
 
+    if "T75E" in statuses:
+        base = "physics-sil/tide-t75e/"
+        fixture = json.loads(local_path(base+"fixture.json").read_text())
+        plan = json.loads(local_path(base+"production-plan.json").read_text())
+        archive = json.loads(local_path(base+"archive.json").read_text())
+        require(statuses["T75E"] == "BLOCKED" and fixture["steps"] == 5
+                and fixture["frames"] == 3 and len(fixture["equal_files"]) == 10,
+                "T75E checkpoint replay mismatch")
+        require(plan["frame_paths"] == [f"frame{i:04d}.pt" for i in range(1201)]
+                and plan["checkpoint_indices"] == list(range(0,1201,200)),
+                "T76 planned archive roster mismatch")
+        require(sum(group["objects"] for group in archive["groups"].values()) == 1208
+                and archive["groups"]["bulk"]["injected_retry"],
+                "T75E transport probe roster mismatch")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]
