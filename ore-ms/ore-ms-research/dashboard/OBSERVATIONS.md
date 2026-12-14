@@ -41,3 +41,14 @@ had less than the T76 15 h admission window and no reserved exclusive GPU.
 The Box T71 terminal checkpoint and checksum index matched their historical
 SHA-256 values on read-back. The active PX4 ULog preservation status remains
 unresolved. [T75 protocol and resource decision](../physics-sil/tide-t75/README.md)
+
+## T75A release readiness · 14 December 2026 UTC
+
+At 03:38:27 UTC the CLI reported `airstack-dev-370` RUNNING with the
+scheduled deadline 17:56:52 UTC, about 14 h 18 min later. Docker listed
+Isaac running. NVIDIA observed Kit using 2,564 MiB on the visible GPU.
+Scratch and Box showed 4,097,317,478,400 and 697,612,921,442 free bytes,
+respectively. A temporary 110 GB private allocation succeeded and was
+released. The active recording was left undisturbed. The PX4 ULog still
+requires an authorized preservation check and verified durable copy.
+[T75A readiness decision and receipt](../physics-sil/tide-t75a/README.md)

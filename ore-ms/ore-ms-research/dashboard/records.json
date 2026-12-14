@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T75",
+  "through": "T75A",
   "phase": "IV",
   "infrastructure_observed": "13 December 2026 UTC",
-  "source_revision": "5040c8c9d2fc4bb9d524c85474e4ab7e03bfaf85",
+  "source_revision": "dcce75c86230e6bc695e3009ae1802996db19836",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -196,11 +196,33 @@
       "BLOCKED",
       "Independent DNS replication design",
       "T75 design complete. T76 has no qualified exclusive GPU window or native reduced export and restart receipt.",
-      null,
+      "dcce75c86",
       "physics-sil/tide-t75/README.md"
+    ],
+    [
+      "T75A",
+      "M11",
+      "BLOCKED",
+      "Live scalar export qualification and T76 release readiness",
+      "The bounded CPU fixtures verified restart and scalar parity. T76 needs a fresh exclusive allocation and a target CUDA qualification receipt.",
+      null,
+      "physics-sil/tide-t75a/README.md"
     ]
   ],
   "findings": [
+    {
+      "id": "T75A-release",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "T76 BLOCKED BY RESOURCES",
+      "detail": "Production-grid CPU fixture verified 3 scalar frame hashes across restart and matched the final full-state checkpoint. The current workflow has less than 15 hours and its GPU serves Isaac. No live CUDA qualification was attempted.",
+      "sources": [
+        "physics-sil/tide-t75a/README.md",
+        "physics-sil/tide-t75a/receipt.json"
+      ]
+    },
     {
       "id": "T75-replication",
       "milestones": [
@@ -459,10 +481,11 @@
       ],
       "status": "BLOCKED",
       "title": "One independent TIDE history",
-      "detail": "T76 needs separate authorization, a 15-hour exclusive allocation, 100 GB private scratch and verified archive capacity, plus native scalar exporter and restart qualification. T75 did not run DNS.",
+      "detail": "T76 needs a fresh exclusive allocation, a same-device CUDA export and restart receipt, a production wrapper with the numerical and resource guards, and separate Program Director authorization. T75 stationarity and precision gates remain locked.",
       "sources": [
         "physics-sil/tide-t75/README.md",
-        "physics-sil/tide-t75/PROTOCOL.md"
+        "physics-sil/tide-t75/PROTOCOL.md",
+        "physics-sil/tide-t75a/README.md"
       ]
     },
     {
@@ -592,7 +615,7 @@
       ],
       "status": "PASS",
       "title": "Replacement workflow identity and submitted allocation",
-      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier. At 00:10 UTC on 14 December the OSMO query again reported the workflow and workspace task running. On 14 December at 03:16 UTC the workflow was RUNNING with 14 h 40 min until scheduled expiration. Kit occupied the visible GPU. No exclusive T76 capacity was established.",
+      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier. At 00:10 UTC on 14 December the OSMO query again reported the workflow and workspace task running. On 14 December at 03:16 UTC the workflow was RUNNING with 14 h 40 min until scheduled expiration. Kit occupied the visible GPU. No exclusive T76 capacity was established. At 03:38 UTC on 14 December T75A confirmed the workflow was still RUNNING with about 14 h 18 min remaining and Kit active on the GPU.",
       "sources": [
         "dashboard/OBSERVATIONS.md",
         "https://airlab-share-01.andrew.cmu.edu/workflows/airstack-dev-370"
@@ -639,6 +662,22 @@
     }
   ],
   "archives": [
+    {
+      "id": "t75a-fixture",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Bounded CPU scalar export and restart evidence",
+      "detail": "The production-grid engineering fixture verified the original FP32 scalar values, exact native times and step ledgers across process interruption and restart. This receipt is scoped to CPU.",
+      "sources": [
+        "physics-sil/tide-t75a/README.md",
+        "physics-sil/tide-t75a/receipt.json",
+        "physics-sil/tide-t75a/fixture.py",
+        "physics-sil/tide-t75a/live_export.py",
+        "physics-sil/tide-t75a/box_probe.py"
+      ]
+    },
     {
       "id": "t75-parity",
       "milestones": [
@@ -754,8 +793,8 @@
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
-  "next_decision_label": "T76 entry review",
-  "next_decision_detail": "Allocation and exporter qualification pending",
-  "runtime_label": "14 December 2026 · 03:16 UTC",
+  "next_decision_label": "T76 release review",
+  "next_decision_detail": "Fresh allocation and CUDA fixture pending",
+  "runtime_label": "14 December 2026 · 03:38 UTC",
   "latest_scientific_result": "T74"
 }

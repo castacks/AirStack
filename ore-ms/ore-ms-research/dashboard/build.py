@@ -284,7 +284,7 @@ def render(records, timestamp):
         pre = ' <span class="pre-pivot">PRE-PIVOT</span>' if index == 5 else ""
         catalog.append(f'<details class="document-group"{opened}><summary>{escape(name)}{pre} <span class="group-count">{len(documents)} documents</span></summary><div>{"".join(rows)}</div></details>')
     findings_sections = []
-    spectral = [row for row in model["findings"] if row["id"].startswith(("T71-", "T73-", "T74-", "T75-"))]
+    spectral = [row for row in model["findings"] if row["id"].startswith(("T71-", "T73-", "T74-", "T75-", "T75A-"))]
     verification = [row for row in model["findings"] if row not in spectral]
     for heading, findings in (("DNS & Stochastic Discrepancy", spectral),
                               ("M11 Verification & Isaac Sim", verification)):
@@ -483,6 +483,17 @@ def verify_science(records):
                 and replication["exact_receipt_match"], "T75 scalar parity evidence mismatch")
         require(statuses["T75"] == findings["T75-replication"]["status"] == "BLOCKED",
                 "T75 replication disposition mismatch")
+
+    if "T75A" in statuses:
+        fixture = json.loads(local_path("physics-sil/tide-t75a/receipt.json").read_text())
+        full = fixture["full_grid"]
+        require(findings["T75A-release"]["title"] == fixture["disposition"]
+                and statuses["T75A"] == "BLOCKED", "T75A release disposition mismatch")
+        require(full["grid"] == 256 and full["exact_resume"] and full["legacy_theta_parity"],
+                "T75A bounded CPU evidence mismatch")
+        require(fixture["box_transport"]["verified_all_objects"] and
+                fixture["scratch_reservation"]["allocated_bytes"] >= 110_000_000_000,
+                "T75A transport or reservation evidence mismatch")
 
 
 if __name__ == "__main__":
