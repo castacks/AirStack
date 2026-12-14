@@ -1,0 +1,15 @@
+{
+  "frames": 182,
+  "verified_frame_hashes": 182,
+  "archive_index_sha256": "d2bfd03b29dc4d917a9f73604778021275529bc194e6a80b6c85d336431f981e",
+  "native_ledger_sha256": "b639a4b6981c9f0ab6e8c0ac95559ced64d48bb3c1dbb19f76b77cacc8e5c106",
+  "compared_holdout_lags": 5,
+  "archived_parameters_reproduced": true,
+  "archive_metrics_reproduced": true,
+  "max_comparison_error": 1.2212453270876722e-15,
+  "holdout_metric_improvements": [
+    0.19843089137579767,
+    0.020218333011950047,
+    0.03629305260264376
+  ]
+}

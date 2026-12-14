@@ -1,0 +1,54 @@
+{
+  "cadence": 0.05,
+  "lags": [
+    1,
+    5,
+    10,
+    20,
+    40
+  ],
+  "primary_lags": [
+    1,
+    5,
+    10
+  ],
+  "min_pairs": 8,
+  "metrics": [
+    "band_decay_MAE",
+    "persistence_difference_MAE",
+    "conditional_CRPS"
+  ],
+  "minimum_improvements": [
+    0.02,
+    0.01,
+    0.002
+  ],
+  "deletion_reference_units": 2.2,
+  "ess_cutoffs": [
+    2,
+    4,
+    6
+  ],
+  "ess_min": 8,
+  "ratio_min": 1.5,
+  "added_share": [
+    0.133,
+    0.333
+  ],
+  "bootstrap": {
+    "primary_block": 4,
+    "widths": [
+      2,
+      4,
+      8
+    ],
+    "draws": 2000,
+    "seed": 764541,
+    "minimum_valid": 1900
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "torch": "2.7.1+cu128"
+  }
+}

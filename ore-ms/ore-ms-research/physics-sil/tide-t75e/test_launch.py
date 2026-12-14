@@ -123,3 +123,13 @@ workflow:
         with patch.object(launch,"command",side_effect=[json.dumps(workflow),spec.replace("gpu: 1","gpu: 2")]):
             with self.assertRaisesRegex(Abort,"workspace GPU request changed"):
                 launch.live_gate("osmo",release,dict(working_set_headroom_bytes=2**30),scheduler)
+
+    def test_failure_prefix_retains_spinup_rows_without_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for n in range(1,4):
+                (root/f"step{n:04}.json").write_text(json.dumps(
+                    dict(diagnostic=dict(step=n),opportunity=None)))
+            (root/"step0004.json.partial").write_text("incomplete")
+            self.assertEqual(launch.committed_prefix(root),
+                             (3,["step0001.json","step0002.json","step0003.json"]))

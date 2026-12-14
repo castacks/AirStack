@@ -66,6 +66,32 @@ def scheduler_gate(evidence, release):
             "scheduler exclusivity evidence or PD exception absent, out of scope or stale")
 
 
+def scoring_gate(evidence, base):
+    require(evidence.get("frozen") is True, "scoring implementation is not frozen")
+    manifest = artifact(evidence["manifest"], base)
+    files = json.loads(manifest.read_text())
+    required = {"tide-t76/scoring.py", "tide-t76/score_run.py", "tide-t76/scoring-lock.json",
+                "tide-t76/test_scoring.py", "tide-t76/validate_t74.py",
+                "tide-t76/archived-overlap.json", "tide-t76/SCORING.md",
+                "tide-t74/analyze.py", "tide-t74/results.json",
+                "tide-t75/PROTOCOL.md", "tide-t75/receipt.json", "../m08/config.json"}
+    require(set(files) == required, "incomplete scoring freeze manifest")
+    commit = evidence.get("freeze_commit", "")
+    require(re.fullmatch(r"[0-9a-f]{40}",commit), "missing scoring freeze commit")
+    for name,digest in files.items():
+        file = (ROOT/name).resolve()
+        require(file.is_relative_to(ROOT.parent) and sha(file)==digest,
+                f"frozen scoring input changed: {name}")
+        # Match the committed copy, rather than just pinning uncommitted work.
+        git_path = file.relative_to(ROOT.parents[2])
+        raw = subprocess.check_output(["git","-C",str(ROOT), "show",f"{commit}:{git_path}"], timeout=20)
+        require(sha256(raw).hexdigest()==digest, f"scoring file absent from freeze commit: {name}")
+    validation = json.loads((ROOT/"tide-t76"/"archived-overlap.json").read_text())
+    require(validation.get("archive_metrics_reproduced") is True and
+            validation.get("archived_parameters_reproduced") is True and
+            validation.get("verified_frame_hashes") == 182, "archived scoring validation incomplete")
+
+
 def release_gate(path, digest):
     require(path is not None and is_digest(digest), "PD release file and approved digest required")
     require(path.is_file() and sha(path) == digest, "PD release SHA-256 mismatch")
@@ -93,8 +119,8 @@ def release_gate(path, digest):
         proof[key] = evidence
     require(proof["cuda"].get("uuid") == release["device_uuid"] and
             proof["cuda"].get("exact_restart") is True, "integrated restart evidence missing")
-    require(proof["d1_d4"].get("all_pass") is True and proof["scoring"].get("frozen") is True,
-            "numerical or scoring release incomplete")
+    require(proof["d1_d4"].get("all_pass") is True, "numerical release incomplete")
+    scoring_gate(proof["scoring"],path.parent)
     require(set(release.get("code",{})) == set(CODE_FILES), "incomplete wrapper source pins")
     for name,value in release["code"].items():
         require(sha(ROOT/name) == value, f"wrapper source changed: {name}")
@@ -214,6 +240,31 @@ def archive_prefix(root, prefix, remote, deadline, scratch):
         archive_batch(root,batch,f"{remote}/batch-{chunk_id:03}",deadline-time.time())
 
 
+def committed_prefix(root):
+    """Keep committed spin-up and sampling rows even before the first checkpoint."""
+    names = []
+    last = 0
+    for path in sorted(root.glob("step*.json"),key=lambda p:int(p.stem[4:])):
+        number = int(path.stem[4:])
+        if number != last+1:
+            break
+        row = json.loads(path.read_text())
+        require(row["diagnostic"]["step"]==number, "failure-prefix sequence mismatch")
+        event = row["opportunity"]
+        if event and event.get("file"):
+            frame = root/event["file"]
+            if not frame.is_file() or sha(frame)!=event["sha256"]:
+                break
+            names.append(frame.name)
+        names.append(path.name)
+        candidate = root/f"checkpoint{number:04}.pt"
+        if candidate.exists() and candidate.with_suffix(".sha256").exists():
+            if sha(candidate)==candidate.with_suffix(".sha256").read_text().strip():
+                names.extend((candidate.name,candidate.with_suffix(".sha256").name))
+        last = number
+    return last,names
+
+
 def execute(root,source,release,proof,indexes,deadline,ram):
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8")
     os.environ.setdefault("OMP_NUM_THREADS","4")
@@ -288,17 +339,17 @@ def execute(root,source,release,proof,indexes,deadline,ram):
 
         def failure(error,pending):
             path,digest = pub.latest or (None,None)
-            step = int(path.stem.removeprefix("checkpoint")) if path else 0
-            committed = ["launch.json","initial.json"]
-            for n in range(1,step+1):
-                name = f"step{n:04}.json"
-                committed.append(name)
-                opportunity = json.loads((root/name).read_text())["opportunity"]
-                if opportunity and opportunity.get("file"):
-                    committed.append(opportunity["file"])
-                candidate = root/f"checkpoint{n:04}.pt"
-                if candidate.exists() and candidate.with_suffix(".sha256").exists():
-                    committed.extend((candidate.name,candidate.with_suffix(".sha256").name))
+            last,committed = committed_prefix(root)
+            observed = guard.rows[-1] if guard.rows else None
+            from dataclasses import asdict
+            persist_json(root/"stop-diagnostics.json",dict(reason=str(error),committed_through=last,
+                         last_observed=asdict(observed) if observed else None,
+                         spinup_blocks=guard.screen,column_order=["K","half_variance","injection",
+                             "dissipation","production","diffusion","divergence","keta","keta_b",
+                             "low_energy","added_energy"]))
+            if path is not None and path.name not in committed:
+                path,digest = None,None
+            committed.extend(("launch.json","initial.json","stop-diagnostics.json"))
             prefix = preserve_failure(root,error,pending,path.name if path else None,digest,committed)
             archive_prefix(root,prefix,release["archive_remote"]+"/failure",
                            min(deadline-3600,time.time()+7200),scratch)
