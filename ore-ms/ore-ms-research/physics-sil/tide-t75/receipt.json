@@ -1,0 +1,72 @@
+{
+  "qualified_scope": "archived T71 scalar tensor, timestamps, and full T74 receipt parity",
+  "archive_index_sha256": "d2bfd03b29dc4d917a9f73604778021275529bc194e6a80b6c85d336431f981e",
+  "ledger_sha256": "b639a4b6981c9f0ab6e8c0ac95559ced64d48bb3c1dbb19f76b77cacc8e5c106",
+  "t74_receipt_sha256": "0cf9d43337f30ac4f5cb130c7bc78b22bbcad664111dabdeea12da49db4f15e8",
+  "frames": 182,
+  "exact_receipt_match": true,
+  "bit_exact_all_cells": true,
+  "serialized_full_bytes": {
+    "min": 335546401,
+    "max": 335546401,
+    "sum": 61069444982
+  },
+  "serialized_scalar_bytes": {
+    "min": 67110427,
+    "max": 67110427,
+    "sum": 12214097714
+  },
+  "turnover_reference": {
+    "step": 17648,
+    "t": 40.000400880939516,
+    "L_int": 1.1999201043800374,
+    "u_rms": 0.5450165412080485,
+    "T_L": 2.201621443856313,
+    "cadence": 0.11008107219281565
+  },
+  "tau_in_turnovers": {
+    "S": [
+      0.39851971870555364,
+      0.39851971870555364
+    ],
+    "ST": [
+      1.6633022365519332,
+      0.17700832183113827
+    ]
+  },
+  "speed_periods_per_turnover": 0.08696404703232431,
+  "added_band_holdout_fraction": 0.23341794053138404,
+  "zero_shot": {
+    "calibration_dc_offset": -0.23272612732916473,
+    "point_mean": -0.28237965810632354,
+    "segment_mean": -0.22828415297648386,
+    "point_sd": 2.0749726679513953,
+    "model_power_by_mode": [
+      0.7359169733125368,
+      1.8397924332813418,
+      1.103875459968805,
+      0.27592532971661526,
+      0.18039460062026447,
+      0.13100526616123434,
+      0.1007714623014271,
+      0.07422385995756978,
+      0.058813101649602906,
+      0.04766493428713542,
+      0.038116060824418624,
+      0.026272949697800457,
+      0.02333806241255298,
+      0.019045407157116206,
+      0.01610812264609398,
+      0.013115448210089729
+    ]
+  },
+  "budget": {
+    "frames": 1201,
+    "frame_bound_bytes": 68000000,
+    "checkpoint_count": 7,
+    "checkpoint_bytes_each": 947328213,
+    "other_bytes": 8000000000,
+    "planned_max_bytes": 96299297491,
+    "minimum_reserved_bytes": 100000000000
+  }
+}

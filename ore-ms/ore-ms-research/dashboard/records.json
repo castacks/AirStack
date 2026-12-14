@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T74",
+  "through": "T75",
   "phase": "IV",
   "infrastructure_observed": "13 December 2026 UTC",
-  "source_revision": "061ce3b6b0f096035b2f68e471fd59ee4e7d0f9f",
+  "source_revision": "5040c8c9d2fc4bb9d524c85474e4ab7e03bfaf85",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -187,11 +187,36 @@
       "DEVELOPMENT ONLY",
       "Phase-aligned spectral relaxation",
       "BAND-DEPENDENT RELAXATION SUPPORTED. Both candidates were calibrated and scored within archived T71.",
-      null,
+      "5040c8c9d",
       "physics-sil/tide-t74/README.md"
+    ],
+    [
+      "T75",
+      "M11",
+      "BLOCKED",
+      "Independent DNS replication design",
+      "T75 design complete. T76 has no qualified exclusive GPU window or native reduced export and restart receipt.",
+      null,
+      "physics-sil/tide-t75/README.md"
     ]
   ],
   "findings": [
+    {
+      "id": "T75-replication",
+      "milestones": [
+        "M05",
+        "M08",
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "REPLICATION BLOCKED BY RESOURCES OR EVIDENCE",
+      "detail": "Frozen T74 scales are 0.399 turnovers for S and 1.663 / 0.177 for ST. The protocol separates zero-shot transfer from structural replication. All 182 T71 scalar frames round-tripped bit for bit and reproduced the T74 receipt.",
+      "sources": [
+        "physics-sil/tide-t75/README.md",
+        "physics-sil/tide-t75/PROTOCOL.md",
+        "physics-sil/tide-t75/receipt.json"
+      ]
+    },
     {
       "id": "T74-relaxation",
       "milestones": [
@@ -428,6 +453,19 @@
   ],
   "decisions": [
     {
+      "id": "T76-entry",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "One independent TIDE history",
+      "detail": "T76 needs separate authorization, a 15-hour exclusive allocation, 100 GB private scratch and verified archive capacity, plus native scalar exporter and restart qualification. T75 did not run DNS.",
+      "sources": [
+        "physics-sil/tide-t75/README.md",
+        "physics-sil/tide-t75/PROTOCOL.md"
+      ]
+    },
+    {
       "id": "T74-DASH-github-links",
       "milestones": [
         "M11"
@@ -554,7 +592,7 @@
       ],
       "status": "PASS",
       "title": "Replacement workflow identity and submitted allocation",
-      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier. At 00:10 UTC on 14 December the OSMO query again reported the workflow and workspace task running.",
+      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier. At 00:10 UTC on 14 December the OSMO query again reported the workflow and workspace task running. On 14 December at 03:16 UTC the workflow was RUNNING with 14 h 40 min until scheduled expiration. Kit occupied the visible GPU. No exclusive T76 capacity was established.",
       "sources": [
         "dashboard/OBSERVATIONS.md",
         "https://airlab-share-01.andrew.cmu.edu/workflows/airstack-dev-370"
@@ -601,6 +639,20 @@
     }
   ],
   "archives": [
+    {
+      "id": "t75-parity",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Archived scalar-only serialization parity",
+      "detail": "The largest checked scalar frame was 67,110,427 bytes. The 182-frame audit matched every scalar bit and the full T74 receipt. Native exporter qualification remains an entry condition.",
+      "sources": [
+        "physics-sil/tide-t75/README.md",
+        "physics-sil/tide-t75/scalar_export_audit.py",
+        "physics-sil/tide-t75/receipt.json"
+      ]
+    },
     {
       "id": "t74-receipt",
       "milestones": [
@@ -702,7 +754,8 @@
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
-  "next_decision_label": "Independent validation",
-  "next_decision_detail": "Qualification and authorization pending",
-  "runtime_label": "14 December 2026 · 00:10 UTC"
+  "next_decision_label": "T76 entry review",
+  "next_decision_detail": "Allocation and exporter qualification pending",
+  "runtime_label": "14 December 2026 · 03:16 UTC",
+  "latest_scientific_result": "T74"
 }

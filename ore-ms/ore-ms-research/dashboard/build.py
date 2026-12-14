@@ -284,7 +284,7 @@ def render(records, timestamp):
         pre = ' <span class="pre-pivot">PRE-PIVOT</span>' if index == 5 else ""
         catalog.append(f'<details class="document-group"{opened}><summary>{escape(name)}{pre} <span class="group-count">{len(documents)} documents</span></summary><div>{"".join(rows)}</div></details>')
     findings_sections = []
-    spectral = [row for row in model["findings"] if row["id"].startswith(("T71-", "T73-", "T74-"))]
+    spectral = [row for row in model["findings"] if row["id"].startswith(("T71-", "T73-", "T74-", "T75-"))]
     verification = [row for row in model["findings"] if row not in spectral]
     for heading, findings in (("DNS & Stochastic Discrepancy", spectral),
                               ("M11 Verification & Isaac Sim", verification)):
@@ -343,7 +343,7 @@ def render(records, timestamp):
     <p>{escape(records["goal"])}</p></div>
     <div class="summary-tiles">
       <a href="#roadmap"><span>Current research phase</span><strong>Phase {escape(records["phase"])}</strong><small>Verification and physical validation</small></a>
-      <a href="#findings"><span>Latest completed scientific result</span><strong>{escape(records["through"])}</strong><small>{escape(records["latest_result_label"])}</small></a>
+      <a href="#findings"><span>Latest completed scientific result</span><strong>{escape(records.get("latest_scientific_result", records["through"]))}</strong><small>{escape(records["latest_result_label"])}</small></a>
       <a href="#decisions"><span>Next proposed scientific decision</span><strong>{escape(records["next_decision_label"])}</strong><small>{escape(records["next_decision_detail"])}</small></a>
       <a href="#infrastructure"><span>Last observed runtime</span><strong>airstack-dev-370</strong><small>{escape(records["runtime_label"])}</small></a>
     </div>
@@ -475,6 +475,14 @@ def verify_science(records):
         expected = [[round(summary[name][i], 4) for name in ("S", "ST")] for i in range(3)]
         require([row[1:-1] for row in finding["comparison"]["rows"]] == expected,
                 "T74 dashboard scores differ from numerical receipt")
+
+    if "T75" in statuses:
+        replication = json.loads(local_path("physics-sil/tide-t75/receipt.json").read_text())
+        require(replication["t74_receipt_sha256"] == sha256(receipt_path.read_bytes()).hexdigest()
+                and replication["frames"] == 182 and replication["bit_exact_all_cells"]
+                and replication["exact_receipt_match"], "T75 scalar parity evidence mismatch")
+        require(statuses["T75"] == findings["T75-replication"]["status"] == "BLOCKED",
+                "T75 replication disposition mismatch")
 
 
 if __name__ == "__main__":

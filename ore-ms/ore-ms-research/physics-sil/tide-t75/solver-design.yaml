@@ -1,0 +1,52 @@
+# T76 design input only. The protocol governs stopping and export.
+# Archived T71 config SHA-256: f7adc8eade05ff58a89f78d2c13e2a72ee8755b96dc40d7f1992927d614ab430
+name: scalar_sc1_256_fp64
+solver:
+  N: 256
+  nu: 0.0024
+  dtype: fp64
+  device: cuda
+  scheme: rk3
+  cfl: 0.4
+  dt_max: 0.005
+  dealias: true
+  dealias_shape: cubic
+  forcing:
+    type: stochastic_ou
+    k_f: 2.0
+    k_f_low: 0.0
+    eps_w: 0.1
+    E_f0: 0.4
+    k_damp: 2.0
+    e_cap_factor: 1.5
+    ou_tau: 2.0
+    ou_sigma2: 0.0725
+    ou_seed: 762521
+    helicity_sign: 1
+  ls_damp_alpha: 0.0
+  ls_damp_kcut: 2.0
+ic: random_solenoidal
+seed: 761513
+k_p: 3.0
+u_rms: 0.7
+ic_spectrum_power: 4.0
+abc_A: 1.0
+abc_B: 1.0
+abc_C: 1.0
+abc_perturb: 0.0
+vt_sep: 1.5708
+vt_core: 0.4
+vt_circ: 1.0
+vt_perturb: 0.02
+t_end: 500.0
+log_every_steps: 1
+spectrum_every_steps: 100
+snapshot_times: []
+out_dir: ''
+scalar:
+  enabled: true
+  kappa: 0.0024
+  mean_grad: 1.0
+  b_rms: 0.1
+  spectrum_power: 2.0
+  seed: 763531

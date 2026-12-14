@@ -27,3 +27,17 @@ execution deadline is 17:56:52 UTC on 14 December. The T74 input is the existing
 T71 Box archive. Its index, native ledger and all 182 analyzed frames matched
 their recorded SHA-256 values. The T74 numerical receipt and plot are tracked
 in the repository. The live PX4 ULog preservation status remains unresolved.
+
+## T75 resource and preservation check · 14 December 2026 UTC
+
+At 03:16:48 UTC, the OSMO record showed `airstack-dev-370` RUNNING with
+start 17:56:52.115032 UTC on 13 December and an 86,400 s timeout. The scheduled
+deadline remained 17:56:52 UTC on 14 December. NVIDIA reported 45,803 MiB
+free on the visible RTX PRO 5000 and Kit using 2,564 MiB on that GPU. The
+repeated Kit row used the same PID. Docker listed the Isaac container up.
+Backing scratch showed 4,105,290,563,584 bytes available and Box reported
+697,612,921,442 free bytes. Neither number is a reservation. The workflow
+had less than the T76 15 h admission window and no reserved exclusive GPU.
+The Box T71 terminal checkpoint and checksum index matched their historical
+SHA-256 values on read-back. The active PX4 ULog preservation status remains
+unresolved. [T75 protocol and resource decision](../physics-sil/tide-t75/README.md)
