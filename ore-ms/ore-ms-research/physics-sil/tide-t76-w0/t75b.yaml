@@ -1,0 +1,41 @@
+# PD submission only. Supply SSH_PUB_KEY via --set-env.
+version: 2
+workflow:
+  groups:
+  - name: airstack
+    tasks:
+    - args:
+      - |
+        set -euo pipefail
+        apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends rclone
+        src=/usr/local/bin/entrypoint.sh
+        boot=$(mktemp)
+        awk '/^# .*4[.] omni_pass[.]env / {found=1; exit} {print} END {if (!found) exit 1}' "$src" > "$boot"
+        grep -q 'git clone --recursive' "$boot"
+        if grep -q '^[^#]*airstack[.]sh up' "$boot"; then exit 1; fi
+        echo 'exec sleep infinity' >> "$boot"
+        bash -n "$boot"
+        exec bash "$boot"
+      command:
+      - bash
+      - -lc
+      environment:
+        AIRSTACK_BRANCH: ore-ms-orb-development
+        AIRSTACK_REPO_URL: https://github.com/castacks/AirStack.git
+      image: airlab-docker.andrew.cmu.edu/airstack/airstack-osmo-workspace:latest@sha256:2234ab434e48566587d6cb48b501715c4a29b80571a4fd2f175b4fe7628dd4a8
+      lead: true
+      name: workspace
+      privileged: true
+      resource: workspace-gpu
+  name: airstack-dev
+  resources:
+    workspace-gpu:
+      cpu: 10
+      gpu: 1
+      memory: 48Gi
+      platform: rtxpro5000
+      storage: 500Gi
+  timeout:
+    exec_timeout: 1d
+    queue_timeout: null

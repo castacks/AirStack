@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "OSMO-370-PRESERVATION",
+  "through": "T76-W0",
   "phase": "IV",
-  "infrastructure_observed": "13 December 2026 UTC",
-  "source_revision": "e4d8832f257205b456cb030af1b43c9d6d1bae45",
+  "infrastructure_observed": "14 December 2026 UTC",
+  "source_revision": "5d81c397aae9d1b95981957efc33b6155191a9dc",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -214,8 +214,17 @@
       "PASS",
       "OSMO 370 evidence preservation",
       "Box verified the live ULog snapshot and the T75A raw fixtures and tracked research evidence. Logger finalization remains open.",
-      null,
+      "5d81c397a",
       "dashboard/PRESERVATION_20261214.md"
+    ],
+    [
+      "T76-W0",
+      "M11",
+      "BLOCKED",
+      "T76-W0 submission handoff ready",
+      "370 ended FAILED_CANCELED at 16:29:53 UTC. Awaiting PD workflow ID for T75B. Verify exclusive GPU, 15 hours remaining, 110 GB private scratch and 100 GB Box capacity. Scientific DNS remains unauthorized.",
+      null,
+      "physics-sil/tide-t76-w0/README.md"
     ]
   ],
   "findings": [
@@ -631,13 +640,26 @@
   ],
   "infrastructure": [
     {
+      "id": "t76w0",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "T76-W0 submission handoff ready",
+      "detail": "370 ended FAILED_CANCELED at 16:29:53 UTC. Awaiting PD workflow ID for T75B. Verify exclusive GPU, 15 hours remaining, 110 GB private scratch and 100 GB Box capacity. Scientific DNS remains unauthorized.",
+      "sources": [
+        "physics-sil/tide-t76-w0/README.md",
+        "physics-sil/tide-t76-w0/t75b.yaml"
+      ]
+    },
+    {
       "id": "osmo370",
       "milestones": [
         "M11"
       ],
       "status": "PASS",
       "title": "Replacement workflow identity and submitted allocation",
-      "detail": "OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier. At 00:10 UTC on 14 December the OSMO query again reported the workflow and workspace task running. On 14 December at 03:16 UTC the workflow was RUNNING with 14 h 40 min until scheduled expiration. Kit occupied the visible GPU. No exclusive T76 capacity was established. At 03:38 UTC on 14 December T75A confirmed the workflow was still RUNNING with about 14 h 18 min remaining and Kit active on the GPU. The preservation closeout at 2026-12-14 16:16:30 UTC reported RUNNING with 1 h 40 min 21 s remaining.",
+      "detail": "Historical observation. OSMO query reported airstack-dev-370 (e5f8122f472249898990b3c78687e713), RUNNING in pool airstack with one workspace task. Its pod matched the local service-account binding. The submitted spec requests 1 GPU (rtxpro5000), 10 CPUs, 48 GiB memory and 500 GiB storage. Start 2026-12-13 17:56:52 UTC plus 86,400 seconds gives a scheduled execution deadline of 2026-12-14 17:56:52 UTC. The workflow may end earlier. At 00:10 UTC on 14 December the OSMO query again reported the workflow and workspace task running. On 14 December at 03:16 UTC the workflow was RUNNING with 14 h 40 min until scheduled expiration. Kit occupied the visible GPU. No exclusive T76 capacity was established. At 03:38 UTC on 14 December T75A confirmed the workflow was still RUNNING with about 14 h 18 min remaining and Kit active on the GPU. The preservation closeout at 2026-12-14 16:16:30 UTC reported RUNNING with 1 h 40 min 21 s remaining. OSMO subsequently reported FAILED_CANCELED at 16:29:53 UTC on 14 December.",
       "sources": [
         "dashboard/OBSERVATIONS.md",
         "https://airlab-share-01.andrew.cmu.edu/workflows/airstack-dev-370"

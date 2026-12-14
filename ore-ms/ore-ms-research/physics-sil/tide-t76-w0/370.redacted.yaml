@@ -1,0 +1,52 @@
+# Historical record only. SSH_PUB_KEY omitted.
+version: 2
+workflow:
+  groups:
+  - name: airstack
+    tasks:
+    - args:
+      - "set -euo pipefail; apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends rclone && rm\
+        \ -rf /var/lib/apt/lists/* && umask 077 && mkdir -p /root/.config/rclone && if printf '%s' \"$RCLONE_CONFIG_B64\" | base64 --decode\
+        \ > /root/.config/rclone/rclone.conf.tmp 2>/dev/null; then\n  mv /root/.config/rclone/rclone.conf.tmp /root/.config/rclone/rclone.conf;\n\
+        else\n  printf '%s\\n' \"$RCLONE_CONFIG_B64\" > /root/.config/rclone/rclone.conf;\n  rm -f /root/.config/rclone/rclone.conf.tmp;\n\
+        fi && chmod 600 /root/.config/rclone/rclone.conf && entrypoint_src=/usr/local/bin/entrypoint.sh && entrypoint_tmp=$(mktemp)\
+        \ && grep -q '^[[:space:]]*\\./airstack\\.sh up || log ' \"$entrypoint_src\" && sed 's@^[[:space:]]*\\./airstack\\.sh up ||\
+        \ log @  docker pull airlab-docker.andrew.cmu.edu/airstack/airstack:cache_robot-x86-64_dev \\&\\& docker tag airlab-docker.andrew.cmu.edu/airstack/airstack:cache_robot-x86-64_dev\
+        \ airlab-docker.andrew.cmu.edu/airstack/airstack:v0.20.8_robot-x86-64_dev \\&\\& ./airstack.sh up || log @' \"$entrypoint_src\"\
+        \ > \"$entrypoint_tmp\" && bash -n \"$entrypoint_tmp\" && exec bash \"$entrypoint_tmp\""
+      command:
+      - bash
+      - -lc
+      credentials:
+        airlab-docker-login:
+          AIRLAB_REGISTRY_PASS: password
+          AIRLAB_REGISTRY_USER: username
+        airlab-nucleus:
+          OMNI_PASS: omni_pass
+          OMNI_SERVER: omni_server
+          OMNI_USER: omni_user
+        ore-ms-box:
+          RCLONE_CONFIG_B64: rclone_config_b64
+      environment:
+        AIRSTACK_BRANCH: ore-ms-orb-development
+        AIRSTACK_REPO_URL: https://github.com/castacks/AirStack.git
+        AUTOLAUNCH: 'true'
+        ISAAC_SIM_IMAGE: airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697
+        ISAAC_SIM_LIVESTREAM: 'true'
+        NUM_ROBOTS: '1'
+      image: airlab-docker.andrew.cmu.edu/airstack/airstack-osmo-workspace:latest@sha256:2234ab434e48566587d6cb48b501715c4a29b80571a4fd2f175b4fe7628dd4a8
+      lead: true
+      name: workspace
+      privileged: true
+      resource: workspace-gpu
+  name: airstack-dev
+  resources:
+    workspace-gpu:
+      cpu: 10
+      gpu: 1
+      memory: 48Gi
+      platform: rtxpro5000
+      storage: 500Gi
+  timeout:
+    exec_timeout: 1d
+    queue_timeout: null
