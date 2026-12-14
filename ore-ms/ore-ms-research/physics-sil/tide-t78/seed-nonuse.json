@@ -1,0 +1,178 @@
+{
+  "schema": "T78-seed-nonuse-v1",
+  "scope": "available execution and Box indexes",
+  "observed_utc": "2026-12-14T23:09:21.055432+00:00",
+  "target": [
+    686010335,
+    712262196,
+    474896743
+  ],
+  "execution": [
+    {
+      "id": "T69 production",
+      "seeds": [
+        670001,
+        671235,
+        7
+      ],
+      "source": "tide-gpu-qualification/t69-production/production-v1.json",
+      "sha256": "1d15ec7e9f1c0a71d57b33cea095f5f7a2146a79e12572b1bd8d773db38dc022"
+    },
+    {
+      "id": "T71 production",
+      "seeds": [
+        670002,
+        671236,
+        7
+      ],
+      "source": "tide-t71/manifest.json",
+      "sha256": "5a8e2d2629c2345d70b6ab4a77828d2aa54ce55e6997aab6c8dcf61c00619040"
+    },
+    {
+      "id": "T75A/T75B/T75E engineering state",
+      "seeds": [
+        919004,
+        919006,
+        919005
+      ],
+      "source": "tide-t75a/fixture.py",
+      "sha256": "1f423ca2a4b84aeaa743cabb66a4d042f3d1a298392e7cfb56467301da4893b9"
+    },
+    {
+      "id": "T76 independent attempt",
+      "seeds": [
+        761513,
+        762521,
+        763531
+      ],
+      "source": "tide-t76/release.json",
+      "sha256": "fcaa8075b437df9f1fd037cfdddfa91516d9416366f351d533d017cd9ced5af5"
+    }
+  ],
+  "archive": [
+    {
+      "id": "T69 Box config and production manifest",
+      "seeds": [
+        670001,
+        671235,
+        7
+      ],
+      "source": "box:446733148180/production-v1.json",
+      "sha256": "1d15ec7e9f1c0a71d57b33cea095f5f7a2146a79e12572b1bd8d773db38dc022",
+      "config_sha256": "b1447fbeee431f464d3b1bf7b310ed5303ba31bed485edd23422d232d76527f0"
+    },
+    {
+      "id": "T71 Box manifest",
+      "seeds": [
+        670002,
+        671236,
+        7
+      ],
+      "source": "box:446736911841/run/provenance/manifest.json",
+      "sha256": "5a8e2d2629c2345d70b6ab4a77828d2aa54ce55e6997aab6c8dcf61c00619040"
+    },
+    {
+      "id": "T75A Box CPU baseline and verified derived engineering state",
+      "seeds": [
+        919004,
+        919006,
+        919005
+      ],
+      "source": "box:447210052722/T74-T75A-tracked-evidence.tar.gz",
+      "sha256": "bdfb766004f1adcf798e149418b318cff6bc6ee31dbffc02ac05d5d0107b1caf"
+    },
+    {
+      "id": "T76 Box preflight launch provenance",
+      "seeds": [
+        761513,
+        762521,
+        763531
+      ],
+      "source": "ore_ms:ore-ms/ore-ms-research/T76-37220261214A1/preflight/launch.json",
+      "sha256": "0e867649db8ce1862b7afee66c344eef853cd84c926acc33cfb272ea7e9d1650"
+    }
+  ],
+  "excluded_campaign_indices": [
+    670001,
+    670002,
+    670003,
+    670004,
+    670005,
+    670006,
+    670007,
+    670008,
+    670009,
+    670010,
+    670011,
+    670012,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    919001,
+    919002
+  ],
+  "archive_parent": "ore_ms:ore-ms/ore-ms-research",
+  "archive_listing": [
+    "00_EXISTING_CAPABILITY_AUDIT.md",
+    "01_SCIENTIFIC_REFERENCE_CATALOG.md",
+    "02_SYSTEM_REQUIREMENTS.md",
+    "03_SYSTEM_ARCHITECTURE.md",
+    "04_MATHEMATICAL_FOUNDATIONS.md",
+    "05_ENVIRONMENTAL_DEGRADATION_TAXONOMY.md",
+    "06_RGB_BASELINE.md",
+    "07_LWIR_BASELINE.md",
+    "08_COMMON_SCENE.md",
+    "09_SIMULATION_CONFIGURATION.md",
+    "10_GENERATED_OBSERVATIONS.md",
+    "11_VERIFICATION_PLAN.md",
+    "12_VERIFICATION_RESULTS.md",
+    "13_REQUIREMENTS_TRACEABILITY.csv",
+    "14_WORK_BREAKDOWN_STRUCTURE.csv",
+    "15_STOCHASTIC_ARCHITECTURE.md",
+    "16_MACHINE_LEARNING_ARCHITECTURE.md",
+    "17_TASK_DEPENDENCIES.csv",
+    "18_RESEARCH_ROADMAP.md",
+    "19_ALGORITHM_REUSE_MATRIX.csv",
+    "20_KNOWN_LIMITATIONS.md",
+    "21_REPRODUCTION.md",
+    "22_DEVELOPMENT_RECORD.md",
+    "23_IVV_EVIDENCE_RECORD.md",
+    "24_ACCEPTANCE_GATES.md",
+    "25_FROZEN_HANDOFF.md",
+    "26_MASTER_VERIFICATION_MATRIX.csv",
+    "ACCEPTANCE_CONDITIONS_REGISTER.md",
+    "M01_ACCEPTANCE_REPORT.md",
+    "OSMO-370-preservation-20261214/",
+    "PACKAGE_SHA256SUMS.txt",
+    "RESEARCH_ROADMAP_MANDATE.md",
+    "T69-G10-pilot-670001/",
+    "T69-G7-PX4-20261212T180443Z/",
+    "T70-diagnosis/",
+    "T71-pilot-670002/",
+    "T76-37220261214A1/",
+    "audit_reconciliation.py",
+    "evidence/",
+    "isaac-readiness/",
+    "m02/",
+    "m03/",
+    "m04/",
+    "m05/",
+    "m06/",
+    "m07/",
+    "m08/",
+    "m09/",
+    "m10/",
+    "m11-sil-t13/",
+    "m11/",
+    "physics.py",
+    "scene.json",
+    "simulate.py",
+    "verify.py"
+  ],
+  "coverage": "Indexed TIDE runs and experimental fixtures, plus independent read-back of the T76 Box launch index."
+}

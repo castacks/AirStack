@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T77",
+  "through": "T78",
   "phase": "IV",
   "infrastructure_observed": "14 December 2026 UTC",
-  "source_revision": "a03b5cd702de392d2770832818c22706b5ff6c2c",
+  "source_revision": "1447f94d80694f3478215c6f6ca3ff75fe26d562",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -286,8 +286,17 @@
       "PASS",
       "Stationarity framework revised prospectively",
       "Three budget comparisons separate numerical closure from physical evolution and correlated mean variation. One T78 protocol preserves the t₀ checkpoint before independent inference.",
-      null,
+      "1447f94d8",
       "physics-sil/tide-t77/README.md"
+    ],
+    [
+      "T78",
+      "M11",
+      "BLOCKED",
+      "Replication release preparation complete",
+      "Eligibility, terminal checkpoint preservation and guarded entry passed bounded checks. Scheduler-side GPU binding and exclusivity remain unverified.",
+      null,
+      "physics-sil/tide-t78/RELEASE.md"
     ]
   ],
   "findings": [
@@ -561,13 +570,13 @@
         "M11"
       ],
       "status": "BLOCKED",
-      "title": "T78 prospective replication design frozen",
-      "detail": "Fixed spin-up and 60-turnover schedule. Versioned eligibility interface and separate PD execution release remain open.",
+      "title": "T78 scheduler evidence pending",
+      "detail": "The prepared manifest binds the frozen design, scorer, seeds and unused Box destination. Scheduler-side GPU UUID assignment and exclusivity remain unverified. T78 requires separate PD execution authorization.",
       "sources": [
+        "physics-sil/tide-t78/RELEASE.md",
         "physics-sil/tide-t78/PROTOCOL.md",
-        "physics-sil/tide-t78/CHANGES.md",
-        "physics-sil/tide-t77/README.md",
-        "physics-sil/tide-t78/freeze.json"
+        "physics-sil/tide-t78/release-preparation.json",
+        "physics-sil/tide-t78/allocation-review.json"
       ]
     },
     {
@@ -1052,14 +1061,32 @@
         "Overall locked qualification",
         "FAIL"
       ]
+    ],
+    "T78": [
+      [
+        "Eligibility and holdout isolation",
+        "PASS"
+      ],
+      [
+        "Terminal checkpoint sequence",
+        "PASS"
+      ],
+      [
+        "Seed nonuse and dedicated archive path",
+        "PASS"
+      ],
+      [
+        "Scheduler GPU attribution",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
-  "next_decision_label": "T78 prospective replication review",
-  "next_decision_detail": "One frozen design. Archive terminal spin-up state and qualify inference separately.",
-  "runtime_label": "14 December 2026 · 22:27 UTC",
+  "next_decision_label": "T78 execution release",
+  "next_decision_detail": "Obtain scheduler-side GPU UUID and exclusivity evidence for an allocation with at least 15 hours remaining. T78 then requires its own PD execution authorization.",
+  "runtime_label": "14 December 2026 · 23:09 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
 }

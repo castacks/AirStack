@@ -1,0 +1,84 @@
+{
+  "schema": "T78-release-preparation-v1",
+  "execution_authorized": false,
+  "seeds": [
+    686010335,
+    712262196,
+    474896743
+  ],
+  "archive_remote": "ore_ms:ore-ms/ore-ms-research/T78-IndependentA1",
+  "plan": {
+    "spinup": 60,
+    "frames": 1201,
+    "checkpoint_indices": [
+      0,
+      200,
+      400,
+      600,
+      800,
+      1000,
+      1200
+    ],
+    "spinup_seconds": 14400,
+    "spinup_steps": 30000,
+    "compute_seconds": 43200,
+    "compute_steps": 120000,
+    "readback_seconds": 7200,
+    "margin_seconds": 3600,
+    "scratch_bytes": 110000000000,
+    "archive_bytes": 100000000000
+  },
+  "implementation": {
+    "execution.py": "34a8414ff472cb53163da5b5d2e83679342e2001fc3494732684ecda58dbb606",
+    "eligibility.py": "ff7db51b828bf923e1310529ce0a1892cb07b2c20550315de4042ed43a1fe17d",
+    "release_gate.py": "407b65b4e791d9b1582ea2bfffbf4097406d1d5c6b60e58c6bc2a1e6e1b856d1",
+    "launch_t78.py": "836f3317819c2698f9983d0f44cf0f890b8045f7dc06ab4810e8dc39fd716410",
+    "screen.py": "bb9a1072053639e4e62150c89942851af4fcfa358d7d4381b92b45d99b6a9c0e",
+    "PROTOCOL.md": "1ee325bd81ad6f1d964dc1c8f0f9a39ed1e17e280db6313b90f715607a424da9",
+    "freeze.json": "5effe541804051943c70631b3f91a318158cc99ae109f92ba277de46f2bf5fe3",
+    "solver-design.yaml": "e5abe04acc134b952da76ccfae84e7f5b54eb265302c84156b10bfc3303f6ece",
+    "test_release.py": "40efe4871dd793bbbfa49f076aff46e4ac160f6ccf7fedc37ef1a8bcd2aeb956",
+    "test_eligibility.py": "e21389af416862017d8bbde261c5b46d8206b98303304be4b5cb24a002c70ea1",
+    "test_execution.py": "f72013853aed875ad82197b3782c32a576a9d81f74910c2cc2e54c146d98ff72"
+  },
+  "shared_implementation": {
+    "tide-t75d/guards.py": "0ef614b6c258ff2cb5d65705fca97d0efef9029f0c9651b3ac0a5770e787b828",
+    "tide-t75d/native.py": "cce808047ab9d92c568795b90c8fc6bf57029a7f980337445ada96a677108d2f",
+    "tide-t75d/publication.py": "cd9c952b65ad7312507dbdf46c01f7874b15b58344e61b78949a8602ea8db42c",
+    "tide-t75e/launch.py": "acf662dfba8b04e37601df8dea7d47222e35bf16061ce9a5d1d79e8ee67e7da0",
+    "tide-t75e/witness.py": "bf7a15490bc67e6ac121634d73b55174101f9d51599cd0cb85b4ef8e6b1251f6",
+    "tide-t76/finish_attempt.py": "945d30fc204e74754e514c3cf1c207550dc94e08402dbc444871aef8624b202a"
+  },
+  "working_set_headroom_bytes": 8084803584,
+  "scorer_manifest_sha256": "c008d74c3916045cbdd3efce28c940b97b56a2835a6d4bffcf599cabacf5b91d",
+  "seed_nonuse": {
+    "path": "seed-nonuse.json",
+    "sha256": "e1c21a2e2ba215281aeb329a13278db958f26698d0368dbf1768500e3f6c66d0"
+  },
+  "allocation_review": {
+    "path": "allocation-review.json",
+    "sha256": "d34a43404b8e87febb00ff3bd49f8dbc96758b167d020be76f64d731c7281a08"
+  },
+  "unchanged_receipts": {
+    "transport": {
+      "path": "../tide-t76/evidence/transport.json",
+      "sha256": "b2425cc6ae1aab6fc783f3672b69f78d6852ac20f52e4c1981eaef3991157de7"
+    },
+    "d1_d4": {
+      "path": "../tide-t76/evidence/t71-dynamics.json",
+      "sha256": "9be04d06387de42032f17a3667858b407dbc257123c9ed501f6b019c8a368ff6"
+    },
+    "memory": {
+      "path": "../tide-t75f/telemetry.json",
+      "sha256": "b8bd29ef54b02dcbd92481ab5c58614fef4b351603271cd03d585255240697fd"
+    },
+    "native_repeat": {
+      "path": "../tide-t75f/repeat.json",
+      "sha256": "c05549aa9aaa5ec3a0c86790d73c4bd28f35470716c2f6d64e37dc8762d8fed0"
+    },
+    "cuda": {
+      "path": "../tide-t76/evidence/cuda.json",
+      "sha256": "d04229c0d368001b776bc5d184b16481f10ef6a446cb1efb7b2a5edb5b8cd857"
+    }
+  }
+}

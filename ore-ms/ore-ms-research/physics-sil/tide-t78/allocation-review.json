@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-14T23:09:21.055432+00:00",
+  "workflow": "airstack-dev-372",
+  "workflow_uuid": "cceca84f4f1b49468db9916bef230210",
+  "status": "RUNNING",
+  "pod_matched": true,
+  "deadline_utc": "2026-12-15T16:30:42.422116+00:00",
+  "seconds_remaining": 62481.366684,
+  "min_entry_seconds": 54000,
+  "lifetime_met": true,
+  "latest_15h_entry_utc": "2026-12-15T01:30:42.422116+00:00",
+  "box_free_bytes": 660963795953,
+  "unused_archive_destination": "ore_ms:ore-ms/ore-ms-research/T78-IndependentA1",
+  "scheduler": {
+    "disposition": "UNVERIFIED",
+    "prior_http_status": 403,
+    "observed_device_uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+    "prior_evidence": "../tide-t75c/README.md",
+    "t76_waiver_transfers": false
+  }
+}
