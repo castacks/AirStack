@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T75B",
+  "through": "T75C",
   "phase": "IV",
   "infrastructure_observed": "14 December 2026 UTC",
-  "source_revision": "17234a7715730347c01303316753ed5bea819816",
+  "source_revision": "47131e229bb6c5647ef91ce354c2e9e8d3367a7c",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -232,8 +232,17 @@
       "BLOCKED",
       "CUDA exporter verified on 372, T76 blocked",
       "Three bit-exact frames, 12 matching restart files and 23 publisher regression passes. Kit PID 4145 shared the RTX PRO 5000. The short fixture had 17 A4 upticks. Production numerical and stationarity gates remain open.",
-      null,
+      "47131e229",
       "physics-sil/tide-t75b/README.md"
+    ],
+    [
+      "T75C",
+      "M11",
+      "BLOCKED",
+      "T76 blocked on GPU isolation and launch guards",
+      "Workflow 372 runs Kit and PX4, with an open ULog and session-owner clearance pending. Seven samples showed sustained GPU contention. The T75B A4 count of 17 is a startup observation outside the production window.",
+      null,
+      "physics-sil/tide-t75c/README.md"
     ]
   ],
   "findings": [
@@ -521,8 +530,9 @@
       ],
       "status": "BLOCKED",
       "title": "One independent TIDE history",
-      "detail": "T75B verified bounded scalar export and CUDA restart. T76 needs exclusive GPU access, production guards and transfer checks, fresh resource confirmation and separate PD authorization.",
+      "detail": "The bounded CUDA exporter and restart are verified. T76 is blocked on session clearance, scheduler-confirmed GPU exclusivity, production guards and resource revalidation. A4 acceptance applies to the post-spin-up sampling window.",
       "sources": [
+        "physics-sil/tide-t75c/README.md",
         "physics-sil/tide-t75b/T76.md",
         "physics-sil/tide-t75/README.md",
         "physics-sil/tide-t75/PROTOCOL.md",
@@ -649,6 +659,19 @@
     }
   ],
   "infrastructure": [
+    {
+      "id": "t75c-isolation",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "T76 blocked on GPU isolation and launch guards",
+      "detail": "Workflow 372 runs Kit and PX4, with an open ULog and session-owner clearance pending. Seven samples showed sustained GPU contention. The T75B A4 count of 17 is a startup observation outside the production window.",
+      "sources": [
+        "physics-sil/tide-t75c/README.md",
+        "physics-sil/tide-t75c/gpu-observations.txt"
+      ]
+    },
     {
       "id": "t75b-cuda",
       "milestones": [
@@ -884,8 +907,8 @@
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
   "next_decision_label": "T76 release review",
-  "next_decision_detail": "Blocked by shared GPU on 372",
-  "runtime_label": "14 December 2026 · 18:35 UTC",
+  "next_decision_detail": "GPU isolation, session clearance and production guards pending",
+  "runtime_label": "14 December 2026 · 18:41 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
 }
