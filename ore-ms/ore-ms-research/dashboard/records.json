@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T75C",
+  "through": "T75D",
   "phase": "IV",
   "infrastructure_observed": "14 December 2026 UTC",
-  "source_revision": "47131e229bb6c5647ef91ce354c2e9e8d3367a7c",
+  "source_revision": "08efcbf2621c045c16c1aa3eb607e99144be3eb7",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -241,8 +241,17 @@
       "BLOCKED",
       "T76 blocked on GPU isolation and launch guards",
       "Workflow 372 runs Kit and PX4, with an open ULog and session-owner clearance pending. Seven samples showed sustained GPU contention. The T75B A4 count of 17 is a startup observation outside the production window.",
-      null,
+      "08efcbf26",
       "physics-sil/tide-t75c/README.md"
+    ],
+    [
+      "T75D",
+      "M11",
+      "BLOCKED",
+      "Simulator released on 372 and T76 guards tested",
+      "Kit and PX4 exited after scoped PD release. Box verified the complete ULog. GPU idle across 61 seconds. Scheduler UUID binding, seed nonuse and integrated production qualification remain open.",
+      null,
+      "physics-sil/tide-t75d/README.md"
     ]
   ],
   "findings": [
@@ -530,8 +539,9 @@
       ],
       "status": "BLOCKED",
       "title": "One independent TIDE history",
-      "detail": "The bounded CUDA exporter and restart are verified. T76 is blocked on session clearance, scheduler-confirmed GPU exclusivity, production guards and resource revalidation. A4 acceptance applies to the post-spin-up sampling window.",
+      "detail": "T75D observed a clear GPU after simulator release and tested production guards with bounded evidence. Scheduler isolation, the seed and numerical witness manifests and integrated release qualification remain open.",
       "sources": [
+        "physics-sil/tide-t75d/README.md",
         "physics-sil/tide-t75c/README.md",
         "physics-sil/tide-t75b/T76.md",
         "physics-sil/tide-t75/README.md",
@@ -659,6 +669,24 @@
     }
   ],
   "infrastructure": [
+    {
+      "id": "t75d-release",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "Simulator released on 372 and T76 guards tested",
+      "detail": "Kit and PX4 exited after scoped PD release. Box verified the complete ULog. GPU idle across 61 seconds. Scheduler UUID binding, seed nonuse and integrated production qualification remain open.",
+      "sources": [
+        "physics-sil/tide-t75d/README.md",
+        "physics-sil/tide-t75d/gpu-after-px4.txt",
+        "physics-sil/tide-t75d/SHA256SUMS",
+        "physics-sil/tide-t75d/guards.py",
+        "physics-sil/tide-t75d/native.py",
+        "physics-sil/tide-t75d/publication.py",
+        "https://app.box.com/folder/447242132813"
+      ]
+    },
     {
       "id": "t75c-isolation",
       "milestones": [
@@ -907,8 +935,8 @@
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
   "next_decision_label": "T76 release review",
-  "next_decision_detail": "GPU isolation, session clearance and production guards pending",
-  "runtime_label": "14 December 2026 · 18:41 UTC",
+  "next_decision_detail": "Observed GPU idle. Scheduler and production entry gates remain open.",
+  "runtime_label": "14 December 2026 · 18:52 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
 }

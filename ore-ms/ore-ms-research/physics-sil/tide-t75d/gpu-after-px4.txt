@@ -1,0 +1,56 @@
+2026-12-14T18:50:46Z
+GPU-17194e29-090d-757c-9af0-2b3687c5fee8, 48935 MiB, 48401 MiB, 0 %
+PID                 PPID                STAT                COMMAND
+3480                3437                Ss+                 sleep
+3748                3480                Ss                  tmux: server
+3917                3748                Ss+                 bash
+3920                3748                S                   sh
+3924                3920                S                   cat
+2026-12-14T18:50:56Z
+GPU-17194e29-090d-757c-9af0-2b3687c5fee8, 48935 MiB, 48401 MiB, 0 %
+PID                 PPID                STAT                COMMAND
+3480                3437                Ss+                 sleep
+3748                3480                Ss                  tmux: server
+3917                3748                Ss+                 bash
+3920                3748                S                   sh
+3924                3920                S                   cat
+2026-12-14T18:51:07Z
+GPU-17194e29-090d-757c-9af0-2b3687c5fee8, 48935 MiB, 48401 MiB, 0 %
+PID                 PPID                STAT                COMMAND
+3480                3437                Ss+                 sleep
+3748                3480                Ss                  tmux: server
+3917                3748                Ss+                 bash
+3920                3748                S                   sh
+3924                3920                S                   cat
+2026-12-14T18:51:17Z
+GPU-17194e29-090d-757c-9af0-2b3687c5fee8, 48935 MiB, 48401 MiB, 0 %
+PID                 PPID                STAT                COMMAND
+3480                3437                Ss+                 sleep
+3748                3480                Ss                  tmux: server
+3917                3748                Ss+                 bash
+3920                3748                S                   sh
+3924                3920                S                   cat
+2026-12-14T18:51:27Z
+GPU-17194e29-090d-757c-9af0-2b3687c5fee8, 48935 MiB, 48401 MiB, 0 %
+PID                 PPID                STAT                COMMAND
+3480                3437                Ss+                 sleep
+3748                3480                Ss                  tmux: server
+3917                3748                Ss+                 bash
+3920                3748                S                   sh
+3924                3920                S                   cat
+2026-12-14T18:51:37Z
+GPU-17194e29-090d-757c-9af0-2b3687c5fee8, 48935 MiB, 48401 MiB, 0 %
+PID                 PPID                STAT                COMMAND
+3480                3437                Ss+                 sleep
+3748                3480                Ss                  tmux: server
+3917                3748                Ss+                 bash
+3920                3748                S                   sh
+3924                3920                S                   cat
+2026-12-14T18:51:47Z
+GPU-17194e29-090d-757c-9af0-2b3687c5fee8, 48935 MiB, 48401 MiB, 0 %
+PID                 PPID                STAT                COMMAND
+3480                3437                Ss+                 sleep
+3748                3480                Ss                  tmux: server
+3917                3748                Ss+                 bash
+3920                3748                S                   sh
+3924                3920                S                   cat
