@@ -577,6 +577,17 @@ def verify_science(records):
                     and audit["frames"] == audit["checkpoints"] == 0,
                     "T76 stationarity stop or preservation evidence mismatch")
 
+    if "T77" in statuses:
+        base = "physics-sil/"
+        histories = json.loads(local_path(base+"tide-t77/results.json").read_text())
+        freeze = json.loads(local_path(base+"tide-t78/freeze.json").read_text())
+        require(statuses["T77"] == "PASS" and set(histories) == {"T69","T71","T76"}
+                and histories["T76"]["reference_proxy"] and not freeze["execution_authorized"],
+                "T77 offline comparison or T78 prospective scope mismatch")
+        for name,digest in freeze["sha256"].items():
+            require(sha256(local_path(base+name).read_bytes()).hexdigest() == digest,
+                    "T78 frozen input changed: " + name)
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T76",
+  "through": "T77",
   "phase": "IV",
   "infrastructure_observed": "14 December 2026 UTC",
-  "source_revision": "c611e13a85a0f4ab7615891e438196d3965c5a3e",
+  "source_revision": "a03b5cd702de392d2770832818c22706b5ff6c2c",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -277,8 +277,17 @@
       "FAIL",
       "T76 stopped at a locked execution gate",
       "Stopped at the native t=60 crossing. Kinetic energy deviated up to 25.90% and scalar half-variance up to 15.23%, above the locked 10% limit. Box verified the 28,068-step journal.",
-      null,
+      "a03b5cd70",
       "physics-sil/tide-t76/README.md"
+    ],
+    [
+      "T77",
+      "M11",
+      "PASS",
+      "Stationarity framework revised prospectively",
+      "Three budget comparisons separate numerical closure from physical evolution and correlated mean variation. One T78 protocol preserves the t₀ checkpoint before independent inference.",
+      null,
+      "physics-sil/tide-t77/README.md"
     ]
   ],
   "findings": [
@@ -546,6 +555,21 @@
     }
   ],
   "decisions": [
+    {
+      "id": "T78-entry",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "T78 prospective replication design frozen",
+      "detail": "Fixed spin-up and 60-turnover schedule. Versioned eligibility interface and separate PD execution release remain open.",
+      "sources": [
+        "physics-sil/tide-t78/PROTOCOL.md",
+        "physics-sil/tide-t78/CHANGES.md",
+        "physics-sil/tide-t77/README.md",
+        "physics-sil/tide-t78/freeze.json"
+      ]
+    },
     {
       "id": "osmo370-ulog-finalization",
       "milestones": [
@@ -1033,8 +1057,8 @@
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
-  "next_decision_label": "T76 release review",
-  "next_decision_detail": "Audit fixed-window T76 and T71 energy and scalar budgets.",
+  "next_decision_label": "T78 prospective replication review",
+  "next_decision_detail": "One frozen design. Archive terminal spin-up state and qualify inference separately.",
   "runtime_label": "14 December 2026 · 22:27 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"

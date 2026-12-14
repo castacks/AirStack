@@ -1,0 +1,16 @@
+{
+  "version": "T78-v1",
+  "execution_authorized": false,
+  "scoring_commit": "c611e13a85a0f4ab7615891e438196d3965c5a3e",
+  "sha256": {
+    "tide-t78/PROTOCOL.md": "1ee325bd81ad6f1d964dc1c8f0f9a39ed1e17e280db6313b90f715607a424da9",
+    "tide-t78/CHANGES.md": "c61c46eda7e4908fad2840e99fb7c0c3da5f25568e3a55d60bce98b896d24c83",
+    "tide-t78/solver-design.yaml": "e5abe04acc134b952da76ccfae84e7f5b54eb265302c84156b10bfc3303f6ece",
+    "tide-t78/screen.py": "bb9a1072053639e4e62150c89942851af4fcfa358d7d4381b92b45d99b6a9c0e",
+    "tide-t78/test_screen.py": "48622fc015959d4592cc3a02705f0898a5c9c532d6a98f91c94f7b754fcc814f",
+    "tide-t77/analyze.py": "b4be7fc10cc4097d5a68f6b3d384d5804f5b55396bc7b123f910f8d951533a15",
+    "tide-t77/results.json": "b1decf215e48024ebb45f8992d8679c8165877143f4ee3ce5026e508b26d6781",
+    "tide-t75/PROTOCOL.md": "2d9908e49ca9c34aa548eb734d90f67d9a535ff1a6a960788afa26243424fd85",
+    "tide-t76/scoring-freeze.json": "c008d74c3916045cbdd3efce28c940b97b56a2835a6d4bffcf599cabacf5b91d"
+  }
+}
