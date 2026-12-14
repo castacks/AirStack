@@ -1,19 +1,14 @@
 {
   "gate": "scoring",
-  "disposition": "BLOCKED",
-  "frozen": false,
-  "protocol": {
-    "path": "../tide-t75/PROTOCOL.md",
-    "sha256": "2d9908e49ca9c34aa548eb734d90f67d9a535ff1a6a960788afa26243424fd85"
+  "disposition": "PASS",
+  "frozen": true,
+  "freeze_commit": "c611e13a85a0f4ab7615891e438196d3965c5a3e",
+  "manifest": {
+    "path": "scoring-freeze.json",
+    "sha256": "c008d74c3916045cbdd3efce28c940b97b56a2835a6d4bffcf599cabacf5b91d"
   },
-  "precursor": {
-    "path": "../tide-t74/analyze.py",
-    "sha256": "25191b8e43221abb8aed4479f07167ab2c2fd8b732ae0adc956fd0fdf46d666d"
-  },
-  "reason": "No frozen T76-specific Tier 1 and Tier 2 scoring implementation and validation receipt were found. The T74 scorer targets the T71 182-frame design.",
-  "missing": [
-    "T76 zero-shot transfer and fixed holdout",
-    "T76 development-only fit",
-    "T75 ESS, paired contiguous bootstrap and decision screens"
-  ]
+  "validation": {
+    "path": "archived-overlap.json",
+    "sha256": "c10c9cde33b82e46dd2ae6cab97b5197e681dc98ae506eed67358cd5b94140e4"
+  }
 }

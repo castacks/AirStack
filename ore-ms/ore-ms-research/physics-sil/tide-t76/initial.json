@@ -1,0 +1,49 @@
+{
+  "source": {
+    "tide-t75/PROTOCOL.md": "2d9908e49ca9c34aa548eb734d90f67d9a535ff1a6a960788afa26243424fd85",
+    "tide-t75/solver-design.yaml": "cac7a0c23d7685fb3a411bcafea989bb1ec68d205cd4f18aa90e67eb7d2a5d66",
+    "tide-t75a/live_export.py": "3fa4f4d3b7049abfab551e21344f848f0798fdeee91bb08627c6caf6843ddaa6",
+    "publisher/source.zip": "68b663f7f976ffe4f8d9ce7b5fcc4ee5e08ab07d8163f6dab553fe45069cda80"
+  },
+  "config": {
+    "velocity": {
+      "N": 256,
+      "nu": 0.0024,
+      "dtype": "fp64",
+      "device": "cuda",
+      "scheme": "rk3",
+      "cfl": 0.4,
+      "dt_max": 0.005,
+      "dealias": true,
+      "dealias_shape": "cubic",
+      "forcing": {
+        "type": "stochastic_ou",
+        "k_f": 2.0,
+        "k_f_low": 0.0,
+        "eps_w": 0.1,
+        "E_f0": 0.4,
+        "k_damp": 2.0,
+        "e_cap_factor": 1.5,
+        "ou_tau": 2.0,
+        "ou_sigma2": 0.0725,
+        "ou_seed": 762521,
+        "helicity_sign": 1
+      },
+      "ls_damp_alpha": 0.0,
+      "ls_damp_kcut": 2.0
+    },
+    "scalar": {
+      "enabled": true,
+      "kappa": 0.0024,
+      "mean_grad": 1.0,
+      "b_rms": 0.1,
+      "spectrum_power": 2.0,
+      "seed": 763531
+    }
+  },
+  "initial": {
+    "velocity": "65f2944f25055f29e121116582c1833c2179fc6b7fc1d7e64a5205a87f8b5771",
+    "scalar": "c3aeba1ac29777e9484e1cfbbe956cbff6d64fba6ae5dca5958a59521784358f",
+    "forcing": "0de5b0809d56ce707539a1f26690f49f15101e2d78e90e6926c9c2086b38bfad"
+  }
+}

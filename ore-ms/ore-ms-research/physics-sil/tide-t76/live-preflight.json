@@ -1,0 +1,38 @@
+{
+  "observed_utc": "2026-12-14T19:57:48.941098+00:00",
+  "workflow": "airstack-dev-372",
+  "workflow_uuid": "cceca84f4f1b49468db9916bef230210",
+  "pod": "cceca84f4f1b4946-dc656845ea444c60",
+  "status": "RUNNING",
+  "deadline_utc": "2026-12-15T16:30:42.422116+00:00",
+  "seconds_remaining": 73973.4810180664,
+  "device_uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+  "device_idle": true,
+  "vram_free_bytes": 50752126976,
+  "simulator_processes_seen": false,
+  "memory": {
+    "limit": 51539607552,
+    "current": 12572135424,
+    "inactive_file": 0,
+    "potentially_clean_cache": 0,
+    "anon": 1206620160,
+    "kernel": 1670172672,
+    "oom": 0,
+    "oom_kill": 0,
+    "full_avg10": 0.0
+  },
+  "private_scratch_allocated_bytes": 110000025600,
+  "private_scratch_probe_released": true,
+  "box_free_bytes": 674734526903,
+  "archive_remote": "ore_ms:ore-ms/ore-ms-research/T76-37220261214A1",
+  "destination_unused": true,
+  "sources": {
+    "tide-t75/PROTOCOL.md": "2d9908e49ca9c34aa548eb734d90f67d9a535ff1a6a960788afa26243424fd85",
+    "tide-t75/solver-design.yaml": "cac7a0c23d7685fb3a411bcafea989bb1ec68d205cd4f18aa90e67eb7d2a5d66",
+    "tide-t75a/live_export.py": "3fa4f4d3b7049abfab551e21344f848f0798fdeee91bb08627c6caf6843ddaa6",
+    "publisher/source.zip": "68b663f7f976ffe4f8d9ce7b5fcc4ee5e08ab07d8163f6dab553fe45069cda80"
+  },
+  "release_sha256": "fcaa8075b437df9f1fd037cfdddfa91516d9416366f351d533d017cd9ced5af5",
+  "execution_started": false,
+  "blocking_gate": null
+}

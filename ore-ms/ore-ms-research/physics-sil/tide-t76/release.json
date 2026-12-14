@@ -42,7 +42,7 @@
     "tide-t75d/guards.py": "0ef614b6c258ff2cb5d65705fca97d0efef9029f0c9651b3ac0a5770e787b828",
     "tide-t75d/native.py": "cce808047ab9d92c568795b90c8fc6bf57029a7f980337445ada96a677108d2f",
     "tide-t75d/publication.py": "cd9c952b65ad7312507dbdf46c01f7874b15b58344e61b78949a8602ea8db42c",
-    "tide-t75e/launch.py": "28cdbb8bef387fa0dd23240601eaddf6ddcde5919e2e1ffc4cec2abf7a51856e",
+    "tide-t75e/launch.py": "acf662dfba8b04e37601df8dea7d47222e35bf16061ce9a5d1d79e8ee67e7da0",
     "tide-t75e/fixture.py": "b40741b938b2db32ced22d91b3e6d3e0d01c836b98d19f6d368ab5f11927b78f",
     "tide-t75e/witness.py": "bf7a15490bc67e6ac121634d73b55174101f9d51599cd0cb85b4ef8e6b1251f6"
   },
@@ -75,7 +75,7 @@
     },
     "scoring": {
       "path": "evidence/scoring.json",
-      "sha256": "e7a4abe5f7f39ee52f1b7aeb54f4eea25f026b56379035e61b5bd3f100fe1966"
+      "sha256": "2a8bac47aeaf073118ebeac9f93286cc95192fcdcbbba39f3cac73cc69230e36"
     }
   }
 }

@@ -545,18 +545,22 @@ def verify_science(records):
         base = "physics-sil/tide-t76/"
         release_path = local_path(base+"release.json")
         release = json.loads(release_path.read_text())
-        live = json.loads(local_path(base+"preflight.json").read_text())
+        live = json.loads(local_path(base+"live-preflight.json").read_text())
         scheduler = json.loads(local_path(base+"evidence/scheduler.json").read_text())
         scoring = json.loads(local_path(base+"evidence/scoring.json").read_text())
-        require(statuses["T76"] == "BLOCKED" and not live["execution_started"]
-                and live["blocking_gate"] == "scoring"
+        require(live["blocking_gate"] is None
                 and sha256(release_path.read_bytes()).hexdigest() == live["release_sha256"]
                 and live["seconds_remaining"] >= 54000 and live["device_idle"]
                 and live["private_scratch_allocated_bytes"] >= 110_000_000_000
                 and release["workflow_uuid"] == live["workflow_uuid"] == scheduler["workflow_uuid"]
                 and scheduler["disposition"] == "PD_EXCEPTION" and not scheduler["exclusive"]
-                and scheduler["api_status"] == 403 and scoring["disposition"] == "BLOCKED",
-                "T76 preflight or release refusal evidence mismatch")
+                and scheduler["api_status"] == 403 and scoring["disposition"] == "PASS"
+                and scoring["frozen"], "T76 live preflight or frozen scoring mismatch")
+        initial = json.loads(local_path(base+"initial.json").read_text())
+        require(set(initial["initial"]) == {"velocity","scalar","forcing"}
+                and initial["config"]["velocity"]["N"] == 256
+                and initial["config"]["velocity"]["dtype"] == "fp64",
+                "T76 initial spectral provenance mismatch")
 
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())

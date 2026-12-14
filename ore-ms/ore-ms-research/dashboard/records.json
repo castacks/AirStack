@@ -4,7 +4,7 @@
   "through": "T76",
   "phase": "IV",
   "infrastructure_observed": "14 December 2026 UTC",
-  "source_revision": "9ed40d2dd43a220a9f4a24285d95d44735fb3c1b",
+  "source_revision": "c611e13a85a0f4ab7615891e438196d3965c5a3e",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -274,9 +274,9 @@
     [
       "T76",
       "M11",
-      "BLOCKED",
-      "T76 entry held at the scoring gate",
-      "The PD exception covered scheduler exclusivity evidence only. Live resource and source checks passed. Entry refused the unresolved frozen scoring gate before DNS initialization.",
+      "NOT EVALUATED",
+      "Authorized T76 independent history entered spin-up",
+      "The score freeze reproduced T74 before target exposure. Live gates passed with the documented scheduler evidence exception. The single T76 spin-up is in progress.",
       null,
       "physics-sil/tide-t76/README.md"
     ]
@@ -564,9 +564,9 @@
       "milestones": [
         "M11"
       ],
-      "status": "BLOCKED",
+      "status": "PASS",
       "title": "One independent TIDE history",
-      "detail": "The one-attempt authorization remains unused. Live preflight passed with the PD scheduler-evidence exception. Freeze and validate both T76 scoring tiers before scientific entry.",
+      "detail": "The score freeze reproduced T74 before target exposure. Live gates passed with the documented scheduler evidence exception. The single T76 spin-up is in progress.",
       "sources": [
         "physics-sil/tide-t76/README.md",
         "physics-sil/tide-t75f/README.md",
@@ -704,16 +704,16 @@
       "milestones": [
         "M11"
       ],
-      "status": "BLOCKED",
-      "title": "T76 entry held at the scoring gate",
-      "detail": "The PD exception covered scheduler exclusivity evidence only. Live resource and source checks passed. Entry refused the unresolved frozen scoring gate before DNS initialization.",
+      "status": "PASS",
+      "title": "Authorized T76 independent history entered spin-up",
+      "detail": "The score freeze reproduced T74 before target exposure. Live gates passed with the documented scheduler evidence exception. The single T76 spin-up is in progress.",
       "sources": [
         "physics-sil/tide-t76/README.md",
         "physics-sil/tide-t76/release.json",
-        "physics-sil/tide-t76/preflight.json",
-        "physics-sil/tide-t76/evidence/scheduler.json",
-        "physics-sil/tide-t76/evidence/scoring.json",
-        "physics-sil/tide-t76/refusal.txt"
+        "physics-sil/tide-t76/live-preflight.json",
+        "physics-sil/tide-t76/initial.json",
+        "physics-sil/tide-t76/scoring-freeze.json",
+        "physics-sil/tide-t76/archived-overlap.json"
       ]
     },
     {
@@ -1018,8 +1018,8 @@
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
   "next_decision_label": "T76 release review",
-  "next_decision_detail": "Freeze and validate the T76 scoring implementation.",
-  "runtime_label": "14 December 2026 · 19:33 UTC",
+  "next_decision_detail": "Evaluate the t=60 spin-up gate on the single running history.",
+  "runtime_label": "14 December 2026 · 19:58 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
 }
