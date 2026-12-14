@@ -1,0 +1,9 @@
+{
+  "name": "airstack-dev-372",
+  "uuid": "cceca84f4f1b49468db9916bef230210",
+  "status": "RUNNING",
+  "pod_matched": true,
+  "observed": "2026-12-14T19:21:02.297813+00:00",
+  "deadline": "2026-12-15T16:30:42.422116+00:00",
+  "seconds_remaining": 76180.124303
+}

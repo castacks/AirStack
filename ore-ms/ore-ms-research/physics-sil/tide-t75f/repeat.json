@@ -1,0 +1,75 @@
+{
+  "steps": 5,
+  "frames": 3,
+  "native_times": [
+    0.0019833890321101257,
+    0.003966778064220251,
+    0.005950167096330377,
+    0.007933556128440503,
+    0.009916945160550628
+  ],
+  "witnesses": {
+    "1": {
+      "kinetic": 0.7347466404236189,
+      "half_variance": 0.0012237998538786265,
+      "dissipation": 0.04259972710283699,
+      "diffusion": 0.04028660747814151,
+      "production": 0.0032232857563369486,
+      "divergence": 3.759323919818524e-16
+    },
+    "5": {
+      "kinetic": 0.7344235306771785,
+      "half_variance": 0.0009946076961096578,
+      "dissipation": 0.04259117504111201,
+      "diffusion": 0.02898550635885822,
+      "production": 0.007552641247349469,
+      "divergence": 4.727407279572408e-16
+    }
+  },
+  "balances": [
+    0.0042322507574184326,
+    0.0004902874766635182
+  ],
+  "checkpoint_sha": "c493d845a099de41ea1f0d2b9427413f25e52655d7820ce6d49d5a2ef575e66c",
+  "equal_files": [
+    "checkpoint0001.pt",
+    "checkpoint0001.sha256",
+    "frame0000.pt",
+    "frame0001.pt",
+    "frame0002.pt",
+    "step0001.json",
+    "step0002.json",
+    "step0003.json",
+    "step0004.json",
+    "step0005.json"
+  ],
+  "failure": {
+    "reason": "injected interruption before step receipt",
+    "opportunity": {
+      "index": 1,
+      "target": 0.004958472580275314,
+      "t": 0.005950167096330377,
+      "step": 3,
+      "accepted": true,
+      "checkpoint": false
+    },
+    "checkpoint": "checkpoint0001.pt",
+    "sha256": "c493d845a099de41ea1f0d2b9427413f25e52655d7820ce6d49d5a2ef575e66c",
+    "committed": [
+      "checkpoint0001.pt",
+      "checkpoint0001.sha256",
+      "frame0000.pt",
+      "step0001.json"
+    ]
+  },
+  "pub_seconds": [
+    3.4502824167720973,
+    0.011914265807718039,
+    0.16864324314519763,
+    0.010769166983664036,
+    0.18198785930871964
+  ],
+  "cuda_peak_allocated": 7663725568,
+  "cuda_peak_reserved": 7874805760,
+  "rss_kib": 3426336
+}

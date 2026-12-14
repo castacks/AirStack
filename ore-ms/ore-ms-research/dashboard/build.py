@@ -528,6 +528,19 @@ def verify_science(records):
                 and archive["groups"]["bulk"]["injected_retry"],
                 "T75E transport probe roster mismatch")
 
+    if "T75F" in statuses:
+        base = "physics-sil/tide-t75f/"
+        telemetry = json.loads(local_path(base+"telemetry.json").read_text())
+        repeat = telemetry["repeat"]
+        workflow = json.loads(local_path(base+"workflow.json").read_text())
+        fixture = json.loads(local_path(base+"repeat.json").read_text())
+        require(statuses["T75F"] == "PASS" and repeat["max_cgroup_full_psi_avg10"] <= 1
+                and repeat["events"]["oom"] == repeat["events"]["oom_kill"] == 0
+                and repeat["min_raw_headroom_bytes"] > repeat["peak_anon_bytes"]
+                and workflow["status"] == "RUNNING" and workflow["seconds_remaining"] >= 54000
+                and fixture["steps"] == 5 and fixture["frames"] == 3
+                and len(fixture["equal_files"]) == 10, "T75F memory release evidence mismatch")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

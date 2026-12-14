@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T75E",
+  "through": "T75F",
   "phase": "IV",
   "infrastructure_observed": "14 December 2026 UTC",
-  "source_revision": "96309794cccff2b6af004d835b4168f0446fd0d2",
+  "source_revision": "97fbc007ca285322b435135e37e465fecf81b2af",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -259,8 +259,17 @@
       "BLOCKED",
       "Integrated CUDA path qualified with T76 release held",
       "Five bounded CUDA steps verified three frames and ten replayed files. Box verified 1,208 objects. The GPU was observed idle. Scheduler binding and sustained cgroup memory pressure block release.",
-      null,
+      "97fbc007c",
       "physics-sil/tide-t75e/README.md"
+    ],
+    [
+      "T75F",
+      "M11",
+      "PASS",
+      "T76 ready for PD release review",
+      "One bounded CUDA repeat after private page-cache release peaked at 0.18% full PSI avg10 with zero OOM or limit events. Scheduler attribution and the separate scientific release remain open.",
+      null,
+      "physics-sil/tide-t75f/README.md"
     ]
   ],
   "findings": [
@@ -548,8 +557,9 @@
       ],
       "status": "BLOCKED",
       "title": "One independent TIDE history",
-      "detail": "Bounded CUDA integration and the 100 GB archive projection passed. T76 is blocked on scheduler exclusivity, sustained cgroup memory pressure and separate PD release.",
+      "detail": "T75F passed the memory gate in one bounded CUDA repeat. Obtain scheduler-side physical GPU attribution and exclusivity for the launch window before separate PD authorization.",
       "sources": [
+        "physics-sil/tide-t75f/README.md",
         "physics-sil/tide-t75e/T76.md",
         "physics-sil/tide-t75d/README.md",
         "physics-sil/tide-t75c/README.md",
@@ -679,6 +689,21 @@
     }
   ],
   "infrastructure": [
+    {
+      "id": "t75f-memory",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "T76 ready for PD release review",
+      "detail": "One bounded CUDA repeat after private page-cache release peaked at 0.18% full PSI avg10 with zero OOM or limit events. Scheduler attribution and the separate scientific release remain open.",
+      "sources": [
+        "physics-sil/tide-t75f/README.md",
+        "physics-sil/tide-t75f/telemetry.json",
+        "physics-sil/tide-t75f/repeat.json",
+        "physics-sil/tide-t75f/workflow.json"
+      ]
+    },
     {
       "id": "t75e-integrated",
       "milestones": [
@@ -966,8 +991,8 @@
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
   "next_decision_label": "T76 release review",
-  "next_decision_detail": "Scheduler exclusivity and cgroup memory pressure remain open.",
-  "runtime_label": "14 December 2026 · 19:10 UTC",
+  "next_decision_detail": "Memory gate passed. Scheduler exclusivity and PD release remain open.",
+  "runtime_label": "14 December 2026 · 19:21 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
 }
