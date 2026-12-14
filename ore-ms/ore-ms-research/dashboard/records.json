@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T76-W0",
+  "through": "T75B",
   "phase": "IV",
   "infrastructure_observed": "14 December 2026 UTC",
-  "source_revision": "5d81c397aae9d1b95981957efc33b6155191a9dc",
+  "source_revision": "17234a7715730347c01303316753ed5bea819816",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -223,8 +223,17 @@
       "BLOCKED",
       "T76-W0 submission handoff ready",
       "370 ended FAILED_CANCELED at 16:29:53 UTC. Awaiting PD workflow ID for T75B. Verify exclusive GPU, 15 hours remaining, 110 GB private scratch and 100 GB Box capacity. Scientific DNS remains unauthorized.",
-      null,
+      "17234a771",
       "physics-sil/tide-t76-w0/README.md"
+    ],
+    [
+      "T75B",
+      "M11",
+      "BLOCKED",
+      "CUDA exporter verified on 372, T76 blocked",
+      "Three bit-exact frames, 12 matching restart files and 23 publisher regression passes. Kit PID 4145 shared the RTX PRO 5000. The short fixture had 17 A4 upticks. Production numerical and stationarity gates remain open.",
+      null,
+      "physics-sil/tide-t75b/README.md"
     ]
   ],
   "findings": [
@@ -512,8 +521,9 @@
       ],
       "status": "BLOCKED",
       "title": "One independent TIDE history",
-      "detail": "T76 needs a fresh exclusive allocation, a same-device CUDA export and restart receipt, a production wrapper with the numerical and resource guards, and separate Program Director authorization. T75 stationarity and precision gates remain locked.",
+      "detail": "T75B verified bounded scalar export and CUDA restart. T76 needs exclusive GPU access, production guards and transfer checks, fresh resource confirmation and separate PD authorization.",
       "sources": [
+        "physics-sil/tide-t75b/T76.md",
         "physics-sil/tide-t75/README.md",
         "physics-sil/tide-t75/PROTOCOL.md",
         "physics-sil/tide-t75a/README.md"
@@ -640,13 +650,35 @@
   ],
   "infrastructure": [
     {
-      "id": "t76w0",
+      "id": "t75b-cuda",
       "milestones": [
         "M11"
       ],
       "status": "BLOCKED",
-      "title": "T76-W0 submission handoff ready",
-      "detail": "370 ended FAILED_CANCELED at 16:29:53 UTC. Awaiting PD workflow ID for T75B. Verify exclusive GPU, 15 hours remaining, 110 GB private scratch and 100 GB Box capacity. Scientific DNS remains unauthorized.",
+      "title": "CUDA exporter verified on 372, T76 blocked",
+      "detail": "Three bit-exact frames, 12 matching restart files and 23 publisher regression passes. Kit PID 4145 shared the RTX PRO 5000. The short fixture had 17 A4 upticks. Production numerical and stationarity gates remain open.",
+      "sources": [
+        "physics-sil/tide-t75b/README.md",
+        "physics-sil/tide-t75b/T76.md",
+        "physics-sil/tide-t75b/fixture.json",
+        "physics-sil/tide-t75b/audit.json",
+        "physics-sil/tide-t75b/baseline.sha256",
+        "physics-sil/tide-t75b/box.sha256",
+        "physics-sil/tide-t75b/legacy.sha256",
+        "physics-sil/tide-t75b/audit.py",
+        "physics-sil/tide-t75b/cuda.patch",
+        "https://app.box.com/folder/447238136979",
+        "https://airlab-share-01.andrew.cmu.edu/workflows/airstack-dev-372"
+      ]
+    },
+    {
+      "id": "t76w0",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "W0 handoff prepared",
+      "detail": "Historical submission proposal. Workflow 372 was identified by the local pod match and has Isaac active.",
       "sources": [
         "physics-sil/tide-t76-w0/README.md",
         "physics-sil/tide-t76-w0/t75b.yaml"
@@ -852,7 +884,8 @@
   "current_task_date": "2026-12-14",
   "latest_result_label": "Exploratory spectral relaxation test",
   "next_decision_label": "T76 release review",
-  "next_decision_detail": "Fresh allocation and CUDA fixture pending",
-  "runtime_label": "14 December 2026 · 16:16 UTC",
-  "latest_scientific_result": "T74"
+  "next_decision_detail": "Blocked by shared GPU on 372",
+  "runtime_label": "14 December 2026 · 18:35 UTC",
+  "latest_scientific_result": "T74",
+  "runtime_name": "airstack-dev-372"
 }

@@ -345,7 +345,7 @@ def render(records, timestamp):
       <a href="#roadmap"><span>Current research phase</span><strong>Phase {escape(records["phase"])}</strong><small>Verification and physical validation</small></a>
       <a href="#findings"><span>Latest completed scientific result</span><strong>{escape(records.get("latest_scientific_result", records["through"]))}</strong><small>{escape(records["latest_result_label"])}</small></a>
       <a href="#decisions"><span>Next proposed scientific decision</span><strong>{escape(records["next_decision_label"])}</strong><small>{escape(records["next_decision_detail"])}</small></a>
-      <a href="#infrastructure"><span>Last observed runtime</span><strong>airstack-dev-370</strong><small>{escape(records["runtime_label"])}</small></a>
+      <a href="#infrastructure"><span>Last observed runtime</span><strong>{escape(records["runtime_name"])}</strong><small>{escape(records["runtime_label"])}</small></a>
     </div>
     <div class="overview-bottom"><h2>Qualification guide</h2><ul class="legend">{legend}</ul>
     <h2>{escape(records["sources_heading"])}</h2>{resources}</div>
@@ -495,6 +495,23 @@ def verify_science(records):
                 fixture["scratch_reservation"]["allocated_bytes"] >= 110_000_000_000,
                 "T75A transport or reservation evidence mismatch")
 
+
+    if "T75B" in statuses:
+        base = "physics-sil/tide-t75b/"
+        cuda = json.loads(local_path(base+"fixture.json").read_text())
+        audit = json.loads(local_path(base+"audit.json").read_text())
+        require(statuses["T75B"] == "BLOCKED" and cuda["grid"] == 256 and
+                cuda["steps"] == 5 and cuda["exact_resume"] and cuda["legacy_theta_parity"]
+                and audit["cells_equal"] == 3*256**3 and audit["files_equal"] == 12
+                and audit["fixture_A4_upticks"] == 17, "T75B fixture evidence mismatch")
+        for line in local_path(base+"baseline.sha256").read_text().splitlines():
+            digest, name = line.split()
+            require(sha256(local_path("physics-sil/"+name).read_bytes()).hexdigest() == digest,
+                    "T75B baseline changed: " + name)
+        pins = dict(line.split()[::-1] for line in local_path(base+"box.sha256").read_text().splitlines())
+        require(len(pins) == 12 and pins["checkpoint0005.pt"] == cuda["final_checkpoint_sha256"]
+                and all(pins[k] == v for k, v in cuda["frame_hashes"].items()),
+                "T75B Box manifest mismatch")
 
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())

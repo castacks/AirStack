@@ -1,0 +1,82 @@
+--- a/fixture.py
++++ b/fixture.py
+@@ -1 +1 @@
+-"""Run a bounded CPU engineering fixture on the pinned publisher sources."""
++"""Run a bounded CUDA engineering fixture on the pinned publisher sources."""
+@@ -2,0 +3,13 @@
++import resource
++import time
++
++timing = {"checkpoint": [], "frame": [], "scalar": []}
++
++
++def timed(name, function, *args):
++    torch.cuda.synchronize()
++    start = time.monotonic()
++    result = function(*args)
++    torch.cuda.synchronize()
++    timing[name].append(time.monotonic()-start)
++    return result
+@@ -38 +51 @@
+-        cfg.solver.device, cfg.solver.N, cfg.seed, tracer.seed = "cpu", size, 919004, 919005
++        cfg.solver.device, cfg.solver.N, cfg.seed, tracer.seed = "cuda", size, 919004, 919005
+@@ -42 +55 @@
+-        grid = SpectralGrid(size, "cpu", cfg.solver.dtype)
++        grid = SpectralGrid(size, "cuda", cfg.solver.dtype)
+@@ -48 +61 @@
+-        noise = torch.randn(self.grid_shape, dtype=torch.float64) * tracer.b_rms
++        noise = torch.randn(self.grid_shape, dtype=torch.float64, device="cuda") * tracer.b_rms
+@@ -54,0 +68,2 @@
++        assert cfg.solver.nu == tracer.kappa == .0024 and grid.rdtype == torch.float64
++        self.audit_grid = SpectralGrid(size, "cpu", cfg.solver.dtype)
+@@ -69,2 +84,2 @@
+-            shell, energy = grid.shell_spectrum(s.u_hat)
+-            _, scalar_energy = grid.shell_spectrum(q.theta_hat)
++            shell, energy = self.audit_grid.shell_spectrum(s.u_hat.cpu())
++            _, scalar_energy = self.audit_grid.shell_spectrum(q.theta_hat.cpu())
+@@ -75,0 +91 @@
++            assert all(torch.isfinite(x).all() for x in (s.u_hat, q.theta_hat, s.forcing.b_hat))
+@@ -87 +103 @@
+-                frame = export.scalar_frame(q.theta_hat, self.grid_shape, s.t, index)
++                frame = timed("scalar", export.scalar_frame, q.theta_hat, self.grid_shape, s.t, index)
+@@ -99 +115,2 @@
+-                    assert torch.isfinite(old["p"]).all()
++                    assert all(torch.isfinite(old[k]).all() for k in ("p", "u", "theta"))
++                    torch.save(old, self.root.parent / f"legacy{index}.pt")
+@@ -110 +127,4 @@
+-            export.commit_step(self.root, diag, self.cursor, frame, event)
++            if frame is None:
++                export.commit_step(self.root, diag, self.cursor)
++            else:
++                timed("frame", export.commit_step, self.root, diag, self.cursor, frame, event)
+@@ -115 +135 @@
+-        return {"u_hat": s.u_hat, "theta_hat": self.q.theta_hat, "ou_hat": s.forcing.b_hat,
++        return {"cuda_rng": torch.cuda.get_rng_state(), "u_hat": s.u_hat, "theta_hat": self.q.theta_hat, "ou_hat": s.forcing.b_hat,
+@@ -130,0 +151,3 @@
++        torch.cuda.manual_seed(12345)
++        torch.cuda.set_rng_state(x["cuda_rng"])
++        assert torch.equal(torch.cuda.get_rng_state(), x["cuda_rng"])
+@@ -156 +179,4 @@
+-    torch.use_deterministic_algorithms(True)
++    assert __debug__ and torch.__version__ == "2.7.1+cu128"
++    assert torch.cuda.device_count() == 1 and torch.cuda.mem_get_info()[0] >= 18*2**30
++    torch.cuda.set_per_process_memory_fraction(.55)
++    torch.use_deterministic_algorithms(True, warn_only=True)
+@@ -179 +205 @@
+-    checkpoint = export.checkpoint(main_root, first.state())
++    checkpoint = timed("checkpoint", export.checkpoint, main_root, first.state())
+@@ -183 +209 @@
+-    expected = export.checkpoint(main_root, first.state())
++    expected = timed("checkpoint", export.checkpoint, main_root, first.state())
+@@ -184,0 +211 @@
++    torch.cuda.empty_cache()
+@@ -195 +222 @@
+-    actual = export.checkpoint(restart, resumed.state())
++    actual = timed("checkpoint", export.checkpoint, restart, resumed.state())
+@@ -208 +235,5 @@
+-    receipt = dict(source_sha256=SOURCE_SHA, grid=a.size, steps=5, trajectory="CPU fixture only",
++    receipt = dict(seconds=timing, gpu_allocated=torch.cuda.max_memory_allocated(),
++                   gpu_reserved=torch.cuda.max_memory_reserved(),
++                   rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++                   child_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
++                   source_sha256=SOURCE_SHA, grid=a.size, steps=5, trajectory="CUDA fixture only",
