@@ -9,6 +9,7 @@ protocols can contain proposed follow-ups that later findings have already close
 | Topic | Entry point |
 |---|---|
 | ORE-MS engineering dashboard | [Offline dashboard](../../ore-ms-research/dashboard/index.html) · [Regeneration and status guide](../../ore-ms-research/dashboard/README.md) · [Reconciliation](../../ore-ms-research/dashboard/RECONCILIATION.md) |
+| ORE-MS frozen forecast equivalence | [T81 candidate adapter and verification](../../ore-ms-research/physics-sil/tide-t81/README.md) |
 | ORE-MS controlled R1 spectral candidate | [T80 implementation and comparison](../../ore-ms-research/physics-sil/tide-t80/README.md) |
 | ORE-MS spectral stochastic mathematics | [T79 model comparison and conditional forecasts](../../ore-ms-research/physics-sil/tide-t79/README.md) |
 | ORE-MS independent DNS replication design | [T75 decision and M05–M08 handoff](../../ore-ms-research/physics-sil/tide-t75/README.md) · [Locked T76 protocol](../../ore-ms-research/physics-sil/tide-t75/PROTOCOL.md) · [T75A exporter and readiness](../../ore-ms-research/physics-sil/tide-t75a/README.md) |

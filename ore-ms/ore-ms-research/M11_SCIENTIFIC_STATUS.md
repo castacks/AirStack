@@ -48,14 +48,14 @@ leaves the role of mixing, molecular diffusion and sweeping empirically
 unresolved. The mathematics supplies no new physical or M05–M08 forecast
 validation. [T79 report](physics-sil/tide-t79/README.md)
 
-## T80 controlled R1 candidate
+## T80–T81 controlled spectral candidate and integration
 
-T80 implemented and mathematically verified the longitudinal R1 candidate at
-equal stationary point variance and M05 DC power across four configurations.
-Synthetic comparisons quantify temporal, spatial and interaction effects on
-signed latent ray forecasts. Empirical identification and physical validation
-remain open. The smallest integration step is a synthetic adapter check against
-the frozen M07 likelihood and M08 path targets. [T80 report](physics-sil/tide-t80/README.md)
+T80 verified the longitudinal R1 candidate at equal stationary point variance
+and M05 DC power across four configurations. T81 established C00 equivalence
+through the frozen nonlinear M07–M08 forecasting interfaces on a synthetic
+fixture, using shared-draw and independent-bank checks. C10, C01 and C11 passed
+integration smoke tests. Empirical identification and physical validation
+remain open. [T80 comparison](physics-sil/tide-t80/README.md) · [T81 results](physics-sil/tide-t81/README.md)
 
 ## Traceability and gates
 

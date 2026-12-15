@@ -1,0 +1,236 @@
+{
+  "protocol_sha256": "f9e9a50a2da7a3ef99d621ecb1810dd476244522cc4849a0d787a065669f8ae0",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "tests_passed": 5,
+  "E1": {
+    "point": {
+      "max_absolute_error": 8.881784197001252e-16,
+      "tolerance": 2e-12
+    },
+    "spatial": {
+      "max_absolute_error": 8.326672684688674e-16,
+      "tolerance": 2e-12
+    },
+    "transition_mean": {
+      "max_absolute_error": 1.1379786002407855e-15,
+      "tolerance": 2e-12
+    },
+    "transition_covariance": {
+      "max_absolute_error": 7.216449660063518e-16,
+      "tolerance": 2e-12
+    }
+  },
+  "E2": {
+    "logistic": {
+      "max_absolute_error": 2.220446049250313e-16,
+      "tolerance": 2e-12
+    },
+    "physical_sample": {
+      "max_absolute_error": 2.220446049250313e-16,
+      "tolerance": 2e-12
+    }
+  },
+  "E4": {
+    "path": {
+      "max_absolute_error": 1.1102230246251565e-16,
+      "tolerance": 2e-12
+    },
+    "targets": {
+      "max_absolute_error": 1.1102230246251565e-16,
+      "tolerance": 2e-12
+    },
+    "coupled_bank_paths": {
+      "max_absolute_error": 3.3306690738754696e-16,
+      "tolerance": 2e-12
+    }
+  },
+  "E3": {
+    "log_likelihood_grid": {
+      "max_absolute_error": 1.4210854715202004e-14,
+      "tolerance": 2e-09
+    },
+    "relative_likelihood_grid": {
+      "max_absolute_error": 4.440892098500626e-16,
+      "tolerance": 2e-12
+    },
+    "trajectory_relative_likelihood": {
+      "max_absolute_error": 1.4988010832439613e-15,
+      "tolerance": 2e-12
+    },
+    "normalized_trajectory_weights": {
+      "max_absolute_error": 1.6046192152785466e-17,
+      "tolerance": 2e-12
+    },
+    "effective_sample_size": {
+      "max_absolute_error": 4.320099833421409e-12,
+      "tolerance": 2e-08
+    }
+  },
+  "E5_coupled": {
+    "mean": {
+      "max_absolute_error": 4.3298697960381105e-15,
+      "tolerance": 2e-12
+    },
+    "variance": {
+      "max_absolute_error": 2.1510571102112408e-16,
+      "tolerance": 2e-12
+    },
+    "cross_horizon_covariance": {
+      "max_absolute_error": 2.1510571102112408e-16,
+      "tolerance": 2e-12
+    },
+    "compressed_target_quantile": {
+      "max_absolute_error": 1.1102230246251565e-16,
+      "tolerance": 2e-12
+    }
+  },
+  "E6": {
+    "serialized_marginal_samples": {
+      "max_absolute_error": 3.3306690738754696e-16,
+      "tolerance": 2e-12
+    },
+    "serialized_ess": {
+      "max_absolute_error": 0.0,
+      "tolerance": 2e-08
+    },
+    "status_counts": {
+      "prior_only": 15,
+      "conditioned": 55,
+      "prior_fallback": 20,
+      "abstain": 20
+    },
+    "horizons_s": [
+      0,
+      2,
+      6,
+      18,
+      48
+    ],
+    "target_fields": [
+      "burden",
+      "rgb_t550",
+      "lwir_t11"
+    ],
+    "forecast_fields": [
+      "case",
+      "realization",
+      "split",
+      "method",
+      "horizon_s",
+      "status",
+      "flags",
+      "ess",
+      "burden_samples"
+    ],
+    "matched_codes": [
+      "781",
+      "816",
+      "695",
+      "2031"
+    ]
+  },
+  "E5_independent": {
+    "prior_mean": {
+      "max_absolute_error": 0.001874368675403082,
+      "tolerance": 0.015
+    },
+    "prior_variance": {
+      "max_absolute_error": 0.0009638082338967596,
+      "tolerance": 0.008
+    },
+    "prior_cross_horizon_covariance": {
+      "max_absolute_error": 0.0009638082338967596,
+      "tolerance": 0.008
+    },
+    "prior_compressed_target_quantile": {
+      "max_absolute_error": 0.004477978158591522,
+      "tolerance": 0.05
+    },
+    "conditioned_mean": {
+      "max_absolute_error": 0.0015314872178894268,
+      "tolerance": 0.015
+    },
+    "conditioned_variance": {
+      "max_absolute_error": 0.00100127905429832,
+      "tolerance": 0.008
+    },
+    "conditioned_cross_horizon_covariance": {
+      "max_absolute_error": 0.0010247825756821757,
+      "tolerance": 0.008
+    },
+    "conditioned_compressed_target_quantile": {
+      "max_absolute_error": 0.009763202893295908,
+      "tolerance": 0.05
+    },
+    "ess": [
+      3942.1717980531344,
+      3954.658650197367
+    ]
+  },
+  "analytical": {
+    "latent_covariance": {
+      "max_absolute_error": 5.551115123125783e-16,
+      "tolerance": 2e-12
+    },
+    "standardized_ensemble_mean": {
+      "max_absolute_error": 0.006187355377926128,
+      "tolerance": 0.04
+    },
+    "standardized_ensemble_covariance": {
+      "max_absolute_error": 0.018513499499956843,
+      "tolerance": 0.05
+    },
+    "example_nonlinear_midpoint_burden": 0.7716720380316573,
+    "example_logistic_of_latent_midpoint_mean": 0.7726578475283233,
+    "example_logistic_of_exact_latent_average": 0.7725693205096562
+  },
+  "smoke": {
+    "C10": {
+      "ess": 525.0028818808921,
+      "point_variance": 1.0,
+      "latent_mean": 0,
+      "zero_power": 0.2,
+      "positive_powers": [
+        0.25,
+        0.15
+      ],
+      "beta": 0.4,
+      "burden_min": 0.008088003595377011,
+      "burden_max": 0.9644031204790171,
+      "status": "conditioned"
+    },
+    "C01": {
+      "ess": 549.9855590141849,
+      "point_variance": 1.0,
+      "latent_mean": 0,
+      "zero_power": 0.2,
+      "positive_powers": [
+        0.14285714285714288,
+        0.08571428571428572,
+        0.11428571428571428,
+        0.05714285714285714
+      ],
+      "beta": 0,
+      "burden_min": 0.03935588475941566,
+      "burden_max": 0.9725098844516563,
+      "status": "conditioned"
+    },
+    "C11": {
+      "ess": 549.9855590141849,
+      "point_variance": 1.0,
+      "latent_mean": 0,
+      "zero_power": 0.2,
+      "positive_powers": [
+        0.14285714285714288,
+        0.08571428571428572,
+        0.11428571428571428,
+        0.05714285714285714
+      ],
+      "beta": 0.4,
+      "burden_min": 0.03399223488570612,
+      "burden_max": 0.9724354909457461,
+      "status": "conditioned"
+    }
+  }
+}

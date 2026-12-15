@@ -1,0 +1,21 @@
+{
+  "baseline": "b51232f0db2ec9e26097395b2fef76be1d7d2f57",
+  "coupled_absolute_tolerance": 2e-12,
+  "log_likelihood_absolute_tolerance": 2e-9,
+  "ess_absolute_tolerance": 2e-8,
+  "independent_path_count_per_bank": 16384,
+  "independent_frozen_seed": 81001,
+  "independent_spectral_seed": 81002,
+  "smoke_seed": 81003,
+  "issue_rgb_seed": 81004,
+  "issue_lwir_seed": 81005,
+  "issue_truth_burden": 0.5,
+  "independent_weighted_mean_absolute_tolerance": 0.015,
+  "independent_weighted_variance_absolute_tolerance": 0.008,
+  "independent_weighted_cross_covariance_absolute_tolerance": 0.008,
+  "independent_compressed_quantile_absolute_tolerance": 0.05,
+  "analytical_ensemble_standardized_mean_tolerance": 0.04,
+  "analytical_ensemble_standardized_covariance_tolerance": 0.05,
+  "quantile_probabilities": [0.025, 0.5, 0.975],
+  "smoke_path_count": 2048
+}

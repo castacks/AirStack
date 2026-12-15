@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T80",
+  "through": "T81",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "dd31f8f6c9483f38b0500b8cc84cf3908f869840",
+  "source_revision": "b51232f0db2ec9e26097395b2fef76be1d7d2f57",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -331,8 +331,17 @@
       "DEVELOPMENT ONLY",
       "Controlled R1 candidate mathematically verified",
       "Four synthetic arms preserve latent mean, point variance and M05 DC power. The comparison isolates rate, spectrum and interaction effects.",
-      null,
+      "b51232f0d",
       "physics-sil/tide-t80/README.md"
+    ],
+    [
+      "T81",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "C00 frozen forecast equivalence established",
+      "Shared-draw and independent-bank checks passed the frozen limits. C10, C01 and C11 passed the integration smoke test.",
+      null,
+      "physics-sil/tide-t81/README.md"
     ]
   ],
   "findings": [
@@ -610,6 +619,20 @@
         "physics-sil/tide-t80/README.md",
         "physics-sil/tide-t80/MODEL_COMPARISON.md",
         "physics-sil/tide-t80/verification.json"
+      ]
+    },
+    {
+      "id": "T81-frozen-equivalence",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "C00 reproduces the frozen nonlinear forecast interface",
+      "detail": "Matched synthetic tests verify latent fields, nonlinear path burden, M07 likelihood weights and M08 forecast distributions. The other controlled candidates passed smoke checks only.",
+      "sources": [
+        "physics-sil/tide-t81/README.md",
+        "physics-sil/tide-t81/EQUIVALENCE_RESULTS.md",
+        "physics-sil/tide-t81/verification.json"
       ]
     }
   ],
@@ -1224,14 +1247,28 @@
         "Empirical and physical validation",
         "NOT EVALUATED"
       ]
+    ],
+    "T81": [
+      [
+        "E1–E6 coupled and independent equivalence",
+        "PASS"
+      ],
+      [
+        "C10, C01 and C11 integration smoke test",
+        "PASS"
+      ],
+      [
+        "Empirical and physical validation",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-15",
-  "latest_result_label": "Controlled synthetic R1 verification",
-  "next_decision_label": "Synthetic M07–M08 adapter fixture",
-  "next_decision_detail": "Check C00 path marginals with the frozen midpoint logistic operator and M07 issue likelihood before comparison with R1.",
+  "latest_result_label": "Frozen nonlinear C00 forecast equivalence",
+  "next_decision_label": "Prospective controlled synthetic forecast assessment",
+  "next_decision_detail": "Freeze independent synthetic truth families and paired scoring before comparing the four integrated configurations.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T80",
+  "latest_scientific_result": "T81",
   "runtime_name": "airstack-dev-372"
 }
