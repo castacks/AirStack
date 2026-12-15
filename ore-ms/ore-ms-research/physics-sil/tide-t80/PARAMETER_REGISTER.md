@@ -12,3 +12,7 @@
 The real DC coefficient is stochastically forced at $\lambda_0$, following
 the frozen M05 zero harmonic. This differs from a conserved physical volume
 mean. The model's uniform deterministic mean is separate from stochastic DC.
+
+T82 records the spectral redistribution fraction, observation-noise nuisance
+parameters and conditional uncertainty bounds in its [updated parameter
+register](../tide-t82/PARAMETER_UNCERTAINTY.md).

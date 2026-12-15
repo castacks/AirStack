@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T81",
+  "through": "T82",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "b51232f0db2ec9e26097395b2fef76be1d7d2f57",
+  "source_revision": "afd0c8242217d09a8c99fe12fccc8720158d6f90",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -340,8 +340,17 @@
       "DEVELOPMENT ONLY",
       "C00 frozen forecast equivalence established",
       "Shared-draw and independent-bank checks passed the frozen limits. C10, C01 and C11 passed the integration smoke test.",
-      null,
+      "afd0c8242",
       "physics-sil/tide-t81/README.md"
+    ],
+    [
+      "T82",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Partial rate identifiability with forecast sensitivity",
+      "The single frozen issue has no rate information. Two well-separated spatial filters and timed blocks improve the local synthetic rate bound. Early conditioned burden means respond to beta.",
+      null,
+      "physics-sil/tide-t82/README.md"
     ]
   ],
   "findings": [
@@ -633,6 +642,21 @@
         "physics-sil/tide-t81/README.md",
         "physics-sil/tide-t81/EQUIVALENCE_RESULTS.md",
         "physics-sil/tide-t81/verification.json"
+      ]
+    },
+    {
+      "id": "T82-identifiability",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Geometry controls practical R1 rate resolution",
+      "detail": "At normalized noise SD 0.15 and shared correlation 0.5, the 10+24 m pair lowers the scaled beta uncertainty bound from 1.881 to 0.583. Frozen nonlinear comparisons resolve an early mean response under the original spectrum.",
+      "sources": [
+        "physics-sil/tide-t82/README.md",
+        "physics-sil/tide-t82/OBSERVATION_REQUIREMENTS.md",
+        "physics-sil/tide-t82/FORECAST_SENSITIVITY.md",
+        "physics-sil/tide-t82/results.json"
       ]
     }
   ],
@@ -1261,14 +1285,32 @@
         "Empirical and physical validation",
         "NOT EVALUATED"
       ]
+    ],
+    "T82": [
+      [
+        "Full-rank local covariance sensitivity under declared timed geometry",
+        "PASS"
+      ],
+      [
+        "Useful mixing-rate resolution from the frozen single issue",
+        "INCONCLUSIVE"
+      ],
+      [
+        "Nonlinear early mean sensitivity under original spectrum",
+        "PASS"
+      ],
+      [
+        "Physical sensor capability and empirical validation",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-15",
-  "latest_result_label": "Frozen nonlinear C00 forecast equivalence",
-  "next_decision_label": "Prospective controlled synthetic forecast assessment",
-  "next_decision_detail": "Freeze independent synthetic truth families and paired scoring before comparing the four integrated configurations.",
+  "latest_result_label": "Conditional spectral identifiability and forecast sensitivity",
+  "next_decision_label": "Desk audit of measurement geometry and noise",
+  "next_decision_detail": "Check existing RGB–thermal/M12 records for independent temporal support, contrasting spatial transfer functions and cross-path noise characterization.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T81",
+  "latest_scientific_result": "T82",
   "runtime_name": "airstack-dev-372"
 }

@@ -9,6 +9,7 @@ protocols can contain proposed follow-ups that later findings have already close
 | Topic | Entry point |
 |---|---|
 | ORE-MS engineering dashboard | [Offline dashboard](../../ore-ms-research/dashboard/index.html) · [Regeneration and status guide](../../ore-ms-research/dashboard/README.md) · [Reconciliation](../../ore-ms-research/dashboard/RECONCILIATION.md) |
+| ORE-MS spectral identifiability and forecast sensitivity | [T82 geometry and measurement requirements](../../ore-ms-research/physics-sil/tide-t82/README.md) |
 | ORE-MS frozen forecast equivalence | [T81 candidate adapter and verification](../../ore-ms-research/physics-sil/tide-t81/README.md) |
 | ORE-MS controlled R1 spectral candidate | [T80 implementation and comparison](../../ore-ms-research/physics-sil/tide-t80/README.md) |
 | ORE-MS spectral stochastic mathematics | [T79 model comparison and conditional forecasts](../../ore-ms-research/physics-sil/tide-t79/README.md) |
