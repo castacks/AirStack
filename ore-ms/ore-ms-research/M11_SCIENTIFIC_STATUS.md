@@ -27,6 +27,17 @@ precision and model transfer separate. T69 and T71 remain failed and T72–T74
 remain development-only. No frozen M05–M08 revision or T76 execution follows.
 [T75 decision](physics-sil/tide-t75/README.md) · [Replication protocol](physics-sil/tide-t75/PROTOCOL.md)
 
+## T78 independent-history status
+
+T78 stopped on severe cgroup memory pressure at 30 turnovers. The sealed prefix
+contains 601 of 1,201 frames and four of seven checkpoints. T78A verified that
+prefix and found that cache and reclaim contention are the leading explanation,
+with insufficient stop-window telemetry to attribute the root cause. Both
+scientific tiers remain ineligible and T78 remains **inconclusive**. Execution
+is closed for the current phase. The verified checkpoint is a conditional
+recovery option for separate Program Director review.
+[T78 outcome](physics-sil/tide-t78/OUTCOME.md) · [T78A engineering review](physics-sil/tide-t78a/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

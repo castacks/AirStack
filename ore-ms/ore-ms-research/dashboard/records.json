@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T78",
+  "through": "T78A",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "1ad26b3882c657a3382ffaedc0fbc3e55fa0227b",
+  "source_revision": "eeb4ccb1531b05c123e2dc59f437370bcf47dab0",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -304,8 +304,17 @@
       "FAIL",
       "T78 stopped at a cgroup memory-pressure guard",
       "One authorized independent run reached the sealed 30-turnover checkpoint. Sustained full-memory pressure stopped sampling with 601 of 1,201 frames. Both scoring tiers remain ineligible.",
-      null,
+      "eeb4ccb15",
       "physics-sil/tide-t78/OUTCOME.md"
+    ],
+    [
+      "T78A",
+      "M11",
+      "INCONCLUSIVE",
+      "T78 memory contention confirmed with unresolved root cause",
+      "The first sampled PSI breach coincided with checkpoint publication. Charge growth tracked published payload bytes. Stop-window composition and attribution are unavailable. The sealed checkpoint passed offline integrity and metadata checks.",
+      null,
+      "physics-sil/tide-t78a/README.md"
     ]
   ],
   "findings": [
@@ -738,6 +747,20 @@
         "ACCEPTANCE_CONDITIONS_REGISTER.md",
         "RESEARCH_ROADMAP_MANDATE.md"
       ]
+    },
+    {
+      "id": "T78A-review",
+      "milestones": [
+        "M11"
+      ],
+      "status": "INCONCLUSIVE",
+      "title": "T78A engineering review before T79",
+      "detail": "Root cause unresolved. Close execution for the current phase and retain the verified sealed prefix as a conditional recovery option for separate PD disposition. T78 science remains inconclusive.",
+      "sources": [
+        "physics-sil/tide-t78a/README.md",
+        "physics-sil/tide-t78a/evidence.json",
+        "physics-sil/tide-t78/OUTCOME.md"
+      ]
     }
   ],
   "infrastructure": [
@@ -1105,13 +1128,31 @@
         "Independent scientific replication",
         "NOT EVALUATED"
       ]
+    ],
+    "T78A": [
+      [
+        "Memory pressure and publication timeline",
+        "PASS"
+      ],
+      [
+        "Causal attribution",
+        "INCONCLUSIVE"
+      ],
+      [
+        "30-turnover checkpoint integrity",
+        "PASS"
+      ],
+      [
+        "Actual GPU restart equivalence",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-15",
   "latest_result_label": "Exploratory spectral relaxation test",
-  "next_decision_label": "T78 scientific disposition",
-  "next_decision_detail": "Review the preserved memory-pressure failure and execution prefix. The incomplete DNS history leaves independent replication inconclusive.",
+  "next_decision_label": "T78A engineering verdict",
+  "next_decision_detail": "Review the unresolved memory-pressure mechanism and conditional checkpoint recovery option before any T79 decision.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
