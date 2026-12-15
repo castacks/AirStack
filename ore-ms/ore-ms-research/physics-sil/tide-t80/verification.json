@@ -1,0 +1,399 @@
+{
+  "scope": "synthetic mathematical verification",
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "latent_mean": 0,
+  "period_m": 64,
+  "velocity_m_s": 1,
+  "beta_r1": 0.4,
+  "issue_noise_covariance": [
+    [
+      0.06,
+      0.015
+    ],
+    [
+      0.015,
+      0.09
+    ]
+  ],
+  "issue_values": [
+    0.4,
+    -0.25
+  ],
+  "horizons_s": [
+    0,
+    2,
+    6,
+    18,
+    48
+  ],
+  "arms": {
+    "C00": {
+      "metrics": {
+        "point_variance": 1.0,
+        "spatial_covariance_4m": 0.8740718006116076,
+        "spatial_covariance_8m": 0.5535533905932739,
+        "spatial_covariance_16m": -0.09999999999999988,
+        "spatial_covariance_24m": -0.1535533905932738,
+        "ray_variance_1m": 0.9986359429831039,
+        "ray_variance_10m": 87.62948437178822,
+        "ray_variance_24m": 307.88019939331383,
+        "ray_variance_64m": 819.2,
+        "point_persistence_6s": 0.36787944117144233,
+        "ray_average_persistence_6s": 0.3678794411714424,
+        "conditional_variance_0s_ray1": 26.711489530547368,
+        "conditional_variance_0s_ray2": 34.09366312026907,
+        "conditional_variance_2s_ray1": 50.05854850938773,
+        "conditional_variance_2s_ray2": 63.84409713530295,
+        "conditional_variance_6s_ray1": 76.65475657715582,
+        "conditional_variance_6s_ray2": 80.18846982740547,
+        "conditional_variance_18s_ray1": 87.62548131941196,
+        "conditional_variance_18s_ray2": 87.51553089615405,
+        "conditional_variance_48s_ray1": 87.62947649383455,
+        "conditional_variance_48s_ray2": 87.62948282055069
+      },
+      "mode_power": [
+        0.2,
+        0.25,
+        0.15
+      ],
+      "mode_rate_s_inv": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "mode_comoving_correlation_6s": [
+        0.36787944117144233,
+        0.36787944117144233,
+        0.36787944117144233
+      ],
+      "mode_advected_covariance_6s": [
+        [
+          0.07357588823428847,
+          0.0
+        ],
+        [
+          0.07647014408122405,
+          -0.05109571671368481
+        ],
+        [
+          0.021117205086605802,
+          -0.050981442919497834
+        ]
+      ],
+      "state_dimension": 5,
+      "minimum_forecast_eigenvalue": 1.8285485834235429,
+      "innovation_condition_number": 1.2931310949911294,
+      "condition_and_forecast_us": 2034.594462020323
+    },
+    "C10": {
+      "metrics": {
+        "point_variance": 1.0,
+        "spatial_covariance_4m": 0.8740718006116076,
+        "spatial_covariance_8m": 0.5535533905932739,
+        "spatial_covariance_16m": -0.09999999999999988,
+        "spatial_covariance_24m": -0.1535533905932738,
+        "ray_variance_1m": 0.9986359429831039,
+        "ray_variance_10m": 87.62948437178822,
+        "ray_variance_24m": 307.88019939331383,
+        "ray_variance_64m": 819.2,
+        "point_persistence_6s": 0.23300614052654625,
+        "ray_average_persistence_6s": 0.24027493340216066,
+        "conditional_variance_0s_ray1": 26.711489530547368,
+        "conditional_variance_0s_ray2": 34.09366312026907,
+        "conditional_variance_2s_ray1": 59.16451014358791,
+        "conditional_variance_2s_ray2": 67.5709073405606,
+        "conditional_variance_6s_ray1": 82.91522075015561,
+        "conditional_variance_6s_ray2": 83.47005998860966,
+        "conditional_variance_18s_ray1": 87.61376792943129,
+        "conditional_variance_18s_ray2": 87.60239694413895,
+        "conditional_variance_48s_ray1": 87.62948335470344,
+        "conditional_variance_48s_ray2": 87.62948338843188
+      },
+      "mode_power": [
+        0.2,
+        0.25,
+        0.15
+      ],
+      "mode_rate_s_inv": [
+        0.16666666666666666,
+        0.25179221470358554,
+        0.3017950511698412
+      ],
+      "mode_comoving_correlation_6s": [
+        0.36787944117144233,
+        0.220743631736158,
+        0.16352812141392928
+      ],
+      "mode_advected_covariance_6s": [
+        [
+          0.07357588823428847,
+          0.0
+        ],
+        [
+          0.04588540547447978,
+          -0.030659647730312635
+        ],
+        [
+          0.00938692541863464,
+          -0.02266204265465249
+        ]
+      ],
+      "state_dimension": 5,
+      "minimum_forecast_eigenvalue": 1.9069412450260208,
+      "innovation_condition_number": 1.2931310949911294,
+      "condition_and_forecast_us": 2021.5986762195823
+    },
+    "C01": {
+      "metrics": {
+        "point_variance": 1.0,
+        "spatial_covariance_4m": 0.672654384890082,
+        "spatial_covariance_8m": 0.12612038749637428,
+        "spatial_covariance_16m": 0.1428571428571428,
+        "spatial_covariance_24m": 0.04530818393219737,
+        "ray_variance_1m": 0.9961118692703328,
+        "ray_variance_10m": 71.61438128254252,
+        "ray_variance_24m": 229.81088322369138,
+        "ray_variance_64m": 819.2,
+        "point_persistence_6s": 0.36787944117144233,
+        "ray_average_persistence_6s": 0.3678794411714422,
+        "conditional_variance_0s_ray1": 46.3746130963391,
+        "conditional_variance_0s_ray2": 51.25830163572941,
+        "conditional_variance_2s_ray1": 47.73680752326856,
+        "conditional_variance_2s_ray2": 67.26436401754279,
+        "conditional_variance_6s_ray1": 63.17514176764377,
+        "conditional_variance_6s_ray2": 69.39400501664029,
+        "conditional_variance_18s_ray1": 71.61324571695616,
+        "conditional_variance_18s_ray2": 71.57399839713247,
+        "conditional_variance_48s_ray1": 71.61437584874564,
+        "conditional_variance_48s_ray2": 71.61438095861796
+      },
+      "mode_power": [
+        0.2,
+        0.14285714285714288,
+        0.08571428571428572,
+        0.11428571428571428,
+        0.05714285714285714
+      ],
+      "mode_rate_s_inv": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "mode_comoving_correlation_6s": [
+        0.36787944117144233,
+        0.36787944117144233,
+        0.36787944117144233,
+        0.36787944117144233,
+        0.36787944117144233
+      ],
+      "mode_advected_covariance_6s": [
+        [
+          0.07357588823428847,
+          0.0
+        ],
+        [
+          0.04369722518927089,
+          -0.029197552407819898
+        ],
+        [
+          0.012066974335203318,
+          -0.029132253096855906
+        ],
+        [
+          -0.008202253558999995,
+          -0.04123551324159049
+        ],
+        [
+          -0.01486457414351111,
+          -0.014864574143511113
+        ]
+      ],
+      "state_dimension": 9,
+      "minimum_forecast_eigenvalue": 9.625622166503522,
+      "innovation_condition_number": 1.4847001094672014,
+      "condition_and_forecast_us": 2057.310484815389
+    },
+    "C11": {
+      "metrics": {
+        "point_variance": 1.0,
+        "spatial_covariance_4m": 0.672654384890082,
+        "spatial_covariance_8m": 0.12612038749637428,
+        "spatial_covariance_16m": 0.1428571428571428,
+        "spatial_covariance_24m": 0.04530818393219737,
+        "ray_variance_1m": 0.9961118692703328,
+        "ray_variance_10m": 71.61438128254252,
+        "ray_variance_24m": 229.81088322369138,
+        "ray_variance_64m": 819.2,
+        "point_persistence_6s": 0.20534898846957828,
+        "ray_average_persistence_6s": 0.23415723136193375,
+        "conditional_variance_0s_ray1": 46.3746130963391,
+        "conditional_variance_0s_ray2": 51.25830163572941,
+        "conditional_variance_2s_ray1": 54.38549062080308,
+        "conditional_variance_2s_ray2": 66.64933554375297,
+        "conditional_variance_6s_ray1": 68.46281438731984,
+        "conditional_variance_6s_ray2": 69.87771647334517,
+        "conditional_variance_18s_ray1": 71.60085719890878,
+        "conditional_variance_18s_ray2": 71.59524563914796,
+        "conditional_variance_48s_ray1": 71.61438047619937,
+        "conditional_variance_48s_ray2": 71.6143804919931
+      },
+      "mode_power": [
+        0.2,
+        0.14285714285714288,
+        0.08571428571428572,
+        0.11428571428571428,
+        0.05714285714285714
+      ],
+      "mode_rate_s_inv": [
+        0.16666666666666666,
+        0.25179221470358554,
+        0.3017950511698412,
+        0.3437349420666894,
+        0.3811696063777692
+      ],
+      "mode_comoving_correlation_6s": [
+        0.36787944117144233,
+        0.220743631736158,
+        0.16352812141392928,
+        0.12714721985926322,
+        0.10156892587897041
+      ],
+      "mode_advected_covariance_6s": [
+        [
+          0.07357588823428847,
+          0.0
+        ],
+        [
+          0.026220231699702733,
+          -0.017519798703035792
+        ],
+        [
+          0.005363957382076938,
+          -0.012949738659801422
+        ],
+        [
+          -0.0028348790932341845,
+          -0.014251899620818135
+        ],
+        [
+          -0.004104004356963073,
+          -0.004104004356963074
+        ]
+      ],
+      "state_dimension": 9,
+      "minimum_forecast_eigenvalue": 13.911612746656516,
+      "innovation_condition_number": 1.4847001094672014,
+      "condition_and_forecast_us": 2070.353488670662
+    }
+  },
+  "effects": {
+    "point_variance": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": 0.0,
+      "interaction": 0.0
+    },
+    "spatial_covariance_4m": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": -0.2014174157215256,
+      "interaction": 0.0
+    },
+    "spatial_covariance_8m": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": -0.42743300309689963,
+      "interaction": 0.0
+    },
+    "spatial_covariance_16m": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": 0.24285714285714266,
+      "interaction": 0.0
+    },
+    "spatial_covariance_24m": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": 0.19886157452547118,
+      "interaction": 0.0
+    },
+    "ray_variance_1m": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": -0.00252407371277108,
+      "interaction": 0.0
+    },
+    "ray_variance_10m": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": -16.0151030892457,
+      "interaction": 0.0
+    },
+    "ray_variance_24m": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": -78.06931616962245,
+      "interaction": 0.0
+    },
+    "ray_variance_64m": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": 0.0,
+      "interaction": 0.0
+    },
+    "point_persistence_6s": {
+      "temporal_at_original": -0.13487330064489608,
+      "spatial_at_constant": 0.0,
+      "interaction": -0.027657152056967976
+    },
+    "ray_average_persistence_6s": {
+      "temporal_at_original": -0.12760450776928173,
+      "spatial_at_constant": -1.6653345369377348e-16,
+      "interaction": -0.006117702040226741
+    },
+    "conditional_variance_0s_ray1": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": 19.66312356579173,
+      "interaction": 0.0
+    },
+    "conditional_variance_0s_ray2": {
+      "temporal_at_original": 0.0,
+      "spatial_at_constant": 17.16463851546034,
+      "interaction": 0.0
+    },
+    "conditional_variance_2s_ray1": {
+      "temporal_at_original": 9.105961634200185,
+      "spatial_at_constant": -2.321740986119167,
+      "interaction": -2.4572785366656618
+    },
+    "conditional_variance_2s_ray2": {
+      "temporal_at_original": 3.7268102052576424,
+      "spatial_at_constant": 3.4202668822398365,
+      "interaction": -4.341838679047463
+    },
+    "conditional_variance_6s_ray1": {
+      "temporal_at_original": 6.260464172999789,
+      "spatial_at_constant": -13.47961480951205,
+      "interaction": -0.9727915533237237
+    },
+    "conditional_variance_6s_ray2": {
+      "temporal_at_original": 3.2815901612041927,
+      "spatial_at_constant": -10.794464810765177,
+      "interaction": -2.797878704499311
+    },
+    "conditional_variance_18s_ray1": {
+      "temporal_at_original": -0.011713389980670286,
+      "spatial_at_constant": -16.012235602455803,
+      "interaction": -0.0006751280667032233
+    },
+    "conditional_variance_18s_ray2": {
+      "temporal_at_original": 0.08686604798489839,
+      "spatial_at_constant": -15.941532499021577,
+      "interaction": -0.06561880596940739
+    },
+    "conditional_variance_48s_ray1": {
+      "temporal_at_original": 6.860868893454608e-06,
+      "spatial_at_constant": -16.015100645088907,
+      "interaction": -2.2334151594805007e-06
+    },
+    "conditional_variance_48s_ray2": {
+      "temporal_at_original": 5.678811874076928e-07,
+      "spatial_at_constant": -16.015101861932735,
+      "interaction": -1.0345060417193963e-06
+    }
+  }
+}

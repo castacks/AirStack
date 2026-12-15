@@ -9,6 +9,7 @@ protocols can contain proposed follow-ups that later findings have already close
 | Topic | Entry point |
 |---|---|
 | ORE-MS engineering dashboard | [Offline dashboard](../../ore-ms-research/dashboard/index.html) · [Regeneration and status guide](../../ore-ms-research/dashboard/README.md) · [Reconciliation](../../ore-ms-research/dashboard/RECONCILIATION.md) |
+| ORE-MS controlled R1 spectral candidate | [T80 implementation and comparison](../../ore-ms-research/physics-sil/tide-t80/README.md) |
 | ORE-MS spectral stochastic mathematics | [T79 model comparison and conditional forecasts](../../ore-ms-research/physics-sil/tide-t79/README.md) |
 | ORE-MS independent DNS replication design | [T75 decision and M05–M08 handoff](../../ore-ms-research/physics-sil/tide-t75/README.md) · [Locked T76 protocol](../../ore-ms-research/physics-sil/tide-t75/PROTOCOL.md) · [T75A exporter and readiness](../../ore-ms-research/physics-sil/tide-t75a/README.md) |
 | ORE-MS T69–T74 development history | [T69 pilot](../../ore-ms-research/physics-sil/tide-gpu-qualification/t69-production/README.md) · [T70 diagnosis](../../ore-ms-research/physics-sil/tide-diagnosis/README.md) · [T71 stationarity failure](../../ore-ms-research/physics-sil/tide-t71/README.md) · [T72 diagnostics](../../ore-ms-research/physics-sil/tide-t72/README.md) · [T73 covariance comparison](../../ore-ms-research/physics-sil/tide-t73/README.md) · [T74 phase-aligned spectral relaxation](../../ore-ms-research/physics-sil/tide-t74/README.md) |

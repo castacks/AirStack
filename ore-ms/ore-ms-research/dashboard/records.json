@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T79",
+  "through": "T80",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "54e1ae599f45e0be45db40a3bfda403c0faf9007",
+  "source_revision": "dd31f8f6c9483f38b0500b8cc84cf3908f869840",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -322,8 +322,17 @@
       "DEVELOPMENT ONLY",
       "Spectral relaxation and path forecast mathematics verified",
       "Thirteen CPU fixtures verify exact propagation, latent ray covariance, frozen M05 recovery and joint conditioning. Several physical candidate laws remain empirically indistinguishable.",
-      null,
+      "dd31f8f6c",
       "physics-sil/tide-t79/README.md"
+    ],
+    [
+      "T80",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Controlled R1 candidate mathematically verified",
+      "Four synthetic arms preserve latent mean, point variance and M05 DC power. The comparison isolates rate, spectrum and interaction effects.",
+      null,
+      "physics-sil/tide-t80/README.md"
     ]
   ],
   "findings": [
@@ -587,6 +596,20 @@
       "sources": [
         "18_RESEARCH_ROADMAP.md",
         "OFFLINE_GEOMETRY_M08_ADAPTER_R1.md"
+      ]
+    },
+    {
+      "id": "T80-controlled-r1",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Controlled R1 spectral OU candidate",
+      "detail": "Exact longitudinal OU propagation, signed ray covariance and joint forecasts verified. Extended harmonic weights and mixing are illustrative. Empirical identification and physical validation remain open.",
+      "sources": [
+        "physics-sil/tide-t80/README.md",
+        "physics-sil/tide-t80/MODEL_COMPARISON.md",
+        "physics-sil/tide-t80/verification.json"
       ]
     }
   ],
@@ -1187,14 +1210,28 @@
         "Physical validation",
         "NOT EVALUATED"
       ]
+    ],
+    "T80": [
+      [
+        "Equal stationary point variance and frozen M05 DC",
+        "PASS"
+      ],
+      [
+        "Controlled factorial comparison and joint forecast checks",
+        "PASS"
+      ],
+      [
+        "Empirical and physical validation",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-15",
-  "latest_result_label": "Exploratory spectral relaxation test",
-  "next_decision_label": "T79 model development recommendation",
-  "next_decision_detail": "R1 is the smallest additional relaxation law for development. Empirical mechanism discrimination and physical forecast validation remain open.",
+  "latest_result_label": "Controlled synthetic R1 verification",
+  "next_decision_label": "Synthetic M07–M08 adapter fixture",
+  "next_decision_detail": "Check C00 path marginals with the frozen midpoint logistic operator and M07 issue likelihood before comparison with R1.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T74",
+  "latest_scientific_result": "T80",
   "runtime_name": "airstack-dev-372"
 }

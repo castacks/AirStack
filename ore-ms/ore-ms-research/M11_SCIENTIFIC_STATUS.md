@@ -48,6 +48,15 @@ leaves the role of mixing, molecular diffusion and sweeping empirically
 unresolved. The mathematics supplies no new physical or M05–M08 forecast
 validation. [T79 report](physics-sil/tide-t79/README.md)
 
+## T80 controlled R1 candidate
+
+T80 implemented and mathematically verified the longitudinal R1 candidate at
+equal stationary point variance and M05 DC power across four configurations.
+Synthetic comparisons quantify temporal, spatial and interaction effects on
+signed latent ray forecasts. Empirical identification and physical validation
+remain open. The smallest integration step is a synthetic adapter check against
+the frozen M07 likelihood and M08 path targets. [T80 report](physics-sil/tide-t80/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)
