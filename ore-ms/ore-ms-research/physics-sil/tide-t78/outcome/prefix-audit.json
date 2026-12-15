@@ -1,0 +1,55 @@
+{
+  "scope": "committed partial history; no complete-history numerical or statistical qualification",
+  "hard_stop_file_creation_observed_utc": "2026-12-15T05:03:37.789818+00:00",
+  "committed_native_steps": 60873,
+  "scalar_frames": 601,
+  "first_native_time": 60.00119689626139,
+  "last_native_time": 127.66701874870277,
+  "max_relative_divergence": 1.260029843637435e-14,
+  "accepted_opportunity_min_kmax_eta": 1.5366563244197395,
+  "sampling_steps": 31824,
+  "resolved_sampling_steps": 31824,
+  "resolved_sampling_fraction": 1.0,
+  "relative_integrated_balance_error": [
+    0.0003058951127782065,
+    1.4855089172021265e-06
+  ],
+  "checkpoints": [
+    {
+      "step": 29050,
+      "t": 60.00119689626139,
+      "index": 0,
+      "keta": 1.780966256033302,
+      "keta_b": 1.780966256033302,
+      "checkpoint": "checkpoint29050.pt",
+      "sha256": "c4e60244e4bc06a1f4030b7e1fc4fc98da838cb8feec21706d7d2682a11e9ef4"
+    },
+    {
+      "step": 39873,
+      "t": 82.55806414489162,
+      "index": 200,
+      "keta": 1.6552091525352208,
+      "keta_b": 1.6552091525352208,
+      "checkpoint": "checkpoint39873.pt",
+      "sha256": "493c54097e5f7f04bacf0b6aa16ce196909d0e0159fd77ec1af4ec6cfe354ff6"
+    },
+    {
+      "step": 50636,
+      "t": 105.1129305282301,
+      "index": 400,
+      "keta": 1.6716057678273533,
+      "keta_b": 1.6716057678273533,
+      "checkpoint": "checkpoint50636.pt",
+      "sha256": "cd82b9db2690fc3c7ee41f589f2a90e535aaa0d6cd7badfb856e0b858da2e158"
+    },
+    {
+      "step": 60873,
+      "t": 127.66701874870277,
+      "index": 600,
+      "keta": 1.6129907654939277,
+      "keta_b": 1.6129907654939277,
+      "checkpoint": "checkpoint60873.pt",
+      "sha256": "ce31230176807486f078f5fccb3e0686036400616f9955d0abb913f8a58e4e99"
+    }
+  ]
+}

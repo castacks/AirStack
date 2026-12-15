@@ -1,0 +1,111 @@
+{
+  "observed_utc": "2026-12-14T23:23:01.801284+00:00",
+  "launcher_commit": "1ad26b3882c657a3382ffaedc0fbc3e55fa0227b",
+  "entered_utc": "2026-12-14T23:21:27Z",
+  "pod": "cceca84f4f1b4946-dc656845ea444c60",
+  "release": {
+    "workflow": "airstack-dev-372",
+    "workflow_uuid": "cceca84f4f1b49468db9916bef230210",
+    "device_uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+    "workflow_deadline_utc": "2026-12-15T16:30:42.422116+00:00",
+    "archive_remote": "ore_ms:ore-ms/ore-ms-research/T78-IndependentA1",
+    "pd_authorization_sha256": "7769d96b8cf7a0e70152c2b641e29ae5d88f588593701bf52c58a8bbc4265121",
+    "preparation_sha256": "6ced7d7c0ab8ab58b69c9c4bf8f291af5a2581a6e5878c20d51c3f546e1e4eb6",
+    "scheduler": {
+      "path": "scheduler-exception.json",
+      "sha256": "244c761d85b0e7de6e6c0b3072f92e4e94089f41bf29b23496f5bdbfccef3569"
+    },
+    "scheduler_evidence": {
+      "schema": "T78-scheduler-exception-v1",
+      "authority": "Program Director",
+      "disposition": "PD_EXCEPTION",
+      "scope": "T78_scheduler_exclusivity_verification_only",
+      "exclusive": false,
+      "api_status": 403,
+      "requires_workflow_gpu_and_no_competitors": true,
+      "workflow_uuid": "cceca84f4f1b49468db9916bef230210",
+      "uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+      "device_model": "RTX PRO 5000 Blackwell",
+      "valid_until": "2026-12-15T16:30:42.422116+00:00",
+      "historical_http_403": {
+        "path": "../tide-t75c/README.md",
+        "sha256": "67443e0fa6787248240dc6fc1199fa2b95a24e28e159632d953da04b3ca4735f"
+      }
+    }
+  },
+  "memory_at_gate": {
+    "limit": 51539607552,
+    "current": 13414793216,
+    "inactive_file": 0,
+    "potentially_clean_cache": 0,
+    "anon": 1440268288,
+    "kernel": 1751552000,
+    "oom": 0,
+    "oom_kill": 0,
+    "full_avg10": 0.0
+  },
+  "reservation": {
+    "observed_utc": "2026-12-14T23:23:08.790155+00:00",
+    "available_reserved_bytes": 109997231104,
+    "allocated_blocks_bytes": 109997248512,
+    "launch_requirement_bytes": 110000000000,
+    "entry_guard_passed": true
+  },
+  "initial": {
+    "source": {
+      "tide-t75/PROTOCOL.md": "2d9908e49ca9c34aa548eb734d90f67d9a535ff1a6a960788afa26243424fd85",
+      "tide-t75/solver-design.yaml": "cac7a0c23d7685fb3a411bcafea989bb1ec68d205cd4f18aa90e67eb7d2a5d66",
+      "tide-t75a/live_export.py": "3fa4f4d3b7049abfab551e21344f848f0798fdeee91bb08627c6caf6843ddaa6",
+      "publisher/source.zip": "68b663f7f976ffe4f8d9ce7b5fcc4ee5e08ab07d8163f6dab553fe45069cda80",
+      "tide-t78/solver-design.yaml": "e5abe04acc134b952da76ccfae84e7f5b54eb265302c84156b10bfc3303f6ece",
+      "tide-t78/PROTOCOL.md": "1ee325bd81ad6f1d964dc1c8f0f9a39ed1e17e280db6313b90f715607a424da9",
+      "tide-t76/scoring-freeze.json": "c008d74c3916045cbdd3efce28c940b97b56a2835a6d4bffcf599cabacf5b91d"
+    },
+    "config": {
+      "velocity": {
+        "N": 256,
+        "nu": 0.0024,
+        "dtype": "fp64",
+        "device": "cuda",
+        "scheme": "rk3",
+        "cfl": 0.4,
+        "dt_max": 0.005,
+        "dealias": true,
+        "dealias_shape": "cubic",
+        "forcing": {
+          "type": "stochastic_ou",
+          "k_f": 2.0,
+          "k_f_low": 0.0,
+          "eps_w": 0.1,
+          "E_f0": 0.4,
+          "k_damp": 2.0,
+          "e_cap_factor": 1.5,
+          "ou_tau": 2.0,
+          "ou_sigma2": 0.0725,
+          "ou_seed": 712262196,
+          "helicity_sign": 1
+        },
+        "ls_damp_alpha": 0.0,
+        "ls_damp_kcut": 2.0
+      },
+      "scalar": {
+        "enabled": true,
+        "kappa": 0.0024,
+        "mean_grad": 1.0,
+        "b_rms": 0.1,
+        "spectrum_power": 2.0,
+        "seed": 474896743
+      }
+    },
+    "initial": {
+      "velocity": "17c61ef9440c7acdfa45f84c0ce5d39e0e607e4e13d02bb7ccd4e192cc6b9dd2",
+      "scalar": "27894bfd7672c3194c779deb439a8dd6232ec1cb8c9d09b7fb98dff1636dc7ba",
+      "forcing": "0de5b0809d56ce707539a1f26690f49f15101e2d78e90e6926c9c2086b38bfad"
+    }
+  },
+  "independent_box_sha256": {
+    "preflight/launch.json": "b6afdfcda9b664c43c665333a29fa2c9ab53182cd560dcef6379c9412392529b",
+    "initial/initial.json": "930b03a18b8a5abe01a1592271aad2817bed05fa7015fddf30e48ebe2f282021",
+    "initial/witness000000.json": "e1984f7db7e4a4f4bc2c192d404ed2f6a3f2dbd6e41318f78e75bb4283c767c1"
+  }
+}

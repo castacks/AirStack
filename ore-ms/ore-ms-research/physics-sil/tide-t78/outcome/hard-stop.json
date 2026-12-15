@@ -1,0 +1,20 @@
+{
+  "reason": "cgroup pressure or memory event",
+  "committed_through": 60873,
+  "last_observed": {
+    "number": 60873,
+    "t": 127.66701874870277,
+    "dt": 0.0019244803944674228,
+    "kinetic": 0.6815425838051394,
+    "half_variance": 1.4337054783314251,
+    "injection": 0.1079692610817676,
+    "dissipation": 0.10660606272986453,
+    "production": 0.628137561087714,
+    "diffusion": 0.5499580713529628,
+    "divergence": 9.426531123774569e-15,
+    "keta": 1.6129907654939277,
+    "keta_b": 1.6129907654939277,
+    "low_energy": 2.068226948261852,
+    "added_energy": 0.7371317890936054
+  }
+}

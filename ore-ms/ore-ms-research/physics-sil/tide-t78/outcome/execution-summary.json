@@ -1,0 +1,115 @@
+{
+  "captured_utc": "2026-12-15T05:37:56.493554+00:00",
+  "wrapper_entered_utc": "2026-12-14T23:21:27Z",
+  "wrapper_exited_utc": "2026-12-15T05:37:51Z",
+  "exit_status": 2,
+  "initialized": true,
+  "instrumentation": {
+    "samples": 749,
+    "first_utc": "2026-12-14T23:22:00.649372+00:00",
+    "last_utc": "2026-12-15T05:37:44.507342+00:00",
+    "maximum_cgroup_bytes": 51524005888,
+    "first_memory_events": "low 0\nhigh 0\nmax 6093\noom 0\noom_kill 0\noom_group_kill 0",
+    "final_memory_events": "low 0\nhigh 0\nmax 8489\noom 0\noom_kill 0\noom_group_kill 0",
+    "maximum_memory_full_psi_avg10": 72.58,
+    "minimum_free_vram_mib": 38283,
+    "last_observed_native": {
+      "step": 60873,
+      "t": 127.66701874870277,
+      "kinetic": 0.6815425838051394,
+      "half_variance": 1.4337054783314251,
+      "keta": 1.6129907654939277,
+      "keta_b": 1.6129907654939277,
+      "divergence": 9.426531123774569e-15,
+      "cursor": {
+        "accepted": 601,
+        "rejected": 0,
+        "seen": 601
+      }
+    }
+  },
+  "release": {
+    "workflow": "airstack-dev-372",
+    "workflow_uuid": "cceca84f4f1b49468db9916bef230210",
+    "device_uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+    "workflow_deadline_utc": "2026-12-15T16:30:42.422116+00:00",
+    "archive_remote": "ore_ms:ore-ms/ore-ms-research/T78-IndependentA1",
+    "pd_authorization_sha256": "7769d96b8cf7a0e70152c2b641e29ae5d88f588593701bf52c58a8bbc4265121",
+    "preparation_sha256": "6ced7d7c0ab8ab58b69c9c4bf8f291af5a2581a6e5878c20d51c3f546e1e4eb6",
+    "scheduler": {
+      "path": "scheduler-exception.json",
+      "sha256": "244c761d85b0e7de6e6c0b3072f92e4e94089f41bf29b23496f5bdbfccef3569"
+    },
+    "scheduler_evidence": {
+      "schema": "T78-scheduler-exception-v1",
+      "authority": "Program Director",
+      "disposition": "PD_EXCEPTION",
+      "scope": "T78_scheduler_exclusivity_verification_only",
+      "exclusive": false,
+      "api_status": 403,
+      "requires_workflow_gpu_and_no_competitors": true,
+      "workflow_uuid": "cceca84f4f1b49468db9916bef230210",
+      "uuid": "GPU-17194e29-090d-757c-9af0-2b3687c5fee8",
+      "device_model": "RTX PRO 5000 Blackwell",
+      "valid_until": "2026-12-15T16:30:42.422116+00:00",
+      "historical_http_403": {
+        "path": "../tide-t75c/README.md",
+        "sha256": "67443e0fa6787248240dc6fc1199fa2b95a24e28e159632d953da04b3ca4735f"
+      }
+    }
+  },
+  "memory_at_entry": {
+    "limit": 51539607552,
+    "current": 13414793216,
+    "inactive_file": 0,
+    "potentially_clean_cache": 0,
+    "anon": 1440268288,
+    "kernel": 1751552000,
+    "oom": 0,
+    "oom_kill": 0,
+    "full_avg10": 0.0
+  },
+  "native": {
+    "committed_steps": 60873,
+    "scalar_frames": 601,
+    "checkpoint_seals": 4,
+    "last_diagnostic": {
+      "added_energy": 0.7371317890936054,
+      "diffusion": 0.5499580713529628,
+      "dissipation": 0.10660606272986453,
+      "divergence": 9.426531123774569e-15,
+      "dt": 0.0019244803944674228,
+      "half_variance": 1.4337054783314251,
+      "injection": 0.1079692610817676,
+      "keta": 1.6129907654939277,
+      "keta_b": 1.6129907654939277,
+      "kinetic": 0.6815425838051394,
+      "low_energy": 2.068226948261852,
+      "number": 60873,
+      "previous_t": 127.66509426830831,
+      "production": 0.628137561087714,
+      "step": 60873,
+      "t": 127.66701874870277
+    },
+    "cursor": {
+      "accepted": 601,
+      "rejected": 0,
+      "seen": 601
+    },
+    "max_relative_divergence": 1.260029843637435e-14,
+    "minimum_kmax_eta_or_etaB": 1.382045370658999
+  },
+  "archive": {
+    "manifest_count": 632,
+    "local_sha256": "cd671f08b789e2945a9c30947b4bb8defbd31fd352908e71bc7a969f2b480c0b"
+  },
+  "scientific_disposition": {
+    "complete_native_roster": false,
+    "numerical_qualification": false,
+    "layer_c": "NOT_EVALUATED",
+    "Tier1": "INELIGIBLE",
+    "Tier2": "INELIGIBLE",
+    "qualified_replication": false,
+    "disposition": "INCONCLUSIVE"
+  }
+}

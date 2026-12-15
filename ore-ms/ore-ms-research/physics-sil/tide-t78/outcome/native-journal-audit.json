@@ -1,0 +1,14 @@
+{
+  "spinup-journal.tar.gz": {
+    "entries": 29050,
+    "sha256": "dda0a23fbaab00ac70899eaaa7113d1820a66b7653a553a91d26d414939738fc",
+    "local_bytewise_match": true,
+    "independent_box_sha256_match": true
+  },
+  "native-journal.tar.gz": {
+    "entries": 60873,
+    "sha256": "5a4ac193c9fbec843f0cdad144d83b862f2e8ac5d8646516f81896d23c7b95db",
+    "local_bytewise_match": true,
+    "independent_box_sha256_match": true
+  }
+}

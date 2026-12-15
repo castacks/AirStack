@@ -1,0 +1,12 @@
+{
+  "sha256": "c4e60244e4bc06a1f4030b7e1fc4fc98da838cb8feec21706d7d2682a11e9ef4",
+  "files": {
+    "checkpoint29050.pt": "c4e60244e4bc06a1f4030b7e1fc4fc98da838cb8feec21706d7d2682a11e9ef4",
+    "checkpoint29050.sha256": "a0424e1a50ece1d46474d8e4e02c3f3a25b60cab0a4a243a997d7b159577d663",
+    "frame0000.pt": "63adb834d5f6f5e1cc450cc4cbf3f5cbdb10cfd57a7f01fb68407555246fe3f4",
+    "spinup-journal.tar.gz": "dda0a23fbaab00ac70899eaaa7113d1820a66b7653a553a91d26d414939738fc",
+    "t0-receipt.json": "2caba466bdf01535a73715103c69f62bd097d538edf08e0130f92dac59124d72",
+    "witness029050.json": "272ecc20475048623f5d69bff87bbad9dfc06152d7b448c5470fb669dc43e64b"
+  },
+  "stage": "J0"
+}

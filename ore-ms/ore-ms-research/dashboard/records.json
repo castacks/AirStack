@@ -3,8 +3,8 @@
   "branch": "ore-ms-orb-development",
   "through": "T78",
   "phase": "IV",
-  "infrastructure_observed": "14 December 2026 UTC",
-  "source_revision": "1447f94d80694f3478215c6f6ca3ff75fe26d562",
+  "infrastructure_observed": "15 December 2026 UTC",
+  "source_revision": "1ad26b3882c657a3382ffaedc0fbc3e55fa0227b",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -290,13 +290,22 @@
       "physics-sil/tide-t77/README.md"
     ],
     [
-      "T78",
+      "T78-RELEASE",
       "M11",
       "BLOCKED",
       "Replication release preparation complete",
       "Eligibility, terminal checkpoint preservation and guarded entry passed bounded checks. Scheduler-side GPU binding and exclusivity remain unverified.",
-      null,
+      "8ed5d80c9",
       "physics-sil/tide-t78/RELEASE.md"
+    ],
+    [
+      "T78",
+      "M11",
+      "FAIL",
+      "T78 stopped at a cgroup memory-pressure guard",
+      "One authorized independent run reached the sealed 30-turnover checkpoint. Sustained full-memory pressure stopped sampling with 601 of 1,201 frames. Both scoring tiers remain ineligible.",
+      null,
+      "physics-sil/tide-t78/OUTCOME.md"
     ]
   ],
   "findings": [
@@ -569,14 +578,13 @@
       "milestones": [
         "M11"
       ],
-      "status": "BLOCKED",
-      "title": "T78 scheduler evidence pending",
-      "detail": "The prepared manifest binds the frozen design, scorer, seeds and unused Box destination. Scheduler-side GPU UUID assignment and exclusivity remain unverified. T78 requires separate PD execution authorization.",
+      "status": "FAIL",
+      "title": "T78 execution stopped after 30 turnovers",
+      "detail": "The authorized run stopped on the retained memory-pressure guard after 601 accepted frames and four sealed checkpoints. The incomplete native roster withholds both scientific tiers.",
       "sources": [
-        "physics-sil/tide-t78/RELEASE.md",
-        "physics-sil/tide-t78/PROTOCOL.md",
-        "physics-sil/tide-t78/release-preparation.json",
-        "physics-sil/tide-t78/allocation-review.json"
+        "physics-sil/tide-t78/OUTCOME.md",
+        "physics-sil/tide-t78/pd-release.json",
+        "physics-sil/tide-t78/outcome/memory-stop.json"
       ]
     },
     {
@@ -1062,7 +1070,7 @@
         "FAIL"
       ]
     ],
-    "T78": [
+    "T78-RELEASE": [
       [
         "Eligibility and holdout isolation",
         "PASS"
@@ -1079,14 +1087,32 @@
         "Scheduler GPU attribution",
         "BLOCKED"
       ]
+    ],
+    "T78": [
+      [
+        "Terminal spin-up checkpoint and Box read-back",
+        "PASS"
+      ],
+      [
+        "Cgroup memory pressure",
+        "FAIL"
+      ],
+      [
+        "Complete numerical history",
+        "NOT EVALUATED"
+      ],
+      [
+        "Independent scientific replication",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
-  "current_task_date": "2026-12-14",
+  "current_task_date": "2026-12-15",
   "latest_result_label": "Exploratory spectral relaxation test",
-  "next_decision_label": "T78 execution release",
-  "next_decision_detail": "Obtain scheduler-side GPU UUID and exclusivity evidence for an allocation with at least 15 hours remaining. T78 then requires its own PD execution authorization.",
-  "runtime_label": "14 December 2026 · 23:09 UTC",
+  "next_decision_label": "T78 scientific disposition",
+  "next_decision_detail": "Review the preserved memory-pressure failure and execution prefix. The incomplete DNS history leaves independent replication inconclusive.",
+  "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"
 }

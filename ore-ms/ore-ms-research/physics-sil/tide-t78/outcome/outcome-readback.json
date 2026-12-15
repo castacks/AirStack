@@ -1,0 +1,12 @@
+{
+  "Box_path": "ore_ms:ore-ms/ore-ms-research/T78-IndependentA1/outcome",
+  "sha256": {
+    "execution-summary.json": "bb4a98529d392e48a436ee47e26ba116c7a53ef28650eef98f2aeb61263da970",
+    "execution.log": "24d933fa84bd835288e7e4e740bee5a975f0d11158a9f669a1a4360a7010b68b",
+    "launch-receipt.json": "095f2cbe693b5a882173a8e3b39ef051d50dac248afe5038e3530cafaf67f262",
+    "memory-stop.json": "215ed0f55a785e122bc34e1f1d366080ad99b8f38fc3c71d15f8bebc8d1679cc",
+    "native-journal-audit.json": "3c46bc8682586f7d9f78d510cd6ceadac945dfde945b2db9ffa6d91f99cb442c",
+    "prefix-audit.json": "9c64eec504bbcff002c866f130067bbbb122006c42cd4836e2d1e347b651c30c",
+    "verified-archive.json": "cd671f08b789e2945a9c30947b4bb8defbd31fd352908e71bc7a969f2b480c0b"
+  }
+}

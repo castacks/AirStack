@@ -1,0 +1,351 @@
+{
+  "sample_interval_seconds": 30,
+  "hard_stop_guard": "cgroup pressure or memory event",
+  "max_sampled_psi": {
+    "utc": "2026-12-15T05:03:29.528162+00:00",
+    "memory_current_bytes": 51522953216,
+    "memory_max_bytes": 51539607552,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 8329,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "full_pressure_avg10_percent": 72.58,
+    "within_five_min_of_hard_stop": true
+  },
+  "max_sampled_charge": {
+    "utc": "2026-12-15T05:02:59.206525+00:00",
+    "memory_current_bytes": 51524005888,
+    "memory_max_bytes": 51539607552,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 7862,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "full_pressure_avg10_percent": 64.18,
+    "within_five_min_of_hard_stop": true
+  },
+  "near_stop_samples": [
+    {
+      "utc": "2026-12-15T04:58:57.446400+00:00",
+      "memory_current_bytes": 51447799808,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 6630,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T04:59:27.673242+00:00",
+      "memory_current_bytes": 51449667584,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 6636,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T04:59:57.909725+00:00",
+      "memory_current_bytes": 51454439424,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 6648,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:00:28.125542+00:00",
+      "memory_current_bytes": 51454320640,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 6656,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:00:58.343328+00:00",
+      "memory_current_bytes": 51454369792,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 6668,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:01:28.553242+00:00",
+      "memory_current_bytes": 49018241024,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 6718,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 7.59,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:01:58.771003+00:00",
+      "memory_current_bytes": 50672447488,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 6718,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 70.72,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:02:28.981528+00:00",
+      "memory_current_bytes": 51072532480,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 7155,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 6.8,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:02:59.206525+00:00",
+      "memory_current_bytes": 51524005888,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 7862,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 64.18,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:03:29.528162+00:00",
+      "memory_current_bytes": 51522953216,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8329,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 72.58,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:03:59.763361+00:00",
+      "memory_current_bytes": 51319009280,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 8.13,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:04:29.975663+00:00",
+      "memory_current_bytes": 49914216448,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.4,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:05:00.180950+00:00",
+      "memory_current_bytes": 49414774784,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.01,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:05:30.406974+00:00",
+      "memory_current_bytes": 48302198784,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:06:00.628203+00:00",
+      "memory_current_bytes": 49422995456,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:06:30.838959+00:00",
+      "memory_current_bytes": 47045763072,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:07:01.050233+00:00",
+      "memory_current_bytes": 45754900480,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:07:31.267407+00:00",
+      "memory_current_bytes": 47407661056,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:08:01.503781+00:00",
+      "memory_current_bytes": 44981764096,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    },
+    {
+      "utc": "2026-12-15T05:08:31.723205+00:00",
+      "memory_current_bytes": 43731431424,
+      "memory_max_bytes": 51539607552,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 8489,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "full_pressure_avg10_percent": 0.0,
+      "within_five_min_of_hard_stop": true
+    }
+  ],
+  "initial_sample": {
+    "utc": "2026-12-14T23:22:00.649372+00:00",
+    "memory_current_bytes": 13866811392,
+    "memory_max_bytes": 51539607552,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 6093,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "full_pressure_avg10_percent": 0.0,
+    "within_five_min_of_hard_stop": false
+  }
+}

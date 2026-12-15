@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoint29050.pt",
+  "sha256": "c4e60244e4bc06a1f4030b7e1fc4fc98da838cb8feec21706d7d2682a11e9ef4",
+  "step": 29050,
+  "t": 60.00119689626139,
+  "cursor": {
+    "seen": 1,
+    "accepted": 1,
+    "rejected": 0
+  },
+  "stage": "J0",
+  "rejection": null,
+  "witness": "witness029050.json"
+}
