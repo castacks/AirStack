@@ -308,11 +308,13 @@ flowchart LR
 - The **learner** (`scripts/run_goal_retarget_learner.sh`) runs on the host in the
   drone_soccer `gpu` conda env (torch, JAX, CasADi; no rclpy). Every 5 s it reads new
   ticks. pi_E is the frozen goal-aligned expert; pi_F is pi_E (or the commander's
-  starting policy) plus LoRA adapters. One **batch** is the first 20 s
-  (`--batch-window-s`) of flight of the newest pi_F; once that and one more 1 s plan
-  horizon are flown, for every tick of the batch it:
+  starting policy) plus LoRA adapters. One **batch** is flight of
+  the newest pi_F, judged 20 s (`--batch-window-s`) at a time; it closes once at least
+  50 of its ticks (`--min-fit-ticks`) can be fit, and until then pi_F keeps flying and
+  the next 20 s join it. Once a stretch and one more 1 s plan horizon are flown, for
+  every tick of the stretch it:
   1. measures the ball's speed, acceleration and jerk limits (and the same for turning)
-     over the batch, and plans the ball's time-optimal path from its real state to the
+     over the stretch, and plans the ball's time-optimal path from its real state to the
      goal, cut where the plan and the real ball start moving apart;
   2. rejects the tick if the plan did not converge or is too short, if the plan or the
      real ball comes within 0.1 m of the barrier, or if the goal switches or is reached;
@@ -330,8 +332,7 @@ flowchart LR
   the diagnostics to `updates.jsonl`, and rewrites `manifest.json`. **The next batch
   starts at the first tick the commander records as flown by the new iterate**, so
   every batch holds only one iterate's flight. A segment break drops the unfinished
-  batch and starts it again at the next segment. A batch with no accepted tick gives no
-  update; the next batch of the same iterate starts then.
+  batch and starts it again at the next segment.
 - It refuses a commander whose policy frame differs from the expert's, whose
   `policy_dt`, goal cap, policy type or action box differ from training, or whose
   starting policy file on the host does not match the commander's (SHA-256).
@@ -382,7 +383,7 @@ of the 2026-11-19 run 1 ticks (not a flight of these iterates):
 
 ```text
 14:13:35 UPDATE 2 published | fit 116/163 ticks | loss 0.065 -> 0.008 | action change 0.23 m | goal step 0.18 m, shift 0.31 -> 0.36 m
-14:13:37   127 s flown | iterate 2: 15/21 s of its batch flown | 2 updates | 74% of judged ticks accepted
+14:13:37   127 s flown | iterate 2: 15/21 s of its batch flown, 0/50 ticks to fit so far | 2 updates | 74% of judged ticks accepted
 ```
 
 Healthy updates: most ticks accepted and fit, loss falling, and the shift staying

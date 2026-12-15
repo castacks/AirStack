@@ -6,8 +6,9 @@ The policy commander (``goal_retarget_enabled: true``) appends every flown polic
 host in drone_soccer's ``gpu`` conda environment, feeds those ticks to
 ``drone_soccer.goal_retarget.plan_learner.PlanUpdateLearner`` every ``--observe-period-s``:
 
-- A batch is the first ``batch_window_s`` (20 s) of flight of the newest iterate pi_F. Once
-  it and one more plan horizon (1 s) are flown, every tick of it gets the ball's
+- A batch is flight of the newest iterate pi_F, judged ``batch_window_s`` (20 s) at a time;
+  it closes once at least ``min_fit_ticks`` of its ticks can be fit. Once a 20 s stretch
+  and one more plan horizon (1 s) are flown, every tick of it gets the ball's
   time-optimal plan to its goal, the goal step from the plan's gap to the real ball
   (``--goal-step-rule``, by default the planned minus the real ball position at the plan's
   end), the shift pi_F already applies (by inverting the frozen expert pi_E), and the label
@@ -92,7 +93,7 @@ def parse_args() -> argparse.Namespace:
                              "from the commander's model_path, which may be a later iterate (resume)")
     barrier = parser.add_mutually_exclusive_group(required=True)
     barrier.add_argument('--barrier-dataset',
-                         help='key of BallResidualConfig.barrier_corners_xy for the current barrier')
+                         help='key of drone_soccer.arena.BARRIER_CORNERS_XY for the current barrier')
     barrier.add_argument('--barrier-corners', type=float, nargs='+', metavar='XY',
                          help='counter-clockwise ball-centre barrier polygon x1 y1 x2 y2 ... (ENU m)')
     parser.add_argument('--goal-step-rule', choices=GOAL_STEP_RULES, default=PLAN_UPDATE.goal_step_rule,
@@ -102,7 +103,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--goal-step-gain', type=float, default=PLAN_UPDATE.goal_step_gain,
                         help='dg_curr = gain * displacement, or -gain * dL/dg (bptt)')
     parser.add_argument('--batch-window-s', type=float, default=PLAN_UPDATE.forward.batch_window_s,
-                        help='flight of one iterate per batch (s)')
+                        help='flight of one iterate judged at a time (s); a batch is one or more of these')
+    parser.add_argument('--min-fit-ticks', type=int, default=PLAN_UPDATE.min_fit_ticks,
+                        help='keep a batch open until this many of its ticks can be fit')
     parser.add_argument('--plan-workers', type=int, default=PLAN_UPDATE.plan_workers,
                         help='processes that solve the ball plans')
     parser.add_argument('--observe-period-s', type=float, default=5.0,
@@ -339,14 +342,14 @@ def build_learner(args: argparse.Namespace, session: dict):
     """
     from stable_baselines3 import PPO
 
-    from drone_soccer.ball_residual_config import BALL_RESIDUAL
+    from drone_soccer.arena import BARRIER_CORNERS_XY
     from drone_soccer.goal_retarget.framed_policy import policy_frame_of
     from drone_soccer.goal_retarget.lora import actor_from_sb3
     from drone_soccer.goal_retarget.plan_learner import PlanUpdateLearner
 
     config = dataclasses.replace(
         PLAN_UPDATE, goal_step_rule=args.goal_step_rule, goal_step_gain=args.goal_step_gain,
-        plan_workers=args.plan_workers,
+        plan_workers=args.plan_workers, min_fit_ticks=args.min_fit_ticks,
         forward=dataclasses.replace(PLAN_UPDATE.forward, batch_window_s=args.batch_window_s),
     )
     expert_path = args.expert or args.drone_soccer / DEFAULT_EXPERT
@@ -355,7 +358,7 @@ def build_learner(args: argparse.Namespace, session: dict):
     check_session(session, config.forward, start_path, policy_frame_of(actor_from_sb3(expert)))
     resuming = file_sha256(start_path) != file_sha256(expert_path)
     if args.barrier_dataset is not None:
-        barrier = np.asarray(BALL_RESIDUAL.barrier_corners_xy[args.barrier_dataset], dtype=float)
+        barrier = np.asarray(BARRIER_CORNERS_XY[args.barrier_dataset], dtype=float)
     else:
         if len(args.barrier_corners) < 6 or len(args.barrier_corners) % 2:
             raise SystemExit('--barrier-corners needs at least three x y pairs')
@@ -380,8 +383,10 @@ def status_line(flight: IterateFlight, learner, policy_dt: float, updates: int) 
         progress = f'waiting for the commander to fly iterate {flight.iterate}'
     else:
         batch_s = len(flight.view_rows()) * policy_dt
-        needed_s = (learner.window_ticks + learner.horizon_steps) * policy_dt
-        progress = f'iterate {flight.iterate}: {batch_s:.0f}/{needed_s:.0f} s of its batch flown'
+        # The next stretch is judged once it and one plan horizon are flown.
+        needed_s = (learner.next_tick + learner.window_ticks + learner.horizon_steps) * policy_dt
+        progress = (f'iterate {flight.iterate}: {batch_s:.0f}/{needed_s:.0f} s of its batch flown, '
+                    f'{learner.fittable_ticks}/{learner.plan_config.min_fit_ticks} ticks to fit so far')
     return f'  {flown_s:.0f} s flown | {progress} | {updates} updates | {accepted}'
 
 
@@ -414,7 +419,7 @@ def main() -> None:
     start_note = f' | pi_F resumes from {start_path.parent.name}/{start_path.name}' if resuming else ''
     console.info(f'Learner attached to {run_dir.name} | expert {expert_path.name} ({learner.policy_frame} frame)'
                  f'{start_note} | goal step {config.goal_step_rule} x{config.goal_step_gain:g} | {barrier_name} | '
-                 f'{config.forward.batch_window_s:.0f} s of flight per update | '
+                 f'at least {config.forward.batch_window_s:.0f} s of flight and {config.min_fit_ticks} fitted ticks per update | '
                  f'details in {run_dir / LEARNER_LOG_FILE}')
 
     reader = TickLogReader(run_dir / TICKS_FILE)
