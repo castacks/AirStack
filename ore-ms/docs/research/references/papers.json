@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-15",
   "scope": "Living working references. Citation presence is not evidence of reading or reproduction. Unresolved historical links remain in citation-index.json; promote to reviewed entries only after checking metadata and relevance.",
   "papers": [
     {
@@ -3444,10 +3444,15 @@
         {
           "date": "2026-12-02",
           "source_note": "ore-ms-research/physics-sil/stochastic/README.md",
-          "inspection": "Targeted author-text review of the linear-SDE Ornstein–Uhlenbeck solution, Gaussian moments, discretization and stationary covariance. The transported spatial kernel is the frozen local M05–M06 construction. No author code or physical experiment was reproduced."
+          "inspection": "Targeted author-text review of the linear-SDE Ornstein\u2013Uhlenbeck solution, Gaussian moments, discretization and stationary covariance. The transported spatial kernel is the frozen local M05\u2013M06 construction. No author code or physical experiment was reproduced."
+        },
+        {
+          "date": "2026-12-15",
+          "source_note": "ore-ms-research/physics-sil/tide-t79/MATHEMATICAL_DERIVATION.md",
+          "inspection": "Read Chapter 6 on exact linear-SDE moment propagation, transition densities and covariance. T79 derives its own complex normalization and verifies against independent real calculations. Author software was not executed."
         }
       ],
-      "updated": "2026-12-02"
+      "updated": "2026-12-15"
     },
     {
       "id": "gneiting2007proper",
@@ -3860,6 +3865,34 @@
         "ore-ms-research/physics-sil/atmospheric-flow-evidence/README.md"
       ],
       "updated": "2026-12-04"
+    },
+    {
+      "id": "kolmogorov1941local",
+      "title": "The local structure of turbulence in incompressible viscous fluid for very large Reynolds numbers",
+      "venue_or_version": "Proceedings of the Royal Society A 434 (1991), English reprint of 1941",
+      "url": "https://doi.org/10.1098/rspa.1991.0075",
+      "reading_history": [
+        {
+          "date": "2026-12-15",
+          "source_note": "ore-ms-research/physics-sil/tide-t79/MODEL_COMPARISON.md",
+          "inspection": "Read sections 4\u20135 and equations 16\u201323 of the English reprint. The velocity-increment scaling motivates dimensional turnover rates in T79. It does not derive passive-scalar exponential relaxation."
+        }
+      ],
+      "updated": "2026-12-15"
+    },
+    {
+      "id": "wilczek2012randomsweeping",
+      "title": "Wave-number\u2013frequency spectrum for turbulence from a random sweeping hypothesis with mean flow",
+      "venue_or_version": "Physical Review E 86, 066308 (2012)",
+      "url": "https://doi.org/10.1103/PhysRevE.86.066308",
+      "reading_history": [
+        {
+          "date": "2026-12-15",
+          "source_note": "ore-ms-research/physics-sil/tide-t79/MODEL_COMPARISON.md",
+          "inspection": "Read the author's PDF equations 1\u20136 and the assumptions of a spatially and temporally frozen Gaussian sweep independent of the small scales. T79 uses the characteristic-function mechanism for a passive-scalar covariance comparator. No author software or empirical validation was used."
+        }
+      ],
+      "updated": "2026-12-15"
     }
   ]
 }

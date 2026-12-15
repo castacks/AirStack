@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T78A",
+  "through": "T79",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "eeb4ccb1531b05c123e2dc59f437370bcf47dab0",
+  "source_revision": "54e1ae599f45e0be45db40a3bfda403c0faf9007",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -313,8 +313,17 @@
       "INCONCLUSIVE",
       "T78 memory contention confirmed with unresolved root cause",
       "The first sampled PSI breach coincided with checkpoint publication. Charge growth tracked published payload bytes. Stop-window composition and attribution are unavailable. The sealed checkpoint passed offline integrity and metadata checks.",
-      null,
+      "54e1ae599",
       "physics-sil/tide-t78a/README.md"
+    ],
+    [
+      "T79",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Spectral relaxation and path forecast mathematics verified",
+      "Thirteen CPU fixtures verify exact propagation, latent ray covariance, frozen M05 recovery and joint conditioning. Several physical candidate laws remain empirically indistinguishable.",
+      null,
+      "physics-sil/tide-t79/README.md"
     ]
   ],
   "findings": [
@@ -754,12 +763,26 @@
         "M11"
       ],
       "status": "INCONCLUSIVE",
-      "title": "T78A engineering review before T79",
-      "detail": "Root cause unresolved. Close execution for the current phase and retain the verified sealed prefix as a conditional recovery option for separate PD disposition. T78 science remains inconclusive.",
+      "title": "T78A engineering verdict accepted",
+      "detail": "Root cause remains unresolved. The DNS execution campaign is closed for the current phase. The verified checkpoint is retained as a conditional option. T78 remains scientifically inconclusive.",
       "sources": [
         "physics-sil/tide-t78a/README.md",
         "physics-sil/tide-t78a/evidence.json",
         "physics-sil/tide-t78/OUTCOME.md"
+      ]
+    },
+    {
+      "id": "T79-spectral",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "T79 candidate mathematics with empirical mechanism unresolved",
+      "detail": "R1 adds one effective mixing coefficient to R0. Its stationary spectrum and signed ray forecasts are analytically tractable. Existing evidence leaves mixing, diffusion and random sweeping unresolved for independent transfer.",
+      "sources": [
+        "physics-sil/tide-t79/README.md",
+        "physics-sil/tide-t79/MODEL_COMPARISON.md",
+        "physics-sil/tide-t79/IDENTIFIABILITY_AND_LIMITATIONS.md"
       ]
     }
   ],
@@ -1146,13 +1169,31 @@
         "Actual GPU restart equivalence",
         "NOT EVALUATED"
       ]
+    ],
+    "T79": [
+      [
+        "Exact stochastic propagation and frozen M05 recovery",
+        "PASS"
+      ],
+      [
+        "Signed ray covariance and joint Gaussian forecasts",
+        "PASS"
+      ],
+      [
+        "Empirical discrimination of relaxation mechanisms",
+        "INCONCLUSIVE"
+      ],
+      [
+        "Physical validation",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-15",
   "latest_result_label": "Exploratory spectral relaxation test",
-  "next_decision_label": "T78A engineering verdict",
-  "next_decision_detail": "Review the unresolved memory-pressure mechanism and conditional checkpoint recovery option before any T79 decision.",
+  "next_decision_label": "T79 model development recommendation",
+  "next_decision_detail": "R1 is the smallest additional relaxation law for development. Empirical mechanism discrimination and physical forecast validation remain open.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T74",
   "runtime_name": "airstack-dev-372"

@@ -1,3 +1,5 @@
+T79 reviewed Kolmogorov's velocity-increment similarity, Wilczek and Narita's Gaussian sweeping derivation, and Särkkä and Solin's exact linear-SDE statistics. These sources motivate or verify mathematical components. The local fixtures do not reproduce author software or validate a scalar closure. [T79 comparison](../../../ore-ms-research/physics-sil/tide-t79/MODEL_COMPARISON.md) · [Kolmogorov](https://doi.org/10.1098/rspa.1991.0075) · [Wilczek and Narita](https://doi.org/10.1103/PhysRevE.86.066308) · [Särkkä and Solin](https://doi.org/10.1017/9781108186735)
+
 T60 rechecked the known PALM manifest and Appendix C against retained native metadata. The five D6 sections establish one source-case history. [T60 replication gate](../../../ore-ms-research/physics-sil/d6-replication-gate/README.md)
 
 T67 verified the retained TIDE solver release on CPU and documented its original numerical methods and checkpoint limits. [T67 solver verification](../../../ore-ms-research/physics-sil/tide-solver-reproduction/README.md)
