@@ -1,0 +1,383 @@
+{
+  "task": "T85",
+  "baseline": "37c1aaccbd47c12e59155efd22bc38813532cb3b",
+  "primary_disposition": "C",
+  "gap_category": "E",
+  "first_blocker": "qualified physical RGB/LWIR detector and path-reference transfer",
+  "next_task_requires_program_director_authorization": true,
+  "next_task": "Qualify one fixed-path transfer and receipt from existing records or document blocking fields",
+  "measurements_or_experiments_executed": false,
+  "capability_trace": [
+    {
+      "capability": "M04 first-hit geometry",
+      "classification": "implemented_and_verified",
+      "scope": "opaque planar pinhole fixtures",
+      "limitation": "No subpixel or general calibrated geometry",
+      "sources": [
+        {
+          "path": "m04/geometry.py",
+          "sha256": "3f6409437d1e51ece1aa7882a3c704b6a64a47ac5d3d37a333b1b1673e33e9fc",
+          "symbols": [
+            "def hits",
+            "def intersect",
+            "def ray"
+          ]
+        },
+        {
+          "path": "m04/VERIFICATION_REPORT.md",
+          "sha256": "d4a0d556c0a5d5b45b22284e4195fd28bfc4ace7330163d4f6c4dbd6806aad4d",
+          "symbols": [
+            "5,610"
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "M05 OU and M06 coupled path",
+      "classification": "implemented_and_verified",
+      "scope": "longitudinal midpoint field and first-hit spectral codes",
+      "limitation": "Synthetic coincident paths and clocks",
+      "sources": [
+        {
+          "path": "m05/environment.py",
+          "sha256": "39001da88684ed4e77de6e04dee561c3ae4fa7f19969932008408394193cb10f",
+          "symbols": [
+            "def transition",
+            "def physical_sample"
+          ]
+        },
+        {
+          "path": "m06/experiment.py",
+          "sha256": "d5611267b5f6ed76507c1482d4069de15862b6c229a1244f79456983e0cc6e68",
+          "symbols": [
+            "def capture",
+            "hits("
+          ]
+        },
+        {
+          "path": "m06/VERIFICATION_REPORT.md",
+          "sha256": "416f5008ff424695109f06febcd7b670aa5cf1526427ef1d702b0cb4eb4afd59",
+          "symbols": [
+            "foreground replacement"
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "Reduced radiance, detector and noise assumptions",
+      "classification": "assumed_or_heuristically_approximated",
+      "scope": "frozen Lambertian and absorption/emission controls",
+      "limitation": "No calibrated plumes, camera response or physical shared covariance",
+      "sources": [
+        {
+          "path": "m06/adapters.py",
+          "sha256": "7575daaf0b704c1cea7b612b656884ccb26481800e40708a2e18043806745916",
+          "symbols": [
+            "def radiance",
+            "def detect"
+          ]
+        },
+        {
+          "path": "m06/SCIENTIFIC_MODEL.md",
+          "sha256": "29946f68e84ddef0bdfe0d878bfc5491245649d24ce26d9af4039fef0039671e",
+          "symbols": []
+        }
+      ]
+    },
+    {
+      "capability": "M07 issue conditioning and M08 fixed-ray forecast",
+      "classification": "implemented_and_verified",
+      "scope": "bounded synthetic burden with fixed-target optics",
+      "limitation": "Rank/nuisance limitations and no native path/candidate joins",
+      "sources": [
+        {
+          "path": "m07/estimate.py",
+          "sha256": "05c61c48a89a8c12b4b8120b5a72010a22438d613cdf04346523306305f045ba",
+          "symbols": [
+            "def observation",
+            "def estimate"
+          ]
+        },
+        {
+          "path": "m08/dynamics.py",
+          "sha256": "749c6c6e9792bfeffff0cae9d31e70effe5d7d5c7ac65bfc6e4e8fc44ac04bff",
+          "symbols": [
+            "def targets",
+            "def burden"
+          ]
+        },
+        {
+          "path": "m08/predict.py",
+          "sha256": "a5c4c7f0552aabe57b0f4153c532cd6b16f8d3fa6ab73551acfc8a06751d02b9",
+          "symbols": [
+            "def forecast"
+          ]
+        },
+        {
+          "path": "m08/DATA_CONTRACT.md",
+          "sha256": "5236a23366de6b14f6aab607ca5b5f8c50a845a4bb0d1d221ff0a9b4d1bca2c5",
+          "symbols": []
+        }
+      ]
+    },
+    {
+      "capability": "M09 environmental surrogate",
+      "classification": "implemented_but_incompletely_verified",
+      "scope": "synthetic per-horizon uncertainties and novelty",
+      "limitation": "Shifted robustness open; no runtime relay to M10",
+      "sources": [
+        {
+          "path": "m09/infer.py",
+          "sha256": "e6e38837ecf2e5cc4a763c87338868d20d7f6abab8c780998239f20ffc5bc885",
+          "symbols": [
+            "def issue"
+          ]
+        },
+        {
+          "path": "m09/VERIFICATION_REPORT.md",
+          "sha256": "d20311d25c0c49acee25bcfce6db806363c8cbf3174c67b3526ba12921247e9f",
+          "symbols": [
+            "AUROC 0.5"
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "M10 current-evidence decision",
+      "classification": "implemented_and_verified",
+      "scope": "PF1 target-center correctness and abstention",
+      "limitation": "Synthetic calibration and heuristic paired dependence",
+      "sources": [
+        {
+          "path": "m10/preflight/baseline.py",
+          "sha256": "21adc27e4c5037a90b477486adca44ee09bb69a9a5d7432fe9bc949b9b9d1e4a",
+          "symbols": [
+            "def predict_frame"
+          ]
+        },
+        {
+          "path": "m10/experiment/model.py",
+          "sha256": "2c37a7c07e4b1057d88fb33f7b2e45a8b3754b866daf60c4a507f6b304b5d88f",
+          "symbols": [
+            "def joint_success",
+            "def propose",
+            "def qualified"
+          ]
+        },
+        {
+          "path": "m10/experiment/RESULTS.md",
+          "sha256": "dc7f63e13d48718bffa91fcad6e6e2ebe0d1cfbf7ea3ab36a5aa92af65f7f364",
+          "symbols": [
+            "+5.49",
+            "512/512"
+          ]
+        }
+      ]
+    },
+    {
+      "capability": "T53–T54 causal boundary and veto",
+      "classification": "implemented_and_verified",
+      "scope": "optional authored test and frozen M08 synthetic replay",
+      "limitation": "No modality weight, fusion center or calibrated task probability update",
+      "sources": [
+        {
+          "path": "physics-sil/fusion-propagation/T53_INTEGRATION_READINESS.md",
+          "sha256": "9fe655973cdde5820ed79adc530905aa05c3d4173bc70b7bee0209c47922f13d",
+          "symbols": [
+            "0/6,912"
+          ]
+        },
+        {
+          "path": "physics-sil/predictive-interface/contract.py",
+          "sha256": "6561301b4227608ea3f40707670f3c0df8d2923988d6fd2ac6d909cda0149646",
+          "symbols": [
+            "def evaluate"
+          ]
+        },
+        {
+          "path": "m10/forecast-consumer/consume.py",
+          "sha256": "bde06a7902c3934abfaa2fd188d032f4a547995051bcd0c8a21c1bbac14218e5",
+          "symbols": [
+            "withhold"
+          ]
+        },
+        {
+          "path": "m10/forecast-consumer/evidence/controls.json",
+          "sha256": "4377018ac340091077deccb84b48e16093bac0de3305e5552cfb859b7140f9c7",
+          "symbols": []
+        }
+      ]
+    },
+    {
+      "capability": "T55–T58 qualified observation and sensor transfer",
+      "classification": "blocked_by_empirical_calibration_or_validation",
+      "scope": "partial existing archives and verified USD/RGB/depth/ID geometry",
+      "limitation": "No qualified LWIR or actual physical candidate path and timing join",
+      "sources": [
+        {
+          "path": "physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md",
+          "sha256": "ffbce8c2df338aeba209d8677ce438313795f95cb8f8dfa6e1b235c55fb58780",
+          "symbols": []
+        },
+        {
+          "path": "physics-sil/fusion-propagation/T56_SMOKEROOM_EPISODE_RECOVERY.md",
+          "sha256": "ec128b86728c9c524fcd3dd637603477e07494c14e5d41b9da1933627e104f7e",
+          "symbols": []
+        },
+        {
+          "path": "physics-sil/fusion-propagation/t57-design/README.md",
+          "sha256": "33b2d5419029da08c800e5e9787e8f2c5d4da52a21b55f3aaeef8c6dca5444a3",
+          "symbols": []
+        },
+        {
+          "path": "physics-sil/target-scene-validation/README.md",
+          "sha256": "6ddf5351a52af3da32ea6944efa01a1d9baf5b8e55eee7bc3f82e5797f98fafa",
+          "symbols": [
+            "LWIR UNQUALIFIED"
+          ]
+        },
+        {
+          "path": "physics-sil/target-scene-validation/evidence/verification.json",
+          "sha256": "b96194cd4c33cda2d173942d05436ae2a056fdcd9da7ff930c1ee5c53408720a",
+          "symbols": []
+        }
+      ]
+    },
+    {
+      "capability": "General physical subpixel surface transport and forecast-updated fusion",
+      "classification": "missing",
+      "scope": "outside the frozen coupled operator and current A01 runtime",
+      "limitation": "Requires separately scoped evidence and authorization",
+      "sources": [
+        {
+          "path": "m06/SCIENTIFIC_MODEL.md",
+          "sha256": "29946f68e84ddef0bdfe0d878bfc5491245649d24ce26d9af4039fef0039671e",
+          "symbols": []
+        },
+        {
+          "path": "m10/experiment/INFERENCE_CONTRACT.md",
+          "sha256": "1196b6784ff72afa96f04cdc16584168c7ee00590441a768aec017b549d945cc",
+          "symbols": []
+        }
+      ]
+    },
+    {
+      "capability": "Forecast-conditioned task risk",
+      "classification": "mathematically_specified_but_unimplemented",
+      "scope": "T85 minimum relationship for retain/abstain",
+      "limitation": "Requires independent trustworthy physical transfer and held-out correctness",
+      "sources": [
+        {
+          "path": "m10/readiness/RELIABILITY_DEFINITIONS.md",
+          "sha256": "e2e9a69f737cdaef7752037954dc27b121b6186f1ac40149a9ecb72e8ffebcc8",
+          "symbols": []
+        },
+        {
+          "path": "M12_BENCH_READINESS_R1.md",
+          "sha256": "37f639b6c53ddd3582e0e1735626fc054c50cbfe5000098cd3262eb298370efa",
+          "symbols": []
+        }
+      ]
+    },
+    {
+      "capability": "T79–T84 spectral forecasting",
+      "classification": "implemented_and_verified",
+      "scope": "mathematical and synthetic spectral, nonlinear and parameter-mixture capabilities",
+      "limitation": "No new physical calibration or reopened stochastic implementation",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t84/disposition.json",
+          "sha256": "aa357dceea0ae82183537f509ae6f18d1b959a09e243008fa0fb5e9e9bb09234",
+          "symbols": []
+        }
+      ]
+    }
+  ],
+  "evidence_routes": [
+    "S calibrated simulation",
+    "R independent observations",
+    "B minimal M12 bench"
+  ],
+  "literature": [
+    {
+      "id": "mees2016adaptivefusion",
+      "bibtex_key": "mees2016adaptivefusion",
+      "identity_url": "https://doi.org/10.1109/IROS.2016.7759048",
+      "inspected_text_url": "https://arxiv.org/pdf/1707.05733",
+      "inspected_sections": "§III equations (2)–(3), learned expert gate and cross-entropy.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    },
+    {
+      "id": "julier2001covarianceintersection",
+      "bibtex_key": "julier2001covarianceintersection",
+      "identity_url": "https://doi.org/10.1201/9781420038545.ch12",
+      "inspected_text_url": "https://dsp-book.narod.ru/HMDF/2379ch12.pdf#page=5",
+      "inspected_sections": "§12.3.2 information-form equations and unknown-correlation assumptions.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    },
+    {
+      "id": "chow1970reject",
+      "bibtex_key": "chow1970reject",
+      "identity_url": "https://doi.org/10.1109/TIT.1970.1054406",
+      "inspected_text_url": "https://www.researchgate.net/profile/Fabrice-Clerot/post/Do-you-know-a-Bayes-classifier-which-creates-unrecognized-regions/attachment/59d61e9ec49f478072e97562/AS%3A271742742794240%401441799926252/download/Chow%2B-%2BOn%2Boptimum%2Brecognition%2Band%2Breject%2Btradeoff.pdf",
+      "inspected_sections": "Optimum reject rule and the error–reject relationship in the article scan.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    },
+    {
+      "id": "el-yaniv2010selective",
+      "bibtex_key": "elYaniv2010selective",
+      "identity_url": "https://jmlr.org/papers/v11/el-yaniv10a.html",
+      "inspected_text_url": "https://jmlr.csail.mit.edu/papers/volume11/el-yaniv10a/el-yaniv10a.pdf",
+      "inspected_sections": "Selective risk, coverage and rejection cost sections.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    },
+    {
+      "id": "guo2017calibration",
+      "bibtex_key": "guo2017calibration",
+      "identity_url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "inspected_text_url": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+      "inspected_sections": "Confidence calibration definitions, §4 and reliability diagrams.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    },
+    {
+      "id": "hwang-kaist-multispectral",
+      "bibtex_key": "hwang2015multispectral",
+      "identity_url": "https://doi.org/10.1109/CVPR.2015.7298706",
+      "inspected_text_url": "https://openaccess.thecvf.com/content_cvpr_2015/papers/Hwang_Multispectral_Pedestrian_Detection_2015_CVPR_paper.pdf",
+      "inspected_sections": "Sensor acquisition and alignment, multispectral aggregated channel features.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    },
+    {
+      "id": "bijelic-seeing-through-fog",
+      "bibtex_key": "bijelic2020seeingthroughfog",
+      "identity_url": "https://openaccess.thecvf.com/content_CVPR_2020/html/Bijelic_Seeing_Through_Fog_Without_Seeing_Fog_Deep_Multimodal_Sensor_Fusion_CVPR_2020_paper.html",
+      "inspected_text_url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Bijelic_Seeing_Through_Fog_Without_Seeing_Fog_Deep_Multimodal_Sensor_Fusion_CVPR_2020_paper.pdf",
+      "inspected_sections": "§4.2 and Eq. (1), measurement entropy for asymmetrically degraded inputs.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    },
+    {
+      "id": "jimenez-munoz2003singlechannel",
+      "bibtex_key": "jimenezMunoz2003singlechannel",
+      "identity_url": "https://doi.org/10.1029/2003JD003480",
+      "inspected_text_url": "https://www.uv.es/sobrino/sobrino_files/papers/Jimenez-Munoz_Gsingle-channel_JGR2003.pdf",
+      "inspected_sections": "Equation (1) and the Planck relation. No retrieval coefficient tables used.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    },
+    {
+      "id": "sarkka2019sde",
+      "bibtex_key": "sarkka2019sde",
+      "identity_url": "https://doi.org/10.1017/9781108186735",
+      "inspected_text_url": "https://users.aalto.fi/~ssarkka/pub/sde_book.pdf#page=85",
+      "inspected_sections": "§§6.1–6.2, linear SDE means, covariance and transition formulas.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    },
+    {
+      "id": "wilczek2012randomsweeping",
+      "bibtex_key": "wilczek2012randomsweeping",
+      "identity_url": "https://doi.org/10.1103/PhysRevE.86.066308",
+      "inspected_text_url": "https://www.uni-muenster.de/Physik.TP/archive/fileadmin/arbeitsgruppen/friedrich/mwilczek/wilczek_narita_2012_pre.pdf",
+      "inspected_sections": "Equations (1)–(6) and the Gaussian sweeping assumptions.",
+      "access_scope": "directly_inspected_sections_no_reproduction"
+    }
+  ]
+}

@@ -84,6 +84,17 @@ assessment, physical RGB–thermal calibration and downstream performance
 remain open. T78 remains scientifically inconclusive, and recovery of the
 preserved checkpoint remains optional and unverified. [T84 synthesis](physics-sil/tide-t84/README.md)
 
+## T85 RGB–thermal forecast-to-task design audit
+
+Physical sensor and reference transfer is the primary blocker. A01 remains
+a current-evidence policy. T54 demonstrates one optional authored forecast
+veto and exact fallback at the synthetic contract boundary. Calibrated
+forecast-conditioned correctness and the physical issue-to-candidate
+receipt remain open. The proposed Program Director review covers one
+surveyed fixed-path transfer using existing records. T84 mathematical
+phase closure and all M11 qualification gates retain their scope.
+[T85 design basis](physics-sil/tide-t85/GO_NO_GO_DESIGN_BASIS.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

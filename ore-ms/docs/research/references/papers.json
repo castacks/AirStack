@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "scope": "Living working references. Citation presence is not evidence of reading or reproduction. Unresolved historical links remain in citation-index.json; promote to reviewed entries only after checking metadata and relevance.",
   "papers": [
     {
@@ -32,12 +32,17 @@
           "date": "2026-12-09",
           "source_note": "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md",
           "inspection": "Checked the official collection and annotation description. Nominal cadence and manual boxes do not establish the required exposure or target reference binding. No raw files acquired."
+        },
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://openaccess.thecvf.com/content_cvpr_2015/papers/Hwang_Multispectral_Pedestrian_Detection_2015_CVPR_paper.pdf. Sensor acquisition and alignment, multispectral aggregated channel features. T85 ran no author code and acquired no data."
         }
       ],
       "decision_notes": [
         "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md"
       ],
-      "updated": "2026-12-09"
+      "updated": "2026-12-16"
     },
     {
       "id": "jia-llvip",
@@ -70,12 +75,17 @@
           "date": "2026-12-09",
           "source_note": "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md",
           "inspection": "Checked the synchronization and annotations in the paper/supplement and the published devkit roster. The controlled 2D labels are RGB and gated NIR. No qualified RGB/FIR task reference or witnessed forecast link established. No raw files acquired."
+        },
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://openaccess.thecvf.com/content_CVPR_2020/papers/Bijelic_Seeing_Through_Fog_Without_Seeing_Fog_Deep_Multimodal_Sensor_Fusion_CVPR_2020_paper.pdf. §4.2 and Eq. (1), measurement entropy for asymmetrically degraded inputs. T85 ran no author code and acquired no data."
         }
       ],
       "decision_notes": [
         "ore-ms-research/physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md"
       ],
-      "updated": "2026-12-09"
+      "updated": "2026-12-16"
     },
     {
       "id": "pnec",
@@ -3444,15 +3454,20 @@
         {
           "date": "2026-12-02",
           "source_note": "ore-ms-research/physics-sil/stochastic/README.md",
-          "inspection": "Targeted author-text review of the linear-SDE Ornstein\u2013Uhlenbeck solution, Gaussian moments, discretization and stationary covariance. The transported spatial kernel is the frozen local M05\u2013M06 construction. No author code or physical experiment was reproduced."
+          "inspection": "Targeted author-text review of the linear-SDE Ornstein–Uhlenbeck solution, Gaussian moments, discretization and stationary covariance. The transported spatial kernel is the frozen local M05–M06 construction. No author code or physical experiment was reproduced."
         },
         {
           "date": "2026-12-15",
           "source_note": "ore-ms-research/physics-sil/tide-t79/MATHEMATICAL_DERIVATION.md",
           "inspection": "Read Chapter 6 on exact linear-SDE moment propagation, transition densities and covariance. T79 derives its own complex normalization and verifies against independent real calculations. Author software was not executed."
+        },
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://users.aalto.fi/~ssarkka/pub/sde_book.pdf#page=85. §§6.1–6.2, linear SDE means, covariance and transition formulas. T85 ran no author code and acquired no data."
         }
       ],
-      "updated": "2026-12-15"
+      "updated": "2026-12-16"
     },
     {
       "id": "gneiting2007proper",
@@ -3882,17 +3897,118 @@
     },
     {
       "id": "wilczek2012randomsweeping",
-      "title": "Wave-number\u2013frequency spectrum for turbulence from a random sweeping hypothesis with mean flow",
+      "title": "Wave-number–frequency spectrum for turbulence from a random sweeping hypothesis with mean flow",
       "venue_or_version": "Physical Review E 86, 066308 (2012)",
       "url": "https://doi.org/10.1103/PhysRevE.86.066308",
       "reading_history": [
         {
           "date": "2026-12-15",
           "source_note": "ore-ms-research/physics-sil/tide-t79/MODEL_COMPARISON.md",
-          "inspection": "Read the author's PDF equations 1\u20136 and the assumptions of a spatially and temporally frozen Gaussian sweep independent of the small scales. T79 uses the characteristic-function mechanism for a passive-scalar covariance comparator. No author software or empirical validation was used."
+          "inspection": "Read the author's PDF equations 1–6 and the assumptions of a spatially and temporally frozen Gaussian sweep independent of the small scales. T79 uses the characteristic-function mechanism for a passive-scalar covariance comparator. No author software or empirical validation was used."
+        },
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://www.uni-muenster.de/Physik.TP/archive/fileadmin/arbeitsgruppen/friedrich/mwilczek/wilczek_narita_2012_pre.pdf. Equations (1)–(6) and the Gaussian sweeping assumptions. T85 ran no author code and acquired no data."
         }
       ],
-      "updated": "2026-12-15"
+      "updated": "2026-12-16"
+    },
+    {
+      "id": "mees2016adaptivefusion",
+      "title": "Choosing Smartly: Adaptive Multimodal Fusion for Object Detection in Changing Environments",
+      "author": "Oier Mees; Andreas Eitel; Wolfram Burgard",
+      "venue_or_version": "IEEE/RSJ IROS, 151–156 (2016)",
+      "url": "https://doi.org/10.1109/IROS.2016.7759048",
+      "inspection": "Directly inspected paper or chapter text at https://arxiv.org/pdf/1707.05733. §III equations (2)–(3), learned expert gate and cross-entropy. T85 ran no author code and acquired no data.",
+      "reading_history": [
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://arxiv.org/pdf/1707.05733. §III equations (2)–(3), learned expert gate and cross-entropy. T85 ran no author code and acquired no data."
+        }
+      ],
+      "updated": "2026-12-16"
+    },
+    {
+      "id": "julier2001covarianceintersection",
+      "title": "General Decentralized Data Fusion with Covariance Intersection (CI)",
+      "author": "Simon Julier; Jeffrey K. Uhlmann",
+      "venue_or_version": "Handbook of Multisensor Data Fusion, ch. 12, CRC Press (2001)",
+      "url": "https://doi.org/10.1201/9781420038545.ch12",
+      "inspection": "Directly inspected paper or chapter text at https://dsp-book.narod.ru/HMDF/2379ch12.pdf#page=5. §12.3.2 information-form equations and unknown-correlation assumptions. T85 ran no author code and acquired no data.",
+      "reading_history": [
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://dsp-book.narod.ru/HMDF/2379ch12.pdf#page=5. §12.3.2 information-form equations and unknown-correlation assumptions. T85 ran no author code and acquired no data."
+        }
+      ],
+      "updated": "2026-12-16"
+    },
+    {
+      "id": "chow1970reject",
+      "title": "On Optimum Recognition Error and Reject Tradeoff",
+      "author": "C. K. Chow",
+      "venue_or_version": "IEEE Transactions on Information Theory 16(1), 41–46 (1970)",
+      "url": "https://doi.org/10.1109/TIT.1970.1054406",
+      "inspection": "Directly inspected paper or chapter text at https://www.researchgate.net/profile/Fabrice-Clerot/post/Do-you-know-a-Bayes-classifier-which-creates-unrecognized-regions/attachment/59d61e9ec49f478072e97562/AS%3A271742742794240%401441799926252/download/Chow%2B-%2BOn%2Boptimum%2Brecognition%2Band%2Breject%2Btradeoff.pdf. Optimum reject rule and the error–reject relationship in the article scan. T85 ran no author code and acquired no data.",
+      "reading_history": [
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://www.researchgate.net/profile/Fabrice-Clerot/post/Do-you-know-a-Bayes-classifier-which-creates-unrecognized-regions/attachment/59d61e9ec49f478072e97562/AS%3A271742742794240%401441799926252/download/Chow%2B-%2BOn%2Boptimum%2Brecognition%2Band%2Breject%2Btradeoff.pdf. Optimum reject rule and the error–reject relationship in the article scan. T85 ran no author code and acquired no data."
+        }
+      ],
+      "updated": "2026-12-16"
+    },
+    {
+      "id": "el-yaniv2010selective",
+      "title": "On the Foundations of Noise-free Selective Classification",
+      "author": "Ran El-Yaniv; Yair Wiener",
+      "venue_or_version": "JMLR 11(53), 1605–1641 (2010)",
+      "url": "https://jmlr.org/papers/v11/el-yaniv10a.html",
+      "inspection": "Directly inspected paper or chapter text at https://jmlr.csail.mit.edu/papers/volume11/el-yaniv10a/el-yaniv10a.pdf. Selective risk, coverage and rejection cost sections. T85 ran no author code and acquired no data.",
+      "reading_history": [
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://jmlr.csail.mit.edu/papers/volume11/el-yaniv10a/el-yaniv10a.pdf. Selective risk, coverage and rejection cost sections. T85 ran no author code and acquired no data."
+        }
+      ],
+      "updated": "2026-12-16"
+    },
+    {
+      "id": "guo2017calibration",
+      "title": "On Calibration of Modern Neural Networks",
+      "author": "Chuan Guo; Geoff Pleiss; Yu Sun; Kilian Q. Weinberger",
+      "venue_or_version": "ICML, PMLR 70, 1321–1330 (2017)",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "inspection": "Directly inspected paper or chapter text at https://proceedings.mlr.press/v70/guo17a/guo17a.pdf. Confidence calibration definitions, §4 and reliability diagrams. T85 ran no author code and acquired no data.",
+      "reading_history": [
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://proceedings.mlr.press/v70/guo17a/guo17a.pdf. Confidence calibration definitions, §4 and reliability diagrams. T85 ran no author code and acquired no data."
+        }
+      ],
+      "updated": "2026-12-16"
+    },
+    {
+      "id": "jimenez-munoz2003singlechannel",
+      "title": "A generalized single-channel method for retrieving land surface temperature from remote sensing data",
+      "author": "Juan C. Jiménez-Muñoz; José A. Sobrino",
+      "venue_or_version": "Journal of Geophysical Research: Atmospheres 108(D22), 4688 (2003)",
+      "url": "https://doi.org/10.1029/2003JD003480",
+      "inspection": "Directly inspected paper or chapter text at https://www.uv.es/sobrino/sobrino_files/papers/Jimenez-Munoz_Gsingle-channel_JGR2003.pdf. Equation (1) and the Planck relation. No retrieval coefficient tables used. T85 ran no author code and acquired no data.",
+      "reading_history": [
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t85/TECHNICAL_LITERATURE_REVIEW.md",
+          "inspection": "Directly inspected paper or chapter text at https://www.uv.es/sobrino/sobrino_files/papers/Jimenez-Munoz_Gsingle-channel_JGR2003.pdf. Equation (1) and the Planck relation. No retrieval coefficient tables used. T85 ran no author code and acquired no data."
+        }
+      ],
+      "updated": "2026-12-16"
     }
   ]
 }

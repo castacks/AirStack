@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T84",
+  "through": "T85",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "26387c1c1d9fdb3b274c485616f735aff5074f60",
+  "source_revision": "37c1aaccbd47c12e59155efd22bc38813532cb3b",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -367,8 +367,17 @@
       "PASS",
       "Candidate forecasting implementation phase closed",
       "Closure applies to the verified mathematical and synthetic scope. Frozen M05–M08, all research candidates and the T78 archive are retained. Empirical selection remains open.",
-      null,
+      "37c1aaccb",
       "physics-sil/tide-t84/README.md"
+    ],
+    [
+      "T85",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "RGB–thermal design audit identifies calibration as the first blocker",
+      "Reduced coupled optics and forecast admission are verified in declared fixtures. The calibrated forecast-to-task relationship and physical receipt remain open.",
+      null,
+      "physics-sil/tide-t85/README.md"
     ]
   ],
   "findings": [
@@ -704,6 +713,21 @@
         "physics-sil/tide-t84/MODEL_DISPOSITION.md",
         "physics-sil/tide-t84/INDEPENDENT_EVIDENCE_REQUIREMENTS.md",
         "physics-sil/tide-t84/disposition.json"
+      ]
+    },
+    {
+      "id": "T85-calibration-boundary",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Physical detector and path transfer precede forecast-informed task evaluation",
+      "detail": "A01 uses current evidence. T54 verifies only an optional test veto. A qualified detector and path reference, trusted causal binding and independently calibrated task risk remain open.",
+      "sources": [
+        "physics-sil/tide-t85/README.md",
+        "physics-sil/tide-t85/CAPABILITY_AND_GAP_MATRIX.md",
+        "physics-sil/tide-t85/CALIBRATED_EVALUATION_DESIGN.md",
+        "physics-sil/tide-t85/disposition.json"
       ]
     }
   ],
@@ -1378,13 +1402,27 @@
         "Physical sensor and downstream validation",
         "NOT EVALUATED"
       ]
+    ],
+    "T85": [
+      [
+        "Offline architecture, literature and design audit",
+        "PASS"
+      ],
+      [
+        "Qualified physical detector/path transfer and receipt",
+        "BLOCKED"
+      ],
+      [
+        "Forecast-informed RGB–thermal task improvement",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-16",
   "latest_result_label": "Verified parameter-aware forecast engine",
-  "next_decision_label": "Program Director review of independent evidence coverage",
-  "next_decision_detail": "Audit existing records for scalar timing, spatial transfer, independent forecast targets and characterized measurement errors.",
+  "next_decision_label": "Program Director review of one fixed-path transfer",
+  "next_decision_detail": "Check existing calibration and receipt evidence against a single qualified RGB/LWIR issue-to-candidate geometry, or record the precise missing fields.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T83",
   "runtime_name": "airstack-dev-372"

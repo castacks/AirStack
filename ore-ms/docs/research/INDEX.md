@@ -9,6 +9,7 @@ protocols can contain proposed follow-ups that later findings have already close
 | Topic | Entry point |
 |---|---|
 | ORE-MS engineering dashboard | [Offline dashboard](../../ore-ms-research/dashboard/index.html) · [Regeneration and status guide](../../ore-ms-research/dashboard/README.md) · [Reconciliation](../../ore-ms-research/dashboard/RECONCILIATION.md) |
+| ORE-MS RGB–thermal forecast-to-task audit | [T85 physics, forecast interface and evidence design](../../ore-ms-research/physics-sil/tide-t85/README.md) |
 | ORE-MS scientific model disposition | [T84 synthesis and verified-scope closure](../../ore-ms-research/physics-sil/tide-t84/README.md) |
 | ORE-MS parameter-aware environmental forecasts | [T83 nonlinear uncertainty propagation](../../ore-ms-research/physics-sil/tide-t83/README.md) |
 | ORE-MS spectral identifiability and forecast sensitivity | [T82 geometry and measurement requirements](../../ore-ms-research/physics-sil/tide-t82/README.md) |
