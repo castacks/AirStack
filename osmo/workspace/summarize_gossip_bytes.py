@@ -37,7 +37,15 @@ def summarize(run, duration=300):
         if not result.stem.removeprefix('robot_').isdigit():
             continue
         robot = result.stem
-        start = json.loads(result.read_text())['mission_start_ts'] * 1e9
+        info = json.loads(result.read_text())
+        window = result.with_name(f'lvlm_window_{robot}.json')
+        if info.get('method') == 'lvlm' and window.exists():
+            clock = json.loads(window.read_text())
+            if clock['end'] - clock['start'] < duration:
+                raise ValueError(f'{robot}: incomplete LVLM action')
+            start = clock['start'] * 1e9
+        else:
+            start = info['mission_start_ts'] * 1e9
         ledger = select_ledger(run, robot)
         directions = {}
         for line in ledger.read_text().splitlines():
@@ -49,6 +57,12 @@ def summarize(run, duration=300):
             d['messages'] += 1
             d['cdr_bytes'] += row['cdr_bytes']
             d['payload_bytes'].update(row['payload_bytes'])
+            fields = row.get('profile_fields')
+            if fields:
+                kind = 'relay' if row['relay_hops'] else 'direct'
+                counters = d.setdefault('profile_fields', {}).setdefault(kind, collections.Counter())
+                counters.update(fields)
+                counters['messages'] += 1
             transport = d['by_transport'].setdefault(row.get('transport', 'dds_gossip'),
                 dict(messages=0, cdr_bytes=0, stream_bytes=0, incomplete_transfers=0))
             transport['messages'] += 1
@@ -74,6 +88,10 @@ def summarize(run, duration=300):
             counts.update(e['payload_bytes'])
         fleet[direction] = dict(messages=sum(e['messages'] for e in entries),
             cdr_bytes=sum(e['cdr_bytes'] for e in entries), payload_bytes=counts)
+        for entry in entries:
+            for kind, values in entry.get('profile_fields', {}).items():
+                fleet[direction].setdefault('profile_fields', {}).setdefault(
+                    kind, collections.Counter()).update(values)
     return dict(measurement='application payload bytes (ROS CDR or bulk delta packet); excludes DDS/transport overhead',
                 duration_sim_s=duration, robots=robots, fleet=fleet)
 

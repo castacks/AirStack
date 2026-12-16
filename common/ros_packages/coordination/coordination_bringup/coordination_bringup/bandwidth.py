@@ -16,6 +16,30 @@ def payload_sizes(msg):
     return result
 
 
+def profile_fields(msg):
+    """In-message CDR1 byte spans, excluding encapsulation, name and relay metadata.
+
+    Alignment is relative to the CDR body. Pose includes NavSatFix (including
+    covariance) and heading. The PoseStamped slot is transmitted even if unset.
+    """
+    def align(offset, size):
+        return (offset + size - 1) // size * size
+
+    def string_size(s):
+        return 4 + len(s.encode('utf-8')) + 1
+
+    start = align(string_size(msg.robot_name), 4)
+    gps = start + 8 + string_size(msg.gps_fix.header.frame_id)
+    status_end = align(gps + 1, 2) + 2
+    covariance_type_end = align(status_end, 8) + 12 * 8 + 1
+    waypoint = align(covariance_type_end, 8) + 8
+    end = align(waypoint + 8 + string_size(msg.waypoint.header.frame_id), 8) + 7 * 8
+    stamp = msg.waypoint.header.stamp
+    return dict(pose_bytes=waypoint-start, waypoint_bytes=end-waypoint,
+                valid_fix=msg.gps_fix.status.status >= 0,
+                valid_waypoint=bool(stamp.sec or stamp.nanosec))
+
+
 def completed_only_payload(name, msg):
     """Remove unvisited BB geometry from both possible gossip paths."""
     if name not in ('confirmed_targets', 'auction_table'):
@@ -47,7 +71,7 @@ class BandwidthRecorder:
             source_stamp_ns=(msg.gps_fix.header.stamp.sec * 1_000_000_000
                              + msg.gps_fix.header.stamp.nanosec),
             source_kind=int(msg.source), relay_hops=int(msg.relay_hops),
-            transport='dds_gossip', cdr_bytes=serialized_bytes, payload_bytes=payload_sizes(msg)))
+            profile_fields=profile_fields(msg), transport='dds_gossip', cdr_bytes=serialized_bytes, payload_bytes=payload_sizes(msg)))
 
     def record_map(self, direction, peer, payload_bytes, stream_bytes, complete, sim_ns, ros_ns):
         self._write(dict(direction=direction, robot=self.robot, source=(self.robot if direction == 'tx' else peer),

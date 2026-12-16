@@ -13,9 +13,11 @@ import uuid
 
 
 class MapStream:
-    def __init__(self, receive, measure, allowed, host=None, port=17877, interval=1.0, encode=None, protocol="raven-map-cdr-v1"):
+    def __init__(self, receive, measure, allowed, host=None, port=17877, interval=1.0, encode=None, protocol="raven-map-cdr-v1", diagnostic=None):
         self.receive, self.measure, self.allowed = receive, measure, allowed
         self.protocol = protocol
+        self.diagnostic = diagnostic
+        self._next_rx_log = 0.0
         self.host = host or socket.gethostbyname(socket.gethostname())
         self.interval = interval
         self.encode = encode or (lambda data, state: (data, None))
@@ -127,8 +129,11 @@ class MapStream:
                     raise ValueError('map source is not a live accepted gossip peer')
                 conn.sendall(b'\x01')
                 success = True
-        except (OSError, ValueError, RuntimeError, ConnectionError):
-            pass
+        except (OSError, ValueError, RuntimeError, ConnectionError) as exc:
+            now = time.monotonic()
+            if self.diagnostic and now >= self._next_rx_log:
+                self._next_rx_log = now + 5
+                self.diagnostic(f'{self.protocol} RX rejected source={source} bytes={read} reason={exc}')
         finally:
             if read:
                 self.measure('rx', source, max(0, read-8), read, success)

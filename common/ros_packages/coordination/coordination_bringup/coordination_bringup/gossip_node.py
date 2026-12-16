@@ -133,7 +133,7 @@ class GossipNode(Node):
             self._map_ack_sub = self.create_subscription(String,
                 f'/{self._robot_name}/coordination/semantic_voxel_map_ack', self._on_map_fusion_ack, 10)
             self._map_stream = MapStream(self._receive_stream_map, self._record_map_bytes,
-                self._map_peer_allowed, port=int(os.getenv('RAVEN_MAP_STREAM_PORT', '17877')), encode=encode_delta)
+                self._map_peer_allowed, port=int(os.getenv('RAVEN_MAP_STREAM_PORT', '17877')), encode=encode_delta, diagnostic=self._diag)
             self._map_poll_timer = self.create_timer(.5, self._poll_map_snapshot, clock=ROSClock())
         self._ray_stream = None
         self._ray_file_revision = None
@@ -148,7 +148,7 @@ class GossipNode(Node):
                 f'/{self._robot_name}/coordination/raw_ray_ack', self._on_ray_fusion_ack, 10)
             self._ray_stream = MapStream(self._ray_receiver, self._record_ray_bytes,
                 self._map_peer_allowed, port=int(os.getenv('RAVEN_RAY_STREAM_PORT', '17878')),
-                interval=.2, encode=encode_ray_delta, protocol='raven-raw-ray-delta-v1')
+                interval=.2, encode=encode_ray_delta, protocol='raven-raw-ray-delta-v1', diagnostic=self._diag)
             self._ray_poll_timer = self.create_timer(.2, self._poll_ray_snapshot, clock=ROSClock())
         if self._bandwidth:
             self._clock_sub = self.create_subscription(Clock, '/clock', self._on_sim_clock, SENSOR_QOS)

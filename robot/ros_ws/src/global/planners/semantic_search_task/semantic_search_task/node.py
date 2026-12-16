@@ -405,6 +405,13 @@ class SemanticSearchTaskNode(Node):
                         sim_budget_hit = True
                 if sim_budget_hit or goal_handle.is_cancel_requested:
                     self._note_rtf(sim_t0, wall_t0, max_sim_s)
+                    # LVLM's first inference starts after model loading. Use the
+                    # action's own simulation clock for communication accounting.
+                    if sim_budget_hit and os.getenv('GOSSIP_MEASURE_BYTES', '').lower() == 'true':
+                        import json
+                        os.makedirs(RESULTS_DIR, exist_ok=True)
+                        with open(os.path.join(RESULTS_DIR, f'lvlm_window_{robot_name}.json'), 'w') as f:
+                            json.dump(dict(start=sim_t0, end=self._sim_now_s), f)
                     metrics_json = self._finalize_metrics(
                         'sim_time_budget' if sim_budget_hit else 'cancelled')
                     result = SemanticSearchTask.Result()
