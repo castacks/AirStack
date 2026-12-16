@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T82",
+  "through": "T83",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "afd0c8242217d09a8c99fe12fccc8720158d6f90",
+  "source_revision": "a06c5f913b85ed208ff502e7128ef2d56dee531e",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -349,8 +349,17 @@
       "DEVELOPMENT ONLY",
       "Partial rate identifiability with forecast sensitivity",
       "The single frozen issue has no rate information. Two well-separated spatial filters and timed blocks improve the local synthetic rate bound. Early conditioned burden means respond to beta.",
-      null,
+      "a06c5f913",
       "physics-sil/tide-t82/README.md"
+    ],
+    [
+      "T83",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Parameter-aware forecasting verified",
+      "Joint parameter and latent state weights preserve rate–spectrum dependence. Forecast effects under two illustrative distributions remain below the materiality rule.",
+      null,
+      "physics-sil/tide-t83/README.md"
     ]
   ],
   "findings": [
@@ -657,6 +666,20 @@
         "physics-sil/tide-t82/OBSERVATION_REQUIREMENTS.md",
         "physics-sil/tide-t82/FORECAST_SENSITIVITY.md",
         "physics-sil/tide-t82/results.json"
+      ]
+    },
+    {
+      "id": "T83-parameter-uncertainty",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Joint parameter propagation verified with small forecast effects",
+      "detail": "A frozen stationary issue supplies no direct rate information. The largest between-parameter variance was approximately 2.9e−6 for the linked-spectrum fixture. Empirical parameter distributions remain unsupported.",
+      "sources": [
+        "physics-sil/tide-t83/README.md",
+        "physics-sil/tide-t83/FORECAST_COMPARISON.md",
+        "physics-sil/tide-t83/results.json"
       ]
     }
   ],
@@ -1303,14 +1326,28 @@
         "Physical sensor capability and empirical validation",
         "NOT EVALUATED"
       ]
+    ],
+    "T83": [
+      [
+        "Joint mixture forecast and covariance decomposition",
+        "PASS"
+      ],
+      [
+        "Material nonlinear forecast effects under illustrative priors",
+        "INCONCLUSIVE"
+      ],
+      [
+        "Empirical calibration and skill",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
-  "current_task_date": "2026-12-15",
-  "latest_result_label": "Conditional spectral identifiability and forecast sensitivity",
-  "next_decision_label": "Desk audit of measurement geometry and noise",
-  "next_decision_detail": "Check existing RGB–thermal/M12 records for independent temporal support, contrasting spatial transfer functions and cross-path noise characterization.",
+  "current_task_date": "2026-12-16",
+  "latest_result_label": "Verified parameter-aware forecast engine",
+  "next_decision_label": "Empirical evidence required to reopen model selection",
+  "next_decision_detail": "The synthetic implementation can close. Qualified geometry, temporal support and noise covariance would be required to revisit empirical selection.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T82",
+  "latest_scientific_result": "T83",
   "runtime_name": "airstack-dev-372"
 }

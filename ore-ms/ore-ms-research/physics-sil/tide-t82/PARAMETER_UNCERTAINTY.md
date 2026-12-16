@@ -38,3 +38,10 @@ band-dependent relaxation are consistent with sensitivity to band weighting,
 phase and temporal envelopes. Their same-history evidence does not identify
 β or validate T82 noise or geometry. The T74 two-band timescale ratio
 combines mode weights and rates. No T78 evidence enters this analysis.
+
+T83 adds two illustrative distributions along the weak rate direction,
+with fixed and linked spectral redistribution. In the stationary one-issue
+case the rate law conditional on the spectrum stays at its prior. The linked
+example can shift marginal rate weights through spectral evidence. Admissible
+finite-set envelopes carry no probability measure. [T83 uncertainty
+decomposition](../tide-t83/UNCERTAINTY_DECOMPOSITION.md)
