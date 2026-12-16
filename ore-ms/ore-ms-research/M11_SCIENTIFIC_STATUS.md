@@ -101,9 +101,19 @@ The existing RC7 pair is verified at the payload and nominal timestamp
 boundary. The target and first-hit physical path, radiometric transfer,
 exposure and arrival timing, and independent task reference remain
 unqualified. No reviewed record supplies a complete path or physical
-forecast receipt. The single proposed follow-up is a Program Director
-review of one bench observation-operator qualification. Existing M11
-and M12 gates retain their scope. [T86 qualification](physics-sil/tide-t86/README.md)
+forecast receipt. The Program Director accepted disposition C and deferred
+the physical bench to M12 HIL. The T86 measurement register remains the
+physical calibration specification. [T86 qualification](physics-sil/tide-t86/README.md)
+
+## T87 RGB–LWIR SIL observation operator
+
+**Disposition B.** The reference-camera operator passed all 15 numerical
+checks across clear, fog, partial solid obstruction and their combined control.
+Frozen M09 abstained on the unqualified T87 issue context. The frozen M10
+interface executed and T54 preserved its decisions on missing forecast
+context. A same-path issue-to-candidate sensor transfer and admitted receipt
+remain open. The T87 proposal is one interface qualification for Director review.
+[T87 evidence](physics-sil/tide-t87/README.md) · [Parameters](physics-sil/tide-t87/PARAMETER_PROVENANCE_REGISTER.md)
 
 ## Traceability and gates
 

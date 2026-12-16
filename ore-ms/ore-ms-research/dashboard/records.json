@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T86",
+  "through": "T87",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "6bfc075241b04ab115f63f6fc33e69797a924da4",
+  "source_revision": "7451042215cd17fcbee9de893fdb8043eb693b69",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -385,8 +385,17 @@
       "DEVELOPMENT ONLY",
       "Existing single-path evidence does not qualify",
       "The selected RC7 pair has pinned images and nominal timestamps. No independently bound target/foreground path, radiometric reference or witnessed forecast receipt exists in the reviewed record.",
-      null,
+      "745104221",
       "physics-sil/tide-t86/README.md"
+    ],
+    [
+      "T87",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "RGB–LWIR SIL observation operator verified",
+      "All 15 numerical checks passed. Frozen M09 abstained and M10/T54 exercised software interfaces. Detector transfer and forecast receipt remain unqualified.",
+      null,
+      "physics-sil/tide-t87/README.md"
     ]
   ],
   "findings": [
@@ -752,6 +761,22 @@
         "physics-sil/tide-t86/MEASUREMENT_FIELD_REGISTER.md",
         "physics-sil/tide-t86/ISSUE_TO_CANDIDATE_RECEIPT.md",
         "physics-sil/tide-t86/qualification.json"
+      ]
+    },
+    {
+      "id": "T87-observation-operator",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Datasheet-parameterized RGB–LWIR observations for thin water fog",
+      "detail": "Disposition B. Independent numerical checks cover all four regimes. M12 physical calibration is deferred.",
+      "sources": [
+        "physics-sil/tide-t87/README.md",
+        "physics-sil/tide-t87/PARAMETER_PROVENANCE_REGISTER.md",
+        "physics-sil/tide-t87/FOUR_REGIME_VERIFICATION.md",
+        "physics-sil/tide-t87/evidence.json",
+        "physics-sil/tide-t87/smoke.json"
       ]
     }
   ],
@@ -1454,14 +1479,28 @@
         "Observation-operator calibration and physical forecast assessment",
         "NOT EVALUATED"
       ]
+    ],
+    "T87": [
+      [
+        "Four-regime operator and 15 numerical checks",
+        "PASS"
+      ],
+      [
+        "Frozen interface execution and missing-context fallback",
+        "PASS"
+      ],
+      [
+        "Forecast-conditioned paired detector transfer and receipt",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-16",
-  "latest_result_label": "Verified parameter-aware forecast engine",
-  "next_decision_label": "Program Director review of one bench qualification",
-  "next_decision_detail": "Consider one fixed-path observation-operator qualification after accepting a named rig dossier and required approval.",
+  "latest_result_label": "Numerically verified RGB–LWIR SIL operator",
+  "next_decision_label": "Program Director review of one SIL interface qualification",
+  "next_decision_detail": "Qualify a single same-path synthetic issue-to-candidate record and forecast receipt. The M12 physical bench remains deferred.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T83",
+  "latest_scientific_result": "T87",
   "runtime_name": "airstack-dev-372"
 }

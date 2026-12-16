@@ -1,0 +1,483 @@
+{
+  "schema": "ore-ms.t87.smoke.v1",
+  "claim": "software contract exercise only",
+  "m09": {
+    "checkpoint_sha256": "f53c60762bfb73371402e399100ea2b9c72dcedae0c28a188ef1236453cd1293",
+    "t87": [
+      {
+        "case": "domain_unknown",
+        "realization": "0",
+        "split": "holdout",
+        "model": "physics",
+        "size": "768",
+        "seed": "901",
+        "mode": "joint",
+        "status": "abstain",
+        "flags": "domain_unknown",
+        "novelty": "",
+        "novel": "",
+        "location": "",
+        "scale": ""
+      },
+      {
+        "case": "domain_unknown",
+        "realization": "1",
+        "split": "holdout",
+        "model": "physics",
+        "size": "768",
+        "seed": "901",
+        "mode": "joint",
+        "status": "abstain",
+        "flags": "domain_unknown",
+        "novelty": "",
+        "novel": "",
+        "location": "",
+        "scale": ""
+      },
+      {
+        "case": "domain_unknown",
+        "realization": "2",
+        "split": "holdout",
+        "model": "physics",
+        "size": "768",
+        "seed": "901",
+        "mode": "joint",
+        "status": "abstain",
+        "flags": "domain_unknown",
+        "novelty": "",
+        "novel": "",
+        "location": "",
+        "scale": ""
+      },
+      {
+        "case": "domain_unknown",
+        "realization": "3",
+        "split": "holdout",
+        "model": "physics",
+        "size": "768",
+        "seed": "901",
+        "mode": "joint",
+        "status": "abstain",
+        "flags": "domain_unknown",
+        "novelty": "",
+        "novel": "",
+        "location": "",
+        "scale": ""
+      }
+    ],
+    "positive_control": [
+      {
+        "mode": "RGB",
+        "status": "issued"
+      },
+      {
+        "mode": "LWIR",
+        "status": "issued"
+      },
+      {
+        "mode": "joint",
+        "status": "issued"
+      }
+    ]
+  },
+  "m10": {
+    "deployment_sha256": "06be49199b5fe96e30c01a9146142c45a0edcc3b84613b0ed2c116220c318bb4",
+    "candidates": [
+      {
+        "id": "0",
+        "arm": "B01",
+        "available_rgb": "1",
+        "available_lwir": "1",
+        "x": "16.0",
+        "y": "12.0",
+        "support": "63",
+        "score": "0.5023547880690735",
+        "reason": "candidate"
+      },
+      {
+        "id": "0",
+        "arm": "B02",
+        "available_rgb": "1",
+        "available_lwir": "1",
+        "x": "16.0",
+        "y": "12.0",
+        "support": "63",
+        "score": "1",
+        "reason": "candidate"
+      },
+      {
+        "id": "1",
+        "arm": "B01",
+        "available_rgb": "1",
+        "available_lwir": "1",
+        "x": "16.0",
+        "y": "12.0",
+        "support": "63",
+        "score": "0.43839758125472406",
+        "reason": "candidate"
+      },
+      {
+        "id": "1",
+        "arm": "B02",
+        "available_rgb": "1",
+        "available_lwir": "1",
+        "x": "16.0",
+        "y": "12.0",
+        "support": "63",
+        "score": "1",
+        "reason": "candidate"
+      },
+      {
+        "id": "2",
+        "arm": "B01",
+        "available_rgb": "1",
+        "available_lwir": "1",
+        "x": "18.5",
+        "y": "12.0",
+        "support": "28",
+        "score": "0.4959590673876388",
+        "reason": "candidate"
+      },
+      {
+        "id": "2",
+        "arm": "B02",
+        "available_rgb": "1",
+        "available_lwir": "1",
+        "x": "18.5",
+        "y": "12.0",
+        "support": "28",
+        "score": "1",
+        "reason": "candidate"
+      },
+      {
+        "id": "3",
+        "arm": "B01",
+        "available_rgb": "1",
+        "available_lwir": "1",
+        "x": "18.5",
+        "y": "12.0",
+        "support": "28",
+        "score": "0.4424675853247281",
+        "reason": "candidate"
+      },
+      {
+        "id": "3",
+        "arm": "B02",
+        "available_rgb": "1",
+        "available_lwir": "1",
+        "x": "18.5",
+        "y": "12.0",
+        "support": "28",
+        "score": "1",
+        "reason": "candidate"
+      },
+      {
+        "id": "4",
+        "arm": "B01",
+        "available_rgb": "0",
+        "available_lwir": "0",
+        "x": "",
+        "y": "",
+        "support": "0",
+        "score": "0.0",
+        "reason": "unavailable"
+      },
+      {
+        "id": "4",
+        "arm": "B02",
+        "available_rgb": "0",
+        "available_lwir": "0",
+        "x": "",
+        "y": "",
+        "support": "0",
+        "score": "0.0",
+        "reason": "unavailable"
+      }
+    ],
+    "baseline_a01": [
+      {
+        "id": "0",
+        "arm": "A01",
+        "status": "issue",
+        "x": "16.0",
+        "y": "12.0",
+        "p_correct": "0.9340827797649464",
+        "reason": "adaptive"
+      },
+      {
+        "id": "1",
+        "arm": "A01",
+        "status": "issue",
+        "x": "16.0",
+        "y": "12.0",
+        "p_correct": "0.9340827797649464",
+        "reason": "adaptive"
+      },
+      {
+        "id": "2",
+        "arm": "A01",
+        "status": "issue",
+        "x": "18.5",
+        "y": "12.0",
+        "p_correct": "0.9971509971509972",
+        "reason": "adaptive"
+      },
+      {
+        "id": "3",
+        "arm": "A01",
+        "status": "issue",
+        "x": "18.5",
+        "y": "12.0",
+        "p_correct": "0.9971509971509972",
+        "reason": "adaptive"
+      },
+      {
+        "id": "4",
+        "arm": "A01",
+        "status": "abstain",
+        "x": "",
+        "y": "",
+        "p_correct": "",
+        "reason": "no_candidate"
+      }
+    ],
+    "landlock_scorer_read_denied": true
+  },
+  "contexts": [
+    {
+      "id": 0,
+      "regime": "clear",
+      "clock": "t87-authored",
+      "reset": "t87-0",
+      "sample_time_ns": {
+        "issue_RGB": 990000000,
+        "issue_LWIR": 990000000,
+        "candidate_RGB": 3000000000,
+        "candidate_LWIR": 3000000000
+      },
+      "software_available_ns": {
+        "issue_pair": 995000000,
+        "candidate_pair": 3003000000
+      },
+      "nominal_forecast_cutoff_ns": 1000000000,
+      "forecast_horizon_ns": 2000000000,
+      "decision_ns": 3005000000,
+      "forecast_valid": false,
+      "forecast_fallback_reason": "missing_supported_m09_transfer_and_t08_receipt",
+      "grid_focal_px": 104.17689999213822,
+      "modalities": [
+        "R",
+        "G",
+        "B",
+        "LWIR"
+      ],
+      "world_center_m": [
+        0,
+        0,
+        10
+      ],
+      "center_px": [
+        16,
+        12
+      ],
+      "model_config_sha256": "d7473d3f3f8a95f146b41e9b33907c50a0a2bd177f1e54071bf251c87ae11ae0",
+      "issue_codes_sha256": "a0092be7135b7ff05eca2fef4857f31402654ef8a6cfc1d6a9087d205debd1ae",
+      "candidate_codes_sha256": "8c51481e0c7ec11e52d208a1c0991c2a3ab7d6d75df67c9711af56526a692d03",
+      "scorer_geometry_sha256": "c47a3d79f5daf34816a28adeb524afd03b0c916b8420462ce678b79a976adbbc",
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "missing_forecast"
+      },
+      "a01_sha256": "d0c7002b3c6694ba29a1c47eb9e2cfcbdc8d663c86be74aacbdd27b86975b313"
+    },
+    {
+      "id": 1,
+      "regime": "fog",
+      "clock": "t87-authored",
+      "reset": "t87-1",
+      "sample_time_ns": {
+        "issue_RGB": 990000000,
+        "issue_LWIR": 990000000,
+        "candidate_RGB": 3000000000,
+        "candidate_LWIR": 3000000000
+      },
+      "software_available_ns": {
+        "issue_pair": 995000000,
+        "candidate_pair": 3003000000
+      },
+      "nominal_forecast_cutoff_ns": 1000000000,
+      "forecast_horizon_ns": 2000000000,
+      "decision_ns": 3005000000,
+      "forecast_valid": false,
+      "forecast_fallback_reason": "missing_supported_m09_transfer_and_t08_receipt",
+      "grid_focal_px": 104.17689999213822,
+      "modalities": [
+        "R",
+        "G",
+        "B",
+        "LWIR"
+      ],
+      "world_center_m": [
+        0,
+        0,
+        10
+      ],
+      "center_px": [
+        16,
+        12
+      ],
+      "model_config_sha256": "d7473d3f3f8a95f146b41e9b33907c50a0a2bd177f1e54071bf251c87ae11ae0",
+      "issue_codes_sha256": "606ddcc4e9be8d980ebb5e2b4bd39e708865e70801b487f4d7723d6df976849d",
+      "candidate_codes_sha256": "765d2c183efb644b30eca151b0e2124d1df24c74db6c9bab50e173593dae43fe",
+      "scorer_geometry_sha256": "c47a3d79f5daf34816a28adeb524afd03b0c916b8420462ce678b79a976adbbc",
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "missing_forecast"
+      },
+      "a01_sha256": "63fb198512043ec55c42c7a2bf23882a8ca1992772a5d9a5aa36d648132b6e68"
+    },
+    {
+      "id": 2,
+      "regime": "solid",
+      "clock": "t87-authored",
+      "reset": "t87-2",
+      "sample_time_ns": {
+        "issue_RGB": 990000000,
+        "issue_LWIR": 990000000,
+        "candidate_RGB": 3000000000,
+        "candidate_LWIR": 3000000000
+      },
+      "software_available_ns": {
+        "issue_pair": 995000000,
+        "candidate_pair": 3003000000
+      },
+      "nominal_forecast_cutoff_ns": 1000000000,
+      "forecast_horizon_ns": 2000000000,
+      "decision_ns": 3005000000,
+      "forecast_valid": false,
+      "forecast_fallback_reason": "missing_supported_m09_transfer_and_t08_receipt",
+      "grid_focal_px": 104.17689999213822,
+      "modalities": [
+        "R",
+        "G",
+        "B",
+        "LWIR"
+      ],
+      "world_center_m": [
+        0,
+        0,
+        10
+      ],
+      "center_px": [
+        16,
+        12
+      ],
+      "model_config_sha256": "d7473d3f3f8a95f146b41e9b33907c50a0a2bd177f1e54071bf251c87ae11ae0",
+      "issue_codes_sha256": "093af27406e296fd5b3d96e94e1413a6ab153d378aac80517638faacd75a4fee",
+      "candidate_codes_sha256": "70741f7246d220e7750b2dd3d77f3fb9fe60483db0d308070235739f5d29ff4d",
+      "scorer_geometry_sha256": "cdbc5e5f8c1282217f9bb8f8a59dbee993089d29ba16c9148e4bd398d99382f2",
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "missing_forecast"
+      },
+      "a01_sha256": "c924c75af800c0ccb9d850171d63289f4b3375c352374804602b092b64c40930"
+    },
+    {
+      "id": 3,
+      "regime": "fog_solid",
+      "clock": "t87-authored",
+      "reset": "t87-3",
+      "sample_time_ns": {
+        "issue_RGB": 990000000,
+        "issue_LWIR": 990000000,
+        "candidate_RGB": 3000000000,
+        "candidate_LWIR": 3000000000
+      },
+      "software_available_ns": {
+        "issue_pair": 995000000,
+        "candidate_pair": 3003000000
+      },
+      "nominal_forecast_cutoff_ns": 1000000000,
+      "forecast_horizon_ns": 2000000000,
+      "decision_ns": 3005000000,
+      "forecast_valid": false,
+      "forecast_fallback_reason": "missing_supported_m09_transfer_and_t08_receipt",
+      "grid_focal_px": 104.17689999213822,
+      "modalities": [
+        "R",
+        "G",
+        "B",
+        "LWIR"
+      ],
+      "world_center_m": [
+        0,
+        0,
+        10
+      ],
+      "center_px": [
+        16,
+        12
+      ],
+      "model_config_sha256": "d7473d3f3f8a95f146b41e9b33907c50a0a2bd177f1e54071bf251c87ae11ae0",
+      "issue_codes_sha256": "ca9eeb689f186006791ba03f5c02b4bbf098de441c54d33005f3bfd8aae6d53f",
+      "candidate_codes_sha256": "d757554d39ab50adaaba93282f118a9c8810e547752be50ba86f5bf2c467e025",
+      "scorer_geometry_sha256": "cdbc5e5f8c1282217f9bb8f8a59dbee993089d29ba16c9148e4bd398d99382f2",
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "missing_forecast"
+      },
+      "a01_sha256": "55028d29ab17bd0796291f71649ac8e8a93e408432f70ea3050feab6235e2448"
+    },
+    {
+      "id": 4,
+      "regime": "clear_stale_control",
+      "clock": "t87-authored",
+      "reset": "t87-0",
+      "sample_time_ns": {
+        "issue_RGB": 990000000,
+        "issue_LWIR": 990000000,
+        "candidate_RGB": 3000000000,
+        "candidate_LWIR": 3000000000
+      },
+      "software_available_ns": {
+        "issue_pair": 995000000,
+        "candidate_pair": 3003000000
+      },
+      "nominal_forecast_cutoff_ns": 1000000000,
+      "forecast_horizon_ns": 2000000000,
+      "decision_ns": 3021000000,
+      "forecast_valid": false,
+      "forecast_fallback_reason": "missing_supported_m09_transfer_and_t08_receipt",
+      "grid_focal_px": 104.17689999213822,
+      "modalities": [
+        "R",
+        "G",
+        "B",
+        "LWIR"
+      ],
+      "world_center_m": [
+        0,
+        0,
+        10
+      ],
+      "center_px": [
+        16,
+        12
+      ],
+      "model_config_sha256": "d7473d3f3f8a95f146b41e9b33907c50a0a2bd177f1e54071bf251c87ae11ae0",
+      "issue_codes_sha256": "a0092be7135b7ff05eca2fef4857f31402654ef8a6cfc1d6a9087d205debd1ae",
+      "candidate_codes_sha256": "8c51481e0c7ec11e52d208a1c0991c2a3ab7d6d75df67c9711af56526a692d03",
+      "scorer_geometry_sha256": "c47a3d79f5daf34816a28adeb524afd03b0c916b8420462ce678b79a976adbbc",
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "missing_forecast"
+      },
+      "a01_sha256": "dac29b35ac566dbff80a48ab5203018e9e4268ed85cc15ff5ee6c42c171cd905"
+    }
+  ]
+}

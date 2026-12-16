@@ -1,0 +1,93 @@
+{
+  "schema": "ore-ms.t87.parameters.v1",
+  "baseline": "7451042215cd17fcbee9de893fdb8043eb693b69",
+  "sources": {
+    "RGB_EMVA": "https://softwareservices.flir.com/BFS-U3-51S5/latest/EMVA/EMVA.html",
+    "RGB_SPEC": "https://softwareservices.flir.com/BFS-U3-51S5/latest/Model/spec.html",
+    "LWIR_SPEC": "https://www.oem.flir.com/en-150/products/boson-plus/?model=22640A018-6IARX",
+    "LWIR_ENGINEERING": "https://tesscorn-thermalimaging.com/wp-content/uploads/2024/08/Boson-Plus-Engineering-Datasheet-Rev100.pdf",
+    "WATER": "https://doi.org/10.1364/AO.12.000555",
+    "WATER_DATA": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/H2O/nk/Hale.yml",
+    "FOG": "https://doi.org/10.1364/AO.3.000187"
+  },
+  "rgb": {
+    "source": ["RGB_EMVA", "RGB_SPEC"],
+    "model": "Blackfly S BFS-U3-51S5C, Sony IMX250 color",
+    "conditions": "Color column, firmware 1801.0.1.0, 12-bit ADC; global shutter. Representative reference mode.",
+    "uncertainty": "Published nominal values; no per-unit tolerance supplied in EMVA table.",
+    "resolution_px": [2448, 2048],
+    "pitch_um": 3.45,
+    "qe_probe_um": [0.630, 0.525, 0.470],
+    "qe_at_probe_fraction": [0.4494, 0.5650, 0.4657],
+    "read_noise_e_rms": 2.45,
+    "saturation_e": 11071,
+    "dynamic_range_db": 71.50,
+    "adc_bits": 12,
+    "exposure_range_s": [0.000006, 30],
+    "gain_range_db": [0, 47.9943]
+  },
+  "lwir": {
+    "source": ["LWIR_SPEC", "LWIR_ENGINEERING"],
+    "model": "Boson+ 22640A018-6IARX, 640 industrial radiometric",
+    "conditions": "Rev 100 Tables 11 and 13, high gain, 20 degC core, 30 degC background, free-running, averaging disabled. Product page lists nominal optics and mode.",
+    "uncertainty": "NETD is an acceptance limit, with lens factor applied separately. Product accuracy depends on conditions. No end-to-end spectral curve or per-unit response.",
+    "resolution_px": [640, 512],
+    "pitch_um": 12,
+    "hfov_deg": 18,
+    "f_number": 1.0,
+    "lens_throughput_nominal": 0.89,
+    "passband_um": [8, 14],
+    "frame_hz": [60, 30],
+    "netd_f1_limit_K": 0.020,
+    "netd_reference_K": 303.15,
+    "approx_accuracy_limit_K": 5,
+    "scene_upper_degc_high_low_gain": [150, 350]
+  },
+  "rgb_model": {
+    "source": "T87 illustrative, anchored at RGB_EMVA probe values",
+    "conditions": "Manual linear exposure, unity relative gain, ideal co-sited channels.",
+    "uncertainty": "Unknown full QE, lens response and native code transfer. Rectangular QE and idealized lens are prescribed.",
+    "bands_um": [[0.59, 0.67], [0.49, 0.56], [0.42, 0.49]],
+    "lens_f_number": 2.8,
+    "lens_throughput": 0.8,
+    "exposure_s": 0.004,
+    "illumination_W_m2_um": 18,
+    "path_mean_W_m2_sr_um": 1.5
+  },
+  "lwir_model": {
+    "source": "T87 illustrative, band endpoints and local NETD anchored by LWIR sources",
+    "conditions": "Flat unit relative response, 303.15 K local derivative, fixed radiance window and no AGC or temperature product.",
+    "uncertainty": "Unknown absolute transfer, full response and exact integration time. Fixed pattern error and radiometric accuracy excluded from temporal noise.",
+    "radiance_window_K": [280, 330],
+    "code_bits": 14,
+    "ambient_K": 303.15
+  },
+  "fog": {
+    "source": ["WATER", "WATER_DATA", "FOG"],
+    "conditions": "Homogeneous 298.15 K pure water spheres. Lognormal by number, truncated at three log standard deviations.",
+    "uncertainty": "Illustrative radii and burden scale sensitivity; no fitted aerosol population or validated optical-depth mapping.",
+    "median_radius_um": [2.5, 4, 6],
+    "geometric_sigma": 1.35,
+    "log_sigma_cutoff": 3,
+    "beta550_per_burden_m_inv": [0.012, 0.024, 0.028],
+    "reference_um": 0.55,
+    "air_K": 298.15,
+    "nominal_burden": 0.5,
+    "max_spectral_tau": 0.30,
+    "water_subset_sha256": "95fa8e3b0f4397a59f872ca13ae2e5d2131d11ad275d03cf2de233503dfdcd91"
+  },
+  "fixture": {
+    "source": "T87 synthetic scene; M04 Camera and hits",
+    "conditions": "Co-located, co-aligned stationary camera rays. Grid covers common horizontal field, with centered vertical crop. Scalar Lambertian reflectance and opaque gray emissivity.",
+    "uncertainty": "Geometry and surface parameters are prescribed truth. No misregistration, optical blur, pattern noise or spatial covariance calibration.",
+    "grid_wh": [33, 25],
+    "surfaces": {
+      "target": {"z_m": 10, "projected_xy_px": [16, 12], "projected_half_xy_px": [4.2, 3.2], "reflectance": 0.64, "temperature_K": 313.15, "emissivity": 0.95},
+      "foreground": {"z_m": 4, "projected_xy_px": [14, 12], "projected_half_xy_px": [2.2, 4.2], "reflectance": 0.22, "temperature_K": 300.15, "emissivity": 0.90},
+      "background": {"z_m": 12, "projected_xy_px": [16, 12], "projected_half_xy_px": [20, 16], "reflectance": 0.30, "temperature_K": 303.15, "emissivity": 0.92}
+    },
+    "seed": 8701,
+    "gauss_order_per_knot_interval": 12,
+    "gauss_order_log_radius": 128
+  }
+}

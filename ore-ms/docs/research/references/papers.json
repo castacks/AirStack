@@ -4009,6 +4009,42 @@
         }
       ],
       "updated": "2026-12-16"
+    },
+    {
+      "id": "hale1973water",
+      "title": "Optical Constants of Water in the 200-nm to 200-μm Wavelength Region",
+      "venue_or_version": "Applied Optics 12(3), 555–563 (1973)",
+      "url": "https://doi.org/10.1364/AO.12.000555",
+      "inspection": "Inspected paper metadata and the CC0 tabulation of the published 25 °C complex index. Reused the selected data rows without reproducing the authors’ measurements.",
+      "reading_history": [
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t87/SPECTRAL_EXTINCTION_MODEL.md",
+          "inspection": "Inspected paper metadata and the CC0 tabulation of the published 25 °C complex index. Reused the selected data rows without reproducing the authors’ measurements."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/tide-t87/SPECTRAL_EXTINCTION_MODEL.md"
+      ],
+      "updated": "2026-12-16"
+    },
+    {
+      "id": "deirmendjian1964water",
+      "title": "Scattering and Polarization Properties of Water Clouds and Hazes in the Visible and Infrared",
+      "venue_or_version": "Applied Optics 3(2), 187–196 (1964)",
+      "url": "https://doi.org/10.1364/AO.3.000187",
+      "inspection": "Read the abstract discussing complete Mie calculations and size-dependent optical response. No paper results or software reproduced.",
+      "reading_history": [
+        {
+          "date": "2026-12-16",
+          "source_note": "ore-ms-research/physics-sil/tide-t87/SPECTRAL_EXTINCTION_MODEL.md",
+          "inspection": "Read the abstract discussing complete Mie calculations and size-dependent optical response. No paper results or software reproduced."
+        }
+      ],
+      "decision_notes": [
+        "ore-ms-research/physics-sil/tide-t87/SPECTRAL_EXTINCTION_MODEL.md"
+      ],
+      "updated": "2026-12-16"
     }
   ]
 }
