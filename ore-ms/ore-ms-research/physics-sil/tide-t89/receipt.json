@@ -1,0 +1,192 @@
+{
+  "schema": "ore-ms.t89.receipt.v1",
+  "baseline": "a2383880c32d65f705f999746cbb88fe6a6a2602",
+  "protocol_sha256": "86a9bbb2e7f0eca3025853168c8b30a0513e3ceb3ba67577aeefcbeebe670252",
+  "sampling": {
+    "raster_rays": 825,
+    "common_rays": 35,
+    "target_hits": 9,
+    "background_hits": 26,
+    "target_row_col": [
+      [
+        11,
+        15
+      ],
+      [
+        11,
+        16
+      ],
+      [
+        11,
+        17
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        13,
+        16
+      ],
+      [
+        13,
+        17
+      ]
+    ],
+    "max_target_slant_error_m": 0.0,
+    "center_first_hit": "target",
+    "path_m": 10,
+    "half_extent_m": 0.6,
+    "minimum_component": 4
+  },
+  "signals": [
+    {
+      "burden": 0.0,
+      "mean": [
+        1595.3334293985808,
+        1462.4925162418842,
+        1044.7287247881986,
+        66.16305261111039
+      ],
+      "sigma": [
+        40.01669563318017,
+        38.320947486223304,
+        32.41498457177172,
+        0.019368405466076297
+      ],
+      "mean_reference_relative_error": 2.220446049250313e-16,
+      "sigma_reference_relative_error": 1.0438760966735572e-11
+    },
+    {
+      "burden": 0.5,
+      "mean": [
+        1488.1419947326667,
+        1365.0292001404976,
+        975.5115320850795,
+        65.38306697195723
+      ],
+      "sigma": [
+        38.65416529602815,
+        37.02744522837752,
+        31.32912434277536,
+        0.019368405466076297
+      ],
+      "mean_reference_relative_error": 2.220446049250313e-16,
+      "sigma_reference_relative_error": 1.0438760966735572e-11
+    },
+    {
+      "burden": 1.0,
+      "mean": [
+        1393.1384831586433,
+        1278.557178467164,
+        914.0547489528084,
+        64.66330306207854
+      ],
+      "sigma": [
+        37.405093010961,
+        35.84075443496083,
+        30.332445482565504,
+        0.019368405466076297
+      ],
+      "mean_reference_relative_error": 2.220446049250313e-16,
+      "sigma_reference_relative_error": 1.0438760966735572e-11
+    }
+  ],
+  "issue": {
+    "window_W_m2_sr": [
+      39.68897301219845,
+      83.52682648560072
+    ],
+    "code_mean": [
+      550.441827154864,
+      504.90421593106595,
+      360.82736192662094,
+      2400.21209534061
+    ],
+    "code_sigma": [
+      14.30052092470724,
+      13.698949097361842,
+      11.591777173483376,
+      1.832461930221377
+    ],
+    "pmf_mass_error": [
+      2.0317081350640365e-13,
+      4.4875214655348827e-13,
+      3.0730973321624333e-13,
+      0.0
+    ],
+    "native_codes": [
+      547,
+      505,
+      353,
+      9600
+    ],
+    "adapted_codes": [
+      547,
+      505,
+      353,
+      2400
+    ],
+    "mask": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "m07_diagnostic": {
+    "case_for_diagnostic_only": "matched",
+    "status": "mismatch",
+    "used_channels": "R_code,G_code,B_code,lwir_code",
+    "decoded_statistic": [
+      0.08220155912463606,
+      0.0758899220437682,
+      0.05304780689396075,
+      64.46886446886447
+    ],
+    "matched_condition_mean_range": [
+      [
+        0.07439572227821975,
+        0.08535812461966996,
+        0.0632882174109661,
+        53.874285999085934
+      ],
+      [
+        0.16794201002643228,
+        0.2011931321674225,
+        0.1561914048868673,
+        56.42799042907586
+      ]
+    ],
+    "constant_code_sigma": [
+      46.06965443647079,
+      46.06965443647079,
+      46.06965443647079,
+      20.477034900916035
+    ],
+    "min_max_residual_sigma": 15.15122036343642,
+    "mismatch_threshold_sigma": 5
+  },
+  "causality": {
+    "seed": 8701,
+    "issue_only": true,
+    "future_observation_generated": false
+  },
+  "candidate": null,
+  "forecast": null,
+  "t08_admission": "not_executed_stopped_at_m07",
+  "m09_m08_m10_t54": "not_executed_stopped_at_m07",
+  "disposition": "C"
+}

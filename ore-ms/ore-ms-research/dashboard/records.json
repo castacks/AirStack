@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T88",
+  "through": "T89",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "0ded93d000cccb862b5200a1ba47ab991def361e",
+  "source_revision": "a2383880c32d65f705f999746cbb88fe6a6a2602",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -403,8 +403,17 @@
       "DEVELOPMENT ONLY",
       "T88 verifies projection and records forecast admission refusal",
       "The detector likelihood transfer remains unqualified. A01 produced no proposal and T08 reported missing candidate path.",
-      null,
+      "a2383880c",
       "physics-sil/tide-t88/README.md"
+    ],
+    [
+      "T89",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Sampling verified and frozen likelihood refused",
+      "Nine independent target hits. The frozen M07 likelihood returns mismatch on the T87 issue.",
+      null,
+      "physics-sil/tide-t89/README.md"
     ]
   ],
   "findings": [
@@ -802,6 +811,21 @@
         "physics-sil/tide-t88/ISSUE_TO_CANDIDATE_RECEIPT.md",
         "physics-sil/tide-t88/receipt.json",
         "physics-sil/tide-t88/parameters.json"
+      ]
+    },
+    {
+      "id": "T89-likelihood-sampling",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Fixed-ray sampling qualifies and the M07 likelihood remains incompatible",
+      "detail": "Disposition C. The 10 m PF1 fixture resolves nine target rays. The issue diagnostic misses the frozen matched likelihood by 15.15 standard deviations.",
+      "sources": [
+        "physics-sil/tide-t89/README.md",
+        "physics-sil/tide-t89/OBSERVATION_LIKELIHOOD_AND_SAMPLING.md",
+        "physics-sil/tide-t89/END_TO_END_VERIFICATION.md",
+        "physics-sil/tide-t89/receipt.json"
       ]
     }
   ],
@@ -1532,14 +1556,28 @@
         "Primary detector-likelihood transfer and forecast admission",
         "BLOCKED"
       ]
+    ],
+    "T89": [
+      [
+        "Fixed-ray reference code law and PF1 sample support",
+        "PASS"
+      ],
+      [
+        "Frozen M07 likelihood compatibility",
+        "FAIL"
+      ],
+      [
+        "Primary candidate and forecast admission",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-16",
-  "latest_result_label": "Synthetic projection verified with interface refusal",
-  "next_decision_label": "Program Director review of one detector transfer",
-  "next_decision_detail": "Qualify the T87-to-M07 issue-code likelihood on one fixed 10 m synthetic ray. M12 HIL calibration remains deferred.",
+  "latest_result_label": "Sampling qualified and M07 likelihood refused",
+  "next_decision_label": "Program Director review of a T87-native likelihood",
+  "next_decision_detail": "Authorize the T87 encoded-observation likelihood at the M08 conditioning boundary. Physical calibration remains deferred to M12 HIL.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T88",
+  "latest_scientific_result": "T89",
   "runtime_name": "airstack-dev-372"
 }
