@@ -1,0 +1,191 @@
+{
+  "schema": "ore-ms.t90.receipt.v1",
+  "baseline": "2076bcb6a5373899179ba942dd0030ac92c9b000",
+  "protocol_sha256": "062631fe2378eda62c31e6bccb540fe7c9523eb7869441da833c8dce4a9c1516",
+  "t89_source_sha256": "93a6c0f3c4ec727a7278e039cb014e7077b0b07b88d94190839cfd761f1882b5",
+  "synthetic_issue": {
+    "id": "t90-fixed-001",
+    "domain": "t87-t89-fixed-10m-v1",
+    "support": {
+      "world_frame": "receiver",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "end_m": [
+        10,
+        0,
+        0
+      ],
+      "first_hit": "target",
+      "pixel_row_col": [
+        12,
+        16
+      ]
+    },
+    "end_ns": 995000000,
+    "available_ns": 998000000,
+    "cutoff_ns": 1000000000,
+    "codes": [
+      547,
+      505,
+      353,
+      2400
+    ]
+  },
+  "scorer_only": {
+    "target_hits": 9,
+    "optical_scenario_burden": 0.5
+  },
+  "sensor_verification": {
+    "relative_mean_error": 4.440892098500626e-16,
+    "relative_sigma_error": 1.0438760966735572e-11,
+    "max_normalized_covariance_error": 0.012854635015787874,
+    "log_reference_error": 3.410605131648481e-13,
+    "rgb_rail_log_masses": [
+      -1411.56144202723,
+      -12625.911976773588
+    ],
+    "remote_log_probability": -5005.982796567981,
+    "zero_shot_log_probability": -0.34328246507759413
+  },
+  "conditioning_verification": {
+    "independent_max_weight_error": 3.122502256758253e-17,
+    "direct_bank_total_variation": 0.0005467549129947612,
+    "weight_sum": 1.0,
+    "low_ess_control": 1.0,
+    "low_ess_reason": "latent_particles_insufficient",
+    "fallback_reason": "no_admissible_codes",
+    "prior_burden_mean": [
+      0.5044720437242849,
+      0.5068120232660421,
+      0.5057308231766695,
+      0.5031268931075168,
+      0.49765635222858284
+    ],
+    "posterior_burden_mean": [
+      0.5035008485844079,
+      0.4988530331932729,
+      0.4831561612615795,
+      0.5080159744423054,
+      0.5040299313348302
+    ],
+    "prior_burden_sd": [
+      0.19589640910964576,
+      0.1952611573429711,
+      0.19510088827864744,
+      0.1965707475935426,
+      0.19851991566647118
+    ],
+    "posterior_burden_sd": [
+      0.012935865923688193,
+      0.14869202900413336,
+      0.18893600540539587,
+      0.1889892555606357,
+      0.1861574224902808
+    ]
+  },
+  "status": "conditioned",
+  "ess": 170.19559417696144,
+  "horizons_s": [
+    0,
+    2,
+    6,
+    18,
+    48
+  ],
+  "t87_scenario_direct_transmission_p05_p50_p95": [
+    [
+      [
+        0.8820987541537838,
+        0.9472701759177191
+      ],
+      [
+        0.8317500459574947,
+        0.9235325264689157
+      ],
+      [
+        0.8207836954562312,
+        0.9182544979930596
+      ],
+      [
+        0.823621490558445,
+        0.9196244018216743
+      ],
+      [
+        0.8214348415966147,
+        0.9185690622421386
+      ]
+    ],
+    [
+      [
+        0.8858924258922753,
+        0.9490271992611321
+      ],
+      [
+        0.887088621521571,
+        0.9495803042950857
+      ],
+      [
+        0.8937873365078668,
+        0.9526700424423069
+      ],
+      [
+        0.8870465322834628,
+        0.94956065953217
+      ],
+      [
+        0.8856123333056374,
+        0.9488976230260415
+      ]
+    ],
+    [
+      [
+        0.8908359950253198,
+        0.9513103913547352
+      ],
+      [
+        0.9387543437320516,
+        0.9730780279888377
+      ],
+      [
+        0.9553023118288404,
+        0.9804481674470503
+      ],
+      [
+        0.9524574942965573,
+        0.9791855722694773
+      ],
+      [
+        0.9497201966853163,
+        0.9779699437287009
+      ]
+    ]
+  ],
+  "forecast_band_um": [
+    0.55,
+    11.0
+  ],
+  "posterior_sha256": "19583d1d4a7582c78b3d977593faa3a7f908b6681d0a9241e65ced48ca0a879e",
+  "m09": {
+    "case": "domain_unknown",
+    "realization": "t90-fixed-001",
+    "split": "holdout",
+    "model": "physics",
+    "size": "768",
+    "seed": "901",
+    "mode": "joint",
+    "status": "abstain",
+    "flags": "domain_unknown",
+    "novelty": "",
+    "novel": "",
+    "location": "",
+    "scale": ""
+  },
+  "candidate": null,
+  "forecast_arrival": null,
+  "t08": "not_executed_m09_domain_unavailable",
+  "m10_t54": "not_executed_upstream_admission_unavailable",
+  "disposition": "B"
+}

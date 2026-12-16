@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T89",
+  "through": "T90",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "a2383880c32d65f705f999746cbb88fe6a6a2602",
+  "source_revision": "2076bcb6a5373899179ba942dd0030ac92c9b000",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -412,8 +412,17 @@
       "DEVELOPMENT ONLY",
       "Sampling verified and frozen likelihood refused",
       "Nine independent target hits. The frozen M07 likelihood returns mismatch on the T87 issue.",
-      null,
+      "2076bcb6a",
       "physics-sil/tide-t89/README.md"
+    ],
+    [
+      "T90",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "T87-native issue likelihood conditions M08",
+      "ESS 170.20 on the unchanged trajectory bank. M09 abstained on the unsupported observation domain.",
+      null,
+      "physics-sil/tide-t90/README.md"
     ]
   ],
   "findings": [
@@ -826,6 +835,22 @@
         "physics-sil/tide-t89/OBSERVATION_LIKELIHOOD_AND_SAMPLING.md",
         "physics-sil/tide-t89/END_TO_END_VERIFICATION.md",
         "physics-sil/tide-t89/receipt.json"
+      ]
+    },
+    {
+      "id": "T90-candidate-observation-likelihood",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Candidate code likelihood and frozen M08 conditioning verified",
+      "detail": "Disposition B. Direct bank weighting agreed within 5.47 × 10⁻⁴ total variation. There is no admitted T90 candidate or T08 receipt.",
+      "sources": [
+        "physics-sil/tide-t90/README.md",
+        "physics-sil/tide-t90/CANDIDATE_LIKELIHOOD_DERIVATION.md",
+        "physics-sil/tide-t90/INTEGRATION_AND_VERIFICATION.md",
+        "physics-sil/tide-t90/receipt.json",
+        "physics-sil/tide-t90/posterior.json"
       ]
     }
   ],
@@ -1570,14 +1595,28 @@
         "Primary candidate and forecast admission",
         "NOT EVALUATED"
       ]
+    ],
+    "T90": [
+      [
+        "Independent sensor code law and posterior checks",
+        "PASS"
+      ],
+      [
+        "M09 checkpoint observation-domain compatibility",
+        "BLOCKED"
+      ],
+      [
+        "T08 candidate receipt and downstream evaluation",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-16",
-  "latest_result_label": "Sampling qualified and M07 likelihood refused",
-  "next_decision_label": "Program Director review of a T87-native likelihood",
-  "next_decision_detail": "Authorize the T87 encoded-observation likelihood at the M08 conditioning boundary. Physical calibration remains deferred to M12 HIL.",
+  "latest_result_label": "T87-native likelihood conditions the frozen M08 bank",
+  "next_decision_label": "Program Director review of T87-domain M09 qualification",
+  "next_decision_detail": "Qualify the M09 issue representation and checkpoint for the T87 domain on the existing 10 m fixture.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T89",
+  "latest_scientific_result": "T90",
   "runtime_name": "airstack-dev-372"
 }

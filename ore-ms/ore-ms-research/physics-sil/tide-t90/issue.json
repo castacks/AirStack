@@ -1,0 +1,31 @@
+{
+  "id": "t90-fixed-001",
+  "domain": "t87-t89-fixed-10m-v1",
+  "support": {
+    "world_frame": "receiver",
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "end_m": [
+      10,
+      0,
+      0
+    ],
+    "first_hit": "target",
+    "pixel_row_col": [
+      12,
+      16
+    ]
+  },
+  "end_ns": 995000000,
+  "available_ns": 998000000,
+  "cutoff_ns": 1000000000,
+  "codes": [
+    547,
+    505,
+    353,
+    2400
+  ]
+}
