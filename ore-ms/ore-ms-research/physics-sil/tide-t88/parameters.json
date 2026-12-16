@@ -1,0 +1,43 @@
+{
+  "schema": "ore-ms.t88.parameters.v1",
+  "reference": {
+    "sources": ["../tide-t87/parameters.json", "../tide-t87/observation.py", "../tide-t87/water.csv"],
+    "role": "unchanged reference-camera characteristics, aperture, spectral bands, noise, brightness and fog",
+    "claim_limit": "nominal synthetic sensor transfer; M07 detector likelihood and physical cross-camera registration unqualified"
+  },
+  "raster_conversion": {
+    "sources": ["../../m09/common.py", "../../m10/preflight/baseline.py", "../../m10/preflight/TASK_CORPUS_CONTRACT.md", "adapter.py"],
+    "channel_order": ["R", "G", "B", "LWIR"],
+    "dtype": "uint16",
+    "rgb_endpoint_electrons": [0, 11071],
+    "rgb_exposure_s": 0.004,
+    "rgb_relative_gain": 1,
+    "rgb_code_range": [0, 4095],
+    "lwir_t87_code_range": [0, 16383],
+    "lwir_output_code_range": [0, 4095],
+    "lwir_window_blackbody_endpoint_K": [280, 330],
+    "lwir_mapping": "fixed endpoint scaling, rounded to nearest integer",
+    "validity_mask": {"0": "unsupported", "1": "interior code", "2": "rail"}
+  },
+  "projection": {
+    "sources": ["../../m04/geometry.py", "../../m10/preflight/config.json", "../tide-t87/parameters.json"],
+    "grid_wh": [33, 25],
+    "pf1_focal_px": 20,
+    "principal_point_px": [16, 12],
+    "t87_common_hfov_deg": 18,
+    "pixel_centers": "zero based integers, half-pixel outer boundaries",
+    "world_mapping": "world longitudinal X = camera z, world Y = camera x, world Z = camera y",
+    "extrinsics": "ideal co-location and co-orientation for RGB and LWIR; identity within the T87 optical frame",
+    "visibility_scope": "only rays in the paired T87 field with M04 first-hit surfaces are sampled"
+  },
+  "forecaster": {
+    "sources": ["../../m07/config.json", "../../m08/config.json", "../../m08/dynamics.py", "../predictive-interface/contract.py"],
+    "path_length_m": 10,
+    "horizon_ns": 2000000000,
+    "t87_scenario_extinction_per_unit_burden_m_inv_at_550_nm": 0.024,
+    "primary_burden": 0.5,
+    "claim_limit": "authored static fog; no conditioned T88 forecast, primary M08 disposition out_of_domain"
+  },
+  "source_hashes": "SOURCE_SHA256SUMS.txt",
+  "schedule_and_tolerances": "protocol.json"
+}

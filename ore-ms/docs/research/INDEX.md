@@ -9,6 +9,7 @@ protocols can contain proposed follow-ups that later findings have already close
 | Topic | Entry point |
 |---|---|
 | ORE-MS engineering dashboard | [Offline dashboard](../../ore-ms-research/dashboard/index.html) · [Regeneration and status guide](../../ore-ms-research/dashboard/README.md) · [Reconciliation](../../ore-ms-research/dashboard/RECONCILIATION.md) |
+| ORE-MS synthetic forecast admission | [T88 detector transfer, projection and receipt](../../ore-ms-research/physics-sil/tide-t88/README.md) |
 | ORE-MS RGB–LWIR SIL observation operator | [T87 numerical verification and interface readiness](../../ore-ms-research/physics-sil/tide-t87/README.md) |
 | ORE-MS single-path physical calibration qualification | [T86 evidence and measurement gaps](../../ore-ms-research/physics-sil/tide-t86/README.md) |
 | ORE-MS RGB–thermal forecast-to-task audit | [T85 physics, forecast interface and evidence design](../../ore-ms-research/physics-sil/tide-t85/README.md) |

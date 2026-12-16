@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T87",
+  "through": "T88",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "7451042215cd17fcbee9de893fdb8043eb693b69",
+  "source_revision": "0ded93d000cccb862b5200a1ba47ab991def361e",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -394,8 +394,17 @@
       "DEVELOPMENT ONLY",
       "RGB–LWIR SIL observation operator verified",
       "All 15 numerical checks passed. Frozen M09 abstained and M10/T54 exercised software interfaces. Detector transfer and forecast receipt remain unqualified.",
-      null,
+      "0ded93d00",
       "physics-sil/tide-t87/README.md"
+    ],
+    [
+      "T88",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "T88 verifies projection and records forecast admission refusal",
+      "The detector likelihood transfer remains unqualified. A01 produced no proposal and T08 reported missing candidate path.",
+      null,
+      "physics-sil/tide-t88/README.md"
     ]
   ],
   "findings": [
@@ -777,6 +786,22 @@
         "physics-sil/tide-t87/FOUR_REGIME_VERIFICATION.md",
         "physics-sil/tide-t87/evidence.json",
         "physics-sil/tide-t87/smoke.json"
+      ]
+    },
+    {
+      "id": "T88-synthetic-admission",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Common T87–PF1 rays and fixed code conversion verified",
+      "detail": "Disposition C. Thirty-five common rays included one target ray. Frozen M09/M08 abstained, primary T08 was unavailable and the existing T54 positive control admitted.",
+      "sources": [
+        "physics-sil/tide-t88/README.md",
+        "physics-sil/tide-t88/DETECTOR_AND_PROJECTION_TRANSFER.md",
+        "physics-sil/tide-t88/ISSUE_TO_CANDIDATE_RECEIPT.md",
+        "physics-sil/tide-t88/receipt.json",
+        "physics-sil/tide-t88/parameters.json"
       ]
     }
   ],
@@ -1493,14 +1518,28 @@
         "Forecast-conditioned paired detector transfer and receipt",
         "BLOCKED"
       ]
+    ],
+    "T88": [
+      [
+        "Fixed code format, projection and first-hit verification",
+        "PASS"
+      ],
+      [
+        "Frozen positive and spatial refusal controls",
+        "PASS"
+      ],
+      [
+        "Primary detector-likelihood transfer and forecast admission",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-16",
-  "latest_result_label": "Numerically verified RGB–LWIR SIL operator",
-  "next_decision_label": "Program Director review of one SIL interface qualification",
-  "next_decision_detail": "Qualify a single same-path synthetic issue-to-candidate record and forecast receipt. The M12 physical bench remains deferred.",
+  "latest_result_label": "Synthetic projection verified with interface refusal",
+  "next_decision_label": "Program Director review of one detector transfer",
+  "next_decision_detail": "Qualify the T87-to-M07 issue-code likelihood on one fixed 10 m synthetic ray. M12 HIL calibration remains deferred.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T87",
+  "latest_scientific_result": "T88",
   "runtime_name": "airstack-dev-372"
 }

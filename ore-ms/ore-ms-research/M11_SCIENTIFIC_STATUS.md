@@ -112,8 +112,18 @@ checks across clear, fog, partial solid obstruction and their combined control.
 Frozen M09 abstained on the unqualified T87 issue context. The frozen M10
 interface executed and T54 preserved its decisions on missing forecast
 context. A same-path issue-to-candidate sensor transfer and admitted receipt
-remain open. The T87 proposal is one interface qualification for Director review.
+remained open at T87. The Director accepted disposition B and authorized T88.
 [T87 evidence](physics-sil/tide-t87/README.md) · [Parameters](physics-sil/tide-t87/PARAMETER_PROVENANCE_REGISTER.md)
+
+## T88 synthetic forecast admission
+
+**Disposition C.** On the fixed nominal fog record, the PF1 projection and
+code-format adapter verified independently. T87-to-M07 detector likelihood
+transfer remains unqualified. Frozen M09 and M08 abstained. The common
+projection resolves one target ray, and A01 returned no proposal. Frozen T08
+returned unavailable for the primary and rejected the 4 m path substitution
+control. The frozen positive receipt admitted on its own realization.
+M12 physical calibration remains deferred. [T88 evidence](physics-sil/tide-t88/README.md)
 
 ## Traceability and gates
 
