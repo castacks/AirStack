@@ -1,0 +1,613 @@
+{
+  "task": "T86",
+  "baseline": "6bfc075241b04ab115f63f6fc33e69797a924da4",
+  "disposition": "C",
+  "qualified_paths": 0,
+  "complete_physical_receipts": 0,
+  "candidate_records_audited": 1,
+  "selected_record": {
+    "episode": "SubT-MRS/RC7/SmokeRoom",
+    "anchor_offset_ns": 245000000000,
+    "rgb": {
+      "member": "SmokeRoom_Folder/cam_0/6013.png",
+      "timestamp_ns": 1676768019055762539,
+      "sha256": "1a5fcc42349b610026e30aa9b6d285c657b19924873e41a0f26049d768270256"
+    },
+    "lwir": {
+      "member": "SmokeRoom_Folder/thermal/7313.png",
+      "timestamp_ns": 1676768019066666668,
+      "sha256": "8a81993c818114aeffcebad3137e64619c3c72a993c73a2158f799ac38a4f31b"
+    },
+    "nominal_difference_ns": 10904129,
+    "exposure_sync_qualified": false
+  },
+  "first_blocking_boundary": "Independent target/foreground geometry and first-hit optical path bound to native exposures",
+  "route": "B minimal controlled physical bench",
+  "next_task": "One observation-operator qualification on a named fixed bench path after dossier acceptance and Program Director authorization",
+  "executed_measurements_or_experiments": false,
+  "local_raw_packet_available": false,
+  "sources": {
+    "T49": {
+      "path": "physics-sil/public-data-qualification/T49_PUBLIC_DATA_QUALIFICATION.md",
+      "sha256": "76683604e9c7490bb603284b700e9e4016efe341dfcec8830d67e99e71f09584"
+    },
+    "T50": {
+      "path": "physics-sil/tide-spatial-tail/T50_DNS_SPATIAL_TAIL_RESULT.md",
+      "sha256": "5c686e7ef6e4be4c1d4242a4d42feafca1dd25adf1d51eb2683080fce0d86902"
+    },
+    "T51": {
+      "path": "physics-sil/plif-observation-qualification/T51_PLIF_OBSERVATION_QUALIFICATION.md",
+      "sha256": "3bc25b52608545eaa0a1deb233040b4fbca22a52021517d7ef3b63420b0633c0"
+    },
+    "T52": {
+      "path": "physics-sil/plif-observation-qualification/T52_EVIDENCE_AND_CALIBRATION.md",
+      "sha256": "8077c7296da6809a7c5d88bdc69d4c74c20ad8fe30dc891d76933e34e1c50c40"
+    },
+    "T53": {
+      "path": "physics-sil/fusion-propagation/T53_INTEGRATION_READINESS.md",
+      "sha256": "9fe655973cdde5820ed79adc530905aa05c3d4173bc70b7bee0209c47922f13d"
+    },
+    "T54": {
+      "path": "m10/forecast-consumer/evidence/controls.json",
+      "sha256": "4377018ac340091077deccb84b48e16093bac0de3305e5552cfb859b7140f9c7"
+    },
+    "T55": {
+      "path": "physics-sil/fusion-propagation/T55_COHORT_QUALIFICATION.md",
+      "sha256": "ffbce8c2df338aeba209d8677ce438313795f95cb8f8dfa6e1b235c55fb58780"
+    },
+    "T56": {
+      "path": "physics-sil/fusion-propagation/T56_SMOKEROOM_EPISODE_RECOVERY.md",
+      "sha256": "ec128b86728c9c524fcd3dd637603477e07494c14e5d41b9da1933627e104f7e"
+    },
+    "T56 manifest": {
+      "path": "physics-sil/fusion-propagation/T56_EPISODE_MANIFEST.json",
+      "sha256": "9c0dc3f1176366ebc0d2d4555fe9ef4d31fd33df6f052bbd08e939846c4fa906"
+    },
+    "T56 hashes": {
+      "path": "physics-sil/fusion-propagation/T56_INPUT_SHA256SUMS.txt",
+      "sha256": "dfcda72f9a3ae1a82eed4af1a2f17d5e0fb732a12c4f76bd460e048deda90000"
+    },
+    "T57": {
+      "path": "physics-sil/fusion-propagation/t57-design/README.md",
+      "sha256": "33b2d5419029da08c800e5e9787e8f2c5d4da52a21b55f3aaeef8c6dca5444a3"
+    },
+    "T58": {
+      "path": "physics-sil/target-scene-validation/README.md",
+      "sha256": "6ddf5351a52af3da32ea6944efa01a1d9baf5b8e55eee7bc3f82e5797f98fafa"
+    },
+    "T82": {
+      "path": "physics-sil/tide-t82/OBSERVATION_REQUIREMENTS.md",
+      "sha256": "cb3c198262b27d245f8bfff9251ab186f413b12aeee33a2129d62230cbbe9755"
+    },
+    "T84": {
+      "path": "physics-sil/tide-t84/INDEPENDENT_EVIDENCE_REQUIREMENTS.md",
+      "sha256": "901bac8f729eab57c28287ad78eb4952013a921590bf24fc55512ea768249294"
+    },
+    "T85": {
+      "path": "physics-sil/tide-t85/GO_NO_GO_DESIGN_BASIS.md",
+      "sha256": "4569a94eb7c4ce4104dc52535c0e1932598b43f529251177aa05815cbbacaf0e"
+    },
+    "T08": {
+      "path": "physics-sil/predictive-interface/README.md",
+      "sha256": "2112b90ea8b7c371ee9dd14bc4ff46c700e341c6321067529dac0f0e89875fc5"
+    },
+    "M08": {
+      "path": "m08/contract.py",
+      "sha256": "63ac4f892cb5ba0e2c3bf0ceeb40adb238eaf558785b09a159369d33a3a407f7"
+    },
+    "M09": {
+      "path": "m09/infer.py",
+      "sha256": "e6e38837ecf2e5cc4a763c87338868d20d7f6abab8c780998239f20ffc5bc885"
+    },
+    "M10": {
+      "path": "m10/experiment/model.py",
+      "sha256": "2c37a7c07e4b1057d88fb33f7b2e45a8b3754b866daf60c4a507f6b304b5d88f"
+    },
+    "M12": {
+      "path": "M12_BENCH_READINESS_R1.md",
+      "sha256": "37f639b6c53ddd3582e0e1735626fc054c50cbfe5000098cd3262eb298370efa"
+    },
+    "M12 protocol": {
+      "path": "M12_STATIONARY_FORECAST_PROTOCOL.md",
+      "sha256": "acde33991f639d360e9699de52cd20937a210829886d16af370967af06475aff"
+    }
+  },
+  "measurement_fields": [
+    {
+      "id": "A01",
+      "category": "A",
+      "field": "Camera intrinsics, relative positions and orientations",
+      "units": "px, m, rotation matrix",
+      "availability": "Partial",
+      "uncertainty": "No validated extrinsic/pose uncertainty for pair",
+      "qualification": "Rig metadata only",
+      "sources": [
+        "T56",
+        "T56 manifest"
+      ],
+      "provenance": "Publisher RGB MEI and LWIR pinhole; camera-to-IMU transforms preserved, including unqualified thermal last row."
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "field": "Sensor world poses at exposure and path frame",
+      "units": "m, rotation, ns",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "Reference ZIP has integrated odometry and IMU, without a qualified exposure-to-camera/path pose join."
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "field": "Named target location, orientation and range",
+      "units": "ID, m, rotation",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56"
+      ],
+      "provenance": "No target pose or depth label in recovered reference headers."
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "field": "Per-band slant length and endpoints, including reference beam/ROI support",
+      "units": "m, frame ID",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "No surveyed target/foreground hit or independently measured common path."
+    },
+    {
+      "id": "A05",
+      "category": "A",
+      "field": "Target and foreground shape, first hit and obstruction",
+      "units": "m, IDs, depth ordering",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T58"
+      ],
+      "provenance": "T58 independent USD scene is separate from the physical exposures."
+    },
+    {
+      "id": "A06",
+      "category": "A",
+      "field": "Visible fraction, target support and no-hit state",
+      "units": "fraction, pixels",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "Independent projected support and visible/hidden mask are absent."
+    },
+    {
+      "id": "A07",
+      "category": "A",
+      "field": "RGB–LWIR correspondence and residual uncertainty",
+      "units": "px, mapping digest",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "Different grids and unknown scene depth; no qualified common grid or residual."
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "field": "Co-timed environmental reference quantity and calibration",
+      "units": "T dimensionless, optical depth dimensionless, extinction m⁻¹",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T49",
+        "T52"
+      ],
+      "provenance": "Separate normalized PLIF, solver scalar and PID records are not path references for this pair."
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "field": "Reference spatial support and path overlap",
+      "units": "m, footprint/ROI",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M12"
+      ],
+      "provenance": "No beam, probe volume or view mask surveyed against both camera paths."
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "field": "Reference temporal support and relation to exposures",
+      "units": "ns, integration interval",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "No independently timed optical reference trace."
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "field": "Reference measurement uncertainty and cross-band covariance",
+      "units": "in reference units, covariance",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M12"
+      ],
+      "provenance": "No calibrated reference, dark/clear/drift record or joint error budget."
+    },
+    {
+      "id": "B05",
+      "category": "B",
+      "field": "Physical optical-depth/extinction transfer and direct/path radiance split",
+      "units": "dimensionless, m⁻¹, W m⁻² sr⁻¹ µm⁻¹",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M12"
+      ],
+      "provenance": "No independent source/detector, measured attenuation or validated latent/optical mapping."
+    },
+    {
+      "id": "B06",
+      "category": "B",
+      "field": "Wavelength-dependent transport and reference band weighting",
+      "units": "nm or µm, dimensionless T",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M12 protocol"
+      ],
+      "provenance": "No matched spectral transmittance or documented transfer to M08 550 nm and 11 µm targets."
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "field": "Original image ordinals and code representation",
+      "units": "px, bits, SHA-256",
+      "availability": "Available",
+      "uncertainty": "Pinned identity; physical signal uncertainty unknown",
+      "qualification": "Byte provenance only",
+      "sources": [
+        "T56 manifest",
+        "T56 hashes"
+      ],
+      "provenance": "Prior CRC/SHA-256 and native ordinal checks. RGB 640×480×3, 8-bit. LWIR 640×512×1, 16-bit."
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "field": "Sensor identities and calibration for exact camera/lens/mode",
+      "units": "stream IDs, serials, calibration IDs",
+      "availability": "Partial",
+      "uncertainty": "Serial/mode and radiometric validity unbound",
+      "qualification": "Stream and rig provenance only",
+      "sources": [
+        "T56 manifest",
+        "T56",
+        "M12"
+      ],
+      "provenance": "Named cam_0/thermal streams and rig calibration digests. Exact serial, optics, certificate and configuration join unqualified."
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "field": "Spectral response, windows and throughput by mode",
+      "units": "wavelength, relative response",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M12"
+      ],
+      "provenance": "No traceable camera/reference response in the selected acquisition modes."
+    },
+    {
+      "id": "C04",
+      "category": "C",
+      "field": "Exposure/integration, gain and raw availability mode",
+      "units": "ns, gain, offsets",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M12"
+      ],
+      "provenance": "No mode-bound exposure metadata or witnessed exposure-active intervals."
+    },
+    {
+      "id": "C05",
+      "category": "C",
+      "field": "Radiometric conversion and thermal processing semantics",
+      "units": "code, W m⁻² sr⁻¹ µm⁻¹ or calibrated equivalent",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M12"
+      ],
+      "provenance": "16-bit export alone does not establish calibrated radiance, temperature or processing history."
+    },
+    {
+      "id": "C06",
+      "category": "C",
+      "field": "Noise, rails, repeatability, drift and processing state",
+      "units": "code SD, radiance SD, covariance",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M12"
+      ],
+      "provenance": "No same-mode linearity/noise/rail characterization, AGC, NUC or resampling provenance."
+    },
+    {
+      "id": "C07",
+      "category": "C",
+      "field": "Nominal timestamps and synchronization uncertainty",
+      "units": "ns",
+      "availability": "Partial",
+      "uncertainty": "Nominal +10,904,129 ns export difference exact; exposure offset and uncertainty unknown",
+      "qualification": "Timestamp identity only",
+      "sources": [
+        "T56 manifest",
+        "T56"
+      ],
+      "provenance": "Original export list ordinals and raw-header lineage. No clock/delivery qualification."
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "field": "Independent target presence/absence or state label",
+      "units": "ID, category, ns",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "Recovered IMU/odometry has no target annotation; unlabeled image has no negative label."
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "field": "Target and background visible contrast, LWIR temperature/emissivity",
+      "units": "radiance, K, dimensionless emissivity",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M12"
+      ],
+      "provenance": "No traceable material, illumination or reference thermal measurements for the pair."
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "field": "Independent task obstruction and feasibility label",
+      "units": "category, mask, fraction",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "No visible support or first-hit reference under the target task convention."
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "field": "Actual M09 admitted issue inputs and validity masks",
+      "units": "four codes, mode, masks",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "M09"
+      ],
+      "provenance": "Archive images did not enter the frozen environmental surrogate. Physical-to-code transfer absent."
+    },
+    {
+      "id": "D05",
+      "category": "D",
+      "field": "M09 outputs and detector output semantics for the record",
+      "units": "location/scale and novelty; detector center px and score",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "M09",
+        "M10",
+        "T56"
+      ],
+      "provenance": "Only schemas/source are known; no M09 inference or M10 B01/B02 proposal record."
+    },
+    {
+      "id": "D06",
+      "category": "D",
+      "field": "Independent task-center correctness and reference uncertainty",
+      "units": "px, binary correctness",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "No scorer-held center/absence and support label independent of detector confidence."
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "field": "Clock epoch/reset and issue timestamp",
+      "units": "opaque ID, ns",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T08"
+      ],
+      "provenance": "Native ordinal key is not a witnessed reset/issue event."
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "field": "Information available before issue and admitted code digest",
+      "units": "ns, SHA-256, mask/status",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T08"
+      ],
+      "provenance": "Native image payload pins do not establish timely delivery, availability or admissible issue transfer."
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "field": "Forecast horizon, target quantity and support",
+      "units": "s, dimensionless T, m",
+      "availability": "Fixture only",
+      "uncertainty": "No physical time/path uncertainty bound",
+      "qualification": "No physical forecast",
+      "sources": [
+        "T08",
+        "M08",
+        "T54"
+      ],
+      "provenance": "+2 s, nominal 10 m, fixed-band direct transmission in frozen replay; no corresponding physical forecast here."
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "field": "Forecast model/config, validity flags, conditioning and ESS",
+      "units": "hashes, flags, ESS",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "M08",
+        "T54",
+        "T56"
+      ],
+      "provenance": "No physical forecast row, nuisance eligibility or admitted-channel receipt."
+    },
+    {
+      "id": "E05",
+      "category": "E",
+      "field": "Forecast publication and independent full-byte receipt",
+      "units": "ns, SHA-256",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T08",
+        "T56"
+      ],
+      "provenance": "No witness for physical forecast arrival before target exposure."
+    },
+    {
+      "id": "E06",
+      "category": "E",
+      "field": "Candidate capture and delivery times with synchronization",
+      "units": "ns, exposure interval and covariance",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "Native pair has only nominal export stamps; no actual target exposure or availability event."
+    },
+    {
+      "id": "E07",
+      "category": "E",
+      "field": "Candidate-to-observation/path binding and calibrated registration",
+      "units": "opaque IDs, digest, px",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T08",
+        "T56",
+        "T57"
+      ],
+      "provenance": "No B01/B02 proposal, path/transform join or registration uncertainty for a candidate."
+    },
+    {
+      "id": "E08",
+      "category": "E",
+      "field": "Actual M10 decision, abstention or T54 action",
+      "units": "enum, reason, ns, px",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T54",
+        "M10",
+        "T56"
+      ],
+      "provenance": "T56 recorded zero qualified integration opportunities. No A01/T54 run on this pair."
+    },
+    {
+      "id": "E09",
+      "category": "E",
+      "field": "Sealed correctness label and causal scoring join",
+      "units": "hash, outcome, ns",
+      "availability": "Missing",
+      "uncertainty": "Unknown for this path",
+      "qualification": "Blocking",
+      "sources": [
+        "T56",
+        "T57"
+      ],
+      "provenance": "No independent optical/task reference or ordering witness for a physical score."
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T85",
+  "through": "T86",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "37c1aaccbd47c12e59155efd22bc38813532cb3b",
+  "source_revision": "6bfc075241b04ab115f63f6fc33e69797a924da4",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -376,8 +376,17 @@
       "DEVELOPMENT ONLY",
       "RGB–thermal design audit identifies calibration as the first blocker",
       "Reduced coupled optics and forecast admission are verified in declared fixtures. The calibrated forecast-to-task relationship and physical receipt remain open.",
-      null,
+      "6bfc07524",
       "physics-sil/tide-t85/README.md"
+    ],
+    [
+      "T86",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Existing single-path evidence does not qualify",
+      "The selected RC7 pair has pinned images and nominal timestamps. No independently bound target/foreground path, radiometric reference or witnessed forecast receipt exists in the reviewed record.",
+      null,
+      "physics-sil/tide-t86/README.md"
     ]
   ],
   "findings": [
@@ -728,6 +737,21 @@
         "physics-sil/tide-t85/CAPABILITY_AND_GAP_MATRIX.md",
         "physics-sil/tide-t85/CALIBRATED_EVALUATION_DESIGN.md",
         "physics-sil/tide-t85/disposition.json"
+      ]
+    },
+    {
+      "id": "T86-path-qualification",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Retained sensor pair lacks a qualified physical target path",
+      "detail": "Disposition C. Calibration review identifies the first missing target/first-hit path boundary and specifies one controlled bench operator qualification for Director review.",
+      "sources": [
+        "physics-sil/tide-t86/README.md",
+        "physics-sil/tide-t86/MEASUREMENT_FIELD_REGISTER.md",
+        "physics-sil/tide-t86/ISSUE_TO_CANDIDATE_RECEIPT.md",
+        "physics-sil/tide-t86/qualification.json"
       ]
     }
   ],
@@ -1416,13 +1440,27 @@
         "Forecast-informed RGB–thermal task improvement",
         "NOT EVALUATED"
       ]
+    ],
+    "T86": [
+      [
+        "Bounded evidence and provenance audit",
+        "PASS"
+      ],
+      [
+        "Physical surveyed path and timed issue-to-candidate receipt",
+        "BLOCKED"
+      ],
+      [
+        "Observation-operator calibration and physical forecast assessment",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-16",
   "latest_result_label": "Verified parameter-aware forecast engine",
-  "next_decision_label": "Program Director review of one fixed-path transfer",
-  "next_decision_detail": "Check existing calibration and receipt evidence against a single qualified RGB/LWIR issue-to-candidate geometry, or record the precise missing fields.",
+  "next_decision_label": "Program Director review of one bench qualification",
+  "next_decision_detail": "Consider one fixed-path observation-operator qualification after accepting a named rig dossier and required approval.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T83",
   "runtime_name": "airstack-dev-372"

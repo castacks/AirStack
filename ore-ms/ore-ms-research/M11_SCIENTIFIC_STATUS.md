@@ -95,6 +95,16 @@ surveyed fixed-path transfer using existing records. T84 mathematical
 phase closure and all M11 qualification gates retain their scope.
 [T85 design basis](physics-sil/tide-t85/GO_NO_GO_DESIGN_BASIS.md)
 
+## T86 single-path calibration evidence
+
+The existing RC7 pair is verified at the payload and nominal timestamp
+boundary. The target and first-hit physical path, radiometric transfer,
+exposure and arrival timing, and independent task reference remain
+unqualified. No reviewed record supplies a complete path or physical
+forecast receipt. The single proposed follow-up is a Program Director
+review of one bench observation-operator qualification. Existing M11
+and M12 gates retain their scope. [T86 qualification](physics-sil/tide-t86/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)
