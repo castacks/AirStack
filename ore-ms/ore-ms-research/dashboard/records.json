@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T83",
+  "through": "T84",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "a06c5f913b85ed208ff502e7128ef2d56dee531e",
+  "source_revision": "26387c1c1d9fdb3b274c485616f735aff5074f60",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -358,8 +358,17 @@
       "DEVELOPMENT ONLY",
       "Parameter-aware forecasting verified",
       "Joint parameter and latent state weights preserve rate–spectrum dependence. Forecast effects under two illustrative distributions remain below the materiality rule.",
-      null,
+      "26387c1c1",
       "physics-sil/tide-t83/README.md"
+    ],
+    [
+      "T84",
+      "M11",
+      "PASS",
+      "Candidate forecasting implementation phase closed",
+      "Closure applies to the verified mathematical and synthetic scope. Frozen M05–M08, all research candidates and the T78 archive are retained. Empirical selection remains open.",
+      null,
+      "physics-sil/tide-t84/README.md"
     ]
   ],
   "findings": [
@@ -680,6 +689,21 @@
         "physics-sil/tide-t83/README.md",
         "physics-sil/tide-t83/FORECAST_COMPARISON.md",
         "physics-sil/tide-t83/results.json"
+      ]
+    },
+    {
+      "id": "T84-scoped-closure",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Scientific disposition retains all verified candidate capabilities",
+      "detail": "Independent replication and calibrated forecast evaluation remain open. T78 recovery is optional and actual exact-state restore remains unverified.",
+      "sources": [
+        "physics-sil/tide-t84/README.md",
+        "physics-sil/tide-t84/MODEL_DISPOSITION.md",
+        "physics-sil/tide-t84/INDEPENDENT_EVIDENCE_REQUIREMENTS.md",
+        "physics-sil/tide-t84/disposition.json"
       ]
     }
   ],
@@ -1340,13 +1364,27 @@
         "Empirical calibration and skill",
         "NOT EVALUATED"
       ]
+    ],
+    "T84": [
+      [
+        "Mathematical and synthetic implementation closure",
+        "PASS"
+      ],
+      [
+        "Independent model selection",
+        "INCONCLUSIVE"
+      ],
+      [
+        "Physical sensor and downstream validation",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-16",
   "latest_result_label": "Verified parameter-aware forecast engine",
-  "next_decision_label": "Empirical evidence required to reopen model selection",
-  "next_decision_detail": "The synthetic implementation can close. Qualified geometry, temporal support and noise covariance would be required to revisit empirical selection.",
+  "next_decision_label": "Program Director review of independent evidence coverage",
+  "next_decision_detail": "Audit existing records for scalar timing, spatial transfer, independent forecast targets and characterized measurement errors.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T83",
   "runtime_name": "airstack-dev-372"

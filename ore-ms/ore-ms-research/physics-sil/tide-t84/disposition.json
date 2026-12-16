@@ -1,0 +1,356 @@
+{
+  "task": "T84",
+  "baseline": "26387c1c1d9fdb3b274c485616f735aff5074f60",
+  "disposition": "A",
+  "implementation_phase": "closed_at_verified_scope",
+  "empirical_model_selection": "open",
+  "physical_validation": "open",
+  "findings": [
+    {
+      "task": "T69–T72",
+      "scope": "development and failed qualification",
+      "assumptions": "Locked gates and preserved native diagnostics",
+      "metrics": {
+        "T69_indexed_files": 220,
+        "T71_frames": 182,
+        "T71_max_kinetic_deviation_percent": 10.5,
+        "T71_max_scalar_deviation_percent": 53.3
+      },
+      "limitation": "T69 failed stationarity and resolution persistence. T71 failed stationarity. T72 remained exploratory.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-gpu-qualification/t69-production/README.md",
+          "sha256": "8fe224787a84db732e397faced78647b91583ae1a588dcc5f68d5ea55912893a"
+        },
+        {
+          "path": "physics-sil/tide-diagnosis/README.md",
+          "sha256": "d481697d73b4eadbc472e44f052ab3df0d6d490567ea6de421d07be1384fe805"
+        },
+        {
+          "path": "physics-sil/tide-t71/README.md",
+          "sha256": "89b0b9b6abd9595cdf72287e9d8e9fb4f0ffae385c0a149b3ea82c3a4500076c"
+        },
+        {
+          "path": "physics-sil/tide-t72/README.md",
+          "sha256": "3b0383719ae363be9d8dca2f1893a5f019489c26598156e8fb5d375445c49101"
+        }
+      ]
+    },
+    {
+      "task": "T73",
+      "scope": "exposed computational turbulence development",
+      "assumptions": "Period-matched signed scalar on T71 versus exact advected M05",
+      "metrics": {
+        "unrepresented_longitudinal_energy_fraction": 0.25359514355659485,
+        "segment_to_point_variance": [
+          0.9163759543530404,
+          0.9785817685927414
+        ],
+        "segment_minus_point_correlation_at_lag5": [
+          0.06769460212521394,
+          0.00024076016162832836
+        ],
+        "pair_order": [
+          "T71 scalar",
+          "M05"
+        ]
+      },
+      "limitation": "One history that failed the stationarity gate. Long-lag and slab dependence remain.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t73/README.md",
+          "sha256": "2e643d0e14e7c50445e0a535a6bf1de9855a91429da07c19cef5aecb68b5bc3d"
+        },
+        {
+          "path": "physics-sil/tide-t73/results.json",
+          "sha256": "69dc8803abf56244af2777ee123386683ab74a1dfd732179691eea5792f8bb04"
+        }
+      ]
+    },
+    {
+      "task": "T74",
+      "scope": "exposed computational turbulence development",
+      "assumptions": "Same phase and spectrum for one- and two-timescale fits on T71",
+      "metrics": {
+        "S_minus_ST": [
+          0.19843089137579775,
+          0.020218333011949915,
+          0.03629305260264376
+        ],
+        "metric_order": [
+          "band_covariance_MAE",
+          "aggregation_MAE",
+          "normalized_conditional_CRPS"
+        ],
+        "fitted_times_solver_units": [
+          0.877,
+          3.662,
+          0.39
+        ]
+      },
+      "limitation": "Within-history evidence. Projected band times do not identify beta.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t74/README.md",
+          "sha256": "c805ddf5738ca0dbe178e7f8528d45760b4a5e7f6a7586442b52fae0529cf852"
+        },
+        {
+          "path": "physics-sil/tide-t74/results.json",
+          "sha256": "0cf9d43337f30ac4f5cb130c7bc78b22bbcad664111dabdeea12da49db4f15e8"
+        }
+      ]
+    },
+    {
+      "task": "T75–T76",
+      "scope": "prospective design and locked spin-up failure",
+      "assumptions": "Independent history with predeclared zero-shot and structural scoring",
+      "metrics": {
+        "max_kinetic_deviation_percent": 25.9,
+        "max_scalar_deviation_percent": 15.23,
+        "gate_percent": 10,
+        "sample_frames": 0,
+        "checkpoints": 0
+      },
+      "limitation": "Both scoring tiers ineligible or unevaluated.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t75/README.md",
+          "sha256": "50d81b4bc55cf1a72e01067672800c56c8b4fb858d774964dacbd044c3cb0bff"
+        },
+        {
+          "path": "physics-sil/tide-t76/OUTCOME.md",
+          "sha256": "7461661bbb3251c6c934827c544833d70399e8ac4a62031b08fdaa1b1d0e47e6"
+        },
+        {
+          "path": "physics-sil/tide-t76/independent-spinup.json",
+          "sha256": "816d4f4ed2cc41b1f71a87403248a007f35d033ce280e6599085215667f990b5"
+        }
+      ]
+    },
+    {
+      "task": "T77–T78A",
+      "scope": "inconclusive independent execution and offline engineering audit",
+      "assumptions": "Prospective separate numerical and stationary-model eligibility",
+      "metrics": {
+        "turnovers_observed": 30,
+        "frames": 601,
+        "planned_frames": 1201,
+        "checkpoints": 4,
+        "planned_checkpoints": 7,
+        "native_records": 60873,
+        "peak_full_memory_PSI_avg10_percent": 72.58,
+        "checkpoint_600_sha256": "ce31230176807486f078f5fccb3e0686036400616f9955d0abb913f8a58e4e99",
+        "qualified_replication": false,
+        "actual_exact_state_recovery_verified": false
+      },
+      "limitation": "Both scoring tiers ineligible. Root cause and actual checkpoint restore remain unresolved.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t77/README.md",
+          "sha256": "46fbb42be997530dc5e9c7584db00d436188ee5ae1191094dd1920933b8309c9"
+        },
+        {
+          "path": "physics-sil/tide-t78/OUTCOME.md",
+          "sha256": "51fa14d6fbb76f8d37771f6cc166beea31a9a2b985fdcd232132923884517a40"
+        },
+        {
+          "path": "physics-sil/tide-t78/outcome/prefix-audit.json",
+          "sha256": "9c64eec504bbcff002c866f130067bbbb122006c42cd4836e2d1e347b651c30c"
+        },
+        {
+          "path": "physics-sil/tide-t78/outcome/verified-archive.json",
+          "sha256": "cd671f08b789e2945a9c30947b4bb8defbd31fd352908e71bc7a969f2b480c0b"
+        },
+        {
+          "path": "physics-sil/tide-t78a/README.md",
+          "sha256": "7728d4f9a544cb059bbd65320f27156df5f9f54ac98c61f2e22e4191ebff2779"
+        },
+        {
+          "path": "physics-sil/tide-t78a/evidence.json",
+          "sha256": "7bb1163306311ab98f43c797f2dfd4164129257f77edfaaec2a98ea73f99f01c"
+        }
+      ]
+    },
+    {
+      "task": "T79",
+      "scope": "mathematical and synthetic verification",
+      "assumptions": "Stationary diagonal spectral OU closure",
+      "metrics": {
+        "reported_tests": 13
+      },
+      "limitation": "Physically competing mechanisms remain unresolved.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t79/README.md",
+          "sha256": "59789dc35cd79a1679a19ef3970241c83d0bc32583d055760694a0735d06148d"
+        },
+        {
+          "path": "physics-sil/tide-t79/MATHEMATICAL_DERIVATION.md",
+          "sha256": "8f087ecdc167806fb54bec37eaa9ef1a730f302ec064ed824625c627dbea5e81"
+        }
+      ]
+    },
+    {
+      "task": "T80",
+      "scope": "controlled synthetic verification",
+      "assumptions": "Common mean, variance, DC, advection, geometry, noise and horizons",
+      "metrics": {
+        "point_variance": {
+          "C00": 1.0,
+          "C10": 1.0,
+          "C01": 1.0,
+          "C11": 1.0
+        },
+        "integral_variance_10m": {
+          "C00": 87.62948437178822,
+          "C10": 87.62948437178822,
+          "C01": 71.61438128254252,
+          "C11": 71.61438128254252
+        },
+        "six_second_point_persistence_effects": {
+          "temporal_at_original": -0.13487330064489608,
+          "spatial_at_constant": 0.0,
+          "interaction": -0.027657152056967976
+        }
+      },
+      "limitation": "Spectrum and mixing coefficient are illustrative.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t80/MODEL_COMPARISON.md",
+          "sha256": "989c80272f4737ef0628862317024947890884c5033e2beaecbeee5375b6b4d2"
+        },
+        {
+          "path": "physics-sil/tide-t80/verification.json",
+          "sha256": "817b5d7446535c58b81420852bc173ee37f7e82ed71a618ba83d3152710a5798"
+        }
+      ]
+    },
+    {
+      "task": "T81",
+      "scope": "frozen synthetic equivalence",
+      "assumptions": "Frozen nonlinear likelihood and path operator with coupled and independent draws",
+      "metrics": {
+        "forecast_rows": 110,
+        "maximum_serialized_sample_error": 3.3306690738754696e-16,
+        "conditioned_independent_mean_error": 0.0015314872178894268
+      },
+      "limitation": "Other candidate configurations passed smoke tests only.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t81/EQUIVALENCE_RESULTS.md",
+          "sha256": "426bb0e9a368807a56fd56a54893dc1fe8bb5bc38a81ad7a5a6da6cbf5958697"
+        },
+        {
+          "path": "physics-sil/tide-t81/verification.json",
+          "sha256": "43b5e4fdb24e77152fab9f34dbed91c7433d05b16d72edbd4670eeeed2c4b3a5"
+        }
+      ]
+    },
+    {
+      "task": "T82",
+      "scope": "conditional numerical and analytical sensitivity",
+      "assumptions": "Timed restricted linear model, 64 independent blocks, normalized SD .15 and paired correlation .5",
+      "metrics": {
+        "scaled_beta_bound": {
+          "10": 1.880565271103336,
+          "point+10": 0.8480048023700799,
+          "4+10": 0.9516366673456204,
+          "10+24": 0.5831387528750434
+        },
+        "two_second_burden_mean": {
+          "C00": 0.46981195618578897,
+          "C10": 0.4759605494044956
+        },
+        "direct_rate_information_from_stationary_single_issue": 0
+      },
+      "limitation": "Local design bound. Ray pair prospective only. Variance and quantile effects unresolved.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t82/OBSERVATION_REQUIREMENTS.md",
+          "sha256": "cb3c198262b27d245f8bfff9251ab186f413b12aeee33a2129d62230cbbe9755"
+        },
+        {
+          "path": "physics-sil/tide-t82/FORECAST_SENSITIVITY.md",
+          "sha256": "04f9f523e3334801e1cb2ccdfb4a72c746487a04d1da8a25ef5155cb1a9cb4c7"
+        },
+        {
+          "path": "physics-sil/tide-t82/results.json",
+          "sha256": "87102a06565873824a324cbd72afc8ca7ec9c47d4a8a7fc6c921ba48fde5af80"
+        }
+      ]
+    },
+    {
+      "task": "T83",
+      "scope": "synthetic parameter propagation",
+      "assumptions": "Fixed parameters within trajectories and two illustrative distributions",
+      "metrics": {
+        "max_absolute_mean_change": 0.0007855830950296294,
+        "max_between_parameter_variance": 2.864106415252906e-06,
+        "forecast_status_change": false,
+        "material_forecast_effect_resolved": false
+      },
+      "limitation": "No empirical parameter distribution or physical skill assessment.",
+      "sources": [
+        {
+          "path": "physics-sil/tide-t83/FORECAST_COMPARISON.md",
+          "sha256": "7f5f77abffeb660a9d29f1c180ab3c77d9f7398bd8be96f0dcef9a91eb914324"
+        },
+        {
+          "path": "physics-sil/tide-t83/UNCERTAINTY_DECOMPOSITION.md",
+          "sha256": "5371f605f8afbc249885d315e28a1334040ea9de5c1a81f54c76f8222d42ecba"
+        },
+        {
+          "path": "physics-sil/tide-t83/results.json",
+          "sha256": "c5c8b188189edfdc254ab1ace540187f09078922e3380be3af9f2bc867817819"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "model": "M05–M08",
+      "disposition": "retain_frozen_baseline",
+      "promoted": false
+    },
+    {
+      "model": "C00",
+      "disposition": "retain_equivalent_representation",
+      "promoted": false
+    },
+    {
+      "model": "C10",
+      "disposition": "retain_temporal_candidate",
+      "promoted": false
+    },
+    {
+      "model": "C01",
+      "disposition": "retain_spatial_comparator",
+      "promoted": false
+    },
+    {
+      "model": "C11",
+      "disposition": "retain_combined_candidate",
+      "promoted": false
+    },
+    {
+      "model": "parameter-aware",
+      "disposition": "retain_research_extension",
+      "promoted": false
+    }
+  ],
+  "preservation": {
+    "action": "retain_existing_archive",
+    "archive_receipt": "physics-sil/tide-t78/outcome/verified-archive.json",
+    "checkpoint_sha256": "ce31230176807486f078f5fccb3e0686036400616f9955d0abb913f8a58e4e99",
+    "reader_compatibility": "unresolved_numpy_scalar_metadata",
+    "actual_exact_state_recovery_verified": false,
+    "recovery_required_for_closure": false
+  },
+  "evidence_gates": [
+    "scalar_identification",
+    "environmental_forecast_assessment",
+    "RGB_LWIR_calibration",
+    "perception_and_fusion"
+  ],
+  "next_direction_for_PD_review": "Audit existing records for timing, independence, spatial transfer and measurement uncertainty."
+}
