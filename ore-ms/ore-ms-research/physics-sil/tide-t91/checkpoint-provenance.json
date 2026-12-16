@@ -1,0 +1,44 @@
+{
+  "schema": "ore-ms.t91.checkpoint-provenance.v1",
+  "baseline": "7c075e64fe300edc89c3578124123d31e169d431",
+  "frozen_m09": {
+    "path": "../../m09/checkpoints/physics-768-901.json",
+    "sha256": "f53c60762bfb73371402e399100ea2b9c72dcedae0c28a188ef1236453cd1293",
+    "parameter_shapes": [
+      [
+        8,
+        24
+      ],
+      [
+        24
+      ],
+      [
+        24,
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "parameter_count": 466,
+    "training_domain": "frozen M07 likelihood and M08 process",
+    "result": "domain_unknown",
+    "output": "horizon-wise atmospheric marginal parameters",
+    "spatial_candidate_head": false
+  },
+  "new_checkpoint": {
+    "created": false,
+    "training_performed": false,
+    "reason": "forecast head has no candidate output"
+  },
+  "software_adapter": {
+    "domain": "t87-t89-pf1-software-v1",
+    "default_enabled": false,
+    "implementation": "projection_adapter.py",
+    "target_hits": 9,
+    "primary_noise_seed": 9101,
+    "target_absent_noise_seed": 9102,
+    "a01_deployment_sha256": "06be49199b5fe96e30c01a9146142c45a0edcc3b84613b0ed2c116220c318bb4",
+    "domain_scope": "bounded software representation only"
+  }
+}

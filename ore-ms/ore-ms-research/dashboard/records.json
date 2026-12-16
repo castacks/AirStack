@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T90",
+  "through": "T91",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "2076bcb6a5373899179ba942dd0030ac92c9b000",
+  "source_revision": "7c075e64fe300edc89c3578124123d31e169d431",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -421,8 +421,17 @@
       "DEVELOPMENT ONLY",
       "T87-native issue likelihood conditions M08",
       "ESS 170.20 on the unchanged trajectory bank. M09 abstained on the unsupported observation domain.",
-      null,
+      "7c075e64f",
       "physics-sil/tide-t90/README.md"
+    ],
+    [
+      "T91",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "PF1 proposals verified and A01 withheld issuance",
+      "M09 forecasts atmospheric marginals. PF1 located the synthetic target and the frozen A01 map lacked a qualified score bin.",
+      null,
+      "physics-sil/tide-t91/README.md"
     ]
   ],
   "findings": [
@@ -851,6 +860,22 @@
         "physics-sil/tide-t90/INTEGRATION_AND_VERIFICATION.md",
         "physics-sil/tide-t90/receipt.json",
         "physics-sil/tide-t90/posterior.json"
+      ]
+    },
+    {
+      "id": "T91-perception-boundary",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Forecast checkpoint and spatial candidate are distinct",
+      "detail": "Disposition C. Both PF1 proposals matched the independent center. A01 abstained at unqualified bin 5 and T08 did not admit.",
+      "sources": [
+        "physics-sil/tide-t91/README.md",
+        "physics-sil/tide-t91/PERCEPTION_DOMAIN_QUALIFICATION.md",
+        "physics-sil/tide-t91/END_TO_END_VERIFICATION.md",
+        "physics-sil/tide-t91/receipt.json",
+        "physics-sil/tide-t91/checkpoint-provenance.json"
       ]
     }
   ],
@@ -1609,14 +1634,24 @@
         "T08 candidate receipt and downstream evaluation",
         "NOT EVALUATED"
       ]
+    ],
+    "T91": [
+      [
+        "Frozen atmospheric checkpoint and PF1 software proposal checks",
+        "PASS"
+      ],
+      [
+        "A01 score-bin qualification and T08 admission",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-16",
-  "latest_result_label": "T87-native likelihood conditions the frozen M08 bank",
-  "next_decision_label": "Program Director review of T87-domain M09 qualification",
-  "next_decision_detail": "Qualify the M09 issue representation and checkpoint for the T87 domain on the existing 10 m fixture.",
+  "latest_result_label": "Software proposals verified, issuance withheld",
+  "next_decision_label": "Program Director review of the observed A01 score bin",
+  "next_decision_detail": "Qualify a separate T87-domain A01 calibration on independent paired task labels while preserving the frozen policy.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T90",
+  "latest_scientific_result": "T91",
   "runtime_name": "airstack-dev-372"
 }
