@@ -35,6 +35,22 @@ class TrialTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             episode([row], 0)
 
+    def test_missing_category(self):
+        water = dict(
+            object_name="SM_Water_Can_17",
+            description="cylindrical form",
+            start_pose={"start_quaternionr": [0.0, 0.0, 0.0, 1.0]},
+        )
+        rows = [
+            dict(water, episode_id=i, true_name=name)
+            for i, name in enumerate(["WaterCan", ""])
+        ]
+        self.assertEqual(episode(rows, 1)["query"], "water can")
+        self.assertEqual(rows[1]["true_name"], "")
+        rows.append(dict(water, episode_id=2, true_name="Bucket"))
+        with self.assertRaises(ValueError):
+            episode(rows, 1)
+
     def test_single_turn_across_wrap(self):
         self.assertAlmostEqual(
             yaw_change(math.radians(-179), math.radians(179)), math.radians(2)

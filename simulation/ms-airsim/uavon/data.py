@@ -42,11 +42,23 @@ def fetch(base, path):
 
 def episode(rows, key):
     (row,) = [e for e in rows if str(e["episode_id"]) == str(key)]
-    query = (
-        re.sub(r"(?<=[a-z])(?=[A-Z])", " ", row["true_name"].strip())
-        .replace("_", " ")
-        .lower()
-    )
+    name = row["true_name"].strip()
+    if not name:
+        # Slum 25 omits the category. Require a unique name from an identical
+        # target and description in the same scene, never the target pose.
+        names = {
+            r["true_name"].strip()
+            for r in rows
+            if row.get("object_name")
+            and r.get("object_name") == row["object_name"]
+            and r.get("description") == row.get("description")
+            and r["true_name"].strip()
+        }
+        if len(names) != 1:
+            raise ValueError("Missing or ambiguous UAV-ON category")
+        name = names.pop()
+        row = dict(row, query_source="same object and description")
+    query = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name).replace("_", " ").lower()
     if not query:
         raise ValueError("Missing category in UAV-ON metadata")
     x, y, z, w = row["start_pose"]["start_quaternionr"]
