@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T97",
+  "through": "T98",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "2218246a1eda16d9157f8878a44b11c6ffe7d440",
+  "source_revision": "2de110bee473d86ecbdf9a3337c54b25432b2731",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -484,8 +484,17 @@
       "DEVELOPMENT ONLY",
       "Clear-scene correspondence recovered but signed translation failed qualification",
       "Disposition D. Both modalities retained over 96% independently correct tracks in every clear pair, but passed signed translation in only six of eight. The conditional atmospheric evaluation did not run.",
-      null,
+      "2de110bee",
       "physics-sil/tide-t97/README.md"
+    ],
+    [
+      "T98",
+      "M11",
+      "BLOCKED",
+      "MS² empirical geometry blocked by unavailable recorded segment",
+      "Disposition D. The in-tree adapter and historical calibration records are available. No accessible recorded segment with bound calibration, clocks and reference poses was verified.",
+      null,
+      "physics-sil/tide-t98/README.md"
     ]
   ],
   "findings": [
@@ -1022,6 +1031,21 @@
         "physics-sil/tide-t97/GEOMETRIC_QUALIFICATION.md",
         "physics-sil/tide-t97/FORECAST_GEOMETRIC_EVALUATION.md",
         "physics-sil/tide-t97/results.json"
+      ]
+    },
+    {
+      "id": "T98-ms2-availability",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "MS² empirical geometry blocked by unavailable recorded segment",
+      "detail": "Disposition D. The in-tree adapter and historical calibration records are available. No accessible recorded segment with bound calibration, clocks and reference poses was verified.",
+      "sources": [
+        "physics-sil/tide-t98/README.md",
+        "physics-sil/tide-t98/MS2_OBSERVATION_QUALIFICATION.md",
+        "physics-sil/tide-t98/EMPIRICAL_VO_BASELINE.md",
+        "physics-sil/tide-t98/results.json"
       ]
     }
   ],
@@ -1874,14 +1898,24 @@
         "Conditional atmospheric evaluation",
         "HOLD"
       ]
+    ],
+    "T98": [
+      [
+        "Recorded MS² segment available",
+        "BLOCKED"
+      ],
+      [
+        "Empirical RGB/LWIR geometric evaluation",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-17",
-  "latest_result_label": "Clear-scene correspondence recovered but signed translation failed qualification",
-  "next_decision_label": "Director review of transition to the existing MS² VO source",
-  "next_decision_detail": "Consider the existing MS² stereo adapter with independently verified calibration and pose reference.",
+  "latest_result_label": "MS² empirical geometry blocked by unavailable recorded segment",
+  "next_decision_label": "Director review of bounded MS² segment staging",
+  "next_decision_detail": "Make one existing MS² segment accessible with source calibration, timestamps and independent metric reference poses.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T97",
+  "latest_scientific_result": "T98",
   "runtime_name": "airstack-dev-372"
 }

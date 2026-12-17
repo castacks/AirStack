@@ -1,0 +1,26 @@
+{
+  "schema": "ore-ms.t98.v1",
+  "baseline": "2de110bee473d86ecbdf9a3337c54b25432b2731",
+  "disposition": "D",
+  "blocker": "recorded_segment_unavailable",
+  "local_observations": {
+    "checkout_staging_present": false,
+    "mounted_input_entries": 0,
+    "recorded_segments_verified": 0,
+    "selected_segment": null,
+    "calibration_bound_to_image_bytes_verified": false,
+    "reference_motion_bound_to_image_times_verified": false
+  },
+  "box": {
+    "project_folder_id": "428559630945",
+    "historical_verified_recovery": "ore-ms/backups/2026-10-25-exp-048",
+    "historical_later_window_reference": "ore-ms/backups/2026-10-25-exp-049",
+    "current_segment_coverage_verified": false
+  },
+  "execution": {
+    "rgb_pairs": 0,
+    "lwir_pairs": 0,
+    "geometric_metrics": null,
+    "atmospheric_forecast_supported": false
+  }
+}

@@ -216,6 +216,14 @@ of eight pairs after applying the 35° signed translation gate.
 The conditional atmospheric evaluation remained closed.
 [T97 evidence](physics-sil/tide-t97/README.md)
 
+## T98 MS² observation availability
+
+**Disposition D (data unavailable).** The in-tree adapter and historical
+calibration, timing and reference records were located. No recorded
+segment was accessible in the inspected workspace. No segment was
+selected and no empirical geometric or atmospheric forecast evaluation
+ran. [T98 evidence](physics-sil/tide-t98/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)
