@@ -196,6 +196,16 @@ Best fixed correctness was 50.0%, with a retrospective oracle bound of
 66.7%. Physical calibration remains deferred to M12 HIL.
 [T95 evidence](physics-sil/tide-t95/README.md)
 
+## T96 VO-specific classical geometry
+
+**Disposition C.** Synchronized moving-camera M04/T87 observations
+supported classical correspondences and calibrated two-view scoring over
+32 synthetic histories. The fixed tracker yielded zero reference-consistent
+matches in clear and fog-only arms. M08 reduced 10 m burden CRPS by 35.9%,
+but the constant correspondence endpoint leaves geometric predictive
+relevance unresolved. Learned frontends and trajectory-level VO were
+outside the executable scope. [T96 evidence](physics-sil/tide-t96/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

@@ -592,13 +592,30 @@ def verify_science(records):
         base = "physics-sil/tide-t95/"
         report = json.loads(local_path(base+"results.json").read_text())
         protocol = local_path(base+"PROTOCOL.md")
-        require(records["latest_scientific_result"] == "T95"
+        require((records["through"] != "T95" or records["latest_scientific_result"] == "T95")
                 and statuses["T95"] == "DEVELOPMENT ONLY"
                 and report["histories"] == sum(report["joint"]["all"]["counts_neither_lwir_rgb_both"])
                 == 192 and report["horizon_s"] == 2
                 and report["protocol_sha256"] == sha256(protocol.read_bytes()).hexdigest()
                 and f"Disposition {report['disposition']}." in findings["T95-independent-replication"]["detail"],
                 "T95 dashboard claims differ from the frozen replication receipt")
+
+    if "T96" in statuses:
+        base = "physics-sil/tide-t96/"
+        report = json.loads(local_path(base+"results.json").read_text())
+        paired = [json.loads(line) for line in local_path(base+"paired-results.jsonl").read_text().splitlines()]
+        protocol = local_path(base+"PROTOCOL.md")
+        require((records["through"] != "T96" or records["latest_scientific_result"] == "T96")
+                and statuses["T96"] == "DEVELOPMENT ONLY"
+                and report["histories"] == len(paired) == 32 and report["horizon_s"] == 2
+                and report["protocol_sha256"] == sha256(protocol.read_bytes()).hexdigest()
+                and report["max_spectral_tau"] <= .30
+                and all(row["conditions"][case][mode]["consistent"] == 0 for row in paired
+                        for mode in ("RGB","LWIR") for case in ("clear","fog"))
+                and all(report["forecast"][mode]["spearman_r2_minus_r1_interval"] is None
+                        for mode in ("RGB","LWIR"))
+                and f"Disposition {report['disposition']}." in findings["T96-classical-geometry"]["detail"],
+                "T96 dashboard claims differ from the frozen geometry receipt")
 
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())

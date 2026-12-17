@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T95",
+  "through": "T96",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "ebcb18df578d5a6096346af9e0ec611ac45ee66c",
+  "source_revision": "18bcb4f50f2d9d703ce522380d3a7f2e780ee191",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -466,8 +466,17 @@
       "DEVELOPMENT ONLY",
       "Independent moderate-contrast replication missed the frozen calibration gate",
       "Disposition D. Across 192 independent histories, M08 retained its proper-score gain through optical contrast. Paired Brier differences versus persistence were within ±0.005, and both frozen reliability maps exceeded the ECE limit.",
-      null,
+      "18bcb4f50",
       "physics-sil/tide-t95/README.md"
+    ],
+    [
+      "T96",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Classical two-view evaluation exposed unreliable correspondences",
+      "Disposition C. On 32 independent histories, neither modality had a reference-consistent correspondence in clear or fog-only pairs. M08 improved synthetic burden and transmission scores. The constant fog-only correspondence endpoint left its predictive relevance unresolved.",
+      null,
+      "physics-sil/tide-t96/README.md"
     ]
   ],
   "findings": [
@@ -974,6 +983,21 @@
         "physics-sil/tide-t95/INDEPENDENT_REPLICATION.md",
         "physics-sil/tide-t95/INFORMATION_TRANSFER_AND_COMPLEMENTARITY.md",
         "physics-sil/tide-t95/results.json"
+      ]
+    },
+    {
+      "id": "T96-classical-geometry",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Classical two-view evaluation exposed unreliable correspondences",
+      "detail": "Disposition C. On 32 independent histories, neither modality had a reference-consistent correspondence in clear or fog-only pairs. M08 improved synthetic burden and transmission scores. The constant fog-only correspondence endpoint left its predictive relevance unresolved.",
+      "sources": [
+        "physics-sil/tide-t96/README.md",
+        "physics-sil/tide-t96/VO_OBSERVATION_MODEL.md",
+        "physics-sil/tide-t96/VO_BASELINE_EVALUATION.md",
+        "physics-sil/tide-t96/results.json"
       ]
     }
   ],
@@ -1798,14 +1822,28 @@
         "Material Brier increment over persistence",
         "FAIL"
       ]
+    ],
+    "T96": [
+      [
+        "Moving-camera observation and independent two-view scoring",
+        "PASS"
+      ],
+      [
+        "Classical correspondence accuracy on clear and fog-only scene",
+        "FAIL"
+      ],
+      [
+        "Forecast association with reference-consistent correspondence count",
+        "INCONCLUSIVE"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-17",
-  "latest_result_label": "Independent moderate-contrast replication missed the frozen calibration gate",
-  "next_decision_label": "Director review of prospective moderate-contrast calibration",
-  "next_decision_detail": "Consider a prospective moderate-contrast calibration study of the frozen ranking features with persistence as the control.",
+  "latest_result_label": "Classical two-view evaluation exposed unreliable correspondences",
+  "next_decision_label": "Director review of clear-scene matcher qualification",
+  "next_decision_detail": "Consider separate qualification on a moving, nonperiodic, multidepth texture fixture.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T95",
+  "latest_scientific_result": "T96",
   "runtime_name": "airstack-dev-372"
 }

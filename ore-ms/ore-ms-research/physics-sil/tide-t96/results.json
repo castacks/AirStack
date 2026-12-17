@@ -1,0 +1,534 @@
+{
+  "histories": 32,
+  "horizon_s": 2,
+  "disposition": "C",
+  "geometry": {
+    "RGB": {
+      "clear": {
+        "pose_count": 32,
+        "abstentions": 0,
+        "detected": {
+          "n": 32,
+          "median": 200.0
+        },
+        "tracked": {
+          "n": 32,
+          "median": 179.0
+        },
+        "consistent": {
+          "n": 32,
+          "median": 0.0
+        },
+        "cells": {
+          "n": 32,
+          "median": 32.0
+        },
+        "ransac_fraction": {
+          "n": 32,
+          "median": 0.9722222222222222
+        },
+        "endpoint_median_px": {
+          "n": 32,
+          "median": 9.25471485551785
+        },
+        "rotation_deg": {
+          "n": 32,
+          "median": 2.028529720799612
+        },
+        "translation_direction_deg": {
+          "n": 32,
+          "median": 122.23759135398205
+        },
+        "sampson_median_px": {
+          "n": 32,
+          "median": 0.1853743546974751
+        },
+        "triangulated_reprojection_median_px": {
+          "n": 32,
+          "median": 0.13027716933356714
+        },
+        "conditioning_min_over_max": {
+          "n": 32,
+          "median": 0.004030937169277958
+        },
+        "paired_vs_clear": {
+          "tracked": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "consistent": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "pose_available": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "fog": {
+        "pose_count": 32,
+        "abstentions": 0,
+        "detected": {
+          "n": 32,
+          "median": 200.0
+        },
+        "tracked": {
+          "n": 32,
+          "median": 176.0
+        },
+        "consistent": {
+          "n": 32,
+          "median": 0.0
+        },
+        "cells": {
+          "n": 32,
+          "median": 32.0
+        },
+        "ransac_fraction": {
+          "n": 32,
+          "median": 0.9658116883116883
+        },
+        "endpoint_median_px": {
+          "n": 32,
+          "median": 9.249453854149468
+        },
+        "rotation_deg": {
+          "n": 32,
+          "median": 2.1819487874962435
+        },
+        "translation_direction_deg": {
+          "n": 32,
+          "median": 122.9436629430645
+        },
+        "sampson_median_px": {
+          "n": 32,
+          "median": 0.1601818202500961
+        },
+        "triangulated_reprojection_median_px": {
+          "n": 32,
+          "median": 0.11377520483430978
+        },
+        "conditioning_min_over_max": {
+          "n": 32,
+          "median": 0.004434978577685377
+        },
+        "paired_vs_clear": {
+          "tracked": {
+            "mean": -2.75,
+            "interval": [
+              -3.65625,
+              -1.8125
+            ]
+          },
+          "consistent": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "pose_available": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "fog_occlusion": {
+        "pose_count": 32,
+        "abstentions": 0,
+        "detected": {
+          "n": 32,
+          "median": 200.0
+        },
+        "tracked": {
+          "n": 32,
+          "median": 110.5
+        },
+        "consistent": {
+          "n": 32,
+          "median": 0.0
+        },
+        "cells": {
+          "n": 32,
+          "median": 30.0
+        },
+        "ransac_fraction": {
+          "n": 32,
+          "median": 0.850217357553175
+        },
+        "endpoint_median_px": {
+          "n": 32,
+          "median": 9.117147696696307
+        },
+        "rotation_deg": {
+          "n": 32,
+          "median": 1.5581426963191338
+        },
+        "translation_direction_deg": {
+          "n": 32,
+          "median": 126.2546095998803
+        },
+        "sampson_median_px": {
+          "n": 32,
+          "median": 0.1555357496805919
+        },
+        "triangulated_reprojection_median_px": {
+          "n": 32,
+          "median": 0.11017546339565029
+        },
+        "conditioning_min_over_max": {
+          "n": 32,
+          "median": 0.0024283200862089335
+        },
+        "paired_vs_clear": {
+          "tracked": {
+            "mean": -69.71875,
+            "interval": [
+              -71.6875,
+              -67.78125
+            ]
+          },
+          "consistent": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "pose_available": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "LWIR": {
+      "clear": {
+        "pose_count": 32,
+        "abstentions": 0,
+        "detected": {
+          "n": 32,
+          "median": 200.0
+        },
+        "tracked": {
+          "n": 32,
+          "median": 69.5
+        },
+        "consistent": {
+          "n": 32,
+          "median": 0.0
+        },
+        "cells": {
+          "n": 32,
+          "median": 23.0
+        },
+        "ransac_fraction": {
+          "n": 32,
+          "median": 0.9065488565488565
+        },
+        "endpoint_median_px": {
+          "n": 32,
+          "median": 11.808315550324034
+        },
+        "rotation_deg": {
+          "n": 32,
+          "median": 3.7762743233746696
+        },
+        "translation_direction_deg": {
+          "n": 32,
+          "median": 75.8572127699305
+        },
+        "sampson_median_px": {
+          "n": 32,
+          "median": 0.18178380175859415
+        },
+        "triangulated_reprojection_median_px": {
+          "n": 32,
+          "median": 0.1283739367361348
+        },
+        "conditioning_min_over_max": {
+          "n": 32,
+          "median": 0.003922040798284572
+        },
+        "paired_vs_clear": {
+          "tracked": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "consistent": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "pose_available": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "fog": {
+        "pose_count": 32,
+        "abstentions": 0,
+        "detected": {
+          "n": 32,
+          "median": 200.0
+        },
+        "tracked": {
+          "n": 32,
+          "median": 72.0
+        },
+        "consistent": {
+          "n": 32,
+          "median": 0.0
+        },
+        "cells": {
+          "n": 32,
+          "median": 24.0
+        },
+        "ransac_fraction": {
+          "n": 32,
+          "median": 0.8896499238964992
+        },
+        "endpoint_median_px": {
+          "n": 32,
+          "median": 11.872910193498008
+        },
+        "rotation_deg": {
+          "n": 32,
+          "median": 3.6202839335507537
+        },
+        "translation_direction_deg": {
+          "n": 32,
+          "median": 108.57692048195193
+        },
+        "sampson_median_px": {
+          "n": 32,
+          "median": 0.2224447592743127
+        },
+        "triangulated_reprojection_median_px": {
+          "n": 32,
+          "median": 0.15725498245697284
+        },
+        "conditioning_min_over_max": {
+          "n": 32,
+          "median": 0.004963834895599463
+        },
+        "paired_vs_clear": {
+          "tracked": {
+            "mean": 2.25,
+            "interval": [
+              0.90546875,
+              3.6882812499999957
+            ]
+          },
+          "consistent": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "pose_available": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "fog_occlusion": {
+        "pose_count": 32,
+        "abstentions": 0,
+        "detected": {
+          "n": 32,
+          "median": 200.0
+        },
+        "tracked": {
+          "n": 32,
+          "median": 32.5
+        },
+        "consistent": {
+          "n": 32,
+          "median": 0.0
+        },
+        "cells": {
+          "n": 32,
+          "median": 15.5
+        },
+        "ransac_fraction": {
+          "n": 32,
+          "median": 0.8591269841269842
+        },
+        "endpoint_median_px": {
+          "n": 32,
+          "median": 15.668440211063395
+        },
+        "rotation_deg": {
+          "n": 32,
+          "median": 3.3403572903713092
+        },
+        "translation_direction_deg": {
+          "n": 32,
+          "median": 85.11735064236028
+        },
+        "sampson_median_px": {
+          "n": 32,
+          "median": 0.16416326588733451
+        },
+        "triangulated_reprojection_median_px": {
+          "n": 32,
+          "median": 0.11509635662880283
+        },
+        "conditioning_min_over_max": {
+          "n": 32,
+          "median": 0.010840611368965813
+        },
+        "paired_vs_clear": {
+          "tracked": {
+            "mean": -36.71875,
+            "interval": [
+              -37.96875,
+              -35.46875
+            ]
+          },
+          "consistent": {
+            "mean": 0.71875,
+            "interval": [
+              0.5,
+              0.9375
+            ]
+          },
+          "pose_available": {
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "forecast": {
+    "RGB": {
+      "gradient_absolute_relative_error": {
+        "means_r0_r1_r2": [
+          0.028506939700630018,
+          0.028523429242566914,
+          0.024816207287043382
+        ],
+        "relative_r2_vs_r1": -0.12997111686665855,
+        "relative_interval": [
+          -0.24469119344376197,
+          0.024975004018702958
+        ]
+      },
+      "transmission_crps": {
+        "means_r0_r1_r2": [
+          0.018578230242041888,
+          0.02406057809220792,
+          0.015429614544839041
+        ],
+        "relative_r2_vs_r1": -0.35871804552210823,
+        "relative_interval": [
+          -0.44292373922262046,
+          -0.24112930040947006
+        ]
+      },
+      "spearman_consistent_count": [
+        null,
+        null,
+        null
+      ],
+      "spearman_r2_minus_r1_interval": null
+    },
+    "LWIR": {
+      "gradient_absolute_relative_error": {
+        "means_r0_r1_r2": [
+          0.019087740030505448,
+          0.019117572345403972,
+          0.016623451990915417
+        ],
+        "relative_r2_vs_r1": -0.13046218993847125,
+        "relative_interval": [
+          -0.23858329497774333,
+          0.005946371629818258
+        ]
+      },
+      "transmission_crps": {
+        "means_r0_r1_r2": [
+          0.01230119265300073,
+          0.015921542707597828,
+          0.01020751829909006
+        ],
+        "relative_r2_vs_r1": -0.35888635375647426,
+        "relative_interval": [
+          -0.44222475315152726,
+          -0.24097705815677212
+        ]
+      },
+      "spearman_consistent_count": [
+        null,
+        null,
+        null
+      ],
+      "spearman_r2_minus_r1_interval": null
+    },
+    "burden_crps": {
+      "means_r0_r1_r2": [
+        0.08694519181053852,
+        0.11240968039188967,
+        0.07202294443840443
+      ],
+      "relative_r2_vs_r1": -0.3592816545041892,
+      "relative_interval": [
+        -0.4424586335620218,
+        -0.24032974227972342
+      ]
+    }
+  },
+  "max_spectral_tau": 0.2892689862961981,
+  "K": [
+    [
+      120.0,
+      0.0,
+      59.5
+    ],
+    [
+      0.0,
+      120.0,
+      44.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "protocol_sha256": "3f3a5a81d029f6e10749ac67eaaa4a7ed80d003473f4ed25e99ea7abc85a5ea6"
+}
