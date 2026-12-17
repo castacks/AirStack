@@ -1,6 +1,7 @@
 """Run the pinned RayFronts ROS server, exposing visit and health signals."""
 
 import json
+import math
 import os
 import pathlib
 import time
@@ -200,6 +201,8 @@ def main():
         cfg.dataset.rgb_resolution,
         "depth",
         cfg.dataset.depth_resolution,
+        "depth limit (m)",
+        cfg.depth_limit,
         flush=True,
     )
     ros.main(cfg)
@@ -216,6 +219,9 @@ def configuration(low_memory=True):
         config_dir=str(root / "rayfronts/configs"), version_base=None
     ):
         cfg = hydra.compose(config_name="default", overrides=args)
+        cfg.depth_limit = float(os.environ.get("RAVEN_DEPTH_LIMIT", "15"))
+        if not math.isfinite(cfg.depth_limit) or cfg.depth_limit <= 0:
+            raise ValueError("RAVEN_DEPTH_LIMIT must be a positive distance in meters")
         cfg.mapping.vox_size = 1.0
         # Frontier DBSCAN uses a fixed 2.7 m radius. A 5x stride would
         # leave even adjacent candidates 5 m apart on this grid.
