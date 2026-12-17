@@ -1,6 +1,7 @@
 #!/bin/bash
 # One prepared AirStack workspace per environment. Publish only closed bags.
 set -eo pipefail
+export -n AIRLAB_STORAGE_USER AIRLAB_STORAGE_PASS AIRLAB_STORAGE_HOST
 cd "$(dirname "$0")/../.."
 tool="$PWD/simulation/ms-airsim/uavon"
 : "${UAVON_CACHE:?}" "${RUN_ID:?}" "${SCENE:?}"
@@ -56,12 +57,10 @@ for ((attempt=1; ${#pending[@]}; attempt++)); do
         export EPISODE=$id RAVEN_SEED=$((16+attempt))
         export OUT="$root/episode-$id-attempt-$attempt"
         mkdir -p "$OUT"
+        git rev-parse HEAD > "$OUT/airstack.txt"
         echo "START $SCENE $id attempt $attempt seed $RAVEN_SEED $(date -Is)"
         cleanup
-        (
-            unset AIRLAB_STORAGE_USER AIRLAB_STORAGE_PASS AIRLAB_STORAGE_HOST
-            exec bash "$tool/launch.sh" run
-        ) >"$OUT/launch.log" 2>&1 &
+        bash "$tool/launch.sh" run >"$OUT/launch.log" 2>&1 &
         proc=$!
         while kill -0 "$proc" 2>/dev/null; do
             for j in $(seq 1 20); do kill -0 "$proc" 2>/dev/null || break; sleep 1; done
@@ -75,6 +74,7 @@ for ((attempt=1; ${#pending[@]}; attempt++)); do
         if grep -qs '^RESULT .*"collision": true' "$result"; then
             rm -rf -- "$OUT/bag"
             echo "COLLISION $id removed recording"
+            broken=0
             collisions=$((collisions+1))
             retry+=("$id")
         elif [[ $rc != 0 || ! -s $OUT/bag-check.json ]] || ! grep -qs '^RESULT .*"collision": false' "$result"; then
