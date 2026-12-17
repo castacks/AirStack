@@ -107,6 +107,13 @@ def main():
                 if os.getenv("UAVON_BATCH") == "1":
                     self.mapper.vis_query_result = lambda *args, **kwargs: None
                     self.mapper.vis_map = lambda: None
+                    if self.mapper.vox_size == 0.5 and not self.mapper.ray_tracing:
+                        from frontier_lookup import prune_on_grid
+                        from functools import partial
+
+                        self.mapper.prune_semantic_rays = partial(
+                            prune_on_grid, self.mapper
+                        )
                     self.mapper.vis_update = lambda **kwargs: None
 
             def gated_select(**kwargs):
