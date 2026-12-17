@@ -45,6 +45,10 @@ RAVEN_DIR="$HOME/RAVEN" SCENE=Barnyard EPISODE=89 UAVON_INPUT=rgb-normalized RAV
 
 Set `RAVEN_DEPTH_LIMIT=30` to repeat the longer-range comparison. The resolved cutoff is recorded in `policy/config.yaml`.
 
+### Ray diagnostics
+
+Set `UAVON_RAY_AUDIT=1` for a diagnostic search. Each line of `policy/ray_audit.jsonl` records the scores of the best incoming sample and mapped bin, query labels, and counts of removed and merged bins. The `events` list tracks changes to the previous peak and all bins previously above the ray threshold. Each event contains the bin key (mapper XYZ and two angles), action, previous weight and score, and new weight and score. Removed bins have null new values. A merge increases the weight of a surviving bin. Check for label changes before attributing a score change to a merge. With ray tracing enabled the sample buffer can include recast rays. This optional logging adds computation and can affect timing.
+
 ## Flight and scoring
 
 1. Start at the episode's horizontal position and heading. The local map origin is the settled launch point. Barnyard 0 uses measured terrain height. Other starts settle under gravity unless a file named `SCENE-ID.ground` in the cache supplies a ground spawn Z in world NED meters.

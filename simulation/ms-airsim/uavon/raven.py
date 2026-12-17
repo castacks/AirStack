@@ -68,6 +68,11 @@ def main():
             self.size = self.create_publisher(Int64, "/uavon/active_voxels", 5)
             manager = self.behavior_manager
             self.scanning = True
+            audit = None
+            if os.getenv("UAVON_RAY_AUDIT") == "1" and not direct:
+                from ray_audit import RayAudit
+
+                audit = RayAudit(self, pathlib.Path("/logs/ray_audit.jsonl"))
             self.create_subscription(String, "/uavon/phase", self.phase, 5)
             select = manager.mode_select
             execute = manager.behavior_execute
@@ -105,6 +110,11 @@ def main():
                     labels = self._queries_feats["text"]
                     current = {}
                     detail = {}
+                    if audit is not None:
+                        target = self._queries_labels["text"].index(
+                            self._target_objects[0]
+                        )
+                        ray_blocks = []
                     for key, features in (
                         ("vox_sim", mapper.global_vox_feat),
                         ("ray_sim", mapper.global_rays_feat),
@@ -113,6 +123,8 @@ def main():
                             continue
                         if key in cached and cached[key][0] is labels:
                             current[key] = cached[key][1]
+                            if audit is not None and key == "ray_sim":
+                                ray_blocks.append(current[key][target])
                             continue
                         # During the scan, and for skipped behaviors, reduce
                         # each block immediately. No historical maximum.
@@ -126,6 +138,8 @@ def main():
                             )
                             raw = cosine(labels, aligned.reshape(len(block), -1))
                             probs = torch.softmax(100 * raw, dim=-1)
+                            if audit is not None and key == "ray_sim":
+                                ray_blocks.append(probs[:, target])
                             if direct:
                                 diagnostic.append((raw, probs))
                             peaks.append(probs.nan_to_num(nan=-1.0).amax(dim=0))
@@ -140,6 +154,15 @@ def main():
                                 self._queries_labels["text"],
                                 self._target_objects[0],
                             )
+                    if audit is not None:
+                        audit.record(
+                            mapper,
+                            labels,
+                            target,
+                            ray_blocks,
+                            self._queries_labels["text"],
+                            mode,
+                        )
                     data = snapshot(
                         mode,
                         self._target_objects,

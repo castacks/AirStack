@@ -74,7 +74,7 @@ start_raven() {
     touch "$out/policy/raven.log" "$out/policy/lvlm.log"
     for part in . RayFronts LVLM; do echo "$part $(git -c "safe.directory=$(realpath "$raven/$part")" -C "$raven/$part" rev-parse HEAD)"; done | tee "$out/versions.txt"
     docker run -d --name uavon-rayfronts "${shared[@]}" --gpus all \
-        -e RAVEN_FRAME_SKIP -e RAVEN_DEPTH_LIMIT="${RAVEN_DEPTH_LIMIT:-15}" \
+        -e UAVON_RAY_AUDIT -e RAVEN_FRAME_SKIP -e RAVEN_DEPTH_LIMIT="${RAVEN_DEPTH_LIMIT:-15}" \
         -e UAVON_DIRECT="${UAVON_DIRECT:-0}" -e LVLM_GPU -e RAVEN_LOW_MEM="${RAVEN_LOW_MEM:-1}" -e ISAAC_SIM_SCRIPT_NAME="${scene}_Launch.py" -e RAVEN_SIMULATOR=airsim \
         -v "$raven/RayFronts:/workspace/RayFronts:ro" -v "$raven/LVLM:/workspace/LVLM:ro" \
         -v "$out/policy/geometry3d.py:/workspace/RayFronts/rayfronts/geometry3d.py:ro" \
