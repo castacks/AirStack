@@ -42,18 +42,28 @@ assert ids and len(set(ids))==len(ids)
 print(*ids,sep='\n')
 PY
 mapfile -t pending < "$meta/ids"
+declare -A hit=()
+collisions=0
+for id in ${PRIOR_COLLISIONS:-}; do
+    grep -Fxq "$id" "$meta/ids"
+    hit[$id]=1
+    collisions=$((collisions+1))
+    echo "$id" >> "$meta/previous-collisions"
+done
 echo "$SCENE ${#pending[@]} static episodes"
 transfer "$meta"
 cleanup() {
     bash "$tool/launch.sh" down
 }
 trap cleanup EXIT
-collisions=0
+final_collisions=()
 completed=0
 broken=0
-for ((attempt=1; ${#pending[@]}; attempt++)); do
+for ((pass=1; ${#pending[@]}; pass++)); do
     retry=()
     for id in "${pending[@]}"; do
+        attempt=$pass
+        if grep -Fxqs "$id" "$meta/previous-collisions"; then attempt=$((pass+1)); fi
         export EPISODE=$id RAVEN_SEED=$((16+attempt))
         export OUT="$root/episode-$id-attempt-$attempt"
         mkdir -p "$OUT"
@@ -76,7 +86,13 @@ for ((attempt=1; ${#pending[@]}; attempt++)); do
             echo "COLLISION $id removed recording"
             broken=0
             collisions=$((collisions+1))
-            retry+=("$id")
+            if [[ ${hit[$id]:-0} == 1 ]]; then
+                final_collisions+=("$id")
+                echo "FINAL COLLISION $SCENE $id after retry" | tee "$OUT/final-collision.txt"
+            else
+                hit[$id]=1
+                retry+=("$id")
+            fi
         elif [[ $rc != 0 || ! -s $OUT/bag-check.json ]] || ! grep -qs '^RESULT .*"collision": false' "$result"; then
             rm -rf -- "$OUT/bag"
             echo "INCOMPLETE $id rc=$rc"
@@ -99,4 +115,4 @@ for ((attempt=1; ${#pending[@]}; attempt++)); do
     pending=("${retry[@]}")
     echo "Pending ${pending[*]}"
 done
-echo "FINISHED $SCENE $completed complete $collisions collisions"
+echo "FINISHED $SCENE $completed complete $collisions collisions. Collided twice [${final_collisions[*]}]"

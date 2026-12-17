@@ -23,7 +23,10 @@ The result distinguishes a stop within 20 m from a false positive and records
 a separate oracle metric for passing within range.
 
 Each pass defers collisions and incomplete attempts to the next pass with
-a new seed. Three consecutive setup or recording failures stop the workflow
+a new seed. A second collision ends that episode. The workflow logs the ID
+and uploads `final-collision.txt` with diagnostics only. When replacing a
+worker before any valid bags are saved, pass `--prior-collisions` followed
+by episode IDs that have already collided once. Three consecutive setup or recording failures stop the workflow
 for inspection. The cluster time limit applies to the whole environment.
 Review the incomplete attempts and collision counts alongside the results
 to avoid counting retries as independent episodes.

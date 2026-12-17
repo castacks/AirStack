@@ -12,7 +12,7 @@ stack = root.parents[1]
 scenes = json.loads((stack / "simulation/ms-airsim/uavon/checksums.json").read_text())
 
 
-def render(scene, revision, wait=False):
+def render(scene, revision, wait=False, prior_collisions=()):
     task = dict(
         name="workspace",
         lead=True,
@@ -27,6 +27,7 @@ def render(scene, revision, wait=False):
         environment=dict(
             RUN_ID="{{workflow_id}}",
             SCENE=scene,
+            PRIOR_COLLISIONS=" ".join(map(str, sorted(set(prior_collisions)))),
             STACK_REV=revision,
             WAIT_FOR_REVISION=str(int(wait)),
             NVIDIA_DRIVER_CAPABILITIES="all",
@@ -60,12 +61,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("scene", choices=sorted(scenes))
     p.add_argument("--wait-for-revision", action="store_true")
+    p.add_argument("--prior-collisions", nargs="+", type=int, default=[])
     args = p.parse_args()
     revision = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=stack, text=True
     ).strip()
     print(
         yaml.safe_dump(
-            render(args.scene, revision, args.wait_for_revision), sort_keys=False
+            render(args.scene, revision, args.wait_for_revision, args.prior_collisions),
+            sort_keys=False,
         )
     )
