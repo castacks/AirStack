@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T96",
+  "through": "T97",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "18bcb4f50f2d9d703ce522380d3a7f2e780ee191",
+  "source_revision": "2218246a1eda16d9157f8878a44b11c6ffe7d440",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -475,8 +475,17 @@
       "DEVELOPMENT ONLY",
       "Classical two-view evaluation exposed unreliable correspondences",
       "Disposition C. On 32 independent histories, neither modality had a reference-consistent correspondence in clear or fog-only pairs. M08 improved synthetic burden and transmission scores. The constant fog-only correspondence endpoint left its predictive relevance unresolved.",
-      null,
+      "2218246a1",
       "physics-sil/tide-t96/README.md"
+    ],
+    [
+      "T97",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Clear-scene correspondence recovered but signed translation failed qualification",
+      "Disposition D. Both modalities retained over 96% independently correct tracks in every clear pair, but passed signed translation in only six of eight. The conditional atmospheric evaluation did not run.",
+      null,
+      "physics-sil/tide-t97/README.md"
     ]
   ],
   "findings": [
@@ -998,6 +1007,21 @@
         "physics-sil/tide-t96/VO_OBSERVATION_MODEL.md",
         "physics-sil/tide-t96/VO_BASELINE_EVALUATION.md",
         "physics-sil/tide-t96/results.json"
+      ]
+    },
+    {
+      "id": "T97-clear-qualification",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Clear-scene correspondence recovered but signed translation failed qualification",
+      "detail": "Disposition D. Both modalities retained over 96% independently correct tracks in every clear pair, but passed signed translation in only six of eight. The conditional atmospheric evaluation did not run.",
+      "sources": [
+        "physics-sil/tide-t97/README.md",
+        "physics-sil/tide-t97/GEOMETRIC_QUALIFICATION.md",
+        "physics-sil/tide-t97/FORECAST_GEOMETRIC_EVALUATION.md",
+        "physics-sil/tide-t97/results.json"
       ]
     }
   ],
@@ -1836,14 +1860,28 @@
         "Forecast association with reference-consistent correspondence count",
         "INCONCLUSIVE"
       ]
+    ],
+    "T97": [
+      [
+        "Independent T96 reference audit and clear correspondence accuracy",
+        "PASS"
+      ],
+      [
+        "Clear signed translation-direction qualification",
+        "FAIL"
+      ],
+      [
+        "Conditional atmospheric evaluation",
+        "HOLD"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-17",
-  "latest_result_label": "Classical two-view evaluation exposed unreliable correspondences",
-  "next_decision_label": "Director review of clear-scene matcher qualification",
-  "next_decision_detail": "Consider separate qualification on a moving, nonperiodic, multidepth texture fixture.",
+  "latest_result_label": "Clear-scene correspondence recovered but signed translation failed qualification",
+  "next_decision_label": "Director review of transition to the existing MS² VO source",
+  "next_decision_detail": "Consider the existing MS² stereo adapter with independently verified calibration and pose reference.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T96",
+  "latest_scientific_result": "T97",
   "runtime_name": "airstack-dev-372"
 }

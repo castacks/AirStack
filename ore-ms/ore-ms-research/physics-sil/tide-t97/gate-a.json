@@ -1,0 +1,51 @@
+{
+  "audited_tracks": {
+    "RGB/clear": 5725,
+    "LWIR/clear": 2225,
+    "RGB/fog": 5637,
+    "LWIR/fog": 2297,
+    "RGB/fog_occlusion": 3494,
+    "LWIR/fog_occlusion": 1050
+  },
+  "oracle_only": {
+    "-1": {
+      "points": 130,
+      "depths_m": [
+        6.8,
+        8.2,
+        10.0
+      ],
+      "max_rotation_matrix_error": 1.1983469772047783e-14,
+      "unit_translation_error": 3.576528860451644e-14
+    },
+    "1": {
+      "points": 130,
+      "depths_m": [
+        6.8,
+        8.2,
+        10.0
+      ],
+      "max_rotation_matrix_error": 1.4988010832439613e-15,
+      "unit_translation_error": 1.2311529885078722e-14
+    }
+  },
+  "first_clear_signed_offsets_px": {
+    "RGB/1": [
+      9.227417642859482,
+      0.06990526789035201
+    ],
+    "LWIR/1": [
+      10.547410203500398,
+      4.861079422666556
+    ],
+    "RGB/-1": [
+      -9.26551198944432,
+      -0.07693111148959275
+    ],
+    "LWIR/-1": [
+      -10.621178578069014,
+      -5.055394984718895
+    ]
+  },
+  "rgb_wall_dominant_horizontal_period_px": 9.30842267730309
+}

@@ -617,6 +617,20 @@ def verify_science(records):
                 and f"Disposition {report['disposition']}." in findings["T96-classical-geometry"]["detail"],
                 "T96 dashboard claims differ from the frozen geometry receipt")
 
+    if "T97" in statuses:
+        base = "physics-sil/tide-t97/"
+        report = json.loads(local_path(base+"results.json").read_text())
+        diagnostics = json.loads(local_path(base+"diagnostics.json").read_text())
+        require((records["through"] != "T97" or records["latest_scientific_result"] == "T97")
+                and statuses["T97"] == "DEVELOPMENT ONLY"
+                and report["disposition"] == "D" and report["atmospheric_histories"] == 0
+                and all(sum(report["qualification"][mode]["passed_by_sign"]) == 6
+                        and not report["qualification"][mode]["qualified"]
+                        and diagnostics[mode]["min_correct_fraction"] > .96 for mode in ("RGB", "LWIR"))
+                and report["protocol_sha256"] == sha256(local_path(base+"PROTOCOL.md").read_bytes()).hexdigest()
+                and "Disposition D." in findings["T97-clear-qualification"]["detail"],
+                "T97 dashboard claims differ from the qualification receipt")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

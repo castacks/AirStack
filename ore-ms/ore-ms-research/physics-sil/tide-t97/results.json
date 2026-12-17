@@ -1,0 +1,29 @@
+{
+  "qualification": {
+    "RGB": {
+      "passed_by_sign": [
+        4,
+        2
+      ],
+      "qualified": false
+    },
+    "LWIR": {
+      "passed_by_sign": [
+        3,
+        3
+      ],
+      "qualified": false
+    }
+  },
+  "max_tau_by_geometry": {
+    "-1/False": 0.2892689862961982,
+    "-1/True": 0.2892689862961982,
+    "0/False": 0.2855932378052911,
+    "0/True": 0.2855932378052911,
+    "1/False": 0.2892689862961982,
+    "1/True": 0.2892689862961982
+  },
+  "protocol_sha256": "690cf4dc12b6d6d75d6221d92d232c6f1ec2f0504f3a6b523d878436cff87b62",
+  "disposition": "D",
+  "atmospheric_histories": 0
+}
