@@ -1,0 +1,168 @@
+{
+  "status": "executed",
+  "conditioned_ess": 170.19559417696144,
+  "forecast_valid_for_t90": true,
+  "forecast_eligible_for_nominal_t08": false,
+  "provider_boundary": "T90 is outside the nominal joint M08 producer and spectral mapping",
+  "forecast_arrival_ns": null,
+  "a01": {
+    "id": "0",
+    "arm": "A01",
+    "status": "issue",
+    "x": "16.0",
+    "y": "12.0",
+    "p_correct": "0.9897959183673469",
+    "reason": "adaptive"
+  },
+  "proposal": {
+    "id": "0",
+    "arm": "A01",
+    "available_rgb": "1",
+    "available_lwir": "1",
+    "x": "16.0",
+    "y": "12.0",
+    "support": "9",
+    "score": "0.5761506112869409",
+    "reason": "adaptive",
+    "warning": "0",
+    "rgb_weight": "0.8"
+  },
+  "t08": {
+    "policy": {
+      "schema": "m11-sil-t08.v1",
+      "clock_id": "t91-synthetic-epoch",
+      "world_frame": "receiver",
+      "sensor_frames": {
+        "RGB": "RGB.optical",
+        "LWIR": "LWIR.optical"
+      },
+      "path_digests": {
+        "RGB": "d6f5aa6cac7a472b8df93e9a31a2c2f297e62286ef6ee365716085efaad9fa02",
+        "LWIR": "8e714d6a41e461c2c8b082a75f4cfe96678460553858c0a9a7f10c56f759acfb"
+      },
+      "model_sha256": "eb467a7c8b9a902b3b4fe41ea2d828b9373a2e81607e9d10759a4f98d525d101",
+      "config_sha256": "e0b5d12f4255495bc98b99875056d4b125d9dd9ec3af8812d79305b4aca597e1",
+      "max_issue_age_ns": 2100000000,
+      "max_observation_age_ns": 20000000,
+      "max_issue_input_age_ns": 20000000
+    },
+    "decision": {
+      "schema": "m11-sil-t08.v1",
+      "clock_id": "t91-synthetic-epoch",
+      "decision_ns": 3005000000,
+      "candidate_id": "0",
+      "observation": {
+        "id": "target-RGB",
+        "realization_id": "t92-primary",
+        "clock_id": "t91-synthetic-epoch",
+        "modality": "RGB",
+        "frame_id": "RGB.optical",
+        "start_ns": 2996000000,
+        "end_ns": 3000000000,
+        "available_ns": 3003000000,
+        "payload_sha256": "64dc3642b1ae3cc23f9f82bd202213cab11e16a4846e1e10c5b7a12e950b691c"
+      },
+      "path": {
+        "id": "RGB-target-10m",
+        "modality": "RGB",
+        "world_frame": "receiver",
+        "origin_m": [
+          0,
+          0,
+          0
+        ],
+        "end_m": [
+          10,
+          0,
+          0
+        ],
+        "transform_sha256": "11a9003542e10ca1266ffeebcbda90debdc0b26615cdc49d779b9de14a9eb525"
+      },
+      "association": {
+        "candidate_id": "0",
+        "observation_sha256": "927c85770141e838d4ae2034a9cb98bcb156e17ae344758a9a1cd9c579febb75",
+        "path_sha256": "d6f5aa6cac7a472b8df93e9a31a2c2f297e62286ef6ee365716085efaad9fa02",
+        "registered_ns": 970000000,
+        "bound_ns": 3005000000,
+        "evidence_sha256": "1e60f95eeb9256b85eb2bded7edcb9f4d356a2d531369ceed38c92e0e5279337"
+      },
+      "issue": {
+        "id": "t91-issue",
+        "time_ns": 1000000000,
+        "inputs": [
+          {
+            "observation": {
+              "id": "issue-RGB",
+              "realization_id": "t92-primary",
+              "clock_id": "t91-synthetic-epoch",
+              "modality": "RGB",
+              "frame_id": "RGB.optical",
+              "start_ns": 991000000,
+              "end_ns": 995000000,
+              "available_ns": 998000000,
+              "payload_sha256": "b42efb97f0a9f95b890b10489d468a6d8da4956d2cc183332941fe7e2f4a776d"
+            },
+            "path_sha256": "d6f5aa6cac7a472b8df93e9a31a2c2f297e62286ef6ee365716085efaad9fa02",
+            "bound_ns": 998000000,
+            "association_sha256": "91f985ce95d7d8d0e55e0251c9e431a025303b361bc4661190770ed3728210f2"
+          },
+          {
+            "observation": {
+              "id": "issue-LWIR",
+              "realization_id": "t92-primary",
+              "clock_id": "t91-synthetic-epoch",
+              "modality": "LWIR",
+              "frame_id": "LWIR.optical",
+              "start_ns": 995000000,
+              "end_ns": 995000000,
+              "available_ns": 998000000,
+              "payload_sha256": "27ab0d56313a34ece4e168b22e87f65c0ce895875c57aea2e592d0abb7060355"
+            },
+            "path_sha256": "8e714d6a41e461c2c8b082a75f4cfe96678460553858c0a9a7f10c56f759acfb",
+            "bound_ns": 998000000,
+            "association_sha256": "3d8f605e5494c8ae2b41da78f74b2811801c3e2f261808c724e90d9cbc61023a"
+          }
+        ]
+      },
+      "arrival": null
+    },
+    "admission": {
+      "context": "current_evidence_only",
+      "forecast_sha256": null,
+      "reason": "missing_forecast",
+      "status": "UNAVAILABLE"
+    }
+  },
+  "t54": {
+    "disabled": {
+      "audit": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "disabled"
+      },
+      "baseline_byte_parity": true
+    },
+    "missing": {
+      "audit": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "missing_forecast"
+      },
+      "baseline_byte_parity": true
+    },
+    "invalid": {
+      "audit": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "forecast_path"
+      },
+      "baseline_byte_parity": true
+    },
+    "invalid_control_t08": {
+      "context": "current_evidence_only",
+      "forecast_sha256": null,
+      "reason": "forecast_path",
+      "status": "REJECTED"
+    }
+  }
+}

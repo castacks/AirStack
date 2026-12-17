@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T91",
+  "through": "T92",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "7c075e64fe300edc89c3578124123d31e169d431",
+  "source_revision": "5f39801f0219a6c7f06e014177d29533d7ecac28",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -430,8 +430,17 @@
       "DEVELOPMENT ONLY",
       "PF1 proposals verified and A01 withheld issuance",
       "M09 forecasts atmospheric marginals. PF1 located the synthetic target and the frozen A01 map lacked a qualified score bin.",
-      null,
+      "5f39801f0",
       "physics-sil/tide-t91/README.md"
+    ],
+    [
+      "T92",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Synthetic A01 calibration issued the primary center",
+      "Conditional holdout passed. T08 lacked an eligible T90 publication, so four-regime evaluation did not run.",
+      null,
+      "physics-sil/tide-t92/README.md"
     ]
   ],
   "findings": [
@@ -876,6 +885,22 @@
         "physics-sil/tide-t91/END_TO_END_VERIFICATION.md",
         "physics-sil/tide-t91/receipt.json",
         "physics-sil/tide-t91/checkpoint-provenance.json"
+      ]
+    },
+    {
+      "id": "T92-task-calibration",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "A01 bin 5 qualifies on fixed synthetic scene templates",
+      "detail": "Disposition C. Holdout recorded 96 correct of 96 proposals and zero false issues in each 96-case negative stratum. Primary issued and T08 returned missing_forecast.",
+      "sources": [
+        "physics-sil/tide-t92/README.md",
+        "physics-sil/tide-t92/CALIBRATION_AND_ADMISSION.md",
+        "physics-sil/tide-t92/FOUR_REGIME_EVALUATION.md",
+        "physics-sil/tide-t92/calibration.json",
+        "physics-sil/tide-t92/admission.json"
       ]
     }
   ],
@@ -1644,14 +1669,32 @@
         "A01 score-bin qualification and T08 admission",
         "BLOCKED"
       ]
+    ],
+    "T92": [
+      [
+        "Independent calibration and holdout within fixed synthetic templates",
+        "PASS"
+      ],
+      [
+        "Primary A01 candidate issuance and path binding",
+        "PASS"
+      ],
+      [
+        "T90 forecast admission under nominal T08 policy",
+        "BLOCKED"
+      ],
+      [
+        "Four-regime forecast-conditioned evaluation",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
-  "current_task_date": "2026-12-16",
-  "latest_result_label": "Software proposals verified, issuance withheld",
-  "next_decision_label": "Program Director review of the observed A01 score bin",
-  "next_decision_detail": "Qualify a separate T87-domain A01 calibration on independent paired task labels while preserving the frozen policy.",
+  "current_task_date": "2026-12-17",
+  "latest_result_label": "Synthetic A01 calibration qualifies bin 5",
+  "next_decision_label": "Program Director review of T90 forecast authority",
+  "next_decision_detail": "Authorize the T90 producer and spectral mapping under unchanged T08 gates, then run the paired comparison if the primary receipt admits.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T91",
+  "latest_scientific_result": "T92",
   "runtime_name": "airstack-dev-372"
 }

@@ -1,0 +1,1619 @@
+{
+  "schema": "ore-ms.t92.calibration.v1",
+  "protocol_sha256": "def3df57525123f6ddccdb594453ca4069dad8ab4b2221e17c031eb577db35bf",
+  "calibration_domain": "fixed T87 fog templates; noise only",
+  "qualified": true,
+  "frozen_deployment_sha256": "06be49199b5fe96e30c01a9146142c45a0edcc3b84613b0ed2c116220c318bb4",
+  "candidate_deployment_sha256": "2dbaad275bfcd32a4ebdcd118653b4a08a64bacd5f6303ff57afb2a8270ef195",
+  "cutoff": 0.4,
+  "mapping": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    0.9897959183673469,
+    null,
+    null,
+    null,
+    null
+  ],
+  "calibration": {
+    "B01": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 96,
+      "correct_issued": 96,
+      "unconditional_correct_issue_rate": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_risk": 0.0,
+      "selective_risk_wilson95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "abstention_rate": 0.6666666666666666,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_issued_localization_error_px": 0.0,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        }
+      ],
+      "known_probabilities": 0,
+      "brier": null,
+      "ece": null
+    },
+    "B02": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 96,
+      "correct_issued": 96,
+      "unconditional_correct_issue_rate": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_risk": 0.0,
+      "selective_risk_wilson95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "abstention_rate": 0.6666666666666666,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_issued_localization_error_px": 0.0,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        }
+      ],
+      "known_probabilities": 0,
+      "brier": null,
+      "ece": null
+    },
+    "A01": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 96,
+      "correct_issued": 96,
+      "unconditional_correct_issue_rate": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_risk": 0.0,
+      "selective_risk_wilson95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "abstention_rate": 0.6666666666666666,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_issued_localization_error_px": 0.0,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        }
+      ],
+      "known_probabilities": 96,
+      "brier": 0.00010412328196584778,
+      "ece": 0.010204081632653073
+    },
+    "A01_unfiltered": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 96,
+      "correct_issued": 96,
+      "unconditional_correct_issue_rate": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_risk": 0.0,
+      "selective_risk_wilson95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "abstention_rate": 0.6666666666666666,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_issued_localization_error_px": 0.0,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        }
+      ],
+      "known_probabilities": 0,
+      "brier": null,
+      "ece": null
+    },
+    "A01_frozen": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 0,
+      "correct_issued": 0,
+      "unconditional_correct_issue_rate": 0.0,
+      "coverage": 0.0,
+      "selective_risk": null,
+      "selective_risk_wilson95": [
+        null,
+        null
+      ],
+      "abstention_rate": 1.0,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 1.0,
+      "mean_issued_localization_error_px": null,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        }
+      ],
+      "known_probabilities": 0,
+      "brier": null,
+      "ece": null
+    },
+    "sha256": {
+      "labels.json": "7d515e9216dc5dff3f70afdd509be7bdc332947ba27a8565eebf60452bf87e60",
+      "proposals.csv": "9ce59c0f3313faa7c543e23b55b6d04e6464ddd1b6710cf2767f3efd4d1e5641",
+      "frontends.csv": "b0be398cb6293f936786765a8b88cc100926eeee20322ddce7ad99d9cde6bdd1",
+      "candidate.csv": "c0ff5af7f7260fee62adec0b524dc8575b6e630a7d6fb969c030bd4a75e96938",
+      "frozen.csv": "6d77ce59bdd6440cbd8d0fb41b525afbd8e3fed409e4e1e1943ad7965515872b"
+    }
+  },
+  "holdout": {
+    "B01": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 96,
+      "correct_issued": 96,
+      "unconditional_correct_issue_rate": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_risk": 0.0,
+      "selective_risk_wilson95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "abstention_rate": 0.6666666666666666,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_issued_localization_error_px": 0.0,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        }
+      ],
+      "known_probabilities": 0,
+      "brier": null,
+      "ece": null
+    },
+    "B02": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 96,
+      "correct_issued": 96,
+      "unconditional_correct_issue_rate": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_risk": 0.0,
+      "selective_risk_wilson95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "abstention_rate": 0.6666666666666666,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_issued_localization_error_px": 0.0,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        }
+      ],
+      "known_probabilities": 0,
+      "brier": null,
+      "ece": null
+    },
+    "A01": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 96,
+      "correct_issued": 96,
+      "unconditional_correct_issue_rate": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_risk": 0.0,
+      "selective_risk_wilson95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "abstention_rate": 0.6666666666666666,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_issued_localization_error_px": 0.0,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        }
+      ],
+      "known_probabilities": 96,
+      "brier": 0.00010412328196584778,
+      "ece": 0.010204081632653073
+    },
+    "A01_unfiltered": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 96,
+      "correct_issued": 96,
+      "unconditional_correct_issue_rate": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_risk": 0.0,
+      "selective_risk_wilson95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "abstention_rate": 0.6666666666666666,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_issued_localization_error_px": 0.0,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        }
+      ],
+      "known_probabilities": 0,
+      "brier": null,
+      "ece": null
+    },
+    "A01_frozen": {
+      "n": 288,
+      "counts": {
+        "present": 96,
+        "absent": 96,
+        "hidden": 96
+      },
+      "proposed": 96,
+      "correct_proposals": 96,
+      "proposal_coverage": 0.3333333333333333,
+      "proposal_correctness": 1.0,
+      "proposal_correctness_wilson95": [
+        0.9615230525151841,
+        1.0
+      ],
+      "issued": 0,
+      "correct_issued": 0,
+      "unconditional_correct_issue_rate": 0.0,
+      "coverage": 0.0,
+      "selective_risk": null,
+      "selective_risk_wilson95": [
+        null,
+        null
+      ],
+      "abstention_rate": 1.0,
+      "proposal_missed_target_rate": 0.0,
+      "missed_target_rate": 1.0,
+      "mean_issued_localization_error_px": null,
+      "negative": {
+        "absent": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        },
+        "hidden": {
+          "n": 96,
+          "false_proposals": 0,
+          "false_issues": 0,
+          "false_proposal_rate": 0.0,
+          "false_issue_rate": 0.0,
+          "false_issue_wilson95": [
+            0.0,
+            0.03847694748481595
+          ]
+        }
+      },
+      "per_bin": [
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 96,
+          "correct": 96,
+          "observed": 1.0,
+          "wilson95": [
+            0.9615230525151841,
+            1.0
+          ],
+          "minimum_met": true
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        },
+        {
+          "n": 0,
+          "correct": 0,
+          "observed": null,
+          "wilson95": [
+            null,
+            null
+          ],
+          "minimum_met": false
+        }
+      ],
+      "known_probabilities": 0,
+      "brier": null,
+      "ece": null
+    },
+    "sha256": {
+      "labels.json": "7d515e9216dc5dff3f70afdd509be7bdc332947ba27a8565eebf60452bf87e60",
+      "proposals.csv": "b6c2bea9726b03e201090c3dc5584ddd1000db60eee6568cb3d228bfa0fc801f",
+      "frontends.csv": "02f360be7661fe6bb8d511cdd5d0fbf082bcf81015734e21818d843412e02699",
+      "candidate.csv": "c0ff5af7f7260fee62adec0b524dc8575b6e630a7d6fb969c030bd4a75e96938",
+      "frozen.csv": "6d77ce59bdd6440cbd8d0fb41b525afbd8e3fed409e4e1e1943ad7965515872b"
+    }
+  }
+}
