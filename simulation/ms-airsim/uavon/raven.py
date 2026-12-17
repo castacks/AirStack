@@ -166,6 +166,7 @@ def main():
             self.scanning = msg.data != "search"
             if not self.scanning:
                 self.dataset.frame_skip = self.frame_skip
+                print("Search frame skip", self.dataset.frame_skip, flush=True)
 
         def run(self):
             while (
@@ -230,6 +231,11 @@ def configuration(low_memory=True):
             cfg = OmegaConf.merge(
                 cfg, OmegaConf.load(pathlib.Path(__file__).with_name("low_mem.yaml"))
             )
+        if "RAVEN_FRAME_SKIP" in os.environ:
+            skip = int(os.environ["RAVEN_FRAME_SKIP"])
+            if skip < 0:
+                raise ValueError("RAVEN_FRAME_SKIP must be nonnegative")
+            cfg.dataset.frame_skip = skip
         return cfg
 
 

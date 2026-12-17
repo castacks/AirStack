@@ -33,14 +33,14 @@ One stack can run at a time. The runner uses four Docker containers named `uavon
 
 ## Memory profile
 
-The default for new launches adapts the [RayFronts low-memory preset](https://github.com/RayFronts/RayFronts/blob/main/experiments/preset_configs/low_mem.yaml). The mapper resizes RGB and depth to 224 × 224, projects at most 1,000 occupied and 3,000 empty samples per frame and integrates each frame immediately. It bins rays in 30° increments with ray tracing and mask erosion disabled. These settings can change coverage and scores. The AirSim sensors, LVLM feed and MIGHTY depth input remain at 448 × 448. The release already caps rays at 50 per frame.
+The default for new launches adapts the [RayFronts low-memory preset](https://github.com/RayFronts/RayFronts/blob/main/experiments/preset_configs/low_mem.yaml). The mapper resizes RGB and depth to 224 × 224, projects at most 1,000 occupied and 3,000 empty samples per frame and integrates each frame immediately. It samples up to 150 rays per frame and bins them in 15° increments with ray tracing and mask erosion disabled. These settings can change coverage and scores. The AirSim sensors, LVLM feed and MIGHTY depth input remain at 448 × 448. The initial scan uses every second synchronized RGB-D and pose sample. After the scan the low-memory profile processes one in six samples. Set `RAVEN_FRAME_SKIP` to a nonnegative integer to override the search setting. A value of 0 processes every synchronized sample.
 
 Keep the NARadio encoder, its native features and ROS visualization. The upstream PCA setting needs a fitted basis, and this RAVEN fork reads native feature vectors directly in its behavior checks. The profile leaves occupancy pruning and semantic pruning at this fork's defaults. Set `RAVEN_LOW_MEM=0` to reproduce the initial 448 × 448 mapper profile. Both profiles use 1 m voxels and write the resolved settings to `policy/config.yaml`.
 
 The RayFronts depth limit defaults to 15 m. Beyond this planar camera depth the mapper samples semantic rays instead of placing occupied surface voxels. AirSim, MIGHTY and InternVL still receive their original sensor streams. To repeat the autonomous truck test with normalized RGB, run
 
 ```bash
-RAVEN_DIR="$HOME/RAVEN" SCENE=Barnyard EPISODE=89 UAVON_INPUT=rgb-normalized RAVEN_DEPTH_LIMIT=15 simulation/ms-airsim/uavon/launch.sh run
+RAVEN_DIR="$HOME/RAVEN" SCENE=Barnyard EPISODE=89 UAVON_INPUT=rgb-normalized RAVEN_DEPTH_LIMIT=15 RAVEN_FRAME_SKIP=5 simulation/ms-airsim/uavon/launch.sh run
 ```
 
 Set `RAVEN_DEPTH_LIMIT=30` to repeat the longer-range comparison. The resolved cutoff is recorded in `policy/config.yaml`.

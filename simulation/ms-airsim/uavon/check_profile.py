@@ -1,5 +1,8 @@
 """Offline CPU smoke test. Requires a prepared RayFronts container and weights."""
 
+import os
+from unittest.mock import patch
+
 import hydra
 import torch
 from omegaconf import OmegaConf
@@ -10,7 +13,15 @@ from raven import configuration
 def check():
     torch.manual_seed(42)
     original = configuration(low_memory=False)
-    cfg = configuration()
+    with patch.dict(os.environ):
+        os.environ.pop("RAVEN_FRAME_SKIP", None)
+        cfg = configuration()
+        assert cfg.dataset.frame_skip == 5
+        assert cfg.mapping.angle_bin_size == 15
+        assert cfg.mapping.max_rays_per_frame == 150
+        for skip in (0, 10):
+            os.environ["RAVEN_FRAME_SKIP"] = str(skip)
+            assert configuration().dataset.frame_skip == skip
     OmegaConf.save(cfg, "/tmp/check.yaml", resolve=True)
     assert list(original.dataset.depth_resolution) == [448, 448]
     assert (
