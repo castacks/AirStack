@@ -177,8 +177,8 @@ observation size, and every policy swapped in later must use the same frame:
 
 | frame | observation | action `(dx, dy, z)` |
 |-------|-------------|----------------------|
-| `world` (18 values) | `arrays_to_observation`: altitude, body-z axis, velocities, ball - drone, goal - ball, ball velocity in ENU | `dx, dy` along ENU x/y |
-| `goal_aligned` (15 values) | `batched_arrays_to_goal_aligned_observation`: everything in a frame with its origin at the goal, x-axis from the goal toward the ball, z up, so turning the scene about the vertical changes nothing (no rotation symmetry left for the policy to learn) | `dx, dy` along that frame's axes; clipped to the action box in the frame, then rotated to ENU (`goal_aligned_actions_to_world`) |
+| `world` (18 values) | `arrays_to_observation`: altitude, body-z axis, velocities, ball - drone, goal - ball, ball velocity in ENU | `dx, dy` along ENU x/y, clipped to the box and to `action_xy_radius` (3 m) in length |
+| `goal_aligned` (15 values) | `batched_arrays_to_goal_aligned_observation`: everything in a frame with its origin at the goal, x-axis from the goal toward the ball, z up, so turning the scene about the vertical changes nothing (no rotation symmetry left for the policy to learn) | `dx, dy` along that frame's axes; clipped to the action box in the frame and to `action_xy_radius` (3 m) in length, then rotated to ENU (`goal_aligned_actions_to_world`) |
 
 `goal_aligned.zip` (drone_soccer `saved_policies/`) is the goal-aligned expert.
 The startup log line names the frame (`policy_frame=...`).

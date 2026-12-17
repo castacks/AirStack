@@ -51,6 +51,7 @@ DEFAULT_MODEL = '/root/drone_soccer/drone_soccer/saved_policies/goal_aligned.zip
 # Commander defaults from policy_commander_drone3_goal_retarget.yaml.
 DEFAULT_ACTION_LOW = (-3.0, -3.0, 0.5)
 DEFAULT_ACTION_HIGH = (3.0, 3.0, 1.5)
+DEFAULT_ACTION_XY_RADIUS = 3.0
 DEFAULT_BOUNDS_MIN = (-4.7, -5.5, 0.5)
 DEFAULT_BOUNDS_MAX = (5.0, 5.0, 1.5)
 DEFAULT_GEOFENCE_BUFFER_M = 0.5
@@ -224,8 +225,11 @@ def load_policy(pc, model: str, action_low, action_high, policy_type: str):
 
 def frame_action_of(policy, obs: np.ndarray, action_low, action_high) -> np.ndarray:
     """The clipped action in the policy's frame, as PolicyCommander._policy_action does."""
+    from drone_soccer.deploy.waypoint import clip_policy_actions
+
     action, _ = policy.predict(obs, deterministic=True)
-    return np.clip(np.asarray(action, dtype=np.float32), action_low, action_high)
+    return clip_policy_actions(
+        action, action_low, action_high, DEFAULT_ACTION_XY_RADIUS).astype(np.float32)
 
 
 # ---------------------------------------------------------------------------------

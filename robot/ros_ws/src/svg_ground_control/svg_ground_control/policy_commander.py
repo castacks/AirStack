@@ -38,6 +38,7 @@ from drone_soccer.deploy.observation import (
     quaternion_to_rotation_matrix,
 )
 from drone_soccer.deploy.waypoint import (
+    clip_policy_actions,
     compute_abs_waypoint,
     goal_aligned_actions_to_world,
 )
@@ -512,6 +513,9 @@ class PolicyCommander(Node):
         self.declare_parameter('deterministic', True)
         self.declare_parameter('action_low', [-3.0, -3.0, 0.3])
         self.declare_parameter('action_high', [3.0, 3.0, 2.0])
+        # After the box clip, longer xy offsets are shortened to this length
+        # (drone_soccer TrainConfig.action_xy_radius, since 2026-12-17).
+        self.declare_parameter('action_xy_radius', 3.0)
         self.declare_parameter('bounds_min', [-3.0, -3.0, 0.3])
         self.declare_parameter('bounds_max', [3.0, 3.0, 1.2])
         self.declare_parameter('geofence_buffer_m', 0.5)
@@ -607,6 +611,8 @@ class PolicyCommander(Node):
             self.get_parameter('action_low').value, dtype=np.float32)
         self.action_high = np.asarray(
             self.get_parameter('action_high').value, dtype=np.float32)
+        self.action_xy_radius = float(
+            self.get_parameter('action_xy_radius').value)
         self.bounds_min = vector3(
             self.get_parameter('bounds_min').value, 'bounds_min')
         self.bounds_max = vector3(
@@ -961,15 +967,13 @@ class PolicyCommander(Node):
                        state: dict[str, np.ndarray]) -> np.ndarray:
         """The world ``(dx, dy, z_world)`` action of ``policy`` on this tick.
 
-        The action is clipped to the action box in the policy's own frame, then
-        expressed in world axes, as drone_soccer flies it.
+        The action is clipped in the policy's own frame (box, then xy length),
+        then expressed in world axes, as drone_soccer flies it.
         """
         action, _ = policy.predict(obs, deterministic=self.deterministic)
-        frame_action = np.clip(
-            np.asarray(action, dtype=np.float32),
-            self.action_low,
-            self.action_high,
-        )
+        frame_action = clip_policy_actions(
+            action, self.action_low, self.action_high, self.action_xy_radius
+        ).astype(np.float32)
         return policy_action_to_world(
             self.policy_frame, frame_action, state['ball_position'][:2], self.target_xy)
 
@@ -1069,6 +1073,7 @@ class PolicyCommander(Node):
             'max_goal_distance_m': self.max_goal_distance_m,
             'action_low': self.action_low.tolist(),
             'action_high': self.action_high.tolist(),
+            'action_xy_radius': self.action_xy_radius,
             'goal_trajectory': self.goal_trajectory,
             'goal_arrival_reference': self.goal_arrival_reference,
             'goal_timeout_s': float(self.get_parameter('goal_timeout_s').value),
