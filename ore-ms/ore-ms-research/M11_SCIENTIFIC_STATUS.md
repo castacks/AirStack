@@ -186,6 +186,16 @@ predeclared paired Brier criterion. No new fusion policy was evaluated.
 The result is synthetic and physical calibration remains deferred to M12.
 [T94 evidence](physics-sil/tide-t94/README.md)
 
+## T95 independent predictive reliability replication
+
+**Disposition D.** Both frozen reliability maps exceeded the ECE gate in
+192 new moderate-contrast histories at +2 s. The paired Brier intervals
+against persistence stayed within ±0.005. M08 reduced path-burden CRPS by
+28.9% and noisy RGB and LWIR ROI contrast CRPS by 25.0% and 23.1%.
+Best fixed correctness was 50.0%, with a retrospective oracle bound of
+66.7%. Physical calibration remains deferred to M12 HIL.
+[T95 evidence](physics-sil/tide-t95/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

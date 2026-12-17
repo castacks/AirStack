@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T94",
+  "through": "T95",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "c946c4096a36579ea2f898d539b450e2e5477e25",
+  "source_revision": "ebcb18df578d5a6096346af9e0ec611ac45ee66c",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -457,8 +457,17 @@
       "DEVELOPMENT ONLY",
       "Modality reliability qualified in fixed synthetic contrast ranges",
       "Paired holdout did not establish incremental predictive value beyond instantaneous information and persistence.",
-      null,
+      "ebcb18df5",
       "physics-sil/tide-t94/README.md"
+    ],
+    [
+      "T95",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Independent moderate-contrast replication missed the frozen calibration gate",
+      "Disposition D. Across 192 independent histories, M08 retained its proper-score gain through optical contrast. Paired Brier differences versus persistence were within ±0.005, and both frozen reliability maps exceeded the ECE limit.",
+      null,
+      "physics-sil/tide-t95/README.md"
     ]
   ],
   "findings": [
@@ -950,6 +959,21 @@
         "physics-sil/tide-t94/RELIABILITY_MODEL.md",
         "physics-sil/tide-t94/PREDICTIVE_RELIABILITY_EVALUATION.md",
         "physics-sil/tide-t94/results.json"
+      ]
+    },
+    {
+      "id": "T95-independent-replication",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Independent moderate-contrast replication missed the frozen calibration gate",
+      "detail": "Disposition D. Across 192 independent histories, M08 retained its proper-score gain through optical contrast. Paired Brier differences versus persistence were within ±0.005, and both frozen reliability maps exceeded the ECE limit.",
+      "sources": [
+        "physics-sil/tide-t95/README.md",
+        "physics-sil/tide-t95/INDEPENDENT_REPLICATION.md",
+        "physics-sil/tide-t95/INFORMATION_TRANSFER_AND_COMPLEMENTARITY.md",
+        "physics-sil/tide-t95/results.json"
       ]
     }
   ],
@@ -1760,14 +1784,28 @@
         "Incremental M08 predictive value over both controls",
         "INCONCLUSIVE"
       ]
+    ],
+    "T95": [
+      [
+        "Independent moderate-contrast roster and frozen implementation",
+        "PASS"
+      ],
+      [
+        "Frozen reliability calibration on the moderate-only cohort",
+        "FAIL"
+      ],
+      [
+        "Material Brier increment over persistence",
+        "FAIL"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-17",
-  "latest_result_label": "Modality reliability qualified with inconclusive forecast increment",
-  "next_decision_label": "Program Director review of independent moderate-contrast replication",
-  "next_decision_detail": "Consider independent replication on the prespecified moderate families with persistence as the primary comparator.",
+  "latest_result_label": "Independent moderate-contrast replication missed the frozen calibration gate",
+  "next_decision_label": "Director review of prospective moderate-contrast calibration",
+  "next_decision_detail": "Consider a prospective moderate-contrast calibration study of the frozen ranking features with persistence as the control.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T94",
+  "latest_scientific_result": "T95",
   "runtime_name": "airstack-dev-372"
 }

@@ -1,0 +1,12 @@
+{
+  "disposition": "invalid_seed_overlap",
+  "histories": 192,
+  "reused_numeric_seeds": 486,
+  "original_slot_range": [9510000, 9510191],
+  "reason": "The first evaluation completed before verification detected T94 seed reuse across RNG roles. It is excluded in full. The replacement uses the next million-aligned block after the occupied seed ranges, with the same count, allocation, models, endpoints and stopping rule.",
+  "original_protocol_sha256": "0cf83204d089f21a874b9645e36a2af8d30895c814faa8e197542f533bae2f65",
+  "original_evaluator_sha256": "dba38de8c6439b68c6557f116f17a5aeaa3f39cfc225abf99a54c6c6bbc995a5",
+  "original_summarizer_sha256": "2d6322b59a87c665ee37208a970142eb73c42b018a50c249d4396d7d8d77cee5",
+  "excluded_summary_sha256": "6cfab8a4ab2d2031ba62ece544eb111845a65621e829aaec97162c0e34693323",
+  "excluded_paired_results_sha256": "367d2379ec45c614428c3c369688e17cce5ba9d2e04744c162fe9b6bd1a69b8d"
+}

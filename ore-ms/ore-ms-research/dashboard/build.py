@@ -421,7 +421,7 @@ def main():
 
 
 def verify_science(records):
-    """Check the retained T71 dispositions and T73 values against their receipts."""
+    """Check dashboard claims against the retained machine-readable evidence."""
     findings = {record["id"]: record for record in records["findings"]}
     statuses = {task[0]: task[2] for task in records["tasks"]}
     for tid, expected in (("T69", "FAIL"), ("T71", "FAIL"),
@@ -587,6 +587,18 @@ def verify_science(records):
         for name,digest in freeze["sha256"].items():
             require(sha256(local_path(base+name).read_bytes()).hexdigest() == digest,
                     "T78 frozen input changed: " + name)
+
+    if "T95" in statuses:
+        base = "physics-sil/tide-t95/"
+        report = json.loads(local_path(base+"results.json").read_text())
+        protocol = local_path(base+"PROTOCOL.md")
+        require(records["latest_scientific_result"] == "T95"
+                and statuses["T95"] == "DEVELOPMENT ONLY"
+                and report["histories"] == sum(report["joint"]["all"]["counts_neither_lwir_rgb_both"])
+                == 192 and report["horizon_s"] == 2
+                and report["protocol_sha256"] == sha256(protocol.read_bytes()).hexdigest()
+                and f"Disposition {report['disposition']}." in findings["T95-independent-replication"]["detail"],
+                "T95 dashboard claims differ from the frozen replication receipt")
 
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
