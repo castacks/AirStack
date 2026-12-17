@@ -4,6 +4,8 @@
   </include>
   <include file="$(find-pkg-share takeoff_landing_planner)/launch/takeoff_landing_planner.launch.xml" />
   <include file="$(find-pkg-share mighty_bridge)/launch/mighty_module.launch.xml">
+    <arg name="mighty_config" value="/out/mighty.yaml" />
+    <arg name="mighty_mapper_config" value="/out/global_mapper.yaml" />
     <arg name="mighty_lidar_topic" value="/$(env ROBOT_NAME)/sensors/front_stereo/points" />
     <arg name="mighty_lidar_frame" value="camera_left" />
     <arg name="mighty_global_plan_topic" value="/$(env ROBOT_NAME)/uavon/bounded_plan" />

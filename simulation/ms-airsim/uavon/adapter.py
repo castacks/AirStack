@@ -7,7 +7,6 @@ import rclpy
 import yaml
 from airstack_msgs.msg import Odometry as TrackingPoint
 from airstack_msgs.msg import TrajectoryXYZVYaw
-from ament_index_python.packages import get_package_share_directory
 from nav_msgs.msg import Odometry
 from nav_msgs.msg import Path as Plan
 from rclpy.node import Node
@@ -18,10 +17,7 @@ from std_msgs.msg import Float64
 class Adapter(Node):
     def __init__(self):
         super().__init__("uavon_route")
-        path = (
-            Path(get_package_share_directory("mighty_bridge"))
-            / "config/mighty_airstack.yaml"
-        )
+        path = Path("/out/mighty.yaml")
         cfg = yaml.safe_load(path.read_text())["/**"]["ros__parameters"]
         self.limits = cfg["z_min"], cfg["z_max"]
         self.rate = cfg["w_max"]

@@ -92,6 +92,7 @@ class Evaluator(Node):
         started = last = time.monotonic()
         scan_start = None
         scanning = True
+        motion_start = None
 
         def entry():
             return {
@@ -144,6 +145,11 @@ class Evaluator(Node):
                         raise RuntimeError(
                             f"Yaw control did not complete scan: {math.degrees(turn)} degrees"
                         )
+                if not scanning and self.plans and not collision and not self.stopped:
+                    if motion_start is None or math.dist(anchor, pos) > 1.0:
+                        motion_start, anchor = now, pos
+                    elif now - motion_start > 120:
+                        raise RuntimeError("No flight progress for 120 s. Requeue trial")
                 exhausted = budget_reached(length, self.plans)
                 if (
                     self.steps > trace[-1]["frame"]

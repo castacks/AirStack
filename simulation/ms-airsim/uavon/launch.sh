@@ -38,6 +38,9 @@ shared=(--network container:uavon-sim --ipc container:uavon-sim "${ros[@]}" --in
 mounts=(-v "$PWD:/root/AirStack:ro" -v "$PWD/common/ros_packages:/root/AirStack/robot/ros_ws/src/common:ro"
         -v "$PWD/modules/asm_mighty:/root/AirStack/robot/ros_ws/src/modules/asm_mighty:ro")
 start_robot() {
+    local height
+    height=$(docker exec uavon-sim python3 /ms/uavon/climb.py)
+    python3 "$tool/bounds.py" "$PWD/modules/asm_mighty/mighty_bridge/config" "$out" "$height"
     docker run -d --name uavon-robot "${shared[@]}" "${mounts[@]}" -v "$out:/out" \
       -e NVIDIA_DRIVER_CAPABILITIES=all --gpus "${SIM_GPUS:-all}" -e SIM_IP=127.0.0.1 -e SIM_TYPE=ms-airsim \
       -e AIRSTACK_STACK_DIR=/root/AirStack/stacks/uav_on -e URDF_FILE=iris_stereo.ms-airsim.urdf \
@@ -94,7 +97,7 @@ start_raven() {
         -e UAVON_BATCH -e RAYFRONTS_GPU -e RAVEN_VOX_SIZE -e RAVEN_SEED -e UAVON_RAY_AUDIT -e RAVEN_FRAME_SKIP -e RAVEN_DEPTH_LIMIT="${RAVEN_DEPTH_LIMIT:-20}" \
         -e UAVON_DIRECT="${UAVON_DIRECT:-0}" -e LVLM_GPU -e RAVEN_LOW_MEM="${RAVEN_LOW_MEM:-1}" -e ISAAC_SIM_SCRIPT_NAME="${scene}_Launch.py" -e RAVEN_SIMULATOR=airsim \
         -v "$raven/RayFronts:/workspace/RayFronts:ro" -v "$raven/LVLM:/workspace/LVLM:ro" \
-        -v "$PWD/modules/asm_mighty/mighty_bridge/config/mighty_airstack.yaml:/mighty.yaml:ro" \
+        -v "$out/mighty.yaml:/mighty.yaml:ro" \
         "${overrides[@]}" \
         -v "$models/build:/models/build:ro" -v "$models/deps:/models/deps:ro" \
         -v "$models/internvl:/models/internvl:ro" -v "$models/cold-cache:/root/.cache" \

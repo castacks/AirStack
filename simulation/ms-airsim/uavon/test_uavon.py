@@ -2,14 +2,33 @@
 
 import math
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
+from bounds import configure
 from data import episode
 from route import constrain, face_motion, scan_complete, scan_reference, yaw_change
 from score import budget_reached, distance, result
 
 
 class TrialTests(unittest.TestCase):
+    def test_terrain_bounds(self):
+        source = (
+            Path(__file__).resolve().parents[3]
+            / "modules/asm_mighty/mighty_bridge/config"
+        )
+        with TemporaryDirectory() as tmp:
+            for height, ceiling in ((9.4, 14), (15.8, 20)):
+                configure(source, Path(tmp), height)
+                self.assertIn(
+                    f"z_max: {ceiling}.0", Path(tmp, "mighty.yaml").read_text()
+                )
+                self.assertIn(
+                    f"z_max_unknown: {ceiling + 2}.0",
+                    Path(tmp, "global_mapper.yaml").read_text(),
+                )
+
     def test_budget(self):
         for length, plans in ((899.99, 300), (900, 200), (1600, 299), (300, 900)):
             self.assertFalse(budget_reached(length, plans))
