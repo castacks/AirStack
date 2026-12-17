@@ -1,4 +1,4 @@
-"""Create read-only behavior overrides for a single AirStack run."""
+"""Create read-only RayFronts overrides for a single AirStack run."""
 
 import sys
 from pathlib import Path
@@ -18,7 +18,17 @@ def prepare(source, output, variant="rgb"):
     if variant.startswith("bgr"):
         replacement += "\n    self.model.register_forward_pre_hook(lambda module, args: (args[0].flip(1),))"
 
+    # In b59080c the initial binning path applies the weight twice, then
+    # normalizes the input instead of the reduced bins. Leave later sums alone.
+    multiply = "    feat[:, :-1] = feat[:, :-1] * feat[:, -1:]"
     changes = {
+        "geometry3d.py": {
+            f"{multiply}\n{multiply}": "    feat = feat.clone()\n" + multiply,
+            "    feat[:, :-1] = feat[:, :-1] / feat[:, -1:]": (
+                "    total = binned_feat[:, -1:]\n"
+                "    binned_feat[:, :-1] /= total.masked_fill(total == 0, 1)"
+            ),
+        },
         "image_encoders/naradio.py": {conditioning: replacement},
         "behaviors/ray_behavior.py": {"threshold = 0.95": f"threshold = {RAY}"},
         "behaviors/voxel_behavior.py": {

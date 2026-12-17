@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import torch
+from rayfronts import geometry3d
 from rayfronts.behaviors import ray_behavior, voxel_behavior
 from similarity import summarize
 
@@ -54,3 +55,30 @@ class DetectionTest(unittest.TestCase):
             scores = torch.tensor([[score, 1 - score]] * 5)
             with patch.object(ray_behavior, "compute_cos_sim", return_value=scores):
                 self.assertEqual(r.condition_check(*self.args), expected)
+
+
+class RayAggregationTest(unittest.TestCase):
+    def test_initial_and_incremental_bins(self):
+        rays = torch.tensor(
+            [
+                [1.0, 2.0, 3.0, 15.0, 30.0],
+                [1.0, 2.0, 3.0, 16.0, 31.0],
+                [1.0, 2.0, 3.0, 30.0, 30.0],
+            ]
+        )
+        features = torch.tensor([[1.0, 0.0, 0.125], [0.0, 1.0, 0.375], [1.0, 1.0, 0.5]])
+        original = features.clone()
+        bins, pooled = geometry3d.bin_rays(
+            rays, 1, 15, feat=features, aggregation="weighted_mean"
+        )
+        torch.testing.assert_close(features, original)
+        torch.testing.assert_close(bins, rays[[0, 2]])
+        torch.testing.assert_close(
+            pooled, torch.tensor([[0.25, 0.75, 0.5], [1.0, 1.0, 0.5]])
+        )
+        _, updated = geometry3d.add_weighted_binned_rays(
+            bins, pooled, rays[:1], torch.tensor([[1.0, 0.0, 0.5]]), 1, 15
+        )
+        torch.testing.assert_close(
+            updated, torch.tensor([[0.625, 0.375, 1.0], [1.0, 1.0, 0.5]])
+        )

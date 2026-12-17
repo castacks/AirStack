@@ -19,7 +19,7 @@ def check():
         assert cfg.dataset.frame_skip == 5
         assert cfg.mapping.angle_bin_size == 15
         assert cfg.mapping.max_rays_per_frame == 150
-        assert cfg.mapping.ray_tracing is True
+        assert cfg.mapping.ray_tracing is False
         for skip in (0, 10):
             os.environ["RAVEN_FRAME_SKIP"] = str(skip)
             assert configuration().dataset.frame_skip == skip

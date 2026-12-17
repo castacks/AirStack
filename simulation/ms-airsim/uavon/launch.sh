@@ -77,6 +77,7 @@ start_raven() {
         -e RAVEN_FRAME_SKIP -e RAVEN_DEPTH_LIMIT="${RAVEN_DEPTH_LIMIT:-15}" \
         -e UAVON_DIRECT="${UAVON_DIRECT:-0}" -e LVLM_GPU -e RAVEN_LOW_MEM="${RAVEN_LOW_MEM:-1}" -e ISAAC_SIM_SCRIPT_NAME="${scene}_Launch.py" -e RAVEN_SIMULATOR=airsim \
         -v "$raven/RayFronts:/workspace/RayFronts:ro" -v "$raven/LVLM:/workspace/LVLM:ro" \
+        -v "$out/policy/geometry3d.py:/workspace/RayFronts/rayfronts/geometry3d.py:ro" \
         -v "$out/policy/naradio.py:/workspace/RayFronts/rayfronts/image_encoders/naradio.py:ro" \
         -v "$out/policy/voxel_behavior.py:/workspace/RayFronts/$behaviors/voxel_behavior.py:ro" \
         -v "$out/policy/ray_behavior.py:/workspace/RayFronts/$behaviors/ray_behavior.py:ro" \
