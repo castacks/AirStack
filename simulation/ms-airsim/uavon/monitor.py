@@ -102,7 +102,7 @@ class Monitor(Node):
             self.count.clear()
 
     def behavior(self, m):
-        self.count.update(["decisions"])
+        self.count.update(["score updates"])
         if m.data != self.mode:
             self.mode = m.data
             print("MODE   " + self.mode)
@@ -132,7 +132,7 @@ class Monitor(Node):
         )
         if self.phase == "search":
             print(
-                f"  decisions {self.count['decisions']}   odom travel {self.length:.1f} m"
+                f"  score updates {self.count['score updates']}   odom travel {self.length:.1f} m"
             )
         print(
             f"  goal {self.goal}   plans {self.count['plans']}   MIGHTY overrides {self.count['overrides']}   clouds {self.count['depth']}   grids {self.count['grid']} rgb maps {self.count['rgb']}"

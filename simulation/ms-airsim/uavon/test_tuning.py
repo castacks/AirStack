@@ -8,10 +8,14 @@ import torch
 from rayfronts import geometry3d
 from rayfronts.behaviors import ray_behavior, voxel_behavior
 from similarity import summarize, target_clusters
+from raven import configuration, NATIVE_CONFIG
 
 
 class DetectionTest(unittest.TestCase):
     def setUp(self):
+        self.navigation = (
+            configuration().get("navigation", {}) if NATIVE_CONFIG.exists() else {}
+        )
         self.mapper = SimpleNamespace(
             encoder=SimpleNamespace(align_spatial_features_with_language=lambda x: x),
             global_vox_xyz=torch.arange(5, dtype=torch.float32)[:, None].repeat(1, 3),
@@ -30,7 +34,13 @@ class DetectionTest(unittest.TestCase):
         )
 
     def test_voxel_cluster(self):
-        v = voxel_behavior.VoxelBehavior(None)
+        v = (
+            voxel_behavior.VoxelBehavior(
+                None, self.navigation.voxel_threshold, self.navigation.min_cluster
+            )
+            if self.navigation
+            else voxel_behavior.VoxelBehavior(None)
+        )
         for values, expected in [
             ([0.71] * 5, True),
             ([0.71] * 4 + [0.70], False),
@@ -66,7 +76,11 @@ class DetectionTest(unittest.TestCase):
         self.assertEqual(target_clusters(self.mapper, targets, [mask])["truck"], 3)
 
     def test_ray_cutoff(self):
-        r = ray_behavior.RayBehavior(None)
+        r = (
+            ray_behavior.RayBehavior(None, self.navigation.ray_threshold)
+            if self.navigation
+            else ray_behavior.RayBehavior(None)
+        )
         for score, expected in [(0.6, False), (0.61, True)]:
             scores = torch.tensor([[score, 1 - score]] * 5)
             with patch.object(ray_behavior, "compute_cos_sim", return_value=scores):

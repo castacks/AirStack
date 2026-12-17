@@ -6,10 +6,16 @@ from types import SimpleNamespace
 
 from data import episode
 from route import constrain, face_motion, scan_complete, scan_reference, yaw_change
-from score import distance, result
+from score import budget_reached, distance, result
 
 
 class TrialTests(unittest.TestCase):
+    def test_budget(self):
+        for length, plans in ((899.99, 300), (900, 200), (1600, 299), (300, 900)):
+            self.assertFalse(budget_reached(length, plans))
+        for length, plans in ((900, 300), (900.01, 600), (1000, 300)):
+            self.assertTrue(budget_reached(length, plans))
+
     def test_pose_and_id(self):
         row = {
             "episode_id": "7",

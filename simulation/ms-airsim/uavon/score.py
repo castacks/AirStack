@@ -27,7 +27,13 @@ def result(task, trace, stopped):
         "oracle": oracle,
         "stop": stopped,
         "collision": collision,
-        "steps": end["frame"],
+        "score_updates": end["frame"],
+        "global_plan_publications": end.get("plans", 0),
+        "termination": "collision"
+        if collision
+        else "raven_stop"
+        if stopped
+        else "budget",
         "path_length": length,
         "final_distance": end["distance_to_end"],
         "spl": shortest / max(shortest, length, 1e-9) if success else 0.0,
@@ -49,3 +55,8 @@ def save(folder, task, trace, stopped):
     )
     (out / "result.json").write_text(json.dumps(summary, indent=2))
     print("RESULT", json.dumps(summary), flush=True)
+
+
+def budget_reached(length, plans):
+    """Count measured 3D travel and nonempty global plan publications."""
+    return length >= 900.0 and plans >= 300

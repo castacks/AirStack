@@ -38,10 +38,28 @@ if [[ ${UAVON_DIRECT:-0} == 1 ]]; then
     docker exec uavon-sim bash -c 'source /opt/ros/jazzy/setup.bash; python3 -u /ms/uavon/direct.py' >"$out/direct.log" 2>&1
     exit 0
 fi
+bagtool=/root/AirStack/simulation/ms-airsim/uavon/bag.py
+if [[ ${UAVON_RECORD:-0} = 1 ]]; then
+    docker exec -d uavon-robot bash -c "source /opt/ros/jazzy/setup.bash; source /root/AirStack/robot/ros_ws/install/setup.bash; exec python3 $bagtool record >/out/bag.log 2>&1"
+    for i in $(seq 1 30); do
+        if grep -q 'Subscribed to topic.*input_prompt' "$out/bag.log" 2>/dev/null; then break; fi
+        sleep 1
+    done
+    grep -q 'Subscribed to topic.*input_prompt' "$out/bag.log" || { tail "$out/bag.log"; exit 1; }
+fi
 echo "Waiting for search" >> "$out/live.log"
 docker exec uavon-sim bash -c 'source /opt/ros/jazzy/setup.bash; python3 -u /ms/uavon/evaluate.py' >"$out/eval.log" 2>&1
+if [[ ${UAVON_RECORD:-0} = 1 ]]; then
+    docker exec uavon-robot bash -c 'kill -INT "$(cat /out/bag.pid)"'
+    for i in $(seq 1 60); do test -s "$out/bag/metadata.yaml" && break; sleep 1; done
+    if grep -q '^RESULT .*"collision": true' "$out/eval.log"; then
+        rm -rf -- "${out:?}/bag"
+    else
+        docker exec uavon-robot bash -c "source /opt/ros/jazzy/setup.bash; python3 $bagtool verify" >"$out/bag-check.json"
+    fi
+fi
 python3 - "$out/eval.log" <<'PY' | tee -a "$out/live.log"
 import sys,json
 r=json.loads(open(sys.argv[1]).readlines()[-1].removeprefix("RESULT "))
-print("Search ended —", "collision" if r["collision"] else "target visit" if r["stop"] else "incomplete")
+print("Search ended —", "collision" if r["collision"] else "target visit" if r["stop"] else "budget reached")
 PY

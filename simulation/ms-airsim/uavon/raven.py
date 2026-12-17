@@ -15,6 +15,8 @@ from similarity import target_clusters
 from std_msgs.msg import Bool, Int64, String
 from tuning import MIN_CLUSTER, RAY, VOXEL
 
+NATIVE_CONFIG = pathlib.Path("/workspace/raven_config/raven.yaml")
+
 
 def main():
     from priority import PriorityGoals
@@ -77,7 +79,35 @@ def main():
                 audit = RayAudit(self, pathlib.Path("/logs/ray_audit.jsonl"))
             self.create_subscription(String, "/uavon/phase", self.phase, 5)
             mighty = OmegaConf.load("/mighty.yaml")["/**"]["ros__parameters"]
-            goals = PriorityGoals(manager, (mighty.z_min, mighty.z_max))
+            limits = (mighty.z_min, mighty.z_max)
+            goals = PriorityGoals(manager, limits)
+            native = hasattr(manager, "step")
+            if native:
+                from route import constrain
+
+                native_step = manager.step
+                publish = self.publisher_dict["path"].publish
+
+                def bounded(path):
+                    if constrain([p.pose.position for p in path.poses], *limits):
+                        publish(path)
+
+                from types import SimpleNamespace
+
+                self.publisher_dict["path"] = SimpleNamespace(publish=bounded)
+                self.label_pub = self.create_publisher(String, "/uavon/voxel_labels", 5)
+                log_voxels = self.vis.log_voxel_similarity
+
+                def log_combined(xyz, scores, labels):
+                    self.label_pub.publish(String(data=json.dumps(list(labels))))
+                    log_voxels(xyz, scores, labels)
+
+                self.vis.log_voxel_similarity = log_combined
+                # OSMO records one numeric cloud. Skip the per-label colour views.
+                if os.getenv("UAVON_BATCH") == "1":
+                    self.mapper.vis_query_result = lambda *args, **kwargs: None
+                    self.mapper.vis_map = lambda: None
+                    self.mapper.vis_update = lambda **kwargs: None
 
             def gated_select(**kwargs):
                 cached.clear()
@@ -93,7 +123,7 @@ def main():
             def observe(mode, mapper, points, locked, publishers, subscribers):
                 result = (
                     (False, None, None)
-                    if direct or mode == "Mapping 360"
+                    if native or direct or mode == "Mapping 360"
                     else goals.publish(publishers, self.get_clock().now().to_msg())
                 )
                 with self._query_lock:
@@ -183,7 +213,28 @@ def main():
                 print("Decision", mode, "cells", count, "visited", visited, flush=True)
                 return result
 
-            manager.behavior_execute = observe
+            if native:
+
+                def step(pose, labels, targets, feats, mapper, publishers, subscribers):
+                    cached.clear()
+                    if direct or self.scanning:
+                        mode = "Direct" if direct else "Mapping 360"
+                    else:
+                        mode = native_step(
+                            pose,
+                            labels,
+                            targets,
+                            feats,
+                            mapper,
+                            publishers,
+                            subscribers,
+                        )
+                    observe(mode, mapper, None, False, publishers, subscribers)
+                    return mode
+
+                manager.step = step
+            else:
+                manager.behavior_execute = observe
             print("Ready for query", flush=True)
 
         def phase(self, msg):
@@ -241,13 +292,34 @@ def configuration(low_memory=True):
         if x.startswith(("mapping=", "mapping.", "dataset=", "dataset."))
     ]
     with hydra.initialize_config_dir(
-        config_dir=str(root / "rayfronts/configs"), version_base=None
+        config_dir=str(
+            NATIVE_CONFIG.parent
+            if NATIVE_CONFIG.exists()
+            else root / "rayfronts/configs"
+        ),
+        version_base=None,
     ):
-        cfg = hydra.compose(config_name="default", overrides=args)
+        if NATIVE_CONFIG.exists():
+            cfg = hydra.compose(
+                config_name="raven",
+                overrides=[
+                    "hydra.searchpath=[file:///workspace/RayFronts/rayfronts/configs]"
+                ],
+            )
+        else:
+            cfg = hydra.compose(config_name="default", overrides=args)
         cfg.depth_limit = float(os.environ.get("RAVEN_DEPTH_LIMIT", "20"))
         if not math.isfinite(cfg.depth_limit) or cfg.depth_limit <= 0:
             raise ValueError("RAVEN_DEPTH_LIMIT must be a positive distance in meters")
-        cfg.mapping.vox_size = 1.0
+        cfg.seed = int(os.environ.get("RAVEN_SEED", cfg.seed))
+        cfg.mapping.vox_size = float(
+            os.environ.get(
+                "RAVEN_VOX_SIZE",
+                cfg.mapping.vox_size if NATIVE_CONFIG.exists() else 1.0,
+            )
+        )
+        if not math.isfinite(cfg.mapping.vox_size) or cfg.mapping.vox_size <= 0:
+            raise ValueError("Invalid voxel size")
         # Frontier DBSCAN uses a fixed 2.7 m radius. A 5x stride would
         # leave even adjacent candidates 5 m apart on this grid.
         cfg.mapping.fronti_subsampling = 1

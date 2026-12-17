@@ -1,4 +1,4 @@
-"""Evaluate an uncapped continuous flight in AirSim world NED coordinates."""
+"""Evaluate a dual-budget continuous flight in AirSim world NED coordinates."""
 
 import json
 import math
@@ -10,7 +10,7 @@ import rclpy
 from nav_msgs.msg import Path as Plan
 from rclpy.node import Node
 from route import scan_complete, scan_reference, yaw_change
-from score import distance, save
+from score import budget_reached, distance, save
 from std_msgs.msg import Float64, Int64, String
 
 root = Path("/out")
@@ -143,10 +143,18 @@ class Evaluator(Node):
                         raise RuntimeError(
                             f"Yaw control did not complete scan: {math.degrees(turn)} degrees"
                         )
-                if self.steps > trace[-1]["frame"] or collision:
+                exhausted = budget_reached(length, self.plans)
+                if (
+                    self.steps > trace[-1]["frame"]
+                    or collision
+                    or exhausted
+                    or self.stopped
+                ):
                     trace.append(entry())
                     last = now
                     print(trace[-1])
+                if exhausted:
+                    break
                 if now - last > 40:
                     raise RuntimeError("Stale policy. Excluding incomplete trial")
         save(root / "logs" / task["scene"], task, trace, self.stopped)

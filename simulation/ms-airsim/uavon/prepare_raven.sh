@@ -10,7 +10,7 @@ clone_at() {
     fi
     test "$(git -C "$3" rev-parse HEAD)" = "$2"
 }
-clone_at castacks/RAVEN 8b12b247c9714a261133a88acc6ec903af7a0c2c RAVEN
+clone_at castacks/RAVEN a91a5143fc998b7000970b29a62475f58ab8b2f0 RAVEN
 git -C RAVEN submodule update --init RayFronts LVLM
 mkdir -p cold-cache/torch/hub
 clone_at NVlabs/RADIO 4ffaf15d0ff48197c194e306772bdb5fb92db230 cold-cache/torch/hub/NVlabs_RADIO_main
