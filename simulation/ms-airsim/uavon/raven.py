@@ -1,0 +1,174 @@
+"""Run the pinned RayFronts ROS server, exposing visit and health signals."""
+
+import json
+import pathlib
+import time
+
+import hydra
+import torch
+from rayfronts import utils
+from scores import cosine, snapshot
+from std_msgs.msg import Bool, Int64, String
+
+
+def main():
+    from rayfronts import mapping_server_rosnode as ros
+    from rayfronts.behaviors import lvlm_behavior, ray_behavior, voxel_behavior
+    from rayfronts.mapping import semantic_ray_frontiers_map
+
+    # The mapper imports the similarity function before the ROS server.
+    for mod in (utils, semantic_ray_frontiers_map, lvlm_behavior):
+        mod.compute_cos_sim = cosine
+
+    cached = {}
+
+    def capture(key):
+        def compare(labels, features, softmax=False):
+            scores = cosine(labels, features, softmax)
+            if softmax:
+                cached[key] = (labels, scores.T)
+            return scores
+
+        return compare
+
+    voxel_behavior.compute_cos_sim = capture("vox_sim")
+    ray_behavior.compute_cos_sim = capture("ray_sim")
+
+    class Server(ros.MappingServer):
+        def __init__(self, cfg):
+            super().__init__(cfg)
+            print(
+                "RAVEN mapper voxel size (m)",
+                self.mapper.vox_size,
+                "OpenVDB spacing",
+                self.mapper.occ_map_vdb.transform.voxelSize(),
+                "frontier stride",
+                self.mapper.fronti_subsampling,
+                flush=True,
+            )
+            self.stop = self.create_publisher(Bool, "/uavon/stop", 5)
+            self.mode = self.create_publisher(String, "/uavon/behavior", 5)
+            self.scores = self.create_publisher(String, "/uavon/scores", 5)
+            self.size = self.create_publisher(Int64, "/uavon/active_voxels", 5)
+            manager = self.behavior_manager
+            self.scanning = True
+            self.create_subscription(String, "/uavon/phase", self.phase, 5)
+            select = manager.mode_select
+            execute = manager.behavior_execute
+
+            def gated_select(**kwargs):
+                cached.clear()
+                if self.scanning:
+                    manager.behavior_mode = "Mapping 360"
+                else:
+                    select(**kwargs)
+
+            manager.mode_select = gated_select
+
+            def observe(mode, mapper, points, locked, publishers, subscribers):
+                try:
+                    result = (
+                        (False, None, None)
+                        if mode == "Mapping 360"
+                        else execute(
+                            mode, mapper, points, locked, publishers, subscribers
+                        )
+                    )
+                except (RuntimeError, ValueError) as exc:
+                    if mode != "Frontier-based" or not any(
+                        t in str(exc)
+                        for t in ("non-empty TensorList", "Found array with 0 sample")
+                    ):
+                        raise
+                    result = False, None, None
+                with self._query_lock:
+                    # Reuse only this update's scores with the current label
+                    # tensor. LVLM can replace labels after a behavior check.
+                    labels = self._queries_feats["text"]
+                    current = {}
+                    for key, features in (
+                        ("vox_sim", mapper.global_vox_feat),
+                        ("ray_sim", mapper.global_rays_feat),
+                    ):
+                        if features is None or not len(features):
+                            continue
+                        if key in cached and cached[key][0] is labels:
+                            current[key] = cached[key][1]
+                            continue
+                        # During the scan, and for skipped behaviors, reduce
+                        # each block immediately. No historical maximum.
+                        peaks = []
+                        for block in features.split(4096):
+                            aligned = (
+                                mapper.encoder.align_spatial_features_with_language(
+                                    block[:, :, None, None]
+                                )
+                            )
+                            probs = cosine(
+                                labels, aligned.reshape(len(block), -1), softmax=True
+                            )
+                            peaks.append(probs.nan_to_num(nan=-1.0).amax(dim=0))
+                        current[key] = torch.stack(peaks, dim=1)
+                    data = snapshot(
+                        mode,
+                        self._target_objects,
+                        self._queries_labels["text"],
+                        current,
+                    )
+                visited = bool(manager.voxel_behavior.visited_clusters)
+                data["visited"] = visited
+                self.scores.publish(String(data=json.dumps(data)))
+                count = mapper.occ_map_vdb.activeVoxelCount()
+                self.size.publish(Int64(data=count))
+                self.mode.publish(String(data=mode))
+                self.stop.publish(Bool(data=visited))
+                print("Decision", mode, "cells", count, "visited", visited, flush=True)
+                return result
+
+            manager.behavior_execute = observe
+            print("Ready for query", flush=True)
+
+        def phase(self, msg):
+            self.scanning = msg.data != "search"
+            if not self.scanning:
+                self.dataset.frame_skip = self.frame_skip
+
+        def run(self):
+            while (
+                not self._target_objects
+                or not self._queries_labels
+                or any(
+                    q not in self._queries_labels["text"] for q in self._target_objects
+                )
+            ):
+                time.sleep(0.05)
+            print("Starting semantic search", self._target_objects, flush=True)
+            # Discard pre-query observations accumulated during model load.
+            queue = self.dataset._frame_msgs_queue
+            while not queue.empty():
+                queue.get_nowait()
+            # Use dense frames for the initial panorama only.
+            self.frame_skip = self.dataset.frame_skip
+            self.dataset.frame_skip = 1
+            super().run()
+
+    ros.MappingServer = Server
+    root = pathlib.Path("/workspace/RayFronts")
+    args = [
+        x
+        for x in (root / "run_mapping_server_rosnode.sh").read_text().split()
+        if x.startswith(("mapping=", "mapping.", "dataset=", "dataset."))
+    ]
+    with hydra.initialize_config_dir(
+        config_dir=str(root / "rayfronts/configs"), version_base=None
+    ):
+        cfg = hydra.compose(config_name="default", overrides=args)
+        cfg.mapping.vox_size = 2.0
+        # Frontier DBSCAN uses a fixed 2.7 m radius. A 5x stride would
+        # leave even adjacent candidates 10 m apart on this grid.
+        cfg.mapping.fronti_subsampling = 1
+        ros.main(cfg)
+
+
+if __name__ == "__main__":
+    main()

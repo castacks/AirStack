@@ -108,6 +108,7 @@ nav:
           - Isaac Sim: docs/simulation/isaac_sim/index.md
           - Pegasus Extension: docs/simulation/isaac_sim/pegasus_scene_setup.md
           - Microsoft AirSim (legacy): docs/simulation/ms-airsim/index.md
+          - UAV-ON with RAVEN and MIGHTY: docs/simulation/ms-airsim/uav-on.md
           - Project AirSim: docs/simulation/project-airsim/index.md
           - Simple Sim: docs/simulation/simple_sim/index.md
       - Ground Control Station: docs/gcs/index.md

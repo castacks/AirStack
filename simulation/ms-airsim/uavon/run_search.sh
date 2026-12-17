@@ -1,0 +1,42 @@
+#!/bin/bash
+set -eo pipefail
+out=$1
+robot=$(docker inspect -f "{{.Id}}" uavon-robot)
+cd "$(dirname "$0")"
+flight() {
+    docker exec uavon-robot bash /root/AirStack/simulation/ms-airsim/uavon/flight.sh "$@"
+}
+for i in $(seq 1 80); do
+    if grep -qE 'clouds [1-9][0-9]* +grids [1-9]' "$out/diagnostics.log" && grep -q 'launch origin' "$out/origin.log"; then break; fi
+    sleep 1
+done
+grep -qE 'clouds [1-9][0-9]* +grids [1-9]' "$out/diagnostics.log" && grep -q 'launch origin' "$out/origin.log" || exit 1
+flight mode 1
+finish() {
+    status=$?
+    if [[ $(docker inspect -f "{{.Id}}" uavon-robot 2>/dev/null) != "$robot" ]]; then return; fi
+    if (( status != 0 )); then echo "Search interrupted — see eval.log and diagnostics.log" >> "$out/live.log"; fi
+    docker stop -t 2 uavon-rayfronts >/dev/null 2>&1 || true
+    flight mode 1 || true
+}
+trap finish EXIT
+# Load both models on the ground. Mapping is gated on the post-hover query,
+# so model initialization cannot leave the aircraft drifting at altitude.
+bash launch.sh raven
+for i in $(seq 1 240); do
+    if [[ $(docker inspect -f "{{.State.Running}}" uavon-rayfronts) != true ]]; then tail -15 "$out"/policy/*.log; exit 1; fi
+    if grep -qs 'Ready for query' "$out/policy/raven.log" && grep -qs 'model loaded!' "$out/policy/lvlm.log"; then break; fi
+    sleep 1
+done
+grep -qs 'Ready for query' "$out/policy/raven.log" && grep -qs 'model loaded!' "$out/policy/lvlm.log" || exit 1
+climb=$(docker exec uavon-sim python3 /ms/uavon/climb.py)
+docker exec -d uavon-robot bash -c 'source /opt/ros/jazzy/setup.bash; python3 /root/AirStack/simulation/ms-airsim/uavon/target.py >/out/target.log 2>&1'
+echo "CLIMB  $climb m" >> "$out/diagnostics.log"
+flight takeoff "$climb" | tee "$out/takeoff.log" | tee -a "$out/diagnostics.log"
+echo "Waiting for search" >> "$out/live.log"
+docker exec uavon-sim bash -c 'source /opt/ros/jazzy/setup.bash; python3 -u /ms/uavon/evaluate.py' >"$out/eval.log" 2>&1
+python3 - "$out/eval.log" <<'PY' | tee -a "$out/live.log"
+import sys,json
+r=json.loads(open(sys.argv[1]).readlines()[-1].removeprefix("RESULT "))
+print("Search ended —", "collision" if r["collision"] else "target visit" if r["stop"] else "incomplete")
+PY

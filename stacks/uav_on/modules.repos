@@ -1,0 +1,7 @@
+airstack_compat: ">=0.21.0-dev.10 <0.22.0"
+repositories:
+  asm_mighty:
+    type: git
+    url: https://github.com/castacks/asm_mighty
+    version: v0.1.5
+x-local-modules: []
