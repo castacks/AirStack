@@ -71,7 +71,8 @@ class Evaluator(Node):
         }
         return (
             "lvlm_node" in nodes
-            and len(nodes) >= 3
+            and {"mapping_server", "uavon_monitor"}.issubset(nodes)
+            and (not (root / "bag.pid").exists() or "uavon_recorder" in nodes)
             and self.offset.get_subscription_count()
             and self.phase.get_subscription_count() >= 2
             and self.count_publishers("/uavon/scores")

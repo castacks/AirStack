@@ -89,6 +89,8 @@ if __name__ == "__main__":
                 "mcap",
                 "--storage-preset-profile",
                 "zstd_fast",
+                "--node-name",
+                "uavon_recorder",
                 "--disable-keyboard-controls",
                 "-o",
                 str(folder),
