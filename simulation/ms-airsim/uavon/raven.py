@@ -16,6 +16,7 @@ from tuning import MIN_CLUSTER, RAY, VOXEL
 
 
 def main():
+    from priority import PriorityGoals
     from rayfronts import mapping_server_rosnode as ros
     from rayfronts.behaviors import lvlm_behavior, ray_behavior, voxel_behavior
     from rayfronts.mapping import semantic_ray_frontiers_map
@@ -74,8 +75,8 @@ def main():
 
                 audit = RayAudit(self, pathlib.Path("/logs/ray_audit.jsonl"))
             self.create_subscription(String, "/uavon/phase", self.phase, 5)
-            select = manager.mode_select
-            execute = manager.behavior_execute
+            mighty = OmegaConf.load("/mighty.yaml")["/**"]["ros__parameters"]
+            goals = PriorityGoals(manager, (mighty.z_min, mighty.z_max))
 
             def gated_select(**kwargs):
                 cached.clear()
@@ -84,26 +85,16 @@ def main():
                 elif self.scanning:
                     manager.behavior_mode = "Mapping 360"
                 else:
-                    select(**kwargs)
+                    manager.behavior_mode = goals.select(**kwargs)
 
             manager.mode_select = gated_select
 
             def observe(mode, mapper, points, locked, publishers, subscribers):
-                try:
-                    result = (
-                        (False, None, None)
-                        if direct or mode == "Mapping 360"
-                        else execute(
-                            mode, mapper, points, locked, publishers, subscribers
-                        )
-                    )
-                except (RuntimeError, ValueError) as exc:
-                    if mode != "Frontier-based" or not any(
-                        t in str(exc)
-                        for t in ("non-empty TensorList", "Found array with 0 sample")
-                    ):
-                        raise
-                    result = False, None, None
+                result = (
+                    (False, None, None)
+                    if direct or mode == "Mapping 360"
+                    else goals.publish(publishers, self.get_clock().now().to_msg())
+                )
                 with self._query_lock:
                     # Reuse only this update's scores with the current label
                     # tensor. LVLM can replace labels after a behavior check.
@@ -243,7 +234,7 @@ def configuration(low_memory=True):
         config_dir=str(root / "rayfronts/configs"), version_base=None
     ):
         cfg = hydra.compose(config_name="default", overrides=args)
-        cfg.depth_limit = float(os.environ.get("RAVEN_DEPTH_LIMIT", "15"))
+        cfg.depth_limit = float(os.environ.get("RAVEN_DEPTH_LIMIT", "20"))
         if not math.isfinite(cfg.depth_limit) or cfg.depth_limit <= 0:
             raise ValueError("RAVEN_DEPTH_LIMIT must be a positive distance in meters")
         cfg.mapping.vox_size = 1.0

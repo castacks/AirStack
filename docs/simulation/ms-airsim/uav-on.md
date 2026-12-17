@@ -33,14 +33,14 @@ One stack can run at a time. The runner uses four Docker containers named `uavon
 
 ## Memory profile
 
-The default for new launches adapts the [RayFronts low-memory preset](https://github.com/RayFronts/RayFronts/blob/main/experiments/preset_configs/low_mem.yaml). The mapper resizes RGB and depth to 224 × 224, projects at most 1,000 occupied and 3,000 empty samples per frame and integrates each frame immediately. It samples up to 150 rays per frame and bins them in 15° increments with mask erosion disabled. Ray tracing is disabled, so the mapper skips occlusion checks and discards rays when their frontier disappears. These settings can change coverage and scores. The AirSim sensors, LVLM feed and MIGHTY depth input remain at 448 × 448. The initial scan uses every second synchronized RGB-D and pose sample. After the scan the low-memory profile processes one in six samples. Set `RAVEN_FRAME_SKIP` to a nonnegative integer to override the search setting. A value of 0 processes every synchronized sample.
+The default for new launches adapts the [RayFronts low-memory preset](https://github.com/RayFronts/RayFronts/blob/main/experiments/preset_configs/low_mem.yaml). The mapper resizes RGB and depth to 224 × 224, projects at most 1,000 occupied and 3,000 empty samples per processed frame and integrates voxels every two frames. It samples up to 100 new rays per frame and bins them in 20° increments with mask erosion disabled. Ray accumulation and pruning run every four processed frames after an initial two-frame delay (updates 6, 10, 14 and so on). Ray tracing is disabled, so the mapper skips occlusion checks and discards rays when their frontier disappears. These settings can change coverage and scores. The AirSim sensors, LVLM feed and MIGHTY depth input remain at 448 × 448. The initial scan uses every second synchronized RGB-D and pose sample. After the scan the low-memory profile processes one in six samples. Set `RAVEN_FRAME_SKIP` to a nonnegative integer to override the search setting. A value of 0 processes every synchronized sample.
 
 Keep the NARadio encoder, its native features and ROS visualization. The upstream PCA setting needs a fitted basis, and this RAVEN fork reads native feature vectors directly in its behavior checks. The profile leaves occupancy pruning and semantic pruning at this fork's defaults. Set `RAVEN_LOW_MEM=0` to reproduce the initial 448 × 448 mapper profile. Both profiles use 1 m voxels and write the resolved settings to `policy/config.yaml`.
 
-The RayFronts depth limit defaults to 15 m. Beyond this planar camera depth the mapper samples semantic rays instead of placing occupied surface voxels. AirSim, MIGHTY and InternVL still receive their original sensor streams. To repeat the autonomous truck test with normalized RGB, run
+The RayFronts depth limit defaults to 20 m. Beyond this planar camera depth the mapper samples semantic rays instead of placing occupied surface voxels. AirSim, MIGHTY and InternVL still receive their original sensor streams. To repeat the autonomous truck test with normalized RGB, run
 
 ```bash
-RAVEN_DIR="$HOME/RAVEN" SCENE=Barnyard EPISODE=89 UAVON_INPUT=rgb-normalized RAVEN_DEPTH_LIMIT=15 RAVEN_FRAME_SKIP=5 simulation/ms-airsim/uavon/launch.sh run
+RAVEN_DIR="$HOME/RAVEN" SCENE=Barnyard EPISODE=89 UAVON_INPUT=rgb-normalized RAVEN_DEPTH_LIMIT=20 RAVEN_FRAME_SKIP=5 simulation/ms-airsim/uavon/launch.sh run
 ```
 
 Set `RAVEN_DEPTH_LIMIT=30` to repeat the longer-range comparison. The resolved cutoff is recorded in `policy/config.yaml`.
@@ -48,6 +48,19 @@ Set `RAVEN_DEPTH_LIMIT=30` to repeat the longer-range comparison. The resolved c
 ### Ray diagnostics
 
 Set `UAVON_RAY_AUDIT=1` for a diagnostic search. Each line of `policy/ray_audit.jsonl` records the scores of the best incoming sample and mapped bin, query labels, and counts of removed and merged bins. The `events` list tracks changes to the previous peak and all bins previously above the ray threshold. Each event contains the bin key (mapper XYZ and two angles), action, previous weight and score, and new weight and score. Removed bins have null new values. A merge increases the weight of a surviving bin. Check for label changes before attributing a score change to a merge. With ray tracing enabled the sample buffer can include recast rays. This optional logging adds computation and can affect timing.
+
+## Waypoint priority
+
+The UAV-ON runner follows the [RAVEN behavior order](https://arxiv.org/pdf/2509.23563#page=8). Once a behavior supplies a valid path, its goal stays fixed even if scores fall or the underlying ray disappears. A higher-priority behavior with a valid route can take over immediately. Changing the target query also clears the lock. Lower-priority behaviors wait for arrival. The mapper still updates scores while the goal is locked.
+
+| Priority, highest first | Arrival check |
+| --- | --- |
+| Voxel | Within 3 m of the approach pose. A visit requires a current overlapping detection. |
+| Ray | Within 4 m of the first pose, 6 m along the selected ray. |
+| LVLM | Within 4 m of the last pose. |
+| Frontier | Within 5 m of the centroid. |
+
+Arrival uses the same altitude bounds as MIGHTY. The runner republishes the locked route with fresh timestamps. The policy log includes each acquisition, preemption and release. There is no timeout on a locked waypoint, so an unreachable goal can hold the drone until a higher-priority goal or a query change.
 
 ## Flight and scoring
 

@@ -23,7 +23,7 @@ class RayAudit:
         self.path = path
         self.frame = 0
         self.previous = {}
-        self.survived = set()
+        self.survived = None
         self.sampled = None
         mapper = server.mapper
         prune = mapper.prune_semantic_rays
@@ -65,7 +65,11 @@ class RayAudit:
                 .max()
                 .item()
             )
-        events = list(compare_bins(self.previous, self.survived, current))
+        events = (
+            []
+            if self.survived is None
+            else list(compare_bins(self.previous, self.survived, current))
+        )
         peak = max(current, key=lambda k: current[k][1], default=None)
         old = max(self.previous, key=lambda k: self.previous[k][1], default=None)
         # Keep high-scoring bins and the previous peak, even below threshold.
@@ -74,6 +78,7 @@ class RayAudit:
             "mode": mode,
             "labels": names,
             "target": target,
+            "ray_update": self.survived is not None,
             "sampled": count,
             "sampled_max": raw_max,
             "bins": len(current),
@@ -86,5 +91,6 @@ class RayAudit:
         }
         with self.path.open("a") as stream:
             print(json.dumps(row), file=stream)
+        self.survived = None
         self.previous = current
         self.sampled = None

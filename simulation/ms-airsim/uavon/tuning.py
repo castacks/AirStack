@@ -30,7 +30,19 @@ def prepare(source, output, variant="rgb"):
             ),
         },
         "image_encoders/naradio.py": {conditioning: replacement},
-        "behaviors/ray_behavior.py": {"threshold = 0.95": f"threshold = {RAY}"},
+        "mapping_server_rosnode.py": {
+            "self.behavior_manager.mode_select(queries_labels=": "self.behavior_manager.mode_select(cur_pose=cur_pose_np, queries_labels=",
+        },
+        "behaviors/ray_behavior.py": {
+            "threshold = 0.95": f"threshold = {RAY}",
+            # Keep group indices aligned with their origins after rejecting
+            # rays behind the vehicle. A lock must use the selected direction.
+            "        xy_dirs_np_normed = xy_dirs_np_normed[valid_mask]": (
+                "        xy_dirs_np_normed = xy_dirs_np_normed[valid_mask]\n"
+                "        orig_world = orig_world[valid_mask]\n"
+                "        dir_world = dir_world[valid_mask]"
+            ),
+        },
         "behaviors/voxel_behavior.py": {
             "scores[:, label_indices] > 0.98": f"scores[:, label_indices] > {VOXEL}",
             "if len(points) < 30:": f"if len(points) < {MIN_CLUSTER}:",

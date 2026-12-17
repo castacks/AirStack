@@ -17,8 +17,11 @@ def check():
         os.environ.pop("RAVEN_FRAME_SKIP", None)
         cfg = configuration()
         assert cfg.dataset.frame_skip == 5
-        assert cfg.mapping.angle_bin_size == 15
-        assert cfg.mapping.max_rays_per_frame == 150
+        assert cfg.mapping.angle_bin_size == 20
+        assert cfg.mapping.max_rays_per_frame == 100
+        assert cfg.mapping.vox_accum_period == 2
+        assert cfg.mapping.ray_accum_period == 4
+        assert cfg.mapping.ray_accum_phase == 2
         assert cfg.mapping.ray_tracing is False
         for skip in (0, 10):
             os.environ["RAVEN_FRAME_SKIP"] = str(skip)
@@ -50,10 +53,15 @@ def check():
     depth = torch.full((1, 1, 224, 224), 18.0)
     depth[:, :, :65, :] = float("inf")
     pose = torch.eye(4).unsqueeze(0)
-    for i in range(3):
+    for i in range(10):
         pose[0, 0, 3] = float(i)
         frame = mapper.process_posed_rgbd(rgb, depth, pose)
         assert frame["feat_img"].shape[-2:] == (224, 224)
+        assert mapper._vox_accum_cnt == (i + 1) % 2
+        assert mapper._ray_accum_cnt == max(0, i + 1 - 2) % 4
+        if i == 0:
+            assert mapper.global_vox_xyz is None
+            continue
         print(
             "Feature map bytes",
             frame["feat_img"].nbytes,
