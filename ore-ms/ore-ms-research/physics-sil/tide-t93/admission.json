@@ -1,0 +1,388 @@
+{
+  "primary": {
+    "decision": {
+      "schema": "m11-sil-t08.v1",
+      "clock_id": "t91-synthetic-epoch",
+      "decision_ns": 3005000000,
+      "candidate_id": "0",
+      "observation": {
+        "id": "target-RGB",
+        "realization_id": "t93-primary",
+        "clock_id": "t91-synthetic-epoch",
+        "modality": "RGB",
+        "frame_id": "RGB.optical",
+        "start_ns": 2996000000,
+        "end_ns": 3000000000,
+        "available_ns": 3003000000,
+        "payload_sha256": "64dc3642b1ae3cc23f9f82bd202213cab11e16a4846e1e10c5b7a12e950b691c"
+      },
+      "path": {
+        "id": "RGB-target-10m",
+        "modality": "RGB",
+        "world_frame": "receiver",
+        "origin_m": [
+          0,
+          0,
+          0
+        ],
+        "end_m": [
+          10,
+          0,
+          0
+        ],
+        "transform_sha256": "11a9003542e10ca1266ffeebcbda90debdc0b26615cdc49d779b9de14a9eb525"
+      },
+      "association": {
+        "candidate_id": "0",
+        "observation_sha256": "6742af4a7db9095c0cd09357606d9ce3cc0f66bb8c5c3c12ec2f68be5eb3c99d",
+        "path_sha256": "d6f5aa6cac7a472b8df93e9a31a2c2f297e62286ef6ee365716085efaad9fa02",
+        "registered_ns": 970000000,
+        "bound_ns": 3005000000,
+        "evidence_sha256": "1e60f95eeb9256b85eb2bded7edcb9f4d356a2d531369ceed38c92e0e5279337"
+      },
+      "issue": {
+        "id": "t91-issue",
+        "time_ns": 1000000000,
+        "inputs": [
+          {
+            "observation": {
+              "id": "issue-RGB",
+              "realization_id": "t93-primary",
+              "clock_id": "t91-synthetic-epoch",
+              "modality": "RGB",
+              "frame_id": "RGB.optical",
+              "start_ns": 991000000,
+              "end_ns": 995000000,
+              "available_ns": 998000000,
+              "payload_sha256": "b42efb97f0a9f95b890b10489d468a6d8da4956d2cc183332941fe7e2f4a776d"
+            },
+            "path_sha256": "d6f5aa6cac7a472b8df93e9a31a2c2f297e62286ef6ee365716085efaad9fa02",
+            "bound_ns": 998000000,
+            "association_sha256": "8643404a9860cb391baf01728e17b97c707175fb73eaea9a64fbca0247839d78"
+          },
+          {
+            "observation": {
+              "id": "issue-LWIR",
+              "realization_id": "t93-primary",
+              "clock_id": "t91-synthetic-epoch",
+              "modality": "LWIR",
+              "frame_id": "LWIR.optical",
+              "start_ns": 995000000,
+              "end_ns": 995000000,
+              "available_ns": 998000000,
+              "payload_sha256": "27ab0d56313a34ece4e168b22e87f65c0ce895875c57aea2e592d0abb7060355"
+            },
+            "path_sha256": "8e714d6a41e461c2c8b082a75f4cfe96678460553858c0a9a7f10c56f759acfb",
+            "bound_ns": 998000000,
+            "association_sha256": "c3dffa8a236da9555165f63efafcbbee3f69265bf97956f72f033ee02d17caf4"
+          }
+        ]
+      },
+      "arrival": {
+        "received_ns": 1200618640,
+        "forecast_sha256": "8c16d582eef104dbe7c4f1fb3713804fd033555598fc52f97e6862ebcf7256b8"
+      }
+    },
+    "forecast": {
+      "schema": "m11-sil-t08.v1",
+      "clock_id": "t91-synthetic-epoch",
+      "realization_id": "t93-primary",
+      "modality": "RGB",
+      "path_sha256": "d6f5aa6cac7a472b8df93e9a31a2c2f297e62286ef6ee365716085efaad9fa02",
+      "issue_id": "t91-issue",
+      "issue_ns": 1000000000,
+      "emitted_ns": 1196164964,
+      "horizon_ns": 2000000000,
+      "target_ns": 3000000000,
+      "model_sha256": "03095bf7df5f376a7030ea3606c764c4752d071a27d94aed0e116c24d164f6d5",
+      "config_sha256": "a62c05b4a0a2af29582db22d099f010e740b350e993d0ed2d7e59666ad2c29df",
+      "input_sha256": [
+        "4d17ac7f8fc4129d3af4842d9a0a9e3b1c2073778f0eff8caa7f2c9c2514c8db",
+        "e23ae22db19ef7896bde6dbe5d0af0290f78bc7d720d5764037ceaceb8fd70b0"
+      ],
+      "method": "joint",
+      "source_row_sha256": "d43385a210e5cc13ec6b3b503701a170faf32bc1126c41437bfba6e0ee14f894",
+      "source_flags": [],
+      "status": "conditioned",
+      "ess": 170.19559417696144,
+      "distribution": {
+        "quantity": "direct_transmission",
+        "unit": "1",
+        "scope": "conditional_state_process_fixed_parameters",
+        "representation": "empirical_equal_weight",
+        "band_nm": 550,
+        "samples": [
+          0.9654373428403782,
+          0.9618220309427588,
+          0.9463541491545739,
+          0.9453822197509307,
+          0.9449664764551065,
+          0.9423145137099761,
+          0.9393114313597434,
+          0.937719752423481,
+          0.9372872570878615,
+          0.9317241948634852,
+          0.929115046459146,
+          0.9255432097771318,
+          0.9249685614817784,
+          0.9240454139802403,
+          0.9230445199442765,
+          0.9228371354465846,
+          0.9221550245888643,
+          0.9217184753116076,
+          0.9214697871323777,
+          0.9211158549730308,
+          0.9206511264168695,
+          0.9204083561981827,
+          0.9193380506522112,
+          0.9188435000977292,
+          0.9182111831843266,
+          0.9169614320299766,
+          0.9168251180091501,
+          0.9164808330132641,
+          0.9134310440769455,
+          0.9124233960960775,
+          0.9123029256113949,
+          0.9119823795060249,
+          0.9110098517308343,
+          0.9097807058656324,
+          0.9095876702713065,
+          0.9091452734320374,
+          0.9088782401479143,
+          0.9086044846690609,
+          0.9078097062765266,
+          0.9067932549776152,
+          0.9062459393683148,
+          0.9056588550838953,
+          0.905039374617774,
+          0.9047907735406607,
+          0.9045678334154651,
+          0.9023782489834259,
+          0.9023782489834259,
+          0.9008856288267835,
+          0.8972233291518512,
+          0.8967300130789787,
+          0.8961142823876012,
+          0.8947938319163081,
+          0.8946982216826329,
+          0.8929507769886234,
+          0.8928944994505594,
+          0.892891885065162,
+          0.8914621781657228,
+          0.8901154351066574,
+          0.8894574038505514,
+          0.8891347839132558,
+          0.8890891728108584,
+          0.8889083428485196,
+          0.8877746718587558,
+          0.8874888675847447,
+          0.8866883754583973,
+          0.8857169843803572,
+          0.8854155963137849,
+          0.8846458935348847,
+          0.8844316897641484,
+          0.8841410490182292,
+          0.8837893602263003,
+          0.8831319220835343,
+          0.8824240433102863,
+          0.8819908883635721,
+          0.8818761196283819,
+          0.8805972187946788,
+          0.8803507888610773,
+          0.8788207638032783,
+          0.8786471989377501,
+          0.8784597701436629,
+          0.877644715327234,
+          0.876835736394967,
+          0.8768278246772837,
+          0.8765689067926759,
+          0.8764827418762731,
+          0.8749283381840858,
+          0.8741598341194124,
+          0.8728582345535986,
+          0.8706626244881582,
+          0.8685489086255339,
+          0.8681319839750361,
+          0.8673808188826639,
+          0.8663604196717047,
+          0.865615979601142,
+          0.8649301083907378,
+          0.8648600841130808,
+          0.8647047298481549,
+          0.8645704807869922,
+          0.8645609302544895,
+          0.8625553010621482,
+          0.8620515193146062,
+          0.8615135217446427,
+          0.860045114175218,
+          0.8598397014065651,
+          0.8580858245999301,
+          0.8580257578185062,
+          0.8571066198682229,
+          0.8568234305378641,
+          0.8550226529118105,
+          0.8521964310837862,
+          0.8508362785159419,
+          0.8504964305656224,
+          0.8504905522422072,
+          0.8494281230559596,
+          0.848609847938858,
+          0.8483904928298233,
+          0.846754089574214,
+          0.8440240444986384,
+          0.8434257712151677,
+          0.8398570699267442,
+          0.8325260228352269,
+          0.8313322122541004,
+          0.8292851557278699,
+          0.828365621538668,
+          0.824743861971178,
+          0.8235273952003219,
+          0.8180692913749145,
+          0.8143227045410203
+        ]
+      }
+    },
+    "p0_row": {
+      "id": "0",
+      "arm": "A01",
+      "status": "issue",
+      "x": "16.0",
+      "y": "12.0",
+      "p_correct": "0.9897959183673469",
+      "reason": "adaptive"
+    },
+    "proposal": {
+      "id": "0",
+      "arm": "A01",
+      "available_rgb": "1",
+      "available_lwir": "1",
+      "x": "16.0",
+      "y": "12.0",
+      "support": "9",
+      "score": "0.5761506112869409",
+      "reason": "adaptive",
+      "warning": "0",
+      "rgb_weight": "0.8"
+    },
+    "admission": {
+      "context": "eligible",
+      "forecast_sha256": "8c16d582eef104dbe7c4f1fb3713804fd033555598fc52f97e6862ebcf7256b8",
+      "reason": "causal_context",
+      "status": "ADMITTED"
+    },
+    "t54": {
+      "action": "retained",
+      "forecast_sha256": "8c16d582eef104dbe7c4f1fb3713804fd033555598fc52f97e6862ebcf7256b8",
+      "reason": "t54-test-only-half-below-half",
+      "byte_parity": true
+    },
+    "software_times": {
+      "issue_monotonic_ns": 3067155272692511,
+      "producer_monotonic_ns": 3067155468857475,
+      "receiver_monotonic_ns": 3067155473311151,
+      "observation_generated_after_monotonic_ns": 3067157272828804
+    }
+  },
+  "protocol_sha256": "fec6f694c517ddfc09d18c6742da0612e74a020d06ad338bd451ba55dc249463",
+  "controls": {
+    "nominal": {
+      "admission": {
+        "context": "current_evidence_only",
+        "forecast_sha256": null,
+        "reason": "forecast_producer",
+        "status": "REJECTED"
+      },
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "forecast_producer",
+        "byte_parity": true
+      }
+    },
+    "wrong_producer": {
+      "admission": {
+        "context": "current_evidence_only",
+        "forecast_sha256": null,
+        "reason": "forecast_producer",
+        "status": "REJECTED"
+      },
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "forecast_producer",
+        "byte_parity": true
+      }
+    },
+    "wrong_mapping": {
+      "admission": {
+        "context": "current_evidence_only",
+        "forecast_sha256": null,
+        "reason": "forecast_producer",
+        "status": "REJECTED"
+      },
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "forecast_producer",
+        "byte_parity": true
+      }
+    },
+    "wrong_path": {
+      "admission": {
+        "context": "current_evidence_only",
+        "forecast_sha256": null,
+        "reason": "forecast_path",
+        "status": "REJECTED"
+      },
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "forecast_path",
+        "byte_parity": true
+      }
+    },
+    "missing": {
+      "admission": {
+        "context": "current_evidence_only",
+        "forecast_sha256": null,
+        "reason": "missing_forecast",
+        "status": "UNAVAILABLE"
+      },
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "missing_forecast",
+        "byte_parity": true
+      }
+    },
+    "late": {
+      "admission": {
+        "context": "current_evidence_only",
+        "forecast_sha256": null,
+        "reason": "arrival_not_before_target_exposure",
+        "status": "UNAVAILABLE"
+      },
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "arrival_not_before_target_exposure",
+        "byte_parity": true
+      }
+    },
+    "disabled": {
+      "admission": {
+        "context": "eligible",
+        "forecast_sha256": "8c16d582eef104dbe7c4f1fb3713804fd033555598fc52f97e6862ebcf7256b8",
+        "reason": "causal_context",
+        "status": "ADMITTED"
+      },
+      "t54": {
+        "action": "passed_through",
+        "forecast_sha256": null,
+        "reason": "disabled",
+        "byte_parity": true
+      }
+    }
+  }
+}

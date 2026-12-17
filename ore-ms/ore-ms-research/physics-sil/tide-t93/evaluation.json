@@ -1,0 +1,1662 @@
+{
+  "strata": {
+    "clear": {
+      "planned_histories": 12,
+      "optical_preflight": {
+        "supported": true,
+        "max_spectral_tau": 0.0,
+        "reason": null
+      },
+      "histories": [
+        {
+          "history_seed": 9300000,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300001,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300002,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300003,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300004,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300005,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300006,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300007,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300008,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300009,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300010,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300011,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": true,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        }
+      ],
+      "independent_history_results": {
+        "n": 12,
+        "calibration_domain_coverage": 0.0,
+        "forecast_admission_rate": 0.0,
+        "forecast_valid_count": 0,
+        "ess": [],
+        "p0": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": null,
+          "missed_target_rate": 1.0,
+          "mean_localization_error_px": null
+        },
+        "p1": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": null,
+          "missed_target_rate": 1.0,
+          "mean_localization_error_px": null
+        },
+        "vetoes": {
+          "correct": 0,
+          "incorrect": 0
+        },
+        "paired_coverage_and_correct_issue_delta": {
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "zero_discordance_wilson_upper": 0.24250075749924252
+        }
+      },
+      "fixed_electronic_controls": [],
+      "electronic_control_results": null
+    },
+    "atmospheric_nominal": {
+      "planned_histories": 12,
+      "optical_preflight": {
+        "supported": true,
+        "max_spectral_tau": 0.14803872269341628,
+        "reason": null
+      },
+      "histories": [
+        {
+          "history_seed": 9300100,
+          "issue_burden": 0.5711083509181389,
+          "target_burden": 0.47541125356607683,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 174.40536949255443,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300101,
+          "issue_burden": 0.3840163416684013,
+          "target_burden": 0.5366472817286599,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 145.0257275337355,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300102,
+          "issue_burden": 0.5038607921208516,
+          "target_burden": 0.4552236576794252,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 166.66519002314513,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300103,
+          "issue_burden": 0.3672062133986672,
+          "target_burden": 0.35938583739699304,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 147.59383576545832,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300104,
+          "issue_burden": 0.21889635134220314,
+          "target_burden": 0.41165824357135766,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 87.89158776480538,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300105,
+          "issue_burden": 0.23211303677800924,
+          "target_burden": 0.2749545078714434,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 92.60631264573881,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300106,
+          "issue_burden": 0.6529154606318982,
+          "target_burden": 0.510659095768741,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 136.26059270473277,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300107,
+          "issue_burden": 0.5661034372286127,
+          "target_burden": 0.6783019814772362,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 166.66050831356176,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300108,
+          "issue_burden": 0.7164668176734907,
+          "target_burden": 0.671688462859383,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 117.47220394587613,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300109,
+          "issue_burden": 0.3184984492930179,
+          "target_burden": 0.18708693129615145,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 139.32832566696138,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300110,
+          "issue_burden": 0.6827031881073404,
+          "target_burden": 0.6851605085167107,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 150.41922557752235,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300111,
+          "issue_burden": 0.5643218518502023,
+          "target_burden": 0.7508521228373425,
+          "visible_target": true,
+          "forecast_status": "conditioned",
+          "ess": 178.01036958153514,
+          "raw_frontend_candidates": [
+            true,
+            true,
+            true
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        }
+      ],
+      "independent_history_results": {
+        "n": 12,
+        "calibration_domain_coverage": 0.0,
+        "forecast_admission_rate": 0.0,
+        "forecast_valid_count": 12,
+        "ess": [
+          174.40536949255443,
+          145.0257275337355,
+          166.66519002314513,
+          147.59383576545832,
+          87.89158776480538,
+          92.60631264573881,
+          136.26059270473277,
+          166.66050831356176,
+          117.47220394587613,
+          139.32832566696138,
+          150.41922557752235,
+          178.01036958153514
+        ],
+        "p0": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": null,
+          "missed_target_rate": 1.0,
+          "mean_localization_error_px": null
+        },
+        "p1": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": null,
+          "missed_target_rate": 1.0,
+          "mean_localization_error_px": null
+        },
+        "vetoes": {
+          "correct": 0,
+          "incorrect": 0
+        },
+        "paired_coverage_and_correct_issue_delta": {
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "zero_discordance_wilson_upper": 0.24250075749924252
+        }
+      },
+      "fixed_electronic_controls": [
+        {
+          "issue_seed": 9600100,
+          "current_seed": 9700100,
+          "visible_target": true,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 162.1969345610452,
+          "admitted": true,
+          "admission_reason": "causal_context",
+          "t54_action": "retained",
+          "p0": 0.0,
+          "p1": 0.0
+        },
+        {
+          "issue_seed": 9600101,
+          "current_seed": 9700101,
+          "visible_target": true,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 166.715369347004,
+          "admitted": true,
+          "admission_reason": "causal_context",
+          "t54_action": "retained",
+          "p0": 0.0,
+          "p1": 0.0
+        },
+        {
+          "issue_seed": 9600102,
+          "current_seed": 9700102,
+          "visible_target": true,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 170.5001875882375,
+          "admitted": true,
+          "admission_reason": "causal_context",
+          "t54_action": "retained",
+          "p0": 0.0,
+          "p1": 0.0
+        },
+        {
+          "issue_seed": 9600103,
+          "current_seed": 9700103,
+          "visible_target": true,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 173.22720144174218,
+          "admitted": true,
+          "admission_reason": "causal_context",
+          "t54_action": "retained",
+          "p0": 0.0,
+          "p1": 0.0
+        },
+        {
+          "issue_seed": 9600104,
+          "current_seed": 9700104,
+          "visible_target": true,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 171.4435771219427,
+          "admitted": true,
+          "admission_reason": "causal_context",
+          "t54_action": "retained",
+          "p0": 0.0,
+          "p1": 0.0
+        },
+        {
+          "issue_seed": 9600105,
+          "current_seed": 9700105,
+          "visible_target": true,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 167.07308004725286,
+          "admitted": true,
+          "admission_reason": "causal_context",
+          "t54_action": "retained",
+          "p0": 0.0,
+          "p1": 0.0
+        },
+        {
+          "issue_seed": 9600106,
+          "current_seed": 9700106,
+          "visible_target": true,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 174.0183784951739,
+          "admitted": true,
+          "admission_reason": "causal_context",
+          "t54_action": "retained",
+          "p0": 0.0,
+          "p1": 0.0
+        },
+        {
+          "issue_seed": 9600107,
+          "current_seed": 9700107,
+          "visible_target": true,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 170.69263116484393,
+          "admitted": true,
+          "admission_reason": "causal_context",
+          "t54_action": "retained",
+          "p0": 0.0,
+          "p1": 0.0
+        }
+      ],
+      "electronic_control_results": {
+        "n": 8,
+        "calibration_domain_coverage": 1.0,
+        "forecast_admission_rate": 1.0,
+        "forecast_valid_count": 8,
+        "ess": [
+          162.1969345610452,
+          166.715369347004,
+          170.5001875882375,
+          173.22720144174218,
+          171.4435771219427,
+          167.07308004725286,
+          174.0183784951739,
+          170.69263116484393
+        ],
+        "p0": {
+          "issued": 8,
+          "correct": 8,
+          "incorrect": 0,
+          "coverage": 1.0,
+          "abstention": 0.0,
+          "selective_risk": 0.0,
+          "false_issuance_rate": null,
+          "missed_target_rate": 0.0,
+          "mean_localization_error_px": 0.0
+        },
+        "p1": {
+          "issued": 8,
+          "correct": 8,
+          "incorrect": 0,
+          "coverage": 1.0,
+          "abstention": 0.0,
+          "selective_risk": 0.0,
+          "false_issuance_rate": null,
+          "missed_target_rate": 0.0,
+          "mean_localization_error_px": 0.0
+        },
+        "vetoes": {
+          "correct": 0,
+          "incorrect": 0
+        },
+        "paired_coverage_and_correct_issue_delta": {
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "zero_discordance_wilson_upper": 0.32441561951087694
+        }
+      }
+    },
+    "atmospheric_moderate": {
+      "planned_histories": 12,
+      "optical_preflight": {
+        "supported": false,
+        "max_spectral_tau": 0.8882323361604977,
+        "reason": "outside thin-fog optical-depth scope"
+      },
+      "histories": [],
+      "independent_history_results": null,
+      "fixed_electronic_controls": [],
+      "electronic_control_results": null
+    },
+    "atmospheric_heavy": {
+      "planned_histories": 12,
+      "optical_preflight": {
+        "supported": false,
+        "max_spectral_tau": 1.7764646723209954,
+        "reason": "outside thin-fog optical-depth scope"
+      },
+      "histories": [],
+      "independent_history_results": null,
+      "fixed_electronic_controls": [],
+      "electronic_control_results": null
+    },
+    "solid": {
+      "planned_histories": 12,
+      "optical_preflight": {
+        "supported": true,
+        "max_spectral_tau": 0.0,
+        "reason": null
+      },
+      "histories": [
+        {
+          "history_seed": 9300400,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300401,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300402,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300403,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300404,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300405,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300406,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300407,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300408,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300409,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300410,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300411,
+          "issue_burden": 0.0,
+          "target_burden": 0.0,
+          "visible_target": false,
+          "forecast_status": "out_of_domain_clear",
+          "ess": null,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        }
+      ],
+      "independent_history_results": {
+        "n": 12,
+        "calibration_domain_coverage": 0.0,
+        "forecast_admission_rate": 0.0,
+        "forecast_valid_count": 0,
+        "ess": [],
+        "p0": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": 0.0,
+          "missed_target_rate": null,
+          "mean_localization_error_px": null
+        },
+        "p1": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": 0.0,
+          "missed_target_rate": null,
+          "mean_localization_error_px": null
+        },
+        "vetoes": {
+          "correct": 0,
+          "incorrect": 0
+        },
+        "paired_coverage_and_correct_issue_delta": {
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "zero_discordance_wilson_upper": 0.24250075749924252
+        }
+      },
+      "fixed_electronic_controls": [],
+      "electronic_control_results": null
+    },
+    "combined_nominal": {
+      "planned_histories": 12,
+      "optical_preflight": {
+        "supported": true,
+        "max_spectral_tau": 0.14803872269341628,
+        "reason": null
+      },
+      "histories": [
+        {
+          "history_seed": 9300500,
+          "issue_burden": 0.4097857919336037,
+          "target_burden": 0.8022845831314982,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 138.90166459720174,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300501,
+          "issue_burden": 0.35743452455056335,
+          "target_burden": 0.24272361054462938,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 144.64112238994315,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300502,
+          "issue_burden": 0.4589215413680173,
+          "target_burden": 0.3462857504971211,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 162.34263817159214,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300503,
+          "issue_burden": 0.6526893789262547,
+          "target_burden": 0.7569114506584385,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 135.53782571558415,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300504,
+          "issue_burden": 0.8349248992078363,
+          "target_burden": 0.8283534948465061,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 65.09941007034222,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300505,
+          "issue_burden": 0.4820290672275562,
+          "target_burden": 0.34544517738980596,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 162.6375958134152,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300506,
+          "issue_burden": 0.558175797959054,
+          "target_burden": 0.5073840465664248,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 177.29254940099207,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300507,
+          "issue_burden": 0.4600867932834167,
+          "target_burden": 0.4525241867450197,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 156.24860869495143,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300508,
+          "issue_burden": 0.15520069425894675,
+          "target_burden": 0.19207978139536844,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 39.51770335805538,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300509,
+          "issue_burden": 0.12688283477185092,
+          "target_burden": 0.13054262726403718,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 33.81006475637027,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300510,
+          "issue_burden": 0.1077440157632132,
+          "target_burden": 0.22512327630018994,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 26.49204044698615,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        },
+        {
+          "history_seed": 9300511,
+          "issue_burden": 0.4158270995141443,
+          "target_burden": 0.18283273628737415,
+          "visible_target": false,
+          "forecast_status": "conditioned",
+          "ess": 136.73949730424448,
+          "raw_frontend_candidates": [
+            false,
+            false,
+            false
+          ],
+          "domain_qualified": false,
+          "admitted": false,
+          "p0": null,
+          "p1": null,
+          "reason": "outside_fixed_T92_atmosphere"
+        }
+      ],
+      "independent_history_results": {
+        "n": 12,
+        "calibration_domain_coverage": 0.0,
+        "forecast_admission_rate": 0.0,
+        "forecast_valid_count": 12,
+        "ess": [
+          138.90166459720174,
+          144.64112238994315,
+          162.34263817159214,
+          135.53782571558415,
+          65.09941007034222,
+          162.6375958134152,
+          177.29254940099207,
+          156.24860869495143,
+          39.51770335805538,
+          33.81006475637027,
+          26.49204044698615,
+          136.73949730424448
+        ],
+        "p0": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": 0.0,
+          "missed_target_rate": null,
+          "mean_localization_error_px": null
+        },
+        "p1": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": 0.0,
+          "missed_target_rate": null,
+          "mean_localization_error_px": null
+        },
+        "vetoes": {
+          "correct": 0,
+          "incorrect": 0
+        },
+        "paired_coverage_and_correct_issue_delta": {
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "zero_discordance_wilson_upper": 0.24250075749924252
+        }
+      },
+      "fixed_electronic_controls": [
+        {
+          "issue_seed": 9600500,
+          "current_seed": 9700500,
+          "visible_target": false,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 171.32716091871387,
+          "admitted": false,
+          "admission_reason": "forecast_without_candidate_path",
+          "t54_action": "passed_through",
+          "p0": null,
+          "p1": null
+        },
+        {
+          "issue_seed": 9600501,
+          "current_seed": 9700501,
+          "visible_target": false,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 171.75710965286603,
+          "admitted": false,
+          "admission_reason": "forecast_without_candidate_path",
+          "t54_action": "passed_through",
+          "p0": null,
+          "p1": null
+        },
+        {
+          "issue_seed": 9600502,
+          "current_seed": 9700502,
+          "visible_target": false,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 166.9690036839281,
+          "admitted": false,
+          "admission_reason": "forecast_without_candidate_path",
+          "t54_action": "passed_through",
+          "p0": null,
+          "p1": null
+        },
+        {
+          "issue_seed": 9600503,
+          "current_seed": 9700503,
+          "visible_target": false,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 171.43366223614055,
+          "admitted": false,
+          "admission_reason": "forecast_without_candidate_path",
+          "t54_action": "passed_through",
+          "p0": null,
+          "p1": null
+        },
+        {
+          "issue_seed": 9600504,
+          "current_seed": 9700504,
+          "visible_target": false,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 169.60850077211805,
+          "admitted": false,
+          "admission_reason": "forecast_without_candidate_path",
+          "t54_action": "passed_through",
+          "p0": null,
+          "p1": null
+        },
+        {
+          "issue_seed": 9600505,
+          "current_seed": 9700505,
+          "visible_target": false,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 166.49103578703372,
+          "admitted": false,
+          "admission_reason": "forecast_without_candidate_path",
+          "t54_action": "passed_through",
+          "p0": null,
+          "p1": null
+        },
+        {
+          "issue_seed": 9600506,
+          "current_seed": 9700506,
+          "visible_target": false,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 174.4985738308883,
+          "admitted": false,
+          "admission_reason": "forecast_without_candidate_path",
+          "t54_action": "passed_through",
+          "p0": null,
+          "p1": null
+        },
+        {
+          "issue_seed": 9600507,
+          "current_seed": 9700507,
+          "visible_target": false,
+          "domain_qualified": true,
+          "forecast_status": "conditioned",
+          "ess": 165.2725043778117,
+          "admitted": false,
+          "admission_reason": "forecast_without_candidate_path",
+          "t54_action": "passed_through",
+          "p0": null,
+          "p1": null
+        }
+      ],
+      "electronic_control_results": {
+        "n": 8,
+        "calibration_domain_coverage": 1.0,
+        "forecast_admission_rate": 0.0,
+        "forecast_valid_count": 8,
+        "ess": [
+          171.32716091871387,
+          171.75710965286603,
+          166.9690036839281,
+          171.43366223614055,
+          169.60850077211805,
+          166.49103578703372,
+          174.4985738308883,
+          165.2725043778117
+        ],
+        "p0": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": 0.0,
+          "missed_target_rate": null,
+          "mean_localization_error_px": null
+        },
+        "p1": {
+          "issued": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "coverage": 0.0,
+          "abstention": 1.0,
+          "selective_risk": null,
+          "false_issuance_rate": 0.0,
+          "missed_target_rate": null,
+          "mean_localization_error_px": null
+        },
+        "vetoes": {
+          "correct": 0,
+          "incorrect": 0
+        },
+        "paired_coverage_and_correct_issue_delta": {
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "bootstrap95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "zero_discordance_wilson_upper": 0.32441561951087694
+        }
+      }
+    },
+    "combined_moderate": {
+      "planned_histories": 12,
+      "optical_preflight": {
+        "supported": false,
+        "max_spectral_tau": 0.8882323361604977,
+        "reason": "outside thin-fog optical-depth scope"
+      },
+      "histories": [],
+      "independent_history_results": null,
+      "fixed_electronic_controls": [],
+      "electronic_control_results": null
+    },
+    "combined_heavy": {
+      "planned_histories": 12,
+      "optical_preflight": {
+        "supported": false,
+        "max_spectral_tau": 1.7764646723209954,
+        "reason": "outside thin-fog optical-depth scope"
+      },
+      "histories": [],
+      "independent_history_results": null,
+      "fixed_electronic_controls": [],
+      "electronic_control_results": null
+    }
+  },
+  "overall_histories": {
+    "n": 48,
+    "calibration_domain_coverage": 0.0,
+    "forecast_admission_rate": 0.0,
+    "forecast_valid_count": 24,
+    "ess": [
+      174.40536949255443,
+      145.0257275337355,
+      166.66519002314513,
+      147.59383576545832,
+      87.89158776480538,
+      92.60631264573881,
+      136.26059270473277,
+      166.66050831356176,
+      117.47220394587613,
+      139.32832566696138,
+      150.41922557752235,
+      178.01036958153514,
+      138.90166459720174,
+      144.64112238994315,
+      162.34263817159214,
+      135.53782571558415,
+      65.09941007034222,
+      162.6375958134152,
+      177.29254940099207,
+      156.24860869495143,
+      39.51770335805538,
+      33.81006475637027,
+      26.49204044698615,
+      136.73949730424448
+    ],
+    "p0": {
+      "issued": 0,
+      "correct": 0,
+      "incorrect": 0,
+      "coverage": 0.0,
+      "abstention": 1.0,
+      "selective_risk": null,
+      "false_issuance_rate": 0.0,
+      "missed_target_rate": 1.0,
+      "mean_localization_error_px": null
+    },
+    "p1": {
+      "issued": 0,
+      "correct": 0,
+      "incorrect": 0,
+      "coverage": 0.0,
+      "abstention": 1.0,
+      "selective_risk": null,
+      "false_issuance_rate": 0.0,
+      "missed_target_rate": 1.0,
+      "mean_localization_error_px": null
+    },
+    "vetoes": {
+      "correct": 0,
+      "incorrect": 0
+    },
+    "paired_coverage_and_correct_issue_delta": {
+      "mean": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "zero_discordance_wilson_upper": 0.0741026511527422
+    }
+  },
+  "overall_electronic_controls": {
+    "n": 16,
+    "calibration_domain_coverage": 1.0,
+    "forecast_admission_rate": 0.5,
+    "forecast_valid_count": 16,
+    "ess": [
+      162.1969345610452,
+      166.715369347004,
+      170.5001875882375,
+      173.22720144174218,
+      171.4435771219427,
+      167.07308004725286,
+      174.0183784951739,
+      170.69263116484393,
+      171.32716091871387,
+      171.75710965286603,
+      166.9690036839281,
+      171.43366223614055,
+      169.60850077211805,
+      166.49103578703372,
+      174.4985738308883,
+      165.2725043778117
+    ],
+    "p0": {
+      "issued": 8,
+      "correct": 8,
+      "incorrect": 0,
+      "coverage": 0.5,
+      "abstention": 0.5,
+      "selective_risk": 0.0,
+      "false_issuance_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_localization_error_px": 0.0
+    },
+    "p1": {
+      "issued": 8,
+      "correct": 8,
+      "incorrect": 0,
+      "coverage": 0.5,
+      "abstention": 0.5,
+      "selective_risk": 0.0,
+      "false_issuance_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "mean_localization_error_px": 0.0
+    },
+    "vetoes": {
+      "correct": 0,
+      "incorrect": 0
+    },
+    "paired_coverage_and_correct_issue_delta": {
+      "mean": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "zero_discordance_wilson_upper": 0.19361341827271994
+    }
+  },
+  "p2": "ineligible_not_joint_conditioned_T08_method",
+  "disposition": "C",
+  "observed_paired_benefit": false,
+  "observation_domain": "T92 mapping retained only on its fixed scene templates"
+}

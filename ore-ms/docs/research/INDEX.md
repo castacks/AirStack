@@ -9,6 +9,7 @@ protocols can contain proposed follow-ups that later findings have already close
 | Topic | Entry point |
 |---|---|
 | ORE-MS engineering dashboard | [Offline dashboard](../../ore-ms-research/dashboard/index.html) · [Regeneration and status guide](../../ore-ms-research/dashboard/README.md) · [Reconciliation](../../ore-ms-research/dashboard/RECONCILIATION.md) |
+| ORE-MS forecast producer and paired SIL | [T93 witnessed admission and severity results](../../ore-ms-research/physics-sil/tide-t93/README.md) |
 | ORE-MS synthetic A01 calibration | [T92 holdout and forecast admission gate](../../ore-ms-research/physics-sil/tide-t92/README.md) |
 | ORE-MS T87-domain perception | [T91 checkpoint and candidate qualification](../../ore-ms-research/physics-sil/tide-t91/README.md) |
 | ORE-MS candidate observation likelihood | [T90 M08 conditioning and M09 admission boundary](../../ore-ms-research/physics-sil/tide-t90/README.md) |

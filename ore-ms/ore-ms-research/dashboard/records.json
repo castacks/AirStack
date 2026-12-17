@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T92",
+  "through": "T93",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "5f39801f0219a6c7f06e014177d29533d7ecac28",
+  "source_revision": "26742cbde1c725e8bcf3f39d44f80bd65bc73e85",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -439,8 +439,17 @@
       "DEVELOPMENT ONLY",
       "Synthetic A01 calibration issued the primary center",
       "Conditional holdout passed. T08 lacked an eligible T90 publication, so four-regime evaluation did not run.",
-      null,
+      "26742cbde",
       "physics-sil/tide-t92/README.md"
+    ],
+    [
+      "T93",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Witnessed T90 forecast admitted and T54 retained",
+      "Primary admitted. The paired comparison returned no vetoes, with higher severities outside frozen optical scope.",
+      null,
+      "physics-sil/tide-t93/README.md"
     ]
   ],
   "findings": [
@@ -901,6 +910,22 @@
         "physics-sil/tide-t92/FOUR_REGIME_EVALUATION.md",
         "physics-sil/tide-t92/calibration.json",
         "physics-sil/tide-t92/admission.json"
+      ]
+    },
+    {
+      "id": "T93-forecast-admission-paired",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "T90 producer qualifies and the valid optical scope limits veto evaluation",
+      "detail": "Disposition C. Zero vetoes among 16 fixed-scene controls; 48 history cases were outside the T92 calibration domain and 48 slots exceeded the optical-depth limit.",
+      "sources": [
+        "physics-sil/tide-t93/README.md",
+        "physics-sil/tide-t93/FORECAST_AUTHORIZATION_AND_ADMISSION.md",
+        "physics-sil/tide-t93/PAIRED_FOUR_REGIME_EVALUATION.md",
+        "physics-sil/tide-t93/admission.json",
+        "physics-sil/tide-t93/evaluation.json"
       ]
     }
   ],
@@ -1687,14 +1712,28 @@
         "Four-regime forecast-conditioned evaluation",
         "NOT EVALUATED"
       ]
+    ],
+    "T93": [
+      [
+        "Witnessed primary T08 admission and T54 replay",
+        "PASS"
+      ],
+      [
+        "Optical and calibration domain limits preserved",
+        "PASS"
+      ],
+      [
+        "Forecast-conditioned benefit",
+        "INCONCLUSIVE"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-17",
-  "latest_result_label": "Synthetic A01 calibration qualifies bin 5",
-  "next_decision_label": "Program Director review of T90 forecast authority",
-  "next_decision_detail": "Authorize the T90 producer and spectral mapping under unchanged T08 gates, then run the paired comparison if the primary receipt admits.",
+  "latest_result_label": "T90 admitted and the paired veto comparison is limited",
+  "next_decision_label": "Program Director review of the predictive decision criterion",
+  "next_decision_detail": "Review whether to authorize a criterion that can operate within qualified optical and correctness domains.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T92",
+  "latest_scientific_result": "T93",
   "runtime_name": "airstack-dev-372"
 }
