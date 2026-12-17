@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T93",
+  "through": "T94",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "26742cbde1c725e8bcf3f39d44f80bd65bc73e85",
+  "source_revision": "c946c4096a36579ea2f898d539b450e2e5477e25",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -448,8 +448,17 @@
       "DEVELOPMENT ONLY",
       "Witnessed T90 forecast admitted and T54 retained",
       "Primary admitted. The paired comparison returned no vetoes, with higher severities outside frozen optical scope.",
-      null,
+      "c946c4096",
       "physics-sil/tide-t93/README.md"
+    ],
+    [
+      "T94",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Modality reliability qualified in fixed synthetic contrast ranges",
+      "Paired holdout did not establish incremental predictive value beyond instantaneous information and persistence.",
+      null,
+      "physics-sil/tide-t94/README.md"
     ]
   ],
   "findings": [
@@ -926,6 +935,21 @@
         "physics-sil/tide-t93/PAIRED_FOUR_REGIME_EVALUATION.md",
         "physics-sil/tide-t93/admission.json",
         "physics-sil/tide-t93/evaluation.json"
+      ]
+    },
+    {
+      "id": "T94-modality-reliability",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Contrast variation exposes both task outcomes, with inconclusive forecast increment",
+      "detail": "Disposition B. Both modality maps qualified. R2 scored slightly better than R0 on RGB, while persistence scored best and all adjusted paired intervals span zero.",
+      "sources": [
+        "physics-sil/tide-t94/README.md",
+        "physics-sil/tide-t94/RELIABILITY_MODEL.md",
+        "physics-sil/tide-t94/PREDICTIVE_RELIABILITY_EVALUATION.md",
+        "physics-sil/tide-t94/results.json"
       ]
     }
   ],
@@ -1726,14 +1750,24 @@
         "Forecast-conditioned benefit",
         "INCONCLUSIVE"
       ]
+    ],
+    "T94": [
+      [
+        "Physically grounded contrast and independent reliability qualification",
+        "PASS"
+      ],
+      [
+        "Incremental M08 predictive value over both controls",
+        "INCONCLUSIVE"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-17",
-  "latest_result_label": "T90 admitted and the paired veto comparison is limited",
-  "next_decision_label": "Program Director review of the predictive decision criterion",
-  "next_decision_detail": "Review whether to authorize a criterion that can operate within qualified optical and correctness domains.",
+  "latest_result_label": "Modality reliability qualified with inconclusive forecast increment",
+  "next_decision_label": "Program Director review of independent moderate-contrast replication",
+  "next_decision_detail": "Consider independent replication on the prespecified moderate families with persistence as the primary comparator.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T93",
+  "latest_scientific_result": "T94",
   "runtime_name": "airstack-dev-372"
 }
