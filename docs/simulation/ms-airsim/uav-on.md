@@ -31,6 +31,12 @@ simulation/ms-airsim/uavon/launch.sh down
 
 One stack can run at a time. The runner uses four Docker containers named `uavon-sim`, `uavon-robot`, `uavon-foxglove` and `uavon-rayfronts`. There is no bag recorder. The simulator and Foxglove bridge remain available after scoring until shutdown.
 
+## Memory profile
+
+The default for new launches adapts the [RayFronts low-memory preset](https://github.com/RayFronts/RayFronts/blob/main/experiments/preset_configs/low_mem.yaml). The mapper resizes RGB and depth to 224 × 224, projects at most 1,000 occupied and 3,000 empty samples per frame and integrates each frame immediately. It bins rays in 30° increments with ray tracing and mask erosion disabled. These settings can change coverage and scores. The AirSim sensors, LVLM feed and MIGHTY depth input remain at 448 × 448. The release already caps rays at 50 per frame.
+
+Keep the NARadio encoder, its native features and ROS visualization. The upstream PCA setting needs a fitted basis, and this RAVEN fork reads native feature vectors directly in its behavior checks. The profile leaves occupancy pruning and semantic pruning at this fork's defaults. Set `RAVEN_LOW_MEM=0` to reproduce the initial 448 × 448 mapper profile. Both profiles use 2 m voxels and write the resolved settings to `policy/config.yaml`.
+
 ## Flight and scoring
 
 1. Start at the episode's horizontal position and heading. The local map origin is the settled launch point. Barnyard 0 uses measured terrain height. Other starts settle under gravity unless a file named `SCENE-ID.ground` in the cache supplies a ground spawn Z in world NED meters.

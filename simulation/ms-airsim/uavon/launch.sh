@@ -66,7 +66,7 @@ start_raven() {
     touch "$out/policy/raven.log" "$out/policy/lvlm.log"
     for part in . RayFronts LVLM; do echo "$part $(git -c "safe.directory=$(realpath "$raven/$part")" -C "$raven/$part" rev-parse HEAD)"; done | tee "$out/versions.txt"
     docker run -d --name uavon-rayfronts "${shared[@]}" --gpus all \
-        -e LVLM_GPU -e ISAAC_SIM_SCRIPT_NAME="${scene}_Launch.py" -e RAVEN_SIMULATOR=airsim \
+        -e LVLM_GPU -e RAVEN_LOW_MEM="${RAVEN_LOW_MEM:-1}" -e ISAAC_SIM_SCRIPT_NAME="${scene}_Launch.py" -e RAVEN_SIMULATOR=airsim \
         -v "$raven/RayFronts:/workspace/RayFronts:ro" -v "$raven/LVLM:/workspace/LVLM:ro" \
         -v "$models/build:/models/build:ro" -v "$models/deps:/models/deps:ro" \
         -v "$models/internvl:/models/internvl:ro" -v "$models/cold-cache:/root/.cache" \

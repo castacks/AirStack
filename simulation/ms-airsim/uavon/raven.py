@@ -1,11 +1,13 @@
 """Run the pinned RayFronts ROS server, exposing visit and health signals."""
 
 import json
+import os
 import pathlib
 import time
 
 import hydra
 import torch
+from omegaconf import OmegaConf
 from rayfronts import utils
 from scores import cosine, snapshot
 from std_msgs.msg import Bool, Int64, String
@@ -153,6 +155,24 @@ def main():
             super().run()
 
     ros.MappingServer = Server
+    profile = os.environ.get("RAVEN_LOW_MEM", "1")
+    if profile not in ("0", "1"):
+        raise ValueError("RAVEN_LOW_MEM must be 0 or 1")
+    cfg = configuration(low_memory=profile == "1")
+    OmegaConf.save(cfg, "/logs/config.yaml", resolve=True)
+    print(
+        "RAVEN low memory",
+        profile,
+        "RGB",
+        cfg.dataset.rgb_resolution,
+        "depth",
+        cfg.dataset.depth_resolution,
+        flush=True,
+    )
+    ros.main(cfg)
+
+
+def configuration(low_memory=True):
     root = pathlib.Path("/workspace/RayFronts")
     args = [
         x
@@ -167,7 +187,11 @@ def main():
         # Frontier DBSCAN uses a fixed 2.7 m radius. A 5x stride would
         # leave even adjacent candidates 10 m apart on this grid.
         cfg.mapping.fronti_subsampling = 1
-        ros.main(cfg)
+        if low_memory:
+            cfg = OmegaConf.merge(
+                cfg, OmegaConf.load(pathlib.Path(__file__).with_name("low_mem.yaml"))
+            )
+        return cfg
 
 
 if __name__ == "__main__":
