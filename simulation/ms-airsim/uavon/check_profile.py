@@ -21,7 +21,7 @@ def check():
     assert cfg.encoder.model_version == original.encoder.model_version
     assert list(cfg.encoder.input_resolution) == [224, 224]
     assert cfg.dataset.depth_topic == original.dataset.depth_topic
-    assert cfg.mapping.vox_size == original.mapping.vox_size == 2.0
+    assert cfg.mapping.vox_size == original.mapping.vox_size == 1.0
     assert cfg.vis.topic_prefix == "/rayfronts"
     print(
         "RAVEN input", cfg.encoder.input_resolution, "voxel size", cfg.mapping.vox_size
@@ -33,7 +33,7 @@ def check():
     mapper = hydra.utils.instantiate(
         cfg.mapping, device="cpu", intrinsics_3x3=K, encoder=encoder
     )
-    assert mapper.occ_map_vdb.transform.voxelSize() == (2.0, 2.0, 2.0)
+    assert mapper.occ_map_vdb.transform.voxelSize() == (1.0, 1.0, 1.0)
     rgb = torch.rand(1, 3, 224, 224)
     depth = torch.full((1, 1, 224, 224), 18.0)
     depth[:, :, :65, :] = float("inf")

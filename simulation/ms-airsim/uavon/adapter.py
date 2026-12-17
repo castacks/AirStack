@@ -26,6 +26,10 @@ class Adapter(Node):
         self.limits = cfg["z_min"], cfg["z_max"]
         self.rate = cfg["w_max"]
         self.heading = None
+        self.look_at = None
+        self.create_subscription(
+            Float64, "/uavon/direct_yaw", lambda m: setattr(self, "look_at", m.data), 1
+        )
         self.offset = 0.0
         self.anchor = None
         self.tracking = self.create_publisher(TrackingPoint, "uavon/tracking_point", 1)
@@ -58,6 +62,11 @@ class Adapter(Node):
             q.z, q.w = math.sin(half), math.cos(half)
         else:
             self.anchor = None
+        if self.look_at is not None:
+            q = msg.pose.orientation
+            half = self.look_at / 2
+            q.x = q.y = 0.0
+            q.z, q.w = math.sin(half), math.cos(half)
         self.tracking.publish(msg)
 
     def odom(self, msg):

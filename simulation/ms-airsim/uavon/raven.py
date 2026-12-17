@@ -11,6 +11,7 @@ from omegaconf import OmegaConf
 from rayfronts import utils
 from scores import cosine, snapshot
 from std_msgs.msg import Bool, Int64, String
+from tuning import MIN_CLUSTER, RAY, VOXEL
 
 
 def main():
@@ -22,6 +23,18 @@ def main():
     for mod in (utils, semantic_ray_frontiers_map, lvlm_behavior):
         mod.compute_cos_sim = cosine
 
+    direct = os.getenv("UAVON_DIRECT") == "1"
+    print(
+        "Direct diagnostic",
+        direct,
+        "voxel >",
+        VOXEL,
+        "ray >",
+        RAY,
+        "minimum cluster",
+        MIN_CLUSTER,
+        flush=True,
+    )
     cached = {}
 
     def capture(key):
@@ -60,7 +73,9 @@ def main():
 
             def gated_select(**kwargs):
                 cached.clear()
-                if self.scanning:
+                if direct:
+                    manager.behavior_mode = "Direct"
+                elif self.scanning:
                     manager.behavior_mode = "Mapping 360"
                 else:
                     select(**kwargs)
@@ -71,7 +86,7 @@ def main():
                 try:
                     result = (
                         (False, None, None)
-                        if mode == "Mapping 360"
+                        if direct or mode == "Mapping 360"
                         else execute(
                             mode, mapper, points, locked, publishers, subscribers
                         )
@@ -88,6 +103,7 @@ def main():
                     # tensor. LVLM can replace labels after a behavior check.
                     labels = self._queries_feats["text"]
                     current = {}
+                    detail = {}
                     for key, features in (
                         ("vox_sim", mapper.global_vox_feat),
                         ("ray_sim", mapper.global_rays_feat),
@@ -100,23 +116,38 @@ def main():
                         # During the scan, and for skipped behaviors, reduce
                         # each block immediately. No historical maximum.
                         peaks = []
+                        diagnostic = []
                         for block in features.split(4096):
                             aligned = (
                                 mapper.encoder.align_spatial_features_with_language(
                                     block[:, :, None, None]
                                 )
                             )
-                            probs = cosine(
-                                labels, aligned.reshape(len(block), -1), softmax=True
-                            )
+                            raw = cosine(labels, aligned.reshape(len(block), -1))
+                            probs = torch.softmax(100 * raw, dim=-1)
+                            if direct:
+                                diagnostic.append((raw, probs))
                             peaks.append(probs.nan_to_num(nan=-1.0).amax(dim=0))
                         current[key] = torch.stack(peaks, dim=1)
+                        if direct:
+                            from similarity import summarize
+
+                            detail[key] = summarize(
+                                mapper,
+                                key,
+                                diagnostic,
+                                self._queries_labels["text"],
+                                self._target_objects[0],
+                            )
                     data = snapshot(
                         mode,
                         self._target_objects,
                         self._queries_labels["text"],
                         current,
                     )
+                if direct:
+                    data["detail"] = detail
+                    print("Similarity", json.dumps(detail), flush=True)
                 visited = bool(manager.voxel_behavior.visited_clusters)
                 data["visited"] = visited
                 self.scores.publish(String(data=json.dumps(data)))
@@ -159,6 +190,8 @@ def main():
     if profile not in ("0", "1"):
         raise ValueError("RAVEN_LOW_MEM must be 0 or 1")
     cfg = configuration(low_memory=profile == "1")
+    if direct:
+        cfg.querying.period = 2
     OmegaConf.save(cfg, "/logs/config.yaml", resolve=True)
     print(
         "RAVEN low memory",
@@ -183,9 +216,9 @@ def configuration(low_memory=True):
         config_dir=str(root / "rayfronts/configs"), version_base=None
     ):
         cfg = hydra.compose(config_name="default", overrides=args)
-        cfg.mapping.vox_size = 2.0
+        cfg.mapping.vox_size = 1.0
         # Frontier DBSCAN uses a fixed 2.7 m radius. A 5x stride would
-        # leave even adjacent candidates 10 m apart on this grid.
+        # leave even adjacent candidates 5 m apart on this grid.
         cfg.mapping.fronti_subsampling = 1
         if low_memory:
             cfg = OmegaConf.merge(

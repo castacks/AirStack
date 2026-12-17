@@ -33,6 +33,11 @@ climb=$(docker exec uavon-sim python3 /ms/uavon/climb.py)
 docker exec -d uavon-robot bash -c 'source /opt/ros/jazzy/setup.bash; python3 /root/AirStack/simulation/ms-airsim/uavon/target.py >/out/target.log 2>&1'
 echo "CLIMB  $climb m" >> "$out/diagnostics.log"
 flight takeoff "$climb" | tee "$out/takeoff.log" | tee -a "$out/diagnostics.log"
+if [[ ${UAVON_DIRECT:-0} == 1 ]]; then
+    echo "Direct approach — diagnostic only, no benchmark score" >> "$out/live.log"
+    docker exec uavon-sim bash -c 'source /opt/ros/jazzy/setup.bash; python3 -u /ms/uavon/direct.py' >"$out/direct.log" 2>&1
+    exit 0
+fi
 echo "Waiting for search" >> "$out/live.log"
 docker exec uavon-sim bash -c 'source /opt/ros/jazzy/setup.bash; python3 -u /ms/uavon/evaluate.py' >"$out/eval.log" 2>&1
 python3 - "$out/eval.log" <<'PY' | tee -a "$out/live.log"

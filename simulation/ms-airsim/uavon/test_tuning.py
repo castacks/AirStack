@@ -1,0 +1,56 @@
+"""Run against the mounted behavior modules in the UAV-ON RayFronts container."""
+
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import torch
+from rayfronts.behaviors import ray_behavior, voxel_behavior
+from similarity import summarize
+
+
+class DetectionTest(unittest.TestCase):
+    def setUp(self):
+        self.mapper = SimpleNamespace(
+            encoder=SimpleNamespace(align_spatial_features_with_language=lambda x: x),
+            global_vox_xyz=torch.arange(5, dtype=torch.float32)[:, None].repeat(1, 3),
+            global_vox_feat=torch.ones(5, 4),
+            global_rays_feat=torch.ones(5, 4),
+            global_rays_orig_angles=torch.ones(5, 5),
+            vox_size=1.0,
+        )
+        self.args = (
+            {"text": ["truck", "road"]},
+            ["truck"],
+            {"text": torch.ones(2, 4)},
+            self.mapper,
+            {},
+            {},
+        )
+
+    def test_voxel_cluster(self):
+        v = voxel_behavior.VoxelBehavior(None)
+        for values, expected in [
+            ([0.71] * 5, True),
+            ([0.71] * 4 + [0.70], False),
+            ([0.69] * 5, False),
+        ]:
+            scores = torch.tensor([[x, 1 - x] for x in values])
+            with patch.object(voxel_behavior, "compute_cos_sim", return_value=scores):
+                self.assertEqual(v.condition_check(*self.args), expected)
+            info = summarize(
+                self.mapper, "vox_sim", [(scores, scores)], ["truck", "road"], "truck"
+            )
+            self.assertEqual(info["cluster"] >= 5, expected)
+        self.mapper.global_vox_xyz[-1] += 1
+        with patch.object(
+            voxel_behavior, "compute_cos_sim", return_value=torch.ones(5, 2)
+        ):
+            self.assertFalse(v.condition_check(*self.args))
+
+    def test_ray_cutoff(self):
+        r = ray_behavior.RayBehavior(None)
+        for score, expected in [(0.6, False), (0.61, True)]:
+            scores = torch.tensor([[score, 1 - score]] * 5)
+            with patch.object(ray_behavior, "compute_cos_sim", return_value=scores):
+                self.assertEqual(r.condition_check(*self.args), expected)

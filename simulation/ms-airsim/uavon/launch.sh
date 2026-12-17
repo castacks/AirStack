@@ -63,11 +63,22 @@ models=${UAVON_MODELS:-$cache/models}
 raven=${RAVEN_DIR:-$models/RAVEN}
 start_raven() {
     mkdir -p "$out/policy"
+    local behaviors=rayfronts/behaviors
+    local input=${UAVON_INPUT:-rgb}
+    if [[ "$input" == bgr* && ${UAVON_DIRECT:-0} != 1 ]]; then
+        echo "BGR comparisons require UAVON_DIRECT=1" >&2
+        exit 1
+    fi
+    python3 "$tool/tuning.py" "$raven/RayFronts/rayfronts" "$out/policy" "$input"
+    echo "$input" > "$out/policy/input.txt"
     touch "$out/policy/raven.log" "$out/policy/lvlm.log"
     for part in . RayFronts LVLM; do echo "$part $(git -c "safe.directory=$(realpath "$raven/$part")" -C "$raven/$part" rev-parse HEAD)"; done | tee "$out/versions.txt"
     docker run -d --name uavon-rayfronts "${shared[@]}" --gpus all \
-        -e LVLM_GPU -e RAVEN_LOW_MEM="${RAVEN_LOW_MEM:-1}" -e ISAAC_SIM_SCRIPT_NAME="${scene}_Launch.py" -e RAVEN_SIMULATOR=airsim \
+        -e UAVON_DIRECT="${UAVON_DIRECT:-0}" -e LVLM_GPU -e RAVEN_LOW_MEM="${RAVEN_LOW_MEM:-1}" -e ISAAC_SIM_SCRIPT_NAME="${scene}_Launch.py" -e RAVEN_SIMULATOR=airsim \
         -v "$raven/RayFronts:/workspace/RayFronts:ro" -v "$raven/LVLM:/workspace/LVLM:ro" \
+        -v "$out/policy/naradio.py:/workspace/RayFronts/rayfronts/image_encoders/naradio.py:ro" \
+        -v "$out/policy/voxel_behavior.py:/workspace/RayFronts/$behaviors/voxel_behavior.py:ro" \
+        -v "$out/policy/ray_behavior.py:/workspace/RayFronts/$behaviors/ray_behavior.py:ro" \
         -v "$models/build:/models/build:ro" -v "$models/deps:/models/deps:ro" \
         -v "$models/internvl:/models/internvl:ro" -v "$models/cold-cache:/root/.cache" \
         -v "$tool:/tool:ro" -v "$out/policy:/logs" -w /workspace/RayFronts \
@@ -100,6 +111,7 @@ case "${1:-up}" in
         start_robot
         bash "$tool/dashboard.sh" "$out"
         bash "$tool/run_search.sh" "$out"
+        if [[ ${UAVON_DIRECT:-0} == 1 ]]; then exit 0; fi
         python3 "$cache/classify_metric.py" --base_root "$out/logs" | tee "$out/metrics.txt";;
     robot) out=$(cat "$cache/last"); start_robot;;
     raven) out=$(cat "$cache/last"); start_raven;;

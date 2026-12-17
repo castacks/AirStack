@@ -35,7 +35,7 @@ One stack can run at a time. The runner uses four Docker containers named `uavon
 
 The default for new launches adapts the [RayFronts low-memory preset](https://github.com/RayFronts/RayFronts/blob/main/experiments/preset_configs/low_mem.yaml). The mapper resizes RGB and depth to 224 × 224, projects at most 1,000 occupied and 3,000 empty samples per frame and integrates each frame immediately. It bins rays in 30° increments with ray tracing and mask erosion disabled. These settings can change coverage and scores. The AirSim sensors, LVLM feed and MIGHTY depth input remain at 448 × 448. The release already caps rays at 50 per frame.
 
-Keep the NARadio encoder, its native features and ROS visualization. The upstream PCA setting needs a fitted basis, and this RAVEN fork reads native feature vectors directly in its behavior checks. The profile leaves occupancy pruning and semantic pruning at this fork's defaults. Set `RAVEN_LOW_MEM=0` to reproduce the initial 448 × 448 mapper profile. Both profiles use 2 m voxels and write the resolved settings to `policy/config.yaml`.
+Keep the NARadio encoder, its native features and ROS visualization. The upstream PCA setting needs a fitted basis, and this RAVEN fork reads native feature vectors directly in its behavior checks. The profile leaves occupancy pruning and semantic pruning at this fork's defaults. Set `RAVEN_LOW_MEM=0` to reproduce the initial 448 × 448 mapper profile. Both profiles use 1 m voxels and write the resolved settings to `policy/config.yaml`.
 
 ## Flight and scoring
 
@@ -45,11 +45,25 @@ Keep the NARadio encoder, its native features and ROS visualization. The upstrea
 4. RAVEN resumes its configured frame skip after the scan. Its voxel, ray, LVLM-guided and frontier behaviors choose routes. The AirStack adapter bounds the Z of the copy sent to MIGHTY and faces the forward camera along the trajectory when MIGHTY supplies all-zero yaw. RayFronts consumes AirSim planar depth directly. MIGHTY receives XYZ points back-projected from the same depth using camera intrinsics.
 5. The first RAVEN voxel visit is treated as a stop. A collision ends the episode. No action, update or mission-time limit applies. Sensor, policy or scan failures interrupt the trial and leave it unscored. An uncapped flight may continue indefinitely until stopped manually.
 
-**Mapping settings.** RAVEN uses 2 m semantic and occupancy voxels. The frontier stride is one voxel because the release stride of five would create 10 m gaps outside the 2.7 m clustering radius. Detection thresholds and the minimum voxel component size are unchanged. The latter covers a larger physical volume at this resolution. MIGHTY keeps its own 0.2 m occupancy grid and 0.15 m planning resolution.
+**Mapping settings.** RAVEN uses 1 m semantic and occupancy voxels. The frontier stride is one voxel because the release stride of five would create 5 m gaps outside the 2.7 m clustering radius. The UAV-ON launcher mounts two tuned behavior files over the read-only checkout for this process. Ray search needs a target softmax above 0.60. Voxel search needs at least five connected voxels above 0.70 with face, edge or corner adjacency. The source revision is checked against the expected threshold expressions before launch. MIGHTY keeps its own 0.2 m occupancy grid and 0.15 m planning resolution.
 
 **Protocol difference.** This is a continuous-flight adaptation. The [upstream script](https://github.com/iLearn-Lab/ACMMM25-UAV_ON/blob/91068321ddb10fdab1db977777fa3d787466b0d1/scripts/eval_fixed.sh) budgets 150 discrete actions. Here the frame counter counts map updates, including the scan. Report continuous results separately. The upstream aggregate script infers a step-limit termination at exactly 150 frames, so use the per-trial stop and collision fields for termination analysis.
 
 The evaluator records world NED positions and cumulative 3D distance. Success requires a stop within 20 m of an annotated target without collision. Oracle success uses the closest sampled approach without collision. The output directory contains `eval.log`, `samples.jsonl`, `versions.txt`, `logs/<scene>/.../task_<id>/result.json`, the trajectory JSONL and the upstream report in `metrics.txt`. Detailed flight counters are in `diagnostics.log`. The live log displays each target's maximum softmax over current voxels and current rays. Both values can decrease as features or labels change. A dash means no score is available.
+
+## Inspect a known target
+
+To investigate the encoder with a known location, run a separate unscored flight from the AirStack root.
+
+```bash
+UAVON_DIRECT=1 RAVEN_DIR="$HOME/RAVEN" SCENE=Barnyard EPISODE=89 simulation/ms-airsim/uavon/launch.sh run
+```
+
+After hover verification, the diagnostic turns the camera toward the annotated center and sends MIGHTY a route to a viewing point 8 m short of it horizontally. Actual hover position can vary with obstacles and planning tolerance. The diagnostic skips the panorama and disables autonomous route selection. It keeps the query and five background labels fixed. It stays active until shutdown. No benchmark result is written.
+
+The terminal shows current softmax maxima, raw cosine at each peak, the strongest competing label, counts above threshold and largest connected component. The full label scores at each peak are in `policy/raven.log`. Use `/rayfronts/msg_serv/voxels_sim/q5_truck` with the `sim` field on Barnyard 89 and use `/rayfronts/queries/truck/rays` for query rays. The `/filtered_rays` arrows are only published by the autonomous ray behavior. Set the color range to 0 through 1. Background label indices can change across restarts.
+
+The launcher defaults to the pinned encoder's original RGB preprocessing. Set `UAVON_INPUT=rgb-normalized` to keep RADIO's checkpoint input conditioner in the model. Both RGB options work for normal search and the diagnostic. The diagnostic also accepts `bgr` and `bgr-normalized` to deliberately reverse the camera channels for testing. Each trial should begin with an empty map to separate preprocessing effects from accumulated history.
 
 ## Foxglove
 
@@ -58,7 +72,7 @@ Connect to `ws://127.0.0.1:8765` and use a 3D panel with fixed frame `map`. The 
 | Topic | Display |
 | --- | --- |
 | `/gcs/robot_markers` | Iris mesh, orange flown path and cyan trajectory |
-| `/rayfronts/voxel_rgb` or `/gcs/payload/robot_1/rgb_voxels` | RGB cloud, color field `rgb`, 2 m cubes. Enable one copy. |
+| `/rayfronts/voxel_rgb` or `/gcs/payload/robot_1/rgb_voxels` | RGB cloud, color field `rgb`, 1 m cubes. Enable one copy. |
 | `/uavon/ground_truth` or `/gcs/annotations/bboxes` | Magenta arrow and label at the annotated target center. Ground truth is for display and scoring only. |
 | `/robot_1/global_plan` | Original RAVEN route |
 | `/robot_1/uavon/bounded_plan` | Route sent to MIGHTY |

@@ -12,6 +12,7 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import PointCloud2
 from std_msgs.msg import Int64, String
+from tuning import MIN_CLUSTER
 
 
 class Monitor(Node):
@@ -57,6 +58,33 @@ class Monitor(Node):
     def scores(self, msg):
         sample = json.loads(msg.data)
         with open("/out/live.log", "a") as log:
+            if "detail" in sample:
+                d = sample["detail"]
+                name = next(iter(sample["queries"]))
+                print(
+                    f"Direct   {name}   {time.strftime('%T')}   softmax      cosine at peak    above threshold",
+                    file=log,
+                )
+                for key, kind in [("vox_sim", "voxels"), ("ray_sim", "rays")]:
+                    if key not in d:
+                        print(f"  {kind}   waiting for data", file=log)
+                        continue
+                    info = d[key]
+                    other = max((v, k) for k, v in info["labels"].items() if k != name)
+                    cluster = (
+                        f"   largest cluster {info['cluster']}/{MIN_CLUSTER}"
+                        if key == "vox_sim"
+                        else ""
+                    )
+                    print(
+                        f"  {kind:6}              {info['peak']:.5f}      {info['cosine']:.4f}           {info['above']}/{info['total']}{cluster}",
+                        file=log,
+                    )
+                    print(
+                        f"          strongest alternative at peak   {other[1]} {other[0]:.4f}",
+                        file=log,
+                    )
+                return
             for label, pair in sample["queries"].items():
                 voxel, ray = ("--" if x is None else f"{x:.4f}" for x in pair)
                 print(
