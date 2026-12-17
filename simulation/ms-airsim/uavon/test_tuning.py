@@ -7,7 +7,7 @@ from unittest.mock import patch
 import torch
 from rayfronts import geometry3d
 from rayfronts.behaviors import ray_behavior, voxel_behavior
-from similarity import summarize
+from similarity import summarize, target_clusters
 
 
 class DetectionTest(unittest.TestCase):
@@ -48,6 +48,22 @@ class DetectionTest(unittest.TestCase):
             voxel_behavior, "compute_cos_sim", return_value=torch.ones(5, 2)
         ):
             self.assertFalse(v.condition_check(*self.args))
+
+    def test_current_cluster_across_blocks(self):
+        self.mapper.global_vox_xyz = torch.tensor(
+            [[i, i, i] for i in (0, 1, 2, 3, 8, 9, 10)], dtype=torch.float32
+        )
+        targets = ("truck", "bus")
+        self.assertEqual(
+            target_clusters(self.mapper, targets, []), {"truck": 0, "bus": 0}
+        )
+        mask = torch.tensor([[True, i >= 4] for i in range(7)])
+        self.assertEqual(
+            target_clusters(self.mapper, targets, mask.split(2)),
+            {"truck": 4, "bus": 3},
+        )
+        mask[1, 0] = False
+        self.assertEqual(target_clusters(self.mapper, targets, [mask])["truck"], 3)
 
     def test_ray_cutoff(self):
         r = ray_behavior.RayBehavior(None)

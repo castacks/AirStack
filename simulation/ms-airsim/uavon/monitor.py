@@ -87,8 +87,9 @@ class Monitor(Node):
                 return
             for label, pair in sample["queries"].items():
                 voxel, ray = ("--" if x is None else f"{x:.4f}" for x in pair)
+                count = sample.get("clusters", {}).get(label, "--")
                 print(
-                    f"{sample['mode']:16}  {label}    voxel max {voxel}    ray max {ray}",
+                    f"{sample['mode']:16}  {label}    voxel max {voxel}    ray max {ray}    cluster {count}/{MIN_CLUSTER}",
                     file=log,
                 )
 

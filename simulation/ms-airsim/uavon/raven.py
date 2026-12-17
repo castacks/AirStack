@@ -11,6 +11,7 @@ import torch
 from omegaconf import OmegaConf
 from rayfronts import utils
 from scores import cosine, snapshot
+from similarity import target_clusters
 from std_msgs.msg import Bool, Int64, String
 from tuning import MIN_CLUSTER, RAY, VOXEL
 
@@ -101,6 +102,9 @@ def main():
                     labels = self._queries_feats["text"]
                     current = {}
                     detail = {}
+                    targets = tuple(self._target_objects)
+                    indices = [self._queries_labels["text"].index(t) for t in targets]
+                    masks = []
                     if audit is not None:
                         target = self._queries_labels["text"].index(
                             self._target_objects[0]
@@ -114,6 +118,8 @@ def main():
                             continue
                         if key in cached and cached[key][0] is labels:
                             current[key] = cached[key][1]
+                            if key == "vox_sim" and not direct:
+                                masks.append(current[key][indices].T > VOXEL)
                             if audit is not None and key == "ray_sim":
                                 ray_blocks.append(current[key][target])
                             continue
@@ -129,6 +135,8 @@ def main():
                             )
                             raw = cosine(labels, aligned.reshape(len(block), -1))
                             probs = torch.softmax(100 * raw, dim=-1)
+                            if key == "vox_sim" and not direct:
+                                masks.append(probs[:, indices] > VOXEL)
                             if audit is not None and key == "ray_sim":
                                 ray_blocks.append(probs[:, target])
                             if direct:
@@ -160,6 +168,8 @@ def main():
                         self._queries_labels["text"],
                         current,
                     )
+                if not direct:
+                    data["clusters"] = target_clusters(mapper, targets, masks)
                 if direct:
                     data["detail"] = detail
                     print("Similarity", json.dumps(detail), flush=True)

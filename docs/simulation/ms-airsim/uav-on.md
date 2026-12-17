@@ -19,6 +19,8 @@ The first command builds the AirStack packages and prepares the separate RAVEN c
 
 The list command enumerates 733 episodes across the ten recommended scenes. The four additional scenes with reported depth limitations can be selected explicitly. The runner fetches the selected annotation and scene, verifies the archive and upstream scorer, and caches them under `simulation/ms-airsim/assets/scenes/uavon`. Set `UAVON_CACHE` to an absolute directory to change this. The simulator renders a chase camera. Use `MS_AIRSIM_HEADLESS=true` for offscreen rendering.
 
+The live log reports the current mode, voxel and ray softmax maxima, and the largest connected cluster for each target. For example, `cluster 4/5` means the largest group of voxels scoring above 0.70 contains four connected cells and the minimum is five.
+
 Use a second terminal to inspect or stop the simulation
 
 ```bash

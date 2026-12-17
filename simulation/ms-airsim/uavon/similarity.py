@@ -16,6 +16,20 @@ def largest_cluster(points, spacing):
     return int(np.bincount(components[tuple(cells.T)])[1:].max())
 
 
+def target_clusters(mapper, targets, masks):
+    """Join per-block selections before counting 26-connected map voxels."""
+    if not masks:
+        return dict.fromkeys(targets, 0)
+    selected = torch.cat(masks, dim=0)
+    return {
+        name: largest_cluster(
+            mapper.global_vox_xyz[selected[:, index]].round(decimals=3).cpu().numpy(),
+            mapper.vox_size,
+        )
+        for index, name in enumerate(targets)
+    }
+
+
 def summarize(mapper, key, blocks, labels, target):
     raw, probs = (torch.cat(parts).nan_to_num(nan=-1.0) for parts in zip(*blocks))
     i = labels.index(target)
