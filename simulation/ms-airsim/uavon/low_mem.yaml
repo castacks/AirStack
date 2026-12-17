@@ -13,4 +13,4 @@ mapping:
   ray_accum_phase: 0
   angle_bin_size: 15
   ray_erosion: 0
-  ray_tracing: false
+  ray_tracing: true
