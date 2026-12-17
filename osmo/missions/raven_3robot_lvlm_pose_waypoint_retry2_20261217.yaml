@@ -1,0 +1,181 @@
+command_route: robot
+env:
+  AUTOLAUNCH: 'true'
+  COMMS_RANGE_M: 5000
+  CONAVGPT_BASELINE: 'false'
+  FRONTIER_ONLY_BASELINE: 'false'
+  ISAAC_SIM_HEADLESS: 'true'
+  ISAAC_SIM_LIVESTREAM: 'false'
+  ISAAC_SIM_SCRIPT_NAME: example_multi_drone_scene_import.py
+  ISAAC_SIM_USE_STANDALONE: 'true'
+  LVLM_BASELINE: 'true'
+  NUM_ROBOTS: 3
+  PLAY_SIM_ON_START: 'true'
+  RAYFRONTS_COMPUTE_PROB: 'True'
+  VLFM_BASELINE: 'false'
+  GOSSIP_MEASURE_BYTES: 'true'
+  OSMO_CAPTURE_SIM_CONSOLE: 'true'
+  GOSSIP_STALL_DUMP_S: '30'
+  GOSSIP_BUILTIN_TRANSPORTS: LARGE_DATA?max_msg_size=65500&sockets_size=16MB&non_blocking=true&tcp_negotiation_timeout=50
+  STARTUP_DIAGNOSTICS: 'true'
+  OSMO_CAPTURE_STARTUP_STACKS: 'true'
+  ISAAC_FASTDDS_PROFILE: fastdds_nonblocking.xml
+  ROBOT_FASTDDS_PROFILE: fastdds_nonblocking.xml
+environment_order: grouped
+environments:
+- COMMS_RANGE_M: 5000
+  CONAVGPT_BASELINE: 'false'
+  ENV_URL: Library/Stages/Dmytro/edit_v1_shipyard.usd
+  FRONTIER_ONLY_BASELINE: 'false'
+  LVLM_BASELINE: 'true'
+  RESULTS_SCENE: Shipyard
+  SPAWN_CONFIGS: '[{"x_m": -66.066, "y_m": -11.867, "orient": [0.0, 0.0, -0.9089,
+    0.417]}, {"x_m": -68.796, "y_m": -14.581, "orient": [0.0, 0.0, -0.6509, 0.7591]},
+    {"x_m": -61.737, "y_m": -14.407, "orient": [0.0, 0.0, 0.2744, 0.9616]}]'
+  SPAWN_HEIGHT_M: '2.0'
+  STAGE_SCALE: '1.0'
+  VLFM_BASELINE: 'false'
+  background_queries: concrete, pavement, sidewalk, dirt, gravel, sand, soil, grass,
+    mountain, hill, water, pond, rubble, tree, shrub, hedge, forest, tree canopy,
+    building, building facade, wall, roof, window, door, warehouse, house, garage,
+    shed, hangar, fence, railing, stairs, parking lot, runway, utility pole, electrical
+    pole, power line, street lamp, street light, traffic signal, sign, mast, ground
+  method: lvlm
+  name: shipyard_s1
+  query: ship, crane
+  score_threshold: -1
+  search_area:
+    points:
+    - x: -250.0
+      y: 250.0
+      z: 0.0
+    - x: 250.0
+      y: 250.0
+      z: 0.0
+    - x: 250.0
+      y: -250.0
+      z: 0.0
+    - x: -250.0
+      y: -250.0
+      z: 0.0
+  voxel_min_cluster_size: 50
+  voxel_score_threshold: 0.5
+- COMMS_RANGE_M: 5000
+  CONAVGPT_BASELINE: 'false'
+  ENV_URL: Library/Stages/Dmytro/ModernCityDowntown.stage.usd
+  FRONTIER_ONLY_BASELINE: 'false'
+  LVLM_BASELINE: 'true'
+  RESULTS_SCENE: ModernCityDowntown
+  SPAWN_CONFIGS: '[{"x_m": -17.273, "y_m": -57.947, "orient": [0.0, 0.0, -0.9896,
+    0.1438]}, {"x_m": -13.396, "y_m": -53.247, "orient": [0.0, 0.0, 0.4571, 0.8894]},
+    {"x_m": -17.857, "y_m": -48.541, "orient": [0.0, 0.0, -0.632, 0.775]}]'
+  SPAWN_HEIGHT_M: '0.2'
+  STAGE_SCALE: '1.0'
+  VLFM_BASELINE: 'false'
+  background_queries: concrete, pavement, sidewalk, dirt, gravel, sand, soil, grass,
+    mountain, hill, water, pond, rubble, tree, shrub, hedge, forest, tree canopy,
+    building, building facade, wall, roof, window, door, warehouse, house, garage,
+    shed, hangar, fence, railing, stairs, parking lot, runway, utility pole, electrical
+    pole, power line, street lamp, street light, traffic signal, sign, mast, ground
+  method: lvlm
+  name: moderncitydowntown_s1
+  query: yellow truck, obelisk, bankomat, cafe table, car
+  score_threshold: -1
+  search_area:
+    points:
+    - x: -100.0
+      y: -110.0
+      z: 0.0
+    - x: -100.0
+      y: 100.0
+      z: 0.0
+    - x: 80.0
+      y: 100.0
+      z: 0.0
+    - x: 80.0
+      y: -110.0
+      z: 0.0
+  voxel_min_cluster_size: 30
+  voxel_score_threshold: 0.5
+iteration_attempts: 1
+iterations: 1
+name: raven_3robot_lvlm_pose_waypoint_retry2_20261217
+nas_dest: /volume4/dsta/raven-ablations/
+on_step_failure: abort_iteration
+ready:
+  timeout_s: 1200
+record:
+  enabled: true
+  required: true
+  robot_topics:
+  - /clock
+  - /robot_{n}/interface/mavros/local_position/odom
+  - /robot_{n}/global_plan
+  scope: both
+  topics:
+  - /tf
+  - /tf_static
+  - /{robot}/odometry_conversion/odometry
+  - /gcs/robot_markers
+  - /gcs/payload/{robot}/filtered_rays
+  - /gcs/payload/{robot}/filtered_frontiers
+  - /gcs/payload/{robot}/explored_area_coverage
+  - /gcs/payload/{robot}/confirmed_targets
+  - /gcs/payload/{robot}/auction_table
+  - /gcs/sim_ground
+  - /gcs/annotations/bboxes
+stack:
+  services:
+  - isaac-sim
+  - robot-desktop
+  - gcs
+  clean_build_packages:
+  - waypoint_interface
+  - semantic_search_task
+steps:
+- optional: true
+  run:
+    cmd: 'echo "[pod] shm: $(df -h /dev/shm | tail -1) segments=$(ls -1 /dev/shm 2>/dev/null
+      | wc -l)"; echo "[pod] disk: $(df -h / | tail -1)"'
+    container: pod
+    expect_success: false
+    timeout_s: 60
+- run:
+    attempts: 5
+    cmd: python3 -c "from huggingface_hub import snapshot_download; snapshot_download('OpenGVLab/InternVL3-2B')"
+    container: robot_1
+    retry_delay_s: 15
+    timeout_s: 900
+- action:
+    goal:
+      target_altitude_m: 12.0
+      velocity_m_s: 1.0
+    task: takeoff
+    timeout_s: 180
+    attempts: 1
+- wait: 5
+- action:
+    attempts: 1
+    cancel_on_timeout: false
+    goal:
+      background_queries: '{{env.background_queries}}'
+      bundle_len: 3
+      confidence_threshold: 0.95
+      max_altitude_agl: 20.0
+      max_flight_speed: 1.0
+      max_sim_seconds: 300
+      min_altitude_agl: 5.0
+      min_flight_speed: 0.5
+      query: '{{env.query}}'
+      score_threshold: '{{env.score_threshold}}'
+      search_area: '{{env.search_area}}'
+      voxel_min_cluster_size: '{{env.voxel_min_cluster_size}}'
+      voxel_score_threshold: '{{env.voxel_score_threshold}}'
+    pass_on_feedback: false
+    task: semantic_search
+    timeout_s: 2400
+    feedback_timeout_s: 60
+- run:
+    container: pod
+    cmd: python3 osmo/workspace/check_lvlm_traffic_fleet.py
+    timeout_s: 300
