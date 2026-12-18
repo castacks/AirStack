@@ -1,17 +1,25 @@
 """Connect raw RAVEN goals and MIGHTY trajectories to the camera-equipped Iris."""
 
 import math
+import time
 from pathlib import Path
 
+import numpy as np
 import rclpy
 import yaml
 from airstack_msgs.msg import Odometry as TrackingPoint
 from airstack_msgs.msg import TrajectoryXYZVYaw
+from geometry_msgs.msg import Vector3
 from nav_msgs.msg import Odometry
 from nav_msgs.msg import Path as Plan
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import PointCloud2
+from sensor_msgs_py.point_cloud2 import read_points_numpy
+from std_msgs.msg import Float64, String
+
+from clearance import limit_tracking, local_obstacles, near_returns
 from route import constrain, face_motion
-from std_msgs.msg import Float64
 
 
 class Adapter(Node):
@@ -22,6 +30,28 @@ class Adapter(Node):
         self.limits = cfg["z_min"], cfg["z_max"]
         self.rate = cfg["w_max"]
         self.heading = None
+        self.position = None
+        self.speed = cfg["v_max"]
+        self.search = False
+        self.staging = True
+        self.correction = None
+        self.create_subscription(Vector3, "/uavon/start_correction", self.correct, 1)
+        self.obstacles = np.empty((0, 3))
+        self.last_grid = self.last_depth = -math.inf
+        self.near = np.empty((0, 3))
+        self.create_subscription(
+            PointCloud2, "sensors/front_stereo/points", self.depth, 1
+        )
+        self.last_reason = None
+        self.create_subscription(
+            String,
+            "/uavon/phase",
+            self.phase,
+            5,
+        )
+        self.create_subscription(
+            PointCloud2, "mighty/occupancy_grid", self.grid, qos_profile_sensor_data
+        )
         self.look_at = None
         self.create_subscription(
             Float64, "/uavon/direct_yaw", lambda m: setattr(self, "look_at", m.data), 1
@@ -45,7 +75,41 @@ class Adapter(Node):
             TrajectoryXYZVYaw, "uavon/mighty_trajectory", self.forward, 1
         )
 
+    def phase(self, msg):
+        self.search = msg.data == "search"
+        self.staging = False
+        self.correction = None
+
+    def correct(self, msg):
+        if self.staging:
+            self.correction = np.array([msg.x, msg.y, msg.z]), time.monotonic()
+
+    def depth(self, msg):
+        if self.position is None:
+            return
+        if msg.width:
+            xyz = read_points_numpy(msg, field_names=["x", "y", "z"])
+            self.near = near_returns(xyz, self.position, self.orientation)
+        else:
+            self.near = np.empty((0, 3))
+        self.last_depth = time.monotonic()
+
+    def grid(self, msg):
+        if self.position is None or msg.header.frame_id.lstrip("/") != "map":
+            return
+        if msg.width:
+            points = read_points_numpy(msg, field_names=["x", "y", "z"])
+            self.obstacles = local_obstacles(points, self.position)
+        else:
+            self.obstacles = np.empty((0, 3))
+        self.last_grid = time.monotonic()
+
     def track(self, msg):
+        if self.correction is not None and self.position is not None:
+            delta, stamp = self.correction
+            if time.monotonic() - stamp < 0.35:
+                p = msg.pose.position
+                p.x, p.y, p.z = map(float, self.position + delta)
         # ROBOT_POSE tracks the latest pose. Freeze the original position
         # and heading throughout the scan to avoid positive yaw feedback.
         if self.offset and self.heading is not None:
@@ -58,6 +122,25 @@ class Adapter(Node):
             q.z, q.w = math.sin(half), math.cos(half)
         else:
             self.anchor = None
+        if self.search and self.position is not None and not self.offset:
+            p = msg.pose.position
+            xyz, yaw, reason = limit_tracking(
+                self.position,
+                np.array([p.x, p.y, p.z]),
+                self.heading,
+                np.concatenate((self.obstacles, self.near)),
+                time.monotonic() - min(self.last_grid, self.last_depth) < 0.8,
+                self.speed,
+            )
+            p.x, p.y, p.z = map(float, xyz)
+            q = msg.pose.orientation
+            q.x = q.y = 0.0
+            q.z, q.w = math.sin(yaw / 2), math.cos(yaw / 2)
+            if reason != self.last_reason:
+                self.get_logger().info(
+                    f"Tracking {reason} nearby={len(self.obstacles)}"
+                )
+                self.last_reason = reason
         if self.look_at is not None:
             q = msg.pose.orientation
             half = self.look_at / 2
@@ -66,7 +149,9 @@ class Adapter(Node):
         self.tracking.publish(msg)
 
     def odom(self, msg):
-        q = msg.pose.pose.orientation
+        p = msg.pose.pose.position
+        self.position = np.array([p.x, p.y, p.z])
+        self.orientation = q = msg.pose.pose.orientation
         self.heading = math.atan2(
             2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z)
         )

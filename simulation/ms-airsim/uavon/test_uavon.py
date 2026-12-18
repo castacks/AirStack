@@ -24,6 +24,14 @@ class TrialTests(unittest.TestCase):
                 self.assertIn(
                     f"z_max: {ceiling}.0", Path(tmp, "mighty.yaml").read_text()
                 )
+                planner = Path(tmp, "mighty.yaml").read_text()
+                for setting in (
+                    "v_max: 1.0",
+                    "inflation_hgp: 1.2",
+                    "w_unknown: 2.0",
+                    "goal_seen_radius: 1.5",
+                ):
+                    self.assertIn(" " + setting + " ", planner)
                 self.assertIn(
                     f"z_max_unknown: {ceiling + 2}.0",
                     Path(tmp, "global_mapper.yaml").read_text(),

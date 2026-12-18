@@ -58,7 +58,8 @@ cleanup() {
 trap cleanup EXIT
 final_collisions=()
 completed=0
-broken=0
+declare -A incomplete=()
+failed=()
 for ((pass=1; ${#pending[@]}; pass++)); do
     retry=()
     for id in "${pending[@]}"; do
@@ -84,7 +85,6 @@ for ((pass=1; ${#pending[@]}; pass++)); do
         if grep -qs '^RESULT .*"collision": true' "$result"; then
             rm -rf -- "$OUT/bag"
             echo "COLLISION $id removed recording"
-            broken=0
             collisions=$((collisions+1))
             if [[ ${hit[$id]:-0} == 1 ]]; then
                 final_collisions+=("$id")
@@ -99,20 +99,25 @@ for ((pass=1; ${#pending[@]}; pass++)); do
             for log in launch ue px4 bag takeoff diagnostics policy/raven policy/lvlm eval; do
                 tail -5 "$OUT/$log.log" 2>/dev/null | cut -c1-240 || true
             done
-            retry+=("$id")
-            broken=$((broken+1))
+            # Terrain, spawn or controller failure belongs to this episode.
+            # Retry separately from the collision budget, never loop forever.
+            if [[ ${incomplete[$id]:-0} == 1 ]]; then
+                failed+=("$id")
+                echo "FINAL INCOMPLETE $SCENE $id after retry" | tee "$OUT/final-incomplete.txt"
+            else
+                incomplete[$id]=1
+                retry+=("$id")
+            fi
         else
             echo "BAG OK $id $(du -sh "$OUT/bag" |cut -f1)"
             cat "$OUT/bag-check.json"
             completed=$((completed+1))
-            broken=0
         fi
         transfer "$OUT"
         rm -rf -- "$OUT/bag"
         echo "PROGRESS $SCENE $completed complete $collisions collisions"
-        if (( broken>=3 )); then echo "Repeated setup failure. Stopping."; exit 1; fi
     done
     pending=("${retry[@]}")
     echo "Pending ${pending[*]}"
 done
-echo "FINISHED $SCENE $completed complete $collisions collisions. Collided twice [${final_collisions[*]}]"
+echo "FINISHED $SCENE $completed complete $collisions collisions. Collided twice [${final_collisions[*]}]. Incomplete [${failed[*]}]"

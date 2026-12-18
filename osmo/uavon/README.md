@@ -16,7 +16,15 @@ the ROS packages and RayFronts extension once. The two GPUs share a workspace
 with 16 CPUs and 96 GiB RAM. AirSim and InternVL run on the first GPU and
 RayFronts on the second. The batch uses 0.5 m voxels and 20 m depth.
 
-The evaluator waits for a stable hover at the annotated pose. The 30 s scan
+The UAV-ON build applies `mighty-tracking.patch` to a temporary copy of the
+pinned MIGHTY source. This keeps the start of replanned trajectories close
+to measured odometry during turns and braking. The search uses a 1 m/s
+planner speed, 1.2 m obstacle inflation and a 1.5 m static clearance setting.
+The tracking adapter faces the requested travel direction and limits PID
+setpoints against the local occupied grid and recent front depth returns.
+The controls use the same forward sensor as RAVEN.
+
+The evaluator corrects takeoff drift before scoring. It waits for a stable hover at the annotated pose. The 30 s scan
 counts toward travel. The search ends on RAVEN's visit signal or when both
 900 m of travel and 300 nonempty global plan publications have been measured.
 The result distinguishes a stop within 20 m from a false positive and records
@@ -26,8 +34,9 @@ Each pass defers collisions and incomplete attempts to the next pass with
 a new seed. A second collision ends that episode. The workflow logs the ID
 and uploads `final-collision.txt` with diagnostics only. When replacing a
 worker before any valid bags are saved, pass `--prior-collisions` followed
-by episode IDs that have already collided once. Three consecutive setup or recording failures stop the workflow
-for inspection. The cluster time limit applies to the whole environment.
+by episode IDs that have already collided once. A second incomplete attempt leaves a
+`final-incomplete.txt` report and lets the other episodes run. This applies to
+setup, stall and recording failures independently of the collision counter. The cluster time limit applies to the whole environment.
 Review the incomplete attempts and collision counts alongside the results
 to avoid counting retries as independent episodes.
 

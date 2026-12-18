@@ -1,0 +1,40 @@
+--- a/mighty/src/mighty/mighty.cpp
++++ b/mighty/src/mighty/mighty.cpp
+@@ -460,11 +460,21 @@
+           nearest = i;
+         }
+       }
+-      const int lead_steps = std::max(30, (int)(est_comp_time_ / par_.dc));  // >= 0.3 s
+-      const int idx = std::min(nearest + lead_steps, plan_size - 1);
+-      k_value_ = plan_size - 1 - idx;
+-      A = plan_[idx];
+-      A_time = current_time + (idx - nearest) * par_.dc;
++      // A blocked or lagging vehicle must be able to replan from its
++      // measured position, even if the committed prefix entered a wall.
++      if (best > 0.75) {
++        plan_.assign(1, cur);
++        k_value_ = 0;
++        A = cur;
++        A_time = current_time;
++      } else {
++        const int lead_steps = std::max(1, (int)(0.15 / par_.dc));
++        int idx = std::min(nearest + lead_steps, plan_size - 1);
++        while (idx > nearest && (plan_[idx].pos - cur.pos).norm() > 0.55) --idx;
++        k_value_ = plan_size - 1 - idx;
++        A = plan_[idx];
++        A_time = current_time + (idx - nearest) * par_.dc;
++      }
+     }
+   } else  // If we don't update state - this is for global planner benchmarking purposes
+   {
+@@ -1718,7 +1728,9 @@
+     if (may_pop) {
+       state cur;
+       getState(cur);
+-      if ((plan_.front().pos - cur.pos).norm() > 3.0) may_pop = false;
++      // The front camera may be turning in place. Consume only the
++      // prefix the aircraft has actually reached, even on a long turn.
++      if ((plan_.front().pos - cur.pos).norm() > 0.40) may_pop = false;
+     }
+     if (may_pop) {
+       plan_.pop_front();

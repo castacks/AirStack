@@ -49,3 +49,10 @@ def scan_reference(seconds, turn):
 
 def scan_complete(seconds, turn):
     return seconds >= SCAN_SECONDS and turn >= math.tau
+
+
+def start_correction(actual, start):
+    """Correct takeoff drift via AirStack before scoring. NED error to ENU metres."""
+    north, east, down = (goal - pos for goal, pos in zip(start, actual))
+    gain = min(1.0, 0.65 / max(1.0e-6, math.hypot(north, east, down)))
+    return gain * east, gain * north, -gain * down

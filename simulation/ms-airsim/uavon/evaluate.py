@@ -7,11 +7,13 @@ from pathlib import Path
 
 import airsim
 import rclpy
+from geometry_msgs.msg import Vector3
 from nav_msgs.msg import Path as Plan
 from rclpy.node import Node
-from route import scan_complete, scan_reference, yaw_change
-from score import budget_reached, distance, save
 from std_msgs.msg import Float64, Int64, String
+
+from route import scan_complete, scan_reference, start_correction, yaw_change
+from score import budget_reached, distance, save
 
 root = Path("/out")
 task = json.loads((root / "episode.json").read_text())
@@ -25,11 +27,14 @@ def state():
     return [p.x_val, p.y_val, p.z_val], airsim.to_eularian_angles(pose.orientation)[2]
 
 
-def wait_hover():
+def wait_hover(correction=None):
     count = 0
-    deadline = time.monotonic() + 15
+    deadline = time.monotonic() + 35
     while time.monotonic() < deadline:
         pos, yaw = state()
+        if correction is not None:
+            dx, dy, dz = start_correction(pos, start)
+            correction.publish(Vector3(x=dx, y=dy, z=dz))
         velocity = client.simGetGroundTruthKinematics("robot_1").linear_velocity
         speed = math.hypot(velocity.x_val, velocity.y_val, velocity.z_val)
         count = count + 1 if math.dist(pos, start) < 0.75 and speed < 0.35 else 0
@@ -43,6 +48,7 @@ def wait_hover():
 class Evaluator(Node):
     def __init__(self):
         super().__init__("uavon_evaluator")
+        self.correction = self.create_publisher(Vector3, "/uavon/start_correction", 1)
         self.prompt = self.create_publisher(String, "/input_prompt", 5)
         self.phase = self.create_publisher(String, "/uavon/phase", 5)
         self.offset = self.create_publisher(Float64, "/uavon/scan_offset", 1)
@@ -73,6 +79,7 @@ class Evaluator(Node):
             "lvlm_node" in nodes
             and {"mapping_server", "uavon_monitor"}.issubset(nodes)
             and (not (root / "bag.pid").exists() or "uavon_recorder" in nodes)
+            and self.correction.get_subscription_count()
             and self.offset.get_subscription_count()
             and self.phase.get_subscription_count() >= 2
             and self.count_publishers("/uavon/scores")
@@ -84,7 +91,7 @@ class Evaluator(Node):
             if time.monotonic() > deadline:
                 raise RuntimeError("Missing planner, monitor, policy or LVLM")
             rclpy.spin_once(self, timeout_sec=0.1)
-        pos, yaw = wait_hover()
+        pos, yaw = wait_hover(self.correction)
         baseline = client.simGetCollisionInfo("robot_1").time_stamp
         length = turn = 0.0
         collision = False
@@ -93,6 +100,7 @@ class Evaluator(Node):
         scan_start = None
         scanning = True
         motion_start = None
+        anchor = pos
 
         def entry():
             return {
@@ -122,6 +130,8 @@ class Evaluator(Node):
                 nearest = min(nearest, distance(pos, task["pose"]))
                 hit = client.simGetCollisionInfo("robot_1")
                 collision = hit.has_collided and hit.time_stamp > baseline
+                if collision:
+                    print("CONTACT", hit.object_name, hit.impact_point, hit.normal)
                 samples.write(json.dumps([now - started, *pos, heading]) + "\n")
                 if scanning and self.cells:
                     if scan_start is None:
@@ -149,7 +159,9 @@ class Evaluator(Node):
                     if motion_start is None or math.dist(anchor, pos) > 1.0:
                         motion_start, anchor = now, pos
                     elif now - motion_start > 120:
-                        raise RuntimeError("No flight progress for 120 s. Requeue trial")
+                        raise RuntimeError(
+                            "No flight progress for 120 s. Requeue trial"
+                        )
                 exhausted = budget_reached(length, self.plans)
                 if (
                     self.steps > trace[-1]["frame"]

@@ -103,6 +103,15 @@ def main():
                     log_voxels(xyz, scores, labels)
 
                 self.vis.log_voxel_similarity = log_combined
+                # All pixels can be outside the depth limit (e.g. sky).
+                # Skip only the preview's empty min/max reduction.
+                log_depth = self.vis.log_depth_img
+
+                def preview(depth, *args, **kwargs):
+                    if depth.isfinite().any():
+                        log_depth(depth, *args, **kwargs)
+
+                self.vis.log_depth_img = preview
                 # OSMO records one numeric cloud. Skip the per-label colour views.
                 if os.getenv("UAVON_BATCH") == "1":
                     self.mapper.vis_query_result = lambda *args, **kwargs: None
