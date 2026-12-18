@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from clearance import limit_tracking, local_obstacles, near_returns
+from clearance import damp_approach, limit_tracking, local_obstacles, near_returns
 from route import start_correction
 
 
@@ -58,6 +58,33 @@ class TrackingTests(unittest.TestCase):
         target, _, mode = self.follow([1, 0, 0], fresh=False)
         np.testing.assert_allclose(target, self.origin)
         self.assertEqual(mode, "stale")
+
+    def test_brake_during_turn(self):
+        near = self.origin + np.array([[1.5, 0, 0]])
+        target, braking = damp_approach(
+            self.origin, self.origin, np.array([1.0, 0.0, 0.0]), near
+        )
+        self.assertTrue(braking)
+        self.assertLess(target[0], self.origin[0])
+        retreat = self.origin + [-0.4, 0, 0]
+        target, braking = damp_approach(
+            self.origin, retreat, np.array([1.0, 0.0, 0.0]), near
+        )
+        np.testing.assert_allclose(target, retreat)
+
+    def test_descent_and_surface(self):
+        command = self.origin + [0.0, 0.0, -1.0]
+        target, braking = damp_approach(self.origin, command, np.zeros(3), [])
+        self.assertFalse(braking)
+        self.assertAlmostEqual(target[2], self.origin[2] - 0.45)
+        target, braking = damp_approach(
+            self.origin,
+            command,
+            np.array([0.0, 0.0, -0.55]),
+            self.origin + np.array([[0.1, 0.1, -1.22]]),
+        )
+        self.assertTrue(braking)
+        self.assertGreater(target[2], self.origin[2])
 
     def test_hover(self):
         start = [-2.0, 7.0, -10.0]

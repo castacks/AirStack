@@ -18,7 +18,13 @@ from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py.point_cloud2 import read_points_numpy
 from std_msgs.msg import Float64, String
 
-from clearance import limit_tracking, local_obstacles, near_returns
+from clearance import (
+    damp_approach,
+    limit_tracking,
+    local_obstacles,
+    near_returns,
+    rotate_to_map,
+)
 from route import constrain, face_motion
 
 
@@ -124,14 +130,21 @@ class Adapter(Node):
             self.anchor = None
         if self.search and self.position is not None and not self.offset:
             p = msg.pose.position
+            obstacles = np.concatenate((self.obstacles, self.near))
             xyz, yaw, reason = limit_tracking(
                 self.position,
                 np.array([p.x, p.y, p.z]),
                 self.heading,
-                np.concatenate((self.obstacles, self.near)),
+                obstacles,
                 time.monotonic() - min(self.last_grid, self.last_depth) < 0.8,
                 self.speed,
             )
+            if reason != "stale":
+                xyz, braking = damp_approach(
+                    self.position, xyz, self.velocity, obstacles
+                )
+                if braking:
+                    reason = "decelerate"
             p.x, p.y, p.z = map(float, xyz)
             q = msg.pose.orientation
             q.x = q.y = 0.0
@@ -152,6 +165,8 @@ class Adapter(Node):
         p = msg.pose.pose.position
         self.position = np.array([p.x, p.y, p.z])
         self.orientation = q = msg.pose.pose.orientation
+        vel = msg.twist.twist.linear
+        self.velocity = rotate_to_map(np.array([vel.x, vel.y, vel.z]), q)
         self.heading = math.atan2(
             2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z)
         )
