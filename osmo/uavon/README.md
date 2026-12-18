@@ -18,7 +18,9 @@ RayFronts on the second. The batch uses 0.5 m voxels and 20 m depth.
 
 The UAV-ON build applies `mighty-tracking.patch` to a temporary copy of the
 pinned MIGHTY source. This keeps the start of replanned trajectories close
-to measured odometry during turns and braking. The search uses a 1 m/s
+to measured odometry during turns and braking. It also allows a valid
+empty occupancy grid at startup in open terrain and clears stale obstacle
+points when the sliding window empties. The search uses a 1 m/s
 planner speed, 1.2 m obstacle inflation and a 1.5 m static clearance setting.
 The tracking adapter faces the requested travel direction and limits PID
 setpoints against the local occupied grid and recent front depth returns.

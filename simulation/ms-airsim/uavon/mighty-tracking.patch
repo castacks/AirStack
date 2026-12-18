@@ -38,3 +38,42 @@
      }
      if (may_pop) {
        plan_.pop_front();
+@@ -1999,13 +2011,11 @@
+  * @return bool
+  */
+ bool MIGHTY::checkReadyToReplan() {
+-  bool is_ready = state_initialized_ && terminal_goal_initialized_ &&
+-                  hgp_manager_.isMapInitialized() &&
+-                  (!par_.use_hardware || (kdtree_map_initialized_
+-                                          // && kdtree_unk_initialized_
+-                                          ));
+-
+-  return is_ready;
++  // An open field can give valid maps with no occupied cells at all.
++  // HGP is initialized only by a map callback. The obstacle KD-tree
++  // requires a point and is not queried by this planner.
++  return state_initialized_ && terminal_goal_initialized_ &&
++         hgp_manager_.isMapInitialized();
+ }
+
+ // ----------------------------------------------------------------------------
+@@ -2108,6 +2118,9 @@
+     kdtree_map_.setInputCloud(pclptr_map_);
+     kdtree_map_initialized_ = true;
+     hgp_manager_.updateVecOccupied(pclptr_to_vec(pclptr_map_));
++  } else if (pclptr_map_) {
++    // A valid empty update also clears obstacles from the previous window.
++    hgp_manager_.updateVecOccupied({});
+   } else {
+     RCLCPP_WARN(rclcpp::get_logger("mighty"),
+                 "updateMap: member pclptr_map_ was null or empty; skipping KD-tree update");
+@@ -2161,6 +2174,9 @@
+     kdtree_map_.setInputCloud(pclptr_map_);
+     kdtree_map_initialized_ = true;
+     hgp_manager_.updateVecOccupied(pclptr_to_vec(pclptr_map_));
++  } else if (pclptr_map_) {
++    // A valid empty update also clears obstacles from the previous window.
++    hgp_manager_.updateVecOccupied({});
+   } else {
+     RCLCPP_WARN(rclcpp::get_logger("mighty"),
+                 "updateMap: member pclptr_map_ was null or empty; skipping KD-tree update");
