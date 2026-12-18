@@ -249,6 +249,16 @@ separately, with fewer LWIR pose returns under upper severity.
 The existing timing gate withheld a multispectral decision comparison.
 [T100 evidence](physics-sil/tide-t100/README.md)
 
+## T101 measurement-conditioned image information
+
+**Disposition B.** The simulated T90 issue measurement supported
+material RGB gradient-energy CRPS gains at short and intermediate
+horizons for both encoding and noise assumptions. Long-horizon
+materiality remained unresolved. Both noise arms completed all issue
+posteriors without fallback. The higher-noise arm increased ESS
+and widened burden uncertainty. This is conditional simulated
+sensing evidence. [T101 evaluation](physics-sil/tide-t101/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

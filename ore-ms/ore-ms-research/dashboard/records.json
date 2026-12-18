@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T100",
+  "through": "T101",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "19b1f4ec6c85a8a9046a229e1298a1d82fc9db81",
+  "source_revision": "7e9756c0e95d562dd768467b0beec0cf885dd7fb",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -520,8 +520,17 @@
       "DEVELOPMENT ONLY",
       "M08 improved RGB image-information forecasts in the upper optical scenario",
       "Disposition A at L1 image-domain scope. Both RGB encodings cleared the short and long gradient-energy CRPS criteria versus both controls. Pose-estimation performance and physical calibration remain separate.",
-      null,
+      "7e9756c0e",
       "physics-sil/tide-t100/README.md"
+    ],
+    [
+      "T101",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Measurement-conditioned RGB forecast gains held at short and intermediate horizons",
+      "Disposition B. T90-conditioned RGB gradient CRPS cleared both controls at short and intermediate horizons under both encodings and noise arms. Long-horizon materiality remained unresolved.",
+      null,
+      "physics-sil/tide-t101/README.md"
     ]
   ],
   "findings": [
@@ -1117,6 +1126,21 @@
         "physics-sil/tide-t100/IMAGE_DOMAIN_OBSERVATION_MODEL.md",
         "physics-sil/tide-t100/PREDICTIVE_GEOMETRIC_EVALUATION.md",
         "physics-sil/tide-t100/results.json"
+      ]
+    },
+    {
+      "id": "T101-measurement-conditioned",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Measurement-conditioned RGB forecast gains held at short and intermediate horizons",
+      "detail": "Disposition B. T90-conditioned RGB gradient CRPS cleared both controls at short and intermediate horizons under both encodings and noise arms. Long-horizon materiality remained unresolved.",
+      "sources": [
+        "physics-sil/tide-t101/README.md",
+        "physics-sil/tide-t101/ATMOSPHERIC_MEASUREMENT_MODEL.md",
+        "physics-sil/tide-t101/MEASUREMENT_CONDITIONED_EVALUATION.md",
+        "physics-sil/tide-t101/results.json"
       ]
     }
   ],
@@ -2007,14 +2031,32 @@
         "Paired multispectral decision evaluation",
         "BLOCKED"
       ]
+    ],
+    "T101": [
+      [
+        "Frozen T90 simulated observation and posterior admission",
+        "PASS"
+      ],
+      [
+        "RGB short and intermediate gradient-energy forecast increment",
+        "PASS"
+      ],
+      [
+        "RGB long horizon materiality",
+        "INCONCLUSIVE"
+      ],
+      [
+        "Paired multispectral decision evaluation",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-18",
-  "latest_result_label": "M08 improved RGB image-information forecasts in the upper optical scenario",
-  "next_decision_label": "Director review of causal measurement-backed replication",
-  "next_decision_detail": "Consider one prospective comparison with independent issue-time atmospheric measurements.",
+  "latest_result_label": "Measurement-conditioned RGB forecast gains held at short and intermediate horizons",
+  "next_decision_label": "Director review of a timed M12 HIL measurement comparison",
+  "next_decision_detail": "Review a physical issue-time comparison with independently measured atmosphere and sensor response.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T100",
+  "latest_scientific_result": "T101",
   "runtime_name": "airstack-dev-372"
 }
