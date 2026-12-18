@@ -146,7 +146,7 @@ notebook/001-add-new-planner/
 
 ### Research strategy layer (`notebook/strategy.md`)
 
-[`notebook/strategy.md`](notebook/strategy.md) (tracked on the `airstack-paper` branch) is the layer between single-topic notebook entries and `ICRA_2027_AirStack_Paper/paper_positioning.md`: it charts the current strategic direction, groups every notebook entry into a campaign, and keeps an append-only log of direction changes. **Read its §Current direction and §Campaigns at the start of any session that creates or advances a notebook entry**, and keep it current per its header rules (top sections edited in place, §Direction log append-only). positioning.md remains the framing-detail reference.
+[`notebook/strategy.md`](notebook/strategy.md) (tracked on the `airstack-paper` branch) is the layer between single-topic notebook entries and the paper's `paper_positioning.md` (in Overleaf): it charts the current strategic direction, groups every notebook entry into a campaign, and keeps an append-only log of direction changes. **Read its §Current direction and §Campaigns at the start of any session that creates or advances a notebook entry**, and keep it current per its header rules (top sections edited in place, §Direction log append-only). positioning.md remains the framing-detail reference.
 
 ## Reference Implementations
 
@@ -473,25 +473,24 @@ Common mistakes when adding modules:
 
 ## ICRA 2027 Paper (active project)
 
-The `ICRA_2027_AirStack_Paper/` submodule contains the in-progress ICRA
-2027 systems paper about AirStack (deadline: 15 September 2026).
+The in-progress ICRA 2027 systems paper about AirStack lives only in the
+Overleaf project "2027 AirStack Paper" (deadline: 15 September 2026).
+There is no paper submodule any more: edit the paper in Overleaf (agents:
+through the Overleaf MCP), not in this repository.
 **Before doing any work related to the paper — positioning, case
 studies, evaluation, release gate, or the paper's LaTeX — read
-[`ICRA_2027_AirStack_Paper/paper_positioning.md`](ICRA_2027_AirStack_Paper/paper_positioning.md).**
+`paper_positioning.md` in the Overleaf project.**
 It records the settled positioning decisions (claims, evidence
-hierarchy, case-study facts and corrections, simulator framing), the
-git/Overleaf workflow for the submodule, and the release-gate items that
-block submission. Task ownership lives in
-`ICRA_2027_AirStack_Paper/release_gate_and_tasks.tex`. Paper commits go
-to the submodule's `main`; the parent repo tracks the pointer on the
-`airstack-paper` branch (not `main`).
+hierarchy, case-study facts and corrections, simulator framing) and the
+release-gate items that block submission. Task ownership lives in
+`release_gate_and_tasks.tex` in the same Overleaf project.
 
 ### Agent study (Sec. VI-C) — continuation pointers
 
 The exploratory agent study is implemented and in progress. It lives in
 the PRIVATE submodule [`agent_study/`](agent_study/)
-(andrewjong/airstack-agent-study) on this branch; the paper submodule
-holds Overleaf content only. To continue the study (any machine, any
+(andrewjong/airstack-agent-study) on this branch; the paper itself
+lives in Overleaf. To continue the study (any machine, any
 session), `git submodule update --init agent_study` and read in order:
 
 1. [`agent_study/HANDOFF.md`](agent_study/HANDOFF.md)
