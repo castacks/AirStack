@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T98-R",
+  "through": "T99",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "34db2043a11ab732e15e53d39ff96eeb0aff4e87",
+  "source_revision": "0764ac489704b3b71ef9f7fb067a31e04befbdf7",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -502,8 +502,17 @@
       "DEVELOPMENT ONLY",
       "EXP-048 recovered for limited empirical geometry",
       "Outcome B. The 20-frame pilot yielded 19 RGB and six LWIR adjacent metric pose estimates with nominal supplied-reference discrepancies. Trajectory-level evaluation remains unsupported.",
-      null,
+      "0764ac489",
       "physics-sil/tide-t98/TARGETED_RECOVERY.md"
+    ],
+    [
+      "T99",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "MS² path feasibility verified with recorded-image operators gated",
+      "Disposition B. The short T98-R baseline is retained. No longer segment was recovered. Pilot slant paths and controlled T87 transport qualified numerically; neither recorded modality supplied a documented transfer for augmentation.",
+      null,
+      "physics-sil/tide-t99/README.md"
     ]
   ],
   "findings": [
@@ -1069,6 +1078,21 @@
         "physics-sil/tide-t98/TARGETED_RECOVERY.md",
         "physics-sil/tide-t98/recovery-receipt.json",
         "physics-sil/tide-t98/EMPIRICAL_VO_BASELINE.md"
+      ]
+    },
+    {
+      "id": "T99-observation-feasibility",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "MS² path feasibility verified with recorded-image operators gated",
+      "detail": "Disposition B. The short T98-R baseline is retained. No longer segment was recovered. Pilot slant paths and controlled T87 transport qualified numerically; neither recorded modality supplied a documented transfer for augmentation.",
+      "sources": [
+        "physics-sil/tide-t99/README.md",
+        "physics-sil/tide-t99/SEMI_SYNTHETIC_FEASIBILITY.md",
+        "physics-sil/tide-t99/acquisition.json",
+        "physics-sil/tide-t99/results.json"
       ]
     }
   ],
@@ -1931,14 +1955,28 @@
         "Empirical RGB/LWIR geometric evaluation",
         "NOT EVALUATED"
       ]
+    ],
+    "T99": [
+      [
+        "Extended MS² empirical baseline",
+        "BLOCKED"
+      ],
+      [
+        "Depth paths and controlled T87 numerical feasibility",
+        "PASS"
+      ],
+      [
+        "Recorded RGB and LWIR image-domain operators",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-18",
-  "latest_result_label": "EXP-048 recovered for limited empirical geometry",
-  "next_decision_label": "Director review of longer MS² segment staging",
-  "next_decision_detail": "Make a contiguous 100–300-frame segment available with independently bound timing and metric pose references.",
+  "latest_result_label": "MS² path feasibility verified with recorded-image operators gated",
+  "next_decision_label": "Director review of MS² camera transfer metadata",
+  "next_decision_detail": "Obtain source encoding and exposure/gain metadata for the pilot, including the LWIR code-to-signal transfer.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T98-R",
+  "latest_scientific_result": "T99",
   "runtime_name": "airstack-dev-372"
 }

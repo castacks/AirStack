@@ -230,6 +230,14 @@ two-view estimates. Pose discrepancies use the nominal supplied
 reference. Trajectory evaluation remains unsupported.
 [Pilot results](physics-sil/tide-t98/EMPIRICAL_VO_BASELINE.md)
 
+## T99 MS² observation feasibility
+
+**Disposition B.** The accepted short T98-R empirical baseline stands.
+A longer segment remained unavailable. Three pilot stems supported
+metric slant-path construction and bounded T87 transport controls.
+Missing RGB transfer and LWIR code-to-radiance information kept both
+recorded-image operators gated. [T99 evidence](physics-sil/tide-t99/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

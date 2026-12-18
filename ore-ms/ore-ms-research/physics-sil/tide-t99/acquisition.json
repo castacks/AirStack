@@ -1,0 +1,16 @@
+{
+  "baseline": "0764ac489704b3b71ef9f7fb067a31e04befbdf7",
+  "sequence": "_2021-08-06-11-23-45",
+  "budget_bytes": 268435456,
+  "budget_seconds": 120,
+  "exp048_folder_id": "430950285110",
+  "exp048_live_metadata_http_status": 401,
+  "previous_verified_inventory_images_per_stream": 20,
+  "original_source_bytes": {"sync_data": 14795109417, "proj_depth": 10110234716},
+  "original_source_access": "Survey-gated publisher links. No staged full day archives or usable paired day block map and source object.",
+  "source_payload_bytes_retrieved": 0,
+  "selected_longer_segment": null,
+  "extended_baseline": "unavailable",
+  "pilot_baseline": "T98-R outcome B retained without re-estimation",
+  "disposition": "B"
+}

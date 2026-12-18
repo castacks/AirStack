@@ -659,6 +659,20 @@ def verify_science(records):
                 and "Outcome B." in findings["T98-R-targeted-recovery"]["detail"],
                 "T98-R dashboard claims differ from the recovered pilot receipt")
 
+    if "T99" in statuses:
+        base = "physics-sil/tide-t99/"
+        geometry = json.loads(local_path(base+"results.json").read_text())
+        acquisition = json.loads(local_path(base+"acquisition.json").read_text())
+        require((records["through"] != "T99" or records["latest_scientific_result"] == "T99")
+                and statuses["T99"] == "DEVELOPMENT ONLY"
+                and acquisition["disposition"] == "B"
+                and acquisition["selected_longer_segment"] is None
+                and geometry["protocol_sha256"] == sha256(local_path(base+"PROTOCOL.md").read_bytes()).hexdigest()
+                and geometry["tau_upper_bound"] <= .30 and len(geometry["subset"]) == 3
+                and all(value.startswith("withheld_") for value in geometry["recorded_operators"].values())
+                and "Disposition B." in findings["T99-observation-feasibility"]["detail"],
+                "T99 dashboard claims differ from the path and acquisition receipts")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]
