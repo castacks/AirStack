@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T99",
+  "through": "T100",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "0764ac489704b3b71ef9f7fb067a31e04befbdf7",
+  "source_revision": "19b1f4ec6c85a8a9046a229e1298a1d82fc9db81",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -511,8 +511,17 @@
       "DEVELOPMENT ONLY",
       "MS² path feasibility verified with recorded-image operators gated",
       "Disposition B. The short T98-R baseline is retained. No longer segment was recovered. Pilot slant paths and controlled T87 transport qualified numerically; neither recorded modality supplied a documented transfer for augmentation.",
-      null,
+      "19b1f4ec6",
       "physics-sil/tide-t99/README.md"
+    ],
+    [
+      "T100",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "M08 improved RGB image-information forecasts in the upper optical scenario",
+      "Disposition A at L1 image-domain scope. Both RGB encodings cleared the short and long gradient-energy CRPS criteria versus both controls. Pose-estimation performance and physical calibration remain separate.",
+      null,
+      "physics-sil/tide-t100/README.md"
     ]
   ],
   "findings": [
@@ -1093,6 +1102,21 @@
         "physics-sil/tide-t99/SEMI_SYNTHETIC_FEASIBILITY.md",
         "physics-sil/tide-t99/acquisition.json",
         "physics-sil/tide-t99/results.json"
+      ]
+    },
+    {
+      "id": "T100-pilot-predictive-geometry",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "M08 improved RGB image-information forecasts in the upper optical scenario",
+      "detail": "Disposition A at L1 image-domain scope. Both RGB encodings cleared the short and long gradient-energy CRPS criteria versus both controls. Pose-estimation performance and physical calibration remain separate.",
+      "sources": [
+        "physics-sil/tide-t100/README.md",
+        "physics-sil/tide-t100/IMAGE_DOMAIN_OBSERVATION_MODEL.md",
+        "physics-sil/tide-t100/PREDICTIVE_GEOMETRIC_EVALUATION.md",
+        "physics-sil/tide-t100/results.json"
       ]
     }
   ],
@@ -1969,14 +1993,28 @@
         "Recorded RGB and LWIR image-domain operators",
         "BLOCKED"
       ]
+    ],
+    "T100": [
+      [
+        "Numerical image-domain, timing and optical admission",
+        "PASS"
+      ],
+      [
+        "Upper RGB geometric image-information forecast increment",
+        "PASS"
+      ],
+      [
+        "Paired multispectral decision evaluation",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-18",
-  "latest_result_label": "MS² path feasibility verified with recorded-image operators gated",
-  "next_decision_label": "Director review of MS² camera transfer metadata",
-  "next_decision_detail": "Obtain source encoding and exposure/gain metadata for the pilot, including the LWIR code-to-signal transfer.",
+  "latest_result_label": "M08 improved RGB image-information forecasts in the upper optical scenario",
+  "next_decision_label": "Director review of causal measurement-backed replication",
+  "next_decision_detail": "Consider one prospective comparison with independent issue-time atmospheric measurements.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T99",
+  "latest_scientific_result": "T100",
   "runtime_name": "airstack-dev-372"
 }

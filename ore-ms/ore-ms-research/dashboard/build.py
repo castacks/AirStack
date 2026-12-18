@@ -673,6 +673,22 @@ def verify_science(records):
                 and "Disposition B." in findings["T99-observation-feasibility"]["detail"],
                 "T99 dashboard claims differ from the path and acquisition receipts")
 
+    if "T100" in statuses:
+        base = "physics-sil/tide-t100/"
+        report = json.loads(local_path(base+"results.json").read_text())
+        require((records["through"] != "T100" or records["latest_scientific_result"] == "T100")
+                and statuses["T100"] == "DEVELOPMENT ONLY"
+                and report["disposition"] == "A"
+                and report["protocol_sha256"] == sha256(local_path(base+"PROTOCOL.md").read_bytes()).hexdigest()
+                and all(row["accepted"] == (row["max_spectral_tau"] <= .30) for row in report["domain"])
+                and all(comparison["interval"][1] <= -.05
+                        for mode in ("RGB-E0","RGB-E1") for horizon in ("short","long")
+                        for comparison in report["forecast"]["upper"][mode][horizon]
+                        ["gradient_energy"]["p2_relative_to_p0_p1"])
+                and not report["decision_run"] and report["joint_recorded_stems"] == 3
+                and "Disposition A" in findings["T100-pilot-predictive-geometry"]["detail"],
+                "T100 dashboard claims differ from the predictive evaluation receipt")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]
