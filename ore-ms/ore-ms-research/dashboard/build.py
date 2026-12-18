@@ -643,6 +643,18 @@ def verify_science(records):
                 and "Disposition D." in findings["T98-ms2-availability"]["detail"],
                 "T98 dashboard claims differ from the data availability receipt")
 
+    if "T98-R" in statuses:
+        report = json.loads(local_path("physics-sil/tide-t98/recovery-receipt.json").read_text())
+        require((records["through"] != "T98-R" or records["latest_scientific_result"] == "T98-R")
+                and statuses["T98-R"] == "BLOCKED"
+                and report["outcome"] == "D"
+                and report["historical_inventory"]["images_per_stream"] == 20
+                and not report["current_access"]["member_inventory_verified"]
+                and report["execution"]["downloaded_bytes"] == report["execution"]["staged_images"]
+                == report["execution"]["rgb_pairs"] == report["execution"]["lwir_pairs"] == 0
+                and "Outcome D." in findings["T98-R-targeted-recovery"]["detail"],
+                "T98-R dashboard claims differ from the targeted recovery receipt")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

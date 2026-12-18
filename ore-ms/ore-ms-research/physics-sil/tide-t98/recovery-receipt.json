@@ -1,0 +1,35 @@
+{
+  "schema": "ore-ms.t98-r.v1",
+  "baseline": "34db2043a11ab732e15e53d39ff96eeb0aff4e87",
+  "outcome": "D",
+  "blocker": "existing_box_access_unavailable",
+  "archive_path": "ore-ms/backups/2026-10-25-exp-048",
+  "historical_inventory": {
+    "archive_bytes": 777347065,
+    "archive_sha256": "589b47fb91bd8bf01c905bcea581238f4f160633b6e231fecba494984010a51b",
+    "verified_archive_members": 524,
+    "sequence": "_2021-08-06-11-23-45",
+    "first_stem": "000000",
+    "last_stem": "000019",
+    "images_per_stream": 20,
+    "streams": ["rgb_left", "rgb_right", "thr_left", "thr_right"],
+    "supplied_pose_files": 40,
+    "combined_recorded_time_diagnostic_passes": 3,
+    "full_source_archives_included": false
+  },
+  "current_access": {
+    "box_project_folder_id": "428559630945",
+    "box_api_http_status": 401,
+    "rclone_config_load_succeeded": false,
+    "local_recovery_manifest_available": false,
+    "local_source_manifest_available": false,
+    "member_inventory_verified": false
+  },
+  "execution": {
+    "downloaded_bytes": 0,
+    "staged_images": 0,
+    "rgb_pairs": 0,
+    "lwir_pairs": 0,
+    "atmospheric_forecast_supported": false
+  }
+}

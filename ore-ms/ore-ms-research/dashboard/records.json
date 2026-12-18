@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T98",
+  "through": "T98-R",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "2de110bee473d86ecbdf9a3337c54b25432b2731",
+  "source_revision": "34db2043a11ab732e15e53d39ff96eeb0aff4e87",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -493,8 +493,17 @@
       "BLOCKED",
       "MS² empirical geometry blocked by unavailable recorded segment",
       "Disposition D. The in-tree adapter and historical calibration records are available. No accessible recorded segment with bound calibration, clocks and reference poses was verified.",
-      null,
+      "34db2043a",
       "physics-sil/tide-t98/README.md"
+    ],
+    [
+      "T98-R",
+      "M11",
+      "BLOCKED",
+      "Targeted EXP-048 recovery blocked by Box access",
+      "Outcome D. Existing access did not expose the current archive inventory. The historically verified recovery contains a 20-frame MS² pilot. No images were staged or scored.",
+      null,
+      "physics-sil/tide-t98/TARGETED_RECOVERY.md"
     ]
   ],
   "findings": [
@@ -1046,6 +1055,19 @@
         "physics-sil/tide-t98/MS2_OBSERVATION_QUALIFICATION.md",
         "physics-sil/tide-t98/EMPIRICAL_VO_BASELINE.md",
         "physics-sil/tide-t98/results.json"
+      ]
+    },
+    {
+      "id": "T98-R-targeted-recovery",
+      "milestones": [
+        "M11"
+      ],
+      "status": "BLOCKED",
+      "title": "Targeted EXP-048 recovery blocked by Box access",
+      "detail": "Outcome D. Existing access did not expose the current archive inventory. The historically verified recovery contains a 20-frame MS² pilot. No images were staged or scored.",
+      "sources": [
+        "physics-sil/tide-t98/TARGETED_RECOVERY.md",
+        "physics-sil/tide-t98/recovery-receipt.json"
       ]
     }
   ],
@@ -1911,11 +1933,11 @@
     ]
   },
   "sources_heading": "Key sources",
-  "current_task_date": "2026-12-17",
-  "latest_result_label": "MS² empirical geometry blocked by unavailable recorded segment",
-  "next_decision_label": "Director review of bounded MS² segment staging",
-  "next_decision_detail": "Make one existing MS² segment accessible with source calibration, timestamps and independent metric reference poses.",
+  "current_task_date": "2026-12-18",
+  "latest_result_label": "Targeted EXP-048 recovery blocked by Box access",
+  "next_decision_label": "Director review of local EXP-048 pilot staging",
+  "next_decision_detail": "Stage the original 20-frame pilot with its calibration, stereo timestamps, rectification records and metric pose provenance.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T98",
+  "latest_scientific_result": "T98-R",
   "runtime_name": "airstack-dev-372"
 }

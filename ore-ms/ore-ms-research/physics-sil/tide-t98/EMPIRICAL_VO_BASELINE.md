@@ -12,7 +12,11 @@ were verified for an accessible segment. Such measurements are outside
 the minimum data pack for an empirical geometric baseline. Physical
 calibration remains deferred to M12 HIL.
 
-**Next action for Director review.** Make one existing 100–300-frame MS²
-segment available with its original images, calibration, four image
-clocks for paired evaluation, and independently usable metric reference
-poses as specified in the [minimum pack](MS2_OBSERVATION_QUALIFICATION.md).
+T98-R stopped at the known Box archive access check. Neither the
+historical 20-frame pilot nor a longer segment was staged or evaluated.
+[Recovery evidence](TARGETED_RECOVERY.md)
+
+**Next action for Director review.** Stage the original EXP-048
+20-frame pilot locally with its calibration, stereo timestamps,
+rectification records and metric pose provenance for limited
+evaluation under the [minimum data contract](MS2_OBSERVATION_QUALIFICATION.md).
