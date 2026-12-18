@@ -132,21 +132,26 @@ projects:
   swarmcbf:
     name: SwarmCBF
     notes: |
-      Swarm CBF ground controller on the castacks/AirStack branch
-      `yikuan/SVG_ground_control` (21 commits). New package svg_ground_control
-      (CBF filter, geofence, swarm commander, mocap bridge, tests). The branch
-      also vendors the L2S-lab natnet_ros2 mocap driver (commit c1f69fe4 "Vendor
-      natnet_ros2 (L2S-lab fork)") and copies a reference path tracker from the
-      Shimizu branch; both are third-party for this project and excluded from
-      *authored*. A 1.1k-line experiment log (.md) is docs, not source.
+      Safe Swarm ground controller. Re-measured 2026-12-18 on the team's updated
+      fork, Strike-vs-Guard/AirStack branch `yikuan/SVG_ground_control_dev`
+      (92 commits after the fork point; the earlier castacks branch
+      `yikuan/SVG_ground_control` @ 564d43e4 gave 5,571 authored / 6 files / 54
+      lines / 91.9%). New package svg_ground_control (CBF filter, geofence, swarm
+      commander, mocap bridge, safe teleop, ADS-B replay, LED signaling, scenarios,
+      tests). The branch vendors the L2S-lab natnet_ros2 mocap driver, keeps
+      reference copies of other teams' code, and commits a webpack-built Foxglove
+      extension bundle; all three are excluded from *authored*. A 1.1k-line
+      experiment log (.md) is docs, not source.
     components:
-      - repo: castacks/AirStack
-        repo_dir: AirStack
+      - repo: Strike-vs-Guard/AirStack
+        repo_dir: AirStack-svg
         role: airstack
-        base: e4b499d120ef5157232c6ef6b1109488a94c9641   # merge-base(yikuan/SVG_ground_control, develop): "Release 0.18.0" 2026-05-20
-        head: 564d43e4542c1e2dd4cd24cebeb21b3fb3843ad2   # origin/yikuan/SVG_ground_control tip 2026-08-11
+        base: e4b499d120ef5157232c6ef6b1109488a94c9641   # merge-base(yikuan/SVG_ground_control_dev, castacks develop and main): "Release 0.18.0" 2026-05-20
+        head: c373551d9197e128758591b2175ae128f9f433db   # Strike-vs-Guard yikuan/SVG_ground_control_dev tip 2026-12-07
         vendored:
           - pattern: "robot/ros_ws/src/perception/natnet_ros2/*"
             why: "L2S-lab/natnet_ros2 driver vendored verbatim (GPLv3, author Aarsh Thakker); incl. a 5.6k-line Qt .ui"
           - pattern: "robot/ros_ws/src/svg_ground_control/reference/*"
-            why: "reference copies of other teams' code (pid_path_tracker_px4.cpp is byte-identical to the Shimizu branch)"
+            why: "reference copies of other teams' code"
+          - pattern: "robot/ros_ws/src/svg_ground_control/foxglove/svg-basestation/dist/*"
+            why: "webpack bundle generated from the extension's src/ (same rule as base_excludes gcs/foxglove_extensions/*/dist/*)"

@@ -30,6 +30,8 @@ fetch() {  # fetch <dir> <url> <ref-or-sha>...
 fetch AirStack https://github.com/castacks/AirStack.git \
   refs/heads/raven refs/heads/junbin/planning_demo refs/heads/yikuan/SVG_ground_control \
   refs/heads/develop refs/heads/main
+# Safe Swarm's updated fork (public); its history contains the e4b499d1 fork point
+fetch AirStack-svg https://github.com/Strike-vs-Guard/AirStack.git refs/heads/yikuan/SVG_ground_control_dev
 fetch RAVEN     https://github.com/castacks/RAVEN.git            refs/heads/main
 fetch RayFronts https://github.com/seungchan-kim/RayFronts.git   refs/heads/raven refs/heads/main
 fetch LVLM      https://github.com/seungchan-kim/LVLM.git        refs/heads/main

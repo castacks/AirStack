@@ -2,127 +2,127 @@
   "project": {
     "project": "SwarmCBF",
     "components": [
-      "castacks/AirStack"
+      "Strike-vs-Guard/AirStack"
     ],
-    "authored_source_loc": 5571,
-    "authored_total_loc": 6817,
-    "authored_source_deleted": 10,
+    "authored_source_loc": 26821,
+    "authored_total_loc": 30992,
+    "authored_source_deleted": 28,
     "authored_by_category": {
-      "code": 4724,
-      "config": 847,
-      "docs": 1180,
-      "data": 66,
+      "code": 23823,
+      "config": 2998,
+      "docs": 3815,
+      "data": 356,
       "other": 0
     },
-    "vendored_source_loc": 3207,
-    "vendored_total_loc": 9634,
+    "vendored_source_loc": 6236,
+    "vendored_total_loc": 12663,
     "base_source_loc": 99240,
     "airstack_base_source_loc": 99240,
-    "final_source_loc": 108008,
+    "final_source_loc": 132269,
     "ratios": {
-      "authored_over_base": 0.056136638452237,
-      "base_share_of_final": 0.9187282423524183,
-      "authored_share_of_final": 0.051579512628694174,
-      "vendored_share_of_final": 0.02969224501888749
+      "authored_over_base": 0.2702640064490125,
+      "base_share_of_final": 0.750077493592603,
+      "authored_share_of_final": 0.20277616070281018,
+      "vendored_share_of_final": 0.04714634570458687
     },
     "airstack_base_modified_in_place": {
-      "files": 6,
-      "lines_changed": 54,
-      "share_of_base": 0.0005441354292623942,
-      "files_share_of_base": 0.0043541364296081275,
+      "files": 16,
+      "lines_changed": 319,
+      "share_of_base": 0.003214429665457477,
+      "files_share_of_base": 0.011611030478955007,
       "deleted_files": 0
     },
-    "airstack_authored_source_loc": 5571,
-    "airstack_additive_share": 0.9921019565607611
+    "airstack_authored_source_loc": 26821,
+    "airstack_additive_share": 0.9891502926811081
   },
   "components": [
     {
-      "repo": "castacks/AirStack",
+      "repo": "Strike-vs-Guard/AirStack",
       "role": "airstack",
       "base_ref": "e4b499d120ef5157232c6ef6b1109488a94c9641",
       "base_sha": "e4b499d120ef5157232c6ef6b1109488a94c9641",
-      "head_ref": "564d43e4542c1e2dd4cd24cebeb21b3fb3843ad2",
-      "head_sha": "564d43e4542c1e2dd4cd24cebeb21b3fb3843ad2",
+      "head_ref": "c373551d9197e128758591b2175ae128f9f433db",
+      "head_sha": "c373551d9197e128758591b2175ae128f9f433db",
       "paths": null,
-      "commits_base_to_head": 21,
+      "commits_base_to_head": 92,
       "files": {
-        "changed": 78,
-        "new": 71,
-        "modified": 7,
+        "changed": 172,
+        "new": 153,
+        "modified": 19,
         "deleted": 0,
-        "binary": 4
+        "binary": 10
       },
       "delta_added": {
-        "code": 7476,
-        "config": 1302,
-        "docs": 1956,
-        "data": 5716,
+        "code": 29604,
+        "config": 3453,
+        "docs": 4591,
+        "data": 6006,
         "other": 1,
-        "source": 8778,
-        "total": 16451
+        "source": 33057,
+        "total": 43655
       },
       "delta_deleted": {
-        "code": 1,
-        "config": 9,
+        "code": 15,
+        "config": 13,
         "docs": 0,
         "data": 0,
         "other": 0,
-        "source": 10,
-        "total": 10
+        "source": 28,
+        "total": 28
       },
       "authored_added": {
-        "code": 4724,
-        "config": 847,
-        "docs": 1180,
-        "data": 66,
+        "code": 23823,
+        "config": 2998,
+        "docs": 3815,
+        "data": 356,
         "other": 0,
-        "source": 5571,
-        "total": 6817
+        "source": 26821,
+        "total": 30992
       },
       "authored_deleted": {
-        "code": 1,
-        "config": 9,
+        "code": 15,
+        "config": 13,
         "docs": 0,
         "data": 0,
         "other": 0,
-        "source": 10,
-        "total": 10
+        "source": 28,
+        "total": 28
       },
       "authored_in_new_files": {
-        "code": 4717,
-        "config": 810,
-        "docs": 1178,
-        "data": 66,
+        "code": 23647,
+        "config": 2883,
+        "docs": 3773,
+        "data": 356,
         "other": 0,
-        "source": 5527,
-        "total": 6771
+        "source": 26530,
+        "total": 30659
       },
       "authored_in_modified_files_added": {
-        "code": 7,
-        "config": 37,
-        "docs": 2,
+        "code": 176,
+        "config": 115,
+        "docs": 42,
         "data": 0,
         "other": 0,
-        "source": 44,
-        "total": 46
+        "source": 291,
+        "total": 333
       },
       "authored_in_modified_files_deleted": {
-        "code": 1,
-        "config": 9,
+        "code": 15,
+        "config": 13,
         "docs": 0,
         "data": 0,
         "other": 0,
-        "source": 10,
-        "total": 10
+        "source": 28,
+        "total": 28
       },
       "vendored_added": {
-        "code": 2752,
+        "code": 5781,
         "config": 455,
         "docs": 776,
         "data": 5650,
         "other": 1,
-        "source": 3207,
-        "total": 9634
+        "source": 6236,
+        "total": 12663
       },
       "vendored_files": 34,
       "vendored_patterns": [
@@ -132,7 +132,11 @@
         },
         {
           "pattern": "robot/ros_ws/src/svg_ground_control/reference/*",
-          "why": "reference copies of other teams' code (pid_path_tracker_px4.cpp is byte-identical to the Shimizu branch)"
+          "why": "reference copies of other teams' code"
+        },
+        {
+          "pattern": "robot/ros_ws/src/svg_ground_control/foxglove/svg-basestation/dist/*",
+          "why": "webpack bundle generated from the extension's src/ (same rule as base_excludes gcs/foxglove_extensions/*/dist/*)"
         }
       ],
       "base_files": 1378,
@@ -168,6 +172,41 @@
       ],
       "base_modified_files": [
         {
+          "path": "robot/ros_ws/src/interface/px4_interface/src/px4_interface.cpp",
+          "added": 157,
+          "deleted": 9,
+          "category": "code",
+          "base_size": 660
+        },
+        {
+          "path": "common/.tmux.conf",
+          "added": 37,
+          "deleted": 4,
+          "category": "config",
+          "base_size": 63
+        },
+        {
+          "path": "robot/docker/.bashrc",
+          "added": 21,
+          "deleted": 0,
+          "category": "config",
+          "base_size": 222
+        },
+        {
+          "path": "docs/gcs/foxglove.md",
+          "added": 20,
+          "deleted": 0,
+          "category": "docs",
+          "base_size": 149
+        },
+        {
+          "path": "CHANGELOG.md",
+          "added": 19,
+          "deleted": 0,
+          "category": "docs",
+          "base_size": 38
+        },
+        {
           "path": "robot/docker/Dockerfile.robot",
           "added": 19,
           "deleted": 0,
@@ -176,10 +215,24 @@
         },
         {
           "path": "robot/docker/docker-compose.yaml",
-          "added": 8,
+          "added": 10,
           "deleted": 7,
           "category": "config",
           "base_size": 265
+        },
+        {
+          "path": "robot/ros_ws/src/interface/interface_bringup/launch/interface.launch.py",
+          "added": 10,
+          "deleted": 3,
+          "category": "code",
+          "base_size": 142
+        },
+        {
+          "path": "robot/docker/robot-base-docker-compose.yaml",
+          "added": 12,
+          "deleted": 0,
+          "category": "config",
+          "base_size": 42
         },
         {
           "path": "robot/ros_ws/src/interface/robot_interface/src/robot_interface_node.cpp",
@@ -189,11 +242,11 @@
           "base_size": 171
         },
         {
-          "path": "robot/docker/.bashrc",
-          "added": 7,
+          "path": ".gitignore",
+          "added": 5,
           "deleted": 0,
           "category": "config",
-          "base_size": 222
+          "base_size": 101
         },
         {
           "path": ".env",
@@ -203,22 +256,63 @@
           "base_size": 56
         },
         {
-          "path": "AGENTS.md",
+          "path": "gcs/foxglove_extensions/install.py",
           "added": 2,
+          "deleted": 2,
+          "category": "code",
+          "base_size": 23
+        },
+        {
+          "path": "robot/ros_ws/src/interface/px4_interface/launch/px4_interface.launch.xml",
+          "added": 4,
+          "deleted": 0,
+          "category": "config",
+          "base_size": 68
+        },
+        {
+          "path": "AGENTS.md",
+          "added": 3,
           "deleted": 0,
           "category": "docs",
           "base_size": 434
         },
         {
-          "path": ".gitignore",
+          "path": "robot/ros_ws/src/interface/px4_interface/CMakeLists.txt",
+          "added": 2,
+          "deleted": 0,
+          "category": "config",
+          "base_size": 67
+        },
+        {
+          "path": "common/ros_packages/msgs/airstack_msgs/CMakeLists.txt",
           "added": 1,
           "deleted": 0,
           "category": "config",
-          "base_size": 101
+          "base_size": 39
+        },
+        {
+          "path": "mkdocs.yml",
+          "added": 1,
+          "deleted": 0,
+          "category": "config",
+          "base_size": 222
+        },
+        {
+          "path": "robot/ros_ws/src/interface/px4_interface/package.xml",
+          "added": 1,
+          "deleted": 0,
+          "category": "config",
+          "base_size": 31
         }
       ],
       "base_deleted_files": [],
       "new_files_by_dir": [
+        {
+          "dir": "robot/ros_ws/src/svg_ground_control",
+          "added": 33552,
+          "deleted": 0,
+          "files": 116
+        },
         {
           "dir": "robot/ros_ws/src/perception",
           "added": 8698,
@@ -226,14 +320,32 @@
           "files": 32
         },
         {
-          "dir": "robot/ros_ws/src/svg_ground_control",
-          "added": 7394,
+          "dir": "simulation/isaac-sim/launch_scripts",
+          "added": 990,
           "deleted": 0,
-          "files": 38
+          "files": 1
         },
         {
-          "dir": "simulation/isaac-sim/launch_scripts",
-          "added": 313,
+          "dir": ".agents/skills/svg-release-branches",
+          "added": 67,
+          "deleted": 0,
+          "files": 1
+        },
+        {
+          "dir": "common/ros_packages/msgs/airstack_msgs",
+          "added": 12,
+          "deleted": 0,
+          "files": 1
+        },
+        {
+          "dir": "robot/docker/Foxglove",
+          "added": 3,
+          "deleted": 0,
+          "files": 1
+        },
+        {
+          "dir": "common/ros_packages/robot_descriptions/iris",
+          "added": 0,
           "deleted": 0,
           "files": 1
         }
@@ -241,37 +353,67 @@
       "authored_by_ext": [
         {
           "ext": "py",
-          "added": 4390,
-          "deleted": 0,
-          "files": 20
+          "added": 22072,
+          "deleted": 5,
+          "files": 75
         },
         {
           "ext": "md",
-          "added": 1180,
+          "added": 3815,
           "deleted": 0,
-          "files": 3
-        },
-        {
-          "ext": "yaml",
-          "added": 716,
-          "deleted": 7,
           "files": 8
         },
         {
+          "ext": "yaml",
+          "added": 2757,
+          "deleted": 7,
+          "files": 18
+        },
+        {
           "ext": "sh",
-          "added": 327,
+          "added": 934,
           "deleted": 0,
+          "files": 5
+        },
+        {
+          "ext": "js",
+          "added": 653,
+          "deleted": 0,
+          "files": 1
+        },
+        {
+          "ext": "json",
+          "added": 191,
+          "deleted": 0,
+          "files": 5
+        },
+        {
+          "ext": "rviz",
+          "added": 165,
+          "deleted": 0,
+          "files": 1
+        },
+        {
+          "ext": "cpp",
+          "added": 164,
+          "deleted": 10,
           "files": 2
         },
         {
           "ext": "xml",
-          "added": 98,
+          "added": 134,
           "deleted": 0,
-          "files": 3
+          "files": 5
         },
         {
-          "ext": "rviz",
-          "added": 66,
+          "ext": ".tmux.conf",
+          "added": 37,
+          "deleted": 4,
+          "files": 1
+        },
+        {
+          "ext": ".bashrc",
+          "added": 21,
           "deleted": 0,
           "files": 1
         },
@@ -282,16 +424,16 @@
           "files": 1
         },
         {
-          "ext": ".bashrc",
-          "added": 7,
+          "ext": "srv",
+          "added": 12,
           "deleted": 0,
           "files": 1
         },
         {
-          "ext": "cpp",
-          "added": 7,
-          "deleted": 1,
-          "files": 1
+          "ext": ".gitignore",
+          "added": 8,
+          "deleted": 0,
+          "files": 2
         },
         {
           "ext": "cfg",
@@ -300,29 +442,47 @@
           "files": 1
         },
         {
+          "ext": "txt",
+          "added": 3,
+          "deleted": 0,
+          "files": 2
+        },
+        {
           "ext": ".env",
           "added": 2,
           "deleted": 2,
           "files": 1
         },
         {
-          "ext": ".gitignore",
+          "ext": "yml",
           "added": 1,
           "deleted": 0,
           "files": 1
+        },
+        {
+          "ext": "stl",
+          "added": 0,
+          "deleted": 0,
+          "files": 3
         },
         {
           "ext": "svg_ground_control",
           "added": 0,
           "deleted": 0,
           "files": 1
+        },
+        {
+          "ext": "jpg",
+          "added": 0,
+          "deleted": 0,
+          "files": 3
         }
       ],
       "base_modified_source": {
-        "files": 6,
-        "lines_changed": 54,
-        "added": 44,
-        "deleted": 10
+        "files": 16,
+        "lines_changed": 319,
+        "added": 291,
+        "deleted": 28
       }
     }
   ]
