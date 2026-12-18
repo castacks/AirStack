@@ -11,7 +11,7 @@ config=/home/ms-airsim/Documents/AirSim
 cp /ms/config/{generate_settings.py,settings.json.j2} "$config/"
 python3 "$config/generate_settings.py"
 python3 - "$config/settings.json" <<'PY'
-import sys,json
+import sys,json,os
 path=sys.argv[1]
 s=json.load(open(path))
 e=json.load(open('/out/episode.json'))
@@ -19,6 +19,12 @@ x,y,z=e['start_pose']['start_position']
 if 'ground_z' in e:
     z=e['ground_z']
 s['Vehicles']['robot_1'].update(X=x,Y=y,Z=z,Yaw=e['yaw_deg'])
+if os.getenv("UAVON_LIDAR") == "1":
+    s["Vehicles"]["robot_1"]["Sensors"]["mighty_lidar"]=dict(
+        SensorType=6, Enabled=True, NumberOfChannels=32, PointsPerSecond=100000,
+        RotationsPerSecond=10, Range=25, VerticalFOVUpper=60, VerticalFOVLower=-60,
+        HorizontalFOVStart=0, HorizontalFOVEnd=360, X=0, Y=0, Z=0,
+        Roll=0, Pitch=0, Yaw=0, DataFrame="SensorLocalFrame", DrawDebugPoints=False)
 # AirStack requests DepthPlanar (1). The stock template configures DepthPerspective (2).
 for camera in s["Vehicles"]["robot_1"]["Cameras"].values():
     camera["CaptureSettings"].append(dict(camera["CaptureSettings"][1],ImageType=1))
@@ -44,5 +50,10 @@ cd /root/px4_instance_1
 PX4_SIM_MODEL=none_iris /root/PX4-Autopilot/build/px4_sitl_default/bin/px4 -d /root/PX4-Autopilot/ROMFS/px4fmu_common \
   -s /root/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/rcS -i 1 > /out/px4.log 2>&1 &
 px=$!
+drivers=()
+if [[ ${UAVON_LIDAR:-0} == 1 ]]; then
+    python3 -u /ms/uavon/lidar.py >/out/lidar.log 2>&1 &
+    drivers+=("$!")
+fi
 PYTHONPATH=/ms/ros_ws/src/ms_airsim_ros_bridge:$PYTHONPATH python3 -u -c "from ms_airsim_ros_bridge.bridge_node import main; main()" >/out/bridge.log 2>&1 &
-wait -n "$ue" "$px" "$!"
+wait -n "$ue" "$px" "$!" "${drivers[@]}"

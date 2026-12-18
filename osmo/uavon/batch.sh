@@ -6,6 +6,8 @@ cd "$(dirname "$0")/../.."
 tool="$PWD/simulation/ms-airsim/uavon"
 : "${UAVON_CACHE:?}" "${RUN_ID:?}" "${SCENE:?}"
 export UAVON_BATCH=1 UAVON_RECORD=1 MS_AIRSIM_HEADLESS=true UAVON_INPUT=rgb-normalized
+export UAVON_LIDAR="${UAVON_LIDAR:-1}"
+echo "MIGHTY AirSim lidar enabled=$UAVON_LIDAR"
 export RAVEN_VOX_SIZE=0.5 RAVEN_DEPTH_LIMIT=20 RAVEN_FRAME_SKIP=5 RAVEN_LOW_MEM=1
 mapfile -t cards < <(nvidia-smi --query-gpu=uuid --format=csv,noheader)
 if (( ${#cards[@]} != 2 )); then echo "Expected exactly two visible GPUs"; exit 1; fi
@@ -96,7 +98,7 @@ for ((pass=1; ${#pending[@]}; pass++)); do
         elif [[ $rc != 0 || ! -s $OUT/bag-check.json ]] || ! grep -qs '^RESULT .*"collision": false' "$result"; then
             rm -rf -- "$OUT/bag"
             echo "INCOMPLETE $id rc=$rc"
-            for log in launch ue px4 bag takeoff diagnostics policy/raven policy/lvlm eval; do
+            for log in launch ue px4 lidar bag takeoff diagnostics policy/raven policy/lvlm eval; do
                 tail -5 "$OUT/$log.log" 2>/dev/null | cut -c1-240 || true
             done
             # Terrain, spawn or controller failure belongs to this episode.

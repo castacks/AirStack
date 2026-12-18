@@ -9,7 +9,12 @@ cache="${UAVON_CACHE:-$ms/assets/scenes/uavon}"
 scene=${SCENE:-Barnyard}
 id=${EPISODE:-0}
 out="${OUT:-$cache/runs/$scene-$id-$(date +%Y%m%d-%H%M%S)}"
-ros=(-e TZ="$(cat /etc/timezone 2>/dev/null || echo UTC)" -e ROS_DOMAIN_ID=1 -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e ROBOT_NAME=robot_1 -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp)
+export UAVON_LIDAR="${UAVON_LIDAR:-0}"
+export UAVON_POINTS=front_stereo UAVON_FRAME=camera_left
+if [[ $UAVON_LIDAR == 1 ]]; then
+    export UAVON_POINTS=mighty_lidar UAVON_FRAME=base_link
+fi
+ros=(-e UAVON_LIDAR -e UAVON_POINTS -e UAVON_FRAME -e TZ="$(cat /etc/timezone 2>/dev/null || echo UTC)" -e ROS_DOMAIN_ID=1 -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e ROBOT_NAME=robot_1 -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp)
 start_sim() {
     if docker inspect uavon-sim >/dev/null 2>&1; then echo "Already launched. Use launch.sh down first." >&2; exit 1; fi
     test -d "$models/deps/msgpack" || { echo "Run launch.sh prepare first" >&2; exit 1; }
@@ -22,6 +27,7 @@ start_sim() {
         fi
         cp "${IRIS_GLB:-$cache/iris.glb}" "$out/share/uavon_iris/iris.glb"
     fi
+    echo "$UAVON_POINTS" >"$out/planner_sensor.txt"
     echo "$out" > "$cache/last"
     auth=$(mktemp)
     if [[ ${MS_AIRSIM_HEADLESS:-false} != true ]]; then

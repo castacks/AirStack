@@ -11,6 +11,13 @@ for i in $(seq 1 80); do
     sleep 1
 done
 grep -qE 'clouds [1-9][0-9]* +grids [1-9]' "$out/diagnostics.log" && grep -q 'launch origin' "$out/origin.log" || exit 1
+if [[ ${UAVON_LIDAR:-0} == 1 ]]; then
+    for i in $(seq 1 30); do
+        if grep -qsE 'Lidar points .*subscribers [1-9]' "$out/lidar.log"; then break; fi
+        sleep 1
+    done
+    grep -qsE 'Lidar points .*subscribers [1-9]' "$out/lidar.log" || { tail "$out/lidar.log"; exit 1; }
+fi
 flight mode 1
 finish() {
     status=$?

@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from clearance import damp_approach, limit_tracking, local_obstacles, near_returns
+from lidar import body_points
 from route import start_correction
 
 
@@ -20,6 +21,13 @@ class TrackingTests(unittest.TestCase):
         return limit_tracking(
             self.origin, self.origin + offset, yaw, nearby, fresh, 1.0
         )
+
+    def test_airsim_lidar(self):
+        raw = [1, 2, -3, -2, -1, 0, 0.2, 0, 0, np.nan, 1, 2, 1, 2, np.inf]
+        points = body_points(raw)
+        np.testing.assert_allclose(points, [[1, -2, 3], [-2, 1, 0]])
+        self.assertEqual(points.dtype, np.float32)
+        self.assertEqual(body_points([]).shape, (0, 3))
 
     def test_first_turn_in_place(self):
         target, yaw, mode = self.follow([-5, 2, 0])

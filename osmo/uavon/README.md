@@ -22,7 +22,13 @@ to measured odometry during turns and braking. The search uses a 1 m/s
 planner speed, 1.2 m obstacle inflation and a 1.5 m static clearance setting.
 The tracking adapter faces the requested travel direction and limits PID
 setpoints against the local occupied grid and recent front depth returns.
-The controls use the same forward sensor as RAVEN.
+OSMO batch runs enable **lidar-assisted navigation**. MIGHTY maps a
+simulated 360° AirSim lidar (32 channels, 25 m, 10 Hz) to detect obstacles
+such as glass with collision geometry absent from camera depth. RAVEN and
+the LVLM still receive the same camera inputs. This sensor suite differs
+from an RGB-D-only evaluation. Keep results separate. Each attempt records
+the mapping source in `planner_sensor.txt`. Set `UAVON_LIDAR=0` to reproduce
+front-depth navigation or `UAVON_LIDAR=1` to enable lidar for a local run.
 
 The evaluator corrects takeoff drift before scoring. It waits for a stable hover at the annotated pose. The 30 s scan
 counts toward travel. The search ends on RAVEN's visit signal or when both
