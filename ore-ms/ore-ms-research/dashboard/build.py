@@ -644,16 +644,20 @@ def verify_science(records):
                 "T98 dashboard claims differ from the data availability receipt")
 
     if "T98-R" in statuses:
-        report = json.loads(local_path("physics-sil/tide-t98/recovery-receipt.json").read_text())
+        base = "physics-sil/tide-t98/"
+        report = json.loads(local_path(base+"recovery-receipt.json").read_text())
+        pilot = json.loads(local_path(base+"pilot-results.json").read_text())
         require((records["through"] != "T98-R" or records["latest_scientific_result"] == "T98-R")
-                and statuses["T98-R"] == "BLOCKED"
-                and report["outcome"] == "D"
+                and statuses["T98-R"] == "DEVELOPMENT ONLY"
+                and report["outcome"] == "B"
                 and report["historical_inventory"]["images_per_stream"] == 20
-                and not report["current_access"]["member_inventory_verified"]
-                and report["execution"]["downloaded_bytes"] == report["execution"]["staged_images"]
-                == report["execution"]["rgb_pairs"] == report["execution"]["lwir_pairs"] == 0
-                and "Outcome D." in findings["T98-R-targeted-recovery"]["detail"],
-                "T98-R dashboard claims differ from the targeted recovery receipt")
+                and report["current_access"]["archive_hash_verified"]
+                and pilot["protocol_sha256"] == sha256(local_path(base+"PILOT_PROTOCOL.md").read_bytes()).hexdigest()
+                and all(report["execution"][mode+"_pairs"] ==
+                        sum(row["status"] == "estimated" for row in pilot["modes"][key]["intervals"])
+                        for mode, key in (("rgb","rgb"),("lwir","thr")))
+                and "Outcome B." in findings["T98-R-targeted-recovery"]["detail"],
+                "T98-R dashboard claims differ from the recovered pilot receipt")
 
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())

@@ -1,8 +1,8 @@
 {
   "schema": "ore-ms.t98-r.v1",
   "baseline": "34db2043a11ab732e15e53d39ff96eeb0aff4e87",
-  "outcome": "D",
-  "blocker": "existing_box_access_unavailable",
+  "outcome": "B",
+  "blocker": null,
   "archive_path": "ore-ms/backups/2026-10-25-exp-048",
   "historical_inventory": {
     "archive_bytes": 777347065,
@@ -12,12 +12,24 @@
     "first_stem": "000000",
     "last_stem": "000019",
     "images_per_stream": 20,
-    "streams": ["rgb_left", "rgb_right", "thr_left", "thr_right"],
+    "streams": [
+      "rgb_left",
+      "rgb_right",
+      "thr_left",
+      "thr_right"
+    ],
     "supplied_pose_files": 40,
     "combined_recorded_time_diagnostic_passes": 3,
     "full_source_archives_included": false
   },
-  "current_access": {
+  "execution": {
+    "downloaded_bytes": 777347065,
+    "staged_images": 80,
+    "rgb_pairs": 19,
+    "lwir_pairs": 6,
+    "atmospheric_forecast_supported": false
+  },
+  "first_attempt_access": {
     "box_project_folder_id": "428559630945",
     "box_api_http_status": 401,
     "rclone_config_load_succeeded": false,
@@ -25,11 +37,10 @@
     "local_source_manifest_available": false,
     "member_inventory_verified": false
   },
-  "execution": {
-    "downloaded_bytes": 0,
-    "staged_images": 0,
-    "rgb_pairs": 0,
-    "lwir_pairs": 0,
-    "atmospheric_forecast_supported": false
+  "current_access": {
+    "box_folder_id": "430950285110",
+    "member_inventory_verified": true,
+    "archive_hash_verified": true,
+    "staged_members_verified": 151
   }
 }

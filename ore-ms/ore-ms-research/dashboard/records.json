@@ -499,9 +499,9 @@
     [
       "T98-R",
       "M11",
-      "BLOCKED",
-      "Targeted EXP-048 recovery blocked by Box access",
-      "Outcome D. Existing access did not expose the current archive inventory. The historically verified recovery contains a 20-frame MS² pilot. No images were staged or scored.",
+      "DEVELOPMENT ONLY",
+      "EXP-048 recovered for limited empirical geometry",
+      "Outcome B. The 20-frame pilot yielded 19 RGB and six LWIR adjacent metric pose estimates with nominal supplied-reference discrepancies. Trajectory-level evaluation remains unsupported.",
       null,
       "physics-sil/tide-t98/TARGETED_RECOVERY.md"
     ]
@@ -1062,12 +1062,13 @@
       "milestones": [
         "M11"
       ],
-      "status": "BLOCKED",
-      "title": "Targeted EXP-048 recovery blocked by Box access",
-      "detail": "Outcome D. Existing access did not expose the current archive inventory. The historically verified recovery contains a 20-frame MS² pilot. No images were staged or scored.",
+      "status": "DEVELOPMENT ONLY",
+      "title": "EXP-048 recovered for limited empirical geometry",
+      "detail": "Outcome B. The 20-frame pilot yielded 19 RGB and six LWIR adjacent metric pose estimates with nominal supplied-reference discrepancies. Trajectory-level evaluation remains unsupported.",
       "sources": [
         "physics-sil/tide-t98/TARGETED_RECOVERY.md",
-        "physics-sil/tide-t98/recovery-receipt.json"
+        "physics-sil/tide-t98/recovery-receipt.json",
+        "physics-sil/tide-t98/EMPIRICAL_VO_BASELINE.md"
       ]
     }
   ],
@@ -1934,9 +1935,9 @@
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-18",
-  "latest_result_label": "Targeted EXP-048 recovery blocked by Box access",
-  "next_decision_label": "Director review of local EXP-048 pilot staging",
-  "next_decision_detail": "Stage the original 20-frame pilot with its calibration, stereo timestamps, rectification records and metric pose provenance.",
+  "latest_result_label": "EXP-048 recovered for limited empirical geometry",
+  "next_decision_label": "Director review of longer MS² segment staging",
+  "next_decision_detail": "Make a contiguous 100–300-frame segment available with independently bound timing and metric pose references.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T98-R",
   "runtime_name": "airstack-dev-372"

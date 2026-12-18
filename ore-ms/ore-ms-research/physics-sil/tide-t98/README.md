@@ -9,6 +9,7 @@ or empirical evaluation.
 - [Empirical evaluation boundary](EMPIRICAL_VO_BASELINE.md)
 - [Machine-readable receipt](results.json)
 
-**T98-R outcome D.** The EXP-048 pilot remains inaccessible. See the
-[targeted recovery and historical inventory](TARGETED_RECOVERY.md) and
-[recovery receipt](recovery-receipt.json).
+**T98-R outcome B.** Renewed Box access enabled the verified 20-frame
+pilot and limited empirical two-view evaluation. See the
+[targeted recovery](TARGETED_RECOVERY.md) and the
+[pilot baseline](EMPIRICAL_VO_BASELINE.md).

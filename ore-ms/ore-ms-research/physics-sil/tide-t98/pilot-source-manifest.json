@@ -1,0 +1,2954 @@
+{
+  "scope": "Fixed independent day first20 IDs; no physical exposure/reference claim",
+  "sequence": "_2021-08-06-11-23-45",
+  "pairing": "official-loader sorted same-ID stereo pairing; source protocol,not verified exposure simultaneity",
+  "inherited_2ms_stereo_30ms_cross_diagnostic": "Computed in protocol-audit.json; thresholds unchanged",
+  "thermal_preprocessing": "rawuint16 preserved; network input transform must be specified before inference; display percentile mapping is not an approved model transform",
+  "official_loader_revisions": {
+    "dataset": "0bb0fc1a544d8ad58c7fda5bc025cb0cbb400284",
+    "benchmark": "f6725678f9b5dba669ea1f0739506a613f2fb2fb"
+  },
+  "path_root": "ore-ms",
+  "records": [
+    {
+      "stem": "000000",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000000.png",
+            "sha256": "93cbb085c60d8f7fa0ebc3c965e597cd49daca214b2edce0447e5911d7d6ed08",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216626854444036
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000000.png",
+            "sha256": "ff064a9e72ffe4abb053cb1ba75a0e98df434cc544d9bc9a64d6fe61718b9979",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216626854504899
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000000.png",
+            "sha256": "a578455da87261c9207517891acac26bc6ff58ca9a5158e82f27ad7b778e6899",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216626880721333
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000000.png",
+            "sha256": "1399ed3ecae0c8ed9195e57118906da4b743fc6b50e583769bc1419f618bf663",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216626878306310
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000000.png",
+            "sha256": "ef622f4245abcb186d7785dbdf3bb8b725f6c0d57831d455e07f92dcb7cc3d67",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000000.png",
+            "sha256": "a968998632ded61dcdf4104df13ffdd59bbd9acb8dadbdbea570ad55b5e8e0c3",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000000.png",
+            "sha256": "192271768b693100c0ce171df0de6395d9a5ac34154ef479a0fe84f0f45bf318",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000000.txt",
+            "sha256": "38febd82b7ab4fec01363505237f1cb14eefb03f251958b39a4c4d888204bd04",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000000.png",
+            "sha256": "561a4e440b39907a5b107ef7d27c2dafbba0bcda7bed1bd0ef473e7119cf15d0",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000000.png",
+            "sha256": "ad7fd40b0746aebb8af7d5b0b98233840967e075d0d87d419c2b35f646f73d76",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000000.png",
+            "sha256": "4c8767db36aea4309e03303cc2a638f306db4f54fe98e73d0f4a58e463124c29",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000000.txt",
+            "sha256": "eb1a576d7aa71af00bd2ca03d6899f1363641e388c7f0e951bf00d7dcec9bf63",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000001",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000001.png",
+            "sha256": "c9e99aefd9fd65b25e2aecb852bd793b58a4b049bf90e066b5a420027b996603",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216626987762764
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000001.png",
+            "sha256": "5cc7ece7b950df144b9a2edf6db60959e30e19865c72364c2948616fb6bd8dbc",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216626987817763
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000001.png",
+            "sha256": "b5d8fbab974dcf52d95c319c983342013d7642e029f75a3eadd5a65dfd7d71e9",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216626953154150
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000001.png",
+            "sha256": "53cf0e18ca0fd2bec5006fec6eeea8c853ca5ebeefd8a11d42ca5cef5d9bcbb0",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216626953323342
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000001.png",
+            "sha256": "617ebe0799e72095f9f9bab430d970b00e3d499f0db12aafa208353f1313c090",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000001.png",
+            "sha256": "a7971ca9ee1eb65627a4a27730aeb553be0bfb1ba61328dfd5cca4f16a3635ab",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000001.png",
+            "sha256": "074e6239b6fba7f9ce0b3f4219bb83c144ea1baf63040834382acf9e862f9337",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000001.txt",
+            "sha256": "847d22146094c5f294bb9f90c0520fa100eb876c57d7b8abc138fcac4e3073e9",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000001.png",
+            "sha256": "2edc3998486c603fdebabfb7bc151a07a1a57533d6286f9afddbe8eeeded9f43",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000001.png",
+            "sha256": "92de066288f393f6a30aeb7bce1a35406c5ed0ee79d54c09ae85427bbbd623e4",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000001.png",
+            "sha256": "8f63a84213f1e62c5f63e111a3c1027f540a98a8626441ab2ab8fb4e36fe8231",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000001.txt",
+            "sha256": "f8ff91312ae59c084cb3ca2e0b49a034d10aabf6dcbe23195386d10220ce8280",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000002",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000002.png",
+            "sha256": "44124db5f9373b98114d8294030d1b122a3b91d5f4191db80806f6c3d81c8302",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627054422628
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000002.png",
+            "sha256": "29d84649be92d3e2a0af41ae41e869dbff15eef1bc06e1c9e0b360d4b90eb401",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627054477707
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000002.png",
+            "sha256": "32403f6f98f12efda4c164373d4554aeb974f4370f38949649cd23ae696e4afc",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627083541145
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000002.png",
+            "sha256": "dd1f7d90a7e8fb49e303cd5ae0436f3529138781764426e482b7e462cf87585a",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627087721742
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000002.png",
+            "sha256": "15f897b95539d8a9b45c6f29535b4b4378d1c165804a58dea33e62df6c3cc5d6",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000002.png",
+            "sha256": "0fb5ecd252db28a5c70676286914919cf6e62d20dbbe04f81aeb24e1b26053fc",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000002.png",
+            "sha256": "ccf6b4b2c817c1539d57f18e3c8bbfbdda69406800ebc85aca8a674c19f3c990",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000002.txt",
+            "sha256": "ea13515504a4c1d88f00e38c56a6c5955b2479a450376a020c7da7fb6f6257bc",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000002.png",
+            "sha256": "bca186bff7f8cb92dd59dad475b83e8af7c8a64445548190bd78d11d4553e525",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000002.png",
+            "sha256": "ecd4e177be17e3bad8eaadf5f9047b4655f1babc8b12b1d87ee31df8275c4e0e",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000002.png",
+            "sha256": "9c9582978e217b6333d4b53d0626cd8c86e52ed09f0833be3f961f7d2dc84232",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000002.txt",
+            "sha256": "ae47c5980a7c8aeb681e6ce949ec50b3f0f7871cb71ba3e15badba52b10e39f1",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000003",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000003.png",
+            "sha256": "e42a425dc59e93175f94decafbf6a6fe90d28496c2cee8a355271f8c5d822f96",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627187735084
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000003.png",
+            "sha256": "8562aa3aaff10ba8add6b73679775ea50c8bde7323279a1e3105fe5a9838bbda",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627187795843
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000003.png",
+            "sha256": "53cde1ef5adba3dc8747ef5ca1380ce1a7d9878cdca874ad26a2e5a8dd9fd312",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627155928660
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000003.png",
+            "sha256": "1fe0472183dd102f22ae2847c4da26d825ad2c52c43bd4821c65ddd4f3917061",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627146162301
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000003.png",
+            "sha256": "f8a8f14b49ae7ad2ddf79e3e98311cbdbeb1c995852bf86782759225beb1f5c4",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000003.png",
+            "sha256": "95f8588a6c044df0aa5e9241e999d806b3ce9503207267b50224c9b4b7536868",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000003.png",
+            "sha256": "0551c3fb2c17d0b08f3b44eed1fb7b183cbfb3f3aacae5cd64d5f4fafd10efce",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000003.txt",
+            "sha256": "385b9b4a2fd9a695079e18c77f639084dae0872fa0c42767d88f53888afe5720",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000003.png",
+            "sha256": "24dbac9745d15a6bbd62dbba13d3c2947f65ccabca42af10b7527fec91dfb733",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000003.png",
+            "sha256": "302f478f9a27cbcd022c1bf8e5120c612788646b4882f9d0a7b925f77c6f1a92",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000003.png",
+            "sha256": "0f19eff868ea91bd70f8783cdf4bbb0540e3272566620a4a65932a633afe5e03",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000003.txt",
+            "sha256": "332b57a3bcaab26ddf6efe9c55fe11f1078b6c26bed20a9b5033f78eb87b9878",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000004",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000004.png",
+            "sha256": "d092929e32ed3a4b1b30556f1c760929d458e5cb363c35207ea8e415e7ca7260",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627254394412
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000004.png",
+            "sha256": "37b61d48ee66b3104a8770c7cc33d2247ff26ac77cf051bc4dda7369a3013353",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627254449947
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000004.png",
+            "sha256": "a1d0d538d6d34795b33c6989cd962bb8f3c6f8287f19aba2f4edfc4ac61706ef",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627281919072
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000004.png",
+            "sha256": "8ab8679994cb9149481fcb01a8d5fbd0a54a5b22e8762f61bf7afdbfe3932be0",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627279975400
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000004.png",
+            "sha256": "b5a12c12471bb625d23aab12b9a910c7fd329e21ca82df64b1475797b8169384",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000004.png",
+            "sha256": "7666dc77cc7beaecacfb9ca09f2653d2e3c41105bfec4e576154c8b27f5a30f4",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000004.png",
+            "sha256": "a92d93106a181c0a2ac6fb2efa743e3ce05f74240bacac6b2428d5b50081621b",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000004.txt",
+            "sha256": "3c70465a27e432aa32efc40a433f0c4b0cb39d0ad098e510e01f0487a0cb9fec",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000004.png",
+            "sha256": "9ad6a6f1df80bce44edb85d3e57e0b718c592de128e0602ff3935f4db073c619",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000004.png",
+            "sha256": "036e6d649963cd4cc6738866804fe6e85bf029a74988e3a687c015dbbc5397e6",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000004.png",
+            "sha256": "1bf4ce7b9fb8d926efbf7f05fa89238f19d46a3bde132a4b5b125acd43e4521a",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000004.txt",
+            "sha256": "bc42422134f9cf77c95bfe5f9156216e7b9e46682a40be44c0517f3b2f6ce87a",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000005",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000005.png",
+            "sha256": "87c347a443ba01b08bc5871d06e2f31b7001f53afe106737fdf97479221aa387",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627387713764
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000005.png",
+            "sha256": "4c6c1b4c76345cd30dd75129edceffc9f76708778e9a4350365310f4ac4431ab",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627387768731
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000005.png",
+            "sha256": "f2bf4c7fee6514c2ac958a24c5ef9066efcb27191227baceec61f1e1f71012c4",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627354442194
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000005.png",
+            "sha256": "eed5730d4b1a77b851bc71def11e2f689a789d8a63852cff186c12066230d119",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627349042210
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000005.png",
+            "sha256": "ccf7465b26c0d37427561bac6c10b19d5871caecb57ce33da75f7c8b0bc8ba39",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000005.png",
+            "sha256": "38e782f59892fb7ea085cce8a32bc702b1077349c7968f52c66eb51f0080bcc1",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000005.png",
+            "sha256": "7f67e9c88773bfcaceee5c34e588ee63212dae1d2c6ce3d44487a683129f0f7e",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000005.txt",
+            "sha256": "37bd79676fdd27aac5f8ce9e4e8dbfe57da54d818104f5b5a3c7cf90e42cc152",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000005.png",
+            "sha256": "5771e6a48fd8c898fc3c5647f37e37724368eaead6493eb850ad6231f2e2b383",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000005.png",
+            "sha256": "3bdebea65141eef9cd46bbcc1bfdd588352419bc77e2eb0314329c9a83929df0",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000005.png",
+            "sha256": "000e48fa74ed790951aa74f17106b321c1b57c174c0d36477fcfe585023326a7",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000005.txt",
+            "sha256": "6447989d7beefa115819d389f40498d9f77e1ff831f7913c37102d5cbd1a6547",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000006",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000006.png",
+            "sha256": "13763124157978a34b7a71d030eb1eba49d0638467837d9d4ddcd581548ce567",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627454372252
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000006.png",
+            "sha256": "60cf3013a5eff9109a5ee08249a632748855d90a67e61e9c602e9e434f2b600d",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627454428219
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000006.png",
+            "sha256": "705c5d860fa498ae31fde07182210841c95e95a17aca60ef9a112b2d1e537803",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627487707609
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000006.png",
+            "sha256": "b9e66965efa68c91528b5c21cd0a0fd2556f994d4f75b85b0c69eb54f1dc12df",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627482394252
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000006.png",
+            "sha256": "d52f4b9ea5820ebbfb652bce7b58a8f318bcbd69e76997eee74b601cc9b5eb7b",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000006.png",
+            "sha256": "3907a5b22110e46d58b1c9512b9ec10108784662966e4fc75a9ca91abda29c08",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000006.png",
+            "sha256": "2057517a3a815bbbb0221c1a92e5155fcb0546faeeb8a50bf8344680732a6a61",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000006.txt",
+            "sha256": "0a00066c5560a3daef207376536e847dae1ba8c32bbd0242ff1ce0646aa68ac1",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000006.png",
+            "sha256": "757a655350eb7e894b3fc8d1024e0f7b2b4bd240c8615d99dddf830eecc74b79",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000006.png",
+            "sha256": "17eefe29f79f1f85844f0f8ca7c367a0ec551aa90b09e4d425a0d14c4f4ded51",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000006.png",
+            "sha256": "b7547fa181be7fce09ed76e43c4347b10b81742d488ef555c41aaf3b2e7b6cfd",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000006.txt",
+            "sha256": "078d2ee2a1c6e66f6ec0cb6a2ba738286bb95ebb3764e2682a17efd84010c46b",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000007",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000007.png",
+            "sha256": "3fca43153663d9ad726e4718c06ee911d306b37a3e2e5bab1509ef2378d271c8",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627587690764
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000007.png",
+            "sha256": "f552e0e9c6b2383d901458bc1a9c7810cd2634662a6c54ddcefb134ae766ba92",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627587746763
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000007.png",
+            "sha256": "aa3606fefb38bc2a44a0e15a1f3fc3ad925e5680be2362520526d2cfa60fb7dd",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627552811037
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000007.png",
+            "sha256": "4a97fcf8736d52d9fe8e4fe6bc9bed2060a1ee0f1b5544e5e900f94c93dbd504",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627547632948
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000007.png",
+            "sha256": "ddcb53f01573852c9448b5d61c04f030ca81dc00ffcb5e828cee4e27be79ac60",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000007.png",
+            "sha256": "55d507b1d325cca985f69e8a287d2324e9ab65ce8fd3e63e4e796716f268b1dc",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000007.png",
+            "sha256": "266d73eb7fc05c39b4796e4a346eb6ee1119b779e9ce1bdf625a75fa2abec7d2",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000007.txt",
+            "sha256": "49b480f94372284cdcb05e7c1a75f3b22d73086aff71a0714d168030a879bb52",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000007.png",
+            "sha256": "3a0194b4b35aa8cf289d219ac6fd66c31b84f6550a5f7c175a686b73ff1f8f12",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000007.png",
+            "sha256": "515ae8376ff0a547462df217c11523cc720b84cd495bf7131a3e57de60a2009e",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000007.png",
+            "sha256": "8cf22d88a494afd5cc7130fb019764691f22bab760d7fbc3de73f140b7a6e14f",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000007.txt",
+            "sha256": "cbb7cfeb913ea34ea7ce5624e4be1ac0cbcae92af407c89e81188bee093a8d08",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000008",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000008.png",
+            "sha256": "1d39a30d2d6d3b5b279c4ff3601a96d836a0613de3ab2eb2a1fb78d3c926980c",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627654350196
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000008.png",
+            "sha256": "fb15d8823a426e75dece8d085f9451208b96e9e717c760041c0d5fa7cb5ecf2f",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627654405763
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000008.png",
+            "sha256": "a48da3d7442b65304d2f0504f9a61561e1a1aea9694c6e9d5fcd81283af7886a",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627685606383
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000008.png",
+            "sha256": "315fd8826a495f11d578785544637cbe0ba54be0fca5a1bdfd309cb867faed84",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627679864787
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000008.png",
+            "sha256": "35b0c0c24c3f768a751770e093135b72f106239151214966c006a0bb2ab82d82",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000008.png",
+            "sha256": "037bc97ce3f387d7db90c79a67af25f3731ad1c7ec9376f980ab8c7a2f271354",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000008.png",
+            "sha256": "5e5800471803dc4e87691a1dc3fb72544ca82ee72f4a7e1b007f701088b94ddb",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000008.txt",
+            "sha256": "57a373862e7adcd027df15d7b2360c8af2da4f2fba08ce252d3c4792b5a6fa68",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000008.png",
+            "sha256": "6e27340e2445bfcffea08c441a4634a95a3b9743230a2bf8d2a2b471cc97c204",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000008.png",
+            "sha256": "88a16afa11de28cefd40ed2e3ce49f7b8efaa1718acd36ee3e32b0a4ec1455db",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000008.png",
+            "sha256": "eb5a4c67e5ab56357e1ba9b7a1747a3f88d0a7fbe3374ea24248e95044480729",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000008.txt",
+            "sha256": "0d0e9211733aaeebbab0d13419d976d7aebf05762070ef61f1eccf961b14fb97",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000009",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000009.png",
+            "sha256": "5e177bcb3e5faff062b6e18aaf1c87a930708453c513de798681e23b6ae33c20",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627787663764
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000009.png",
+            "sha256": "ab7c0086e2013dea7de715da68b54a6b3945a7bbaac38f5509555892e96f7136",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627787718899
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000009.png",
+            "sha256": "e2ebaf67e5068dd5c33de714e7a7c53cd0815b4ff550c5b32e378eaf0ba5ec7e",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627751160335
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000009.png",
+            "sha256": "aaaef361e13223a3c2a3c14fa583128adcfbfe82d6127147978c019fb511816f",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627750428262
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000009.png",
+            "sha256": "5c1af6a6fa5d6b222541d58dbb08b731aebb5baea2801e5efdd21ae1c66b06e5",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000009.png",
+            "sha256": "5a1dff4f04c060a4b9f0fff5f1ca4757f696eb76640b1d8ad7ed692e0f660a1e",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000009.png",
+            "sha256": "8837176ebe8164cff52490646d3334a3fda1634cf9f4ccaa4f3d59c8d1745604",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000009.txt",
+            "sha256": "d91e8507f50cf495256582e818fc2f56cc6982ced366560109844e89239b1c57",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000009.png",
+            "sha256": "54c9577cfb59803998136dd14e1b096767cd78828e764136bb3c80bebe66dd47",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000009.png",
+            "sha256": "95073a6b6b592a2ab1ea0ca34ce82988689aa098837a2271bc1e9f228a3ae6aa",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000009.png",
+            "sha256": "d772bd4f2f54c52a672e7b7ccbc7b8d95182bce55a3fda6dcca29a48d51572a9",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000009.txt",
+            "sha256": "4891320012dbde5fb06895323874ebde394390f80a27d6154e8ba807f10f9ce5",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000010",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000010.png",
+            "sha256": "d4f0e39cd9bd3b44d88099ae5d9c9ebb9525f23b45a167201fc11e5ebb01fb7b",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627854322684
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000010.png",
+            "sha256": "dc10c60551546572489b57e3c3ef4b8bae3c99a95afa69755b56c37e5b8e6aa6",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627854377787
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000010.png",
+            "sha256": "c68af10acee8923b94d90f0196fa6fe22eb6932228df00dd9ce9530fe34f61d9",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627887530833
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000010.png",
+            "sha256": "da1668f54ced9dacd77e36f0140216801c659afffb875beb64ed6d1e178ba730",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627883762648
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000010.png",
+            "sha256": "cd52e9966eba21e6612987085f45ef880f73e6644e90edb0187f9e9e05e4f212",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000010.png",
+            "sha256": "d45c6c9ac531aad13701459947b4c6c825c0a53d693affaaa27d1ba65cd795e7",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000010.png",
+            "sha256": "390a1a4cfdee6c6e71ed1ffcf8c2bd133caddeac7f68a152aa27171817b02062",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000010.txt",
+            "sha256": "651cbd17d7066493b95b9ecc65709782eff93d75f85aef58c5d84e9ab481a1c6",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000010.png",
+            "sha256": "81a98c0b0a2f82b9f1c8d8f06947583e7019085afd199402577fbab50dcadd49",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000010.png",
+            "sha256": "e15e8c3162ee164d6adf94305b657ce85658348296e1b6baf1bc254472250c76",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000010.png",
+            "sha256": "a8645e54d489084342dd34270ffc0f92698103e9b01f4c341b812beb1526abda",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000010.txt",
+            "sha256": "3a8238ab22ae3eed6a328cb03e554b106665041882ebb79eb36fd0f182eead45",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000011",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000011.png",
+            "sha256": "642f60e2c1c0d12cfb157bbd6c778f94d5f201c8415b42eebc644ff5d2e4aba7",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627987641196
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000011.png",
+            "sha256": "6f26bde734ff216efce9c1e7b1c233c7e9b5f614f5aac47cc0cc1b0b489deccd",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216627987696195
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000011.png",
+            "sha256": "f0ef6f17b500668ba691c273d05405c48f965aa3fc536fe3ad634a8aa884624f",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627954056653
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000011.png",
+            "sha256": "c6f079dfa68754524981019938923654a9cf26849caf05742fd34422404c3757",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216627948960415
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000011.png",
+            "sha256": "f27fbce61a7ed1f3480dcf5ca0b4d93034d89753d6e2850eea7d84dea32c8d10",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000011.png",
+            "sha256": "1fe8ca318e8c79314ca849089b53ae9fbdd5c084fa20c26dd6a780224fa33627",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000011.png",
+            "sha256": "f7c5c6923c02c74b1aa40d451b959bdf1dad2a5a3a25baca48eda621e875126c",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000011.txt",
+            "sha256": "740d253374b3f6cff4d70c4a07cc22d9f84fed872263170f5be87cc929bcee4d",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000011.png",
+            "sha256": "ece2cd4ca18d2dbd158cfbdfee2f59619df81898351723cf813996e27e545a42",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000011.png",
+            "sha256": "0327ef54081688ac350ac10e97c17dabf01fde029baa9c808d668737c9e18fd5",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000011.png",
+            "sha256": "5e2df28f0f9c5bae6b2e1cb5b5d7450ec3959a93521060ee3ec9186fcec8a355",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000011.txt",
+            "sha256": "b81065c886247a3bc5f8fef6cee474ed877d49c8c20cbc27d8768e0332d53a1b",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000012",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000012.png",
+            "sha256": "276fa6dd67188ef11398fc08b2f88d1b416a60f06dc87155d6f7fbd0b51e08a4",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628054300252
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000012.png",
+            "sha256": "411db7a8201bfc94df21a0773f4b6345f0b1bcbe446a954e5b9ab771e5a76fc0",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628054355867
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000012.png",
+            "sha256": "b2eef89a42712c811b17ec880847e7871a2fd2f6e7a9d091a2687259ea52978e",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628080318753
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000012.png",
+            "sha256": "91941a5186402f0913054405270898568c401a87ccb344e600fca26aabf50db0",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628079885255
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000012.png",
+            "sha256": "bb6dd6000fb98f8af3c546a0268dd394f45d61cdfb687070e87ab1f6dea7dec2",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000012.png",
+            "sha256": "af73704ac51e74e45dad0a9207e29870c6741e1ce48b2022a76c818a7294aedc",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000012.png",
+            "sha256": "7820b242b32024d55fb4d2535effc760e2eda950cfe073c35aaccfaa3bbb5acd",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000012.txt",
+            "sha256": "81e7b495f99821ba628d9f72589779a978f034f48914f5fbfdce587ace69f610",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000012.png",
+            "sha256": "2831888d5825472c540c15e94de59786950040ac61e5c639bb55e77ede412a4a",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000012.png",
+            "sha256": "7dd4db14ec6c3a85db7e1db4813a4a210eb6faa240fd320f1af88e1903e1680d",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000012.png",
+            "sha256": "a9037abd0460c8bd5167bb40f92cc58bb22b7f8a288616af902bb812a4ce426d",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000012.txt",
+            "sha256": "0cf69e9332a5e2fe995ae55faeda4803d12978df2e5adb39e57023d81108ee5e",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000013",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000013.png",
+            "sha256": "9a2e11fc14d09ed6e4511020837e4ef3d4a282443a943782716284bad02863c4",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628187618820
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000013.png",
+            "sha256": "8cffe36bed7e0abd19308f579ae4f8590c09f22fc702f191c2ea5c3991421323",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628187674683
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000013.png",
+            "sha256": "f04b65501bff3ec51a54cb9f41480e9672a44218c8d6f54ee65b4f9d66f3b959",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628152666946
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000013.png",
+            "sha256": "9340d9fd84656d0d1f2c07612df9559277cd83ef81fd540b7470e3aea311e027",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628154961649
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000013.png",
+            "sha256": "03b61f4eb6bf68ca1f94aadc9c36edc153195af2a29d7c16b8cb6a989ed12594",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000013.png",
+            "sha256": "628d4fdaa9e084d867c215552c0900c94b16ae3fd50abfefda83c7025f1694d6",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000013.png",
+            "sha256": "0ad314af5e8d5754b446826666fc6c3a83c92eee685aabdbf1f1bfe8b67ad34c",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000013.txt",
+            "sha256": "73484ef718245ea86228a2da4d1bf823147ce0df483ebff7b1ed37873e9e5903",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000013.png",
+            "sha256": "12027eb02e4523151d4e4bf44746b38cbe9f3ca4bc4841c1d1cc604a2b535be1",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000013.png",
+            "sha256": "e61289845756d344af9c612ba227031d5fa4fa9017747fb05c5325b91a65f731",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000013.png",
+            "sha256": "eccb5d268ad2dba9a5f5833a30cb2cb967676133a3de6d5d791842539e903601",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000013.txt",
+            "sha256": "f1a75a0495fc6876fb65a571c1a2256df6e1320279575dfc7f77931dadc30483",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000014",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000014.png",
+            "sha256": "f119e020da25f902a888639971f9457efdbfb57a44982e2a51b3d38be531ab36",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628254278628
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000014.png",
+            "sha256": "d333423d0e4e9c07ebe3bbefd3e001a585ff0752d4f1d7d7cc60dbe1d231edc0",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628254328763
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000014.png",
+            "sha256": "8ada87aa9c5989371e686297ed4f92fe975f1f59a837b81a784096fcf984e6f9",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628282885060
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000014.png",
+            "sha256": "c23436c05595550dd23abfae419cbf2479f67784ee2a738c69ec7727db4e915f",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628287876027
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000014.png",
+            "sha256": "7dfd2e80c317c85768c809564495b0b4172c88e788cf75f05397361aed132b97",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000014.png",
+            "sha256": "daafdaa5090cec385c230c9a007446561516c89979a663a5c0348c7348c793e2",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000014.png",
+            "sha256": "295c3fdd03b5544be1d819f3857f408402b69d96e9e4638c96f7d90bd6adcd38",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000014.txt",
+            "sha256": "167dd0321c238684d02742c15c01c37061d4c569d8acf0b94b8f82fb5ea1e441",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000014.png",
+            "sha256": "eab4a9690a6ae8ad836464488a7bd312039ab2386d10f1c0aca808b3f0b4ffa3",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000014.png",
+            "sha256": "e815e6850eb4ad12a1fcf7085a7f6c3c1c526e9ca01937a0af0aff4414d43b4c",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000014.png",
+            "sha256": "7e28f0823373f76a7f90553d4c36cad1d4b1569f33e7b7daf133042874dbaa4e",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000014.txt",
+            "sha256": "9df18e78023d207ba2088ad733e8480c0c887ab65f072f770204bde31d3cb11b",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000015",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000015.png",
+            "sha256": "59f5177e4cb4de89dabad955802a5ce51b4e18318aa9dcd1de2f96dfb6a0b9c9",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628387591764
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000015.png",
+            "sha256": "4ff5b960f52fa87817df9ef216be0edab60e62c683508eb8577c154d886bb561",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628387646811
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000015.png",
+            "sha256": "6f363fcfd6b8df5283e33bee19ee7fe2cd92f7d354530fbf4fd22435f71c35d1",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628355316868
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000015.png",
+            "sha256": "ea813381678dda1f357fbe1073f11333bd484fa39261e2562fac27f04f4abb13",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628346282068
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000015.png",
+            "sha256": "2222736d233b60f842efec6b49887a88dc4eb7a2a61e6fe29723e4c555897b47",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000015.png",
+            "sha256": "7a6758ba9903139d7cb98b6f0a70be723d1aa29f8f16df1326b47de076d148e4",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000015.png",
+            "sha256": "74def0a41807b9ea1544fb66da832d6175b53e2fa28b80c571e227eb4459a84c",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000015.txt",
+            "sha256": "e6f2d28abdc3ccb5de44287cebb3ed0a1c7802b8fe9b166bbb0385df4912d07b",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000015.png",
+            "sha256": "efe6fa117c92f7a8cdfc4f5ceee5e0b0729867246b00a0652c2077f747b20441",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000015.png",
+            "sha256": "e00af38ea127ceec5eba789b4e39a0074131227102e169994836a790d2c67e36",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000015.png",
+            "sha256": "9b07ae87472a139f33dc9de430293b8e8a8436c2df0dd0ba8c794c1bf07e5ba6",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000015.txt",
+            "sha256": "f9ee40aed1e7e44a393644f800c8241d6031233ead1fabf6a99c6d64d75faf33",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000016",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000016.png",
+            "sha256": "6f6e19f37abcf575e5fbb563b3d714670e88aa9791a3908af7b7ce119d239cb4",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628454251436
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000016.png",
+            "sha256": "7ae335acfd0aaf08bd15ce841ad4e799ed5f2e3edf89ab61b34641896fcb7559",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628454305923
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000016.png",
+            "sha256": "f7c848c4293fd51579afa737927d8af05b492ed655fda5a9b922be0f0549e23c",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628481450218
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000016.png",
+            "sha256": "44cca8bb8378d97904c04f5a66dbbb80377a49bed263d2f74919a001cc0ff213",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628480057862
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000016.png",
+            "sha256": "994d3cd21f9cde7f35a033c185b32685fbc51f014b63ed4a545185cf8a7a0c63",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000016.png",
+            "sha256": "f31fd381792a0185963210ef25798227df053b12717174c2042f7ce022a7099f",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000016.png",
+            "sha256": "bc58238a268fb47a0f8224fca5ca77145fb1a49aa70ac466930e1daa62a723cb",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000016.txt",
+            "sha256": "8f0830afa264b47f0968e1ca7eeddd483eb6842381820d612750128b6bef138d",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000016.png",
+            "sha256": "4cb93fa46cb60f2a0f9e00851f6cac77dc89ccae65620ac4c50e55f09e247afa",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000016.png",
+            "sha256": "6f7fe24045d3175d31ce5c000e72d6aff8c95e6a784b51b262708553842c07a7",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000016.png",
+            "sha256": "262fcebea3405e200c9910e40a61a289e832e5ed8e88b4d48a85c42dcd844792",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000016.txt",
+            "sha256": "1f18243319da7be3ae5a19909fdef3afe3f40cf771b2e90988df7c2dda3ca002",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000017",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000017.png",
+            "sha256": "c44f1c5608126070c029b357e8fc156981dd8ae609de545b89da22c44364aaf1",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628587569524
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000017.png",
+            "sha256": "19ee2e5175f41dcd59a3eea373e3991b5078e78f896fcbd96250624fc03a5a60",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628587625139
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000017.png",
+            "sha256": "6c1a6a2bc529d4b398b0b4d06c604008cc6807e99125cf3333c6426f2b79ac7a",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628553842757
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000017.png",
+            "sha256": "50f936e99f2ed7e1046849fe0b09cdeac4146465e2bf1418d821a930c76f1b95",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628554997808
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000017.png",
+            "sha256": "ecd100506207665beecf16743faa8af18488079018144fb660bb28367a0e7438",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000017.png",
+            "sha256": "b4fc7cf459f8009ff5cef190ae2d5f308ad6252cd6f5c8290d88cf37443a6cd3",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000017.png",
+            "sha256": "d0ddcddae315cd0f5cfd6e71d9718b3e6ce4489b82e23788138e1db224e67a4f",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000017.txt",
+            "sha256": "e358331a2c9bb7a08d06e177a14fa4cf4d69445726a6e76c3625c74d8d5310be",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000017.png",
+            "sha256": "6919a48054546289df7305c9dc65d76862372b22be208c18f6a2a3412bc39a88",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000017.png",
+            "sha256": "7c2bba1383c779ac8d0b977bf1e3151a08a3bd5d0cf2d6921c4237b3c9e8a7d6",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000017.png",
+            "sha256": "1af5d76e2e8090bddd8a4ccbc1094f78f7d9bbaa7d1c6b834caba2bc54c66070",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000017.txt",
+            "sha256": "71c36618b9d94779002a45c02c587356f69e4f2f0b605a9517ff72b286891bc5",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000018",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000018.png",
+            "sha256": "cbd237cbaf5e8f18e159c0fb8d88bab86fcf98f53e80ee6745848c0fa4ffe013",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628654228628
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000018.png",
+            "sha256": "1ba01719315a9366191c595edfa0f5e1452c1f63ea9c16e6f77d2b8a1efd7972",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628654289707
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000018.png",
+            "sha256": "fc4ca25f38c296d235e6e8a8b2dbf272f9056c4341178559a4ca66e7d166c98d",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628684199589
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000018.png",
+            "sha256": "ad840daeb3285899fe9381149e7229000eb7e96d29ee15cf7a3320ed05a6ddc9",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628689401704
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000018.png",
+            "sha256": "bbe63ddd7715bb2ac9e4d193eb310b7f7d436592db5549b362ceb8e5a15ad23f",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000018.png",
+            "sha256": "c1b7e86b078467f15199a629c43313843cfed57164802d0cda1b82eaa62d8696",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000018.png",
+            "sha256": "31b0a9529182769ed6f251cf72ea9776b8a83fe12f879ec502d22bc3889125e2",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000018.txt",
+            "sha256": "709df06092c9449b6375f5a04e6be90d772d4f678ee19a3d73f83572453d4b12",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000018.png",
+            "sha256": "26f83cbc4e5dcf8f02d77a2bd857f54b19ba3c0c8b470eb4202d142873de8e9f",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000018.png",
+            "sha256": "409e7cdc3f856af4dc5f943d2073c465075196c78c720740ea9042db498ab637",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000018.png",
+            "sha256": "01e918a67c5da306eb7fcffab6b021d51cc8610c89c3fb07cdf372fc328f0c6a",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000018.txt",
+            "sha256": "f583e35125063702f13c55043fee732991e8574fd2cbd66537c19e6cace36603",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    },
+    {
+      "stem": "000019",
+      "cameras": {
+        "rgb": {
+          "K": [
+            [
+              764.5138705813054,
+              0.0,
+              579.5470123291016
+            ],
+            [
+              0.0,
+              764.5138705813054,
+              153.00541305541992
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.29918420530585865,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_left/000019.png",
+            "sha256": "467f6d1713ac81429e107ca6d591ec803efd625e834cb8a50c20aa4c600c2715",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628787547252
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/rgb/img_right/000019.png",
+            "sha256": "504d6edea4ff4eb12f9aea5e01af0b12bbbbc9017a0c8a6641d0c90dee283b4d",
+            "shape": [
+              384,
+              1224,
+              3
+            ],
+            "dtype": "uint8",
+            "recorded_time_ns": 1628216628787608435
+          }
+        },
+        "thr": {
+          "K": [
+            [
+              387.78695052062903,
+              0.0,
+              300.8201370239258
+            ],
+            [
+              0.0,
+              387.78695052062903,
+              151.62576293945312
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "baseline_m": 0.3038995142414822,
+          "left": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_left/000019.png",
+            "sha256": "51ce45431903171d7bb6a4e642c62725fe8b9308864e39219877d5ed60134e8e",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628756567159
+          },
+          "right": {
+            "path": "results/ms2-day-replication/pilot/sync_data/_2021-08-06-11-23-45/thr/img_right/000019.png",
+            "sha256": "e6e107a2524f75dd73cd78180f20904e3a176a9bbb0d88c62eed567998601397",
+            "shape": [
+              256,
+              640
+            ],
+            "dtype": "uint16",
+            "recorded_time_ns": 1628216628747844228
+          }
+        }
+      },
+      "references": {
+        "rgb": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth/000019.png",
+            "sha256": "17c00051fde501a47228ed45d4d19f284aa6dfb2fdc5e84d902d0cc52200cfb3",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_multi/000019.png",
+            "sha256": "d01ef3798a5b9f663bd9bffc1f2dee35cd2c6e52c25ffce8089f61e2baf7f489",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/rgb/depth_filtered/000019.png",
+            "sha256": "266bc6ebabf9d0f341de4dfa1615f7981b143f668e37c7eae14ac2fb5f4516b2",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/rgb/000019.txt",
+            "sha256": "478e26c1403152348fb730e8c42780f6c407afae95d0279d2bd5a43fcd27d8f4",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        },
+        "thr": {
+          "depth": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth/000019.png",
+            "sha256": "a76aa17621db09a485c47036cc21e297337d5290ec7dea2ca8db6cab5aa76c2a",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "single-scan LiDAR"
+          },
+          "depth_multi": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_multi/000019.png",
+            "sha256": "7ceb8398c6383c85be943ef82d5b52722ceaed33fa0fef4dd4dd41c3c96d3a03",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "32-scan pose/ICP aggregate"
+          },
+          "depth_filtered": {
+            "path": "results/ms2-day-replication/pilot/proj_depth/_2021-08-06-11-23-45/thr/depth_filtered/000019.png",
+            "sha256": "06f9fae9f182181d955041b0f113420a4937b3ed2446afc3e372785094bd5113",
+            "meters_per_code": 0.00390625,
+            "zero_invalid": true,
+            "provenance": "aggregate filtered using stereo consistency and a learned stereo network"
+          },
+          "pose": {
+            "path": "results/ms2-day-replication/pilot/odom/_2021-08-06-11-23-45/thr/000019.txt",
+            "sha256": "e33431d73ab651c5ac6e5a77ad1187f1f23a015488fd6e535ecca28b0f21023f",
+            "source": "GNSS/IMU-derived camera-local reference,not independent surveyed groundtruth",
+            "pose_direction_verified": false
+          }
+        }
+      }
+    }
+  ]
+}

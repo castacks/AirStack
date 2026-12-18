@@ -1,6 +1,6 @@
 # T98-R targeted EXP-048 recovery
 
-**Outcome D.** Existing access could not list the historical archive.
+**Initial attempt (outcome D).** Existing access could not list the historical archive.
 The Box API returned HTTP 401 for the previously supplied credential on
 the known [project folder](https://app.box.com/folder/428559630945).
 The existing rclone configuration failed to load. The expected local
@@ -27,3 +27,20 @@ and rectification records, the original per-camera timestamp files,
 and timestamp-bound metric left-camera poses with their frame and
 direction provenance. No source input or staging receipt can be
 issued until the files are accessible.
+
+## Recovery with renewed access
+
+**Outcome B supersedes the initial access-blocked outcome.** The new
+read-only credential listed [EXP-048](https://app.box.com/folder/430950285110).
+The live manifest returned the expected 524-member inventory and confirmed
+20 original stems per camera. The two full source archives are excluded.
+
+The single gzip stream was read to verify the full archive SHA-256.
+Only 151 selected source/metadata members were written locally. All
+matched the Box manifest, including 80 original PNGs, 40 poses, and
+the applicable clocks, calibration and source readme. The source
+manifest independently bound each camera PNG to its original size,
+dtype, hash and integer timestamp. See [integrity](pilot-integrity.json)
+and [source bindings](pilot-source-manifest.json). Pixels and derived
+depth and validity masks are outside Git under
+`/root/ore-ms-artifacts/t98-r-exp048/`.

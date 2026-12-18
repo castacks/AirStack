@@ -224,10 +224,11 @@ segment was accessible in the inspected workspace. No segment was
 selected and no empirical geometric or atmospheric forecast evaluation
 ran. [T98 evidence](physics-sil/tide-t98/README.md)
 
-**T98-R outcome D.** The targeted EXP-048 archive could not be listed
-with existing Box access. Historical records identify the 20-frame
-pilot and verified archive hash. No recorded observations were staged
-or evaluated. [Recovery receipt](physics-sil/tide-t98/TARGETED_RECOVERY.md)
+**T98-R outcome B.** Renewed Box access recovered the verified EXP-048
+20-frame pilot. The limited CPU run returned 19 RGB and six LWIR
+two-view estimates. Pose discrepancies use the nominal supplied
+reference. Trajectory evaluation remains unsupported.
+[Pilot results](physics-sil/tide-t98/EMPIRICAL_VO_BASELINE.md)
 
 ## Traceability and gates
 
