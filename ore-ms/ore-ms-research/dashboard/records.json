@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T103",
+  "through": "T104",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "acfb44a54cc08d32bd65a8b6c532958b4070a783",
+  "source_revision": "0210107b9a40e5a775ff8a83a528645061339825",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -547,8 +547,17 @@
       "DEVELOPMENT ONLY",
       "Landmark decisions changed with no material realized information benefit",
       "Disposition B. G2 changed 490/576 RGB decisions versus G0 and 404/576 versus G1. Realized information did not clear the materiality gate. Short RGB PnP returned 142/144/139 estimates in G0/G1/G2.",
-      null,
+      "0210107b9",
       "physics-sil/tide-t103/README.md"
+    ],
+    [
+      "T104",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "M11 evidence consolidated with full acceptance still open",
+      "Disposition B. T104 reconciled 221 requirements, tasks and gates and closed the evaluated MS² pilot selection mechanism. M11-R1 remains conditionally accepted, INT-17 remains OPEN / HOLD, and M12 physical execution remains deferred.",
+      null,
+      "physics-sil/tide-t104/README.md"
     ]
   ],
   "findings": [
@@ -1190,6 +1199,25 @@
         "physics-sil/tide-t103/INFORMATION_TRANSFER_ANALYSIS.md",
         "physics-sil/tide-t103/PROSPECTIVE_DECISION_EVALUATION.md",
         "physics-sil/tide-t103/results.json"
+      ]
+    },
+    {
+      "id": "T104-evidence-review",
+      "milestones": [
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "M11 evidence consolidated with full acceptance still open",
+      "detail": "Disposition B. T104 reconciled 221 requirements, tasks and gates and closed the evaluated MS² pilot selection mechanism. M11-R1 remains conditionally accepted, INT-17 remains OPEN / HOLD, and M12 physical execution remains deferred.",
+      "sources": [
+        "physics-sil/tide-t104/README.md",
+        "physics-sil/tide-t104/M11_CONSOLIDATED_EVIDENCE_REVIEW.md",
+        "physics-sil/tide-t104/REQUIREMENTS_TRACEABILITY_MATRIX.md",
+        "physics-sil/tide-t104/PREDICTIVE_INFORMATION_TRANSFER_SYNTHESIS.md",
+        "physics-sil/tide-t104/RESEARCH_CONVERGENCE_DECISION.md",
+        "physics-sil/tide-t104/review.json"
       ]
     }
   ],
@@ -2134,13 +2162,27 @@
         "LWIR pose support",
         "BLOCKED"
       ]
+    ],
+    "T104": [
+      [
+        "Evidence and requirements reconciliation",
+        "PASS"
+      ],
+      [
+        "Full M11 acceptance",
+        "INCONCLUSIVE"
+      ],
+      [
+        "M12 physical execution",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-19",
   "latest_result_label": "Landmark decisions changed with no material realized information benefit",
-  "next_decision_label": "Close prospective landmark selection on the MS² pilot",
-  "next_decision_detail": "Record the bounded T103 findings at the M11 evidence review.",
+  "next_decision_label": "Review one stationary M12 candidate dossier offline",
+  "next_decision_detail": "Assess named rig, independent references, timing and custody against existing PHY-28 readiness requirements.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T103",
   "runtime_name": "airstack-dev-372"

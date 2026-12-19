@@ -282,6 +282,18 @@ establish physical accuracy or covariance calibration. This closes the
 bounded pilot selection study. T102 remains B and M12 HIL remains deferred.
 [T103 evaluation](physics-sil/tide-t103/README.md)
 
+## T104 consolidated scientific evidence and convergence
+
+**Disposition B.** The 13-domain review supports scoped mathematical,
+software and scientific contributions and reconciles 221 requirement,
+task and gate rows. Full M11 acceptance remains open. M11-R1 conditional
+acceptance and R4 Option A retain their scope, including INT-17 OPEN /
+HOLD, exact cadence FAIL and sealed geometry NOT EXECUTED. T102's failed
+materiality gate and T103 exploratory B are preserved. The evaluated
+MS² pilot selection mechanism is closed. M12 physical execution is
+deferred with no qualified candidate, and M13 remains pending.
+[T104 review](physics-sil/tide-t104/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

@@ -753,6 +753,26 @@ def verify_science(records):
                 and ("Disposition " + expected + ".") in findings["T103-decision-transfer"]["detail"],
                 "T103 dashboard claims differ from the frozen decision transfer")
 
+    if "T104" in statuses:
+        base = "physics-sil/tide-t104/"
+        review = json.loads(local_path(base+"review.json").read_text())
+        matrix = read_csv(local_path(base+"requirements.csv"))
+        t102 = json.loads(local_path("physics-sil/tide-t102/results.json").read_text())
+        t103 = json.loads(local_path("physics-sil/tide-t103/results.json").read_text())
+        require((records["through"] != "T104" or records["latest_scientific_result"] == "T103")
+                and statuses["T104"] == "DEVELOPMENT ONLY"
+                and review["disposition"] == "B" and review["new_experiments"] == 0
+                and len({row["id"] for row in matrix}) == len(matrix) == review["traceability"]["rows"]
+                and review["m11_full_acceptance"] == "open" and review["int17"] == "OPEN / HOLD"
+                and review["m12_physical_execution"] == "deferred"
+                and t102["disposition"] == review["t102"]["disposition"] == "B"
+                and not t102["material_pose_information_skill"]
+                and t103["disposition"] == review["t103"]["disposition"] == "B"
+                and t103["rows"] == t102["pair_rows"] == review["t103"]["rows"]
+                and review["pilot_landmark_selection"] == "closed at evaluated scope"
+                and "Disposition B." in findings["T104-evidence-review"]["detail"],
+                "T104 dashboard claims differ from the consolidated evidence receipt")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

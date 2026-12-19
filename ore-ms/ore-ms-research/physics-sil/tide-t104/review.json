@@ -1,0 +1,47 @@
+{
+  "baseline": "0210107b9a40e5a775ff8a83a528645061339825",
+  "disposition": "B",
+  "scope": "evidence review",
+  "research_contributions": "supported in bounded scopes",
+  "m11_r1": "conditionally accepted within submitted scope",
+  "m11_full_acceptance": "open",
+  "int17": "OPEN / HOLD",
+  "r4_native_writer": "PASS",
+  "r4_exact_cadence": "FAIL",
+  "r4_sealed_geometry": "NOT EXECUTED",
+  "m12_physical_execution": "deferred",
+  "m12_phy28_readiness": "no qualified candidate",
+  "m13": "pending authorization",
+  "pilot_landmark_selection": "closed at evaluated scope",
+  "t102": {
+    "disposition": "B",
+    "rows": 792,
+    "materiality_gate": "FAIL"
+  },
+  "t103": {
+    "disposition": "B",
+    "exploratory": true,
+    "rows": 792,
+    "rgb_rows": 576,
+    "g2_changed_rgb_rows_vs_g0_g1": [490, 404],
+    "relative_weakest_information_percent_vs_g0_g1": [5.45, -4.07],
+    "rgb_pose_returns_g0_g1_g2": [142, 144, 139],
+    "pose_superiority_established": false
+  },
+  "traceability": {
+    "rows": 221,
+    "issued_requirements": 67,
+    "canonical_tasks": 105,
+    "unique_acyclic_dependencies": 147,
+    "acceptance_conditions": 21
+  },
+  "verification": {
+    "regression_tests_passed": 19,
+    "regression_tests_skipped": 1,
+    "skipped_check": "M11 independent fusion row-level recomputation requires the omitted decision table",
+    "original_r1_traceability_hash_verified_from_frozen_commit": true,
+    "current_r1_traceability_has_append_only_extensions": true
+  },
+  "next_recommendation": "Submit one Director-supplied stationary M12 candidate dossier for offline qualification review.",
+  "new_experiments": 0
+}
