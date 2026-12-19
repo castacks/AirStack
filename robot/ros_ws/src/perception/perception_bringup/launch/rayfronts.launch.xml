@@ -68,7 +68,7 @@
     <env name="HYDRA_FULL_ERROR" value="1"/>
     <!-- Long mapping runs fragment the CUDA allocator (OOM with tens of GiB
          "reserved but unallocated"); expandable segments avoids that. -->
-    <env name="PYTORCH_CUDA_ALLOC_CONF" value="expandable_segments:True"/>
-    <env name="PYTORCH_ALLOC_CONF" value="expandable_segments:True"/>
+    <env name="PYTORCH_CUDA_ALLOC_CONF" value="$(env RAYFRONTS_CUDA_ALLOC_CONF expandable_segments:True)"/>
+    <env name="PYTORCH_ALLOC_CONF" value="$(env RAYFRONTS_CUDA_ALLOC_CONF expandable_segments:True)"/>
   </executable>
 </launch>
