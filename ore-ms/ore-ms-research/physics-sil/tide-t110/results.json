@@ -1,0 +1,190 @@
+{
+  "cpu": {
+    "exact_output_matches": {
+      "forecast_checks.json": true,
+      "fusion_checks.json": true,
+      "geometry_checks.json": true,
+      "learned_checks.json": true,
+      "legacy_checks.json": true,
+      "lwir_checks.json": true,
+      "multispectral_checks.json": true,
+      "posterior_checks.json": true,
+      "rgb_checks.json": true,
+      "stochastic_checks.json": true,
+      "fusion_decisions.csv": true
+    },
+    "timing": {
+      "forecast_checks": 0.0033378079533576965,
+      "fusion_checks": 2.406491587869823,
+      "fusion_latency": {
+        "frontend": {
+          "calls": 5184,
+          "p50_p95_p99_ms": [
+            0.11779763735830784,
+            0.17212822567671537,
+            0.23192386608570825
+          ],
+          "sum_s": 0.6420483468100429
+        },
+        "policy": {
+          "calls": 5184,
+          "p50_p95_p99_ms": [
+            0.015263445675373077,
+            0.02703196369111538,
+            0.03553356043994429
+          ],
+          "sum_s": 0.08641333458945155
+        }
+      },
+      "geometry_checks": 0.02373033296316862,
+      "learned_checks": 0.08654988603666425,
+      "legacy_checks": 0.0005307011306285858,
+      "lwir_checks": 0.004192677326500416,
+      "multispectral_checks": 0.08790758484974504,
+      "peak_rss_kib": 143552,
+      "posterior_checks": 0.5897226529195905,
+      "rgb_checks": 0.05278313718736172,
+      "stochastic_checks": 0.2508066017180681,
+      "total_s": 3.5123141068033874
+    },
+    "fusion_gain": -0.005718954248366013
+  },
+  "cadence": {
+    "status": "INCONCLUSIVE",
+    "reason": "RuntimeError: clock startup qualification failed: NO_MATCHING_CLOCK_CALLBACK",
+    "startup_events": 3,
+    "startup_native_dt_s": [
+      0.10000000149011612
+    ],
+    "journal_files": [
+      "clock-configuration.json",
+      "clock-startup",
+      "phases.jsonl",
+      "physics-post-steps.jsonl"
+    ]
+  },
+  "replay": {
+    "frames": 121,
+    "timestamps_exact": true,
+    "poses_exact": true,
+    "references_exact": 7,
+    "calibration_byte_match": true,
+    "stage_byte_match": false,
+    "rgb_byte_exact_frames": 0,
+    "depth_byte_exact_frames": 121,
+    "rgb_pixels_different": 26424971,
+    "depth_pixels_different": 0,
+    "max_finite_depth_error_m": 0.0
+  },
+  "wp03": [
+    {
+      "time_fixture_s": 0,
+      "reference": [
+        57,
+        30
+      ],
+      "interior": 793,
+      "boundary": 32,
+      "boundary_id_mismatch": 13,
+      "interior_hit_range_checks": 103,
+      "max_nonboundary_ray_error_m": 1.9192325382277886e-06
+    },
+    {
+      "time_fixture_s": 2,
+      "reference": [
+        62,
+        30
+      ],
+      "interior": 793,
+      "boundary": 32,
+      "boundary_id_mismatch": 2,
+      "interior_hit_range_checks": 67,
+      "max_nonboundary_ray_error_m": 1.9121110597097868e-06
+    },
+    {
+      "time_fixture_s": 5,
+      "reference": [
+        67,
+        30
+      ],
+      "interior": 793,
+      "boundary": 32,
+      "boundary_id_mismatch": 13,
+      "interior_hit_range_checks": 103,
+      "max_nonboundary_ray_error_m": 1.9192325382277886e-06
+    }
+  ],
+  "native_witness": {
+    "steps": 34,
+    "accumulator_matches": 34,
+    "first_sequence": 3,
+    "last_sequence": 36,
+    "wall_step_ms_min_max": [
+      6.121078,
+      13.530859
+    ],
+    "modeled_r4_window": {
+      "binary32_bits": "3dcccccd",
+      "step_ns": 100000001.49011612,
+      "per_step_bias_ns": 1.4901161193847656,
+      "predicted_20_step_native_bias_ns": 29.802322387695312,
+      "predicted_intervals_ns": [
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002
+      ],
+      "predicted_horizon_ns": 2000000030
+    }
+  },
+  "retained_wire": {
+    "historical_direct_ros_callbacks_verified": 12,
+    "historical_r4_tick_10_ns": 1300000019,
+    "historical_r4_tick_11_ns": 1400000020,
+    "historical_r4_projection": {
+      "binary32_bits": "3dcccccd",
+      "step_ns": 100000001.49011612,
+      "per_step_bias_ns": 1.4901161193847656,
+      "predicted_20_step_native_bias_ns": 29.802322387695312,
+      "predicted_intervals_ns": [
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002,
+        100000001,
+        100000002
+      ],
+      "predicted_horizon_ns": 2000000030
+    }
+  }
+}

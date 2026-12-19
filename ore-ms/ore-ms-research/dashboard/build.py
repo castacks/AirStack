@@ -871,6 +871,29 @@ def verify_science(records):
                 and "Disposition B." in findings["T109-scientific-convergence"]["detail"],
                 "T109 dashboard claims differ from the convergence and requirement receipt")
 
+    if "T110" in statuses:
+        base = "physics-sil/tide-t110/"
+        path = local_path(base+"results.json")
+        report = json.loads(path.read_text())
+        pin = json.loads(local_path(base+"evidence.json").read_text())
+        require((records["through"] != "T110" or records["latest_scientific_result"] == "T110")
+                and statuses["T110"] == "DEVELOPMENT ONLY"
+                and pin["disposition"] == "B" and pin["full_m11_acceptance"] == "open"
+                and pin["results_sha256"] == sha256(path.read_bytes()).hexdigest()
+                and pin["requirements_sha256"] == sha256(local_path(base+"requirements.csv").read_bytes()).hexdigest()
+                and len(report["cpu"]["exact_output_matches"]) == 11
+                and all(report["cpu"]["exact_output_matches"].values())
+                and sum(r["interior"] for r in report["wp03"]) == 2379
+                and not any(r.get("interior_id_mismatch") for r in report["wp03"])
+                and report["native_witness"]["accumulator_matches"] == 34
+                and report["retained_wire"]["historical_r4_tick_11_ns"]
+                    - report["retained_wire"]["historical_r4_tick_10_ns"] == 100000001
+                and pin["int17"] == "OPEN / HOLD" and pin["frozen_exact_cadence"] == "FAIL"
+                and not pin["tolerance_authorized"]
+                and pin["archive"]["sha256"] == pin["archive"]["box_readback_sha256"]
+                and "Disposition B." in findings["T110-native-qualification"]["detail"],
+                "T110 dashboard claims differ from the qualification and timing receipts")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

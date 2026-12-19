@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T109",
+  "through": "T110",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "d9078fa94ab39a3a9e67f7f14d72387cc61b448a",
+  "source_revision": "04e434502569702dbf9a18732d0f81f392f98802",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -601,8 +601,17 @@
       "DEVELOPMENT ONLY",
       "Current SIL investigation converged at its demonstrated scope",
       "Disposition B. T109 closed the T105 route-indexed navigation line. Full M11 acceptance and INT-17 remain open, M12 physical execution remains deferred, and M13 remains unauthorized.",
-      null,
+      "04e434502",
       "physics-sil/tide-t109/README.md"
+    ],
+    [
+      "T110",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "M11 science replay exact and native cadence root cause verified",
+      "Disposition B. All 11 frozen science outputs replayed exactly and the native geometric subset passed. Frozen R4 cadence remains FAIL from the binary32 step bias. INT-17 remains OPEN / HOLD.",
+      null,
+      "physics-sil/tide-t110/README.md"
     ]
   ],
   "findings": [
@@ -1343,6 +1352,22 @@
         "physics-sil/tide-t109/M11_REMAINING_GAPS.md",
         "physics-sil/tide-t109/DIRECTOR_DECISION_RECOMMENDATION.md",
         "physics-sil/tide-t109/review.json"
+      ]
+    },
+    {
+      "id": "T110-native-qualification",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "M11 science replay exact and native cadence root cause verified",
+      "detail": "Disposition B. All 11 frozen science outputs replayed exactly and the native geometric subset passed. Frozen R4 cadence remains FAIL from the binary32 step bias. INT-17 remains OPEN / HOLD.",
+      "sources": [
+        "physics-sil/tide-t110/README.md",
+        "physics-sil/tide-t110/M11_QUALIFICATION_REQUIREMENTS.md",
+        "physics-sil/tide-t110/INT17_DISPOSITION.md",
+        "physics-sil/tide-t110/results.json",
+        "physics-sil/tide-t110/evidence.json"
       ]
     }
   ],
@@ -2375,14 +2400,32 @@
         "Physical execution and integrated downstream qualification",
         "BLOCKED"
       ]
+    ],
+    "T110": [
+      [
+        "Original 11 science outputs exact",
+        "PASS"
+      ],
+      [
+        "Native WP03 bounded geometry",
+        "PASS"
+      ],
+      [
+        "Native R4 exact cadence",
+        "FAIL"
+      ],
+      [
+        "Full M11 and integrated runtime qualification",
+        "INCONCLUSIVE"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-19",
-  "latest_result_label": "Discrete navigation ran with identical adaptive strides",
-  "next_decision_label": "Review one named stationary PHY-28 candidate dossier offline",
-  "next_decision_detail": "Decide whether the two-second physical forecast-transfer question can be tested with independent references and qualified timing.",
+  "latest_result_label": "M11 science replay exact and native cadence root cause verified",
+  "next_decision_label": "Review the route-scoped R4 cadence amendment",
+  "next_decision_detail": "Director decision on measured timestamp bounds before a complete witnessed paired replay.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T107",
+  "latest_scientific_result": "T110",
   "runtime_name": "airstack-dev-372"
 }

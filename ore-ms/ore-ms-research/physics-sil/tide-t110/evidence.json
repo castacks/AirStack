@@ -1,0 +1,24 @@
+{
+  "baseline": "04e434502569702dbf9a18732d0f81f392f98802",
+  "disposition": "B",
+  "results_sha256": "c9fbabdb47f2ab128f7eba41391e761abb02683a8f245892d2560060362741c1",
+  "requirements_sha256": "f1a936633c902a6e55f82d459bbc0332aa166480e3a5a712087b9ce001b323c9",
+  "source_stage_sha256": "a6664a3bd426d28a6c958b046901e3b3fd9656909700ad3dfb9bb43e198fd6f7",
+  "native_image_manifest": "sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697",
+  "native_image_config": "sha256:b45a696338c10c984487b9b91a215b20c579afabc1f00a216dc43dacfb76bacd",
+  "archive": {
+    "local_path": "/root/ore-ms-artifacts/t110-qualification/t110-qualification.tar.gz",
+    "box_path": "ore_ms:ore-ms/ore-ms-research/T110-20261219/t110-qualification.tar.gz",
+    "sha256": "61724238d9f79d37694fd27d8b0794d630db1b915773b5812882cfb805238195",
+    "box_readback_sha256": "61724238d9f79d37694fd27d8b0794d630db1b915773b5812882cfb805238195",
+    "bytes": 79254244,
+    "member_manifest_sha256": "9fe56f50e93b7984c10623cfae59809b7b751517d21e07bf79f3cfc9440b4063"
+  },
+  "tests_passed": 30,
+  "full_m11_acceptance": "open",
+  "int17": "OPEN / HOLD",
+  "frozen_exact_cadence": "FAIL",
+  "tolerance_authorized": false,
+  "m12_hil": "deferred",
+  "m13": "unauthorized"
+}

@@ -348,6 +348,19 @@ INT-17 OPEN / HOLD, M12 deferred and M13 unauthorized. The sole
 recommended next step is offline review of one Director-supplied
 stationary PHY-28 candidate dossier. [T109 review](physics-sil/tide-t109/README.md)
 
+## T110 bounded independent simulator qualification
+
+**Disposition B.** All 11 frozen M11-R1 science tables replayed exactly,
+including the omitted fusion CSV. Native WP03 verified all 2,379
+non-boundary first hits and 273 ray ranges within 1.92 μm. Native T105
+depth and pose replay passed; RGB was not byte-identical. Direct evidence
+confirmed the constant binary32 step bias and cumulative timestamp
+deviation. The frozen R4 exact cadence remains FAIL and the fresh
+worker did not clear ROS startup delivery. INT-17 is OPEN / HOLD
+pending a Director decision on the proposed route-scoped tolerance and
+a full paired evidence retest. Full M11 remains open. M12 HIL is
+deferred and M13 unauthorized. [T110 qualification](physics-sil/tide-t110/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)
