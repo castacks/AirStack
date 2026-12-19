@@ -324,6 +324,19 @@ the strongest possible forecast effect on the exercised route. N0
 retained stride 2. The T106 scope closure, INT-17 hold and M12 deferral
 remain in effect. [T107 evaluation](physics-sil/tide-t107/README.md)
 
+## T108 navigation decision sensitivity
+
+**Disposition C.** T107's frozen utility globally favors maximum effective
+route advance within the bounded quality domain. Terminal label changes
+reach the same viewpoint. The retained degraded stride-2/3 runs returned
+every pose and all immediate factors, with minimum accepted adjacent
+inlier counts of 137 and 121 against the 12-inlier gate. The records
+supply no qualified issue-time mapping from predicted optical information
+to action-conditioned geometric admission. The conditional comparison
+did not run and the evaluated T105 navigation line is closed. T107
+remains C. Full M11 stays open, INT-17 held and M12 HIL deferred.
+[T108 review](physics-sil/tide-t108/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

@@ -1,0 +1,178 @@
+{
+  "disposition": "C",
+  "baseline": "235ae523e503dd364381c285ca799d6e8640e96e",
+  "protocol_sha256": "da452d2b733a32e4abd069461632a4a3ca04cddc2656547376a771e6f53d5b24",
+  "T107_disposition": "C",
+  "support_curve_normalized": {
+    "1": 1.0,
+    "2": 0.941747572815534,
+    "3": 0.8893203883495145,
+    "0": 0.0
+  },
+  "sensitivity": {
+    "corner_states": 15360,
+    "symbolic_pair_checks": 69120,
+    "incorrect_capped_progress_corners": 0,
+    "minimum_margin_3_vs_slower_by_remaining_group": {
+      "1": {
+        "0": 0.2400000000000001,
+        "1": -0.49708737864077673,
+        "2": -0.24388349514563115
+      },
+      "2": {
+        "0": 0.56,
+        "1": 0.2229126213592233,
+        "2": -0.24388349514563115
+      },
+      "3": {
+        "0": 0.88,
+        "1": 0.5429126213592234,
+        "2": 0.47611650485436885
+      },
+      "4": {
+        "0": 0.48,
+        "1": 0.14291262135922334,
+        "2": 0.07611650485436888
+      }
+    },
+    "selected_labels_at_corners": {
+      "1": [
+        1,
+        2,
+        3
+      ],
+      "2": [
+        2,
+        3
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        3
+      ]
+    },
+    "best_case_tie_thresholds": {
+      "0": {
+        "next_quality_to_tie_with_ideal_clearing": null,
+        "clearing_change_to_tie_at_best_supported_next_quality": 2.3333333333333335
+      },
+      "1": {
+        "next_quality_to_tie_with_ideal_clearing": 1.8070175438596492,
+        "clearing_change_to_tie_at_best_supported_next_quality": 1.5954692556634307
+      },
+      "2": {
+        "next_quality_to_tie_with_ideal_clearing": 1.9074074074074059,
+        "clearing_change_to_tie_at_best_supported_next_quality": 1.6343042071197407
+      }
+    }
+  },
+  "evidence": {
+    "support_curve": {
+      "1": {
+        "clean_admitted": true,
+        "clean_median_adjacent_inliers": 257.5,
+        "clean_immediate_factor_rate": 1.0,
+        "clean_available": 121
+      },
+      "2": {
+        "clean_admitted": true,
+        "clean_median_adjacent_inliers": 242.5,
+        "clean_immediate_factor_rate": 1.0,
+        "clean_available": 61,
+        "poses_returned": 488,
+        "graph_acquisitions": 488,
+        "attempts": 1872,
+        "accepted": 1872,
+        "immediate_attempts": 480,
+        "immediate_accepted": 480,
+        "degraded_min_accepted_adjacent_inliers": 137,
+        "degraded_median_accepted_adjacent_inliers": 235.0,
+        "degraded_max_accepted_adjacent_inliers": 266
+      },
+      "3": {
+        "clean_admitted": true,
+        "clean_median_adjacent_inliers": 229.0,
+        "clean_immediate_factor_rate": 1.0,
+        "clean_available": 41,
+        "poses_returned": 328,
+        "graph_acquisitions": 328,
+        "attempts": 1232,
+        "accepted": 1232,
+        "immediate_attempts": 320,
+        "immediate_accepted": 320,
+        "degraded_min_accepted_adjacent_inliers": 121,
+        "degraded_median_accepted_adjacent_inliers": 218.0,
+        "degraded_max_accepted_adjacent_inliers": 247
+      }
+    },
+    "hard_minimum_inliers": 12,
+    "hard_minimum_centered_3d_singular_m": 0.01,
+    "m08_quality_range_by_coordinate": [
+      [
+        0.8186662209403467,
+        0.9791719859289307
+      ],
+      [
+        0.8203044431930762,
+        0.9783509146370903
+      ],
+      [
+        0.8238825734534377,
+        0.9709415714430275
+      ]
+    ],
+    "m08_action_margin_minimum": 0.20068680930771166,
+    "m08_max_score_perturbation_vs_persistence": 0.005806717569204256,
+    "audited_m08_decisions": 320,
+    "retained_onset_clearing": {
+      "clearing": {
+        "ticks": 108,
+        "N2_N3_abs_error": [
+          0.017070079586624036,
+          0.016501427947764154
+        ],
+        "changed_actions": 0
+      },
+      "onset": {
+        "ticks": 131,
+        "N2_N3_abs_error": [
+          0.01634847759940564,
+          0.015393883609080262
+        ],
+        "changed_actions": 0
+      }
+    },
+    "t107_utility_effects": {
+      "N2": {
+        "utility_delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "completion_progress_gate": true
+      },
+      "N1": {
+        "utility_delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "completion_progress_gate": true
+      },
+      "N0": {
+        "utility_delta": 0.9263552096587464,
+        "ci": [
+          0.8184252710448991,
+          1.0246276076890835
+        ],
+        "completion_progress_gate": true
+      }
+    },
+    "route_support_forecast_mapping_admitted": false,
+    "comparison_executed": false
+  },
+  "int17": "OPEN / HOLD",
+  "m12_hil": "deferred",
+  "m13": "unauthorized"
+}

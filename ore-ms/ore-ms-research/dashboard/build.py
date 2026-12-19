@@ -833,6 +833,22 @@ def verify_science(records):
                 and "Disposition C." in findings["T107-route-stride"]["detail"],
                 "T107 dashboard claims differ from the route-stride evaluation")
 
+    if "T108" in statuses:
+        base = "physics-sil/tide-t108/"
+        report = json.loads(local_path(base+"results.json").read_text())
+        predecessor = json.loads(local_path("physics-sil/tide-t107/results.json").read_text())
+        require((records["through"] != "T108" or records["latest_scientific_result"] == "T107")
+                and statuses["T108"] == "DEVELOPMENT ONLY"
+                and report["disposition"] == report["T107_disposition"] == predecessor["disposition"] == "C"
+                and report["protocol_sha256"] == sha256(local_path(base+"PROTOCOL.md").read_bytes()).hexdigest()
+                and report["sensitivity"]["incorrect_capped_progress_corners"] == 0
+                and report["evidence"]["t107_utility_effects"] == predecessor["effects"]
+                and not report["evidence"]["route_support_forecast_mapping_admitted"]
+                and not report["evidence"]["comparison_executed"]
+                and report["int17"] == "OPEN / HOLD" and report["m12_hil"] == "deferred"
+                and "Disposition C." in findings["T108-decision-sensitivity"]["detail"],
+                "T108 dashboard claims differ from the decision sensitivity audit")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

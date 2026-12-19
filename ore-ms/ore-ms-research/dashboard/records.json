@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T107",
+  "through": "T108",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "1d74df3bc89ee35db98d40fa9a3e5e9bec714a27",
+  "source_revision": "235ae523e503dd364381c285ca799d6e8640e96e",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -583,8 +583,17 @@
       "DEVELOPMENT ONLY",
       "Discrete navigation ran with identical adaptive strides",
       "Disposition C. All eight paired histories completed. N1, N2 and N3 chose stride 3 throughout and produced identical acquisition schedules and pose results. N0 held stride 2.",
-      null,
+      "235ae523e",
       "physics-sil/tide-t107/README.md"
+    ],
+    [
+      "T108",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Frozen stride utility globally favors maximum route advance",
+      "Disposition C. The T107 action bound and retained support audit passed. Existing evidence did not qualify an action-sensitive support criterion, so the conditional comparison remained closed.",
+      null,
+      "physics-sil/tide-t108/README.md"
     ]
   ],
   "findings": [
@@ -1291,6 +1300,22 @@
         "physics-sil/tide-t107/NAVIGATION_POLICY_EVALUATION.md",
         "physics-sil/tide-t107/results.json",
         "physics-sil/tide-t107/evidence.json"
+      ]
+    },
+    {
+      "id": "T108-decision-sensitivity",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Frozen stride utility globally favors maximum route advance",
+      "detail": "Disposition C. The T107 action bound and retained support audit passed. Existing evidence did not qualify an action-sensitive support criterion, so the conditional comparison remained closed.",
+      "sources": [
+        "physics-sil/tide-t108/README.md",
+        "physics-sil/tide-t108/DECISION_SENSITIVITY_DERIVATION.md",
+        "physics-sil/tide-t108/OBSERVATION_SUPPORT_CRITERION.md",
+        "physics-sil/tide-t108/VALUE_OF_INFORMATION_EVALUATION.md",
+        "physics-sil/tide-t108/results.json"
       ]
     }
   ],
@@ -2295,13 +2320,27 @@
         "Box archive read-back integrity",
         "PASS"
       ]
+    ],
+    "T108": [
+      [
+        "Global ranking bound and frozen receipt checks",
+        "PASS"
+      ],
+      [
+        "Action-conditioned support admission",
+        "BLOCKED"
+      ],
+      [
+        "Fresh comparative execution",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-19",
   "latest_result_label": "Discrete navigation ran with identical adaptive strides",
-  "next_decision_label": "Review sensitivity of the frozen action utility",
-  "next_decision_detail": "Require a plausible observation-quality change to affect at least one feasible action before a further evaluation.",
+  "next_decision_label": "Close the T105 route-indexed navigation investigation",
+  "next_decision_detail": "Record action-conditioned observation-support qualification as the prerequisite for any further forecast-sensitive navigation work.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T107",
   "runtime_name": "airstack-dev-372"
