@@ -1,0 +1,46 @@
+{
+  "results_sha256": "cf5ddb8c00fe767d1170e6e6c96b6df3e84b2f09b2ddb3b3194c9f42b12fbbb3",
+  "t105_sha256": "a30dddf3adb205c40e499427eddb6814b3cd231bfdd8c5d7ae714cf05f57c83c",
+  "files_sha256": {
+    "clean.json": "41a4d996d6b5f76429a3254ed1e23e673da70f6b0939c60b64c631927dc391e5",
+    "history-107100.json": "a917fc645378e0ee1a74479a9c2a5fa40949651ab4dcee39bb3c0f549f8f3f49",
+    "history-107101.json": "8a1edc0ae95389653dac091833bebacf6f2f7c0855c26682027072e071dca609",
+    "history-107102.json": "8113b8ff402159e24988a3b9493af62e48ad203e361dc283298d915ffcf0b776",
+    "history-107103.json": "e0cdcf7408f64017fdd0b7d83054bdf8aeb136bf1058d7b6fe8f4e63442750fc",
+    "history-107104.json": "764f3b8a0bce69d6ad896cb17541f8fc7ce21a61ab7ce2d0bdacbe718feb4049",
+    "history-107105.json": "cc18d3db9be97da0092ad46cbb8831830e9aca930aa21b33e12373fe2a5b7617",
+    "history-107106.json": "88bb30317235aeb14086ef21c8703123ccf946c8191c10e6f1863b25eee5486f",
+    "history-107107.json": "63f1c25cb1132cdcf97c7eef8693738b4f7ad0c4aa9f71a32d8c124801eeb53d",
+    "onset-clearing-audit.json": "2b23bad24302d0ea05dadf0d51ea5e4ab193b5e0b16274c5c1447afa0db25e00",
+    "results.json": "cf5ddb8c00fe767d1170e6e6c96b6df3e84b2f09b2ddb3b3194c9f42b12fbbb3"
+  },
+  "onset_clearing": {
+    "clearing": {
+      "ticks": 108,
+      "N2_N3_abs_error": [
+        0.017070079586624036,
+        0.016501427947764154
+      ],
+      "changed_actions": 0
+    },
+    "onset": {
+      "ticks": 131,
+      "N2_N3_abs_error": [
+        0.01634847759940564,
+        0.015393883609080262
+      ],
+      "changed_actions": 0
+    }
+  },
+  "archive": {
+    "box_path": "ore_ms:ore-ms/ore-ms-research/T107-20261219/t107-navigation-evidence.tar.gz",
+    "local_path": "/root/ore-ms-artifacts/t107-results/t107-navigation-evidence.tar.gz",
+    "sha256": "dcae4ebe3348a26da6db9fe3d7cf768c0853df26c2d50617f3e73d499a7ca899",
+    "box_readback_sha256": "dcae4ebe3348a26da6db9fe3d7cf768c0853df26c2d50617f3e73d499a7ca899",
+    "bytes": 708518
+  },
+  "m11": "full acceptance open",
+  "int17": "OPEN / HOLD",
+  "m12_hil": "deferred",
+  "m13": "unauthorized"
+}

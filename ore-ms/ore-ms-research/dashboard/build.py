@@ -814,6 +814,25 @@ def verify_science(records):
                 and ("Disposition " + expected + ".") in findings["T106-temporal-graph"]["detail"],
                 "T106 dashboard claims differ from the pose-graph and evidence receipts")
 
+    if "T107" in statuses:
+        base = "physics-sil/tide-t107/"
+        report_path = local_path(base+"results.json")
+        report = json.loads(report_path.read_text())
+        evidence = json.loads(local_path(base+"evidence.json").read_text())
+        changed = any(h["comparison"]["N2"]["different_acquisition_schedule"] for h in report["histories"])
+        require((records["through"] != "T107" or records["latest_scientific_result"] == "T107")
+                and statuses["T107"] == "DEVELOPMENT ONLY"
+                and report["disposition"] == "C" and not changed
+                and report["admitted_positive_strides"] == [1, 2, 3]
+                and report["budget"] == 4 and len(report["histories"]) == 8
+                and all(h["metrics"]["N0"]["action_counts"]["2"] == 60 for h in report["histories"])
+                and report["protocol_sha256"] == sha256(local_path(base+"PROTOCOL.md").read_bytes()).hexdigest()
+                and evidence["results_sha256"] == sha256(report_path.read_bytes()).hexdigest()
+                and evidence["archive"]["sha256"] == evidence["archive"]["box_readback_sha256"]
+                and evidence["int17"] == "OPEN / HOLD" and evidence["m12_hil"] == "deferred"
+                and "Disposition C." in findings["T107-route-stride"]["detail"],
+                "T107 dashboard claims differ from the route-stride evaluation")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

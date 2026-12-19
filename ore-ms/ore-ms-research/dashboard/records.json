@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T106",
+  "through": "T107",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "389847774f0d2bcd88b877cd56b73f982f5bd952",
+  "source_revision": "1d74df3bc89ee35db98d40fa9a3e5e9bec714a27",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -574,8 +574,17 @@
       "DEVELOPMENT ONLY",
       "RGB-D pose graph verified with identical retention across forecast arms",
       "Disposition C. All eight admitted histories returned 968/968 poses per arm. Forecast scores changed, while evictions, historical factors and 1.471 cm mean history ATE RMSE matched.",
-      null,
+      "1d74df3bc",
       "physics-sil/tide-t106/README.md"
+    ],
+    [
+      "T107",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Discrete navigation ran with identical adaptive strides",
+      "Disposition C. All eight paired histories completed. N1, N2 and N3 chose stride 3 throughout and produced identical acquisition schedules and pose results. N0 held stride 2.",
+      null,
+      "physics-sil/tide-t107/README.md"
     ]
   ],
   "findings": [
@@ -1267,6 +1276,21 @@
         "physics-sil/tide-t106/TRAJECTORY_ESTIMATION_EVALUATION.md",
         "physics-sil/tide-t106/results.json",
         "physics-sil/tide-t106/evidence.json"
+      ]
+    },
+    {
+      "id": "T107-route-stride",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Discrete navigation ran with identical adaptive strides",
+      "detail": "Disposition C. All eight paired histories completed. N1, N2 and N3 chose stride 3 throughout and produced identical acquisition schedules and pose results. N0 held stride 2.",
+      "sources": [
+        "physics-sil/tide-t107/README.md",
+        "physics-sil/tide-t107/NAVIGATION_POLICY_EVALUATION.md",
+        "physics-sil/tide-t107/results.json",
+        "physics-sil/tide-t107/evidence.json"
       ]
     }
   ],
@@ -2257,14 +2281,28 @@
         "Archive read-back integrity",
         "PASS"
       ]
+    ],
+    "T107": [
+      [
+        "Three clean strides and paired route-clock execution",
+        "PASS"
+      ],
+      [
+        "Forecast-dependent action or acquisition change",
+        "FAIL"
+      ],
+      [
+        "Box archive read-back integrity",
+        "PASS"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-19",
-  "latest_result_label": "RGB-D pose graph verified with identical retention across forecast arms",
-  "next_decision_label": "Review the negative temporal retention result",
-  "next_decision_detail": "Decide whether an independently qualified loss-of-support regime warrants a separate study.",
+  "latest_result_label": "Discrete navigation ran with identical adaptive strides",
+  "next_decision_label": "Review sensitivity of the frozen action utility",
+  "next_decision_detail": "Require a plausible observation-quality change to affect at least one feasible action before a further evaluation.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T106",
+  "latest_scientific_result": "T107",
   "runtime_name": "airstack-dev-372"
 }

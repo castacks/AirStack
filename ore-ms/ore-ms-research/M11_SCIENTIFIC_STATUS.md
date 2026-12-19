@@ -314,6 +314,16 @@ re-observation. Operational clean depth, one reused T105 motion path and
 L1 image assumptions limit this result.
 [T106 trajectory evaluation](physics-sil/tide-t106/README.md)
 
+## T107 discrete route-stride navigation
+
+**Disposition C.** Three positive strides passed clean RGB-D admission,
+and every mission finished the eight-history replay. N1, N2 and N3
+all selected stride 3 throughout. Their acquisition schedules, factors
+and pose results matched. The frozen utility's progress term dominated
+the strongest possible forecast effect on the exercised route. N0
+retained stride 2. The T106 scope closure, INT-17 hold and M12 deferral
+remain in effect. [T107 evaluation](physics-sil/tide-t107/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)
