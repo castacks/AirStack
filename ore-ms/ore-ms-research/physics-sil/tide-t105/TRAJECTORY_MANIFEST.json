@@ -1,0 +1,31 @@
+{
+  "disposition": "A",
+  "baseline": "89bafdc106308033af9e17789b0a3266766aec0a",
+  "date_utc": "2026-12-19",
+  "runtime": "5.1.0-rc.19+release.26219.9c81211b.gl",
+  "container_image": "airlab-docker.andrew.cmu.edu/airstack/airstack@sha256:ba2402ec4f389fad6552d79e87871131c587d090963d1d894539016904f3e697",
+  "gpu": "NVIDIA RTX PRO 5000 Blackwell",
+  "recorded_attempts": 1,
+  "kinematic_timeline": true,
+  "protocol_sha256": "ee53f16ee00c97cfb7477891834d5a0c003947204852137fcea8b51c83cc477e",
+  "frames": 121,
+  "duration_s": 12.0,
+  "size_wh": [
+    640,
+    480
+  ],
+  "archive": {
+    "box_path": "ore_ms:ore-ms/ore-ms-research/T105-20261219/t105-isaac-rgbd.tar.gz",
+    "bytes": 79213831,
+    "sha256": "a30dddf3adb205c40e499427eddb6814b3cd231bfdd8c5d7ae714cf05f57c83c",
+    "box_readback_sha256": "a30dddf3adb205c40e499427eddb6814b3cd231bfdd8c5d7ae714cf05f57c83c",
+    "readback_verified": true,
+    "local_archive": "/root/ore-ms-artifacts/t105-isaac-20261219/t105-isaac-rgbd.tar.gz"
+  },
+  "calibration_sha256": "76c47923b93660f6a7169124b473ffac8fbd8fd51ef7711f6e7bfdb68bce6943",
+  "frame_ledger_sha256": "9f8a8bc4c5930f58509b2a390803bfafa333efa2a553990e583d5365d8dd2167",
+  "verification_sha256": "84322089b3c8dfe196ad2c3bd49d4ec20900979cc67b91cde2d3713b7da75e97",
+  "int17": "OPEN / HOLD",
+  "m12_hil": "deferred",
+  "m13": "unauthorized"
+}

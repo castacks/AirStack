@@ -773,6 +773,24 @@ def verify_science(records):
                 and "Disposition B." in findings["T104-evidence-review"]["detail"],
                 "T104 dashboard claims differ from the consolidated evidence receipt")
 
+    if "T105" in statuses:
+        base = "physics-sil/tide-t105/"
+        manifest = json.loads(local_path(base+"TRAJECTORY_MANIFEST.json").read_text())
+        data_path = local_path(base+"results.json")
+        verification = json.loads(data_path.read_text())
+        require((records["through"] != "T105" or records["latest_scientific_result"] == "T105")
+                and statuses["T105"] == "PASS" and manifest["disposition"] == "A"
+                and manifest["verification_sha256"] == sha256(data_path.read_bytes()).hexdigest()
+                and manifest["protocol_sha256"] == sha256(local_path(base+"TRAJECTORY_PROTOCOL.md").read_bytes()).hexdigest()
+                and manifest["duration_s"] == verification["duration_s"]
+                and manifest["frames"] == verification["frames"]
+                and verification["usable"] and all(verification["checks"].values())
+                and manifest["archive"]["readback_verified"]
+                and manifest["archive"]["sha256"] == manifest["archive"]["box_readback_sha256"]
+                and manifest["int17"] == "OPEN / HOLD" and manifest["m12_hil"] == "deferred"
+                and "Disposition A." in findings["T105-trajectory"]["detail"],
+                "T105 dashboard claims differ from the trajectory and archive verification")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

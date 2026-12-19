@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T104",
+  "through": "T105",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "0210107b9a40e5a775ff8a83a528645061339825",
+  "source_revision": "89bafdc106308033af9e17789b0a3266766aec0a",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -556,8 +556,17 @@
       "DEVELOPMENT ONLY",
       "M11 evidence consolidated with full acceptance still open",
       "Disposition B. T104 reconciled 221 requirements, tasks and gates and closed the evaluated MS² pilot selection mechanism. M11-R1 remains conditionally accepted, INT-17 remains OPEN / HOLD, and M12 physical execution remains deferred.",
-      null,
+      "89bafdc10",
       "physics-sil/tide-t104/README.md"
+    ],
+    [
+      "T105",
+      "M11",
+      "PASS",
+      "Moving-camera RGB and depth trajectory recorded and verified",
+      "Disposition A. Isaac Sim recorded 121 paired 640×480 RGB/depth frames over 12.0 s with camera poses. Geometric checks and Box archive read-back passed. INT-17 remains OPEN / HOLD.",
+      null,
+      "physics-sil/tide-t105/README.md"
     ]
   ],
   "findings": [
@@ -1218,6 +1227,22 @@
         "physics-sil/tide-t104/PREDICTIVE_INFORMATION_TRANSFER_SYNTHESIS.md",
         "physics-sil/tide-t104/RESEARCH_CONVERGENCE_DECISION.md",
         "physics-sil/tide-t104/review.json"
+      ]
+    },
+    {
+      "id": "T105-trajectory",
+      "milestones": [
+        "M11"
+      ],
+      "status": "PASS",
+      "title": "Moving-camera RGB and depth trajectory recorded and verified",
+      "detail": "Disposition A. Isaac Sim recorded 121 paired 640×480 RGB/depth frames over 12.0 s with camera poses. Geometric checks and Box archive read-back passed. INT-17 remains OPEN / HOLD.",
+      "sources": [
+        "physics-sil/tide-t105/README.md",
+        "physics-sil/tide-t105/TRAJECTORY_MANIFEST.json",
+        "physics-sil/tide-t105/GEOMETRIC_OBSERVATION_VERIFICATION.md",
+        "physics-sil/tide-t105/GO_NO_GO_DECISION.md",
+        "physics-sil/tide-t105/results.json"
       ]
     }
   ],
@@ -2176,14 +2201,28 @@
         "M12 physical execution",
         "BLOCKED"
       ]
+    ],
+    "T105": [
+      [
+        "Bounded Isaac RGB/depth and camera-pose capture",
+        "PASS"
+      ],
+      [
+        "Recorded projection and continuity checks",
+        "PASS"
+      ],
+      [
+        "Archive read-back integrity",
+        "PASS"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-19",
-  "latest_result_label": "Landmark decisions changed with no material realized information benefit",
-  "next_decision_label": "Review one stationary M12 candidate dossier offline",
-  "next_decision_detail": "Assess named rig, independent references, timing and custody against existing PHY-28 readiness requirements.",
+  "latest_result_label": "Moving-camera RGB and depth trajectory recorded and verified",
+  "next_decision_label": "Evaluate offline budget-constrained pose-graph keyframe retention",
+  "next_decision_detail": "One matched offline comparison using the archived clean trajectory and declared L1 assumptions, pending separate authorization.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T103",
+  "latest_scientific_result": "T105",
   "runtime_name": "airstack-dev-372"
 }

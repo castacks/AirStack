@@ -294,6 +294,15 @@ MS² pilot selection mechanism is closed. M12 physical execution is
 deferred with no qualified candidate, and M13 remains pending.
 [T104 review](physics-sil/tide-t104/README.md)
 
+## T105 Isaac moving-camera trajectory
+
+**Disposition A at observation-availability scope.** Isaac Sim recorded and
+archived 121 clean 640×480 RGB/depth pairs over 12.0 s, with associated camera
+poses, calibration and kinematic simulation times. The depth projection and
+overlap checks passed. Box read-back matched the archive SHA-256. This result
+leaves INT-17 OPEN / HOLD, full M11 acceptance open, M12 deferred and M13
+unauthorized. [T105 trajectory](physics-sil/tide-t105/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

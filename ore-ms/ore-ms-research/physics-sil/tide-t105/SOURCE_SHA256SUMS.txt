@@ -1,0 +1,3 @@
+ba633d1d0f1983082a4e8deded038caafe6fcdd175696c63f14f883fc401c9ae  record.py
+e2b45582e69d18d1879a4f009bc6945148ed94956498ba02b0ab0d83ae93a958  verify.py
+a6664a3bd426d28a6c958b046901e3b3fd9656909700ad3dfb9bb43e198fd6f7  ../../static-isaac-capture-r1/input/stage.usda
