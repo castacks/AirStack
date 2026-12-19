@@ -707,6 +707,27 @@ def verify_science(records):
                 and "Disposition B." in findings["T101-measurement-conditioned"]["detail"],
                 "T101 dashboard claims differ from measurement-conditioned evidence")
 
+    if "T102" in statuses:
+        base = "physics-sil/tide-t102/"
+        report = json.loads(local_path(base+"results.json").read_text())
+        rgb = [row for row in report["tables"] if row["encoding"].startswith("RGB")]
+        comparisons = [comp for row in rgb for comp in row["changing_geometry"]["G2_comparisons"]]
+        skill = len(comparisons) == 16 and all(
+            comp["relative_ci"] is not None and comp["relative_ci"][1] <= -.05
+            for comp in comparisons
+        )
+        require((records["through"] != "T102" or records["latest_scientific_result"] == "T102")
+                and statuses["T102"] == "DEVELOPMENT ONLY"
+                and report["protocol_sha256"] == sha256(local_path(base+"PROTOCOL.md").read_bytes()).hexdigest()
+                and report["pair_rows"] == sum(row["pairs"] for row in report["tables"])
+                and report["material_pose_information_skill"] == skill
+                and report["prospective_selection_evaluated"] == report["pose_estimator_executed"] == skill
+                and report["disposition"] == ("A1" if skill and report["decision"]["benefit"] else
+                                             "A2" if skill else "B")
+                and not report["empirical_covariance_calibrated"] and not report["multispectral_decision"]
+                and ("Disposition " + report["disposition"] + ".") in findings["T102-pose-information"]["detail"],
+                "T102 dashboard claims differ from the pose-information evaluation")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

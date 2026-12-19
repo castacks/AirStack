@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T101",
+  "through": "T102",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "7e9756c0e95d562dd768467b0beec0cf885dd7fb",
+  "source_revision": "f51606810f31d20a89681d37805d073c29f43a91",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -529,8 +529,17 @@
       "DEVELOPMENT ONLY",
       "Measurement-conditioned RGB forecast gains held at short and intermediate horizons",
       "Disposition B. T90-conditioned RGB gradient CRPS cleared both controls at short and intermediate horizons under both encodings and noise arms. Long-horizon materiality remained unresolved.",
-      null,
+      "f51606810",
       "physics-sil/tide-t101/README.md"
+    ],
+    [
+      "T102",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Pose-space information verified with sub-material forecast gains",
+      "Disposition B. T102 scored 792 paired pilot rows. Weakest-mode CRPS gains were below the 5% materiality criterion, so budgeted selection and pilot pose estimation remained gated.",
+      null,
+      "physics-sil/tide-t102/README.md"
     ]
   ],
   "findings": [
@@ -1141,6 +1150,22 @@
         "physics-sil/tide-t101/ATMOSPHERIC_MEASUREMENT_MODEL.md",
         "physics-sil/tide-t101/MEASUREMENT_CONDITIONED_EVALUATION.md",
         "physics-sil/tide-t101/results.json"
+      ]
+    },
+    {
+      "id": "T102-pose-information",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Pose-space information verified with sub-material forecast gains",
+      "detail": "Disposition B. T102 scored 792 paired pilot rows. Weakest-mode CRPS gains were below the 5% materiality criterion, so budgeted selection and pilot pose estimation remained gated.",
+      "sources": [
+        "physics-sil/tide-t102/README.md",
+        "physics-sil/tide-t102/GEOMETRIC_INFORMATION_DERIVATION.md",
+        "physics-sil/tide-t102/ESTIMATOR_INTERFACE.md",
+        "physics-sil/tide-t102/PREDICTIVE_INFORMATION_EVALUATION.md",
+        "physics-sil/tide-t102/results.json"
       ]
     }
   ],
@@ -2049,14 +2074,32 @@
         "Paired multispectral decision evaluation",
         "BLOCKED"
       ]
+    ],
+    "T102": [
+      [
+        "Pose information mathematics and classical interface",
+        "PASS"
+      ],
+      [
+        "Material pose-information forecast increment",
+        "FAIL"
+      ],
+      [
+        "Prospective decision and pilot pose comparison",
+        "BLOCKED"
+      ],
+      [
+        "Empirical covariance calibration",
+        "NOT EVALUATED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
-  "current_task_date": "2026-12-18",
-  "latest_result_label": "Measurement-conditioned RGB forecast gains held at short and intermediate horizons",
-  "next_decision_label": "Director review of a timed M12 HIL measurement comparison",
-  "next_decision_detail": "Review a physical issue-time comparison with independently measured atmosphere and sensor response.",
+  "current_task_date": "2026-12-19",
+  "latest_result_label": "Pose-space information verified with sub-material forecast gains",
+  "next_decision_label": "Qualify issue-time motion and track survival",
+  "next_decision_detail": "Verify causal support against independently time-bound metric observations before reconsidering landmark selection.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T101",
+  "latest_scientific_result": "T102",
   "runtime_name": "airstack-dev-372"
 }

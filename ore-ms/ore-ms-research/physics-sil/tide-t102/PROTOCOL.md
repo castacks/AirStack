@@ -1,0 +1,25 @@
+# T102 frozen protocol
+
+Baseline `f51606810f31d20a89681d37805d073c29f43a91`, T101 disposition B.
+Test whether the T101 measurement-conditioned forecast improves prediction of
+local pose observability. The only recorded inputs are the hash-pinned T98-R
+pilot and its reproduced stereo depth. M12 HIL remains deferred.
+
+| Item | Specification |
+| --- | --- |
+| Roster | Exact T100 elapsed-time and stereo admission. Use its short and intermediate pairs only. Both RGB encodings and LWIR-E0, both T101 noise arms, and the 12 admitted T101 histories. No substitutions. Use the T101 optical guard receipt and preserve the full T101 time grid and issue seeds. |
+| Issue data | Simulated augmented issue frame, issue stereo depth and calibration, T90 issue packet, elapsed scheduled time. Assemble the simulated issue packet at max(left stamp, right stamp); require all packets available by that cutoff and cutoff before target left stamp. Keep atmospheric evolution on the original left clock. Recorded times proxy availability. Fix motion to identity with no future visibility model. Future images, depths, tracking and nominal reference are scorer-only. |
+| Candidates | Up to 48 issue Shi–Tomasi corners (quality .01, separation 9 px), with a fully supported 7×7 patch. Round centers to integer pixels. All patch slants must be in [1,10] m, inside the original operator's spectral domain even at unit burden. An empty candidate set is retained as zero information. Use the same candidates in all three arms for each issue and encoding. |
+| Local information | Central differences on the inner 5×5 pixels of normalized code luminance (BGR .114/.587/.299, LWIR 16-bit full scale). Fixed independent two-image residual variance `2(.01)^2` in normalized-code squared units. This assumed scale is common and distinct from T90 measurement noise. |
+| Forecasts | G0 repeats the observed issue patch. G1 and G2 use T101's inferred issue coefficient draws, paired frozen advection or OU innovations, respectively. Use T100's integrated band transmission at every patch pixel from its issue depth and slant. Invert sampled issue blending on observed codes in the encoding's working domain, bound inferred signal to [0,1], then apply forward blending and native quantization. Record clipping. Compute directional information anew for each draw. |
+| Pose parameterization | Rectified left optical x right, y down, z forward. Left SE(3) perturbation `[δt,δθ]` on destination-camera points. Evaluate `q=[δt/(10 m),δθ]`, using T90's 10 m reference column as a fixed translation scale. No eigenvalue floors or ridge. |
+| Realized target | Same scenario's augmented future left frame. Track the issue candidates with T98-R LK settings, forward/backward ≤1 px, and require a centered in-frame 7×7 patch supported by T100 future depth/transport. Use future patch gradients and depth at the rounded tracked point for the primary pose-information target. Treat failed support as zero contribution and preserve reasons and valid yield. Also score the same patches and support with issue Jacobians to diagnose the fixed-geometry approximation. |
+| Primary score | Empirical CRPS of the smallest of six normalized pose-information eigenvalues, including zeros. Equal-weight pair means within each history, then equal-weight histories. Paired 2,000-history bootstrap, seed 102200. RGB materiality requires G2 relative CRPS upper 95% endpoint ≤−5% against both G0/G1 at both horizons, both RGB encodings and both T90 noise settings. LWIR and fixed-geometry scores are descriptive. |
+| Observability diagnostics | Six normalized eigenvalues, rank at relative tolerance 10⁻⁹, weakest eigenspace, coupling block, and Schur spectra when the eliminated block is full rank. For expected information use the draw-mean matrix, and keep the uncertainty of its weakest-mode endpoint explicit. No empirical covariance calibration. |
+| Conditional decision | Freeze each prospective top-16 subset by greedy maximization of the minimum eigenvalue of summed expected landmark information. Ties choose issue candidate order. Score full-roster information first. Only if the primary materiality gate passes, evaluate the three frozen subsets on identical realized outcomes with the T98-R LK and unweighted PnP RANSAC/refine contract. Report yield, availability, weak-mode information, all failures and qualified nominal-reference discrepancies. A1 requires a paired 95% lower bound above zero for the G2 gain in realized weakest-mode information against both controls without reduced pose availability, pooled with equal weight per RGB stratum within history. Pose accuracy is separate. No alerting arm or reselection. |
+| Stop | One 900-second CPU evaluation of this roster. No extension, new data, changes to frozen code, training, GPU, HIL or T103. |
+
+The outcome-derived LK screen incorporates visibility/track loss into evaluation
+but does not independently certify associations. Full-roster tracks are used
+for the information scoring target. Any budgeted decision comparison reuses
+these pointwise outcomes only for the selected indices.
