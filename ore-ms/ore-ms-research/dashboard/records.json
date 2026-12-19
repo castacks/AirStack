@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T102",
+  "through": "T103",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "f51606810f31d20a89681d37805d073c29f43a91",
+  "source_revision": "acfb44a54cc08d32bd65a8b6c532958b4070a783",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -538,8 +538,17 @@
       "DEVELOPMENT ONLY",
       "Pose-space information verified with sub-material forecast gains",
       "Disposition B. T102 scored 792 paired pilot rows. Weakest-mode CRPS gains were below the 5% materiality criterion, so budgeted selection and pilot pose estimation remained gated.",
-      null,
+      "acfb44a54",
       "physics-sil/tide-t102/README.md"
+    ],
+    [
+      "T103",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Landmark decisions changed with no material realized information benefit",
+      "Disposition B. G2 changed 490/576 RGB decisions versus G0 and 404/576 versus G1. Realized information did not clear the materiality gate. Short RGB PnP returned 142/144/139 estimates in G0/G1/G2.",
+      null,
+      "physics-sil/tide-t103/README.md"
     ]
   ],
   "findings": [
@@ -1166,6 +1175,21 @@
         "physics-sil/tide-t102/ESTIMATOR_INTERFACE.md",
         "physics-sil/tide-t102/PREDICTIVE_INFORMATION_EVALUATION.md",
         "physics-sil/tide-t102/results.json"
+      ]
+    },
+    {
+      "id": "T103-decision-transfer",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Landmark decisions changed with no material realized information benefit",
+      "detail": "Disposition B. G2 changed 490/576 RGB decisions versus G0 and 404/576 versus G1. Realized information did not clear the materiality gate. Short RGB PnP returned 142/144/139 estimates in G0/G1/G2.",
+      "sources": [
+        "physics-sil/tide-t103/README.md",
+        "physics-sil/tide-t103/INFORMATION_TRANSFER_ANALYSIS.md",
+        "physics-sil/tide-t103/PROSPECTIVE_DECISION_EVALUATION.md",
+        "physics-sil/tide-t103/results.json"
       ]
     }
   ],
@@ -2092,14 +2116,32 @@
         "Empirical covariance calibration",
         "NOT EVALUATED"
       ]
+    ],
+    "T103": [
+      [
+        "Frozen issue selections and future-outcome replay",
+        "PASS"
+      ],
+      [
+        "Material realized decision benefit over both controls",
+        "FAIL"
+      ],
+      [
+        "Classical RGB pose comparison on admitted rows",
+        "DEVELOPMENT ONLY"
+      ],
+      [
+        "LWIR pose support",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-19",
-  "latest_result_label": "Pose-space information verified with sub-material forecast gains",
-  "next_decision_label": "Qualify issue-time motion and track survival",
-  "next_decision_detail": "Verify causal support against independently time-bound metric observations before reconsidering landmark selection.",
+  "latest_result_label": "Landmark decisions changed with no material realized information benefit",
+  "next_decision_label": "Close prospective landmark selection on the MS² pilot",
+  "next_decision_detail": "Record the bounded T103 findings at the M11 evidence review.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T102",
+  "latest_scientific_result": "T103",
   "runtime_name": "airstack-dev-372"
 }

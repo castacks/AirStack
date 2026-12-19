@@ -728,6 +728,31 @@ def verify_science(records):
                 and ("Disposition " + report["disposition"] + ".") in findings["T102-pose-information"]["detail"],
                 "T102 dashboard claims differ from the pose-information evaluation")
 
+    if "T103" in statuses:
+        base = "physics-sil/tide-t103/"
+        report = json.loads(local_path(base+"results.json").read_text())
+        predecessor = json.loads(local_path("physics-sil/tide-t102/results.json").read_text())
+        comparisons = report["primary_rgb_utility"]["comparisons"]
+        membership = report["rgb_membership"]
+        material = all(comparisons[a]["relative_ci"] is not None
+                       and comparisons[a]["relative_ci"][0] >= .05 for a in ("G0", "G1"))
+        equivalent = all(membership[a]["rows_changed"] < .05*report["rgb_rows"]
+                         and membership[a]["slots_changed"] < .01*membership[a]["slots"]
+                         for a in ("G0_G2", "G1_G2"))
+        expected = ("C" if not report["changed_rows_any_arms"] else
+                    "D" if not report["changed_rows_supported_subset"] else
+                    "A" if material else "C" if equivalent else "B")
+        require((records["through"] != "T103" or records["latest_scientific_result"] == "T103")
+                and statuses["T103"] == "DEVELOPMENT ONLY"
+                and report["protocol_sha256"] == sha256(local_path(base+"PROTOCOL.md").read_bytes()).hexdigest()
+                and report["t102_paired_sha256"] == predecessor["paired_scores_sha256"]
+                and report["rows"] == predecessor["pair_rows"] == sum(row["rows"] for row in report["strata"])
+                and report["disposition"] == expected
+                and predecessor["disposition"] == "B" and not predecessor["prospective_selection_evaluated"]
+                and not report["empirical_covariance_calibrated"] and report["m12_hil"] == "deferred"
+                and ("Disposition " + expected + ".") in findings["T103-decision-transfer"]["detail"],
+                "T103 dashboard claims differ from the frozen decision transfer")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]

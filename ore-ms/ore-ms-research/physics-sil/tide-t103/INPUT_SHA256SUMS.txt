@@ -1,0 +1,13 @@
+57aabe3efaff48642f8bae35b189919c64eebb16047cac2d1e7b8d7030ef9394  ../tide-t102/PROTOCOL.md
+aedbac359a13ff7f0f90b54b325cff41947f14878e378152996e1dc7899831c1  ../tide-t102/results.json
+f1e54755e9cc9d3170ab19fcd941333b0d2c0476c7d6226efbd7771118cb8ee4  ../tide-t102/study102.py
+44cf10ba5757ac7e488e3a249b0d1034b984c4bf074ecc7b12be3fd0d46d1f1a  ../tide-t102/information.py
+17e37b2d4f491e3e95ed75bd4d5259b3dce35799a0df83236bf3fea9c246e848  ../tide-t102/SOURCE_SHA256SUMS.txt
+e0f3ae55657a81aec004e71cd0807d766b814e5420adc45ca66259d9c3df43a4  ../tide-t101/measurement.py
+d05bac3131e96d25cf9c46e12a3c85e198a0fe044f9c014bdf42a0f831fe3e18  ../tide-t101/posterior-issues.jsonl
+93bb902e10d76d64a86117e7b1bc5a927eeceff4381bfbff43a44d8f63ac1a0d  ../tide-t100/model.py
+8da99b789648a2a034b3c8148288a0deb242b23becef54720c6703ff0691304e  ../tide-t100/study100.py
+273a4142138a754787da0fe42b33f78678900b7aff7f90f62a6d3ccac97857ac  ../tide-t100/results.json
+fb61ad2e2cce12ac0d8275219d6e3f291b00307f8b51efd1c74bec7efb07019b  ../tide-t98/pilot-results.json
+2c39d591c8e5797ec81665cced31d0a93b1dc6d92eaa69a0de0d4e815ddfc229  ../tide-t98/pilot-source-manifest.json
+74281c8c94e39ba5fe8ea2a114df71beb6c2ff77c8900763a6095825b5f00475  ../tide-t98/pilot-integrity.json
