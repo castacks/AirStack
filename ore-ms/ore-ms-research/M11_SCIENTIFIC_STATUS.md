@@ -303,6 +303,17 @@ overlap checks passed. Box read-back matched the archive SHA-256. This result
 leaves INT-17 OPEN / HOLD, full M11 acceptance open, M12 deferred and M13
 unauthorized. [T105 trajectory](physics-sil/tide-t105/README.md)
 
+## T106 forecast-conditioned temporal RGB-D estimation
+
+**Disposition C.** A common four-keyframe RGB-D pose graph passed clean
+admission and returned all poses in eight controlled atmospheric histories.
+Forecast-conditioned scores changed, but all policies made identical
+evictions, constructed identical historical factors and achieved the same
+1.471 cm mean history ATE RMSE. The tested policy showed no forecast-sensitive
+re-observation. Operational clean depth, one reused T105 motion path and
+L1 image assumptions limit this result.
+[T106 trajectory evaluation](physics-sil/tide-t106/README.md)
+
 ## Traceability and gates
 
 T25 is a governance assignment under Phase IV and M11. The canonical catalog has two M11 WBS rows, `MATH-23` (WP06/V10 uncertainty and discrepancy, `← MATH-22`) and `INT-17` (V11/V12 latency, throughput and failure telemetry, `← INT-16, ML-23`). Their catalog dispositions remain **PLANNED**. The current INT-17 decision remains **OPEN/HOLD**. The T01–T24 evidence above maps to existing work packages and tasks. T25 adds no WBS row or dependency. [M11 traceability](m11/REQUIREMENTS_TRACEABILITY.csv) · [WBS](14_WORK_BREAKDOWN_STRUCTURE.csv) · [Dependencies](17_TASK_DEPENDENCIES.csv)

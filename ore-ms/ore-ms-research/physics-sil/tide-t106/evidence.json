@@ -1,0 +1,27 @@
+{
+  "results_sha256": "a656f03e7ef2150f8fd0174e5a34837573165efd863e5dc31992c50787653198",
+  "t105_sha256": "a30dddf3adb205c40e499427eddb6814b3cd231bfdd8c5d7ae714cf05f57c83c",
+  "files_sha256": {
+    "clean.json": "cef768ad1a9e18dc54d08ddd3eb5cf2e2ee753875260b2b7a0226756c7f4a600",
+    "history-106100.json": "e64e430f4e8087198f673a8ca3abeed1df1ecaa7f24c5e01101704d40093da8a",
+    "history-106101.json": "e806a1a6f67dbc5342c2538e2c5186566c15d36c8fa2081cc1c82e791837f3e6",
+    "history-106102.json": "d056fb4cf7f1811afbf8ad88ffd2a27687f5d6dc055a534ed706b4bc9631e00d",
+    "history-106103.json": "a5adad775dc3ebc8e40b2854a83fd04bf1404c605e609f9686ad1f0380972f0d",
+    "history-106104.json": "496e4365e5697b72e362ef81ffdc1b6543511301f5f109eed6e948b7690272b5",
+    "history-106105.json": "56405581e700ade43cc17c4b38d0227e42fb7b9386740ec3d6cd79c0c850cf2a",
+    "history-106106.json": "b0ba4f796d4fe89c309730268441988fea61c2dba93c2ab6b193d79ef964a372",
+    "history-106107.json": "0c24d29fa90c2a0129e826af4ea114f422210ca6cda555b6208ce77e3631135a",
+    "results.json": "a656f03e7ef2150f8fd0174e5a34837573165efd863e5dc31992c50787653198"
+  },
+  "archive": {
+    "box_path": "ore_ms:ore-ms/ore-ms-research/T106-20261219/t106-temporal-evidence.tar.gz",
+    "local_path": "/root/ore-ms-artifacts/t106-results/t106-temporal-evidence.tar.gz",
+    "bytes": 1182559,
+    "sha256": "bc4d52b4d6a861017735bc12a9bf64caa0e2d6c240ebdc57a452738b267b6b45",
+    "box_readback_sha256": "bc4d52b4d6a861017735bc12a9bf64caa0e2d6c240ebdc57a452738b267b6b45"
+  },
+  "int17": "OPEN / HOLD",
+  "m11": "full acceptance open",
+  "m12_hil": "deferred",
+  "m13": "unauthorized"
+}

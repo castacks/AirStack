@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T105",
+  "through": "T106",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "89bafdc106308033af9e17789b0a3266766aec0a",
+  "source_revision": "389847774f0d2bcd88b877cd56b73f982f5bd952",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -565,8 +565,17 @@
       "PASS",
       "Moving-camera RGB and depth trajectory recorded and verified",
       "Disposition A. Isaac Sim recorded 121 paired 640×480 RGB/depth frames over 12.0 s with camera poses. Geometric checks and Box archive read-back passed. INT-17 remains OPEN / HOLD.",
-      null,
+      "389847774",
       "physics-sil/tide-t105/README.md"
+    ],
+    [
+      "T106",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "RGB-D pose graph verified with identical retention across forecast arms",
+      "Disposition C. All eight admitted histories returned 968/968 poses per arm. Forecast scores changed, while evictions, historical factors and 1.471 cm mean history ATE RMSE matched.",
+      null,
+      "physics-sil/tide-t106/README.md"
     ]
   ],
   "findings": [
@@ -1243,6 +1252,21 @@
         "physics-sil/tide-t105/GEOMETRIC_OBSERVATION_VERIFICATION.md",
         "physics-sil/tide-t105/GO_NO_GO_DECISION.md",
         "physics-sil/tide-t105/results.json"
+      ]
+    },
+    {
+      "id": "T106-temporal-graph",
+      "milestones": [
+        "M11"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "RGB-D pose graph verified with identical retention across forecast arms",
+      "detail": "Disposition C. All eight admitted histories returned 968/968 poses per arm. Forecast scores changed, while evictions, historical factors and 1.471 cm mean history ATE RMSE matched.",
+      "sources": [
+        "physics-sil/tide-t106/README.md",
+        "physics-sil/tide-t106/TRAJECTORY_ESTIMATION_EVALUATION.md",
+        "physics-sil/tide-t106/results.json",
+        "physics-sil/tide-t106/evidence.json"
       ]
     }
   ],
@@ -2215,14 +2239,32 @@
         "Archive read-back integrity",
         "PASS"
       ]
+    ],
+    "T106": [
+      [
+        "Clean RGB-D graph and Gaussian reduction",
+        "PASS"
+      ],
+      [
+        "Four resident keyframes and one processing slot",
+        "PASS"
+      ],
+      [
+        "Forecast-dependent realized re-observation",
+        "INCONCLUSIVE"
+      ],
+      [
+        "Archive read-back integrity",
+        "PASS"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-19",
-  "latest_result_label": "Moving-camera RGB and depth trajectory recorded and verified",
-  "next_decision_label": "Evaluate offline budget-constrained pose-graph keyframe retention",
-  "next_decision_detail": "One matched offline comparison using the archived clean trajectory and declared L1 assumptions, pending separate authorization.",
+  "latest_result_label": "RGB-D pose graph verified with identical retention across forecast arms",
+  "next_decision_label": "Review the negative temporal retention result",
+  "next_decision_detail": "Decide whether an independently qualified loss-of-support regime warrants a separate study.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
-  "latest_scientific_result": "T105",
+  "latest_scientific_result": "T106",
   "runtime_name": "airstack-dev-372"
 }

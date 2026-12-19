@@ -791,6 +791,29 @@ def verify_science(records):
                 and "Disposition A." in findings["T105-trajectory"]["detail"],
                 "T105 dashboard claims differ from the trajectory and archive verification")
 
+    if "T106" in statuses:
+        base = "physics-sil/tide-t106/"
+        result_path = local_path(base+"results.json")
+        report = json.loads(result_path.read_text())
+        evidence = json.loads(local_path(base+"evidence.json").read_text())
+        material = all(r["availability_gate"] and r["gain_ci"][0] >= .10
+                       for r in report["effects"].values())
+        expected = ("A" if material else "B") if report["mechanism_verified"] else "C"
+        require((records["through"] != "T106" or records["latest_scientific_result"] == "T106")
+                and statuses["T106"] == "DEVELOPMENT ONLY"
+                and report["disposition"] == expected
+                and report["protocol_sha256"] == sha256(local_path(base+"PROTOCOL.md").read_bytes()).hexdigest()
+                and evidence["results_sha256"] == sha256(result_path.read_bytes()).hexdigest()
+                and report["clean_admitted"] and report["budget"] == 4
+                and all(x["max_resident"] <= 4 and x["peak_processing"] <= 5
+                        and x["max_descriptor_bytes"] <= 4*400*32
+                        for h in report["histories"] for x in h["operations"].values())
+                and all(report["spectral_tau"][str(seed)] <= .30 for seed in report["admitted_seeds"])
+                and evidence["archive"]["sha256"] == evidence["archive"]["box_readback_sha256"]
+                and evidence["int17"] == "OPEN / HOLD" and evidence["m12_hil"] == "deferred"
+                and ("Disposition " + expected + ".") in findings["T106-temporal-graph"]["detail"],
+                "T106 dashboard claims differ from the pose-graph and evidence receipts")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]
