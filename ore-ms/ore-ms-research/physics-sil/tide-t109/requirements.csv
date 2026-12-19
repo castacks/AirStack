@@ -1,0 +1,13 @@
+id,gap_classes,new_evidence,verified_scope,remaining_limit,disposition
+M04-R01,A;C,physics-sil/tide-t105/GEOMETRIC_OBSERVATION_VERIFICATION.md,Recorded moving camera calibration and metric projection in one simulated scene,Physical exposure and camera geometry qualification separate,Original scope preserved
+M06-R01,A;B;C,physics-sil/tide-t105/README.md,121 associated clean RGB/depth/pose observations on a kinematic clock,No whole-simulator or physical paired sensor qualification,Original synthetic scope preserved
+M08-R05,E,physics-sil/tide-t106/TRAJECTORY_ESTIMATION_EVALUATION.md; physics-sil/tide-t107/NAVIGATION_POLICY_EVALUATION.md,Realized temporal and route decisions measured with frozen M08,No incremental downstream retention or mission value in evaluated policies,Matched forecast scope preserved
+ML-22,B;E,physics-sil/tide-t107/NAVIGATION_POLICY_EVALUATION.md,Bounded RGB-D route comparison,No multispectral fusion comparison or predictive downstream superiority,Original conditional fusion scope preserved
+ML-23,D,physics-sil/tide-t106/TRAJECTORY_ESTIMATION_EVALUATION.md,Offline CPU graph and resource caps quantified,Full runtime throughput and latency remain unqualified,Scoped evidence
+INT-17,D,physics-sil/tide-t105/README.md; physics-sil/tide-t107/README.md,Kinematic capture and offline route execution,Native exact cadence failed and sealed geometry receipt unexecuted,OPEN / HOLD
+M11-V07,B;C,physics-sil/tide-t105/README.md,Clean RGB and metric depth from a single stage,Whole-sequence coupled simulator parity and physical coupling open,Conditional
+M11-V09,B;E,physics-sil/tide-t106/README.md; physics-sil/tide-t108/README.md,Scoped downstream RGB-D mechanisms evaluated or analytically bounded,Aggregate fusion transfer inconclusive and original decision CSV omitted,Inconclusive for aggregate transfer
+M11-V11,D,physics-sil/tide-t105/TRAJECTORY_MANIFEST.json; physics-sil/tide-t106/evidence.json,Hash verified archives and scoped replay receipts,Complete independent replay and runtime compute qualification open,Inconclusive for full scope
+IS02,D,physics-sil/tide-t105/GEOMETRIC_OBSERVATION_VERIFICATION.md,Kinematic RGB/depth/camera association demonstrated,R4 native cadence failure and gated sealed receipt remain,FAIL exact cadence
+IS05,B;D,physics-sil/tide-t105/TRAJECTORY_MANIFEST.json,Single pinned capture plus recorded hash verification,Independent image/stage replay for full scope remains open,Not verified for full scope
+PHY-28,C,physics-sil/tide-t109/DIRECTOR_DECISION_RECOMMENDATION.md,Existing readiness criteria carried forward with no new dossier,Named candidate and traceable calibration still required,Deferred; no qualified candidate

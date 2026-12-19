@@ -1,0 +1,41 @@
+{
+  "baseline": "d9078fa94ab39a3a9e67f7f14d72387cc61b448a",
+  "disposition": "B",
+  "T104_baseline_preserved": true,
+  "t105_t108_dispositions": {
+    "T105": "A",
+    "T106": "C",
+    "T107": "C",
+    "T108": "C"
+  },
+  "canonical_requirements": 221,
+  "delta_requirements": 12,
+  "requirements_sha256": "a094a735330e10b7453bf574de50b83dbb6371e94a679429ac8f4306fe9ee733",
+  "frozen_results_sha256": {
+    "T105": "84322089b3c8dfe196ad2c3bd49d4ec20900979cc67b91cde2d3713b7da75e97",
+    "T106": "a656f03e7ef2150f8fd0174e5a34837573165efd863e5dc31992c50787653198",
+    "T107": "cf5ddb8c00fe767d1170e6e6c96b6df3e84b2f09b2ddb3b3194c9f42b12fbbb3",
+    "T108": "56d9017d45ebf62d123730501d8e39d5b0b23a6bac001c0fa919e0c5ec3adb85"
+  },
+  "verified_local_archive_sha256": {
+    "T105": "a30dddf3adb205c40e499427eddb6814b3cd231bfdd8c5d7ae714cf05f57c83c",
+    "T106": "bc4d52b4d6a861017735bc12a9bf64caa0e2d6c240ebdc57a452738b267b6b45",
+    "T107": "dcae4ebe3348a26da6db9fe3d7cf768c0853df26c2d50617f3e73d499a7ca899"
+  },
+  "historical_box_readbacks_matched": true,
+  "regression_checks_passed": 13,
+  "T108_reproduced_byte_for_byte": true,
+  "T105_route_navigation": "closed at evaluated scope",
+  "current_sil": "converged at demonstrated scope",
+  "reopening_prerequisite": "independently qualified action-conditioned geometric observation support",
+  "M11_R1": "conditionally accepted within submitted scope",
+  "full_m11_acceptance": "open",
+  "int17": "OPEN / HOLD",
+  "m12_hil": "deferred",
+  "phy28_candidate": "none qualified",
+  "m13": "unauthorized",
+  "phy28_requires_int17": false,
+  "math24_and_int18_require_int17": true,
+  "next_recommendation": "Review one Director-supplied stationary PHY-28 bench candidate dossier offline.",
+  "new_experiments": 0
+}

@@ -1,10 +1,10 @@
 {
   "program": "ORE-MS-EXP-PER-001",
   "branch": "ore-ms-orb-development",
-  "through": "T108",
+  "through": "T109",
   "phase": "IV",
   "infrastructure_observed": "15 December 2026 UTC",
-  "source_revision": "235ae523e503dd364381c285ca799d6e8640e96e",
+  "source_revision": "d9078fa94ab39a3a9e67f7f14d72387cc61b448a",
   "goal": "Predict how environmental degradation changes RGB and LWIR observability and sensor reliability, then use qualified uncertainty estimates in the ORE-MS predictive world model.",
   "milestones": [
     [
@@ -592,8 +592,17 @@
       "DEVELOPMENT ONLY",
       "Frozen stride utility globally favors maximum route advance",
       "Disposition C. The T107 action bound and retained support audit passed. Existing evidence did not qualify an action-sensitive support criterion, so the conditional comparison remained closed.",
-      null,
+      "d9078fa94",
       "physics-sil/tide-t108/README.md"
+    ],
+    [
+      "T109",
+      "M11",
+      "DEVELOPMENT ONLY",
+      "Current SIL investigation converged at its demonstrated scope",
+      "Disposition B. T109 closed the T105 route-indexed navigation line. Full M11 acceptance and INT-17 remain open, M12 physical execution remains deferred, and M13 remains unauthorized.",
+      null,
+      "physics-sil/tide-t109/README.md"
     ]
   ],
   "findings": [
@@ -1316,6 +1325,24 @@
         "physics-sil/tide-t108/OBSERVATION_SUPPORT_CRITERION.md",
         "physics-sil/tide-t108/VALUE_OF_INFORMATION_EVALUATION.md",
         "physics-sil/tide-t108/results.json"
+      ]
+    },
+    {
+      "id": "T109-scientific-convergence",
+      "milestones": [
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "status": "DEVELOPMENT ONLY",
+      "title": "Current SIL investigation converged at its demonstrated scope",
+      "detail": "Disposition B. T109 closed the T105 route-indexed navigation line. Full M11 acceptance and INT-17 remain open, M12 physical execution remains deferred, and M13 remains unauthorized.",
+      "sources": [
+        "physics-sil/tide-t109/README.md",
+        "physics-sil/tide-t109/T105_T108_CLOSURE.md",
+        "physics-sil/tide-t109/M11_REMAINING_GAPS.md",
+        "physics-sil/tide-t109/DIRECTOR_DECISION_RECOMMENDATION.md",
+        "physics-sil/tide-t109/review.json"
       ]
     }
   ],
@@ -2334,13 +2361,27 @@
         "Fresh comparative execution",
         "NOT EVALUATED"
       ]
+    ],
+    "T109": [
+      [
+        "Frozen evidence and requirement reconciliation",
+        "PASS"
+      ],
+      [
+        "Full M11 acceptance",
+        "INCONCLUSIVE"
+      ],
+      [
+        "Physical execution and integrated downstream qualification",
+        "BLOCKED"
+      ]
     ]
   },
   "sources_heading": "Key sources",
   "current_task_date": "2026-12-19",
   "latest_result_label": "Discrete navigation ran with identical adaptive strides",
-  "next_decision_label": "Close the T105 route-indexed navigation investigation",
-  "next_decision_detail": "Record action-conditioned observation-support qualification as the prerequisite for any further forecast-sensitive navigation work.",
+  "next_decision_label": "Review one named stationary PHY-28 candidate dossier offline",
+  "next_decision_detail": "Decide whether the two-second physical forecast-transfer question can be tested with independent references and qualified timing.",
   "runtime_label": "15 December 2026 · 05:03 UTC",
   "latest_scientific_result": "T107",
   "runtime_name": "airstack-dev-372"

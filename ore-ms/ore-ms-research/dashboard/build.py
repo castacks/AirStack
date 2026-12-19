@@ -849,6 +849,28 @@ def verify_science(records):
                 and "Disposition C." in findings["T108-decision-sensitivity"]["detail"],
                 "T108 dashboard claims differ from the decision sensitivity audit")
 
+    if "T109" in statuses:
+        base = "physics-sil/tide-t109/"
+        review = json.loads(local_path(base+"review.json").read_text())
+        delta = local_path(base+"requirements.csv")
+        baseline = read_csv(local_path("physics-sil/tide-t104/requirements.csv"))
+        changed = read_csv(delta)
+        require((records["through"] != "T109" or records["latest_scientific_result"] == "T107")
+                and statuses["T109"] == "DEVELOPMENT ONLY"
+                and review["disposition"] == "B" and review["new_experiments"] == 0
+                and len(baseline) == review["canonical_requirements"] == 221
+                and len(changed) == review["delta_requirements"]
+                and {r["id"] for r in changed} <= {r["id"] for r in baseline}
+                and review["requirements_sha256"] == sha256(delta.read_bytes()).hexdigest()
+                and all(sha256(local_path(f"physics-sil/tide-{task.lower()}/results.json").read_bytes()).hexdigest() == digest
+                        for task, digest in review["frozen_results_sha256"].items())
+                and review["T105_route_navigation"] == "closed at evaluated scope"
+                and review["full_m11_acceptance"] == "open" and review["int17"] == "OPEN / HOLD"
+                and review["m12_hil"] == "deferred" and review["m13"] == "unauthorized"
+                and not review["phy28_requires_int17"] and review["math24_and_int18_require_int17"]
+                and "Disposition B." in findings["T109-scientific-convergence"]["detail"],
+                "T109 dashboard claims differ from the convergence and requirement receipt")
+
     if "OSMO-370-PRESERVATION" in statuses:
         preservation = json.loads(local_path("dashboard/preservation-20261214.json").read_text())
         prefix, tail = preservation["prefix"], preservation["tail"]
