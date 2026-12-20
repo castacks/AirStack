@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earthquake survivor locations · DisasterWorld</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f3;color:#172e35;font:15px/1.4 system-ui, sans-serif}
+main{max-width:1230px;margin:auto;padding:clamp(15px,3vw,42px);display:grid;grid-template-columns:minmax(290px,350px) 1fr;gap:4.5%}
+header{border-top:4px solid #184d4d;padding-top:14px;margin-bottom:21px}
+small{font-size:11px;font-weight:700;letter-spacing:1.75px;color:#277464;text-transform:uppercase}
+h1{font-size:32px;line-height:1.06;letter-spacing:-1px;margin:10px 0}
+p{margin:8px 0;color:#476368}
+label{font-size:13px;font-weight:600;display:block}
+select,button{background:white;font:inherit;border:1px solid #afc1be;border-radius:5px;color:inherit;padding:8px 10px;cursor:pointer}
+select{width:100%;margin:6px 0 12px}
+button{background:#145c52;color:white;border:0;font-weight:600}
+button:hover{background:#0c413a}
+.row{display:flex;gap:12px;align-items:center}.row label{flex:1}
+input{accent-color:#145c52;vertical-align:middle}input[type=range]{width:100%;margin:11px 0 15px}
+hr{border:0;border-bottom:1px solid #cad6d2;margin:16px 0}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;color:#486365;font-size:13px}
+strong{display:block;font-size:26px;color:#143c42;font-weight:640;letter-spacing:-.6px}
+#detail{font-size:14px;min-height:110px;margin-top:12px}#detail b{font-size:16px}
+canvas{width:100%;display:block;background:#102631;outline:1px solid #24404a;cursor:crosshair;touch-action:none}
+figure{margin:0}figcaption{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;padding-top:12px;color:#3c535a}
+i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%}
+.note{font-size:12px;color:#557273}#reuse{font-size:14px}
+#examples{max-width:1230px;padding:0 clamp(15px,3vw,42px) 40px;margin:auto}
+#examples h2{border-top:1px solid #c3d3cf;padding-top:18px;font-size:21px;margin:0}
+#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:20px;margin-top:16px}
+#photos button{text-align:left;overflow:hidden;padding:0 0 10px;background:white;color:#172e35;font-size:14px}
+#photos button:hover{outline:2px solid #167664}
+#photos img{width:100%;display:block;margin-bottom:9px}
+#photos b,#photos span{display:block;padding:0 12px}
+#photos span{font-weight:400;color:#476368}
+a{color:#145c52;font-weight:650;text-underline-offset:3px}
+#gallery-link{display:inline-block;font-size:14px}#gallery-link[hidden]{display:none}
+#photos button{position:relative}
+#photos .percent{position:absolute;top:10px;left:10px;color:white;background:#102631e8;letter-spacing:.15px;border-radius:4px;padding:5px 9px;font-size:14px}
+#trace-count{font-size:14px;color:#18534f;margin-bottom:10px}
+#zoom{border:0;padding:14px;max-width:min(720px,96vw);max-height:96vh;background:#f4f6f3;color:#172e35;border-radius:8px}
+#zoom::backdrop{background:#06151cea}
+#zoom img{width:min(650px,84vw,70vh);display:block}
+#zoom .row{margin-top:10px;justify-content:space-between;flex-wrap:wrap}
+#zoom p{max-width:min(650px,84vw,70vh);font-size:14px}
+#zoom .secondary{background:transparent;color:#145c52;border:1px solid #9bb1aa}
+#zoom .secondary:hover{background:#e0ebe7}
+@media(max-width:795px){main{grid-template-columns:1fr;gap:16px;max-width:680px}#detail{min-height:0}h1{font-size:26px}.summary{grid-template-columns:repeat(4,1fr)}strong{font-size:20px}}
+</style>
+<main>
+<section><header><small>DisasterWorld &nbsp; / &nbsp; Earthquake</small><h1>Survivor locations</h1>
+<p id="world"></p><a href="#examples" id="gallery-link" hidden>View Blender renders ↓</a></header>
+<div class="row"><label>Setting<select id="place"><option value="suburban">Suburban</option><option value="urban">Urban</option></select></label>
+<label>Damage level<select id="level"><option>1</option><option>2</option><option selected>3</option></select></label></div>
+<div class="row"><label for="seed">Survivor seed &nbsp; <span id="num"></span></label><button id="next">Next seed →</button></div>
+<input id="seed" type="range" min="0" max="99" value="23">
+<div class="summary"><div><strong id="people"></strong>Active survivors</div><div><strong id="locations"></strong>Bank locations</div>
+<div><strong id="hosts"></strong>Sites with targets</div><div><strong id="above"></strong>Above first floor</div></div>
+<p id="reuse"></p><hr>
+<label>Show on map<select id="scope">
+<option value="all">All survivors</option><option value="high">Above first floor</option>
+<option value="low">First floor</option><option value="ground">Exterior or collapse</option>
+<option value="trace10">Under 10% visible</option><option value="trace20">Under 20% visible</option>
+<option value="arms">Arm or hand visible · under 20%</option>
+<option value="legs">Leg or foot visible · under 20%</option>
+<option value="cover">Under 40% visible</option><option value="breach">Breached rooms</option>
+<option value="embedded">Embedded in rubble</option><option value="glass">Through glass</option></select></label>
+<p id="trace-count"></p>
+<label><input id="pool" type="checkbox"> Show all potential locations</label>
+<p class="note" id="shown"></p>
+<div id="detail"></div>
+</section>
+<figure><canvas width="1600" height="1600" id="map" aria-label="North-up plan with colored survivor positions"></canvas>
+<figcaption><span><i style="background:#67e3ba"></i>First floor</span><span><i style="background:#ffd06b"></i>Upper floor</span><span><i style="background:#ff8277"></i>Exterior or collapse</span><span><i style="background:#87534c;border-radius:1px"></i>Collapsed footprint</span></figcaption>
+<p class="note">Main building footprints shown in plan view. Multiple floors can overlap. Exposure is measured from each survivor’s verified viewpoint. The counts describe a search exercise.</p></figure>
+</main>
+<section id="examples" hidden><h2>Level 3 · From least to most visible</h2>
+<p>Open a render to enlarge it or locate the survivor on the map. The percentage estimates how much of their silhouette is visible from the recorded viewpoint. A named body part is one visible area. Others may also be visible.</p>
+<div id="photos"></div></section>
+<dialog id="zoom" aria-labelledby="caption">
+<img id="large" alt=""><p id="caption"></p>
+<div class="row"><button class="secondary" id="closeZoom">Close</button><button id="locate">Show on map ↑</button></div>
+</dialog>
+<script>
+const data=/*BANKS*/;
+const el=id=>document.getElementById(id), put=(k,v)=>el(k).textContent=v;
+const cv=el('map'),ctx=cv.getContext('2d'),size=cv.width;
+const colors=['#31505b','#415f6a','#58707b','#87534c'];
+let active=[], D, unit;
+function point(r){return [size/2+r[1]*unit,size/2-r[2]*unit]}
+function drawDot(x,y,r,c,edge){
+ ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=c;ctx.fill();
+ if(edge){ctx.strokeStyle='#0a2029';ctx.lineWidth=2;ctx.stroke()}
+}
+function included(r){
+ const f=el('scope').value;
+ return f==='all'||(f==='high'&&r[3]>1)||(f==='low'&&r[3]===1)||(f==='ground'&&r[3]===0)||
+   (f==='trace10'&&r[7]<10)||(f==='trace20'&&r[7]<20)||
+   (f==='arms'&&r[7]<20&&/_(arm|hand)$/.test(r[9]))||(f==='legs'&&r[7]<20&&/_(leg|foot)$/.test(r[9]))||
+   (f==='cover'&&r[7]<40)||(f==='breach'&&r[5].startsWith('breach'))||(f==='embedded'&&r[5]==='rubble_embedded')||
+   (f==='glass'&&r[8]==='through_glass');
+}
+function draw(){
+ let key=el('place').value+el('level').value;
+ D=data[key]||Object.values(data)[0];unit=(size-60)/Math.max(D.w,D.h);
+ const seed=+el('seed').value, rows=D.s[seed].map(i=>D.r[i]);
+ const previous=new Set(D.s[(99+seed)%100].map(i=>D.r[i][0]));
+ put('num',seed);put('world',(D.w/1000)+' × '+(D.h/1000)+' km · Fixed world seed '+D.seed);
+ put('people',rows.length);put('locations',D.n.toLocaleString('en-US'));put('hosts',new Set(rows.map(r=>r[4])).size);
+ put('above',rows.filter(r=>r[3]>1).length);
+ put('trace-count',rows.filter(r=>r[7]<10).length+' under 10% visible · '+rows.filter(r=>r[7]<20).length+' under 20%');
+ put('reuse',rows.filter(r=>!previous.has(r[0])).length+' locations changed from seed '+((99+seed)%100)+'.');
+ ctx.fillStyle='#102631';ctx.fillRect(0,0,size,size);
+ for(const [grade,p] of D.b){
+   ctx.beginPath();
+   for(let k=0;k<8;k+=2) ctx.lineTo(size/2+p[k]*unit,size/2-p[k+1]*unit);
+   ctx.closePath();ctx.fillStyle=colors[grade];ctx.fill();
+ }
+ if(el('pool').checked){
+   const seen=new Set();
+   for(const r of D.r)if(!seen.has(r[0])){seen.add(r[0]);drawDot(...point(r),3.4,'#c0d4daaa',false)}
+ }
+ active=[];
+ rows.forEach((r,i)=>{
+   if(!included(r))return;
+   const [x,y]=point(r);active.push([x,y,r,i+1]);
+   drawDot(x,y,8.4,r[3]===0?'#ff8277':r[3]===1?'#67e3ba':'#ffd06b',true);
+ });
+ ctx.fillStyle='#e3eded';ctx.font='23px sans-serif';ctx.fillText('100 m',33,size-35);ctx.fillRect(33,size-25,100*unit,4);
+ ctx.fillText('N ↑',size-78,42);
+ put('shown',active.length+' of '+rows.length+' active survivors shown. Summary counts cover the entire map.');
+ put('detail','Select a colored dot for its floor, pose and visible body fraction.');
+}
+function select(event){
+ const box=cv.getBoundingClientRect(), x=(event.clientX-box.left)*size/box.width,y=(event.clientY-box.top)*size/box.height;
+ const dist=p=>Math.hypot(x-p[0],y-p[1]);
+ const best=active.slice().sort((a,b)=>dist(a)-dist(b))[0];
+ if(!best||dist(best)>32)return;
+ focusMarker(best);
+}
+function focusMarker(best){
+ const [u,v,r,i]=best,host=D.b[r[4]],text=s=>s.replaceAll('_',' ');
+ draw();ctx.strokeStyle='white';ctx.lineWidth=3;ctx.beginPath();ctx.arc(u,v,17,0,2*Math.PI);ctx.stroke();
+ const title=document.createElement('b'), desc=document.createElement('p');
+ title.textContent='S'+String(i).padStart(4,'0')+' · '+text(host[3])+' · '+(r[3]?'Floor '+r[3]:'Outside or collapsed');
+ desc.textContent=[text(r[5]),text(r[6]),r[7]+'% visible',text(r[8]),r[9]?'Visible patch on '+text(r[9]):''].filter(Boolean).join(' · ');
+ el('detail').replaceChildren(title,desc);
+}
+cv.addEventListener('click',select);
+for(const k of ['place','level','seed','scope','pool'])el(k).addEventListener('input',draw);
+el('next').onclick=()=>{el('seed').value=(+el('seed').value+1)%100;draw()};
+el('closeZoom').onclick=()=>el('zoom').close();
+el('zoom').onclick=e=>{if(e.target===el('zoom'))el('zoom').close()};
+const shots=[];
+for(const key of Object.keys(data)){
+ const group=data[key];
+ for(const [pair,pic] of Object.entries(group.v)){
+  const [seed,i]=pair.split('/').map(Number),r=group.r[group.s[seed][i-1]],place=key.slice(0,-1);
+  const btn=document.createElement('button'),img=document.createElement('img'),label=document.createElement('b'),info=document.createElement('span');
+  const pct=document.createElement('b');
+  pct.className='percent';pct.textContent=r[7].toFixed(1).replace(/\.0$/,'')+'% visible';
+  const zone=({rubble_void:'Under a fallen panel',collapse_void:'Under a slab',rubble_embedded:'In rubble',breach:'Exposed interior',breach_rubble:'Damaged room',collapse_edge:'Beside a collapse'})[r[5]]||r[5].replaceAll('_',' ');
+  label.textContent=place[0].toUpperCase()+place.slice(1)+' · '+zone+(r[3]?' · Floor '+r[3]:'');
+  info.textContent='Seed '+seed+' · S'+String(i).padStart(4,'0')+' · '+(r[9]||r[8]).replaceAll('_',' ');
+  img.alt=label.textContent;img.src='data:image/jpeg;base64,'+pic;
+  btn.append(img,label,info,pct);shots.push([r[7],btn]);
+  const locate=()=>{
+    el('zoom').close();
+    el('place').value=place;el('level').value=key.slice(-1);el('seed').value=seed;el('scope').value='all';
+    draw();focusMarker(active[i-1]);document.querySelector('main').scrollIntoView();
+  };
+  btn.onclick=()=>{
+    el('large').src=img.src;el('large').alt=img.alt;
+    put('caption',[label.textContent,info.textContent,pct.textContent].join(' · '));
+    el('locate').onclick=locate;el('zoom').showModal();
+  };
+ }
+}
+for(const [,btn] of shots.sort((a,b)=>a[0]-b[0]))el('photos').append(btn);
+if(shots.length){el('gallery-link').hidden=false;el('examples').hidden=false}
+draw();
+</script>
+</html>

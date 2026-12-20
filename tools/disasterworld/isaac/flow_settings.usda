@@ -1,0 +1,180 @@
+#usda 1.0
+# Numeric solver and shading settings from the frozen suburban fire benchmark.
+# The launcher sets the shared block budget and creates only selected emitters.
+
+def Scope "Fire"
+{
+    def FlowSimulate "flowSimulate"
+    {
+        bool autoCellSize = 0
+        uint blockMinLifetime = 6
+        float densityCellSize = 0.16
+        custom bool enableHighPrecisionDensity = 0
+        custom bool enableHighPrecisionVelocity = 0
+        int layer = 3
+        int level = 0
+        float levelCellSizeMultiplier = 0.5
+        int levelCount = 1
+        uint maxStepsPerSimulate = 1
+        bool physicsCollisionEnabled = 0
+        bool simulateWhenPaused = 0
+        float stepsPerSecond = 60
+        float timeScale = 1
+        uint velocitySubSteps = 1
+
+        def FlowAdvectionCombustionParams "advection"
+        {
+            float buoyancyMaxSmoke = 1
+            float buoyancyPerSmoke = 0.18
+            float buoyancyPerTemp = 1.1
+            float burnPerTemp = 4
+            bool combustionEnabled = 1
+            float coolingRate = 1.5
+            float divergencePerBurn = 0
+            bool downsampleEnabled = 1
+            bool enabled = 1
+            float fuelPerBurn = 0.25
+            float3 gravity = (0, 0, -9.81)
+            float ignitionTemp = 0.05
+            float smokePerBurn = 3
+            float tempPerBurn = 5
+
+            def FlowAdvectionChannelParams "velocity"
+            {
+                float damping = 0.01
+                float fade = 0.01
+                float secondOrderBlendFactor = 0.5
+                float secondOrderBlendThreshold = 0.001
+            }
+
+            def FlowAdvectionChannelParams "divergence"
+            {
+                float damping = 0.01
+                float fade = 1
+                float secondOrderBlendFactor = 0.5
+                float secondOrderBlendThreshold = 0.001
+            }
+
+            def FlowAdvectionChannelParams "temperature"
+            {
+                float damping = 0
+                float fade = 0
+                float secondOrderBlendFactor = 0.9
+                float secondOrderBlendThreshold = 0.001
+            }
+
+            def FlowAdvectionChannelParams "fuel"
+            {
+                float damping = 0
+                float fade = 0
+                float secondOrderBlendFactor = 0.9
+                float secondOrderBlendThreshold = 0.001
+            }
+
+            def FlowAdvectionChannelParams "burn"
+            {
+                float damping = 0
+                float fade = 0
+                float secondOrderBlendFactor = 0.9
+                float secondOrderBlendThreshold = 0.001
+            }
+
+            def FlowAdvectionChannelParams "smoke"
+            {
+                float damping = 0.14
+                float fade = 0.26
+                float secondOrderBlendFactor = 0.9
+                float secondOrderBlendThreshold = 0.001
+            }
+        }
+
+        def FlowVorticityParams "vorticity"
+        {
+            bool enabled = 1
+            float forceScale = 0.6
+            float velocityLogScale = 100
+            float velocityMask = 1
+        }
+
+        def FlowPressureParams "pressure"
+        {
+            bool enabled = 1
+        }
+
+        def FlowSummaryAllocateParams "summaryAllocate"
+        {
+            bool enabled = 1
+            bool enableNeighborAllocation = 1
+            float smokeThreshold = 0.004
+            float speedThreshold = 1
+            float speedThresholdMinSmoke = 0
+        }
+
+        def FlowSparseNanoVdbExportParams "nanoVdbExport"
+        {
+            custom bool interopEnabled = 0
+        }
+    }
+
+    def FlowOffscreen "flowOffscreen"
+    {
+        int layer = 3
+        int level = 0
+
+        def FlowShadowParams "shadow"
+        {
+            float attenuation = 100
+            bool coarsePropagate = 1
+            bool enabled = 1
+            float3 lightDirection = (-1, 1, 1)
+            float minIntensity = 0.02
+            uint numSteps = 16
+            float stepSizeScale = 0.75
+        }
+
+        def FlowRayMarchColormapParams "colormap"
+        {
+            float colorScale = 2.5
+            float[] colorScalePoints = [1, 1, 1, 1, 1, 1]
+            uint resolution = 32
+            float4[] rgbaPoints = [(0.242, 0.231, 0.22, 0.006), (0.44, 0.42, 0.4, 0.3), (0.44, 0.42, 0.4, 0.3), (1, 0.1594, 0.0134, 0.8), (13.53, 2.99, 0.12599, 0.8), (78, 39, 6.1, 0.7)]
+            float[] xPoints = [0, 0.05, 0.15, 0.6, 0.85, 1]
+        }
+
+        def FlowDebugVolumeParams "debugVolume"
+        {
+            custom bool applyPreShadow = 0
+        }
+    }
+
+    def FlowRender "flowRender"
+    {
+        int layer = 3
+        int level = 0
+
+        def FlowRayMarchParams "rayMarch"
+        {
+            float attenuation = 22
+            float colormapXMax = 1
+            float colormapXMin = 0
+            float colorScale = 1
+            float shadowFactor = 1
+            float stepSizeScale = 0.75
+
+            def FlowRayMarchCloudParams "cloud"
+            {
+            }
+        }
+
+        def FlowRenderSettingsParams "renderSettings"
+        {
+            bool compositeEnabled = 1
+            bool enableAutoApply = 1
+            bool flowEnabled = 1
+            int maxBlocks = 16384
+            bool pathTracingEnabled = 1
+            bool rayTracedReflectionsEnabled = 1
+            bool rayTracedTranslucencyEnabled = 1
+        }
+    }
+}

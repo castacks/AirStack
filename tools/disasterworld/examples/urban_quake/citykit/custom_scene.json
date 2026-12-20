@@ -1,0 +1,14 @@
+{
+  "locality": "suburban",
+  "layout": 3,
+  "width": 500,
+  "depth": 500,
+  "seed": 23,
+  "terrain": "rolling",
+  "terrain_seed": 41,
+  "disaster": "earthquake",
+  "level": 3,
+  "appearance": "auto",
+  "survivor_seed": 51,
+  "survivor_count": "auto"
+}

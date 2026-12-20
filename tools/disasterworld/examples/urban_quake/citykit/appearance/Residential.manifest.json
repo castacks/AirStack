@@ -1,0 +1,390 @@
+{
+ "archive": "https://d4i3qtqj3r0z5.cloudfront.net/Residential_NVD%4010012.zip",
+ "files": [
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/Chairs/Chair_Desk.usd",
+   "member": "Assets/ArchVis/Residential/Furniture/Chairs/Chair_Desk.usd",
+   "bytes": 532057,
+   "crc32": "3320dcb3",
+   "sha256": "bd97a516ae78e9c16e0a08070c51e2e4f9b7da4378808faadc16ad0d15824cd7"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/Chairs/Textures/Chair_Desk_BaseColor.png",
+   "member": "Assets/ArchVis/Residential/Furniture/Chairs/Textures/Chair_Desk_BaseColor.png",
+   "bytes": 2701579,
+   "crc32": "2e1a8e24",
+   "sha256": "602e6f22c2e6898dbbe959a52fea4f5e1e7256ee25a77ceb5a2b22347ea80b71"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/Chairs/Textures/Chair_Desk_Normal.png",
+   "member": "Assets/ArchVis/Residential/Furniture/Chairs/Textures/Chair_Desk_Normal.png",
+   "bytes": 5728559,
+   "crc32": "cd44579b",
+   "sha256": "e99a98806bee1996deb1a9c94dd3d666e3b6b660c1b6f02eab4503e90615066f"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/Chairs/Textures/Chair_Desk_ORM.png",
+   "member": "Assets/ArchVis/Residential/Furniture/Chairs/Textures/Chair_Desk_ORM.png",
+   "bytes": 3307937,
+   "crc32": "51bdc0cd",
+   "sha256": "63f2b233dd9ce0e8ae78bda00bcf680a133e5659b69b923a4624715d1f631168"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/CoffeeTables/Midtown.usd",
+   "member": "Assets/ArchVis/Residential/Furniture/CoffeeTables/Midtown.usd",
+   "bytes": 101521,
+   "crc32": "8d692504",
+   "sha256": "944b28188c0b8cdba360a4ec873e33cfc907c5892bb195293965bc90dc662ace"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Legs_BaseColor.tga",
+   "member": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Legs_BaseColor.tga",
+   "bytes": 12582956,
+   "crc32": "fbb5376a",
+   "sha256": "79f57b0eaff60ca6c51eb8e146a99aa12bc2a9da47d14a7129e258a70e12a6a4"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Legs_M.tga",
+   "member": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Legs_M.tga",
+   "bytes": 4195116,
+   "crc32": "3b7c5d3a",
+   "sha256": "dde99f686cd1326584a5ecb020c934278863fcfe6adccdc978623a0d1f75b222"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Legs_R.tga",
+   "member": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Legs_R.tga",
+   "bytes": 4195116,
+   "crc32": "69367dfd",
+   "sha256": "1552fed57e701daaf15ff951a70c873857628e08685567420a7f8d978710d541"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Top_BaseColor.tga",
+   "member": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Top_BaseColor.tga",
+   "bytes": 12582956,
+   "crc32": "c4e15889",
+   "sha256": "fb9c0026b5819cefb11c4d2f21179e6d831556c8b34f8fa38e5283865435143f"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Top_M.tga",
+   "member": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Top_M.tga",
+   "bytes": 4195116,
+   "crc32": "e6c0377c",
+   "sha256": "eb2fb91048a016aaf1a31acae4ec12fdb99858f9baff77e90dea519a6f5ebb21"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Top_R.tga",
+   "member": "Assets/ArchVis/Residential/Furniture/CoffeeTables/textures/Midtown_Top_R.tga",
+   "bytes": 4195116,
+   "crc32": "95a44f00",
+   "sha256": "c634dcd6220aac11b501e480e6f4cdb0a55d3f4c54f329dd2e0b99d3b2f4e74a"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/EastRural_Chair.usd",
+   "member": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/EastRural_Chair.usd",
+   "bytes": 2978383,
+   "crc32": "b61b4661",
+   "sha256": "1e0a6daf6e17855acb9fd34cdcc5670b6e6bc90eff64358dc965672cd16f71ee"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_DarkLeather_BaseColor.png",
+   "member": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_DarkLeather_BaseColor.png",
+   "bytes": 7593766,
+   "crc32": "8a8b443c",
+   "sha256": "05fc5bd157238ffba2ab3e07845eb29051d80aa7b5f5c6aa0d0ddb8f3f69e890"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_DarkLeather_Normal.png",
+   "member": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_DarkLeather_Normal.png",
+   "bytes": 22593164,
+   "crc32": "a3de44a2",
+   "sha256": "b7978dd5c4f52ad94cad6107e81be12198ea5d2056fe35e894b7e3e1bc956af7"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_DarkLeather_Roughness.png",
+   "member": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_DarkLeather_Roughness.png",
+   "bytes": 3434952,
+   "crc32": "2da5f7ad",
+   "sha256": "b47c414f5cc475b648c96a249ba1be8d8bee3c9fc8924415c4724fbb55080d1d"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_WhiteWood_BaseColor.png",
+   "member": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_WhiteWood_BaseColor.png",
+   "bytes": 1990248,
+   "crc32": "bccc149b",
+   "sha256": "474da3d01679dae67072207a845c2ddc77f05354c19eb02d3639db3e4f3f3f23"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_WhiteWood_Normal.png",
+   "member": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_WhiteWood_Normal.png",
+   "bytes": 18938084,
+   "crc32": "7eb1ea43",
+   "sha256": "fc3171d613f794d778f4aaf426575b7b6c4f22392a04d67dc85ecf363b9a65d3"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_WhiteWood_Roughness.png",
+   "member": "Assets/ArchVis/Residential/Furniture/DiningSets/EastRural/Textures/ER_Chair_WhiteWood_Roughness.png",
+   "bytes": 3513427,
+   "crc32": "9af40c0c",
+   "sha256": "727f9ac4a429005bb3b08788b5b691d5e321033176e31aeb44a4a05d0344f49d"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Appleseed_EndTable.usd",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Appleseed_EndTable.usd",
+   "bytes": 3581890,
+   "crc32": "2c725c2d",
+   "sha256": "538fd08d88e40b33cd4b57cae106905553b820367d86e0a25cbf925aa510ff13"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Metal_A.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Metal_A.png",
+   "bytes": 10459095,
+   "crc32": "3fcb5d80",
+   "sha256": "7f1ca2d15e8bd30e99ff70f37f42764d9fb36745db33dbbf43f68c4e4bd68cf6"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Metal_M.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Metal_M.png",
+   "bytes": 5389576,
+   "crc32": "e10c5166",
+   "sha256": "c6a6d7f531d020ef885e69816397d674f350b7ca187a28742170a430ce6b3a97"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Metal_N.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Metal_N.png",
+   "bytes": 11481839,
+   "crc32": "7458fa02",
+   "sha256": "e0314439844587cef3592634184afe574524a2e97bdf663c8897971508ca1cee"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Metal_R.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Metal_R.png",
+   "bytes": 6168653,
+   "crc32": "48eaaff2",
+   "sha256": "9c2aef79cf8d3c4ee9ed55db92b0a4aac45e1018bb93a8b3a76a63e203d7fb50"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Wood_A.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Wood_A.png",
+   "bytes": 57802163,
+   "crc32": "f87bae5e",
+   "sha256": "58363726050c57fdceb257ed28ec2b860a73974977204e38e950b2892554e61f"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Wood_N.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Wood_N.png",
+   "bytes": 76246265,
+   "crc32": "e8c03571",
+   "sha256": "b7d0d35c37b8f236718ff190ed526935e92b54ce1785dc1b73124219df88ae0e"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Wood_R.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Appleseed/Textures/Appleseed_EndTable_Wood_R.png",
+   "bytes": 32490672,
+   "crc32": "13e15dfb",
+   "sha256": "61c4dcfc7c7e29823cf72abc5d260406d4a5c201f822a3536473a222e2d21c79"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Maplewood_Chair.usd",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Maplewood_Chair.usd",
+   "bytes": 3394519,
+   "crc32": "06c99431",
+   "sha256": "d14f1ed266f6a34b04e7a3b0c394e48be800bb15b8ab3be323b344e0c1e974ed"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Maplewood_Sofa.usd",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Maplewood_Sofa.usd",
+   "bytes": 6663417,
+   "crc32": "b00e90ea",
+   "sha256": "f75b76299885710c19d3b3977083541377019db0fe0065b494ec6da7ee2ecb7f"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Fabric_A.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Fabric_A.png",
+   "bytes": 15250978,
+   "crc32": "d8727a9c",
+   "sha256": "2b5bacbb3acf2ff5fad40fa8d81dbee01ac717b509b730861c291bd1c0b99fe9"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Fabric_M.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Fabric_M.png",
+   "bytes": 16411,
+   "crc32": "cd6b71d3",
+   "sha256": "f790625c24510389aba626a3b4ea80806ad5012b1f838bfbee3b69dd87e3a70e"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Fabric_N.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Fabric_N.png",
+   "bytes": 36934283,
+   "crc32": "6c192c60",
+   "sha256": "3eae826f7fbd3a5a91b8c047af3c642df82a3795deb59a42f83791e23c6bb547"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Fabric_R.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Fabric_R.png",
+   "bytes": 25416,
+   "crc32": "6502cc17",
+   "sha256": "2d55f22d318cf00901cbd6f8cf3708af470551aed89b543c80b550b26eba0dc0"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Wood_A.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Wood_A.png",
+   "bytes": 10803826,
+   "crc32": "3d894598",
+   "sha256": "6fd64a13e3ae07df78b044395f471facb641e33d5ff7a7c6a20af717d4cda7d9"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Wood_M.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Wood_M.png",
+   "bytes": 16411,
+   "crc32": "cd6b71d3",
+   "sha256": "f790625c24510389aba626a3b4ea80806ad5012b1f838bfbee3b69dd87e3a70e"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Wood_N.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Wood_N.png",
+   "bytes": 21408479,
+   "crc32": "cb42e2b8",
+   "sha256": "a0506be384eaf3db889efb086b6d29712eb6d1eb1e8a325e713b872566ad7eb2"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Wood_R.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodChair_Wood_R.png",
+   "bytes": 25416,
+   "crc32": "c9c22e65",
+   "sha256": "e46329c57396a2b947710108390ed07b2399fadf8223d36719f04ec9c257c20e"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Fabric_A.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Fabric_A.png",
+   "bytes": 15529617,
+   "crc32": "6066a6c2",
+   "sha256": "b0c691907aaf6f950d94991f4fec0e4d8c5e0b680f52acef10b77c99a7d9b5b2"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Fabric_M.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Fabric_M.png",
+   "bytes": 16411,
+   "crc32": "cd6b71d3",
+   "sha256": "f790625c24510389aba626a3b4ea80806ad5012b1f838bfbee3b69dd87e3a70e"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Fabric_N.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Fabric_N.png",
+   "bytes": 37689682,
+   "crc32": "34fd5ec2",
+   "sha256": "6c258a775f899bfff92080b167719cd8f640b835008d9c3436efc3bae81c5b72"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Fabric_R.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Fabric_R.png",
+   "bytes": 38939,
+   "crc32": "2cf6bf8b",
+   "sha256": "513b7aec7ec2b5a8bf320e98de98d62f7fb8bb2a26a95ce50d69e3ab5b9b80c0"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Wood_A.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Wood_A.png",
+   "bytes": 3649216,
+   "crc32": "6aed01c0",
+   "sha256": "161eb3590342df38dbd272bce0068deb280899e32aa66e5b42f5fa24b7124a0c"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Wood_M.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Wood_M.png",
+   "bytes": 16411,
+   "crc32": "cd6b71d3",
+   "sha256": "f790625c24510389aba626a3b4ea80806ad5012b1f838bfbee3b69dd87e3a70e"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Wood_N.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Wood_N.png",
+   "bytes": 6922534,
+   "crc32": "96c03921",
+   "sha256": "ce188b48ec35139bbcafe71c4c19dd758fccd37e93f8c407ffe70353e4b3a506"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Wood_R.png",
+   "member": "Assets/ArchVis/Residential/Furniture/FurnitureSets/Maplewood/Textures/MaplewoodSofa_Wood_R.png",
+   "bytes": 26213,
+   "crc32": "db0faf85",
+   "sha256": "beeb97be8df15bde18039e1818018ea7c564ebb32894f33ab7bdd171136b0df0"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/BlackTableLamp.usd",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/BlackTableLamp.usd",
+   "bytes": 2750470,
+   "crc32": "163b09f9",
+   "sha256": "03b9b40f7f7903439010488ee9cfd6b7bfdd761e8dfe8a8d9de6cc41572eb8c1"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Base_N.png",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Base_N.png",
+   "bytes": 132839,
+   "crc32": "635e7864",
+   "sha256": "599ea57ca3e4311f1f778ee16867308a7a011260bc0d04896822b1ee542501f5"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Base_R.png",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Base_R.png",
+   "bytes": 8576,
+   "crc32": "569085f0",
+   "sha256": "81eacb3f71be2de9d2847eeff10056b43d9b622103f6ec4c0f394061a69c863e"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Bulb_A.png",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Bulb_A.png",
+   "bytes": 16903,
+   "crc32": "2bafa5c4",
+   "sha256": "d1d042502d7d94bca13cee10c63ab5b3801fb0a46e26d79169e13f5b9c7b5a31"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Bulb_M.png",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Bulb_M.png",
+   "bytes": 8576,
+   "crc32": "920aaca4",
+   "sha256": "78534c5718eaa59b325ff913255e78d9e8b0f630ab2a64c0376e1e32b6c1e5ef"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Bulb_N.png",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Bulb_N.png",
+   "bytes": 18698,
+   "crc32": "985e7e6d",
+   "sha256": "bfebc7844bffa685178edc7223468b59008643f6b945b8104b92cf9432706f7c"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Bulb_R.png",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Bulb_R.png",
+   "bytes": 8576,
+   "crc32": "0bf7cbf6",
+   "sha256": "5141163e34eb746c9ce7a77ac148c47663f7125e8078bd1549b0b03695bfbced"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Shade_A.png",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Shade_A.png",
+   "bytes": 16903,
+   "crc32": "2bafa5c4",
+   "sha256": "d1d042502d7d94bca13cee10c63ab5b3801fb0a46e26d79169e13f5b9c7b5a31"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Shade_N.png",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Shade_N.png",
+   "bytes": 17220,
+   "crc32": "16d31f91",
+   "sha256": "9a75ec18c51dd082703d118640a50635fa3f21deeae3d8916113a789f8c44e75"
+  },
+  {
+   "local": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Shade_R.png",
+   "member": "Assets/ArchVis/Residential/Lighting/Table Lamps/textures/BlackTableLamp_Shade_R.png",
+   "bytes": 8576,
+   "crc32": "0bf7cbf6",
+   "sha256": "5141163e34eb746c9ce7a77ac148c47663f7125e8078bd1549b0b03695bfbced"
+  },
+  {
+   "local": "PACKAGE-LICENSES/Residential_NVD-license.txt",
+   "member": "PACKAGE-LICENSES/Residential_NVD-license.txt",
+   "bytes": 372,
+   "crc32": "a9084bf8",
+   "sha256": "d928c749badf35ef34c8df57ee012cc1ae7c9e8f62cb04bf8092db114424e841"
+  }
+ ]
+}

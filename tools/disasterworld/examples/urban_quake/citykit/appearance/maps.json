@@ -1,0 +1,496 @@
+{
+  "packs": {
+    "Base": "https://d4i3qtqj3r0z5.cloudfront.net/Base_Materials_NVD%4010013.zip",
+    "vMaterials": "https://d4i3qtqj3r0z5.cloudfront.net/vMaterials_2_4_0_NVD%40020240.zip"
+  },
+  "surfaces": {
+    "Shingles_01": {
+      "color": {
+        "paths": [
+          "Base/Architecture/Shingles_01/Shingles_01_BaseColor.png"
+        ],
+        "sha256": "a0266582a31b17c35df75ca5b3e11df61b514bacfb8773072fa60f3658a06208"
+      },
+      "normal": {
+        "paths": [
+          "Base/Architecture/Shingles_01/Shingles_01_Normal.png"
+        ],
+        "sha256": "c608a0c79a218418e91e76ae17512ee83a9603cb13c2288f3693bfec3bec6ed5"
+      },
+      "orm": {
+        "paths": [
+          "Base/Architecture/Shingles_01/Shingles_01_ORM.png"
+        ],
+        "sha256": "9f1373337c83d8943a34f949acc0549815b6a98b6d3bdb63e433b55dacf677e6"
+      }
+    },
+    "Brick_Wall_Brown": {
+      "color": {
+        "paths": [
+          "Base/Masonry/Brick_Wall_Brown/Brick_Wall_Brown_BaseColor.png"
+        ],
+        "sha256": "810f6d9073555af6614d3875380880b90548cb1ef3a8af1859ccbcb34e970baf"
+      },
+      "normal": {
+        "paths": [
+          "Base/Masonry/Brick_Wall_Brown/Brick_Wall_Brown_N.png"
+        ],
+        "sha256": "57a1ebff016ee79328e3eb340cd7d81fe28a97a1a5ff538ed7cda53582580508"
+      },
+      "orm": {
+        "paths": [
+          "Base/Masonry/Brick_Wall_Brown/Brick_Wall_Brown_ORM.png"
+        ],
+        "sha256": "db6523d0900c5dd297f608897615898a0edcc4f4d6b4b80d0baee440e9055b24"
+      }
+    },
+    "Brick_Wall_Red": {
+      "color": {
+        "paths": [
+          "Base/Masonry/Brick_Wall_Red/Brick_Wall_Red_BaseColor.png"
+        ],
+        "sha256": "7ca8398aec03744df1088294ad56fb5b7668759f5351c4182b2d2cf885dc4f8a"
+      },
+      "normal": {
+        "paths": [
+          "Base/Masonry/Brick_Wall_Red/Brick_Wall_Red_N.png"
+        ],
+        "sha256": "62f670b93f73a51743e3580be1e72962d58fb96b0ab562887fd0e30a15bbd615"
+      },
+      "orm": {
+        "paths": [
+          "Base/Masonry/Brick_Wall_Red/Brick_Wall_Red_ORM.png"
+        ],
+        "sha256": "48f9c911d63306ed21560d8045348c1ebdaed10d5720a6277b2badff6836f316"
+      }
+    },
+    "Concrete_Smooth": {
+      "color": {
+        "paths": [
+          "Base/Masonry/Concrete_Smooth/Concrete_Smooth_BaseColor.png"
+        ],
+        "sha256": "b689b120bb3a4ad428d31a455f584e8371af3fcce5825f1d61120f93cd263ec1"
+      },
+      "normal": {
+        "paths": [
+          "Base/Masonry/Concrete_Smooth/Concrete_Smooth_Normal.png"
+        ],
+        "sha256": "94598acbe252fa87aa7bc4ad6f14da743578e03c325e2c9e46b179b1c9eab02d"
+      },
+      "orm": {
+        "paths": [
+          "Base/Masonry/Concrete_Smooth/Concrete_Smooth_ORM.png"
+        ],
+        "sha256": "4f9403f411c15d307cf9eacbf9ec2b33ab7a3348be717712096689f9e1584ace"
+      }
+    },
+    "Asphalt": {
+      "color": {
+        "paths": [
+          "Base/Natural/Asphalt/Asphalt_BaseColor.png"
+        ],
+        "sha256": "aa73bdfba74de258ab7f2cb5e1b494949a8f5e93863671bf5e0a99fbf9e8e1fb"
+      },
+      "normal": {
+        "paths": [
+          "Base/Natural/Asphalt/Asphalt_N.png"
+        ],
+        "sha256": "28dfcb31a2614e06c86805ef1e1c406d87cb26b4846f8ca6707cf8070aa130e2"
+      },
+      "orm": {
+        "paths": [
+          "Base/Natural/Asphalt/Asphalt_ORM.png"
+        ],
+        "sha256": "c45cbd7b7f8b2cbd8b91bad3d08fa2c34c9388a384b94af634b2a720a017cba2"
+      }
+    },
+    "Grass_Cut": {
+      "color": {
+        "paths": [
+          "Base/Natural/Grass_Cut/Grass_Cut_BaseColor.png"
+        ],
+        "sha256": "1d3615d53c7ec531eb59116b3ba3820b3bc0ff3f9593efe80bf940194d6ae157"
+      },
+      "normal": {
+        "paths": [
+          "Base/Natural/Grass_Cut/Grass_Cut_Normal.png"
+        ],
+        "sha256": "ab32d6317cc874cde1747d32747250c368d977bab09a4c881c5e8b68e8e2dc30"
+      },
+      "orm": {
+        "paths": [
+          "Base/Natural/Grass_Cut/Grass_Cut_ORM.png"
+        ],
+        "sha256": "c0ccc9126074ec354dda8e5c886231aa88dbf77413deb3f54362f1b267c1c357"
+      }
+    },
+    "Mulch_Brown": {
+      "normal": {
+        "paths": [
+          "Base/Natural/Mulch_Brown/Mulch_Brown_N.png"
+        ],
+        "sha256": "673859101a3aaacf66efafcc1afdf1794c2b8a7f573af9fae2bdccab0f0b44f2"
+      },
+      "orm": {
+        "paths": [
+          "Base/Natural/Mulch_Brown/Mulch_Brown_ORM.png"
+        ],
+        "sha256": "7e9645b03433e70d175fea744815ec6074fd3d2055f1ea9f6871b53d9b8fbf66"
+      },
+      "color": {
+        "paths": [
+          "Base/Natural/Mulch_Brown/Mulch_Brown_baseColor.png"
+        ],
+        "sha256": "070305c5b0f81a2ee28e82a536394291af31fd13a9113e1740b55a8becd8942d"
+      }
+    },
+    "Stone_Wall": {
+      "color": {
+        "paths": [
+          "Base/Stone/Stone_Wall/Stone_Wall_BaseColor.png"
+        ],
+        "sha256": "2940f73f5769f3883b3b9c0ed22ec23c953d997dac1501c00c0cbc488fabe274"
+      },
+      "normal": {
+        "paths": [
+          "Base/Stone/Stone_Wall/Stone_Wall_Normal.png"
+        ],
+        "sha256": "b69908a658d5b058b454f7c76024ca1ddc903bb4b4c0e1f7e616a8168bd8542b"
+      },
+      "orm": {
+        "paths": [
+          "Base/Stone/Stone_Wall/Stone_Wall_ORM.png"
+        ],
+        "sha256": "236daddcfbaae8e6cd1780258edac0b587183f1d2bafd75aec1bb650d16471b3"
+      }
+    },
+    "Terrazzo": {
+      "color": {
+        "paths": [
+          "Base/Stone/Terrazzo/Terrazzo_BaseColor.png"
+        ],
+        "sha256": "ef46f8310a5d4664e02e5002bb599e02111a8fb4df1d16ba2e3aa2b8f4c99280"
+      },
+      "normal": {
+        "paths": [
+          "Base/Stone/Terrazzo/Terrazzo_N.png"
+        ],
+        "sha256": "aec27b12c026d0961531fccdb9e9e08176ed07389cc96f1a197635e90d4717bc"
+      },
+      "orm": {
+        "paths": [
+          "Base/Stone/Terrazzo/Terrazzo_ORM.png"
+        ],
+        "sha256": "33865eae38d0bcde998713f3e9d5b1eae0daef4e824e6f5f5ddb7d903185b32b"
+      }
+    },
+    "Plaster": {
+      "color": {
+        "paths": [
+          "Base/Wall_Board/Plaster/Plaster_BaseColor.png"
+        ],
+        "sha256": "6495a9da707288ad3a1ec6ebb0ab896c4b3f8494b526a4066352321451a84a19"
+      },
+      "normal": {
+        "paths": [
+          "Base/Wall_Board/Plaster/Plaster_N.png"
+        ],
+        "sha256": "cf9e55bf593fdbb2407c0f1756ab639a31b2df28d9ef60385c088f0ee22355e9"
+      },
+      "orm": {
+        "paths": [
+          "Base/Wall_Board/Plaster/Plaster_ORM.png"
+        ],
+        "sha256": "d25854c858fa9e255f824b1880bdc66f0ac9fab31f7dd74d4d062dd4573c6522"
+      }
+    },
+    "Ash": {
+      "color": {
+        "paths": [
+          "Base/Wood/Ash/Ash_BaseColor.png"
+        ],
+        "sha256": "e12d4e9b5e39987673d26f84726c796fba7bddea8a14a4a8514381878e6aeddd"
+      },
+      "normal": {
+        "paths": [
+          "Base/Wood/Ash/Ash_Normal.png"
+        ],
+        "sha256": "44b5b518bdb52957ecd8159ee7c2f59ad0ceca5fd4799bab8122c97335f0547c"
+      },
+      "orm": {
+        "paths": [
+          "Base/Wood/Ash/Ash_ORM.png"
+        ],
+        "sha256": "549dadc96c0e9cdfa05ab487552acd600d03a6ba0688864171eeba27e6a1183d"
+      }
+    },
+    "Cherry": {
+      "color": {
+        "paths": [
+          "Base/Wood/Cherry/Cherry_BaseColor.png"
+        ],
+        "sha256": "4ef9a62a7fb39b49e1eec6acdc3e5e1ed2488411f878a1c88de41c39d11488c1"
+      },
+      "normal": {
+        "paths": [
+          "Base/Wood/Cherry/Cherry_N.png"
+        ],
+        "sha256": "9eff5e4b33a90b3d1948987533791d19e79168a9d84e2dd64900fd50c41a13eb"
+      },
+      "orm": {
+        "paths": [
+          "Base/Wood/Cherry/Cherry_ORM.png"
+        ],
+        "sha256": "d6714b33ee71b3d8fe2c39eb5eff3ddaa7684be42056fa6e2fda0000d243034e"
+      }
+    },
+    "Oak": {
+      "color": {
+        "paths": [
+          "Base/Wood/Oak/Oak_BaseColor.png"
+        ],
+        "sha256": "58648d35e3b8a9d953948ce0394b56aa95184e1f88b5abab139e7a32a2b44043"
+      },
+      "normal": {
+        "paths": [
+          "Base/Wood/Oak/Oak_N.png"
+        ],
+        "sha256": "4538148c60da7c94d88d656bbc62106a16bd652052bc196cab56ee6d9e01c249"
+      },
+      "orm": {
+        "paths": [
+          "Base/Wood/Oak/Oak_ORM.png"
+        ],
+        "sha256": "754ccca3176ccb3bbeb648af574c57eb5be0b876c579faaf45f9e8a09f71ec39"
+      }
+    },
+    "Oak_Planks": {
+      "color": {
+        "paths": [
+          "Base/Wood/Oak_Planks/Oak_Planks_BaseColor.png"
+        ],
+        "sha256": "0405ee944cc6bfb163f659e124ca273e0ba3053b544914825db01753a0d83b72"
+      },
+      "normal": {
+        "paths": [
+          "Base/Wood/Oak_Planks/Oak_Planks_N.png"
+        ],
+        "sha256": "fe2b6e958ee36d04fe5d1e6832a184217b63e4b5889eddf514b9e8a769c5ab00"
+      },
+      "orm": {
+        "paths": [
+          "Base/Wood/Oak_Planks/Oak_Planks_ORM.png"
+        ],
+        "sha256": "f5c4b664a1527043c6c43b872c1ad86449756c5cfc66fdf2ff37937859c3ad4f"
+      }
+    },
+    "spongy_concrete_weathered": {
+      "color": {
+        "paths": [
+          "vMaterials_2/Concrete/textures/spongy_concrete_weathered_diff.jpg",
+          "vMaterials_2/Concrete/textures/Spongy_Concrete_Weathered_Diff.jpg"
+        ],
+        "sha256": "fa718e6d7c58506e8a758ac981847c77124b33f6e97f8228b207931b094214ae"
+      },
+      "multi": {
+        "paths": [
+          "vMaterials_2/Concrete/textures/spongy_concrete_weathered_multi_R_rough_G_ao_B_height.jpg",
+          "vMaterials_2/Concrete/textures/Spongy_Concrete_Weathered_Multi_R_Rough_G_Ao_B_Height.jpg"
+        ],
+        "sha256": "11440b4831d44507289eba661d6a1e12b7f8230f4297c8eefa9d4364f482695a"
+      },
+      "normal": {
+        "paths": [
+          "vMaterials_2/Concrete/textures/spongy_concrete_weathered_norm.jpg",
+          "vMaterials_2/Concrete/textures/Spongy_Concrete_Weathered_Norm.jpg"
+        ],
+        "sha256": "e6f7efa75f2bde78bc8a7f57c835423d9b369aec29c7e442c89d9f3a0cd70429"
+      }
+    },
+    "tweed": {
+      "color": {
+        "paths": [
+          "vMaterials_2/Fabric/textures/tweed_fibers_diff.jpg",
+          "vMaterials_2/Fabric/textures/Tweed_Fibers_Diff.jpg"
+        ],
+        "sha256": "12df0c22f625add61b1941fccb6c4d55243a8b74395f8d6741383e6764a17665"
+      },
+      "normal": {
+        "paths": [
+          "vMaterials_2/Fabric/textures/tweed_norm.jpg",
+          "vMaterials_2/Fabric/textures/Tweed_Norm.jpg"
+        ],
+        "sha256": "69897c73ac081fb7aafb96e4fca04f95fbf0416a50760592938d192d8411c3b3"
+      }
+    },
+    "bricks_grey": {
+      "color": {
+        "paths": [
+          "vMaterials_2/Masonry/textures/bricks_grey_diff.jpg",
+          "vMaterials_2/Facade/textures/Bricks_Grey_Diff.jpg",
+          "vMaterials_2/Facade/textures/bricks_grey_diff.jpg"
+        ],
+        "sha256": "2089caa6f1dd1221258dba80932b0a1f5caea1d60a8cdde408bd76e7e0a95e6b"
+      },
+      "multi": {
+        "paths": [
+          "vMaterials_2/Masonry/textures/bricks_grey_multi_R_rough_G_ao_B_height.jpg",
+          "vMaterials_2/Facade/textures/Bricks_Grey_Multi_R_Rough_G_Ao_B_Height.jpg",
+          "vMaterials_2/Facade/textures/bricks_grey_multi_R_rough_G_ao_B_height.jpg"
+        ],
+        "sha256": "7ab3dae6ca0022cb91e6582d5f2f8bc6813405189972aab89a66c7a2f2ed4069"
+      },
+      "normal": {
+        "paths": [
+          "vMaterials_2/Masonry/textures/bricks_grey_norm.jpg",
+          "vMaterials_2/Facade/textures/Bricks_Grey_Norm.jpg",
+          "vMaterials_2/Facade/textures/bricks_grey_norm.jpg"
+        ],
+        "sha256": "23d731d0471a1f8a33a3a13d4953001e4e87b2a8ff8639dcbf86e8267c8a0908"
+      }
+    },
+    "clinker": {
+      "color": {
+        "paths": [
+          "vMaterials_2/Masonry/textures/clinker_diff.jpg",
+          "vMaterials_2/Masonry/textures/Clinker_Diff.jpg"
+        ],
+        "sha256": "7bd8f0404ec087c614d60d45d8d5d60f7c303c82cfae118d03269b70ed263247"
+      },
+      "multi": {
+        "paths": [
+          "vMaterials_2/Masonry/textures/clinker_multi_R_rough_G_ao_B_height.jpg",
+          "vMaterials_2/Masonry/textures/Clinker_Multi_R_Rough_G_Ao_B_Height.jpg"
+        ],
+        "sha256": "4d9c2c23efb8fe482590ca00e2d8801d3855010ba18dfe52cf65194b21e3b397"
+      },
+      "normal": {
+        "paths": [
+          "vMaterials_2/Masonry/textures/clinker_norm.jpg",
+          "vMaterials_2/Masonry/textures/Clinker_Norm.jpg"
+        ],
+        "sha256": "5a500914b35c1e1a96fddd5e4d1e970690e4c81215d1f7c4b82577d8331c90bc"
+      }
+    },
+    "Concrete_Block": {
+      "color": {
+        "paths": [
+          "Base/Masonry/Concrete_Block/Concrete_Block_BaseColor.png"
+        ],
+        "sha256": "d4fe6043d29eff01713e7f05bc94196c74a44111e2bf6cb498360d56ab24feac"
+      },
+      "normal": {
+        "paths": [
+          "Base/Masonry/Concrete_Block/Concrete_Block_Normal.png"
+        ],
+        "sha256": "7d656762be938870f0aefeb4fc063516bd3fbad725d2bcf4a190022a3c84925d"
+      },
+      "orm": {
+        "paths": [
+          "Base/Masonry/Concrete_Block/Concrete_Block_ORM.png"
+        ],
+        "sha256": "46dd082d557505452eca7b46c905b5a31843be2422552994be4420b8e0c3ea1e"
+      }
+    },
+    "Concrete_Formed": {
+      "color": {
+        "paths": [
+          "Base/Masonry/Concrete_Formed/Concrete_Formed_BaseColor.png"
+        ],
+        "sha256": "09278b0afc298ca0dff23a836bd2b03b4d3189b1e9829ccbb81818d4cf8282d9"
+      },
+      "normal": {
+        "paths": [
+          "Base/Masonry/Concrete_Formed/Concrete_Formed_Normal.png"
+        ],
+        "sha256": "252f2f50962d5cc0662460d99dfb5d211c3ae45f9d9611184f4d8a77e66e987b"
+      },
+      "orm": {
+        "paths": [
+          "Base/Masonry/Concrete_Formed/Concrete_Formed_ORM.png"
+        ],
+        "sha256": "095b6c70f11435ce575b258ffe3c627b80eabd6b36d3ee98a2b2833014fd1992"
+      }
+    },
+    "Stucco": {
+      "color": {
+        "paths": [
+          "Base/Masonry/Stucco/Stucco_BaseColor.png"
+        ],
+        "sha256": "8b3afd2ccb04a409c4d94503cfbe0e3cd94d9ef906005c40678b86b1156f56ee"
+      },
+      "normal": {
+        "paths": [
+          "Base/Masonry/Stucco/Stucco_Normal.png"
+        ],
+        "sha256": "b5cc5c8a5aac0be2edc8db128fa41c2782c3cea5aec1dbc33f2e235c77adfc84"
+      },
+      "orm": {
+        "paths": [
+          "Base/Masonry/Stucco/Stucco_ORM.png"
+        ],
+        "sha256": "92cf3d89aae778188dff99071d86e1c2ef911748c87f0ecec4eb5ef8d8149935"
+      }
+    },
+    "Aluminum_Anodized": {
+      "color": {
+        "paths": [
+          "Base/Metals/Aluminum_Anodized/Aluminum_Anodized_BaseColor.png"
+        ],
+        "sha256": "d1d042502d7d94bca13cee10c63ab5b3801fb0a46e26d79169e13f5b9c7b5a31"
+      },
+      "normal": {
+        "paths": [
+          "Base/Metals/Aluminum_Anodized/Aluminum_Anodized_Normal.png"
+        ],
+        "sha256": "6dc1cb1b23a9abd766188a85ccbad1a2639d0a9a334f284e359c6c5d4438608e"
+      },
+      "orm": {
+        "paths": [
+          "Base/Metals/Aluminum_Anodized/Aluminum_Anodized_ORM.png"
+        ],
+        "sha256": "768f2dbb4f702a9624b912b431efd1a6a8e0ff3e93744cf54f3866ef8f7986e9"
+      }
+    },
+    "Steel_Stainless": {
+      "color": {
+        "paths": [
+          "Base/Metals/Steel_Stainless/Steel_Stainless_BaseColor.png"
+        ],
+        "sha256": "3f8b3b576ce734630625a64faf6266faf411714a59c42c7af395dc0826e52151"
+      },
+      "normal": {
+        "paths": [
+          "Base/Metals/Steel_Stainless/Steel_Stainless_N.png"
+        ],
+        "sha256": "8221595d4a575d1e95f059288ce11f1bd0bc7c107ad77bbe482ae7c717816c65"
+      },
+      "orm": {
+        "paths": [
+          "Base/Metals/Steel_Stainless/Steel_Stainless_ORM.png"
+        ],
+        "sha256": "a300aae59deb440b90e73f4ab9e6f0fc2da41ba405442ff988e681df921f2a4e"
+      }
+    },
+    "Brass": {
+      "color": {
+        "paths": [
+          "Base/Metals/Brass/Brass_BaseColor.png"
+        ],
+        "sha256": "5cfc0397b5b4f41dca920ccfda0c4f06763ea457cf292a45aefd415ee5f000fd"
+      },
+      "normal": {
+        "paths": [
+          "Base/Metals/Brass/Brass_N.png"
+        ],
+        "sha256": "d2798f76c92a1f861e5063bf051909afec5356af9ae1003321fa2216a2a8ff7d"
+      },
+      "orm": {
+        "paths": [
+          "Base/Metals/Brass/Brass_ORM.png"
+        ],
+        "sha256": "43fa990cf1b903c757c0df239f65db64b99fe15b1f9d22ce66236e1f9686f255"
+      }
+    }
+  }
+}
